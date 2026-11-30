@@ -155,6 +155,18 @@ td.aktuell { outline: 3px solid var(--text); outline-offset: -3px; }
   .geraet > :nth-child(4) { grid-area: x; }
 }
 
+/* ---------- Düngerliste (Dünger-Rechner) ---------- */
+.produkt {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  gap: .5rem;
+  align-items: end;
+  padding: .7rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.produkt label { font-size: .8rem; }
+.produkt .entfernen { padding: .6rem .75rem; }
+
 /* ---------- Balken für die Kostenaufteilung ---------- */
 .balken-zeile { margin: .7rem 0; }
 .balken-kopf { display: flex; justify-content: space-between; font-size: .9rem; gap: .5rem; }

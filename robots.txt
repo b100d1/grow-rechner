@@ -1,0 +1,5 @@
+# Erlaubt allen Suchmaschinen, die ganze Seite zu lesen
+User-agent: *
+Allow: /
+
+Sitemap: https://b100d1.github.io/grow-rechner/sitemap.xml

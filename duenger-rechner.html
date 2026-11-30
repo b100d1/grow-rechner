@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  GROW-RECHNER – Seite 3: Dünger-Rechner
+  ============================================================
+  Rechnet aus, wie viele Milliliter von jedem Dünger in die Gießkanne gehören.
+  Formel: ml pro Liter (laut Hersteller) × Liter Wasser × Stärke in %
+-->
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dünger-Rechner für Cannabis – wie viel ml pro Gießkanne? | Grow-Rechner</title>
+  <meta name="description" content="Kostenloser Dünger-Rechner für den Eigenanbau: Berechne die richtige Düngermenge in ml für deine Gießkanne – für jede Phase, jede Düngermarke und Erde, Coco oder Hydro.">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <a class="logo" href="./">🌱 Grow-Rechner</a>
+    <h1>Dünger-Rechner</h1>
+    <p>Wie viel Dünger gehört in deine Gießkanne? Trag deine Dünger mit der Herstellerangabe ein und bekomme die genaue Menge in Millilitern.</p>
+  </header>
+
+  <main>
+    <!-- ======== 1. WASSER & STÄRKE ======== -->
+    <section class="card">
+      <h2>Wasser &amp; Stärke</h2>
+      <div class="eingaben">
+        <div>
+          <label for="liter">Wassermenge <small>(Liter)</small></label>
+          <input id="liter" type="number" value="10" min="0" step="0.5">
+        </div>
+        <div>
+          <label for="phase">Phase</label>
+          <select id="phase">
+            <option value="25">Keimling / Steckling</option>
+            <option value="50">Frühes Wachstum</option>
+            <option value="75" selected>Wachstum</option>
+            <option value="100">Blüte</option>
+            <option value="0">Spülen vor der Ernte</option>
+          </select>
+        </div>
+        <div>
+          <label for="staerke">Stärke <small>(% der Herstellerangabe)</small></label>
+          <input id="staerke" type="number" value="75" min="0" max="200" step="5">
+        </div>
+        <div>
+          <label for="medium">Medium</label>
+          <select id="medium">
+            <option value="erde">Erde</option>
+            <option value="coco">Coco</option>
+            <option value="hydro">Hydro</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== 2. DÜNGER ======== -->
+    <section class="card">
+      <h2>Deine Dünger</h2>
+      <p class="ideal" style="margin-top:0">Die Menge pro Liter findest du im Düngeschema auf der Flasche oder der Website des Herstellers.</p>
+      <div id="duengerListe"></div>
+      <p style="margin-bottom:0"><button id="duengerHinzufuegen">+ Dünger hinzufügen</button></p>
+    </section>
+
+    <!-- ======== 3. ERGEBNIS ======== -->
+    <section class="card">
+      <h2 id="ergebnisTitel">Das kommt in deine Gießkanne</h2>
+      <div id="ergebnis"></div>
+      <p class="tipp" id="hinweis" style="margin-left:0"></p>
+    </section>
+
+    <!-- ======== 4. ERKLÄRTEXT ======== -->
+    <section class="card">
+      <h2>So mischst du richtig</h2>
+      <ol>
+        <li><strong>Wasser abstehen lassen</strong> oder auf Zimmertemperatur bringen (ca. 20 °C).</li>
+        <li><strong>CalMag zuerst</strong> (falls du es verwendest), besonders bei weichem Wasser oder Osmosewasser.</li>
+        <li><strong>Dann die Dünger einzeln</strong> dazugeben und nach jedem kurz umrühren. Nie zwei Konzentrate direkt miteinander mischen.</li>
+        <li><strong>Zum Schluss den pH-Wert messen</strong> und mit pH-Minus oder pH-Plus anpassen.</li>
+      </ol>
+      <h2>Warum nicht immer 100 %?</h2>
+      <p>Die Herstellerangaben sind oft hoch angesetzt. Viele Grower starten mit <strong>50–75 %</strong> und steigern nur, wenn die Pflanze hellgrün wird oder Mangel zeigt. Braune, verbrannte Blattspitzen sind dagegen ein Zeichen für zu viel Dünger. In vorgedüngter Erde brauchen Pflanzen in den ersten 2–3 Wochen oft gar keinen zusätzlichen Dünger.</p>
+      <h2>Kleine Mengen genau abmessen</h2>
+      <p>Für Mengen unter 5 ml ist eine <strong>Dosierspritze</strong> (ohne Nadel) viel genauer als ein Messbecher. Nimm für jeden Dünger eine eigene Spritze, damit sich nichts vermischt.</p>
+    </section>
+  </main>
+
+  <footer>
+    <a href="./">← Alle Rechner</a><br><br>
+    Grow-Rechner – Informationen für den legalen Eigenanbau gemäß Konsumcannabisgesetz (KCanG), ab 18 Jahren.<br>
+    Alle Angaben ohne Gewähr. Beachte immer die Hinweise des Düngerherstellers.
+  </footer>
+
+  <script>
+    // ============================================================
+    // JAVASCRIPT – Düngermengen berechnen
+    // ============================================================
+
+    // Startbeispiel: ein typischer 3-Komponenten-Dünger + CalMag
+    const duenger = [
+      { name: "CalMag",        mlProLiter: 0.5 },
+      { name: "Grow-Dünger",   mlProLiter: 2   },
+      { name: "Bloom-Dünger",  mlProLiter: 1   }
+    ];
+
+    // Empfohlene pH-Bereiche je Medium
+    const PH = {
+      erde:  "6,0 – 7,0",
+      coco:  "5,5 – 6,5",
+      hydro: "5,5 – 6,2"
+    };
+
+    function sicher(text) {
+      return String(text).replace(/[&<>"']/g, z => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[z]));
+    }
+    function zahl(wert, stellen = 1) {
+      return wert.toLocaleString("de-DE", { minimumFractionDigits: stellen, maximumFractionDigits: stellen });
+    }
+    function lies(id) {
+      return parseFloat(document.getElementById(id).value) || 0;
+    }
+
+    // Düngerzeilen zeichnen (nur beim Hinzufügen/Entfernen)
+    function zeichneDuenger() {
+      document.getElementById("duengerListe").innerHTML = duenger.map((d, i) => `
+        <div class="produkt" data-index="${i}">
+          <div>
+            <label>Dünger</label>
+            <input data-feld="name" value="${sicher(d.name)}">
+          </div>
+          <div>
+            <label>ml pro Liter</label>
+            <input data-feld="mlProLiter" type="number" min="0" step="0.1" value="${d.mlProLiter}">
+          </div>
+          <button class="entfernen" title="Dünger entfernen" aria-label="Dünger entfernen">✕</button>
+        </div>`).join("");
+    }
+
+    // Berechnung und Anzeige
+    function berechne() {
+      const liter = lies("liter");
+      const staerke = lies("staerke");
+      const medium = document.getElementById("medium").value;
+
+      document.getElementById("ergebnisTitel").textContent =
+        `Das kommt in ${zahl(liter, liter % 1 ? 1 : 0)} Liter Wasser (${staerke} %)`;
+
+      let gesamt = 0;
+      let kleineMenge = false;
+
+      const zeilen = duenger.map(d => {
+        const ml = (d.mlProLiter || 0) * liter * staerke / 100;
+        gesamt += ml;
+        if (ml > 0 && ml < 5) kleineMenge = true;
+        return `
+          <div class="balken-kopf" style="padding:.6rem 0;border-bottom:1px solid var(--border);align-items:baseline">
+            <span>${sicher(d.name || "Dünger")}</span>
+            <span><b style="font-size:1.4rem">${zahl(ml)}</b> ml</span>
+          </div>`;
+      });
+
+      if (duenger.length === 0) {
+        document.getElementById("ergebnis").innerHTML = '<p class="ideal">Füge oben mindestens einen Dünger hinzu.</p>';
+      } else if (staerke === 0) {
+        document.getElementById("ergebnis").innerHTML =
+          '<p><strong>Nur klares Wasser.</strong> Beim Spülen bekommt die Pflanze keinen Dünger mehr.</p>';
+      } else {
+        document.getElementById("ergebnis").innerHTML = zeilen.join("") +
+          `<div class="balken-kopf" style="padding-top:.6rem"><span class="ideal" style="margin:0">Gesamt</span><span>${zahl(gesamt)} ml</span></div>`;
+      }
+
+      // Hinweise
+      let hinweis = `💧 Ziel-pH für ${medium === "erde" ? "Erde" : medium === "coco" ? "Coco" : "Hydro"}: <strong>${PH[medium]}</strong>. ${staerke > 0 ? "Erst alle Dünger einrühren, dann pH messen." : "Auch beim Spülen den pH-Wert des Wassers prüfen."}`;
+      if (kleineMenge && staerke > 0) hinweis += "<br>💉 Für Mengen unter 5 ml nimmst du am besten eine Dosierspritze.";
+      if (staerke > 100) hinweis += "<br>⚠️ Mehr als 100 % der Herstellerangabe kann die Wurzeln verbrennen. Steigere nur vorsichtig.";
+      document.getElementById("hinweis").innerHTML = hinweis;
+    }
+
+    // --- Ereignisse ---
+    const liste = document.getElementById("duengerListe");
+
+    liste.addEventListener("input", e => {
+      const zeile = e.target.closest(".produkt");
+      if (!zeile) return;
+      const d = duenger[zeile.dataset.index];
+      const feld = e.target.dataset.feld;
+      d[feld] = feld === "mlProLiter" ? (parseFloat(e.target.value) || 0) : e.target.value;
+      berechne();
+    });
+
+    liste.addEventListener("click", e => {
+      if (!e.target.classList.contains("entfernen")) return;
+      duenger.splice(e.target.closest(".produkt").dataset.index, 1);
+      zeichneDuenger();
+      berechne();
+    });
+
+    document.getElementById("duengerHinzufuegen").addEventListener("click", () => {
+      duenger.push({ name: "Neuer Dünger", mlProLiter: 1 });
+      zeichneDuenger();
+      berechne();
+      liste.querySelector(".produkt:last-child input").select();
+    });
+
+    // Phase gewählt → passende Stärke vorschlagen (kann danach frei geändert werden)
+    document.getElementById("phase").addEventListener("input", e => {
+      document.getElementById("staerke").value = e.target.value;
+      berechne();
+    });
+
+    for (const id of ["liter", "staerke", "medium"]) {
+      document.getElementById(id).addEventListener("input", berechne);
+    }
+
+    zeichneDuenger();
+    berechne();
+  </script>
+</body>
+</html>
