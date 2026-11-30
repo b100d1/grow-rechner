@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  GROW-RECHNER – Seite 2: Stromkosten-Rechner
+  ============================================================
+  Aufbau wie beim VPD-Rechner:
+    HTML (Inhalt) → hier, CSS (Aussehen) → style.css, JavaScript (Logik) → unten im <script>
+-->
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stromkosten-Rechner für Growbox &amp; Growzelt – was kostet ein Grow? | Grow-Rechner</title>
+  <meta name="description" content="Kostenloser Stromkosten-Rechner für den Cannabis-Eigenanbau: Berechne, was Lampe, Abluft und Ventilatoren in Wachstum und Blüte kosten – gesamt, pro Monat und pro Gramm.">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <a class="logo" href="./">🌱 Grow-Rechner</a>
+    <h1>Stromkosten-Rechner</h1>
+    <p>Was kostet dich ein kompletter Grow an Strom? Trag deine Geräte ein und sieh die Kosten für den gesamten Durchgang, pro Monat und pro Gramm Ertrag.</p>
+  </header>
+
+  <main>
+    <!-- ======== 1. GERÄTE ======== -->
+    <section class="card">
+      <h2>Deine Geräte</h2>
+      <!-- Die Gerätezeilen werden per JavaScript erzeugt -->
+      <div id="geraeteListe"></div>
+      <p style="margin-bottom:0"><button id="geraetHinzufuegen">+ Gerät hinzufügen</button></p>
+    </section>
+
+    <!-- ======== 2. GROW-DAUER & STROMPREIS ======== -->
+    <section class="card">
+      <h2>Grow-Dauer &amp; Strompreis</h2>
+      <div class="eingaben">
+        <div>
+          <label for="wachstumWochen">Wachstum <small>(Wochen)</small></label>
+          <input id="wachstumWochen" type="number" value="4" min="0" step="1">
+        </div>
+        <div>
+          <label for="wachstumStunden">Licht im Wachstum <small>(Std./Tag)</small></label>
+          <input id="wachstumStunden" type="number" value="18" min="0" max="24" step="1">
+        </div>
+        <div>
+          <label for="blueteWochen">Blüte <small>(Wochen)</small></label>
+          <input id="blueteWochen" type="number" value="9" min="0" step="1">
+        </div>
+        <div>
+          <label for="blueteStunden">Licht in der Blüte <small>(Std./Tag)</small></label>
+          <input id="blueteStunden" type="number" value="12" min="0" max="24" step="1">
+        </div>
+        <div>
+          <label for="preis">Strompreis <small>(€ pro kWh)</small></label>
+          <input id="preis" type="number" value="0.35" min="0" step="0.01">
+        </div>
+        <div>
+          <label for="ertrag">Erwarteter Ertrag <small>(Gramm, optional)</small></label>
+          <input id="ertrag" type="number" value="100" min="0" step="10">
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== 3. ERGEBNIS ======== -->
+    <section class="card ergebnis">
+      <div>Stromkosten für den ganzen Grow</div>
+      <div class="gross-wert" id="gesamtKosten">–</div>
+      <div class="ideal" id="gesamtInfo"></div>
+      <div class="kennzahlen">
+        <div class="kennzahl"><b id="proMonat">–</b><small>pro Monat</small></div>
+        <div class="kennzahl"><b id="kwhGesamt">–</b><small>Verbrauch gesamt</small></div>
+        <div class="kennzahl"><b id="proGramm">–</b><small>pro Gramm</small></div>
+      </div>
+    </section>
+
+    <!-- ======== 4. AUFTEILUNG ======== -->
+    <section class="card">
+      <h2>Wer verbraucht wie viel?</h2>
+      <div id="aufteilung"></div>
+      <p class="ideal" id="phasenInfo"></p>
+    </section>
+
+    <!-- ======== 5. ERKLÄRTEXT (für Besucher und Google) ======== -->
+    <section class="card">
+      <h2>So wird gerechnet</h2>
+      <p>Für jedes Gerät gilt: <strong>Watt ÷ 1000 × Stunden pro Tag × Tage = kWh</strong>. Die kWh werden mit deinem Strompreis multipliziert. Geräte mit „nur bei Licht“ laufen so lange wie deine Lampe, also im Wachstum meist 18 Stunden und in der Blüte 12 Stunden. Geräte mit „immer“ laufen rund um die Uhr.</p>
+      <h2>Tipps zum Stromsparen</h2>
+      <ul>
+        <li><strong>LED statt NDL:</strong> Moderne LED-Lampen liefern bei gleichem Licht deutlich mehr Ertrag pro Watt als Natriumdampflampen und erzeugen weniger Wärme.</li>
+        <li><strong>Lampe dimmen:</strong> Keimlinge und junge Pflanzen brauchen nicht die volle Leistung. 30–50 % reichen am Anfang oft aus.</li>
+        <li><strong>Abluft regeln:</strong> Mit einem Drehzahlregler oder EC-Lüfter läuft die Abluft nur so stark wie nötig.</li>
+        <li><strong>Watt richtig ablesen:</strong> Entscheidend ist die tatsächliche Leistungsaufnahme, nicht die „Vergleichs-Watt“ auf der Verpackung. Ein günstiges Strommessgerät für die Steckdose zeigt dir den echten Wert.</li>
+        <li><strong>Stromtarif vergleichen:</strong> Schon wenige Cent pro kWh machen über mehrere Grows einen spürbaren Unterschied.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <a href="./">← Alle Rechner</a><br><br>
+    Grow-Rechner – Informationen für den legalen Eigenanbau gemäß Konsumcannabisgesetz (KCanG), ab 18 Jahren.<br>
+    Alle Angaben ohne Gewähr.
+  </footer>
+
+  <script>
+    // ============================================================
+    // JAVASCRIPT – Stromkosten berechnen
+    // ============================================================
+
+    // Die Geräteliste. Jedes Gerät hat: Name, Watt und wann es läuft.
+    //   modus "licht" = läuft nur, wenn die Lampe an ist
+    //   modus "immer" = läuft 24 Stunden am Tag
+    const geraete = [
+      { name: "LED-Lampe",          watt: 240, modus: "licht" },
+      { name: "Abluftventilator",   watt: 30,  modus: "immer" },
+      { name: "Umluftventilator",   watt: 15,  modus: "licht" }
+    ];
+
+    // Sonderzeichen unschädlich machen, damit eingegebener Text das HTML nicht kaputt macht
+    function sicher(text) {
+      return String(text).replace(/[&<>"']/g, z => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[z]));
+    }
+
+    // Zahl im deutschen Format, z. B. 1234.5 → "1.234,50"
+    function zahl(wert, stellen = 2) {
+      return wert.toLocaleString("de-DE", { minimumFractionDigits: stellen, maximumFractionDigits: stellen });
+    }
+    const euro = wert => zahl(wert) + " €";
+
+    // Eingabefeld als Zahl lesen (leeres Feld → 0)
+    function lies(id) {
+      return parseFloat(document.getElementById(id).value) || 0;
+    }
+
+    // Zeichnet die Gerätezeilen neu (nur beim Hinzufügen/Entfernen nötig)
+    function zeichneGeraete() {
+      document.getElementById("geraeteListe").innerHTML = geraete.map((g, i) => `
+        <div class="geraet" data-index="${i}">
+          <div class="name">
+            <label>Gerät</label>
+            <input data-feld="name" value="${sicher(g.name)}">
+          </div>
+          <div>
+            <label>Watt</label>
+            <input data-feld="watt" type="number" min="0" step="1" value="${g.watt}">
+          </div>
+          <div>
+            <label>Läuft</label>
+            <select data-feld="modus">
+              <option value="licht" ${g.modus === "licht" ? "selected" : ""}>nur bei Licht</option>
+              <option value="immer" ${g.modus === "immer" ? "selected" : ""}>immer (24 Std.)</option>
+            </select>
+          </div>
+          <button class="entfernen" title="Gerät entfernen" aria-label="Gerät entfernen">✕</button>
+        </div>`).join("");
+    }
+
+    // Die eigentliche Berechnung
+    function berechne() {
+      const preis = lies("preis");
+      const ertrag = lies("ertrag");
+      const phasen = [
+        { name: "Wachstum", tage: lies("wachstumWochen") * 7, lichtStunden: lies("wachstumStunden") },
+        { name: "Blüte",    tage: lies("blueteWochen") * 7,   lichtStunden: lies("blueteStunden") }
+      ];
+      const tageGesamt = phasen[0].tage + phasen[1].tage;
+
+      // kWh pro Gerät und pro Phase aufsummieren
+      const kwhProGeraet = geraete.map(() => 0);
+      const kwhProPhase = phasen.map(() => 0);
+
+      phasen.forEach((phase, p) => {
+        geraete.forEach((g, i) => {
+          const stundenProTag = g.modus === "immer" ? 24 : phase.lichtStunden;
+          const kwh = (g.watt || 0) / 1000 * stundenProTag * phase.tage;
+          kwhProGeraet[i] += kwh;
+          kwhProPhase[p] += kwh;
+        });
+      });
+
+      const kwhGesamt = kwhProGeraet.reduce((a, b) => a + b, 0);
+      const kostenGesamt = kwhGesamt * preis;
+
+      // Hauptergebnis
+      document.getElementById("gesamtKosten").textContent = euro(kostenGesamt);
+      document.getElementById("gesamtInfo").textContent =
+        `für ${tageGesamt} Tage (${zahl(tageGesamt / 7, 0)} Wochen) bei ${zahl(preis)} €/kWh`;
+      document.getElementById("kwhGesamt").textContent = zahl(kwhGesamt, 0) + " kWh";
+      document.getElementById("proMonat").textContent =
+        tageGesamt > 0 ? euro(kostenGesamt / tageGesamt * 30.44) : "–";   // 30,44 = durchschnittliche Tage pro Monat
+      document.getElementById("proGramm").textContent =
+        ertrag > 0 ? euro(kostenGesamt / ertrag) : "–";
+
+      // Balken: welches Gerät kostet wie viel?
+      const max = Math.max(...kwhProGeraet, 0.0001);
+      document.getElementById("aufteilung").innerHTML = geraete.map((g, i) => `
+        <div class="balken-zeile">
+          <div class="balken-kopf">
+            <span>${sicher(g.name || "Gerät")}</span>
+            <span><b>${euro(kwhProGeraet[i] * preis)}</b> · ${zahl(kwhProGeraet[i], 0)} kWh</span>
+          </div>
+          <div class="balken"><div style="width:${kwhProGeraet[i] / max * 100}%"></div></div>
+        </div>`).join("");
+
+      document.getElementById("phasenInfo").textContent =
+        `Davon Wachstum: ${euro(kwhProPhase[0] * preis)} · Blüte: ${euro(kwhProPhase[1] * preis)}`;
+    }
+
+    // --- Ereignisse: auf Eingaben reagieren ---
+
+    // Änderungen in einer Gerätezeile → Wert in die Liste übernehmen und neu rechnen
+    const liste = document.getElementById("geraeteListe");
+    liste.addEventListener("input", e => {
+      const zeile = e.target.closest(".geraet");
+      if (!zeile) return;
+      const g = geraete[zeile.dataset.index];
+      const feld = e.target.dataset.feld;
+      g[feld] = feld === "watt" ? (parseFloat(e.target.value) || 0) : e.target.value;
+      berechne();
+    });
+
+    // ✕-Knopf → Gerät entfernen
+    liste.addEventListener("click", e => {
+      if (!e.target.classList.contains("entfernen")) return;
+      geraete.splice(e.target.closest(".geraet").dataset.index, 1);
+      zeichneGeraete();
+      berechne();
+    });
+
+    // "+ Gerät hinzufügen"
+    document.getElementById("geraetHinzufuegen").addEventListener("click", () => {
+      geraete.push({ name: "Neues Gerät", watt: 0, modus: "immer" });
+      zeichneGeraete();
+      berechne();
+      // Cursor gleich ins Namensfeld des neuen Geräts setzen
+      liste.querySelector(".geraet:last-child input").select();
+    });
+
+    // Die übrigen Felder
+    for (const id of ["wachstumWochen", "wachstumStunden", "blueteWochen", "blueteStunden", "preis", "ertrag"]) {
+      document.getElementById(id).addEventListener("input", berechne);
+    }
+
+    // Start
+    zeichneGeraete();
+    berechne();
+  </script>
+</body>
+</html>

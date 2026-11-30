@@ -1,0 +1,187 @@
+/* ============================================================
+   GROW-RECHNER – gemeinsames Design für alle Seiten
+   Änderst du hier etwas, ändert es sich auf der ganzen Website.
+   ============================================================ */
+
+/* ---------- Farben an einer Stelle definiert (hell + dunkel) ---------- */
+:root {
+  --bg: #f3f6f1;
+  --card: #ffffff;
+  --text: #1c2a1e;
+  --muted: #5c6b5f;
+  --accent: #2e8b47;
+  --border: #d8e1d6;
+  --low: #3b7dd8;   /* zu niedrig / Wachstum = blau  */
+  --ok: #22a04b;    /* ideal                  = grün */
+  --high: #d9682a;  /* zu hoch / Blüte        = orange */
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101712;
+    --card: #18221b;
+    --text: #e4eee6;
+    --muted: #9aae9e;
+    --accent: #4cc46a;
+    --border: #2a392e;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+
+a { color: var(--accent); }
+
+/* ---------- Kopfbereich ---------- */
+header {
+  text-align: center;
+  padding: 2rem 1rem 1rem;
+}
+header .logo { font-weight: 700; color: var(--accent); letter-spacing: .02em; text-decoration: none; }
+h1 { margin: .4rem 0 .3rem; font-size: clamp(1.6rem, 5vw, 2.2rem); }
+header p { margin: 0 auto; max-width: 560px; color: var(--muted); }
+
+main { max-width: 760px; margin: 0 auto; padding: 0 1rem 3rem; }
+
+/* ---------- Karten (weiße Boxen) ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.4rem;
+  margin-top: 1.2rem;
+}
+.card h2 { margin-top: 0; font-size: 1.2rem; }
+
+/* ---------- Eingabefelder ---------- */
+.eingaben {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+}
+label { display: block; font-weight: 600; font-size: .92rem; margin-bottom: .3rem; }
+label small { font-weight: 400; color: var(--muted); }
+input, select {
+  width: 100%;
+  padding: .65rem .75rem;
+  font-size: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+}
+input:focus, select:focus { outline: 2px solid var(--accent); border-color: transparent; }
+
+/* ---------- Knöpfe ---------- */
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  padding: .55rem .9rem;
+}
+button:hover { border-color: var(--accent); }
+button.primaer { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+
+/* ---------- Ergebnis-Box ---------- */
+.ergebnis { text-align: center; }
+.vpd-wert, .gross-wert { font-size: 3rem; font-weight: 800; margin: .2rem 0; line-height: 1.2; }
+.vpd-wert span, .gross-wert span { font-size: 1.2rem; font-weight: 600; color: var(--muted); }
+.status {
+  display: inline-block;
+  padding: .35rem .9rem;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 700;
+}
+.status.low  { background: var(--low); }
+.status.ok   { background: var(--ok); }
+.status.high { background: var(--high); }
+.tipp { margin: 1rem auto 0; max-width: 520px; }
+.ideal { margin-top: .6rem; color: var(--muted); }
+
+/* Kleine Kennzahlen nebeneinander */
+.kennzahlen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: .8rem;
+  margin-top: 1.2rem;
+}
+.kennzahl { background: var(--bg); border-radius: 10px; padding: .8rem; }
+.kennzahl b { display: block; font-size: 1.3rem; }
+.kennzahl small { color: var(--muted); }
+
+/* ---------- VPD-Tabelle ---------- */
+.tabelle-wrapper { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .85rem; text-align: center; }
+th, td { padding: .45rem .3rem; border: 1px solid var(--card); }
+th { color: var(--muted); font-weight: 600; }
+td { color: #fff; font-weight: 600; }
+td.low  { background: var(--low); }
+td.ok   { background: var(--ok); }
+td.high { background: var(--high); }
+td.aktuell { outline: 3px solid var(--text); outline-offset: -3px; }
+.legende { display: flex; gap: 1rem; flex-wrap: wrap; font-size: .85rem; margin-top: .8rem; color: var(--muted); }
+.legende i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+
+/* ---------- Geräteliste (Stromkosten-Rechner) ---------- */
+.geraet {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.4fr auto;
+  gap: .5rem;
+  align-items: end;
+  padding: .7rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.geraet label { font-size: .8rem; }
+.geraet .entfernen { padding: .6rem .75rem; }
+/* Auf dem Handy: Name + ✕ oben, Watt + Laufzeit darunter */
+@media (max-width: 560px) {
+  .geraet {
+    grid-template-columns: 1fr 1fr auto;
+    grid-template-areas: "name name x" "watt modus modus";
+  }
+  .geraet > :nth-child(1) { grid-area: name; }
+  .geraet > :nth-child(2) { grid-area: watt; }
+  .geraet > :nth-child(3) { grid-area: modus; }
+  .geraet > :nth-child(4) { grid-area: x; }
+}
+
+/* ---------- Balken für die Kostenaufteilung ---------- */
+.balken-zeile { margin: .7rem 0; }
+.balken-kopf { display: flex; justify-content: space-between; font-size: .9rem; gap: .5rem; }
+.balken { height: 10px; background: var(--bg); border-radius: 999px; overflow: hidden; margin-top: .25rem; }
+.balken div { height: 100%; background: var(--accent); border-radius: 999px; }
+
+/* ---------- Startseite: Rechner-Kacheln ---------- */
+.kacheln {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+.kachel {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.3rem;
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color .15s, transform .15s;
+}
+.kachel:hover { border-color: var(--accent); transform: translateY(-2px); }
+.kachel .symbol { font-size: 2rem; }
+.kachel h2 { margin: .4rem 0 .3rem; font-size: 1.15rem; }
+.kachel p { margin: 0; color: var(--muted); font-size: .92rem; }
+.kachel.bald { opacity: .55; pointer-events: none; }
+
+footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 0 1rem 2rem; }
