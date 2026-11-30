@@ -12,7 +12,8 @@
 //
 // Quellen (offizielle Herstellertabellen, abgelesen von den Bildern):
 //   DutchPro Düngetabellen V6.1 ohne extra CO2 · BioBizz Düngerschema DE 2020 ·
-//   CANNA Terra / Coco / Hydro Dosierschema · Plagron Zuchtschema PL-23-083/04/DE
+//   CANNA Terra / Coco / Hydro Dosierschema · Plagron Zuchtschema PL-23-083/04/DE ·
+//   Hesi Zuchtschema Erde/Coco/Hydro · Advanced Nutrients Top Shelf pH Perfect Recipe (Global)
 // ============================================================
 
 const _ = null;
@@ -138,6 +139,34 @@ const PL_HINWEISE = [T("Laut Plagron Nahrung bei jeder Bewässerung. Um die Wach
 const PL_TERRA_ZUSATZ = [PL.powerRoots, PL.pureZym, PL.greenSens, PL.sugarRoyal, PL.powerBuds];
 const PL_NATURAL_ZUSATZ = [PL.powerRoots, PL.pureZym, PL.greenSens, PL.sugarRoyal, PL.vitaRace];
 
+
+// Hesi (Werte pro 10 l → pro Liter). Spalten: Steckling, Wachstum 1–2, Blüte 1–7, Woche 8 Spülen
+const WOCHEN_HESI = [
+  { ...T("Steckling / Keimling (18 h Licht)", "Clone / seedling (18 h light)"), typ: "veg" },
+  { ...T("Wachstum – Woche 1", "Veg – week 1"), typ: "veg" }, { ...T("Wachstum – Woche 2", "Veg – week 2"), typ: "veg" },
+  ...[1, 2, 3, 4, 5, 6, 7].map(n => ({ ...T(`Blüte – Woche ${n}`, `Flower – week ${n}`), typ: "bluete" })),
+  { ...T("Blüte – Woche 8 · Spülen", "Flower – week 8 · flush"), typ: "spuelen" }
+];
+const HESI_BOOSTER = [
+  { name: "Wurzel Complex", ml: [5, 5, 5, 5, _, _, _, _, _, _, _], optional: true, notiz: T("Starter & gegen Stress", "starter & against stress") },
+  { name: "SuperVit", ml: [...Array(10).fill(1 / 4.5), _], einheit: T("Tropfen", "drops"), optional: true,
+    notiz: T("regelmäßig 1 Tropfen auf 4,5 l Wasser für extra Energie", "regularly 1 drop per 4.5 l of water for extra energy") },
+  { name: "PowerZyme", ml: [...Array(10).fill(2), _], optional: true,
+    notiz: T("laut Hesi 1–2× pro Woche, zusammen mit Dünger und Boostern", "1–2× a week according to Hesi, together with nutrients and boosters") },
+  { name: "Boost", ml: [_, _, _, 2, _, _, 2, 2, 2, 2, _], optional: true, notiz: T("beschleunigt die Blüte", "speeds up flowering") }
+];
+const HESI_PK = { name: "PK 13/14", ml: [_, _, _, _, _, _, 0.25, 0.5, 0.75, 1.5, _] };
+const HESI_HINWEISE = [T("Licht laut Hesi: 18 Stunden bis zum Ende der Wachstumsphase, ab der Blüte 12 Stunden.",
+                         "Light according to Hesi: 18 hours until the end of veg, 12 hours from flowering.")];
+
+// Advanced Nutrients – Rezept "Top Shelf pH Perfect Grow, Micro, Bloom" (Global)
+const WOCHEN_AN = [
+  ...[1, 2, 3, 4].map(n => ({ ...T(`Wachstum – Woche ${n} (18 h Licht)`, `Grow – week ${n} (18 h light)`), typ: "veg" })),
+  ...[1, 2, 3, 4, 5, 6, 7].map(n => ({ ...T(`Blüte – Woche ${n} (12 h Licht)`, `Bloom – week ${n} (12 h light)`), typ: "bluete" })),
+  { ...T("Blüte – Woche 8 · Spülen", "Bloom – week 8 · flush"), typ: "spuelen" }
+];
+const AN_BASIS = [1, 2, 3, 4, 4, 4, 4, 4, 4, 4, 4, _];
+
 // ============================================================
 // DIE VORLAGEN
 // ============================================================
@@ -218,6 +247,64 @@ const VORLAGEN = {
       { name: "Hydro Flores B", ml: [_, _, _, [2.5, 3.5], [2.5, 3.5], [1.5, 2.5], _], notiz: NOTIZ_AB }
     ]),
     hinweise: CANNA_HINWEISE, quelle: T("offizielles CANNA-Hydro-Dosierschema", "official CANNA Hydro feeding chart")
+  },
+
+  // ---------- Hesi ----------
+  "hesi-erde": {
+    marke: "Hesi", titel: T("Hesi – Erde", "Hesi – Soil"), medium: T("Erde", "soil"),
+    wochen: WOCHEN_HESI, start: 3,
+    produkte: [
+      { name: "TNT Complex",    ml: [2.5, 5, 5, _, _, _, _, _, _, _, _] },
+      { name: "Blüh Complex",   ml: [_, _, _, 5, 5, 5, 5, 5, 5, 5, _] },
+      { name: "Phosphor Plus",  ml: [_, _, _, _, _, _, 2.5, 2.5, 2.5, 2.5, _] },
+      ...HESI_BOOSTER
+    ],
+    hinweise: HESI_HINWEISE, quelle: T("offizielles Hesi-Zuchtschema Erde", "official Hesi soil grow schedule")
+  },
+  "hesi-coco": {
+    marke: "Hesi", titel: T("Hesi – Coco", "Hesi – Coco"), medium: T("Coco", "coco"),
+    wochen: WOCHEN_HESI, start: 3,
+    produkte: [
+      { name: "TNT Complex", ml: [2.5, 5, 5, _, _, _, _, _, _, _, _] },
+      { name: "Coco",        ml: [_, _, _, 5, 5, 5, 5, 5, 5, 5, _] },
+      HESI_PK, ...HESI_BOOSTER
+    ],
+    hinweise: HESI_HINWEISE, quelle: T("offizielles Hesi-Zuchtschema Coco", "official Hesi coco grow schedule")
+  },
+  "hesi-hydro": {
+    marke: "Hesi", titel: T("Hesi – Hydro", "Hesi – Hydro"), medium: T("Hydro", "hydro"),
+    wochen: WOCHEN_HESI, start: 3,
+    produkte: [
+      { name: "Hydro Wuchs", ml: [2.5, 5, 5, _, _, _, _, _, _, _, _] },
+      { name: "Hydro Blüte", ml: [_, _, _, 5, 5, 5, 5, 5, 5, 5, _] },
+      HESI_PK, ...HESI_BOOSTER
+    ],
+    hinweise: HESI_HINWEISE, quelle: T("offizielles Hesi-Zuchtschema Hydro", "official Hesi hydro grow schedule")
+  },
+
+  // ---------- Advanced Nutrients ----------
+  "advanced-ph-perfect": {
+    marke: "Advanced Nutrients", titel: T("Advanced Nutrients – pH Perfect Grow/Micro/Bloom", "Advanced Nutrients – pH Perfect Grow/Micro/Bloom"),
+    medium: T("alle Medien", "all media"), wochen: WOCHEN_AN, start: 4,
+    produkte: [
+      { name: "pH Perfect Grow",  ml: AN_BASIS },
+      { name: "pH Perfect Micro", ml: AN_BASIS },
+      { name: "pH Perfect Bloom", ml: AN_BASIS },
+      { name: "B-52",            ml: [2, 2, 2, 2, _, _, 2, 2, 2, 2, 2, _], optional: true },
+      { name: "Voodoo Juice",    ml: [2, 2, _, _, 2, 2, _, _, _, _, _, _], optional: true },
+      { name: "Bud Ignitor",     ml: [_, _, _, _, 2, 2, _, _, _, _, _, _], optional: true },
+      { name: "Big Bud",         ml: [_, _, _, _, _, 2, 2, 2, 2, _, _, _], optional: true },
+      { name: "Overdrive",       ml: [_, _, _, _, _, _, _, _, _, 2, 2, _], optional: true },
+      { name: "Bud Candy",       ml: [_, _, _, _, 2, 2, 2, 2, 2, 2, 2, _], optional: true },
+      { name: "Flawless Finish", ml: [_, _, _, _, _, _, _, _, _, _, _, 2], optional: true }
+    ],
+    hinweise: [
+      T("Woche 1 kann laut Advanced Nutrients für Stecklinge und Sämlinge wiederholt werden. Für eine längere Wachstumsphase Woche 4 wiederholen.",
+        "According to Advanced Nutrients, week 1 can be repeated for clones and seedlings. For a longer veg period, repeat week 4."),
+      T("Dauert die Blüte länger als 8 Wochen, Blütewoche 4 wiederholen. Bei verbrannten Blattspitzen den Grunddünger um 25 % reduzieren.",
+        "If flowering runs longer than 8 weeks, repeat bloom week 4. If you see tip burn, reduce base nutrients by 25%.")
+    ],
+    quelle: T("offizielles Advanced-Nutrients-Rezept „Top Shelf pH Perfect Grow, Micro, Bloom“ (Global)", "official Advanced Nutrients “Top Shelf pH Perfect Grow, Micro, Bloom” recipe (Global)")
   },
 
   // ---------- Plagron ----------
@@ -333,7 +420,7 @@ function vorlageBerechnen(key, o) {
     const x = wasserWert(p.ml[w]);
     if (x === null || x === undefined) continue;
     if (p.optional) { hatOptionale = true; if (!o.optional) continue; }
-    const einheit = p.einheit || "ml";
+    const einheit = typeof p.einheit === "object" ? p.einheit[o.lang] : (p.einheit || "ml");
     let menge;
     if (x === "spray") menge = spray;
     else if (typeof x === "object" && !Array.isArray(x) && "spray" in x) menge = `${spray} · ${fmt(x.spray)} ml/l`;
@@ -347,7 +434,7 @@ function vorlageBerechnen(key, o) {
   if (woche.typ === "spuelen") {
     html = `<p><strong>${en ? "Plain water only." : "Nur klares Wasser."}</strong> ` +
            (en ? `${v.marke} recommends no nutrients in this week` : `In dieser Woche gibt es laut ${v.marke} keinen Dünger mehr`) +
-           (zeilen.length ? (en ? ", optionally just:" : ", optional nur noch:") : ".") + "</p>" + zeilen.join("");
+           (zeilen.length ? (en ? ", only:" : ", nur noch:") : ".") + "</p>" + zeilen.join("");
   } else {
     html = zeilen.length ? zeilen.join("") :
       `<p class="ideal">${en ? "No nutrients in this week according to the manufacturer." : "Laut Hersteller in dieser Woche kein Dünger."}</p>`;
@@ -358,8 +445,10 @@ function vorlageBerechnen(key, o) {
     h.push(en ? "💧 Check the pH of your water when flushing too." : "💧 Den pH-Wert des Wassers auch beim Spülen prüfen.");
   } else {
     const ec = v.ec ? (Array.isArray(v.ec) ? v.ec[w] : v.ec[o.wasser][w]) : null;
-    h.push((ec ? `🎯 ${en ? "Target EC" : "Ziel-EC"}: <strong>${komma(ec)}</strong> · ` : "🎯 ") +
-           `${en ? "Target pH" : "Ziel-pH"}: <strong>${komma(v.ph)}</strong>`);
+    const ziele = [];
+    if (ec) ziele.push(`${en ? "Target EC" : "Ziel-EC"}: <strong>${komma(ec)}</strong>`);
+    if (v.ph) ziele.push(`${en ? "Target pH" : "Ziel-pH"}: <strong>${komma(v.ph)}</strong>`);
+    if (ziele.length) h.push("🎯 " + ziele.join(" · "));
     h.push(en ? "💉 Add each product to the water separately and stir. Adjust pH last."
               : "💉 Jedes Produkt einzeln ins Wasser geben und umrühren. pH erst ganz zum Schluss einstellen.");
   }

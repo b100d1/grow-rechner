@@ -5,7 +5,7 @@
 // offline wird die zuletzt gespeicherte Version angezeigt.
 // Wird nur registriert, wenn die Seite als App installiert ist (siehe ui.js).
 // ============================================================
-const CACHE = "grow-rechner-v2";
+const CACHE = "grow-rechner-v3";
 const DATEIEN = [
   "./", "index.html", "style.css", "teilen.js", "ui.js", "empfehlungen.js", "duenger-vorlagen.js",
   "vpd-rechner.html", "stromkosten-rechner.html", "duenger-rechner.html", "erntezeit-rechner.html",
