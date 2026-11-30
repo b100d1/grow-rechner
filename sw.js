@@ -11,7 +11,7 @@ const DATEIEN = [
   "vpd-rechner.html", "stromkosten-rechner.html", "duenger-rechner.html", "erntezeit-rechner.html",
   "licht-rechner.html", "zelt-rechner.html", "impressum.html", "datenschutz.html",
   "en/", "en/index.html", "en/vpd-calculator.html", "en/electricity-cost-calculator.html", "en/nutrient-calculator.html",
-  "en/harvest-calculator.html", "en/light-calculator.html", "en/grow-tent-calculator.html",
+  "en/harvest-calculator.html", "en/light-calculator.html", "en/grow-tent-calculator.html", "en/privacy.html",
   "favicon.svg", "favicon-32.png", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "manifest.webmanifest"
 ];
 
