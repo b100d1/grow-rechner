@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  GROW-RECHNER – Seite 7: Gieß-Rechner
+  ============================================================
+  Rechnet aus Topfgröße, Medium und Stadium eine Gießmenge (Faustregel: Anteil des Topfvolumens)
+  und mit der Wiege-Methode das Gewicht, bei dem wieder gegossen werden sollte.
+-->
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gieß-Rechner – wie viel Wasser braucht meine Pflanze? | Grow-Rechner</title>
+  <meta name="description" content="Kostenloser Gieß-Rechner für Growzelte: Wie viel Wasser pro Topf und Gießgang, wie oft gießen in Erde oder Coco – mit Wiege-Methode gegen Über- und Unterwässern.">
+  <!-- Vorschau beim Teilen (WhatsApp, Reddit, Discord, Facebook …) -->
+  <link rel="canonical" href="https://b100d1.github.io/grow-rechner/giess-rechner.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Grow-Rechner">
+  <meta property="og:title" content="Gieß-Rechner – wie viel Wasser braucht meine Pflanze? | Grow-Rechner">
+  <meta property="og:description" content="Kostenloser Gieß-Rechner für Growzelte: Wie viel Wasser pro Topf und Gießgang, wie oft gießen in Erde oder Coco – mit Wiege-Methode gegen Über- und Unterwässern.">
+  <meta property="og:url" content="https://b100d1.github.io/grow-rechner/giess-rechner.html">
+  <meta property="og:image" content="https://b100d1.github.io/grow-rechner/vorschau/giess-rechner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <!-- Icon im Browser-Tab und auf dem Handy-Startbildschirm -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2f9a4f">
+</head>
+
+<body>
+  <div class="sprache"></div>
+  <header>
+    <a class="logo" href="./">🌱 Grow-Rechner</a>
+    <h1>Gieß-Rechner</h1>
+    <p>Wie viel Wasser braucht dein Topf, und wann musst du wieder gießen? Für Erde und Coco, vom Keimling bis zur Blüte.</p>
+  </header>
+
+  <main>
+    <!-- ======== 1. EINGABEN ======== -->
+    <section class="card">
+      <h2>Deine Töpfe</h2>
+      <div class="eingaben">
+        <div>
+          <label for="topf">Topfgröße <small>(Liter)</small></label>
+          <input id="topf" type="number" value="11" min="1" max="60" step="1">
+        </div>
+        <div>
+          <label for="anzahl">Anzahl Töpfe</label>
+          <input id="anzahl" type="number" value="2" min="1" max="6" step="1">
+        </div>
+        <div>
+          <label for="medium">Medium</label>
+          <select id="medium">
+            <option value="erde">Erde</option>
+            <option value="coco">Coco</option>
+          </select>
+        </div>
+        <div>
+          <label for="stadium">Stadium</label>
+          <select id="stadium">
+            <option value="frisch">Frisch eingetopft</option>
+            <option value="wachstum" selected>Wachstum</option>
+            <option value="bluete">Blüte</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== 2. ERGEBNIS ======== -->
+    <section class="card ergebnis">
+      <div>Wasser pro Topf und Gießgang</div>
+      <div class="gross-wert" id="menge">–</div>
+      <p class="tipp" id="tipp"></p>
+      <div class="kennzahlen">
+        <div class="kennzahl"><b id="gesamt">–</b><small>alle Töpfe zusammen</small></div>
+        <div class="kennzahl"><b id="intervall">–</b><small>wie oft gießen</small></div>
+        <div class="kennzahl"><b id="drainage">–</b><small>Ablaufwasser</small></div>
+      </div>
+    </section>
+
+    <!-- ======== 3. WIEGE-METHODE ======== -->
+    <section class="card">
+      <h2>Wann wieder gießen? Die Wiege-Methode</h2>
+      <p class="ideal" style="margin-top:0">Am zuverlässigsten erkennst du den richtigen Zeitpunkt am Gewicht. Wiege einen Topf einmal direkt nach dem Gießen und einmal mit trockener Erde (z. B. vor dem ersten Gießen).</p>
+      <div class="eingaben">
+        <div>
+          <label for="nass">Gewicht nach dem Gießen <small>(kg)</small></label>
+          <input id="nass" type="number" min="0" step="0.1" placeholder="z. B. 9,5">
+        </div>
+        <div>
+          <label for="trocken">Gewicht mit trockener Erde <small>(kg)</small></label>
+          <input id="trocken" type="number" min="0" step="0.1" placeholder="z. B. 5,0">
+        </div>
+      </div>
+      <p class="tipp" id="wiegen" style="margin-left:0"></p>
+    </section>
+
+    <!-- ======== 4. ERKLÄRTEXT ======== -->
+    <section class="card">
+      <h2>Die häufigsten Gießfehler</h2>
+      <ul>
+        <li><strong>Zu oft gießen:</strong> Der Klassiker bei Anfängern. Wurzeln brauchen Sauerstoff. Ist die Erde ständig nass, ersticken sie, die Pflanze lässt die Blätter hängen und wächst nicht mehr.</li>
+        <li><strong>Großer Topf, kleine Pflanze:</strong> Frisch eingetopfte Keimlinge und Stecklinge können einen großen Topf noch nicht ausnutzen. Gieß dann nur einen Ring rund um den Stängel, nicht den ganzen Topf.</li>
+        <li><strong>Immer nur ein bisschen:</strong> Viele kleine Gießgänge machen nur die oberen Zentimeter nass, unten bleibt es trocken. Lieber seltener, dafür gründlich gießen.</li>
+        <li><strong>Algen oder Moos auf der Erde</strong> sind ein Zeichen dafür, dass die Oberfläche dauerhaft zu feucht ist.</li>
+      </ul>
+      <h2>Erde oder Coco?</h2>
+      <p><strong>Erde</strong> speichert viel Wasser: Hier gilt „gründlich gießen, dann abtrocknen lassen“. <strong>Coco</strong> ist luftiger und sollte nie ganz austrocknen. Dort wird öfter, meist täglich, mit Dünger gegossen, und es sollte jedes Mal etwas Wasser unten ablaufen, damit sich keine Salze anreichern.</p>
+      <p class="ideal">Alle Mengen sind Faustregeln. Die richtige Menge hängt auch von Pflanzengröße, Temperatur, Licht und Luftfeuchte ab. Beobachte deine Pflanzen und passe die Menge an.</p>
+    </section>
+
+    <!-- Produktempfehlungen: erscheinen automatisch, sobald in empfehlungen.js Links eingetragen sind -->
+    <section id="empfehlungen" data-seite="giessen"></section>
+
+    <!-- ======== HÄUFIGE FRAGEN ======== -->
+    <section class="card faq">
+      <h2>Häufige Fragen</h2>
+      <details><summary>Wie viel Wasser braucht eine Pflanze pro Tag?</summary><p>Das hängt stark von Pflanzengröße, Topf, Licht und Temperatur ab. Als Faustregel gibt man in Erde pro Gießgang etwa <strong>15–30 % des Topfvolumens</strong>, bei einem 11-Liter-Topf also rund 1,5–3 Liter, und gießt erst wieder, wenn der Topf deutlich leichter geworden ist.</p></details>
+      <details><summary>Woran erkenne ich, dass ich zu viel gieße?</summary><p>Typisch sind <strong>hängende, aber dicke und feste Blätter</strong>, langsames Wachstum, ständig nasse Erde und oft Algen oder Moos auf der Oberfläche. Bei zu wenig Wasser hängen die Blätter dagegen schlaff und dünn herab, und der Topf ist sehr leicht.</p></details>
+      <details><summary>Wann sollte ich umtopfen?</summary><p>Wenn der alte Topf gut durchwurzelt ist, z. B. wenn unten weiße Wurzeln aus den Löchern wachsen. Zu frühes Umtopfen in einen viel größeren Topf führt oft zu Staunässe, weil die Wurzeln die nasse Erde noch nicht ausnutzen können.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wie viel Wasser braucht eine Pflanze pro Tag?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Das hängt stark von Pflanzengröße, Topf, Licht und Temperatur ab. Als Faustregel gibt man in Erde pro Gießgang etwa 15–30 % des Topfvolumens, bei einem 11-Liter-Topf also rund 1,5–3 Liter, und gießt erst wieder, wenn der Topf deutlich leichter geworden ist."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Woran erkenne ich, dass ich zu viel gieße?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Typisch sind hängende, aber dicke und feste Blätter, langsames Wachstum, ständig nasse Erde und oft Algen oder Moos auf der Oberfläche. Bei zu wenig Wasser hängen die Blätter dagegen schlaff und dünn herab, und der Topf ist sehr leicht."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wann sollte ich umtopfen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wenn der alte Topf gut durchwurzelt ist, z. B. wenn unten weiße Wurzeln aus den Löchern wachsen. Zu frühes Umtopfen in einen viel größeren Topf führt oft zu Staunässe, weil die Wurzeln die nasse Erde noch nicht ausnutzen können."
+      }
+    }
+  ]
+}
+    </script>
+
+    <!-- ======== PASSENDE RECHNER (interne Verlinkung) ======== -->
+    <section class="card passende">
+      <h2>Passende Rechner</h2>
+      <div class="kacheln" style="margin-top:0">
+        <a class="kachel" href="duenger-rechner.html"><div class="symbol">🧪</div><h3>Dünger-Rechner</h3><p>Wie viel Dünger gehört ins Gießwasser? Für jede Marke und Woche.</p></a>
+        <a class="kachel" href="vpd-rechner.html"><div class="symbol">💧</div><h3>VPD-Rechner</h3><p>Temperatur und Luftfeuchte bestimmen, wie viel die Pflanze trinkt.</p></a>
+        <a class="kachel" href="ec-rechner.html"><div class="symbol">🧂</div><h3>Wasser- &amp; EC-Mischrechner</h3><p>Leitungs- und Osmosewasser richtig mischen.</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="./">← Alle Rechner</a><br><br>
+    Grow-Rechner – Informationen für den legalen Eigenanbau gemäß Konsumcannabisgesetz (KCanG), ab 18 Jahren.<br>
+    Alle Angaben ohne Gewähr.
+    <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a>
+  </footer>
+
+  <script>
+    // ============================================================
+    // JAVASCRIPT
+    // ============================================================
+    const zahl = (w, s = 1) => w.toLocaleString("de-DE", { minimumFractionDigits: s, maximumFractionDigits: s });
+    const lies = id => parseFloat(document.getElementById(id).value) || 0;
+
+    // Faustregeln: Anteil des Topfvolumens pro Gießgang
+    const ANTEIL = { frisch: [0.05, 0.10], wachstum: [0.15, 0.25], bluete: [0.20, 0.30] };
+    const INTERVALL = {
+      erde: { frisch: "alle 3–5 Tage", wachstum: "alle 2–4 Tage", bluete: "alle 1–3 Tage" },
+      coco: { frisch: "täglich wenig", wachstum: "täglich", bluete: "1–2× täglich" }
+    };
+    const TIPP = {
+      erde: {
+        frisch: "Die Wurzeln sind noch klein: Gieß nur einen Ring rund um den Stängel. Erst wieder gießen, wenn die oberen 2–3 cm trocken sind.",
+        wachstum: "Gründlich gießen, bis unten ein wenig herausläuft. Danach abtrocknen lassen, bis sich der Topf deutlich leichter anfühlt.",
+        bluete: "In der Blüte trinken die Pflanzen am meisten. Gründlich gießen und wieder gießen, sobald der Topf deutlich leichter ist."
+      },
+      coco: {
+        frisch: "Coco nie ganz austrocknen lassen, am Anfang aber nur kleine Mengen rund um den Stängel geben.",
+        wachstum: "Coco wird meist täglich mit Dünger gegossen. Gieß so viel, dass 10–20 % unten ablaufen.",
+        bluete: "In der Blüte oft 1–2× täglich gießen. Immer mit Dünger, und jedes Mal 10–20 % ablaufen lassen."
+      }
+    };
+    const liter = l => zahl(l, l < 1 ? 2 : 1);
+
+    function berechne() {
+      const topf = lies("topf"), anzahl = Math.max(1, lies("anzahl"));
+      const medium = document.getElementById("medium").value, stadium = document.getElementById("stadium").value;
+      const [a, b] = ANTEIL[stadium];
+      let min = topf * a, max = topf * b;
+      // Frisch eingetopft: Die kleinen Wurzeln richten sich nicht nach der Topfgröße → höchstens 0,2–0,5 l rund um den Stängel
+      if (stadium === "frisch") { min = Math.min(min, 0.2); max = Math.min(max, 0.5); }
+      document.getElementById("menge").innerHTML = `${liter(min)}–${liter(max)} <span>Liter</span>`;
+      document.getElementById("gesamt").textContent = `${liter(min * anzahl)}–${liter(max * anzahl)} l`;
+      document.getElementById("intervall").textContent = INTERVALL[medium][stadium];
+      document.getElementById("drainage").textContent = medium === "coco" ? "10–20 %" : (stadium === "frisch" ? "keins" : "wenig");
+      document.getElementById("tipp").textContent = TIPP[medium][stadium];
+
+      // Wiege-Methode: Erde → gießen, wenn etwa die Hälfte des Wassers verbraucht ist; Coco → nach etwa einem Drittel
+      const nass = lies("nass"), trocken = lies("trocken"), el = document.getElementById("wiegen");
+      if (nass > 0 && trocken > 0 && nass > trocken) {
+        const wasser = nass - trocken, verbraucht = medium === "coco" ? 0.3 : 0.5;
+        const signal = nass - wasser * verbraucht;
+        el.innerHTML = `💧 Dein Topf hält etwa <strong>${zahl(wasser)} kg Wasser</strong>. Gieß wieder, wenn er nur noch ca. <strong>${zahl(signal)} kg</strong> wiegt` +
+          (medium === "coco" ? " (Coco: etwa ein Drittel verbraucht, nie ganz austrocknen lassen)." : " (etwa die Hälfte des Wassers verbraucht).");
+      } else if (nass > 0 && trocken > 0) {
+        el.textContent = "⚠️ Das Gewicht nach dem Gießen muss größer sein als das Trockengewicht.";
+      } else {
+        el.textContent = "Trag beide Gewichte ein, dann siehst du, bei welchem Gewicht du wieder gießen solltest.";
+      }
+    }
+    for (const id of ["topf", "anzahl", "medium", "stadium", "nass", "trocken"])
+      document.getElementById(id).addEventListener("input", berechne);
+    berechne();
+  </script>
+  <script src="teilen.js"></script>
+  <script src="empfehlungen.js"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "240a3daad4684410aa400a1933fb9034"}'></script>
+  <script src="ui.js"></script>
+</body>
+</html>

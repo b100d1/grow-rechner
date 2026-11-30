@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  GROW-RECHNER – Seite 9: Grow-Kosten-Rechner
+  ============================================================
+  Summiert laufende Kosten pro Grow und rechnet einmalige Anschaffungen anteilig
+  auf die Anzahl der Grows um, die die Ausrüstung hält.
+-->
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grow-Kosten-Rechner – was kostet ein Grow zu Hause? | Grow-Rechner</title>
+  <meta name="description" content="Kostenloser Grow-Kosten-Rechner: Berechne die Gesamtkosten deines Homegrows mit Strom, Erde, Dünger, Samen und Ausrüstung – pro Grow und pro Gramm.">
+  <!-- Vorschau beim Teilen (WhatsApp, Reddit, Discord, Facebook …) -->
+  <link rel="canonical" href="https://b100d1.github.io/grow-rechner/kosten-rechner.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Grow-Rechner">
+  <meta property="og:title" content="Grow-Kosten-Rechner – was kostet ein Grow zu Hause? | Grow-Rechner">
+  <meta property="og:description" content="Kostenloser Grow-Kosten-Rechner: Berechne die Gesamtkosten deines Homegrows mit Strom, Erde, Dünger, Samen und Ausrüstung – pro Grow und pro Gramm.">
+  <meta property="og:url" content="https://b100d1.github.io/grow-rechner/kosten-rechner.html">
+  <meta property="og:image" content="https://b100d1.github.io/grow-rechner/vorschau/kosten-rechner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <!-- Icon im Browser-Tab und auf dem Handy-Startbildschirm -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2f9a4f">
+</head>
+
+<body>
+  <div class="sprache"></div>
+  <header>
+    <a class="logo" href="./">🌱 Grow-Rechner</a>
+    <h1>Grow-Kosten-Rechner</h1>
+    <p>Was kostet dich ein kompletter Grow? Strom, Erde, Dünger, Samen und Ausrüstung, pro Grow und pro Gramm.</p>
+  </header>
+
+  <main>
+    <!-- ======== 1. KOSTEN ======== -->
+    <section class="card">
+      <h2>Deine Kosten</h2>
+      <p class="ideal" style="margin-top:0">Die Beträge sind Beispielwerte, trag einfach deine eigenen ein. Was dich der Strom kostet, rechnet dir der <a href="stromkosten-rechner.html">Stromkosten-Rechner</a> aus.</p>
+      <div id="postenListe"></div>
+      <p style="margin-bottom:0"><button id="postenHinzufuegen">+ Posten hinzufügen</button></p>
+    </section>
+
+    <section class="card">
+      <h2>Ausrüstung &amp; Ertrag</h2>
+      <div class="eingaben">
+        <div>
+          <label for="grows">Ausrüstung hält für <small>(Grows)</small></label>
+          <input id="grows" type="number" value="10" min="1" max="30" step="1">
+        </div>
+        <div>
+          <label for="ertrag">Ertrag pro Grow <small>(Gramm, getrocknet)</small></label>
+          <input id="ertrag" type="number" value="100" min="0" max="1000" step="5">
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== 2. ERGEBNIS ======== -->
+    <section class="card ergebnis">
+      <div>Kosten pro Grow</div>
+      <div class="gross-wert" id="proGrow">–</div>
+      <div class="ideal" id="proGrowInfo"></div>
+      <div class="kennzahlen">
+        <div class="kennzahl"><b id="proGramm">–</b><small>pro Gramm</small></div>
+        <div class="kennzahl"><b id="ersterGrow">–</b><small>erster Grow inkl. Ausrüstung</small></div>
+        <div class="kennzahl"><b id="ausruestung">–</b><small>Ausrüstung gesamt</small></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Wofür geht das Geld drauf?</h2>
+      <div id="aufteilung"></div>
+      <p class="ideal">Ausrüstung ist anteilig pro Grow eingerechnet.</p>
+    </section>
+
+    <!-- ======== 3. ERKLÄRTEXT ======== -->
+    <section class="card">
+      <h2>Laufende Kosten und Anschaffungen</h2>
+      <p>Der erste Grow ist immer der teuerste, weil Zelt, Lampe und Lüftung angeschafft werden. Diese Ausrüstung hält aber viele Durchgänge. Deshalb rechnet der Rechner sie <strong>anteilig</strong> auf die Anzahl der Grows um, die sie voraussichtlich hält. Laufende Kosten wie Strom, Erde, Dünger und Samen fallen dagegen bei jedem Grow neu an.</p>
+      <h2>So sparst du am meisten</h2>
+      <ul>
+        <li><strong>Strom</strong> ist meist der größte laufende Posten. Eine effiziente, dimmbare LED und ein geregelter Lüfter sparen hier am meisten.</li>
+        <li><strong>Dünger nach Schema dosieren</strong> statt nach Gefühl. Zu viel Dünger kostet Geld und schadet der Pflanze.</li>
+        <li><strong>Erde</strong> lässt sich mit Aufbereitung oft mehrfach verwenden.</li>
+      </ul>
+    </section>
+
+    <!-- Produktempfehlungen: erscheinen automatisch, sobald in empfehlungen.js Links eingetragen sind -->
+    <section id="empfehlungen" data-seite="kosten"></section>
+
+    <!-- ======== HÄUFIGE FRAGEN ======== -->
+    <section class="card faq">
+      <h2>Häufige Fragen</h2>
+      <details><summary>Was kostet ein Grow zu Hause?</summary><p>Mit den Beispielwerten hier kostet ein Grow rund <strong>200 € laufend</strong> plus etwa 45 € Anteil für die Ausrüstung, zusammen also rund 245 €. Der erste Grow ist mit Zelt, Lampe und Lüftung deutlich teurer, ab dem zweiten zahlst du fast nur noch Strom, Erde, Dünger und Samen.</p></details>
+      <details><summary>Was ist der größte Kostenfaktor?</summary><p>Meist der <strong>Strom</strong>, vor allem die Lampe. Wie viel es bei dir genau ist, rechnet der Stromkosten-Rechner aus deiner Wattzahl, den Lichtstunden und deinem Strompreis aus.</p></details>
+      <details><summary>Wie lange hält die Ausrüstung?</summary><p>Ein gutes Zelt, eine LED-Lampe und ein Lüfter halten bei normaler Nutzung oft viele Jahre. Aktivkohlefilter müssen je nach Nutzung nach etwa 1–2 Jahren ersetzt werden. Trag oben ein, mit wie vielen Grows du rechnest.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Was kostet ein Grow zu Hause?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mit den Beispielwerten hier kostet ein Grow rund 245 € laufend plus einen Anteil für die Ausrüstung. Der erste Grow ist mit Zelt, Lampe und Lüftung deutlich teurer, ab dem zweiten zahlst du fast nur noch Strom, Erde, Dünger und Samen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was ist der größte Kostenfaktor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Meist der Strom, vor allem die Lampe. Wie viel es bei dir genau ist, rechnet der Stromkosten-Rechner aus deiner Wattzahl, den Lichtstunden und deinem Strompreis aus."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie lange hält die Ausrüstung?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ein gutes Zelt, eine LED-Lampe und ein Lüfter halten bei normaler Nutzung oft viele Jahre. Aktivkohlefilter müssen je nach Nutzung nach etwa 1–2 Jahren ersetzt werden. Trag oben ein, mit wie vielen Grows du rechnest."
+      }
+    }
+  ]
+}
+    </script>
+
+    <!-- ======== PASSENDE RECHNER (interne Verlinkung) ======== -->
+    <section class="card passende">
+      <h2>Passende Rechner</h2>
+      <div class="kacheln" style="margin-top:0">
+        <a class="kachel" href="stromkosten-rechner.html"><div class="symbol">⚡</div><h3>Stromkosten-Rechner</h3><p>Was kostet dich der Strom für Lampe und Lüftung?</p></a>
+        <a class="kachel" href="licht-rechner.html"><div class="symbol">💡</div><h3>Licht-Rechner</h3><p>Welche Lampe brauchst du wirklich? Spart Strom und Anschaffungskosten.</p></a>
+        <a class="kachel" href="erntezeit-rechner.html"><div class="symbol">📅</div><h3>Erntezeit-Rechner</h3><p>Wie lange dauert dein Grow insgesamt?</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="./">← Alle Rechner</a><br><br>
+    Grow-Rechner – Informationen für den legalen Eigenanbau gemäß Konsumcannabisgesetz (KCanG), ab 18 Jahren.<br>
+    Alle Angaben ohne Gewähr.
+    <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a>
+  </footer>
+
+  <script>
+    // ============================================================
+    // JAVASCRIPT
+    // ============================================================
+    const zahl = (w, s = 1) => w.toLocaleString("de-DE", { minimumFractionDigits: s, maximumFractionDigits: s });
+    const lies = id => parseFloat(document.getElementById(id).value) || 0;
+
+    // Posten: art "grow" = fällt bei jedem Grow an, "ausruestung" = einmalige Anschaffung
+    const posten = [
+      { name: "Samen / Stecklinge",        euro: 24,  art: "grow" },
+      { name: "Erde / Substrat",            euro: 15,  art: "grow" },
+      { name: "Dünger",                     euro: 25,  art: "grow" },
+      { name: "Strom",                      euro: 135, art: "grow" },
+      { name: "Growzelt",                   euro: 80,  art: "ausruestung" },
+      { name: "LED-Lampe",                  euro: 200, art: "ausruestung" },
+      { name: "Abluft & Aktivkohlefilter",  euro: 120, art: "ausruestung" },
+      { name: "Messgeräte & Kleinteile",    euro: 50,  art: "ausruestung" }
+    ];
+    const sicher = t => String(t).replace(/[&<>"']/g, z => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[z]));
+    const euro = w => zahl(w, 2) + " €";
+
+    function zeichnePosten() {
+      document.getElementById("postenListe").innerHTML = posten.map((p, i) => `
+        <div class="geraet" data-index="${i}">
+          <div class="name"><label>Posten</label><input data-feld="name" value="${sicher(p.name)}"></div>
+          <div><label>Euro</label><input data-feld="euro" type="number" min="0" step="1" value="${p.euro}"></div>
+          <div><label>Art</label>
+            <select data-feld="art">
+              <option value="grow" ${p.art === "grow" ? "selected" : ""}>pro Grow</option>
+              <option value="ausruestung" ${p.art === "ausruestung" ? "selected" : ""}>Anschaffung</option>
+            </select></div>
+          <button class="entfernen" title="Posten entfernen" aria-label="Posten entfernen">✕</button>
+        </div>`).join("");
+    }
+
+    function berechne() {
+      const grows = Math.max(1, lies("grows")), ertrag = lies("ertrag");
+      const anteil = p => p.art === "ausruestung" ? (p.euro || 0) / grows : (p.euro || 0);
+      const laufend = posten.filter(p => p.art === "grow").reduce((s, p) => s + (p.euro || 0), 0);
+      const ausr = posten.filter(p => p.art === "ausruestung").reduce((s, p) => s + (p.euro || 0), 0);
+      const proGrow = laufend + ausr / grows;
+      document.getElementById("proGrow").textContent = euro(proGrow);
+      document.getElementById("proGrowInfo").textContent = `davon ${euro(laufend)} laufende Kosten + ${euro(ausr / grows)} Ausrüstungsanteil`;
+      document.getElementById("proGramm").textContent = ertrag > 0 ? euro(proGrow / ertrag) : "–";
+      document.getElementById("ersterGrow").textContent = euro(laufend + ausr);
+      document.getElementById("ausruestung").textContent = euro(ausr);
+      const max = Math.max(...posten.map(anteil), 0.0001);
+      document.getElementById("aufteilung").innerHTML = posten.map(p => `
+        <div class="balken-zeile">
+          <div class="balken-kopf"><span>${sicher(p.name || "Posten")}${p.art === "ausruestung" ? " <small class=\"ideal\">(anteilig)</small>" : ""}</span><span><b>${euro(anteil(p))}</b></span></div>
+          <div class="balken"><div style="width:${anteil(p) / max * 100}%"></div></div>
+        </div>`).join("");
+    }
+
+    const liste = document.getElementById("postenListe");
+    liste.addEventListener("input", e => {
+      const z = e.target.closest(".geraet"); if (!z) return;
+      const f = e.target.dataset.feld;
+      posten[z.dataset.index][f] = f === "euro" ? (parseFloat(e.target.value) || 0) : e.target.value;
+      berechne();
+    });
+    liste.addEventListener("click", e => {
+      if (!e.target.classList.contains("entfernen")) return;
+      posten.splice(e.target.closest(".geraet").dataset.index, 1); zeichnePosten(); berechne();
+    });
+    document.getElementById("postenHinzufuegen").addEventListener("click", () => {
+      posten.push({ name: "Neuer Posten", euro: 0, art: "grow" }); zeichnePosten(); berechne();
+      liste.querySelector(".geraet:last-child input").select();
+    });
+    for (const id of ["grows", "ertrag"]) document.getElementById(id).addEventListener("input", berechne);
+    zeichnePosten(); berechne();
+  </script>
+  <script src="teilen.js"></script>
+  <script src="empfehlungen.js"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "240a3daad4684410aa400a1933fb9034"}'></script>
+  <script src="ui.js"></script>
+</body>
+</html>

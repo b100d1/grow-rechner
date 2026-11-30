@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  GROW-RECHNER – Seite 8: Wasser- & EC-Mischrechner
+  ============================================================
+  Mischt Leitungs- und Osmosewasser linear auf einen Ziel-EC:
+  Anteil Leitung = (Ziel − EC Osmose) ÷ (EC Leitung − EC Osmose)
+-->
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EC-Rechner: Leitungs- und Osmosewasser mischen – EC &amp; ppm | Grow-Rechner</title>
+  <meta name="description" content="Kostenloser EC-Mischrechner für den Eigenanbau: Wie viel Leitungs- und Osmosewasser für deinen Ziel-EC? Mit ppm-Umrechnung (500/700) und Dünger-Anteil.">
+  <!-- Vorschau beim Teilen (WhatsApp, Reddit, Discord, Facebook …) -->
+  <link rel="canonical" href="https://b100d1.github.io/grow-rechner/ec-rechner.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Grow-Rechner">
+  <meta property="og:title" content="EC-Rechner: Leitungs- und Osmosewasser mischen – EC &amp; ppm | Grow-Rechner">
+  <meta property="og:description" content="Kostenloser EC-Mischrechner für den Eigenanbau: Wie viel Leitungs- und Osmosewasser für deinen Ziel-EC? Mit ppm-Umrechnung (500/700) und Dünger-Anteil.">
+  <meta property="og:url" content="https://b100d1.github.io/grow-rechner/ec-rechner.html">
+  <meta property="og:image" content="https://b100d1.github.io/grow-rechner/vorschau/ec-rechner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <!-- Icon im Browser-Tab und auf dem Handy-Startbildschirm -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2f9a4f">
+</head>
+
+<body>
+  <div class="sprache"></div>
+  <header>
+    <a class="logo" href="./">🌱 Grow-Rechner</a>
+    <h1>Wasser- &amp; EC-Mischrechner</h1>
+    <p>Wie viel Leitungs- und Osmosewasser brauchst du für den richtigen EC-Wert? Mit ppm-Umrechnung und Dünger-Anteil.</p>
+  </header>
+
+  <main>
+    <!-- ======== 1. EINGABEN ======== -->
+    <section class="card">
+      <h2>Dein Wasser</h2>
+      <div class="eingaben">
+        <div>
+          <label for="leitung">EC Leitungswasser <small>(mS/cm)</small></label>
+          <input id="leitung" type="number" value="0.6" min="0" max="2" step="0.05">
+        </div>
+        <div>
+          <label for="osmose">EC Osmose-/Regenwasser <small>(mS/cm)</small></label>
+          <input id="osmose" type="number" value="0" min="0" max="0.5" step="0.01">
+        </div>
+        <div>
+          <label for="ziel">Gewünschter EC des Mischwassers</label>
+          <input id="ziel" type="number" value="0.4" min="0" max="2" step="0.05">
+        </div>
+        <div>
+          <label for="liter">Menge <small>(Liter)</small></label>
+          <input id="liter" type="number" value="10" min="1" max="100" step="1">
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== 2. ERGEBNIS ======== -->
+    <section class="card ergebnis">
+      <div>So mischst du</div>
+      <div class="gross-wert" id="mischung" style="font-size:2.2rem">–</div>
+      <p class="tipp" id="tipp"></p>
+      <div class="kennzahlen">
+        <div class="kennzahl"><b id="mixEc">–</b><small>EC Mischwasser</small></div>
+        <div class="kennzahl"><b id="ppm500">–</b><small>ppm (Skala 500)</small></div>
+        <div class="kennzahl"><b id="ppm700">–</b><small>ppm (Skala 700)</small></div>
+      </div>
+    </section>
+
+    <!-- ======== 3. DÜNGER-ANTEIL ======== -->
+    <section class="card">
+      <h2>Wie viel Dünger darf noch rein?</h2>
+      <div class="eingaben">
+        <div>
+          <label for="zielLoesung">Ziel-EC der fertigen Nährlösung <small>(mS/cm)</small></label>
+          <input id="zielLoesung" type="number" value="1.6" min="0" max="3.5" step="0.1">
+        </div>
+      </div>
+      <p class="tipp" id="duengerTipp" style="margin-left:0"></p>
+    </section>
+
+    <!-- ======== 4. ERKLÄRTEXT ======== -->
+    <section class="card">
+      <h2>Warum Wasser mischen?</h2>
+      <p>Leitungswasser enthält bereits gelöste Mineralien, vor allem Kalzium und Magnesium. Das zeigt der <strong>EC-Wert</strong> (elektrische Leitfähigkeit). Ist dein Leitungswasser sehr hart, bleibt weniger „Platz“ für Dünger, bevor die Nährlösung zu stark wird. Mit Osmose- oder Regenwasser (EC nahe 0) kannst du den Ausgangswert senken.</p>
+      <p>Viele Hersteller rechnen in ihren Düngetabellen mit Leitungswasser von etwa <strong>EC 0,4</strong>, z. B. CANNA und Plagron. Deshalb ist 0,4 hier voreingestellt.</p>
+      <h2>Reines Osmosewasser? Nicht ohne CalMag</h2>
+      <p>Reinem Osmosewasser fehlen Kalzium und Magnesium. Wer nur Osmosewasser verwendet, sollte ein <strong>CalMag-Präparat</strong> zugeben, sonst drohen Mangelerscheinungen. Mischwasser mit etwas Leitungswasser ist für viele Grower der einfachere Weg.</p>
+      <h2>EC, ppm 500 und ppm 700</h2>
+      <p>Messgeräte zeigen die Leitfähigkeit oft auch als <strong>ppm</strong> an, allerdings mit unterschiedlichen Umrechnungsfaktoren: Manche rechnen EC × 500, andere EC × 700. Schau in der Anleitung deines Messgeräts nach, welche Skala es verwendet, sonst vergleichst du Äpfel mit Birnen.</p>
+    </section>
+
+    <!-- Produktempfehlungen: erscheinen automatisch, sobald in empfehlungen.js Links eingetragen sind -->
+    <section id="empfehlungen" data-seite="ec"></section>
+
+    <!-- ======== HÄUFIGE FRAGEN ======== -->
+    <section class="card faq">
+      <h2>Häufige Fragen</h2>
+      <details><summary>Welchen EC sollte mein Gießwasser haben?</summary><p>Viele Düngetabellen, z. B. von CANNA und Plagron, gehen von Leitungswasser mit etwa <strong>EC 0,4</strong> aus. Liegt dein Wasser deutlich darüber, kannst du es mit Osmose- oder Regenwasser verdünnen.</p></details>
+      <details><summary>Wie finde ich den EC meines Leitungswassers heraus?</summary><p>Am einfachsten mit einem <strong>EC-Messgerät</strong>. Alternativ veröffentlicht dein Wasserversorger eine Trinkwasseranalyse. Dort steht die Leitfähigkeit meist in µS/cm: 600 µS/cm entsprechen EC 0,6 mS/cm.</p></details>
+      <details><summary>Kann ich nur Osmosewasser verwenden?</summary><p>Ja, aber reinem Osmosewasser fehlen Kalzium und Magnesium. Dann solltest du ein <strong>CalMag-Präparat</strong> zugeben. Viele Hersteller geben dafür eigene Dosierungen an, z. B. BioBizz und DutchPro.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Welchen EC sollte mein Gießwasser haben?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Viele Düngetabellen, z. B. von CANNA und Plagron, gehen von Leitungswasser mit etwa EC 0,4 aus. Liegt dein Wasser deutlich darüber, kannst du es mit Osmose- oder Regenwasser verdünnen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie finde ich den EC meines Leitungswassers heraus?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Am einfachsten mit einem EC-Messgerät. Alternativ veröffentlicht dein Wasserversorger eine Trinkwasseranalyse. Dort steht die Leitfähigkeit meist in µS/cm: 600 µS/cm entsprechen EC 0,6 mS/cm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich nur Osmosewasser verwenden?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, aber reinem Osmosewasser fehlen Kalzium und Magnesium. Dann solltest du ein CalMag-Präparat zugeben. Viele Hersteller geben dafür eigene Dosierungen an, z. B. BioBizz und DutchPro."
+      }
+    }
+  ]
+}
+    </script>
+
+    <!-- ======== PASSENDE RECHNER (interne Verlinkung) ======== -->
+    <section class="card passende">
+      <h2>Passende Rechner</h2>
+      <div class="kacheln" style="margin-top:0">
+        <a class="kachel" href="duenger-rechner.html"><div class="symbol">🧪</div><h3>Dünger-Rechner</h3><p>Die passende Düngermenge für deine Marke und Woche.</p></a>
+        <a class="kachel" href="giess-rechner.html"><div class="symbol">🚿</div><h3>Gieß-Rechner</h3><p>Wie viel Wasser braucht dein Topf pro Gießgang?</p></a>
+        <a class="kachel" href="vpd-rechner.html"><div class="symbol">💧</div><h3>VPD-Rechner</h3><p>Passen Temperatur und Luftfeuchte zusammen?</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="./">← Alle Rechner</a><br><br>
+    Grow-Rechner – Informationen für den legalen Eigenanbau gemäß Konsumcannabisgesetz (KCanG), ab 18 Jahren.<br>
+    Alle Angaben ohne Gewähr.
+    <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a>
+  </footer>
+
+  <script>
+    // ============================================================
+    // JAVASCRIPT
+    // ============================================================
+    const zahl = (w, s = 1) => w.toLocaleString("de-DE", { minimumFractionDigits: s, maximumFractionDigits: s });
+    const lies = id => parseFloat(document.getElementById(id).value) || 0;
+
+    const ec = w => zahl(w, 2);
+    function berechne() {
+      const tap = lies("leitung"), ro = lies("osmose"), ziel = lies("ziel"), liter = lies("liter");
+      const tipp = document.getElementById("tipp"), out = document.getElementById("mischung");
+      let anteil;   // Anteil Leitungswasser (0–1)
+      if (tap <= ro) { anteil = 1; tipp.textContent = "Dein Leitungswasser ist nicht härter als das Osmosewasser – mischen bringt hier nichts."; }
+      else if (ziel >= tap) { anteil = 1; tipp.textContent = `Dein Leitungswasser hat bereits EC ${ec(tap)} und liegt damit unter deinem Ziel. Nimm einfach nur Leitungswasser.`; }
+      else if (ziel <= ro) { anteil = 0; tipp.textContent = "Dein Ziel liegt beim Osmosewasser selbst. Denk an CalMag, wenn du nur Osmosewasser verwendest."; }
+      else { anteil = (ziel - ro) / (tap - ro); tipp.textContent = "Erst beide Wassersorten mischen, dann den Dünger einrühren und zum Schluss den pH-Wert einstellen."; }
+      const lt = liter * anteil, lo = liter - lt, mix = ro + (tap - ro) * anteil;
+      out.innerHTML = `${zahl(lt)} l <span>Leitungswasser</span><br>+ ${zahl(lo)} l <span>Osmosewasser</span>`;
+      document.getElementById("mixEc").textContent = ec(mix);
+      document.getElementById("ppm500").textContent = Math.round(mix * 500) + " ppm";
+      document.getElementById("ppm700").textContent = Math.round(mix * 700) + " ppm";
+
+      const zl = lies("zielLoesung"), d = document.getElementById("duengerTipp");
+      d.innerHTML = zl > mix
+        ? `🧪 Dein Mischwasser hat EC ${ec(mix)}. Gib so lange Dünger dazu, bis dein Messgerät <strong>EC ${ec(zl)}</strong> anzeigt. Der Dünger macht also etwa <strong>EC ${ec(zl - mix)}</strong> aus.`
+        : `⚠️ Dein Mischwasser liegt mit EC ${ec(mix)} schon auf oder über dem Ziel von ${ec(zl)}. Senke den Anteil Leitungswasser.`;
+    }
+    for (const id of ["leitung", "osmose", "ziel", "liter", "zielLoesung"])
+      document.getElementById(id).addEventListener("input", berechne);
+    berechne();
+  </script>
+  <script src="teilen.js"></script>
+  <script src="empfehlungen.js"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "240a3daad4684410aa400a1933fb9034"}'></script>
+  <script src="ui.js"></script>
+</body>
+</html>

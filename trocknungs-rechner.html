@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  GROW-RECHNER – Seite 10: Trocknungs-Rechner
+  ============================================================
+  Faustregeln: Trockengewicht ≈ 20–25 % des Nassgewichts; Trocknungsklima ca. 15–21 °C und 55–65 % rLF.
+-->
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trocknungs-Rechner – Trockengewicht, Klima &amp; Fermentieren | Grow-Rechner</title>
+  <meta name="description" content="Kostenloser Trocknungs-Rechner für deine Ernte: Erwartetes Trockengewicht, Trocknungsfortschritt, idealer Klima-Check (Temperatur und Luftfeuchte) und Tipps zum Fermentieren.">
+  <!-- Vorschau beim Teilen (WhatsApp, Reddit, Discord, Facebook …) -->
+  <link rel="canonical" href="https://b100d1.github.io/grow-rechner/trocknungs-rechner.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Grow-Rechner">
+  <meta property="og:title" content="Trocknungs-Rechner – Trockengewicht, Klima &amp; Fermentieren | Grow-Rechner">
+  <meta property="og:description" content="Kostenloser Trocknungs-Rechner für deine Ernte: Erwartetes Trockengewicht, Trocknungsfortschritt, idealer Klima-Check (Temperatur und Luftfeuchte) und Tipps zum Fermentieren.">
+  <meta property="og:url" content="https://b100d1.github.io/grow-rechner/trocknungs-rechner.html">
+  <meta property="og:image" content="https://b100d1.github.io/grow-rechner/vorschau/trocknungs-rechner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <!-- Icon im Browser-Tab und auf dem Handy-Startbildschirm -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2f9a4f">
+</head>
+
+<body>
+  <div class="sprache"></div>
+  <header>
+    <a class="logo" href="./">🌱 Grow-Rechner</a>
+    <h1>Trocknungs-Rechner</h1>
+    <p>Wie viel bleibt nach dem Trocknen übrig, passt das Klima, und wann ist die Ernte bereit fürs Glas?</p>
+  </header>
+
+  <main>
+    <!-- ======== 1. EINGABEN ======== -->
+    <section class="card">
+      <h2>Deine Ernte</h2>
+      <div class="eingaben">
+        <div>
+          <label for="nass">Nassgewicht nach dem Trimmen <small>(Gramm)</small></label>
+          <input id="nass" type="number" value="400" min="0" step="10">
+        </div>
+        <div>
+          <label for="aktuell">Gewicht heute <small>(Gramm, optional)</small></label>
+          <input id="aktuell" type="number" min="0" step="1" placeholder="z. B. 180">
+        </div>
+      </div>
+      <h2 style="margin-top:1.4rem">Klima im Trockenraum</h2>
+      <div class="eingaben">
+        <div>
+          <label for="temp">Temperatur <small>(°C)</small></label>
+          <input id="temp" type="number" value="19" min="10" max="30" step="0.5">
+        </div>
+        <div>
+          <label for="rh">Luftfeuchtigkeit <small>(%)</small></label>
+          <input id="rh" type="number" value="60" min="30" max="90" step="1">
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== 2. ERGEBNIS ======== -->
+    <section class="card ergebnis">
+      <div>Erwartetes Trockengewicht</div>
+      <div class="gross-wert" id="trocken">–</div>
+      <div class="status" id="status">–</div>
+      <p class="tipp" id="tipp"></p>
+      <div class="kennzahlen">
+        <div class="kennzahl"><b id="verlust">–</b><small>Wasser bisher verdunstet</small></div>
+        <div class="kennzahl"><b>7–14 Tage</b><small>übliche Trocknungsdauer</small></div>
+        <div class="kennzahl"><b>2–4 Wochen</b><small>Fermentieren im Glas</small></div>
+      </div>
+      <div class="balken" style="height:14px;margin:1.2rem 0 .4rem"><div id="fortschritt" style="width:0"></div></div>
+      <div class="ideal" id="fortschrittText" style="margin-top:0"></div>
+    </section>
+
+    <!-- ======== 3. ERKLÄRTEXT ======== -->
+    <section class="card">
+      <h2>So trocknest du richtig</h2>
+      <ol>
+        <li><strong>Dunkel, kühl und luftig:</strong> Als Richtwert gelten etwa <strong>15–21 °C</strong> und <strong>55–65 % Luftfeuchte</strong>. Ein Ventilator sollte die Luft leicht bewegen, aber nicht direkt auf die Blüten blasen.</li>
+        <li><strong>Langsam ist besser:</strong> Trocknet die Ernte zu schnell, leiden Geschmack und Aroma. Zu langsam und zu feucht steigt das Schimmelrisiko.</li>
+        <li><strong>Der Stängel-Test:</strong> Wenn dünne Stängel beim Biegen knacken statt sich nur zu biegen, ist die Ernte bereit zum Fermentieren.</li>
+      </ol>
+      <h2>Fermentieren („Curing“)</h2>
+      <p>Nach dem Trocknen kommen die Blüten locker in <strong>luftdichte Gläser</strong> (etwa zu drei Vierteln gefüllt). Ein kleines Hygrometer im Glas sollte etwa <strong>58–65 %</strong> zeigen. In der ersten Woche die Gläser täglich kurz öffnen, damit Feuchtigkeit entweichen kann, danach seltener. Steigt die Luftfeuchte im Glas über 70 %, die Blüten noch einmal kurz an der Luft nachtrocknen.</p>
+      <p class="ideal">Wie viel Gewicht beim Trocknen verloren geht, schwankt je nach Sorte und wie gründlich getrimmt wurde. Die Werte hier sind Faustregeln.</p>
+    </section>
+
+    <!-- Produktempfehlungen: erscheinen automatisch, sobald in empfehlungen.js Links eingetragen sind -->
+    <section id="empfehlungen" data-seite="trocknung"></section>
+
+    <!-- ======== HÄUFIGE FRAGEN ======== -->
+    <section class="card faq">
+      <h2>Häufige Fragen</h2>
+      <details><summary>Wie viel Gewicht verliert die Ernte beim Trocknen?</summary><p>Als Faustregel etwa <strong>75–80 %</strong>, weil frische Blüten größtenteils aus Wasser bestehen. Aus 400 g Nassgewicht werden also ungefähr 80–100 g getrocknet.</p></details>
+      <details><summary>Wie lange dauert das Trocknen?</summary><p>Meist <strong>7–14 Tage</strong>, je nach Klima, Blütengröße und ob ganze Zweige oder einzelne Blüten getrocknet werden. Danach folgt das Fermentieren im Glas für mindestens 2–4 Wochen.</p></details>
+      <details><summary>Welches Klima ist zum Trocknen ideal?</summary><p>Als Richtwert gelten etwa <strong>15–21 °C</strong> und <strong>55–65 % Luftfeuchte</strong>, dunkel und mit leichter Luftbewegung. Zu feucht fördert Schimmel, zu trocken und warm kostet Aroma.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wie viel Gewicht verliert die Ernte beim Trocknen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Als Faustregel etwa 75–80 %, weil frische Blüten größtenteils aus Wasser bestehen. Aus 400 g Nassgewicht werden also ungefähr 80–100 g getrocknet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie lange dauert das Trocknen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Meist 7–14 Tage, je nach Klima, Blütengröße und ob ganze Zweige oder einzelne Blüten getrocknet werden. Danach folgt das Fermentieren im Glas für mindestens 2–4 Wochen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welches Klima ist zum Trocknen ideal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Als Richtwert gelten etwa 15–21 °C und 55–65 % Luftfeuchte, dunkel und mit leichter Luftbewegung. Zu feucht fördert Schimmel, zu trocken und warm kostet Aroma."
+      }
+    }
+  ]
+}
+    </script>
+
+    <!-- ======== PASSENDE RECHNER (interne Verlinkung) ======== -->
+    <section class="card passende">
+      <h2>Passende Rechner</h2>
+      <div class="kacheln" style="margin-top:0">
+        <a class="kachel" href="erntezeit-rechner.html"><div class="symbol">📅</div><h3>Erntezeit-Rechner</h3><p>Wann ist deine Ernte reif? Trichome und Zeitplan.</p></a>
+        <a class="kachel" href="vpd-rechner.html"><div class="symbol">💧</div><h3>VPD-Rechner</h3><p>Luftfeuchte und Temperatur richtig einstellen.</p></a>
+        <a class="kachel" href="kosten-rechner.html"><div class="symbol">💶</div><h3>Grow-Kosten-Rechner</h3><p>Was hat dich der ganze Grow gekostet, auch pro Gramm?</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="./">← Alle Rechner</a><br><br>
+    Grow-Rechner – Informationen für den legalen Eigenanbau gemäß Konsumcannabisgesetz (KCanG), ab 18 Jahren.<br>
+    Alle Angaben ohne Gewähr.
+    <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a>
+  </footer>
+
+  <script>
+    // ============================================================
+    // JAVASCRIPT
+    // ============================================================
+    const zahl = (w, s = 1) => w.toLocaleString("de-DE", { minimumFractionDigits: s, maximumFractionDigits: s });
+    const lies = id => parseFloat(document.getElementById(id).value) || 0;
+
+    function berechne() {
+      const nass = lies("nass"), aktuell = lies("aktuell"), temp = lies("temp"), rh = lies("rh");
+      // Faustregel: ca. 75–80 % des Gewichts ist Wasser → Trockengewicht 20–25 % des Nassgewichts
+      document.getElementById("trocken").innerHTML = nass > 0 ? `${Math.round(nass * 0.20)}–${Math.round(nass * 0.25)} <span>g</span>` : "–";
+
+      // Klima-Check
+      const status = document.getElementById("status");
+      let klasse, titel, tipp;
+      if (rh > 65 || temp < 15) { klasse = "low"; titel = "Zu feucht / zu kühl"; tipp = "Hier trocknet die Ernte sehr langsam, und das Schimmelrisiko steigt. Senke die Luftfeuchte (Entfeuchter, mehr Luftaustausch) auf 55–65 %."; }
+      else if (rh < 55 || temp > 21) { klasse = "high"; titel = "Zu trocken / zu warm"; tipp = "Die Ernte trocknet zu schnell, das kostet Geschmack und Aroma. Ziel sind etwa 15–21 °C und 55–65 % Luftfeuchte."; }
+      else { klasse = "ok"; titel = "Gutes Trocknungsklima ✓"; tipp = "Temperatur und Luftfeuchte passen. Die Ernte trocknet langsam und gleichmäßig."; }
+      status.className = "status " + klasse; status.textContent = titel;
+      document.getElementById("tipp").textContent = tipp;
+
+      // Fortschritt (Ziel: ca. 75 % Gewichtsverlust)
+      const balken = document.getElementById("fortschritt"), text = document.getElementById("fortschrittText");
+      if (nass > 0 && aktuell > 0 && aktuell <= nass) {
+        const verlust = (1 - aktuell / nass) * 100;
+        document.getElementById("verlust").textContent = zahl(verlust, 0) + " %";
+        balken.style.width = Math.min(100, verlust / 75 * 100) + "%";
+        text.textContent = verlust < 60 ? "Noch sehr feucht, weiter trocknen lassen."
+          : verlust < 70 ? "Fast geschafft. Ab jetzt täglich den Stängel-Test machen."
+          : verlust <= 80 ? "Wahrscheinlich bereit: Stängel-Test machen, dann ab ins Glas zum Fermentieren."
+          : "Schon sehr trocken. Ab ins Glas, damit die Restfeuchte sich gleichmäßig verteilt.";
+      } else {
+        document.getElementById("verlust").textContent = "–";
+        balken.style.width = "0";
+        text.textContent = aktuell > nass ? "⚠️ Das heutige Gewicht kann nicht höher sein als das Nassgewicht." : "Trag das heutige Gewicht ein, um den Trocknungsfortschritt zu sehen.";
+      }
+    }
+    for (const id of ["nass", "aktuell", "temp", "rh"]) document.getElementById(id).addEventListener("input", berechne);
+    berechne();
+  </script>
+  <script src="teilen.js"></script>
+  <script src="empfehlungen.js"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "240a3daad4684410aa400a1933fb9034"}'></script>
+  <script src="ui.js"></script>
+</body>
+</html>

@@ -42,6 +42,28 @@ const EMPFEHLUNGEN = {
     { titel: "Aktivkohlefilter",            grund: "Hält Gerüche im Zelt. Muss zur Leistung und zum Anschluss des Lüfters passen.", link: "" },
     { titel: "Clip-Ventilator",             grund: "Sorgt für Umluft im Zelt und stärkt die Stängel.", link: "" }
   ],
+  giessen: [
+    { titel: "Hängewaage / Kofferwaage",    grund: "Für die Wiege-Methode: zeigt genau, wann der Topf wieder Wasser braucht.", link: "" },
+    { titel: "Bodenfeuchtemesser",          grund: "Misst die Feuchte tiefer im Topf, wo du nicht hinfühlen kannst.", link: "" },
+    { titel: "Gießkanne mit Literskala",    grund: "Damit gibst du genau die berechnete Menge.", link: "" },
+    { titel: "Untersetzer mit Rand",        grund: "Fängt das Ablaufwasser auf, damit die Töpfe nicht im Wasser stehen.", link: "" }
+  ],
+  ec: [
+    { titel: "EC-Messgerät",                grund: "Zeigt den EC deines Wassers und der fertigen Nährlösung.", link: "" },
+    { titel: "Osmoseanlage",                grund: "Erzeugt weiches Wasser mit EC nahe 0 zum Mischen.", link: "" },
+    { titel: "CalMag",                      grund: "Ergänzt Kalzium und Magnesium bei Osmose- oder sehr weichem Wasser.", link: "" },
+    { titel: "Kalibrierlösung",             grund: "Damit dein EC-Messgerät genau bleibt.", link: "" }
+  ],
+  kosten: [
+    { titel: "Steckdosen-Strommessgerät",   grund: "Zeigt den echten Stromverbrauch deiner Geräte, die Basis für die Kostenrechnung.", link: "" },
+    { titel: "Effiziente LED-Growlampe",    grund: "Spart beim größten laufenden Kostenpunkt, dem Strom.", link: "" }
+  ],
+  trocknung: [
+    { titel: "Trocknungsnetz",              grund: "Platzsparendes Trocknen mit guter Luftzirkulation.", link: "" },
+    { titel: "Mini-Hygrometer für Gläser",  grund: "Überwacht die Luftfeuchte beim Fermentieren.", link: "" },
+    { titel: "Einmachgläser (Bügelglas)",   grund: "Zum luftdichten Lagern und Fermentieren.", link: "" },
+    { titel: "Feuchtigkeitsregulierer 62 %", grund: "Hält die Luftfeuchte im Glas konstant.", link: "" }
+  ],
   ernte: [
     { titel: "Taschenmikroskop (60–100x)",  grund: "Damit erkennst du, ob die Trichome klar, milchig oder bernsteinfarben sind.", link: "" },
     { titel: "Trocknungsnetz",              grund: "Platzsparendes Trocknen der Ernte mit guter Luftzirkulation.", link: "" },

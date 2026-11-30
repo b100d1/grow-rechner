@@ -24,6 +24,10 @@
     key: "geraete", liste: geraete, felder: ["name", "watt", "modus"], zahlen: ["watt"],
     zeichnen: () => zeichneGeraete()
   });
+  if (typeof posten !== "undefined") LISTEN.push({
+    key: "posten", liste: posten, felder: ["name", "euro", "art"], zahlen: ["euro"],
+    zeichnen: () => zeichnePosten()
+  });
   if (typeof duenger !== "undefined") LISTEN.push({
     key: "duenger", liste: duenger, felder: ["name", "mlProLiter"], zahlen: ["mlProLiter"],
     zeichnen: () => zeichneDuenger()
