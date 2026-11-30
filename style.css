@@ -243,3 +243,8 @@ td.aktuell { outline: 3px solid var(--text); outline-offset: -3px; }
 .kachel.bald { opacity: .55; pointer-events: none; }
 
 footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 0 1rem 2rem; }
+
+/* ---------- Passende Rechner (Kacheln innerhalb einer Karte) ---------- */
+.kachel h3 { margin: .4rem 0 .3rem; font-size: 1.05rem; }
+.passende .kachel { background: var(--bg); padding: 1rem; }
+.passende .kachel .symbol { font-size: 1.6rem; }
