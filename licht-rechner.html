@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  GROW-RECHNER – Seite 5: Licht-Rechner (PPFD & DLI)
+  ============================================================
+  Schätzt aus Lampenleistung, Effizienz und Zeltgröße, wie viel Licht
+  bei den Pflanzen ankommt, und bewertet das für die gewählte Phase.
+-->
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Licht-Rechner: PPFD &amp; DLI für dein Growzelt – ist meine Lampe stark genug? | Grow-Rechner</title>
+  <meta name="description" content="Kostenloser Licht-Rechner für Growzelte: Berechne PPFD und DLI aus Lampenleistung und Zeltgröße und finde heraus, wie viel Watt deine Pflanzen in Wachstum und Blüte brauchen.">
+  <link rel="stylesheet" href="style.css">
+  <!-- Icon im Browser-Tab und auf dem Handy-Startbildschirm -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+
+<body>
+  <header>
+    <a class="logo" href="./">🌱 Grow-Rechner</a>
+    <h1>Licht-Rechner</h1>
+    <p>Ist deine Lampe stark genug für dein Zelt? Berechne, wie viel Licht (PPFD und DLI) bei deinen Pflanzen ankommt und wie viel Watt du wirklich brauchst.</p>
+  </header>
+
+  <main>
+    <!-- ======== 1. ZELT ======== -->
+    <section class="card">
+      <h2>Dein Zelt</h2>
+      <div class="eingaben">
+        <div>
+          <label for="zelt">Zeltgröße</label>
+          <select id="zelt">
+            <option value="60x60">60 × 60 cm</option>
+            <option value="80x80" selected>80 × 80 cm</option>
+            <option value="100x100">100 × 100 cm</option>
+            <option value="120x120">120 × 120 cm</option>
+            <option value="150x150">150 × 150 cm</option>
+            <option value="120x60">120 × 60 cm</option>
+            <option value="eigene">Eigene Größe …</option>
+          </select>
+        </div>
+        <div>
+          <label for="breite">Breite <small>(cm)</small></label>
+          <input id="breite" type="number" value="80" min="20" max="500" step="5">
+        </div>
+        <div>
+          <label for="tiefe">Tiefe <small>(cm)</small></label>
+          <input id="tiefe" type="number" value="80" min="20" max="500" step="5">
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== 2. LAMPE ======== -->
+    <section class="card">
+      <h2>Deine Lampe</h2>
+      <div class="eingaben">
+        <div>
+          <label for="watt">Leistung <small>(echte Watt)</small></label>
+          <input id="watt" type="number" value="150" min="0" step="5">
+        </div>
+        <div>
+          <label for="effizienz">Lampentyp</label>
+          <select id="effizienz">
+            <option value="1.6">NDL / Natriumdampf (ca. 1,6 µmol/J)</option>
+            <option value="2.0">Einfache LED (ca. 2,0 µmol/J)</option>
+            <option value="2.5" selected>Gute LED (ca. 2,5 µmol/J)</option>
+            <option value="2.8">Sehr gute LED (ca. 2,8 µmol/J)</option>
+          </select>
+        </div>
+        <div>
+          <label for="dimmer">Dimmer <small>(%)</small></label>
+          <input id="dimmer" type="number" value="100" min="0" max="100" step="5">
+        </div>
+        <div>
+          <label for="phase">Phase</label>
+          <select id="phase">
+            <option value="keimling">Keimling / Steckling</option>
+            <option value="wachstum">Wachstum</option>
+            <option value="bluete" selected>Blüte</option>
+          </select>
+        </div>
+        <div>
+          <label for="stunden">Licht pro Tag <small>(Stunden)</small></label>
+          <input id="stunden" type="number" value="12" min="1" max="24" step="1">
+        </div>
+      </div>
+      <p class="ideal" style="margin-bottom:0">💡 Wichtig: Trag die <strong>tatsächliche Leistungsaufnahme</strong> ein (steht meist klein auf dem Typenschild), nicht die „entspricht 1000 W“-Werbeangabe.</p>
+    </section>
+
+    <!-- ======== 3. ERGEBNIS ======== -->
+    <section class="card ergebnis">
+      <div>Durchschnittliches Licht bei den Pflanzen</div>
+      <div class="gross-wert" id="ppfd">–</div>
+      <div class="status" id="status">–</div>
+      <p class="tipp" id="tipp"></p>
+      <div class="kennzahlen">
+        <div class="kennzahl"><b id="dli">–</b><small>DLI (Tageslichtmenge)</small></div>
+        <div class="kennzahl"><b id="wattProQm">–</b><small>Watt pro m²</small></div>
+        <div class="kennzahl"><b id="empfohlen">–</b><small>empfohlen für diese Phase</small></div>
+      </div>
+    </section>
+
+    <!-- Produktempfehlungen: erscheinen automatisch, sobald in empfehlungen.js Links eingetragen sind -->
+    <section id="empfehlungen" data-seite="licht"></section>
+
+    <!-- ======== 4. ERKLÄRTEXT ======== -->
+    <section class="card">
+      <h2>Was bedeuten PPFD und DLI?</h2>
+      <p><strong>PPFD</strong> (Photosynthetic Photon Flux Density) gibt an, wie viel für Pflanzen nutzbares Licht pro Sekunde auf einem Quadratmeter ankommt, gemessen in µmol/m²/s. Es ist der wichtigste Wert, um eine Growlampe zu beurteilen. Lux oder „Vergleichswatt“ sind dafür ungeeignet.</p>
+      <p><strong>DLI</strong> (Daily Light Integral) ist die gesamte Lichtmenge pro Tag in mol/m²/Tag. Er hängt von PPFD <em>und</em> Beleuchtungsdauer ab. 18 Stunden mit schwächerem Licht können deshalb so viel bringen wie 12 Stunden mit stärkerem.</p>
+      <h2>Empfohlene Werte</h2>
+      <ul>
+        <li><strong>Keimling / Steckling:</strong> 200 – 400 µmol/m²/s</li>
+        <li><strong>Wachstum:</strong> 400 – 600 µmol/m²/s</li>
+        <li><strong>Blüte:</strong> 600 – 900 µmol/m²/s</li>
+      </ul>
+      <p>Mehr als etwa 900–1000 µmol/m²/s nutzen Pflanzen nur, wenn Temperatur, Luftfeuchte, Nährstoffe und CO₂ ebenfalls stimmen. Sonst drohen Lichtstress und ausgebleichte Blätter.</p>
+      <h2>So wird gerechnet</h2>
+      <p>Die Lampe erzeugt <strong>Watt × Effizienz (µmol/J)</strong> Lichtteilchen pro Sekunde (PPF). Etwa 85 % davon kommen in einem Zelt mit reflektierenden Wänden bei den Pflanzen an. Geteilt durch die Fläche ergibt das den durchschnittlichen PPFD. In der Mitte unter der Lampe ist es heller, an den Rändern dunkler. Für genaue Werte an einzelnen Stellen brauchst du ein PAR-Messgerät.</p>
+    </section>
+  </main>
+
+  <footer>
+    <a href="./">← Alle Rechner</a><br><br>
+    Grow-Rechner – Informationen für den legalen Eigenanbau gemäß Konsumcannabisgesetz (KCanG), ab 18 Jahren.<br>
+    Alle Angaben ohne Gewähr.
+    <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a>
+  </footer>
+
+  <script>
+    // ============================================================
+    // JAVASCRIPT – Licht berechnen
+    // ============================================================
+
+    // Zielbereiche (PPFD in µmol/m²/s) und typische Lichtstunden pro Phase
+    const PHASEN = {
+      keimling: { min: 200, max: 400, stunden: 18 },
+      wachstum: { min: 400, max: 600, stunden: 18 },
+      bluete:   { min: 600, max: 900, stunden: 12 }
+    };
+
+    // Anteil des Lichts, der im Zelt bei den Pflanzen ankommt (Rest geht an Wänden verloren)
+    const NUTZANTEIL = 0.85;
+
+    const zahl = (w, s = 0) => w.toLocaleString("de-DE", { minimumFractionDigits: s, maximumFractionDigits: s });
+    const lies = id => parseFloat(document.getElementById(id).value) || 0;
+
+    function berechne() {
+      const flaeche = lies("breite") / 100 * lies("tiefe") / 100;   // in m²
+      const watt = lies("watt");
+      const effizienz = parseFloat(document.getElementById("effizienz").value);
+      const dimmer = lies("dimmer") / 100;
+      const stunden = lies("stunden");
+      const phase = PHASEN[document.getElementById("phase").value];
+      const statusEl = document.getElementById("status");
+
+      if (flaeche <= 0) {
+        document.getElementById("ppfd").textContent = "–";
+        statusEl.className = "status"; statusEl.textContent = "Bitte Zeltgröße eingeben";
+        return;
+      }
+
+      // Kernrechnung
+      const ppf  = watt * dimmer * effizienz;              // Lichtteilchen pro Sekunde (µmol/s)
+      const ppfd = ppf * NUTZANTEIL / flaeche;             // pro m² (µmol/m²/s)
+      const dli  = ppfd * stunden * 3600 / 1000000;        // pro Tag (mol/m²/Tag)
+
+      // Wie viel Watt (bei 100 %) bräuchte man für den Zielbereich?
+      const wattFuer = ziel => ziel * flaeche / (effizienz * NUTZANTEIL);
+      const wattMin = wattFuer(phase.min), wattMax = wattFuer(phase.max);
+
+      document.getElementById("ppfd").innerHTML = zahl(ppfd) + " <span>µmol/m²/s</span>";
+      document.getElementById("dli").textContent = zahl(dli, 1) + " mol";
+      document.getElementById("wattProQm").textContent = zahl(watt * dimmer / flaeche) + " W";
+      document.getElementById("empfohlen").textContent = `${zahl(Math.round(wattMin / 10) * 10)}–${zahl(Math.round(wattMax / 10) * 10)} W`;
+
+      // Bewertung + Tipp
+      let klasse, titel, tipp;
+      if (ppfd < phase.min) {
+        klasse = "low"; titel = "Zu wenig Licht";
+        // Dimmer-Tipp nur, wenn die Lampe bei 100 % auch wirklich genug Licht schafft
+        tipp = dimmer > 0 && dimmer < 1 && ppfd / dimmer >= phase.min
+          ? `Dreh den Dimmer höher. Bei 100 % kämst du auf ca. ${zahl(ppfd / dimmer)} µmol/m²/s.`
+          : `Deine Lampe ist für diese Zeltgröße und Phase zu schwach. Für ${phase.min}–${phase.max} µmol/m²/s brauchst du ca. ${zahl(Math.round(wattMin / 10) * 10)}–${zahl(Math.round(wattMax / 10) * 10)} echte Watt (bei gleichem Lampentyp).`;
+      } else if (ppfd > phase.max) {
+        klasse = "high"; titel = "Sehr viel Licht";
+        const dimmVorschlag = Math.floor(((phase.min + phase.max) / 2) / (ppfd / dimmer) * 100 / 5) * 5;
+        tipp = `Mehr Licht, als die Pflanzen in dieser Phase gut nutzen können. Dimm die Lampe auf ca. ${dimmVorschlag} % oder häng sie höher. Achte auf ausgebleichte Blattspitzen.`;
+      } else {
+        klasse = "ok"; titel = "Passt ✓";
+        tipp = "Deine Lampe liefert genau das richtige Licht für diese Phase.";
+      }
+      statusEl.className = "status " + klasse;
+      statusEl.textContent = titel;
+      document.getElementById("tipp").textContent = tipp;
+    }
+
+    // Zeltgröße aus der Liste → Breite/Tiefe ausfüllen
+    document.getElementById("zelt").addEventListener("input", e => {
+      if (e.target.value !== "eigene") {
+        const [b, t] = e.target.value.split("x");
+        document.getElementById("breite").value = b;
+        document.getElementById("tiefe").value = t;
+      }
+      berechne();
+    });
+
+    // Breite/Tiefe von Hand geändert → Liste auf "Eigene Größe" stellen
+    for (const id of ["breite", "tiefe"]) {
+      document.getElementById(id).addEventListener("input", () => {
+        document.getElementById("zelt").value = "eigene";
+        berechne();
+      });
+    }
+
+    // Phase gewählt → typische Lichtstunden vorschlagen
+    document.getElementById("phase").addEventListener("input", e => {
+      document.getElementById("stunden").value = PHASEN[e.target.value].stunden;
+      berechne();
+    });
+
+    for (const id of ["watt", "effizienz", "dimmer", "stunden"]) {
+      document.getElementById(id).addEventListener("input", berechne);
+    }
+    berechne();
+  </script>
+  <script src="empfehlungen.js"></script>
+</body>
+</html>

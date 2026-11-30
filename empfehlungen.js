@@ -30,6 +30,12 @@ const EMPFEHLUNGEN = {
     { titel: "Dosierspritzen-Set",          grund: "Für genaue Mengen unter 5 ml, eine Spritze pro Dünger.", link: "" },
     { titel: "EC-Messgerät",                grund: "Zeigt, wie stark deine Nährlösung wirklich ist.", link: "" }
   ],
+  licht: [
+    { titel: "Dimmbare LED-Growlampe",      grund: "Effiziente Vollspektrum-LED mit Dimmer, passend für die Größe deines Zelts.", link: "" },
+    { titel: "Growzelt mit Reflexion",      grund: "Reflektierende Innenwände bringen mehr Licht zu den Pflanzen.", link: "" },
+    { titel: "Lampenaufhängung (Rollen)",   grund: "Damit stellst du die Höhe der Lampe stufenlos ein.", link: "" },
+    { titel: "Digitale Zeitschaltuhr",      grund: "Sorgt für exakte Lichtzeiten, z. B. 18/6 oder 12/12.", link: "" }
+  ],
   ernte: [
     { titel: "Taschenmikroskop (60–100x)",  grund: "Damit erkennst du, ob die Trichome klar, milchig oder bernsteinfarben sind.", link: "" },
     { titel: "Trocknungsnetz",              grund: "Platzsparendes Trocknen der Ernte mit guter Luftzirkulation.", link: "" },
