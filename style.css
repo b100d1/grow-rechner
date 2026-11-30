@@ -248,3 +248,8 @@ footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 0 1
 .kachel h3 { margin: .4rem 0 .3rem; font-size: 1.05rem; }
 .passende .kachel { background: var(--bg); padding: 1rem; }
 .passende .kachel .symbol { font-size: 1.6rem; }
+
+/* ---------- Ergebnis teilen ---------- */
+.teilen-leiste { margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: center; }
+.teilen-knopf { font-weight: 600; }
+.teilen-info { color: var(--accent); font-size: .9rem; font-weight: 600; }
