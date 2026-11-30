@@ -253,3 +253,12 @@ footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 0 1
 .teilen-leiste { margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: center; }
 .teilen-knopf { font-weight: 600; }
 .teilen-info { color: var(--accent); font-size: .9rem; font-weight: 600; }
+
+/* ---------- Häufige Fragen (aufklappbar) ---------- */
+.faq details { border-bottom: 1px solid var(--border); padding: .75rem 0; }
+.faq details:last-child { border-bottom: none; }
+.faq summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--accent); font-weight: 700; font-size: 1.2rem; line-height: 1; }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { margin: .6rem 0 0; color: var(--muted); }
