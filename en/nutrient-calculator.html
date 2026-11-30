@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nutrient Calculator for Cannabis – ml per Gallon or Liter, incl. DutchPro | Grow Calculator</title>
-  <meta name="description" content="Free nutrient calculator for growing cannabis: get the exact ml of each nutrient for your watering can in liters or gallons – for any brand, with a ready-made DutchPro feeding schedule.">
+  <title>Nutrient Calculator for Cannabis – ml per Gallon or Liter, incl. BioBizz, Canna, Plagron &amp; DutchPro | Grow Calculator</title>
+  <meta name="description" content="Free nutrient calculator for growing cannabis: get the exact ml of each nutrient for your watering can in liters or gallons – for any brand, with official feeding schedules from BioBizz, Canna, Plagron and DutchPro.">
   <link rel="canonical" href="https://b100d1.github.io/grow-rechner/en/nutrient-calculator.html">
   <link rel="alternate" hreflang="en" href="https://b100d1.github.io/grow-rechner/en/nutrient-calculator.html">
   <link rel="alternate" hreflang="de" href="https://b100d1.github.io/grow-rechner/duenger-rechner.html">
@@ -43,8 +43,7 @@
           <label for="vorlage">Nutrients</label>
           <select id="vorlage">
             <option value="eigene">Enter my own nutrients</option>
-            <option value="dutchpro-erde">DutchPro – Soil</option>
-            <option value="dutchpro-hydro">DutchPro – Hydro/Coco</option>
+            <!-- Manufacturer presets are inserted from duenger-vorlagen.js -->
           </select>
         </div>
         <div>
@@ -70,16 +69,16 @@
           <select id="medium"><option value="erde">Soil</option><option value="coco">Coco</option><option value="hydro">Hydro</option></select>
         </div>
         <div class="nur-vorlage" hidden>
-          <label for="woche">Week</label>
+          <label for="woche" id="wocheLabel">Week</label>
           <select id="woche"></select>
         </div>
-        <div class="nur-vorlage" hidden>
+        <div class="nur-vorlage" id="wasserFeld" hidden>
           <label for="wasser">Your water</label>
           <select id="wasser"><option value="hart">Hard water (tap)</option><option value="weich">Soft water / RO</option></select>
         </div>
       </div>
       <div class="optionen nur-vorlage" style="margin-top:1rem" hidden>
-        <label><input type="checkbox" id="optional"> Show optional additives (Quantum Massive, Amino, Calmag …)</label>
+        <label><input type="checkbox" id="optional"> Show optional additives (boosters, root stimulators, Cal-Mag …)</label>
       </div>
     </section>
 
@@ -104,8 +103,9 @@
         <li><strong>Add nutrients one at a time</strong> and stir after each. Never mix two concentrates directly.</li>
         <li><strong>Check pH last</strong> and adjust with pH down or pH up.</li>
       </ol>
-      <h2>DutchPro feeding schedule</h2>
-      <p>The DutchPro preset follows the manufacturer's official feeding chart (version 6.1, without extra CO₂). Base nutrients <strong>A and B</strong> are always used in <strong>equal amounts</strong>: start at the lower dose and add more until you reach the target <strong>EC</strong>. You'll need an EC meter for that.</p>
+      <h2>Ready-made feeding schedules</h2>
+      <p>The official feeding charts of <strong>BioBizz</strong>, <strong>CANNA</strong>, <strong>Plagron</strong> and <strong>DutchPro</strong> are built in. Pick your brand and soil or substrate, then the week (or phase for CANNA), and the calculator scales everything to your watering can. Additives like boosters or root stimulators can be shown optionally.</p>
+      <p>Base nutrients with <strong>A and B</strong> are always used in <strong>equal amounts</strong> and never mixed undiluted. Where a range is given, start low and increase to the target <strong>EC</strong>. You'll need an EC meter for that.</p>
       <h2>Why not always 100 %?</h2>
       <p>Label doses are often on the high side. Many growers start at <strong>50–75 %</strong> and only increase if the plant turns pale. Brown, burnt leaf tips are a sign of too much fertilizer.</p>
     </section>
@@ -142,15 +142,6 @@
       { name: "Bloom nutrient",   mlProLiter: 1 }
     ];
     const PH = { erde: "6.0 – 7.0", coco: "5.5 – 6.5", hydro: "5.5 – 6.2" };
-    const WEEKS = ["Veg – week 1", "Veg – week 2", "Flower – week 1", "Flower – week 2", "Flower – week 3", "Flower – week 4",
-                   "Flower – week 5", "Flower – week 6", "Flower – week 7", "Flower – week 8", "Flush"];
-    const TITEL = { "dutchpro-erde": "DutchPro – Soil", "dutchpro-hydro": "DutchPro – Hydro/Coco" };
-    const NOTES = {
-      "zum Angießen": "for the first watering",
-      "nur 1× pro Woche": "once a week only",
-      "nach Bedarf": "as needed",
-      "1× pro Woche als Blattspray – nicht in die Gießkanne": "once a week as a foliar spray – not in the watering can"
-    };
 
     const safe = t => String(t).replace(/[&<>"']/g, z => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[z]));
     const num = (v, d = 1) => v.toFixed(d);
@@ -203,30 +194,31 @@
       document.getElementById("hinweis").innerHTML = h;
     }
 
+    function vorlageVorbereiten(key) {
+      if (!VORLAGEN[key]) return;
+      const sel = document.getElementById("woche");
+      document.getElementById("vorlage").value = key;
+      if (sel.dataset.vorlage === key) return;
+      const alt = sel.value;
+      sel.innerHTML = vorlageWochen(key, "en");
+      sel.value = VORLAGEN[key].wochen[alt] && sel.dataset.vorlage && VORLAGEN[sel.dataset.vorlage].wochen.length === VORLAGEN[key].wochen.length ? alt : VORLAGEN[key].start;
+      sel.dataset.vorlage = key;
+      document.getElementById("wocheLabel").textContent = VORLAGEN[key].phasen ? "Phase" : "Week";
+    }
+
     function berechneVorlage(key) {
-      const v = VORLAGEN[key], menge = read("liter"), liter = imperial() ? menge * GAL : menge;
-      const w = parseInt(document.getElementById("woche").value), wasser = document.getElementById("wasser").value;
-      const opt = document.getElementById("optional").checked, veg = w <= 1, flush = w === 10;
-      document.getElementById("ergebnisTitel").textContent = `${TITEL[key]}: ${WEEKS[w]} · ${menge} ${volName()}`;
-      let html = "";
-      if (!flush) {
-        const name = veg ? v.grundduenger.wachstum : v.grundduenger.bluete;
-        const amount = `${big(num(2.0 * liter) + "–" + num(v.abMax[wasser] * liter))} ml`;
-        html += row(name + " A", amount) + row(name + " B", amount, "Always equal amounts of A and B – start low and increase to the target EC");
-      }
-      for (const p of DUTCHPRO_GEMEINSAM.basis.concat(opt ? DUTCHPRO_GEMEINSAM.optional : [])) {
-        const x = p.ml[w]; if (x === null || x === undefined) continue;
-        const unit = p.einheit || "ml";
-        const noteDe = typeof p.notiz === "object" && p.notiz !== null ? p.notiz[w] : p.notiz;
-        const amount = x === "spray" ? "foliar spray" : Array.isArray(x) ? `${big(num(x[0] * liter) + "–" + num(x[1] * liter))} ${unit}` : `${big(num(x * liter))} ${unit}`;
-        html += row(p.name, amount, noteDe ? (NOTES[noteDe] || noteDe) : "");
-      }
-      if (flush) html = `<p><strong>Plain water only.</strong> DutchPro recommends no nutrients in the flush week${opt ? ", optionally just the system cleaner Keep it Clean:" : "."}</p>` + (opt ? html : "");
-      document.getElementById("ergebnis").innerHTML = html;
-      let h = flush ? "💧 Check the pH of your water when flushing too."
-        : `🎯 Target EC: <strong>${dotted(veg ? v.ec.wachstum : v.ec.bluete[wasser])}</strong> · Target pH: <strong>${dotted(v.ph)}</strong><br>💉 Never mix A and B directly. Add each nutrient to the water separately and stir. Adjust pH last.` + (opt ? "" : "<br>➕ You can show optional additives above.");
-      h += '<br><small class="ideal">Based on the official DutchPro feeding chart V6.1 (without extra CO₂). Manufacturer guidelines, no guarantee.</small>';
-      document.getElementById("hinweis").innerHTML = h;
+      vorlageVorbereiten(key);
+      document.getElementById("wasserFeld").hidden = !VORLAGEN[key].wasser;
+      const menge = read("liter"), liter = imperial() ? menge * GAL : menge;
+      const r = vorlageBerechnen(key, {
+        liter, lang: "en",
+        woche: parseInt(document.getElementById("woche").value),
+        wasser: document.getElementById("wasser").value,
+        optional: document.getElementById("optional").checked
+      });
+      document.getElementById("ergebnisTitel").textContent = `${VORLAGEN[key].titel.en}: ${r.titelWoche} · ${menge} ${volName()}`;
+      document.getElementById("ergebnis").innerHTML = r.html;
+      document.getElementById("hinweis").innerHTML = r.hinweis;
     }
 
     function berechne() {
@@ -235,9 +227,9 @@
       v === "eigene" ? berechneEigene() : berechneVorlage(v);
     }
 
-    document.getElementById("woche").innerHTML = WEEKS.map((n, i) => `<option value="${i}"${i === 2 ? " selected" : ""}>${n}</option>`).join("");
+    document.getElementById("vorlage").insertAdjacentHTML("beforeend", vorlageOptionen("en"));
     const fromLink = new URLSearchParams(location.search).get("vorlage");
-    if (fromLink && VORLAGEN[fromLink]) document.getElementById("vorlage").value = fromLink;
+    if (fromLink && VORLAGEN[fromLink]) vorlageVorbereiten(fromLink);
 
     const liste = document.getElementById("duengerListe");
     liste.addEventListener("input", e => {

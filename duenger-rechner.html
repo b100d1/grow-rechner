@@ -12,8 +12,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dünger-Rechner für Cannabis – wie viel ml pro Gießkanne? Mit DutchPro-Düngeschema | Grow-Rechner</title>
-  <meta name="description" content="Kostenloser Dünger-Rechner für den Eigenanbau: Berechne die richtige Düngermenge in ml für deine Gießkanne – für jede Düngermarke, mit fertigem DutchPro-Düngeschema für Erde und Hydro/Coco.">
+  <title>Dünger-Rechner für Cannabis – wie viel ml pro Gießkanne? Mit BioBizz, Canna, Plagron &amp; DutchPro | Grow-Rechner</title>
+  <meta name="description" content="Kostenloser Dünger-Rechner für den Eigenanbau: Berechne die richtige Düngermenge in ml für deine Gießkanne – für jede Marke, mit fertigen Düngeschemata von BioBizz, Canna, Plagron und DutchPro.">
   <!-- Vorschau beim Teilen (WhatsApp, Reddit, Discord, Facebook …) -->
   <link rel="canonical" href="https://b100d1.github.io/grow-rechner/duenger-rechner.html">
   <link rel="alternate" hreflang="de" href="https://b100d1.github.io/grow-rechner/duenger-rechner.html">
@@ -21,8 +21,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="Grow-Rechner">
-  <meta property="og:title" content="Dünger-Rechner für Cannabis – wie viel ml pro Gießkanne? Mit DutchPro-Düngeschema | Grow-Rechner">
-  <meta property="og:description" content="Kostenloser Dünger-Rechner für den Eigenanbau: Berechne die richtige Düngermenge in ml für deine Gießkanne – für jede Düngermarke, mit fertigem DutchPro-Düngeschema für Erde und Hydro/Coco.">
+  <meta property="og:title" content="Dünger-Rechner für Cannabis – wie viel ml pro Gießkanne? Mit BioBizz, Canna, Plagron &amp; DutchPro | Grow-Rechner">
+  <meta property="og:description" content="Kostenloser Dünger-Rechner für den Eigenanbau: Berechne die richtige Düngermenge in ml für deine Gießkanne – für jede Düngermarke, mit fertigen Düngeschemata von BioBizz, Canna, Plagron und DutchPro.">
   <meta property="og:url" content="https://b100d1.github.io/grow-rechner/duenger-rechner.html">
   <meta property="og:image" content="https://b100d1.github.io/grow-rechner/vorschau/duenger-rechner.jpg">
   <meta property="og:image:width" content="1200">
@@ -54,8 +54,7 @@
           <label for="vorlage">Dünger</label>
           <select id="vorlage">
             <option value="eigene">Eigene Dünger eintragen</option>
-            <option value="dutchpro-erde">DutchPro – Erde (Soil)</option>
-            <option value="dutchpro-hydro">DutchPro – Hydro/Coco</option>
+            <!-- Hersteller-Vorlagen werden aus duenger-vorlagen.js eingefügt -->
           </select>
         </div>
         <div>
@@ -89,10 +88,10 @@
 
         <!-- Nur bei Vorlagen -->
         <div class="nur-vorlage" hidden>
-          <label for="woche">Woche</label>
+          <label for="woche" id="wocheLabel">Woche</label>
           <select id="woche"></select>
         </div>
-        <div class="nur-vorlage" hidden>
+        <div class="nur-vorlage" id="wasserFeld" hidden>
           <label for="wasser">Dein Wasser</label>
           <select id="wasser">
             <option value="hart">Hartes Wasser (Leitungswasser)</option>
@@ -101,7 +100,7 @@
         </div>
       </div>
       <div class="optionen nur-vorlage" style="margin-top:1rem" hidden>
-        <label><input type="checkbox" id="optional"> Optionale Zusatzstoffe anzeigen (Quantum Massive, Amino, Calmag …)</label>
+        <label><input type="checkbox" id="optional"> Optionale Zusatzstoffe anzeigen (Booster, Wurzelstimulatoren, CalMag …)</label>
       </div>
     </section>
 
@@ -132,8 +131,9 @@
         <li><strong>Dann die Dünger einzeln</strong> dazugeben und nach jedem kurz umrühren. Nie zwei Konzentrate direkt miteinander mischen.</li>
         <li><strong>Zum Schluss den pH-Wert messen</strong> und mit pH-Minus oder pH-Plus anpassen.</li>
       </ol>
-      <h2>DutchPro-Düngeschema</h2>
-      <p>Die DutchPro-Vorlage folgt der offiziellen Düngetabelle des Herstellers (Version 6.1, ohne zusätzliches CO₂). Die Grunddünger <strong>A und B</strong> werden immer in <strong>gleicher Menge</strong> verwendet. Die Tabelle gibt einen Bereich an: Du startest mit der kleineren Menge und gibst so lange mehr dazu, bis der empfohlene <strong>EC-Wert</strong> erreicht ist. Dafür brauchst du ein EC-Messgerät. Ob dein Leitungswasser hart oder weich ist, erfährst du bei deinem Wasserversorger. Osmosewasser zählt immer als weich.</p>
+      <h2>Fertige Düngeschemata</h2>
+      <p>Für <strong>BioBizz</strong>, <strong>CANNA</strong>, <strong>Plagron</strong> und <strong>DutchPro</strong> sind die offiziellen Düngetabellen der Hersteller hinterlegt. Wähle deine Marke und Erde bzw. Substrat, dann die Woche (bei CANNA die Phase), und der Rechner rechnet die Mengen auf deine Gießkanne um. Zusatzstoffe wie Booster oder Wurzelstimulatoren kannst du optional einblenden.</p>
+      <p>Grunddünger mit <strong>A und B</strong> werden immer in <strong>gleicher Menge</strong> verwendet und nie unverdünnt miteinander gemischt. Wo der Hersteller einen Bereich angibt, startest du mit der kleineren Menge und steigerst bis zum empfohlenen <strong>EC-Wert</strong>. Dafür brauchst du ein EC-Messgerät. Bei DutchPro hängt die Menge zusätzlich von der Wasserhärte ab: Ob dein Leitungswasser hart oder weich ist, erfährst du bei deinem Wasserversorger, Osmosewasser zählt immer als weich.</p>
       <h2>Warum nicht immer 100 %?</h2>
       <p>Die Herstellerangaben sind oft hoch angesetzt. Viele Grower starten mit <strong>50–75 %</strong> und steigern nur, wenn die Pflanze hellgrün wird oder Mangel zeigt. Braune, verbrannte Blattspitzen sind dagegen ein Zeichen für zu viel Dünger. In vorgedüngter Erde brauchen Pflanzen in den ersten 2–3 Wochen oft gar keinen zusätzlichen Dünger.</p>
       <h2>Kleine Mengen genau abmessen</h2>
@@ -332,63 +332,34 @@
       document.getElementById("hinweis").innerHTML = hinweis;
     }
 
-    // ---------------- Modus 2: Vorlage (z. B. DutchPro) ----------------
+    // ---------------- Modus 2: Hersteller-Vorlage (Daten + Rechnung in duenger-vorlagen.js) ----------------
+
+    // Wochen-Auswahl passend zur Vorlage aufbauen (CANNA hat Phasen statt Wochen)
+    function vorlageVorbereiten(key) {
+      if (!VORLAGEN[key]) return;
+      const sel = document.getElementById("woche");
+      document.getElementById("vorlage").value = key;
+      if (sel.dataset.vorlage === key) return;
+      const alt = sel.value;
+      sel.innerHTML = vorlageWochen(key, "de");
+      sel.value = VORLAGEN[key].wochen[alt] && sel.dataset.vorlage && VORLAGEN[sel.dataset.vorlage].wochen.length === VORLAGEN[key].wochen.length ? alt : VORLAGEN[key].start;
+      sel.dataset.vorlage = key;
+      document.getElementById("wocheLabel").textContent = VORLAGEN[key].phasen ? "Phase" : "Woche";
+    }
 
     function berechneVorlage(key) {
-      const v = VORLAGEN[key];
+      vorlageVorbereiten(key);
+      document.getElementById("wasserFeld").hidden = !VORLAGEN[key].wasser;
       const liter = lies("liter");
-      const w = parseInt(document.getElementById("woche").value);   // 0–10
-      const wasser = document.getElementById("wasser").value;
-      const mitOptional = document.getElementById("optional").checked;
-      const istWachstum = w <= 1, istSpuelen = w === 10;
-
-      document.getElementById("ergebnisTitel").textContent =
-        `${v.titel}: ${WOCHEN[w]} · ${literText(liter)} Liter`;
-
-      let html = "";
-
-      // Grunddünger A & B (Bereich, abhängig vom Wasser)
-      if (!istSpuelen) {
-        const name = istWachstum ? v.grundduenger.wachstum : v.grundduenger.bluete;
-        const min = 2.0 * liter, max = v.abMax[wasser] * liter;
-        const menge = `${gross(zahl(min) + "–" + zahl(max))} ml`;
-        html += zeile(name + " A", menge);
-        html += zeile(name + " B", menge, "A und B immer in gleicher Menge – mit der kleineren Menge starten und bis zum Ziel-EC erhöhen");
-      }
-
-      // Weitere Produkte aus der Tabelle
-      const produkte = DUTCHPRO_GEMEINSAM.basis.concat(mitOptional ? DUTCHPRO_GEMEINSAM.optional : []);
-      for (const p of produkte) {
-        const wert = p.ml[w];
-        if (wert === null || wert === undefined) continue;
-        const einheit = p.einheit || "ml";
-        const notiz = typeof p.notiz === "object" && p.notiz !== null ? p.notiz[w] : p.notiz;
-        let menge;
-        if (wert === "spray")              menge = "Blattspray";
-        else if (Array.isArray(wert))      menge = `${gross(zahl(wert[0] * liter) + "–" + zahl(wert[1] * liter))} ${einheit}`;
-        else                               menge = `${gross(zahl(wert * liter))} ${einheit}`;
-        html += zeile(p.name, menge, notiz);
-      }
-
-      if (istSpuelen) {
-        html = '<p><strong>Nur klares Wasser.</strong> In der Spülwoche gibt es laut DutchPro keine Dünger mehr' +
-               (mitOptional ? ', optional nur noch den Systemreiniger Keep it Clean:' : '.') + '</p>' +
-               (mitOptional ? html : "");
-      }
-      document.getElementById("ergebnis").innerHTML = html;
-
-      // Hinweise
-      let hinweis;
-      if (istSpuelen) {
-        hinweis = "💧 Den pH-Wert des Wassers auch beim Spülen prüfen.";
-      } else {
-        const ec = istWachstum ? v.ec.wachstum : v.ec.bluete[wasser];
-        hinweis = `🎯 Ziel-EC: <strong>${ec}</strong> · Ziel-pH: <strong>${v.ph}</strong><br>` +
-                  "💉 A und B nie direkt miteinander mischen. Jeden Dünger einzeln ins Wasser geben und umrühren. pH erst ganz zum Schluss einstellen.";
-        if (!mitOptional) hinweis += "<br>➕ Optionale Zusatzstoffe kannst du oben einblenden.";
-      }
-      hinweis += `<br><small class="ideal">Nach der offiziellen DutchPro-Düngetabelle V6.1 (ohne extra CO₂). Die Werte sind Richtwerte des Herstellers, ohne Gewähr.</small>`;
-      document.getElementById("hinweis").innerHTML = hinweis;
+      const r = vorlageBerechnen(key, {
+        liter, lang: "de",
+        woche: parseInt(document.getElementById("woche").value),
+        wasser: document.getElementById("wasser").value,
+        optional: document.getElementById("optional").checked
+      });
+      document.getElementById("ergebnisTitel").textContent = `${VORLAGEN[key].titel.de}: ${r.titelWoche} · ${literText(liter)} Liter`;
+      document.getElementById("ergebnis").innerHTML = r.html;
+      document.getElementById("hinweis").innerHTML = r.hinweis;
     }
 
     // ---------------- Steuerung ----------------
@@ -400,13 +371,12 @@
       else berechneVorlage(vorlage);
     }
 
-    // Wochen-Auswahl füllen
-    document.getElementById("woche").innerHTML =
-      WOCHEN.map((name, i) => `<option value="${i}"${i === 2 ? " selected" : ""}>${name}</option>`).join("");
+    // Hersteller-Vorlagen in die Auswahl einfügen
+    document.getElementById("vorlage").insertAdjacentHTML("beforeend", vorlageOptionen("de"));
 
     // Direktlink: ?vorlage=dutchpro-erde
     const ausLink = new URLSearchParams(location.search).get("vorlage");
-    if (ausLink && VORLAGEN[ausLink]) document.getElementById("vorlage").value = ausLink;
+    if (ausLink && VORLAGEN[ausLink]) vorlageVorbereiten(ausLink);
 
     const liste = document.getElementById("duengerListe");
 

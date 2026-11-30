@@ -49,6 +49,8 @@
   // Gespeicherte bzw. geteilte Werte in die Felder übernehmen
   function anwenden(text) {
     const params = new URLSearchParams(text);
+    // Dünger-Rechner: erst die Wochen-Auswahl der gewählten Vorlage aufbauen, dann Werte setzen
+    if (typeof vorlageVorbereiten === "function" && params.has("vorlage")) vorlageVorbereiten(params.get("vorlage"));
     let geaendert = false;
     felder().forEach(el => {
       if (!params.has(el.id)) return;

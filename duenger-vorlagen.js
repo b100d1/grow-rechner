@@ -1,58 +1,371 @@
 // ============================================================
-// GROW-RECHNER – Düngeschemata von Herstellern (Vorlagen für den Dünger-Rechner)
+// GROW-RECHNER – Düngeschemata der Hersteller (Vorlagen für den Dünger-Rechner)
 // ============================================================
-// Alle Mengen sind "ml pro Liter Wasser" (bei Quantum Massive: Gramm pro Liter).
-// Jede Liste hat 11 Einträge – einen pro Woche, in dieser Reihenfolge:
-//   Wachstum 1, Wachstum 2, Blüte 1–8, Spülen
-// null = in dieser Woche nicht verwenden.
+// Alle Mengen in ml pro Liter Wasser (Werte "pro 10 Liter" aus den Tabellen sind durch 10 geteilt).
+// Jede Mengenliste hat einen Eintrag pro Zeile in "wochen".
+//   null            = in dieser Woche nicht verwenden
+//   [min, max]      = Bereich
+//   {hart, weich}   = abhängig von der Wasserhärte (nur Vorlagen mit wasser: true)
+//   {spray: x}      = nur als Blattspray, x ml pro Liter Sprühwasser
+//   "spray"         = nur als Blattspray (ohne Mengenangabe in der Tabelle)
+// optional: true    = Zusatzstoff, nur sichtbar mit "Optionale Zusatzstoffe anzeigen"
 //
-// Quelle DutchPro: offizielle Düngetabellen V6.1 "ohne extra CO2"
-// (Soil Hard Water, Soil RO/SO Soft, Hydro/Coco Hard Water, Hydro/Coco RO/SO Soft)
+// Quellen (offizielle Herstellertabellen, abgelesen von den Bildern):
+//   DutchPro Düngetabellen V6.1 ohne extra CO2 · BioBizz Düngerschema DE 2020 ·
+//   CANNA Terra / Coco / Hydro Dosierschema · Plagron Zuchtschema PL-23-083/04/DE
 // ============================================================
 
-const WOCHEN = [
-  "Wachstum – Woche 1", "Wachstum – Woche 2",
-  "Blüte – Woche 1", "Blüte – Woche 2", "Blüte – Woche 3", "Blüte – Woche 4",
-  "Blüte – Woche 5", "Blüte – Woche 6", "Blüte – Woche 7", "Blüte – Woche 8",
-  "Spülen"
+const _ = null;
+const T = (de, en) => ({ de, en });
+
+// ---------- Wochen-/Phasenlisten ----------
+const WOCHEN_DUTCHPRO = [
+  T("Wachstum – Woche 1", "Veg – week 1"), T("Wachstum – Woche 2", "Veg – week 2"),
+  T("Blüte – Woche 1", "Flower – week 1"), T("Blüte – Woche 2", "Flower – week 2"), T("Blüte – Woche 3", "Flower – week 3"),
+  T("Blüte – Woche 4", "Flower – week 4"), T("Blüte – Woche 5", "Flower – week 5"), T("Blüte – Woche 6", "Flower – week 6"),
+  T("Blüte – Woche 7", "Flower – week 7"), T("Blüte – Woche 8", "Flower – week 8"), T("Spülen", "Flush")
+].map((w, i) => ({ ...w, typ: i < 2 ? "veg" : i < 10 ? "bluete" : "spuelen" }));
+
+// BioBizz und Plagron zählen die Wochen durchgehend (1–2 Wachstum, 3–10 Blüte, 11 nur Wasser)
+const WOCHEN_DURCHGEHEND = Array.from({ length: 11 }, (_x, i) => {
+  const typ = i < 2 ? "veg" : i < 10 ? "bluete" : "spuelen";
+  const de = { veg: "Wachstum", bluete: "Blüte", spuelen: "nur Wasser / Spülen" }[typ];
+  const en = { veg: "veg", bluete: "flower", spuelen: "plain water / flush" }[typ];
+  return { de: `Woche ${i + 1} · ${de}`, en: `Week ${i + 1} · ${en}`, typ };
+});
+
+// CANNA arbeitet mit Phasen statt festen Wochen
+const PHASEN_CANNA = [
+  { ...T("Erste Wurzelbildung (3–5 Tage, 18 h Licht)", "First rooting (3–5 days, 18 h light)"), typ: "veg" },
+  { ...T("Wachstum 1 (0–3 Wochen, 18 h Licht)", "Veg 1 (0–3 weeks, 18 h light)"), typ: "veg" },
+  { ...T("Wachstum 2 (2–4 Wochen, 12 h Licht)", "Veg 2 (2–4 weeks, 12 h light)"), typ: "veg" },
+  { ...T("Blüte 1 – Streckung (2–3 Wochen)", "Flower 1 – stretch (2–3 weeks)"), typ: "bluete" },
+  { ...T("Blüte 2 – Blüten werden kompakter (1 Woche)", "Flower 2 – buds get denser (1 week)"), typ: "bluete" },
+  { ...T("Blüte 3 – Blüten werden schwerer (2–3 Wochen)", "Flower 3 – buds gain weight (2–3 weeks)"), typ: "bluete" },
+  { ...T("Blüte 4 – Reifung (1–2 Wochen, 10–12 h Licht)", "Flower 4 – ripening (1–2 weeks, 10–12 h light)"), typ: "bluete" }
 ];
 
-const _ = null; // Abkürzung für "nicht verwenden", damit die Tabellen übersichtlich bleiben
+// ---------- wiederkehrende Bausteine ----------
+const NOTIZ_AB = T("A und B immer in gleicher Menge – nie unverdünnt miteinander mischen",
+                   "Always equal amounts of A and B – never mix them undiluted");
+const NOTIZ_AB_EC = T("A und B immer in gleicher Menge – mit der kleineren Menge starten und bis zum Ziel-EC erhöhen",
+                      "Always equal amounts of A and B – start low and increase to the target EC");
+const HINWEIS_EC_04 = T("Die EC-Werte enthalten Leitungswasser mit EC 0,4. Bei anderem Wasser die Differenz entsprechend anpassen.",
+                        "EC values include tap water with an EC of 0.4. Adjust accordingly for other water.");
 
-// Teile, die bei allen vier DutchPro-Tabellen identisch sind
-const DUTCHPRO_GEMEINSAM = {
-  basis: [
-    //                      W1   W2   B1   B2   B3   B4   B5   B6   B7   B8   Sp
-    { name: "Silica",       ml: [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, _] },
-    { name: "Multi Total",  ml: [2,   _,   1,   _,   1,   _,   1,   _,   1,   _,   _],
-      notiz: { 0: "zum Angießen" } },
-    { name: "Take Root",    ml: [1,   1,   1,   1,   _,   _,   _,   _,   _,   _,   _] },
-    { name: "Explode",      ml: [_,   _,   _,   _,   0.5, 0.5, 1,   1,   1.5, 1.5, _] }
-  ],
-  optional: [
-    { name: "Quantum Massive", ml: [_, _, _, _, _, 0.5, 0.5, 0.5, 0.5, 0.5, _], einheit: "g" },
-    { name: "Amino Strength",  ml: [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, _], notiz: "nur 1× pro Woche" },
-    { name: "Calmag",          ml: [[0.1, 1], [0.1, 1], [0.1, 1], [0.1, 1], [0.1, 1], [0.1, 1], [0.1, 1], [0.1, 1], [0.1, 1], [0.1, 1], _], notiz: "nach Bedarf" },
-    { name: "Leaf Green",      ml: ["spray", "spray", "spray", "spray", _, _, _, _, _, _, _], notiz: "1× pro Woche als Blattspray – nicht in die Gießkanne" },
-    { name: "Keep it Clean",   ml: [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1] }
-  ]
+// DutchPro (gemeinsam für Erde und Hydro/Coco)
+const DP_BASIS = [
+  { name: "Silica",      ml: [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, _] },
+  { name: "Multi Total", ml: [2, _, 1, _, 1, _, 1, _, 1, _, _], notiz: { 0: T("zum Angießen", "for the first watering") } },
+  { name: "Take Root",   ml: [1, 1, 1, 1, _, _, _, _, _, _, _] },
+  { name: "Explode",     ml: [_, _, _, _, 0.5, 0.5, 1, 1, 1.5, 1.5, _] }
+];
+const DP_OPTIONAL = [
+  { name: "Quantum Massive", ml: [_, _, _, _, _, 0.5, 0.5, 0.5, 0.5, 0.5, _], einheit: "g", optional: true },
+  { name: "Amino Strength",  ml: [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, _], optional: true, notiz: T("nur 1× pro Woche", "once a week only") },
+  { name: "Calmag",          ml: [...Array(10).fill([0.1, 1]), _], optional: true, notiz: T("nach Bedarf", "as needed") },
+  { name: "Leaf Green",      ml: ["spray", "spray", "spray", "spray", _, _, _, _, _, _, _], optional: true,
+    notiz: T("1× pro Woche als Blattspray – nicht in die Gießkanne", "once a week as a foliar spray – not in the watering can") },
+  { name: "Keep it Clean",   ml: Array(11).fill(0.1), optional: true }
+];
+function dutchpro(ab, ecBluete) {
+  const abVeg = [ab, ab, _, _, _, _, _, _, _, _, _], abBluete = [_, _, ab, ab, ab, ab, ab, ab, ab, ab, _];
+  return { ab: { veg: abVeg, bluete: abBluete },
+           ec: { hart: ["1,8 – 2,0", "1,8 – 2,0", ...Array(8).fill(ecBluete.hart), _],
+                 weich: ["1,8 – 2,0", "1,8 – 2,0", ...Array(8).fill(ecBluete.weich), _] } };
+}
+const DP_ERDE = dutchpro({ hart: [2, 3.5], weich: [2, 5] }, { hart: "1,8 – 2,3", weich: "1,8 – 2,4" });
+const DP_HYDRO = dutchpro({ hart: [2, 4], weich: [2, 5] }, { hart: "1,8 – 2,4", weich: "1,8 – 2,4" });
+
+// BioBizz
+const BB_HINWEISE = [
+  T("Laut BioBizz erst düngen, wenn die Pflanze 10–15 cm groß ist oder 2–4 Blätter hat. Lieber zu vorsichtig als zu viel.",
+    "BioBizz recommends starting to feed when the plant is 10–15 cm (4–6 in) tall or has 2–4 leaves. Better too little than too much."),
+  T("Alg-A-Mic, Acti-Vera und Fish-Mix können bis zur 2. Blühwoche auch 1–3× pro Woche als Blattdünger gesprüht werden.",
+    "Alg-A-Mic, Acti-Vera and Fish-Mix can also be sprayed as foliar feed 1–3× a week until week 2 of flower.")
+];
+const BB_FISH_NOTIZ = T("kann laut BioBizz in der Wachstumsphase Bio-Grow ersetzen – zur Blüte zu Bio-Grow wechseln",
+                        "can replace Bio-Grow during veg according to BioBizz – switch to Bio-Grow when flowering starts");
+const BB_CALMAG_NOTIZ = T("Vorbeugung bei Osmose-/weichem Wasser; bei Mangel laut BioBizz etwas mehr",
+                          "prevention with RO/soft water; slightly more if deficient according to BioBizz");
+function biobizz(staerkeGrow, mitAlgAMic, calmag) {
+  const g = staerkeGrow;
+  const p = [
+    { name: "Root-Juice", ml: [4, _, _, _, _, _, _, _, _, _, _] },
+    { name: "Bio-Grow",   ml: [_, ...g, _] },
+    { name: "Bio-Bloom",  ml: [_, _, 1, 2, 2, 3, 3, 4, 4, 4, _] },
+    { name: "Top-Max",    ml: [_, _, 1, 1, 1, 1, 1, 4, 4, 4, _] },
+    { name: "Fish-Mix",   ml: [_, ...g, _], optional: true, notiz: BB_FISH_NOTIZ },
+    { name: "Bio-Heaven", ml: [2, 2, 2, 2, 3, 4, 4, 5, 5, 5, _], optional: true }
+  ];
+  if (mitAlgAMic) p.push({ name: "Alg-A-Mic", ml: [_, _, 1, 2, 2, 3, 3, 4, 4, 4, _], optional: true });
+  p.push({ name: "Acti-Vera", ml: [2, 2, 2, 2, 3, 4, 4, 5, 5, 5, _], optional: true });
+  p.push({ name: "CalMag", ml: [...calmag, _], optional: true, notiz: BB_CALMAG_NOTIZ });
+  return p;
+}
+const BB_GROW_LIGHT = [2, 2, 2, 3, 3, 4, 4, 4, 4];   // Woche 2–10
+const BB_GROW_ALL   = [1, 1, 1, 1, 1, 1, 1, 1, 1];
+const BB_CALMAG_ERDE = [0.3, 0.3, 0.3, 0.3, 0.3, 0.5, 0.5, 0.8, 0.8, 0.8];
+const BB_CALMAG_COCO = [0.5, 0.5, 0.5, 0.5, 0.5, 1, 1, 1, 1, 1];
+
+// CANNA (Werte pro 10 l aus der Tabelle → pro Liter)
+function canna(basis) {
+  return [
+    ...basis,
+    { name: "Rhizotonic",  ml: [4, 2, 2, 0.5, 0.5, 0.5, _] },
+    { name: "Cannazym",    ml: [_, 2.5, 2.5, 2.5, 2.5, 2.5, [2.5, 5]],
+      notiz: { 6: T("bei wiederverwendetem Substrat laut CANNA bis 5 ml/l", "up to 5 ml/l with reused substrate according to CANNA") } },
+    { name: "Cannaboost",  ml: [_, _, 2, [2, 4], [2, 4], [2, 4], [2, 4]], optional: true,
+      notiz: T("Standard 2 ml/l, für mehr Blühkraft laut CANNA bis 4 ml/l", "standard 2 ml/l, up to 4 ml/l for more flower power according to CANNA") },
+    { name: "PK 13/14",    ml: [_, _, _, _, 1.5, _, _] }
+  ];
+}
+const CANNA_HINWEISE = [HINWEIS_EC_04, T("Die Dauer jeder Phase hängt von Sorte und Pflanze ab.", "The length of each phase depends on strain and plant.")];
+
+// Plagron (Werte pro 10 l aus der Tabelle → pro Liter)
+const PL = {
+  powerRoots:  { name: "Power Roots",      ml: [1, 1, 1, 1, 1, _, _, _, _, _, _], optional: true },
+  pureZym:     { name: "Pure Zym",         ml: [1, 1, 1, 1, 1, 1, _, _, _, _, _], optional: true },
+  greenSens:   { name: "Green Sensation",  ml: [_, _, _, _, _, 1, 1, 1, 1, 1, _], optional: true },
+  sugarRoyal:  { name: "Sugar Royal",      ml: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, _], optional: true },
+  powerBuds:   { name: "Power Buds",       ml: [_, _, 1, 1, 1, 1, 1, 1, 1, 1, _], optional: true },
+  hydroRoots:  { name: "Hydro Roots",      ml: [1, 1, 1, 1, 1, _, _, _, _, _, _], optional: true },
+  vitaRace:    { name: "Vita Race",        ml: [{ spray: 3 }, { spray: 3 }, { spray: 5 }, { spray: 5 }, { spray: 5 }, _, _, _, _, _, _], optional: true,
+                 notiz: T("laut Plagron nur 1× pro Woche als Spray – nicht in die Gießkanne", "once a week as a spray only according to Plagron – not in the watering can") }
 };
+const PL_HINWEISE = [T("Laut Plagron Nahrung bei jeder Bewässerung. Um die Wachstumsphase zu verlängern, die Dosierung von Woche 2 wiederholen.",
+                       "According to Plagron, feed with every watering. To extend veg, repeat the week 2 dose.")];
+const PL_TERRA_ZUSATZ = [PL.powerRoots, PL.pureZym, PL.greenSens, PL.sugarRoyal, PL.powerBuds];
+const PL_NATURAL_ZUSATZ = [PL.powerRoots, PL.pureZym, PL.greenSens, PL.sugarRoyal, PL.vitaRace];
 
+// ============================================================
+// DIE VORLAGEN
+// ============================================================
 const VORLAGEN = {
+  // ---------- DutchPro ----------
   "dutchpro-erde": {
-    titel: "DutchPro – Erde (Soil)",
-    medium: "Erde",
-    grundduenger: { wachstum: "Grow Soil", bluete: "Bloom Soil" },
-    abMax: { hart: 3.5, weich: 5.0 },       // A & B jeweils: min. 2,0 ml/L
-    ec:    { wachstum: "1,8 – 2,0", bluete: { hart: "1,8 – 2,3", weich: "1,8 – 2,4" } },
-    ph: "5,8 – 6,5"
+    marke: "DutchPro", titel: T("DutchPro – Erde (Soil)", "DutchPro – Soil"), medium: T("Erde", "soil"),
+    wochen: WOCHEN_DUTCHPRO, start: 2, wasser: true, ph: "5,8 – 6,5", ec: DP_ERDE.ec,
+    produkte: [
+      { name: "Grow Soil A", ml: DP_ERDE.ab.veg }, { name: "Grow Soil B", ml: DP_ERDE.ab.veg, notiz: NOTIZ_AB_EC },
+      { name: "Bloom Soil A", ml: DP_ERDE.ab.bluete }, { name: "Bloom Soil B", ml: DP_ERDE.ab.bluete, notiz: NOTIZ_AB_EC },
+      ...DP_BASIS, ...DP_OPTIONAL
+    ],
+    quelle: T("offizielle DutchPro-Düngetabelle V6.1 (ohne extra CO₂)", "official DutchPro feeding chart V6.1 (without extra CO₂)")
   },
   "dutchpro-hydro": {
-    titel: "DutchPro – Hydro/Coco",
-    medium: "Hydro/Coco",
-    grundduenger: { wachstum: "Grow Hydro/Coco", bluete: "Bloom Hydro/Coco" },
-    abMax: { hart: 4.0, weich: 5.0 },
-    ec:    { wachstum: "1,8 – 2,0", bluete: { hart: "1,8 – 2,4", weich: "1,8 – 2,4" } },
-    ph: "5,8 – 6,2"
+    marke: "DutchPro", titel: T("DutchPro – Hydro/Coco", "DutchPro – Hydro/Coco"), medium: T("Hydro/Coco", "hydro/coco"),
+    wochen: WOCHEN_DUTCHPRO, start: 2, wasser: true, ph: "5,8 – 6,2", ec: DP_HYDRO.ec,
+    produkte: [
+      { name: "Grow Hydro/Coco A", ml: DP_HYDRO.ab.veg }, { name: "Grow Hydro/Coco B", ml: DP_HYDRO.ab.veg, notiz: NOTIZ_AB_EC },
+      { name: "Bloom Hydro/Coco A", ml: DP_HYDRO.ab.bluete }, { name: "Bloom Hydro/Coco B", ml: DP_HYDRO.ab.bluete, notiz: NOTIZ_AB_EC },
+      ...DP_BASIS, ...DP_OPTIONAL
+    ],
+    quelle: T("offizielle DutchPro-Düngetabelle V6.1 (ohne extra CO₂)", "official DutchPro feeding chart V6.1 (without extra CO₂)")
+  },
+
+  // ---------- BioBizz ----------
+  "biobizz-lightmix": {
+    marke: "BioBizz", titel: T("BioBizz – Light-Mix (Erde)", "BioBizz – Light-Mix (soil)"), medium: T("Erde", "soil"),
+    wochen: WOCHEN_DURCHGEHEND, start: 2, ph: "6,2 – 6,5",
+    produkte: biobizz(BB_GROW_LIGHT, true, BB_CALMAG_ERDE), hinweise: BB_HINWEISE,
+    quelle: T("offizielles BioBizz-Düngerschema (DE 2020), Schema für Light-Mix/Coco-Mix", "official BioBizz feeding schedule (2020), Light-Mix/Coco-Mix chart")
+  },
+  "biobizz-cocomix": {
+    marke: "BioBizz", titel: T("BioBizz – Coco-Mix", "BioBizz – Coco-Mix"), medium: T("Coco", "coco"),
+    wochen: WOCHEN_DURCHGEHEND, start: 2, ph: "6,2 – 6,5",
+    produkte: biobizz(BB_GROW_LIGHT, true, BB_CALMAG_COCO),
+    hinweise: [...BB_HINWEISE, T("Bei Coco empfiehlt BioBizz, den pH-Wert anzupassen und ein Enzymprodukt (z. B. Acti-Vera) zu verwenden.",
+                                 "For coco, BioBizz recommends adjusting pH and using an enzyme product (e.g. Acti-Vera).")],
+    quelle: T("offizielles BioBizz-Düngerschema (DE 2020), Schema für Light-Mix/Coco-Mix", "official BioBizz feeding schedule (2020), Light-Mix/Coco-Mix chart")
+  },
+  "biobizz-allmix": {
+    marke: "BioBizz", titel: T("BioBizz – All-Mix (vorgedüngte Erde)", "BioBizz – All-Mix (pre-fertilized soil)"), medium: T("Erde", "soil"),
+    wochen: WOCHEN_DURCHGEHEND, start: 2, ph: "6,2 – 6,5",
+    produkte: biobizz(BB_GROW_ALL, false, BB_CALMAG_ERDE), hinweise: BB_HINWEISE,
+    quelle: T("offizielles BioBizz-Düngerschema (DE 2020), Schema für All-Mix", "official BioBizz feeding schedule (2020), All-Mix chart")
+  },
+
+  // ---------- CANNA ----------
+  "canna-terra": {
+    marke: "CANNA", titel: T("CANNA Terra (Erde)", "CANNA Terra (soil)"), medium: T("Erde", "soil"),
+    wochen: PHASEN_CANNA, start: 3, ph: "5,8 – 6,2", phasen: true,
+    ec: ["0,8 – 1,2", "1,1 – 1,5", "1,3 – 1,7", "1,6 – 2,0", "1,9 – 2,3", "1,4 – 1,8", "0,4"],
+    produkte: canna([
+      { name: "Terra Vega",   ml: [[1.5, 3.5], [3, 5], [3.5, 5.5], _, _, _, _] },
+      { name: "Terra Flores", ml: [_, _, _, [5, 7], [5, 7], [4, 6], _] }
+    ]),
+    hinweise: CANNA_HINWEISE, quelle: T("offizielles CANNA-Terra-Dosierschema", "official CANNA Terra feeding chart")
+  },
+  "canna-coco": {
+    marke: "CANNA", titel: T("CANNA Coco A+B", "CANNA Coco A+B"), medium: T("Coco", "coco"),
+    wochen: PHASEN_CANNA, start: 3, ph: "5,5 – 6,2", phasen: true,
+    ec: ["1,1 – 1,5", "1,3 – 1,7", "1,5 – 1,9", "1,8 – 2,2", "2,0 – 2,4", "1,4 – 1,8", "0,4"],
+    produkte: canna([
+      { name: "Coco A", ml: [[1.5, 2.5], [2, 3], [2.5, 3.5], [3, 4], [3, 4], [2, 3], _] },
+      { name: "Coco B", ml: [[1.5, 2.5], [2, 3], [2.5, 3.5], [3, 4], [3, 4], [2, 3], _], notiz: NOTIZ_AB }
+    ]),
+    hinweise: CANNA_HINWEISE, quelle: T("offizielles CANNA-Coco-Dosierschema", "official CANNA Coco feeding chart")
+  },
+  "canna-hydro": {
+    marke: "CANNA", titel: T("CANNA Hydro Vega/Flores", "CANNA Hydro Vega/Flores"), medium: T("Hydro", "hydro"),
+    wochen: PHASEN_CANNA, start: 3, ph: "5,2 – 6,2", phasen: true,
+    ec: ["1,1 – 1,5", "1,3 – 1,7", "1,6 – 2,0", "1,8 – 2,2", "1,9 – 2,3", "1,4 – 1,8", "0,4"],
+    produkte: canna([
+      { name: "Hydro Vega A",   ml: [[1, 2], [1.5, 2.5], [2, 3], _, _, _, _] },
+      { name: "Hydro Vega B",   ml: [[1, 2], [1.5, 2.5], [2, 3], _, _, _, _], notiz: NOTIZ_AB },
+      { name: "Hydro Flores A", ml: [_, _, _, [2.5, 3.5], [2.5, 3.5], [1.5, 2.5], _] },
+      { name: "Hydro Flores B", ml: [_, _, _, [2.5, 3.5], [2.5, 3.5], [1.5, 2.5], _], notiz: NOTIZ_AB }
+    ]),
+    hinweise: CANNA_HINWEISE, quelle: T("offizielles CANNA-Hydro-Dosierschema", "official CANNA Hydro feeding chart")
+  },
+
+  // ---------- Plagron ----------
+  "plagron-terra-lightmix": {
+    marke: "Plagron", titel: T("Plagron Terra – mit Lightmix", "Plagron Terra – with Lightmix"), medium: T("Erde", "soil"),
+    wochen: WOCHEN_DURCHGEHEND, start: 2, ph: "5,5 – 6,5",
+    ec: ["1,0", "1,6", "1,6", "1,6", "1,6", "1,8", "1,9", "2,0", "2,0", "2,0", _],
+    produkte: [
+      { name: "Terra Grow",  ml: [2.5, 5, _, _, _, _, _, _, _, _, _] },
+      { name: "Terra Bloom", ml: [_, _, 5, 5, 5, 4, 4.5, 5, 5, 5, _] },
+      ...PL_TERRA_ZUSATZ
+    ],
+    hinweise: [HINWEIS_EC_04, ...PL_HINWEISE], quelle: T("offizielles Plagron-Zuchtschema 100 % Terra", "official Plagron 100% Terra grow schedule")
+  },
+  "plagron-terra-growmix": {
+    marke: "Plagron", titel: T("Plagron Terra – mit Growmix (vorgedüngt)", "Plagron Terra – with Growmix (pre-fertilized)"), medium: T("Erde", "soil"),
+    wochen: WOCHEN_DURCHGEHEND, start: 3, ph: "5,5 – 6,5",
+    ec: ["0,6", "0,6", "0,6", "1,6", "1,6", "1,8", "1,9", "2,0", "2,0", "2,0", _],
+    produkte: [
+      { name: "Terra Bloom", ml: [_, _, _, 5, 5, 4, 4.5, 5, 5, 5, _] },
+      ...PL_TERRA_ZUSATZ
+    ],
+    hinweise: [HINWEIS_EC_04, T("Growmix ist vorgedüngt: Laut Plagron gibt es in den ersten 3 Wochen keinen Grunddünger.",
+                                "Growmix is pre-fertilized: according to Plagron, no base nutrient in the first 3 weeks."), ...PL_HINWEISE],
+    quelle: T("offizielles Plagron-Zuchtschema 100 % Terra", "official Plagron 100% Terra grow schedule")
+  },
+  "plagron-natural-promix": {
+    marke: "Plagron", titel: T("Plagron Natural (Alga) – mit Promix", "Plagron Natural (Alga) – with Promix"), medium: T("Erde", "soil"),
+    wochen: WOCHEN_DURCHGEHEND, start: 2, ph: "5,5 – 6,5",
+    produkte: [
+      { name: "Alga Grow",  ml: [2, 4, _, _, _, _, _, _, _, _, _] },
+      { name: "Alga Bloom", ml: [_, _, 4, 4, 4, 3, 3.5, 4, 4, 4, _] },
+      ...PL_NATURAL_ZUSATZ
+    ],
+    hinweise: PL_HINWEISE, quelle: T("offizielles Plagron-Zuchtschema 100 % Natural", "official Plagron 100% Natural grow schedule")
+  },
+  "plagron-natural-allmix": {
+    marke: "Plagron", titel: T("Plagron Natural (Alga) – mit Allmix/Royalmix/Batmix", "Plagron Natural (Alga) – with Allmix/Royalmix/Batmix"), medium: T("Erde", "soil"),
+    wochen: WOCHEN_DURCHGEHEND, start: 4, ph: "5,5 – 6,5",
+    produkte: [
+      { name: "Alga Bloom", ml: [_, _, _, _, 4, 3, 3.5, 4, 4, 4, _] },
+      ...PL_NATURAL_ZUSATZ
+    ],
+    hinweise: [T("Allmix, Royalmix und Batmix sind stark vorgedüngt: Laut Plagron gibt es erst ab Woche 5 Grunddünger.",
+                 "Allmix, Royalmix and Batmix are heavily pre-fertilized: according to Plagron, base nutrient only from week 5."), ...PL_HINWEISE],
+    quelle: T("offizielles Plagron-Zuchtschema 100 % Natural", "official Plagron 100% Natural grow schedule")
+  },
+  "plagron-coco": {
+    marke: "Plagron", titel: T("Plagron Cocos A+B", "Plagron Cocos A+B"), medium: T("Coco", "coco"),
+    wochen: WOCHEN_DURCHGEHEND, start: 2, ph: "5,5 – 6,5",
+    ec: ["1,3", "1,5", "1,7", "1,9", "2,1", "2,5", "2,5", "2,5", "2,5", "2,5", _],
+    produkte: [
+      { name: "Cocos A", ml: [1.5, 2, 2.5, 3, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5, _] },
+      { name: "Cocos B", ml: [1.5, 2, 2.5, 3, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5, _], notiz: NOTIZ_AB },
+      ...PL_TERRA_ZUSATZ
+    ],
+    hinweise: [HINWEIS_EC_04, T("Werte für Handbewässerung. Für Bewässerungssysteme empfiehlt Plagron Hydro Roots statt Power Roots/Pure Zym/Sugar Royal.",
+                                "Values for hand watering. For irrigation systems Plagron recommends Hydro Roots instead of Power Roots/Pure Zym/Sugar Royal."), ...PL_HINWEISE],
+    quelle: T("offizielles Plagron-Zuchtschema 100 % Coco", "official Plagron 100% Coco grow schedule")
+  },
+  "plagron-hydro": {
+    marke: "Plagron", titel: T("Plagron Hydro A+B", "Plagron Hydro A+B"), medium: T("Hydro", "hydro"),
+    wochen: WOCHEN_DURCHGEHEND, start: 2, ph: "5,5 – 6,5",
+    ec: ["1,4", "1,6", "1,8", "1,9", "2,0", "2,3", "2,3", "2,3", "2,3", "2,3", _],
+    produkte: [
+      { name: "Hydro A", ml: [1.4, 1.6, 1.8, 2, 2.2, 2.5, 2.5, 2.5, 2.5, 2.5, _] },
+      { name: "Hydro B", ml: [1.4, 1.6, 1.8, 2, 2.2, 2.5, 2.5, 2.5, 2.5, 2.5, _], notiz: NOTIZ_AB },
+      PL.hydroRoots, PL.greenSens, PL.powerBuds
+    ],
+    hinweise: [HINWEIS_EC_04, ...PL_HINWEISE], quelle: T("offizielles Plagron-Zuchtschema 100 % Hydro", "official Plagron 100% Hydro grow schedule")
   }
 };
+
+// ============================================================
+// Anzeige (wird von duenger-rechner.html und en/nutrient-calculator.html genutzt)
+// ============================================================
+
+// Auswahlliste der Vorlagen, nach Marke gruppiert
+function vorlageOptionen(lang) {
+  const marken = {};
+  for (const [key, v] of Object.entries(VORLAGEN)) (marken[v.marke] = marken[v.marke] || []).push(`<option value="${key}">${v.titel[lang]}</option>`);
+  return Object.entries(marken).map(([m, opts]) => `<optgroup label="${m}">${opts.join("")}</optgroup>`).join("");
+}
+
+// Auswahlliste der Wochen/Phasen einer Vorlage
+function vorlageWochen(key, lang) {
+  return VORLAGEN[key].wochen.map((w, i) => `<option value="${i}">${w[lang]}</option>`).join("");
+}
+
+// Ergebnis berechnen: liefert { titelWoche, html, hinweis }
+// o = { liter (immer in Litern), woche, wasser, optional, lang: "de"|"en" }
+function vorlageBerechnen(key, o) {
+  const v = VORLAGEN[key], en = o.lang === "en";
+  const L = x => (x ? x[o.lang] : "");
+  const fmt = n => en ? n.toFixed(1) : n.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const komma = s => en ? s.replace(/,/g, ".") : s;
+  const sicher = t => String(t).replace(/[&<>"']/g, z => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[z]));
+  const gross = t => `<b style="font-size:1.4rem">${t}</b>`;
+  const zeile = (name, menge, notiz) => `
+    <div style="padding:.6rem 0;border-bottom:1px solid var(--border)">
+      <div class="balken-kopf" style="align-items:baseline"><span>${sicher(name)}</span><span>${menge}</span></div>
+      ${notiz ? `<div class="ideal" style="margin:0;font-size:.85rem">${sicher(notiz)}</div>` : ""}
+    </div>`;
+  const wasserWert = x => (x && typeof x === "object" && !Array.isArray(x) && "hart" in x) ? x[o.wasser] : x;
+
+  const w = v.wochen[o.woche] ? o.woche : v.start;
+  const woche = v.wochen[w];
+  const spray = en ? "foliar spray" : "Blattspray";
+
+  const zeilen = [];
+  let hatOptionale = false;
+  for (const p of v.produkte) {
+    const x = wasserWert(p.ml[w]);
+    if (x === null || x === undefined) continue;
+    if (p.optional) { hatOptionale = true; if (!o.optional) continue; }
+    const einheit = p.einheit || "ml";
+    let menge;
+    if (x === "spray") menge = spray;
+    else if (typeof x === "object" && !Array.isArray(x) && "spray" in x) menge = `${spray} · ${fmt(x.spray)} ml/l`;
+    else if (Array.isArray(x)) menge = `${gross(fmt(x[0] * o.liter) + "–" + fmt(x[1] * o.liter))} ${einheit}`;
+    else menge = `${gross(fmt(x * o.liter))} ${einheit}`;
+    const notiz = p.notiz ? (p.notiz.de ? p.notiz : p.notiz[w]) : null;
+    zeilen.push(zeile(p.name, menge, L(notiz)));
+  }
+
+  let html;
+  if (woche.typ === "spuelen") {
+    html = `<p><strong>${en ? "Plain water only." : "Nur klares Wasser."}</strong> ` +
+           (en ? `${v.marke} recommends no nutrients in this week` : `In dieser Woche gibt es laut ${v.marke} keinen Dünger mehr`) +
+           (zeilen.length ? (en ? ", optionally just:" : ", optional nur noch:") : ".") + "</p>" + zeilen.join("");
+  } else {
+    html = zeilen.length ? zeilen.join("") :
+      `<p class="ideal">${en ? "No nutrients in this week according to the manufacturer." : "Laut Hersteller in dieser Woche kein Dünger."}</p>`;
+  }
+
+  const h = [];
+  if (woche.typ === "spuelen") {
+    h.push(en ? "💧 Check the pH of your water when flushing too." : "💧 Den pH-Wert des Wassers auch beim Spülen prüfen.");
+  } else {
+    const ec = v.ec ? (Array.isArray(v.ec) ? v.ec[w] : v.ec[o.wasser][w]) : null;
+    h.push((ec ? `🎯 ${en ? "Target EC" : "Ziel-EC"}: <strong>${komma(ec)}</strong> · ` : "🎯 ") +
+           `${en ? "Target pH" : "Ziel-pH"}: <strong>${komma(v.ph)}</strong>`);
+    h.push(en ? "💉 Add each product to the water separately and stir. Adjust pH last."
+              : "💉 Jedes Produkt einzeln ins Wasser geben und umrühren. pH erst ganz zum Schluss einstellen.");
+  }
+  (v.hinweise || []).forEach(x => h.push("ℹ️ " + L(x)));
+  if (hatOptionale && !o.optional) h.push(en ? "➕ You can show optional additives above." : "➕ Optionale Zusatzstoffe kannst du oben einblenden.");
+  h.push(`<small class="ideal">${en ? "Source:" : "Quelle:"} ${L(v.quelle)}. ${en ? "Manufacturer guidelines, no guarantee." : "Richtwerte des Herstellers, ohne Gewähr."}</small>`);
+
+  return { titelWoche: L(woche), html, hinweis: h.join("<br>") };
+}
