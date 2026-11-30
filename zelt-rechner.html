@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  GROW-RECHNER – Seite 6: Zelt- & Abluft-Rechner
+  ============================================================
+  Aus der Zeltgröße werden berechnet: nötige Abluftleistung, passender Lüfter,
+  Aktivkohlefilter, Umluft, Topfgröße pro Pflanze und benötigte Lampenleistung.
+-->
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abluft-Rechner &amp; Zeltgrößen-Rechner – welcher Lüfter für mein Growzelt? | Grow-Rechner</title>
+  <meta name="description" content="Kostenloser Abluft-Rechner für Growzelte: Berechne die nötige Lüfterleistung in m³/h, den passenden Rohrdurchmesser, Aktivkohlefilter, Topfgröße und Lampenleistung für dein Zelt.">
+  <link rel="stylesheet" href="style.css">
+  <!-- Icon im Browser-Tab und auf dem Handy-Startbildschirm -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+
+<body>
+  <header>
+    <a class="logo" href="./">🌱 Grow-Rechner</a>
+    <h1>Zelt- &amp; Abluft-Rechner</h1>
+    <p>Welcher Lüfter passt zu deinem Growzelt? Berechne Abluftleistung, Aktivkohlefilter, Topfgröße und Lampenleistung, alles aus der Größe deines Zelts.</p>
+  </header>
+
+  <main>
+    <!-- ======== 1. ZELT ======== -->
+    <section class="card">
+      <h2>Dein Zelt</h2>
+      <div class="eingaben">
+        <div>
+          <label for="zelt">Zeltgröße</label>
+          <select id="zelt">
+            <option value="60x60x160">60 × 60 × 160 cm</option>
+            <option value="80x80x160" selected>80 × 80 × 160 cm</option>
+            <option value="100x100x200">100 × 100 × 200 cm</option>
+            <option value="120x120x200">120 × 120 × 200 cm</option>
+            <option value="150x150x200">150 × 150 × 200 cm</option>
+            <option value="120x60x180">120 × 60 × 180 cm</option>
+            <option value="eigene">Eigene Größe …</option>
+          </select>
+        </div>
+        <div>
+          <label for="breite">Breite <small>(cm)</small></label>
+          <input id="breite" type="number" value="80" min="20" max="500" step="5">
+        </div>
+        <div>
+          <label for="tiefe">Tiefe <small>(cm)</small></label>
+          <input id="tiefe" type="number" value="80" min="20" max="500" step="5">
+        </div>
+        <div>
+          <label for="hoehe">Höhe <small>(cm)</small></label>
+          <input id="hoehe" type="number" value="160" min="50" max="300" step="5">
+        </div>
+        <div>
+          <label for="pflanzen">Anzahl Pflanzen</label>
+          <select id="pflanzen">
+            <option value="1">1 Pflanze</option>
+            <option value="2" selected>2 Pflanzen</option>
+            <option value="3">3 Pflanzen (gesetzliches Maximum)</option>
+          </select>
+        </div>
+      </div>
+
+      <h2 style="margin-top:1.4rem">Deine Bedingungen</h2>
+      <div class="optionen">
+        <label><input type="checkbox" id="filter" checked> Aktivkohlefilter gegen Geruch</label>
+        <label><input type="checkbox" id="ndl"> NDL-Lampe statt LED (mehr Wärme)</label>
+        <label><input type="checkbox" id="warm"> Warmer Raum (oft über 25 °C)</label>
+        <label><input type="checkbox" id="rohr"> Lange Abluftleitung (über 2 m oder viele Bögen)</label>
+      </div>
+    </section>
+
+    <!-- ======== 2. ERGEBNIS: ABLUFT ======== -->
+    <section class="card ergebnis">
+      <div>Benötigte Abluftleistung</div>
+      <div class="gross-wert" id="abluft">–</div>
+      <p class="tipp" id="lueftertipp"></p>
+      <div class="kennzahlen">
+        <div class="kennzahl"><b id="volumen">–</b><small>Zeltvolumen</small></div>
+        <div class="kennzahl"><b id="luefter">–</b><small>empfohlener Lüfter</small></div>
+        <div class="kennzahl"><b id="kohle">–</b><small>Aktivkohlefilter mind.</small></div>
+        <div class="kennzahl"><b id="umluft">–</b><small>Umluft-Ventilatoren</small></div>
+      </div>
+    </section>
+
+    <!-- ======== 3. ERGEBNIS: PFLANZEN & LICHT ======== -->
+    <section class="card">
+      <h2>Pflanzen, Töpfe &amp; Licht</h2>
+      <div class="kennzahlen" style="margin-top:0">
+        <div class="kennzahl"><b id="flaecheProPflanze">–</b><small>Platz pro Pflanze</small></div>
+        <div class="kennzahl"><b id="topf">–</b><small>empfohlene Topfgröße</small></div>
+        <div class="kennzahl"><b id="lampe">–</b><small>LED für die Blüte</small></div>
+      </div>
+      <p class="tipp" id="pflanzentipp" style="margin-left:0"></p>
+      <p class="ideal">Genauer berechnen, ob deine Lampe reicht: <a href="licht-rechner.html">zum Licht-Rechner →</a></p>
+    </section>
+
+    <!-- Produktempfehlungen: erscheinen automatisch, sobald in empfehlungen.js Links eingetragen sind -->
+    <section id="empfehlungen" data-seite="zelt"></section>
+
+    <!-- ======== 4. ERKLÄRTEXT ======== -->
+    <section class="card">
+      <h2>Warum ist Abluft so wichtig?</h2>
+      <p>Die Abluft führt warme, feuchte und verbrauchte Luft aus dem Zelt und saugt frische Luft mit neuem CO₂ nach. Ohne ausreichende Abluft steigen Temperatur und Luftfeuchtigkeit schnell an. Das bremst das Wachstum und fördert Schimmel. Außerdem sorgt der leichte Unterdruck dafür, dass Gerüche nur über den Aktivkohlefilter nach außen gelangen.</p>
+      <h2>So wird gerechnet</h2>
+      <p>Als Faustregel sollte die Luft im Zelt <strong>etwa einmal pro Minute komplett ausgetauscht</strong> werden. Daraus ergibt sich: <strong>Zeltvolumen (m³) × 60 = Grundbedarf in m³/h</strong>. Für Aktivkohlefilter, lange Rohre, NDL-Lampen und warme Räume kommen jeweils Zuschläge dazu, weil der Lüfter dort gegen mehr Widerstand oder mehr Wärme arbeiten muss.</p>
+      <p>Der empfohlene Lüfter hat zusätzlich etwa <strong>25 % Reserve</strong>. So kann er mit Drehzahlregler leise im mittleren Bereich laufen statt dauerhaft auf Vollgas. Die Herstellerangaben gelten nämlich ohne Filter und Rohre, in der Praxis schafft ein Lüfter deutlich weniger.</p>
+      <h2>Tipps für den Aufbau</h2>
+      <ul>
+        <li><strong>Abluft oben, Zuluft unten:</strong> Warme Luft steigt nach oben, dort wird sie abgesaugt. Frische Luft strömt durch die unteren Öffnungen nach.</li>
+        <li><strong>Filter und Lüfter passend wählen:</strong> Der Aktivkohlefilter sollte mindestens so viel Luft durchlassen, wie der Lüfter fördert, und denselben Anschlussdurchmesser haben.</li>
+        <li><strong>EC-Lüfter</strong> sind leiser, sparsamer und lassen sich besser regeln als einfache AC-Lüfter.</li>
+        <li><strong>Umluft nicht vergessen:</strong> Ein kleiner Clip-Ventilator bewegt die Blätter leicht, stärkt die Stängel und verhindert feuchte Luftpolster.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <a href="./">← Alle Rechner</a><br><br>
+    Grow-Rechner – Informationen für den legalen Eigenanbau gemäß Konsumcannabisgesetz (KCanG), ab 18 Jahren.<br>
+    Alle Angaben ohne Gewähr.
+    <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a>
+  </footer>
+
+  <script>
+    // ============================================================
+    // JAVASCRIPT – Abluft, Töpfe und Licht berechnen
+    // ============================================================
+
+    // Zuschläge auf den Grundbedarf (1,25 = +25 %)
+    const ZUSCHLAEGE = {
+      filter: 1.30,   // Aktivkohlefilter bremst die Luft
+      ndl:    1.25,   // NDL erzeugt deutlich mehr Wärme als LED
+      warm:   1.20,   // warmer Raum → mehr Luft nötig zum Kühlen
+      rohr:   1.15    // lange Rohre / Bögen → mehr Widerstand
+    };
+
+    // Typische Rohrlüfter-Klassen: Anschluss in mm und ungefähre Förderleistung in m³/h
+    const LUEFTER = [
+      { mm: 100, m3h: 250 },
+      { mm: 125, m3h: 400 },
+      { mm: 150, m3h: 600 },
+      { mm: 200, m3h: 1000 },
+      { mm: 250, m3h: 1500 }
+    ];
+
+    // Für den Licht-Tipp: Blüte-Ziel 600–900 µmol/m²/s mit einer guten LED (2,5 µmol/J, 85 % Nutzung)
+    const LED_EFFIZIENZ = 2.5, NUTZANTEIL = 0.85;
+
+    const zahl = (w, s = 0) => w.toLocaleString("de-DE", { minimumFractionDigits: s, maximumFractionDigits: s });
+    const lies = id => parseFloat(document.getElementById(id).value) || 0;
+    const an = id => document.getElementById(id).checked;
+    const runde = (w, auf) => Math.round(w / auf) * auf;
+
+    function berechne() {
+      const b = lies("breite") / 100, t = lies("tiefe") / 100, h = lies("hoehe") / 100;  // in Metern
+      const flaeche = b * t;
+      const volumen = flaeche * h;
+      const pflanzen = parseInt(document.getElementById("pflanzen").value);
+
+      // --- Abluft ---
+      let bedarf = volumen * 60;                           // einmal pro Minute austauschen
+      for (const key in ZUSCHLAEGE) if (an(key)) bedarf *= ZUSCHLAEGE[key];
+      const mitReserve = bedarf * 1.25;                    // 25 % Reserve für den Drehzahlregler
+      const luefter = LUEFTER.find(l => l.m3h >= mitReserve) || LUEFTER[LUEFTER.length - 1];
+
+      document.getElementById("volumen").textContent = zahl(volumen, 2) + " m³";
+      document.getElementById("abluft").innerHTML = zahl(runde(bedarf, 10)) + " <span>m³/h</span>";
+      document.getElementById("luefter").textContent = `${luefter.mm} mm`;
+      document.getElementById("kohle").textContent = an("filter") ? `${zahl(runde(mitReserve, 50))} m³/h` : "–";
+      document.getElementById("umluft").textContent = flaeche <= 0.7 ? "1 Clip-Ventilator" : flaeche <= 1.5 ? "2 Clip-Ventilatoren" : "2–3 Ventilatoren";
+
+      document.getElementById("lueftertipp").textContent =
+        `Nimm einen Rohrlüfter mit ${luefter.mm} mm Anschluss und ca. ${zahl(luefter.m3h)} m³/h Herstellerangabe, am besten mit Drehzahlregler oder als EC-Lüfter.` +
+        (mitReserve > LUEFTER[LUEFTER.length - 1].m3h ? " Bei dieser Größe können auch zwei Lüfter sinnvoll sein." : "");
+
+      // --- Pflanzen & Töpfe ---
+      const proPflanze = flaeche / pflanzen;               // m² pro Pflanze
+      const topfL = proPflanze * 40;                       // Faustregel: ca. 40 Liter Erde pro m² Grundfläche
+      const topfMin = Math.max(5, runde(topfL * 0.8, 5)), topfMax = Math.max(topfMin + 5, runde(topfL * 1.2, 5));
+      const seite = Math.sqrt(proPflanze) * 100;           // als Quadrat ausgedrückt, in cm
+      document.getElementById("flaecheProPflanze").textContent = proPflanze > 0 ? `ca. ${zahl(seite)} × ${zahl(seite)} cm` : "–";
+      document.getElementById("topf").textContent = `${topfMin}–${topfMax} Liter`;
+
+      // --- Licht ---
+      const wattFuer = ziel => ziel * flaeche / (LED_EFFIZIENZ * NUTZANTEIL);
+      document.getElementById("lampe").textContent = `${zahl(runde(wattFuer(600), 10))}–${zahl(runde(wattFuer(900), 10))} W`;
+
+      let tipp;
+      if (proPflanze < 0.2)      tipp = "⚠️ Sehr wenig Platz pro Pflanze. Weniger Pflanzen werden oft größer und bringen insgesamt genauso viel Ertrag, bei weniger Arbeit.";
+      else if (proPflanze > 0.8) tipp = "🌳 Viel Platz pro Pflanze. Mit Techniken wie Herunterbinden (LST) oder einem Netz (SCROG) nutzt du die Fläche optimal aus.";
+      else                       tipp = "✅ Gute Aufteilung. Jede Pflanze hat genug Platz, um sich zu entfalten.";
+      tipp += ` Die LED-Angabe bezieht sich auf die echte Leistungsaufnahme einer guten LED (ca. 2,5 µmol/J).`;
+      document.getElementById("pflanzentipp").textContent = tipp;
+    }
+
+    // Zeltgröße aus der Liste → Felder ausfüllen
+    document.getElementById("zelt").addEventListener("input", e => {
+      if (e.target.value !== "eigene") {
+        const [b, t, h] = e.target.value.split("x");
+        document.getElementById("breite").value = b;
+        document.getElementById("tiefe").value = t;
+        document.getElementById("hoehe").value = h;
+      }
+      berechne();
+    });
+
+    // Maße von Hand geändert → Liste auf "Eigene Größe"
+    for (const id of ["breite", "tiefe", "hoehe"]) {
+      document.getElementById(id).addEventListener("input", () => {
+        document.getElementById("zelt").value = "eigene";
+        berechne();
+      });
+    }
+
+    for (const id of ["pflanzen", "filter", "ndl", "warm", "rohr"]) {
+      document.getElementById(id).addEventListener("input", berechne);
+    }
+    berechne();
+  </script>
+  <script src="empfehlungen.js"></script>
+</body>
+</html>

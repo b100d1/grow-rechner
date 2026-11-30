@@ -36,6 +36,12 @@ const EMPFEHLUNGEN = {
     { titel: "Lampenaufhängung (Rollen)",   grund: "Damit stellst du die Höhe der Lampe stufenlos ein.", link: "" },
     { titel: "Digitale Zeitschaltuhr",      grund: "Sorgt für exakte Lichtzeiten, z. B. 18/6 oder 12/12.", link: "" }
   ],
+  zelt: [
+    { titel: "Growzelt (passende Größe)",   grund: "Lichtdicht, mit reflektierenden Wänden und fertigen Öffnungen für Abluft und Kabel.", link: "" },
+    { titel: "EC-Rohrlüfter mit Regler",    grund: "Leise, sparsam und stufenlos regelbar, im passenden Rohrdurchmesser.", link: "" },
+    { titel: "Aktivkohlefilter",            grund: "Hält Gerüche im Zelt. Muss zur Leistung und zum Anschluss des Lüfters passen.", link: "" },
+    { titel: "Clip-Ventilator",             grund: "Sorgt für Umluft im Zelt und stärkt die Stängel.", link: "" }
+  ],
   ernte: [
     { titel: "Taschenmikroskop (60–100x)",  grund: "Damit erkennst du, ob die Trichome klar, milchig oder bernsteinfarben sind.", link: "" },
     { titel: "Trocknungsnetz",              grund: "Platzsparendes Trocknen der Ernte mit guter Luftzirkulation.", link: "" },

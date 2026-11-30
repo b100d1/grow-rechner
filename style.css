@@ -78,6 +78,11 @@ input, select {
 }
 input:focus, select:focus { outline: 2px solid var(--accent); border-color: transparent; }
 
+/* ---------- Ankreuzfelder (Checkboxen) ---------- */
+.optionen { display: grid; gap: .6rem; }
+.optionen label { display: flex; align-items: center; gap: .6rem; font-weight: 500; margin: 0; cursor: pointer; }
+.optionen input[type="checkbox"] { width: 1.2rem; height: 1.2rem; padding: 0; accent-color: var(--accent); flex-shrink: 0; }
+
 /* ---------- Knöpfe ---------- */
 button {
   font: inherit;
