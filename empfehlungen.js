@@ -29,6 +29,12 @@ const EMPFEHLUNGEN = {
     { titel: "pH-Minus / pH-Plus",          grund: "Zum Einstellen des pH-Werts nach dem Mischen.", link: "" },
     { titel: "Dosierspritzen-Set",          grund: "Für genaue Mengen unter 5 ml, eine Spritze pro Dünger.", link: "" },
     { titel: "EC-Messgerät",                grund: "Zeigt, wie stark deine Nährlösung wirklich ist.", link: "" }
+  ],
+  ernte: [
+    { titel: "Taschenmikroskop (60–100x)",  grund: "Damit erkennst du, ob die Trichome klar, milchig oder bernsteinfarben sind.", link: "" },
+    { titel: "Trocknungsnetz",              grund: "Platzsparendes Trocknen der Ernte mit guter Luftzirkulation.", link: "" },
+    { titel: "Mini-Hygrometer für Gläser",  grund: "Überwacht die Luftfeuchte beim Fermentieren in Einmachgläsern.", link: "" },
+    { titel: "Einmachgläser (Bügelglas)",   grund: "Zum luftdichten Lagern und Fermentieren nach dem Trocknen.", link: "" }
   ]
 };
 

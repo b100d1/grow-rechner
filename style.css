@@ -173,6 +173,26 @@ td.aktuell { outline: 3px solid var(--text); outline-offset: -3px; }
 .balken { height: 10px; background: var(--bg); border-radius: 999px; overflow: hidden; margin-top: .25rem; }
 .balken div { height: 100%; background: var(--accent); border-radius: 999px; }
 
+/* ---------- Zeitplan (Erntezeit-Rechner) ---------- */
+.schritt {
+  border-left: 3px solid var(--border);
+  padding: .3rem 0 .9rem 1rem;
+  position: relative;
+}
+.schritt::before {               /* der Punkt auf der Zeitleiste */
+  content: "";
+  position: absolute; left: -8px; top: .55rem;
+  width: 13px; height: 13px; border-radius: 50%;
+  background: var(--card); border: 3px solid var(--border);
+}
+.schritt.erledigt { border-left-color: var(--accent); }
+.schritt.erledigt::before { background: var(--accent); border-color: var(--accent); }
+.schritt.aktuell::before { border-color: var(--accent); }
+.schritt-kopf { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+.schritt-kopf span { color: var(--muted); font-size: .9rem; }
+.schritt-info { color: var(--muted); font-size: .9rem; }
+.schritt-jetzt { color: var(--accent); font-weight: 700; font-size: .85rem; margin-top: .2rem; }
+
 /* ---------- Produktempfehlungen (Affiliate) ---------- */
 .anzeige-kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
 .anzeige-label {
