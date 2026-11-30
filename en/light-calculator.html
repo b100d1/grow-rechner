@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<!-- GROW CALCULATOR – Light calculator (English version of licht-rechner.html) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grow Light Calculator: PPFD &amp; DLI – Is My LED Strong Enough? | Grow Calculator</title>
+  <meta name="description" content="Free grow light calculator: estimate PPFD and DLI from your LED wattage and tent size (2x2, 3x3, 4x4 ft or cm) and find out how many watts you need for veg and flower.">
+  <link rel="canonical" href="https://b100d1.github.io/grow-rechner/en/light-calculator.html">
+  <link rel="alternate" hreflang="en" href="https://b100d1.github.io/grow-rechner/en/light-calculator.html">
+  <link rel="alternate" hreflang="de" href="https://b100d1.github.io/grow-rechner/licht-rechner.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Grow Calculator">
+  <meta property="og:title" content="Grow Light Calculator: PPFD &amp; DLI">
+  <meta property="og:description" content="Is your LED strong enough for your tent? PPFD, DLI and the right wattage for every stage.">
+  <meta property="og:url" content="https://b100d1.github.io/grow-rechner/en/light-calculator.html">
+  <meta property="og:image" content="https://b100d1.github.io/grow-rechner/vorschau/en-light-calculator.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+
+<body>
+  <div class="sprache"><a href="../licht-rechner.html" hreflang="de">🇩🇪 Deutsch</a></div>
+  <header>
+    <a class="logo" href="./">🌱 Grow Calculator</a>
+    <h1>Grow Light Calculator</h1>
+    <p>Is your light strong enough for your tent? Calculate how much light (PPFD and DLI) reaches your plants and how many watts you really need.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="einheiten"><label for="units" style="margin:0">Units</label>
+        <select id="units"><option value="metric">Metric (cm)</option><option value="imperial">US (feet)</option></select>
+      </div>
+      <h2>Your tent</h2>
+      <div class="eingaben">
+        <div><label for="zelt">Tent size</label><select id="zelt"></select></div>
+        <div><label for="breite">Width <small class="u-len">(cm)</small></label><input id="breite" type="number" value="80" min="0" step="any"></div>
+        <div><label for="tiefe">Depth <small class="u-len">(cm)</small></label><input id="tiefe" type="number" value="80" min="0" step="any"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Your light</h2>
+      <div class="eingaben">
+        <div><label for="watt">Power <small>(actual watts)</small></label><input id="watt" type="number" value="150" min="0" step="5"></div>
+        <div><label for="effizienz">Light type</label>
+          <select id="effizienz">
+            <option value="1.6">HPS (approx. 1.6 µmol/J)</option>
+            <option value="2.0">Basic LED (approx. 2.0 µmol/J)</option>
+            <option value="2.5" selected>Good LED (approx. 2.5 µmol/J)</option>
+            <option value="2.8">Very good LED (approx. 2.8 µmol/J)</option>
+          </select></div>
+        <div><label for="dimmer">Dimmer <small>(%)</small></label><input id="dimmer" type="number" value="100" min="0" max="100" step="5"></div>
+        <div><label for="phase">Growth stage</label>
+          <select id="phase"><option value="keimling">Seedling / clone</option><option value="wachstum">Vegetative</option><option value="bluete" selected>Flowering</option></select></div>
+        <div><label for="stunden">Light per day <small>(hours)</small></label><input id="stunden" type="number" value="12" min="1" max="24" step="1"></div>
+      </div>
+      <p class="ideal" style="margin-bottom:0">💡 Enter the <strong>actual power draw</strong> (usually in small print on the label), not the “equivalent to 1000 W” marketing claim.</p>
+    </section>
+
+    <section class="card ergebnis">
+      <div>Average light at canopy</div>
+      <div class="gross-wert" id="ppfd">–</div>
+      <div class="status" id="status">–</div>
+      <p class="tipp" id="tipp"></p>
+      <div class="kennzahlen">
+        <div class="kennzahl"><b id="dli">–</b><small>DLI (daily light)</small></div>
+        <div class="kennzahl"><b id="wattProQm">–</b><small id="wattEinheit">watts per m²</small></div>
+        <div class="kennzahl"><b id="empfohlen">–</b><small>recommended for this stage</small></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>What are PPFD and DLI?</h2>
+      <p><strong>PPFD</strong> (photosynthetic photon flux density) is the amount of usable light reaching one square meter per second, in µmol/m²/s. It's the key number for judging a grow light. Lux or “equivalent watts” are not suitable for that.</p>
+      <p><strong>DLI</strong> (daily light integral) is the total amount of light per day in mol/m²/day. It depends on PPFD <em>and</em> hours of light.</p>
+      <h2>Recommended values</h2>
+      <ul>
+        <li><strong>Seedlings / clones:</strong> 200 – 400 µmol/m²/s</li>
+        <li><strong>Vegetative:</strong> 400 – 600 µmol/m²/s</li>
+        <li><strong>Flowering:</strong> 600 – 900 µmol/m²/s</li>
+      </ul>
+      <h2>How it's calculated</h2>
+      <p>The light produces <strong>watts × efficiency (µmol/J)</strong> of photons per second (PPF). In a tent with reflective walls, about 85 % of that reaches the plants. Divided by the area, that gives the average PPFD. It's brighter in the center and darker at the edges; for exact readings at specific spots you need a PAR meter.</p>
+    </section>
+
+    <section class="card faq">
+      <h2>Frequently asked questions</h2>
+      <details><summary>How many LED watts do I need for a 2x4 or 4x4 tent?</summary><p>For flowering at 600–900 µmol/m²/s with a good LED (about 2.5 µmol/J): a <strong>2x4 ft</strong> tent needs roughly <strong>210–310 W</strong>, a <strong>4x4 ft</strong> tent roughly <strong>420–630 W</strong> of actual power draw.</p></details>
+      <details><summary>How many watts per square foot?</summary><p>For flowering with a good LED, about <strong>26–39 W per square foot</strong> (280–420 W per m²). Veg and seedlings need much less.</p></details>
+      <details><summary>How high should my LED hang above the plants?</summary><p>It depends on the light, so check the manufacturer's recommendation. For many LEDs it's roughly 12–24 inches (30–60 cm). Start higher or dimmed and lower gradually. Bleached, yellowish top leaves are a sign of too much light.</p></details>
+    </section>
+
+    <section class="card passende">
+      <h2>Related calculators</h2>
+      <div class="kacheln" style="margin-top:0">
+        <a class="kachel" href="electricity-cost-calculator.html"><div class="symbol">⚡</div><h3>Electricity Cost</h3><p>What does your light cost per month and per gram?</p></a>
+        <a class="kachel" href="grow-tent-calculator.html"><div class="symbol">🌀</div><h3>Tent &amp; Ventilation</h3><p>More light means more heat. Is your exhaust enough?</p></a>
+        <a class="kachel" href="vpd-calculator.html"><div class="symbol">💧</div><h3>VPD Calculator</h3><p>A strong light changes temperature and VPD. Are your values right?</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="./">← All calculators</a><br><br>
+    For adults only. Only grow where home cultivation is legal where you live. All information without guarantee.
+    <br><br><a href="../impressum.html">Imprint</a> · <a href="../datenschutz.html">Privacy policy</a> (German)
+  </footer>
+
+  <script>
+    const PHASEN = { keimling: { min: 200, max: 400, stunden: 18 }, wachstum: { min: 400, max: 600, stunden: 18 }, bluete: { min: 600, max: 900, stunden: 12 } };
+    const NUTZ = 0.85, FT = 30.48;   // 1 ft = 30.48 cm
+    const PRESETS = {
+      metric:   [["60x60", "60 × 60 cm"], ["80x80", "80 × 80 cm"], ["100x100", "100 × 100 cm"], ["120x120", "120 × 120 cm"], ["150x150", "150 × 150 cm"], ["120x60", "120 × 60 cm"]],
+      imperial: [["2x2", "2 × 2 ft"], ["2x4", "2 × 4 ft"], ["3x3", "3 × 3 ft"], ["4x4", "4 × 4 ft"], ["5x5", "5 × 5 ft"]]
+    };
+    const unitsEl = document.getElementById("units");
+    const imperial = () => unitsEl.value === "imperial";
+    const read = id => parseFloat(document.getElementById(id).value) || 0;
+    const num = (v, d = 0) => v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+    const r10 = v => Math.round(v / 10) * 10;
+
+    function fillPresets(selected) {
+      const list = PRESETS[unitsEl.value];
+      document.getElementById("zelt").innerHTML = list.map(([v, t]) => `<option value="${v}">${t}</option>`).join("") + '<option value="custom">Custom size …</option>';
+      document.getElementById("zelt").value = selected && list.some(p => p[0] === selected) ? selected : "custom";
+      document.getElementById("zelt").dataset.units = unitsEl.value;
+    }
+
+    function berechne() {
+      // Size list doesn't match the units (e.g. opened from a shared link) → rebuild it
+      if (document.getElementById("zelt").dataset.units !== unitsEl.value) fillPresets(`${read("breite")}x${read("tiefe")}`);
+      document.querySelectorAll(".u-len").forEach(el => el.textContent = imperial() ? "(ft)" : "(cm)");
+      const f = imperial() ? FT : 1;
+      const area = read("breite") * f / 100 * read("tiefe") * f / 100;     // m²
+      const watt = read("watt"), eff = parseFloat(document.getElementById("effizienz").value), dim = read("dimmer") / 100;
+      const hours = read("stunden"), ph = PHASEN[document.getElementById("phase").value], status = document.getElementById("status");
+      if (area <= 0) { document.getElementById("ppfd").textContent = "–"; status.className = "status"; status.textContent = "Please enter the tent size"; return; }
+      const ppfd = watt * dim * eff * NUTZ / area, dli = ppfd * hours * 3600 / 1e6;
+      const wFor = target => target * area / (eff * NUTZ), wMin = wFor(ph.min), wMax = wFor(ph.max);
+      document.getElementById("ppfd").innerHTML = num(ppfd) + " <span>µmol/m²/s</span>";
+      document.getElementById("dli").textContent = num(dli, 1) + " mol";
+      document.getElementById("wattEinheit").textContent = imperial() ? "watts per ft²" : "watts per m²";
+      document.getElementById("wattProQm").textContent = num(watt * dim / (imperial() ? area * 10.764 : area), imperial() ? 1 : 0) + " W";
+      document.getElementById("empfohlen").textContent = `${num(r10(wMin))}–${num(r10(wMax))} W`;
+      let k, title, tip;
+      if (ppfd < ph.min) {
+        k = "low"; title = "Not enough light";
+        tip = dim > 0 && dim < 1 && ppfd / dim >= ph.min
+          ? `Turn up the dimmer. At 100 % you'd get about ${num(ppfd / dim)} µmol/m²/s.`
+          : `Your light is too weak for this tent size and stage. For ${ph.min}–${ph.max} µmol/m²/s you need about ${num(r10(wMin))}–${num(r10(wMax))} actual watts (same light type).`;
+      } else if (ppfd > ph.max) {
+        k = "high"; title = "A lot of light";
+        tip = `More light than plants can use well in this stage. Dim to about ${Math.floor(((ph.min + ph.max) / 2) / (ppfd / dim) * 100 / 5) * 5} % or raise the light. Watch for bleached tips.`;
+      } else { k = "ok"; title = "Just right ✓"; tip = "Your light delivers the right amount for this stage."; }
+      status.className = "status " + k; status.textContent = title; document.getElementById("tipp").textContent = tip;
+    }
+
+    // Default units for US visitors
+    if (navigator.language === "en-US") { unitsEl.value = "imperial"; document.getElementById("breite").value = 2; document.getElementById("tiefe").value = 4; }
+    fillPresets(imperial() ? "2x4" : "80x80");
+
+    document.getElementById("zelt").addEventListener("input", e => {
+      if (e.target.value !== "custom") { const [b, t] = e.target.value.split("x"); document.getElementById("breite").value = b; document.getElementById("tiefe").value = t; }
+      berechne();
+    });
+    for (const id of ["breite", "tiefe"]) document.getElementById(id).addEventListener("input", () => { document.getElementById("zelt").value = "custom"; berechne(); });
+    unitsEl.addEventListener("change", () => {
+      const f = imperial() ? 1 / FT : FT;
+      for (const id of ["breite", "tiefe"]) { const el = document.getElementById(id); el.value = +(read(id) * f).toFixed(imperial() ? 1 : 0); }
+      fillPresets(null); berechne();
+    });
+    document.getElementById("phase").addEventListener("input", e => { document.getElementById("stunden").value = PHASEN[e.target.value].stunden; berechne(); });
+    for (const id of ["watt", "effizienz", "dimmer", "stunden"]) document.getElementById(id).addEventListener("input", berechne);
+    berechne();
+  </script>
+  <script src="../teilen.js"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "240a3daad4684410aa400a1933fb9034"}'></script>
+</body>
+</html>

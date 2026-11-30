@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<!-- GROW CALCULATOR – Tent & ventilation calculator (English version of zelt-rechner.html) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grow Tent Fan Calculator – CFM, Carbon Filter &amp; Pot Size | Grow Calculator</title>
+  <meta name="description" content="Free grow tent ventilation calculator: find the exhaust fan size in CFM or m³/h, duct diameter, carbon filter, pot size and light wattage for your 2x2, 3x3, 4x4 or metric tent.">
+  <link rel="canonical" href="https://b100d1.github.io/grow-rechner/en/grow-tent-calculator.html">
+  <link rel="alternate" hreflang="en" href="https://b100d1.github.io/grow-rechner/en/grow-tent-calculator.html">
+  <link rel="alternate" hreflang="de" href="https://b100d1.github.io/grow-rechner/zelt-rechner.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Grow Calculator">
+  <meta property="og:title" content="Grow Tent Fan Calculator – CFM, Carbon Filter &amp; Pot Size">
+  <meta property="og:description" content="Which exhaust fan fits your grow tent? CFM, duct size, carbon filter and more.">
+  <meta property="og:url" content="https://b100d1.github.io/grow-rechner/en/grow-tent-calculator.html">
+  <meta property="og:image" content="https://b100d1.github.io/grow-rechner/vorschau/en-grow-tent-calculator.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+
+<body>
+  <div class="sprache"><a href="../zelt-rechner.html" hreflang="de">🇩🇪 Deutsch</a></div>
+  <header>
+    <a class="logo" href="./">🌱 Grow Calculator</a>
+    <h1>Tent &amp; Ventilation Calculator</h1>
+    <p>Which exhaust fan fits your grow tent? Calculate airflow, carbon filter, pot size and light wattage, all from the size of your tent.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="einheiten"><label for="units" style="margin:0">Units</label>
+        <select id="units"><option value="metric">Metric (cm, m³/h)</option><option value="imperial">US (ft, CFM)</option></select>
+      </div>
+      <h2>Your tent</h2>
+      <div class="eingaben">
+        <div><label for="zelt">Tent size</label><select id="zelt"></select></div>
+        <div><label for="breite">Width <small class="u-len">(cm)</small></label><input id="breite" type="number" value="80" min="0" step="any"></div>
+        <div><label for="tiefe">Depth <small class="u-len">(cm)</small></label><input id="tiefe" type="number" value="80" min="0" step="any"></div>
+        <div><label for="hoehe">Height <small class="u-len">(cm)</small></label><input id="hoehe" type="number" value="160" min="0" step="any"></div>
+        <div><label for="pflanzen">Number of plants</label>
+          <select id="pflanzen"><option value="1">1 plant</option><option value="2" selected>2 plants</option><option value="3">3 plants</option><option value="4">4 plants</option><option value="6">6 plants</option></select></div>
+      </div>
+      <h2 style="margin-top:1.4rem">Your conditions</h2>
+      <div class="optionen">
+        <label><input type="checkbox" id="filter" checked> Carbon filter for odor control</label>
+        <label><input type="checkbox" id="ndl"> HPS instead of LED (more heat)</label>
+        <label><input type="checkbox" id="warm"> Warm room (often above 77 °F / 25 °C)</label>
+        <label><input type="checkbox" id="rohr"> Long ducting (over 6 ft / 2 m or many bends)</label>
+      </div>
+    </section>
+
+    <section class="card ergebnis">
+      <div>Required exhaust airflow</div>
+      <div class="gross-wert" id="abluft">–</div>
+      <p class="tipp" id="lueftertipp"></p>
+      <div class="kennzahlen">
+        <div class="kennzahl"><b id="volumen">–</b><small>tent volume</small></div>
+        <div class="kennzahl"><b id="luefter">–</b><small>recommended fan</small></div>
+        <div class="kennzahl"><b id="kohle">–</b><small>carbon filter min.</small></div>
+        <div class="kennzahl"><b id="umluft">–</b><small>circulation fans</small></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Plants, pots &amp; light</h2>
+      <div class="kennzahlen" style="margin-top:0">
+        <div class="kennzahl"><b id="flaecheProPflanze">–</b><small>space per plant</small></div>
+        <div class="kennzahl"><b id="topf">–</b><small>recommended pot size</small></div>
+        <div class="kennzahl"><b id="lampe">–</b><small>LED for flowering</small></div>
+      </div>
+      <p class="tipp" id="pflanzentipp" style="margin-left:0"></p>
+      <p class="ideal">Check in detail whether your light is enough: <a href="light-calculator.html">light calculator →</a></p>
+    </section>
+
+    <section class="card">
+      <h2>How it's calculated</h2>
+      <p>As a rule of thumb, the air in the tent should be <strong>exchanged about once per minute</strong>: <strong>tent volume × 60 = base airflow per hour</strong> (in CFM: volume in cubic feet = base airflow). Carbon filters, long ducts, HPS lights and warm rooms each add a surcharge, because the fan has to work against more resistance or more heat.</p>
+      <p>The recommended fan includes about <strong>25 % headroom</strong>, so it can run quietly at medium speed with a controller. Manufacturer ratings are measured without filter and ducting; in practice a fan moves noticeably less air.</p>
+      <h2>Setup tips</h2>
+      <ul>
+        <li><strong>Exhaust at the top, intake at the bottom:</strong> warm air rises and is pulled out at the top.</li>
+        <li><strong>Match filter and fan:</strong> the carbon filter should handle at least the fan's airflow and have the same diameter.</li>
+        <li><strong>EC fans</strong> are quieter, more efficient and easier to control than basic AC fans.</li>
+      </ul>
+    </section>
+
+    <section class="card faq">
+      <h2>Frequently asked questions</h2>
+      <details><summary>What size fan for a 4x4 tent?</summary><p>A 4x4x6.5 ft tent has about 104 cubic feet. With a carbon filter you need roughly <strong>135 CFM</strong>. Including headroom, a <strong>5-inch</strong> inline fan is enough; many growers pick a <strong>6-inch</strong> fan for extra reserve. With HPS or a warm room, go one size up.</p></details>
+      <details><summary>What size fan for a 2x4 tent?</summary><p>A 2x4x5 ft tent has 40 cubic feet. With a carbon filter you need about <strong>50 CFM</strong>; a <strong>4-inch</strong> inline fan with a speed controller is plenty.</p></details>
+      <details><summary>Do I need a carbon filter?</summary><p>In flower, plants smell very strong. A carbon filter reliably keeps the odor in and is highly recommended, especially in apartments. It should handle at least the fan's airflow and match its duct diameter.</p></details>
+    </section>
+
+    <section class="card passende">
+      <h2>Related calculators</h2>
+      <div class="kacheln" style="margin-top:0">
+        <a class="kachel" href="light-calculator.html"><div class="symbol">💡</div><h3>Light Calculator</h3><p>Which light fits your tent size? Calculate PPFD and watts.</p></a>
+        <a class="kachel" href="vpd-calculator.html"><div class="symbol">💧</div><h3>VPD Calculator</h3><p>Your exhaust controls the climate. Are temperature and humidity right?</p></a>
+        <a class="kachel" href="electricity-cost-calculator.html"><div class="symbol">⚡</div><h3>Electricity Cost</h3><p>What do light, fans and filter cost for the whole grow?</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="./">← All calculators</a><br><br>
+    For adults only. Only grow where home cultivation is legal where you live, and check how many plants are allowed. All information without guarantee.
+    <br><br><a href="../impressum.html">Imprint</a> · <a href="../datenschutz.html">Privacy policy</a> (German)
+  </footer>
+
+  <script>
+    const ZUSCHLAEGE = { filter: 1.30, ndl: 1.25, warm: 1.20, rohr: 1.15 };
+    const FANS = [ { mm: 100, inch: 4, m3h: 250 }, { mm: 125, inch: 5, m3h: 400 }, { mm: 150, inch: 6, m3h: 600 }, { mm: 200, inch: 8, m3h: 1000 }, { mm: 250, inch: 10, m3h: 1500 } ];
+    const CFM = 1.699, FT = 30.48, GAL = 3.785;   // 1 CFM = 1.699 m³/h
+    const PRESETS = {
+      metric:   [["60x60x160", "60 × 60 × 160 cm"], ["80x80x160", "80 × 80 × 160 cm"], ["100x100x200", "100 × 100 × 200 cm"], ["120x120x200", "120 × 120 × 200 cm"], ["150x150x200", "150 × 150 × 200 cm"], ["120x60x180", "120 × 60 × 180 cm"]],
+      imperial: [["2x2x5", "2 × 2 × 5 ft"], ["2x4x5", "2 × 4 × 5 ft"], ["3x3x6", "3 × 3 × 6 ft"], ["4x4x6.5", "4 × 4 × 6.5 ft"], ["5x5x6.5", "5 × 5 × 6.5 ft"]]
+    };
+    const unitsEl = document.getElementById("units");
+    const imperial = () => unitsEl.value === "imperial";
+    const read = id => parseFloat(document.getElementById(id).value) || 0;
+    const on = id => document.getElementById(id).checked;
+    const num = (v, d = 0) => v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+    const r = (v, step) => Math.round(v / step) * step;
+
+    function fillPresets(selected) {
+      const list = PRESETS[unitsEl.value], sel = document.getElementById("zelt");
+      sel.innerHTML = list.map(([v, t]) => `<option value="${v}">${t}</option>`).join("") + '<option value="custom">Custom size …</option>';
+      sel.value = selected && list.some(p => p[0] === selected) ? selected : "custom";
+      sel.dataset.units = unitsEl.value;
+    }
+
+    function berechne() {
+      if (document.getElementById("zelt").dataset.units !== unitsEl.value) fillPresets(`${read("breite")}x${read("tiefe")}x${read("hoehe")}`);
+      document.querySelectorAll(".u-len").forEach(el => el.textContent = imperial() ? "(ft)" : "(cm)");
+      const f = imperial() ? FT : 1;
+      const b = read("breite") * f / 100, t = read("tiefe") * f / 100, h = read("hoehe") * f / 100;   // meters
+      const area = b * t, vol = area * h, plants = parseInt(document.getElementById("pflanzen").value);
+
+      let need = vol * 60;
+      for (const k in ZUSCHLAEGE) if (on(k)) need *= ZUSCHLAEGE[k];
+      const withReserve = need * 1.25;
+      const fan = FANS.find(x => x.m3h >= withReserve) || FANS[FANS.length - 1];
+      const flow = m3h => imperial() ? `${num(r(m3h / CFM, 5))} CFM` : `${num(r(m3h, 10))} m³/h`;
+
+      document.getElementById("volumen").textContent = imperial() ? `${num(vol * 35.315, 0)} ft³` : `${num(vol, 2)} m³`;
+      document.getElementById("abluft").innerHTML = imperial() ? `${num(r(need / CFM, 5))} <span>CFM</span>` : `${num(r(need, 10))} <span>m³/h</span>`;
+      document.getElementById("luefter").textContent = imperial() ? `${fan.inch}-inch` : `${fan.mm} mm`;
+      document.getElementById("kohle").textContent = on("filter") ? flow(withReserve) : "–";
+      document.getElementById("umluft").textContent = area <= 0.7 ? "1 clip fan" : area <= 1.5 ? "2 clip fans" : "2–3 fans";
+      document.getElementById("lueftertipp").textContent =
+        `Choose an inline fan with a ${imperial() ? fan.inch + "-inch" : fan.mm + " mm"} duct and about ${flow(fan.m3h)} rated airflow, ideally with a speed controller or as an EC fan.` +
+        (withReserve > FANS[FANS.length - 1].m3h ? " For a tent this size, two fans can make sense." : "");
+
+      const perPlant = area / plants, side = Math.sqrt(perPlant);
+      const potL = perPlant * 40;
+      document.getElementById("flaecheProPflanze").textContent = imperial() ? `approx. ${num(side * 100 / FT, 1)} × ${num(side * 100 / FT, 1)} ft` : `approx. ${num(side * 100)} × ${num(side * 100)} cm`;
+      document.getElementById("topf").textContent = imperial()
+        ? `${Math.max(1, Math.round(potL * 0.8 / GAL))}–${Math.max(2, Math.round(potL * 1.2 / GAL))} gallons`
+        : `${Math.max(5, r(potL * 0.8, 5))}–${Math.max(10, r(potL * 1.2, 5))} liters`;
+      const wFor = target => target * area / (2.5 * 0.85);
+      document.getElementById("lampe").textContent = `${num(r(wFor(600), 10))}–${num(r(wFor(900), 10))} W`;
+      let tip = perPlant < 0.2 ? "⚠️ Very little space per plant. Fewer, bigger plants often yield just as much with less work."
+              : perPlant > 0.8 ? "🌳 Lots of space per plant. Training like LST or a SCROG net helps you use the full area."
+              : "✅ Good layout. Each plant has enough room to spread out.";
+      document.getElementById("pflanzentipp").textContent = tip + " The LED wattage refers to the actual power draw of a good LED (approx. 2.5 µmol/J).";
+    }
+
+    if (navigator.language === "en-US") { unitsEl.value = "imperial"; document.getElementById("breite").value = 2; document.getElementById("tiefe").value = 4; document.getElementById("hoehe").value = 5; }
+    fillPresets(imperial() ? "2x4x5" : "80x80x160");
+
+    document.getElementById("zelt").addEventListener("input", e => {
+      if (e.target.value !== "custom") { const [b, t, h] = e.target.value.split("x"); document.getElementById("breite").value = b; document.getElementById("tiefe").value = t; document.getElementById("hoehe").value = h; }
+      berechne();
+    });
+    for (const id of ["breite", "tiefe", "hoehe"]) document.getElementById(id).addEventListener("input", () => { document.getElementById("zelt").value = "custom"; berechne(); });
+    unitsEl.addEventListener("change", () => {
+      const f = imperial() ? 1 / FT : FT;
+      for (const id of ["breite", "tiefe", "hoehe"]) document.getElementById(id).value = +(read(id) * f).toFixed(imperial() ? 1 : 0);
+      fillPresets(null); berechne();
+    });
+    for (const id of ["pflanzen", "filter", "ndl", "warm", "rohr"]) document.getElementById(id).addEventListener("input", berechne);
+    berechne();
+  </script>
+  <script src="../teilen.js"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "240a3daad4684410aa400a1933fb9034"}'></script>
+</body>
+</html>

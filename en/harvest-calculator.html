@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<!-- GROW CALCULATOR – Harvest time calculator (English version of erntezeit-rechner.html) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cannabis Harvest Calculator – When Is My Plant Ready? | Grow Calculator</title>
+  <meta name="description" content="Free harvest calculator for autoflowers and photoperiod strains: full grow schedule with flip to 12/12, start of flower, flush and estimated harvest date.">
+  <link rel="canonical" href="https://b100d1.github.io/grow-rechner/en/harvest-calculator.html">
+  <link rel="alternate" hreflang="en" href="https://b100d1.github.io/grow-rechner/en/harvest-calculator.html">
+  <link rel="alternate" hreflang="de" href="https://b100d1.github.io/grow-rechner/erntezeit-rechner.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Grow Calculator">
+  <meta property="og:title" content="Cannabis Harvest Calculator – When Is My Plant Ready?">
+  <meta property="og:description" content="Full grow schedule for autoflowers and photoperiod strains.">
+  <meta property="og:url" content="https://b100d1.github.io/grow-rechner/en/harvest-calculator.html">
+  <meta property="og:image" content="https://b100d1.github.io/grow-rechner/vorschau/en-harvest-calculator.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+
+<body>
+  <div class="sprache"><a href="../erntezeit-rechner.html" hreflang="de">🇩🇪 Deutsch</a></div>
+  <header>
+    <a class="logo" href="./">🌱 Grow Calculator</a>
+    <h1>Harvest Calculator</h1>
+    <p>When will your plants be ready? Enter the germination date and strain type to get a complete schedule for your grow.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Your grow</h2>
+      <div class="eingaben">
+        <div>
+          <label for="typ">Strain type</label>
+          <select id="typ"><option value="photo">Photoperiod (feminized/regular)</option><option value="auto">Autoflower</option></select>
+        </div>
+        <div><label for="keimdatum">Germination date</label><input id="keimdatum" type="date"></div>
+        <div class="nur-photo"><label for="wachstum">Veg until 12/12 <small>(weeks)</small></label><input id="wachstum" type="number" value="5" min="1" max="20" step="1"></div>
+        <div class="nur-photo"><label for="bluete">Flowering time per breeder <small>(weeks)</small></label><input id="bluete" type="number" value="9" min="5" max="16" step="1"></div>
+        <div class="nur-auto" hidden><label for="gesamt">Total time per breeder <small>(weeks)</small></label><input id="gesamt" type="number" value="11" min="7" max="16" step="1"></div>
+      </div>
+    </section>
+
+    <section class="card ergebnis">
+      <div>Estimated harvest</div>
+      <div class="gross-wert" id="ernteDatum" style="font-size:2.2rem">–</div>
+      <div class="ideal" id="ernteFenster"></div>
+      <div class="balken" style="height:14px;margin:1.2rem 0 .4rem"><div id="fortschritt" style="width:0"></div></div>
+      <div class="ideal" id="fortschrittText" style="margin-top:0"></div>
+    </section>
+
+    <section class="card">
+      <h2>Your schedule</h2>
+      <div id="zeitplan"></div>
+    </section>
+
+    <section class="card">
+      <h2>How to tell when it's time to harvest</h2>
+      <p>The breeder's flowering time is only a guideline. Depending on light, temperature and genetics, plants can be ready one to two weeks earlier or later. The most reliable sign are the <strong>trichomes</strong>, the tiny resin glands on buds and leaves. Check them with a loupe or pocket microscope (at least 30x):</p>
+      <ul>
+        <li><strong>Clear:</strong> not ready yet, wait.</li>
+        <li><strong>Milky / cloudy:</strong> peak ripeness, a good time to harvest.</li>
+        <li><strong>Amber:</strong> late ripeness. Many growers harvest when about 10–30 % of trichomes are amber.</li>
+      </ul>
+      <h2>Photoperiod or autoflower?</h2>
+      <p><strong>Photoperiod strains</strong> only start flowering when you switch the light to 12 hours a day (“12/12”). You decide how long to veg before that. <strong>Autoflowers</strong> flower on their own after a few weeks, regardless of light. Breeders usually give their total time from germination.</p>
+    </section>
+
+    <section class="card faq">
+      <h2>Frequently asked questions</h2>
+      <details><summary>How long does a grow take from seed to harvest?</summary><p><strong>Autoflowers</strong> usually take 9–12 weeks from germination. With <strong>photoperiod strains</strong> you choose the veg time (often 4–6 weeks), followed by usually 8–10 weeks of flower, so 12–16 weeks in total.</p></details>
+      <details><summary>When should I flip to 12/12?</summary><p>Photoperiod plants stretch a lot after the flip, often doubling in height. Flip when the plant has reached about <strong>half of the final height</strong> you want. In small tents, flip early.</p></details>
+      <details><summary>Can an autoflower take longer than stated?</summary><p>Yes, one to two weeks either way is normal. Light, temperature, pot size and genetics all affect it. Always go by the trichomes, not just the calendar.</p></details>
+    </section>
+
+    <section class="card passende">
+      <h2>Related calculators</h2>
+      <div class="kacheln" style="margin-top:0">
+        <a class="kachel" href="nutrient-calculator.html"><div class="symbol">🧪</div><h3>Nutrient Calculator</h3><p>The right nutrient dose for every week until harvest.</p></a>
+        <a class="kachel" href="electricity-cost-calculator.html"><div class="symbol">⚡</div><h3>Electricity Cost</h3><p>What does the whole grow cost you in electricity?</p></a>
+        <a class="kachel" href="vpd-calculator.html"><div class="symbol">💧</div><h3>VPD Calculator</h3><p>In late flower, the right climate protects against bud rot.</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="./">← All calculators</a><br><br>
+    For adults only. Only grow where home cultivation is legal where you live. All information without guarantee.
+    <br><br><a href="../impressum.html">Imprint</a> · <a href="../datenschutz.html">Privacy policy</a> (German)
+  </footer>
+
+  <script>
+    const plusDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+    const fmt = d => d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+    const parse = t => { const [y, m, d] = t.split("-").map(Number); return new Date(y, m - 1, d); };
+    const todayText = () => { const h = new Date(); return `${h.getFullYear()}-${String(h.getMonth() + 1).padStart(2, "0")}-${String(h.getDate()).padStart(2, "0")}`; };
+    const between = (a, b) => Math.round((b - a) / 86400000);
+
+    function berechne() {
+      const typ = document.getElementById("typ").value, input = document.getElementById("keimdatum").value;
+      document.querySelectorAll(".nur-photo").forEach(el => el.hidden = typ !== "photo");
+      document.querySelectorAll(".nur-auto").forEach(el => el.hidden = typ !== "auto");
+      if (!input) return;
+      const start = parse(input);
+      let steps, end;
+      if (typ === "photo") {
+        const veg = (parseInt(document.getElementById("wachstum").value) || 5) * 7;
+        const flower = (parseInt(document.getElementById("bluete").value) || 9) * 7;
+        end = veg + flower;
+        steps = [
+          [0, "🌱 Germination", "Germinate the seed and plant it."],
+          [10, "🌿 Vegetative stage", "Light at 18 hours a day. The plant grows leaves and roots."],
+          [veg, "🔄 Flip to 12/12", "Light 12 hours on / 12 hours off. Flowering starts now."],
+          [veg + 10, "🌸 First flowers visible", "Small white hairs at the tips. The plant still stretches a bit."],
+          [end - 14, "💧 Flush (optional)", "Many growers give plain water only from now on. Check trichomes regularly."],
+          [end, "✂️ Estimated harvest", "When most trichomes are milky, it's time."]
+        ];
+      } else {
+        end = (parseInt(document.getElementById("gesamt").value) || 11) * 7;
+        steps = [
+          [0, "🌱 Germination", "Germinate the seed, ideally straight into the final pot. Autoflowers don't like transplanting."],
+          [10, "🌿 Vegetative stage", "Light usually 18–20 hours a day, all the way to harvest."],
+          [28, "🌸 Flowering starts automatically", "From about week 4 the first flowers appear, without changing the light."],
+          [end - 14, "💧 Flush (optional)", "Many growers give plain water only from now on. Check trichomes regularly."],
+          [end, "✂️ Estimated harvest", "When most trichomes are milky, it's time."]
+        ];
+      }
+      const harvest = plusDays(start, end), passed = between(start, parse(todayText()));
+      document.getElementById("ernteDatum").textContent = fmt(harvest);
+      document.getElementById("ernteFenster").textContent = `Harvest window: about ${fmt(plusDays(harvest, -7))} to ${fmt(plusDays(harvest, 7))}`;
+      document.getElementById("fortschritt").style.width = Math.min(100, Math.max(0, passed / end * 100)) + "%";
+      document.getElementById("fortschrittText").textContent =
+        passed < 0 ? `Starts in ${-passed} days · total ${end} days (${Math.round(end / 7)} weeks)`
+        : passed <= end ? `Day ${passed} of ${end} · about ${end - passed} days to harvest`
+        : `The estimated harvest was ${passed - end} days ago.`;
+      document.getElementById("zeitplan").innerHTML = steps.map(([day, title, info], i) => {
+        const next = i + 1 < steps.length ? steps[i + 1][0] : Infinity;
+        const now = passed >= day && passed < next, done = passed >= next;
+        return `<div class="schritt${now ? " aktuell" : ""}${done ? " erledigt" : ""}">
+          <div class="schritt-kopf"><b>${title}</b><span>${fmt(plusDays(start, day))}</span></div>
+          <div class="schritt-info">Day ${day} (week ${Math.floor(day / 7) + 1}) · ${info}</div>
+          ${now ? '<div class="schritt-jetzt">← You are here</div>' : ""}
+        </div>`;
+      }).join("");
+    }
+    document.getElementById("keimdatum").value = todayText();
+    for (const id of ["typ", "keimdatum", "wachstum", "bluete", "gesamt"]) document.getElementById(id).addEventListener("input", berechne);
+    berechne();
+  </script>
+  <script src="../teilen.js"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "240a3daad4684410aa400a1933fb9034"}'></script>
+</body>
+</html>

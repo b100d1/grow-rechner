@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<!-- GROW CALCULATOR – Electricity cost calculator (English version of stromkosten-rechner.html) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grow Tent Electricity Cost Calculator – What Does a Grow Cost? | Grow Calculator</title>
+  <meta name="description" content="Free electricity cost calculator for indoor grows: calculate what your grow light, exhaust fan and circulation fans cost for a full grow, per month and per gram or ounce.">
+  <link rel="canonical" href="https://b100d1.github.io/grow-rechner/en/electricity-cost-calculator.html">
+  <link rel="alternate" hreflang="en" href="https://b100d1.github.io/grow-rechner/en/electricity-cost-calculator.html">
+  <link rel="alternate" hreflang="de" href="https://b100d1.github.io/grow-rechner/stromkosten-rechner.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Grow Calculator">
+  <meta property="og:title" content="Grow Tent Electricity Cost Calculator">
+  <meta property="og:description" content="What does your grow cost in electricity? Total, per month and per gram.">
+  <meta property="og:url" content="https://b100d1.github.io/grow-rechner/en/electricity-cost-calculator.html">
+  <meta property="og:image" content="https://b100d1.github.io/grow-rechner/vorschau/en-electricity-cost-calculator.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+
+<body>
+  <div class="sprache"><a href="../stromkosten-rechner.html" hreflang="de">🇩🇪 Deutsch</a></div>
+  <header>
+    <a class="logo" href="./">🌱 Grow Calculator</a>
+    <h1>Electricity Cost Calculator</h1>
+    <p>What does a complete grow cost you in electricity? Enter your equipment and see the cost for the whole run, per month and per gram or ounce.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Your equipment</h2>
+      <div id="geraeteListe"></div>
+      <p style="margin-bottom:0"><button id="geraetHinzufuegen">+ Add device</button></p>
+    </section>
+
+    <section class="card">
+      <h2>Grow length &amp; electricity price</h2>
+      <div class="eingaben">
+        <div><label for="wachstumWochen">Vegetative <small>(weeks)</small></label><input id="wachstumWochen" type="number" value="4" min="0" step="1"></div>
+        <div><label for="wachstumStunden">Light in veg <small>(hours/day)</small></label><input id="wachstumStunden" type="number" value="18" min="0" max="24" step="1"></div>
+        <div><label for="blueteWochen">Flowering <small>(weeks)</small></label><input id="blueteWochen" type="number" value="9" min="0" step="1"></div>
+        <div><label for="blueteStunden">Light in flower <small>(hours/day)</small></label><input id="blueteStunden" type="number" value="12" min="0" max="24" step="1"></div>
+        <div><label for="waehrung">Currency</label>
+          <select id="waehrung"><option value="USD">US$</option><option value="EUR">€ Euro</option><option value="GBP">£ Pound</option><option value="CAD">CA$</option><option value="AUD">AU$</option></select></div>
+        <div><label for="preis">Price <small>(per kWh)</small></label><input id="preis" type="number" value="0.17" min="0" step="0.01"></div>
+        <div><label for="ertrag">Expected yield <small>(optional)</small></label><input id="ertrag" type="number" value="100" min="0" step="1"></div>
+        <div><label for="units">Yield unit</label><select id="units"><option value="metric">grams</option><option value="imperial">ounces</option></select></div>
+      </div>
+    </section>
+
+    <section class="card ergebnis">
+      <div>Electricity cost for the whole grow</div>
+      <div class="gross-wert" id="gesamtKosten">–</div>
+      <div class="ideal" id="gesamtInfo"></div>
+      <div class="kennzahlen">
+        <div class="kennzahl"><b id="proMonat">–</b><small>per month</small></div>
+        <div class="kennzahl"><b id="kwhGesamt">–</b><small>total consumption</small></div>
+        <div class="kennzahl"><b id="proGramm">–</b><small id="proEinheit">per gram</small></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>What uses how much?</h2>
+      <div id="aufteilung"></div>
+      <p class="ideal" id="phasenInfo"></p>
+    </section>
+
+    <section class="card">
+      <h2>How it's calculated</h2>
+      <p>For each device: <strong>watts ÷ 1000 × hours per day × days = kWh</strong>, multiplied by your electricity price. Devices set to “lights on” run as long as your light (usually 18 hours in veg and 12 hours in flower). Devices set to “always” run 24/7.</p>
+      <h2>Tips to save electricity</h2>
+      <ul>
+        <li><strong>LED instead of HPS:</strong> modern LEDs produce much more light per watt and less heat.</li>
+        <li><strong>Dim your light:</strong> seedlings and young plants don't need full power; 30–50 % is often enough at first.</li>
+        <li><strong>Control your exhaust:</strong> a speed controller or EC fan only runs as hard as needed.</li>
+        <li><strong>Use real watts:</strong> what matters is the actual power draw, not “equivalent to 1000 W” on the box. A cheap plug-in power meter shows the real value.</li>
+      </ul>
+    </section>
+
+    <section class="card faq">
+      <h2>Frequently asked questions</h2>
+      <details><summary>How much electricity does a grow tent use?</summary><p>Example: a 240 W LED, a 30 W exhaust fan and a 15 W circulation fan, with 4 weeks of veg at 18 hours and 9 weeks of flower at 12 hours, use about <strong>390 kWh</strong> for the whole grow. Most of it goes to the light.</p></details>
+      <details><summary>Is LED cheaper than HPS?</summary><p>Yes. A good LED produces about 2.5 µmol/J, an HPS around 1.6 µmol/J. For the same light, an LED uses roughly <strong>a third less electricity</strong> and produces less heat that has to be removed.</p></details>
+      <details><summary>How do I find the real power draw of my devices?</summary><p>Use a <strong>plug-in power meter</strong>, or check the actual wattage on the label. “Equivalent” wattages on LED packaging are marketing values, not the real consumption.</p></details>
+    </section>
+
+    <section class="card passende">
+      <h2>Related calculators</h2>
+      <div class="kacheln" style="margin-top:0">
+        <a class="kachel" href="light-calculator.html"><div class="symbol">💡</div><h3>Light Calculator</h3><p>Your light is the biggest consumer. How many watts do you really need?</p></a>
+        <a class="kachel" href="grow-tent-calculator.html"><div class="symbol">🌀</div><h3>Tent &amp; Ventilation</h3><p>A properly sized fan saves power. Which one fits your tent?</p></a>
+        <a class="kachel" href="harvest-calculator.html"><div class="symbol">📅</div><h3>Harvest Calculator</h3><p>How long does your grow take in total? Plan veg and flower.</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="./">← All calculators</a><br><br>
+    For adults only. Only grow where home cultivation is legal where you live. All information without guarantee.
+    <br><br><a href="../impressum.html">Imprint</a> · <a href="../datenschutz.html">Privacy policy</a> (German)
+  </footer>
+
+  <script>
+    const geraete = [
+      { name: "LED grow light",   watt: 240, modus: "licht" },
+      { name: "Exhaust fan",      watt: 30,  modus: "immer" },
+      { name: "Circulation fan",  watt: 15,  modus: "licht" }
+    ];
+    const SYMBOL = { USD: "$", EUR: "€", GBP: "£", CAD: "CA$", AUD: "AU$" };
+    const PREIS  = { USD: 0.17, EUR: 0.35, GBP: 0.25, CAD: 0.15, AUD: 0.30 };   // typical defaults per kWh
+
+    const safe = t => String(t).replace(/[&<>"']/g, z => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[z]));
+    const num = (v, d = 2) => v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+    const read = id => parseFloat(document.getElementById(id).value) || 0;
+    const money = v => { const c = document.getElementById("waehrung").value; return c === "EUR" ? num(v) + " €" : SYMBOL[c] + num(v); };
+
+    // Defaults by browser language
+    const lang = navigator.language || "";
+    const startWaehrung = lang === "en-GB" ? "GBP" : lang === "en-CA" ? "CAD" : lang === "en-AU" ? "AUD" : lang.startsWith("en-US") || lang === "en" ? "USD" : "EUR";
+    document.getElementById("waehrung").value = startWaehrung;
+    document.getElementById("preis").value = PREIS[startWaehrung];
+    if (lang === "en-US") { document.getElementById("units").value = "imperial"; document.getElementById("ertrag").value = 4; }
+
+    function zeichneGeraete() {
+      document.getElementById("geraeteListe").innerHTML = geraete.map((g, i) => `
+        <div class="geraet" data-index="${i}">
+          <div class="name"><label>Device</label><input data-feld="name" value="${safe(g.name)}"></div>
+          <div><label>Watts</label><input data-feld="watt" type="number" min="0" step="1" value="${g.watt}"></div>
+          <div><label>Runs</label>
+            <select data-feld="modus">
+              <option value="licht" ${g.modus === "licht" ? "selected" : ""}>lights on only</option>
+              <option value="immer" ${g.modus === "immer" ? "selected" : ""}>always (24 h)</option>
+            </select></div>
+          <button class="entfernen" title="Remove device" aria-label="Remove device">✕</button>
+        </div>`).join("");
+    }
+
+    function berechne() {
+      const preis = read("preis"), ertrag = read("ertrag"), oz = document.getElementById("units").value === "imperial";
+      const phasen = [
+        { tage: read("wachstumWochen") * 7, licht: read("wachstumStunden") },
+        { tage: read("blueteWochen") * 7,   licht: read("blueteStunden") }
+      ];
+      const tage = phasen[0].tage + phasen[1].tage;
+      const proGeraet = geraete.map(() => 0), proPhase = [0, 0];
+      phasen.forEach((ph, p) => geraete.forEach((g, i) => {
+        const kwh = (g.watt || 0) / 1000 * (g.modus === "immer" ? 24 : ph.licht) * ph.tage;
+        proGeraet[i] += kwh; proPhase[p] += kwh;
+      }));
+      const kwh = proGeraet.reduce((a, b) => a + b, 0), kosten = kwh * preis;
+
+      document.getElementById("gesamtKosten").textContent = money(kosten);
+      document.getElementById("gesamtInfo").textContent = `for ${tage} days (${Math.round(tage / 7)} weeks) at ${money(preis)}/kWh`;
+      document.getElementById("kwhGesamt").textContent = num(kwh, 0) + " kWh";
+      document.getElementById("proMonat").textContent = tage > 0 ? money(kosten / tage * 30.44) : "–";
+      document.getElementById("proEinheit").textContent = oz ? "per ounce" : "per gram";
+      document.getElementById("proGramm").textContent = ertrag > 0 ? money(kosten / ertrag) : "–";
+
+      const max = Math.max(...proGeraet, 0.0001);
+      document.getElementById("aufteilung").innerHTML = geraete.map((g, i) => `
+        <div class="balken-zeile">
+          <div class="balken-kopf"><span>${safe(g.name || "Device")}</span><span><b>${money(proGeraet[i] * preis)}</b> · ${num(proGeraet[i], 0)} kWh</span></div>
+          <div class="balken"><div style="width:${proGeraet[i] / max * 100}%"></div></div>
+        </div>`).join("");
+      document.getElementById("phasenInfo").textContent = `Veg: ${money(proPhase[0] * preis)} · Flower: ${money(proPhase[1] * preis)}`;
+    }
+
+    const liste = document.getElementById("geraeteListe");
+    liste.addEventListener("input", e => {
+      const z = e.target.closest(".geraet"); if (!z) return;
+      const f = e.target.dataset.feld;
+      geraete[z.dataset.index][f] = f === "watt" ? (parseFloat(e.target.value) || 0) : e.target.value;
+      berechne();
+    });
+    liste.addEventListener("click", e => {
+      if (!e.target.classList.contains("entfernen")) return;
+      geraete.splice(e.target.closest(".geraet").dataset.index, 1); zeichneGeraete(); berechne();
+    });
+    document.getElementById("geraetHinzufuegen").addEventListener("click", () => {
+      geraete.push({ name: "New device", watt: 0, modus: "immer" }); zeichneGeraete(); berechne();
+      liste.querySelector(".geraet:last-child input").select();
+    });
+    // Switching currency suggests a typical price
+    document.getElementById("waehrung").addEventListener("input", e => { document.getElementById("preis").value = PREIS[e.target.value]; berechne(); });
+    // Switching g/oz converts the yield
+    document.getElementById("units").addEventListener("input", e => {
+      const el = document.getElementById("ertrag"), v = parseFloat(el.value) || 0;
+      el.value = e.target.value === "imperial" ? (v / 28.35).toFixed(1) : Math.round(v * 28.35);
+      berechne();
+    });
+    for (const id of ["wachstumWochen", "wachstumStunden", "blueteWochen", "blueteStunden", "preis", "ertrag"])
+      document.getElementById(id).addEventListener("input", berechne);
+    zeichneGeraete(); berechne();
+  </script>
+  <script src="../teilen.js"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "240a3daad4684410aa400a1933fb9034"}'></script>
+</body>
+</html>

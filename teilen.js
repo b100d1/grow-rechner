@@ -9,6 +9,11 @@
 // ============================================================
 
 (function () {
+  // Sprache der Seite: Englisch oder Deutsch
+  const EN = document.documentElement.lang === "en";
+  const T = EN
+    ? { knopf: "🔗 Share result", kopiert: "✓ Link copied – just paste and share", prompt: "Copy this link:" }
+    : { knopf: "🔗 Ergebnis teilen", kopiert: "✓ Link kopiert – einfach einfügen und teilen", prompt: "Diesen Link kopieren:" };
   const params = new URLSearchParams(location.search);
   const felder = () => document.querySelectorAll("main input[id], main select[id]");
 
@@ -62,7 +67,7 @@
 
   const leiste = document.createElement("div");
   leiste.className = "teilen-leiste";
-  leiste.innerHTML = '<button type="button" class="teilen-knopf">🔗 Ergebnis teilen</button><span class="teilen-info" aria-live="polite"></span>';
+  leiste.innerHTML = '<button type="button" class="teilen-knopf">' + T.knopf + '</button><span class="teilen-info" aria-live="polite"></span>';
   ziel.appendChild(leiste);
 
   const info = leiste.querySelector(".teilen-info");
@@ -89,9 +94,9 @@
     // Am PC: Link in die Zwischenablage kopieren
     try {
       await navigator.clipboard.writeText(url);
-      info.textContent = "✓ Link kopiert – einfach einfügen und teilen";
+      info.textContent = T.kopiert;
     } catch (e) {
-      prompt("Diesen Link kopieren:", url);
+      prompt(T.prompt, url);
     }
     setTimeout(() => info.textContent = "", 4000);
   });

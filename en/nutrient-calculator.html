@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<!-- GROW CALCULATOR – Nutrient calculator (English version of duenger-rechner.html) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nutrient Calculator for Cannabis – ml per Gallon or Liter, incl. DutchPro | Grow Calculator</title>
+  <meta name="description" content="Free nutrient calculator for growing cannabis: get the exact ml of each nutrient for your watering can in liters or gallons – for any brand, with a ready-made DutchPro feeding schedule.">
+  <link rel="canonical" href="https://b100d1.github.io/grow-rechner/en/nutrient-calculator.html">
+  <link rel="alternate" hreflang="en" href="https://b100d1.github.io/grow-rechner/en/nutrient-calculator.html">
+  <link rel="alternate" hreflang="de" href="https://b100d1.github.io/grow-rechner/duenger-rechner.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Grow Calculator">
+  <meta property="og:title" content="Nutrient Calculator – ml per Gallon or Liter">
+  <meta property="og:description" content="How much nutrient goes into your watering can? For any brand, with a DutchPro schedule.">
+  <meta property="og:url" content="https://b100d1.github.io/grow-rechner/en/nutrient-calculator.html">
+  <meta property="og:image" content="https://b100d1.github.io/grow-rechner/vorschau/en-nutrient-calculator.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+
+<body>
+  <div class="sprache"><a href="../duenger-rechner.html" hreflang="de">🇩🇪 Deutsch</a></div>
+  <header>
+    <a class="logo" href="./">🌱 Grow Calculator</a>
+    <h1>Nutrient Calculator</h1>
+    <p>How much nutrient goes into your watering can? Pick a feeding schedule or enter your own nutrients and get the exact amount in ml.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="einheiten"><label for="units" style="margin:0">Units</label>
+        <select id="units"><option value="metric">Liters</option><option value="imperial">US gallons</option></select>
+      </div>
+      <h2>Your feeding schedule</h2>
+      <div class="eingaben">
+        <div>
+          <label for="vorlage">Nutrients</label>
+          <select id="vorlage">
+            <option value="eigene">Enter my own nutrients</option>
+            <option value="dutchpro-erde">DutchPro – Soil</option>
+            <option value="dutchpro-hydro">DutchPro – Hydro/Coco</option>
+          </select>
+        </div>
+        <div>
+          <label for="liter">Water <small class="u-vol">(liters)</small></label>
+          <input id="liter" type="number" value="10" min="0" step="0.5">
+        </div>
+        <div class="nur-eigene">
+          <label for="phase">Growth stage</label>
+          <select id="phase">
+            <option value="25">Seedling / clone</option>
+            <option value="50">Early veg</option>
+            <option value="75" selected>Vegetative</option>
+            <option value="100">Flowering</option>
+            <option value="0">Flush before harvest</option>
+          </select>
+        </div>
+        <div class="nur-eigene">
+          <label for="staerke">Strength <small>(% of label dose)</small></label>
+          <input id="staerke" type="number" value="75" min="0" max="200" step="5">
+        </div>
+        <div class="nur-eigene">
+          <label for="medium">Medium</label>
+          <select id="medium"><option value="erde">Soil</option><option value="coco">Coco</option><option value="hydro">Hydro</option></select>
+        </div>
+        <div class="nur-vorlage" hidden>
+          <label for="woche">Week</label>
+          <select id="woche"></select>
+        </div>
+        <div class="nur-vorlage" hidden>
+          <label for="wasser">Your water</label>
+          <select id="wasser"><option value="hart">Hard water (tap)</option><option value="weich">Soft water / RO</option></select>
+        </div>
+      </div>
+      <div class="optionen nur-vorlage" style="margin-top:1rem" hidden>
+        <label><input type="checkbox" id="optional"> Show optional additives (Quantum Massive, Amino, Calmag …)</label>
+      </div>
+    </section>
+
+    <section class="card nur-eigene">
+      <h2>Your nutrients</h2>
+      <p class="ideal" style="margin-top:0">You'll find the dose on the bottle or the manufacturer's feeding chart.</p>
+      <div id="duengerListe"></div>
+      <p style="margin-bottom:0"><button id="duengerHinzufuegen">+ Add nutrient</button></p>
+    </section>
+
+    <section class="card">
+      <h2 id="ergebnisTitel">What goes into your watering can</h2>
+      <div id="ergebnis"></div>
+      <p class="tipp" id="hinweis" style="margin-left:0"></p>
+    </section>
+
+    <section class="card">
+      <h2>How to mix correctly</h2>
+      <ol>
+        <li><strong>Let the water sit</strong> or bring it to room temperature (about 20 °C / 68 °F).</li>
+        <li><strong>Cal-Mag first</strong> if you use it, especially with soft or RO water.</li>
+        <li><strong>Add nutrients one at a time</strong> and stir after each. Never mix two concentrates directly.</li>
+        <li><strong>Check pH last</strong> and adjust with pH down or pH up.</li>
+      </ol>
+      <h2>DutchPro feeding schedule</h2>
+      <p>The DutchPro preset follows the manufacturer's official feeding chart (version 6.1, without extra CO₂). Base nutrients <strong>A and B</strong> are always used in <strong>equal amounts</strong>: start at the lower dose and add more until you reach the target <strong>EC</strong>. You'll need an EC meter for that.</p>
+      <h2>Why not always 100 %?</h2>
+      <p>Label doses are often on the high side. Many growers start at <strong>50–75 %</strong> and only increase if the plant turns pale. Brown, burnt leaf tips are a sign of too much fertilizer.</p>
+    </section>
+
+    <section class="card faq">
+      <h2>Frequently asked questions</h2>
+      <details><summary>How much nutrient per gallon?</summary><p>Check your manufacturer's feeding chart. Charts in ml per liter can be converted by multiplying by <strong>3.785</strong> (1 US gallon = 3.785 liters). This calculator does that automatically when you switch to gallons.</p></details>
+      <details><summary>What pH do I need?</summary><p>As a guide: <strong>soil 6.0–7.0</strong>, <strong>coco 5.5–6.5</strong> and <strong>hydro 5.5–6.2</strong>. Some brands specify their own ranges, e.g. DutchPro 5.8–6.5 for soil and 5.8–6.2 for hydro/coco. Always adjust pH after all nutrients are in the water.</p></details>
+      <details><summary>How do I dose DutchPro correctly?</summary><p>Use Grow or Bloom <strong>A and B in equal amounts</strong>: start at 2.0 ml per liter (7.6 ml per gallon) and increase up to the target EC. The maximum depends on medium and water hardness. Pick the DutchPro preset above and the calculator does the rest.</p></details>
+    </section>
+
+    <section class="card passende">
+      <h2>Related calculators</h2>
+      <div class="kacheln" style="margin-top:0">
+        <a class="kachel" href="harvest-calculator.html"><div class="symbol">📅</div><h3>Harvest Calculator</h3><p>Which week are you in? Get the full schedule.</p></a>
+        <a class="kachel" href="vpd-calculator.html"><div class="symbol">💧</div><h3>VPD Calculator</h3><p>Plants can only take up nutrients well with the right climate.</p></a>
+        <a class="kachel" href="light-calculator.html"><div class="symbol">💡</div><h3>Light Calculator</h3><p>More light means more nutrient demand. Is your light right?</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="./">← All calculators</a><br><br>
+    For adults only. Only grow where home cultivation is legal where you live. All information without guarantee. Always follow the manufacturer's instructions.
+    <br><br><a href="../impressum.html">Imprint</a> · <a href="../datenschutz.html">Privacy policy</a> (German)
+  </footer>
+
+  <script src="../duenger-vorlagen.js"></script>
+  <script>
+    const GAL = 3.785;
+    const duenger = [
+      { name: "Cal-Mag",          mlProLiter: 0.5 },
+      { name: "Grow nutrient",    mlProLiter: 2 },
+      { name: "Bloom nutrient",   mlProLiter: 1 }
+    ];
+    const PH = { erde: "6.0 – 7.0", coco: "5.5 – 6.5", hydro: "5.5 – 6.2" };
+    const WEEKS = ["Veg – week 1", "Veg – week 2", "Flower – week 1", "Flower – week 2", "Flower – week 3", "Flower – week 4",
+                   "Flower – week 5", "Flower – week 6", "Flower – week 7", "Flower – week 8", "Flush"];
+    const TITEL = { "dutchpro-erde": "DutchPro – Soil", "dutchpro-hydro": "DutchPro – Hydro/Coco" };
+    const NOTES = {
+      "zum Angießen": "for the first watering",
+      "nur 1× pro Woche": "once a week only",
+      "nach Bedarf": "as needed",
+      "1× pro Woche als Blattspray – nicht in die Gießkanne": "once a week as a foliar spray – not in the watering can"
+    };
+
+    const safe = t => String(t).replace(/[&<>"']/g, z => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[z]));
+    const num = (v, d = 1) => v.toFixed(d);
+    const read = id => parseFloat(document.getElementById(id).value) || 0;
+    const unitsEl = document.getElementById("units");
+    const imperial = () => unitsEl.value === "imperial";
+    const volName = () => imperial() ? "gal" : "L";
+    const dotted = s => s.replace(/,/g, ".");
+    const big = t => `<b style="font-size:1.4rem">${t}</b>`;
+    const row = (name, amount, note) => `
+      <div style="padding:.6rem 0;border-bottom:1px solid var(--border)">
+        <div class="balken-kopf" style="align-items:baseline"><span>${safe(name)}</span><span>${amount}</span></div>
+        ${note ? `<div class="ideal" style="margin:0;font-size:.85rem">${safe(note)}</div>` : ""}
+      </div>`;
+
+    if (navigator.language === "en-US") { unitsEl.value = "imperial"; document.getElementById("liter").value = 2; duenger.forEach(d => d.mlProLiter = +(d.mlProLiter * GAL).toFixed(1)); }
+
+    function zeigeModus() {
+      const eigene = document.getElementById("vorlage").value === "eigene";
+      document.querySelectorAll(".nur-eigene").forEach(el => el.hidden = !eigene);
+      document.querySelectorAll(".nur-vorlage").forEach(el => el.hidden = eigene);
+      document.querySelectorAll(".u-vol").forEach(el => el.textContent = imperial() ? "(US gallons)" : "(liters)");
+    }
+
+    function zeichneDuenger() {
+      document.getElementById("duengerListe").innerHTML = duenger.map((d, i) => `
+        <div class="produkt" data-index="${i}">
+          <div><label>Nutrient</label><input data-feld="name" value="${safe(d.name)}"></div>
+          <div><label>ml per ${imperial() ? "gallon" : "liter"}</label><input data-feld="mlProLiter" type="number" min="0" step="0.1" value="${d.mlProLiter}"></div>
+          <button class="entfernen" title="Remove nutrient" aria-label="Remove nutrient">✕</button>
+        </div>`).join("");
+    }
+
+    function berechneEigene() {
+      const menge = read("liter"), staerke = read("staerke"), medium = document.getElementById("medium").value;
+      document.getElementById("ergebnisTitel").textContent = `For ${menge} ${volName()} of water (${staerke} %)`;
+      let total = 0, klein = false;
+      const rows = duenger.map(d => {
+        const ml = (d.mlProLiter || 0) * menge * staerke / 100;
+        total += ml; if (ml > 0 && ml < 5) klein = true;
+        return row(d.name || "Nutrient", `${big(num(ml))} ml`);
+      });
+      const out = document.getElementById("ergebnis");
+      if (!duenger.length) out.innerHTML = '<p class="ideal">Add at least one nutrient above.</p>';
+      else if (staerke === 0) out.innerHTML = "<p><strong>Plain water only.</strong> No more nutrients while flushing.</p>";
+      else out.innerHTML = rows.join("") + `<div class="balken-kopf" style="padding-top:.6rem"><span class="ideal" style="margin:0">Total</span><span>${num(total)} ml</span></div>`;
+      let h = `💧 Target pH for ${medium === "erde" ? "soil" : medium}: <strong>${PH[medium]}</strong>. ${staerke > 0 ? "Add all nutrients first, then check pH." : "Check the pH of your water when flushing too."}`;
+      if (klein && staerke > 0) h += "<br>💉 For amounts under 5 ml, a dosing syringe is much more accurate.";
+      if (staerke > 100) h += "<br>⚠️ More than 100 % of the label dose can burn the roots. Increase carefully.";
+      document.getElementById("hinweis").innerHTML = h;
+    }
+
+    function berechneVorlage(key) {
+      const v = VORLAGEN[key], menge = read("liter"), liter = imperial() ? menge * GAL : menge;
+      const w = parseInt(document.getElementById("woche").value), wasser = document.getElementById("wasser").value;
+      const opt = document.getElementById("optional").checked, veg = w <= 1, flush = w === 10;
+      document.getElementById("ergebnisTitel").textContent = `${TITEL[key]}: ${WEEKS[w]} · ${menge} ${volName()}`;
+      let html = "";
+      if (!flush) {
+        const name = veg ? v.grundduenger.wachstum : v.grundduenger.bluete;
+        const amount = `${big(num(2.0 * liter) + "–" + num(v.abMax[wasser] * liter))} ml`;
+        html += row(name + " A", amount) + row(name + " B", amount, "Always equal amounts of A and B – start low and increase to the target EC");
+      }
+      for (const p of DUTCHPRO_GEMEINSAM.basis.concat(opt ? DUTCHPRO_GEMEINSAM.optional : [])) {
+        const x = p.ml[w]; if (x === null || x === undefined) continue;
+        const unit = p.einheit || "ml";
+        const noteDe = typeof p.notiz === "object" && p.notiz !== null ? p.notiz[w] : p.notiz;
+        const amount = x === "spray" ? "foliar spray" : Array.isArray(x) ? `${big(num(x[0] * liter) + "–" + num(x[1] * liter))} ${unit}` : `${big(num(x * liter))} ${unit}`;
+        html += row(p.name, amount, noteDe ? (NOTES[noteDe] || noteDe) : "");
+      }
+      if (flush) html = `<p><strong>Plain water only.</strong> DutchPro recommends no nutrients in the flush week${opt ? ", optionally just the system cleaner Keep it Clean:" : "."}</p>` + (opt ? html : "");
+      document.getElementById("ergebnis").innerHTML = html;
+      let h = flush ? "💧 Check the pH of your water when flushing too."
+        : `🎯 Target EC: <strong>${dotted(veg ? v.ec.wachstum : v.ec.bluete[wasser])}</strong> · Target pH: <strong>${dotted(v.ph)}</strong><br>💉 Never mix A and B directly. Add each nutrient to the water separately and stir. Adjust pH last.` + (opt ? "" : "<br>➕ You can show optional additives above.");
+      h += '<br><small class="ideal">Based on the official DutchPro feeding chart V6.1 (without extra CO₂). Manufacturer guidelines, no guarantee.</small>';
+      document.getElementById("hinweis").innerHTML = h;
+    }
+
+    function berechne() {
+      zeigeModus();
+      const v = document.getElementById("vorlage").value;
+      v === "eigene" ? berechneEigene() : berechneVorlage(v);
+    }
+
+    document.getElementById("woche").innerHTML = WEEKS.map((n, i) => `<option value="${i}"${i === 2 ? " selected" : ""}>${n}</option>`).join("");
+    const fromLink = new URLSearchParams(location.search).get("vorlage");
+    if (fromLink && VORLAGEN[fromLink]) document.getElementById("vorlage").value = fromLink;
+
+    const liste = document.getElementById("duengerListe");
+    liste.addEventListener("input", e => {
+      const z = e.target.closest(".produkt"); if (!z) return;
+      const f = e.target.dataset.feld;
+      duenger[z.dataset.index][f] = f === "mlProLiter" ? (parseFloat(e.target.value) || 0) : e.target.value;
+      berechne();
+    });
+    liste.addEventListener("click", e => {
+      if (!e.target.classList.contains("entfernen")) return;
+      duenger.splice(e.target.closest(".produkt").dataset.index, 1); zeichneDuenger(); berechne();
+    });
+    document.getElementById("duengerHinzufuegen").addEventListener("click", () => {
+      duenger.push({ name: "New nutrient", mlProLiter: imperial() ? 3.8 : 1 }); zeichneDuenger(); berechne();
+      liste.querySelector(".produkt:last-child input").select();
+    });
+    document.getElementById("phase").addEventListener("input", e => { document.getElementById("staerke").value = e.target.value; berechne(); });
+    // Switching L ↔ gal converts the water amount and the ml-per-volume doses
+    unitsEl.addEventListener("change", () => {
+      const f = imperial() ? 1 / GAL : GAL, el = document.getElementById("liter");
+      el.value = +(read("liter") * f).toFixed(1);
+      duenger.forEach(d => d.mlProLiter = +(d.mlProLiter / f).toFixed(1));
+      zeichneDuenger(); berechne();
+    });
+    for (const id of ["vorlage", "liter", "staerke", "medium", "woche", "wasser", "optional"])
+      document.getElementById(id).addEventListener("input", berechne);
+    zeichneDuenger(); berechne();
+  </script>
+  <script src="../teilen.js"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "240a3daad4684410aa400a1933fb9034"}'></script>
+</body>
+</html>
