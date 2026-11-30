@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3aa857"/>
+      <stop offset="1" stop-color="#1b5e2e"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#hg)"/>
+  <!-- Kreis hinter dem Keimling -->
+  <circle cx="256" cy="200" r="118" fill="#ffffff" fill-opacity="0.12"/>
+  <!-- Stängel -->
+  <path d="M256 300 C256 265 254 235 256 196" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
+  <!-- linkes Blatt -->
+  <path d="M254 226 C198 228 160 192 156 132 C214 130 250 168 254 226 Z" fill="#ffffff"/>
+  <!-- rechtes Blatt -->
+  <path d="M258 200 C268 136 312 102 372 104 C368 168 322 202 258 200 Z" fill="#d6f2dc"/>
+  <!-- Blattadern -->
+  <path d="M248 218 C222 196 196 172 176 146" fill="none" stroke="#3aa857" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+  <path d="M264 192 C292 168 320 140 352 118" fill="none" stroke="#3aa857" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+  <!-- Boden -->
+  <path d="M196 302 Q256 286 316 302" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity=".85"/>
+  <!-- Schriftzug -->
+  <text x="256" y="382" text-anchor="middle" font-family="Inter" font-weight="800" font-size="60" fill="#ffffff" letter-spacing="-1">Grow-Rechner</text>
+  <text x="256" y="424" text-anchor="middle" font-family="Inter" font-weight="500" font-size="24" fill="#d6f2dc" letter-spacing="1">Rechner für Homegrower</text>
+</svg>
