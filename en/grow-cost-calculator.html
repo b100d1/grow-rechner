@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<!-- GROW CALCULATOR – Grow Cost Calculator (English version of kosten-rechner.html) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grow Cost Calculator – What Does It Cost to Grow at Home? | Grow Calculator</title>
+  <meta name="description" content="Free grow cost calculator: work out the total cost of your home grow including electricity, soil, nutrients, seeds and equipment – per grow and per gram or ounce.">
+  <link rel="canonical" href="https://b100d1.github.io/grow-rechner/en/grow-cost-calculator.html">
+  <link rel="alternate" hreflang="en" href="https://b100d1.github.io/grow-rechner/en/grow-cost-calculator.html">
+  <link rel="alternate" hreflang="de" href="https://b100d1.github.io/grow-rechner/kosten-rechner.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Grow Calculator">
+  <meta property="og:title" content="Grow Cost Calculator – What Does It Cost to Grow at Home?">
+  <meta property="og:description" content="Free grow cost calculator: work out the total cost of your home grow including electricity, soil, nutrients, seeds and equipment – per grow and per gram or ounce.">
+  <meta property="og:url" content="https://b100d1.github.io/grow-rechner/en/grow-cost-calculator.html">
+  <meta property="og:image" content="https://b100d1.github.io/grow-rechner/vorschau/en-grow-cost-calculator.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#2f9a4f">
+</head>
+
+<body>
+  <div class="sprache"><a href="../kosten-rechner.html" hreflang="de">🇩🇪 Deutsch</a></div>
+  <header>
+    <a class="logo" href="./">🌱 Grow Calculator</a>
+    <h1>Grow Cost Calculator</h1>
+    <p>What does a complete grow cost you? Electricity, soil, nutrients, seeds and equipment, per grow and per gram or ounce.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Your costs</h2>
+      <p class="ideal" style="margin-top:0">The amounts are examples – just enter your own. The <a href="electricity-cost-calculator.html">electricity cost calculator</a> works out what your power costs.</p>
+      <div id="postenListe"></div>
+      <p style="margin-bottom:0"><button id="postenHinzufuegen">+ Add item</button></p>
+    </section>
+
+    <section class="card">
+      <h2>Equipment &amp; yield</h2>
+      <div class="eingaben">
+        <div><label for="waehrung">Currency</label>
+          <select id="waehrung"><option value="USD">US$</option><option value="EUR">€ Euro</option><option value="GBP">£ Pound</option><option value="CAD">CA$</option><option value="AUD">AU$</option></select></div>
+        <div><label for="grows">Equipment lasts for <small>(grows)</small></label><input id="grows" type="number" value="10" min="1" max="30" step="1"></div>
+        <div><label for="ertrag">Yield per grow <small>(dried, optional)</small></label><input id="ertrag" type="number" value="100" min="0" step="1"></div>
+        <div><label for="units">Yield unit</label><select id="units"><option value="metric">grams</option><option value="imperial">ounces</option></select></div>
+      </div>
+    </section>
+
+    <section class="card ergebnis">
+      <div>Cost per grow</div>
+      <div class="gross-wert" id="proGrow">–</div>
+      <div class="ideal" id="proGrowInfo"></div>
+      <div class="kennzahlen">
+        <div class="kennzahl"><b id="proGramm">–</b><small id="proEinheit">per gram</small></div>
+        <div class="kennzahl"><b id="ersterGrow">–</b><small>first grow incl. equipment</small></div>
+        <div class="kennzahl"><b id="ausruestung">–</b><small>equipment total</small></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Where does the money go?</h2>
+      <div id="aufteilung"></div>
+      <p class="ideal">Equipment is spread across the number of grows.</p>
+    </section>
+
+    <section class="card">
+      <h2>Running costs and one-time purchases</h2>
+      <p>The first grow is always the most expensive because you buy the tent, light and ventilation. But that equipment lasts many runs, so the calculator spreads it <strong>across the number of grows</strong> you expect it to last. Running costs like electricity, soil, nutrients and seeds come up again every grow.</p>
+      <h2>Where you save the most</h2>
+      <ul>
+        <li><strong>Electricity</strong> is usually the biggest running cost. An efficient, dimmable LED and a controlled fan save the most.</li>
+        <li><strong>Dose nutrients by the schedule</strong> instead of by feel. Too much costs money and harms the plant.</li>
+        <li><strong>Soil</strong> can often be reused after amending it.</li>
+      </ul>
+    </section>
+
+    <section class="card faq">
+      <h2>Frequently asked questions</h2>
+      <details><summary>How much does it cost to grow at home?</summary><p>With the example values here, a grow costs about <strong>200 in running costs</strong> plus about 45 for the equipment share, so roughly 245 in total (in your currency). The first grow is much more expensive with tent, light and ventilation; from the second one on you mostly pay for electricity, soil, nutrients and seeds.</p></details>
+      <details><summary>What's the biggest cost factor?</summary><p>Usually <strong>electricity</strong>, especially the light. The electricity cost calculator works out your exact figure from wattage, light hours and your price per kWh.</p></details>
+      <details><summary>How long does grow equipment last?</summary><p>A good tent, LED light and fan often last many years with normal use. Carbon filters usually need replacing after about 1–2 years depending on use. Enter above how many grows you expect.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does it cost to grow at home?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With the example values here, a grow costs about 200 in running costs plus about 45 for the equipment share, so roughly 245 in total (in your currency). The first grow is much more expensive with tent, light and ventilation; from the second one on you mostly pay for electricity, soil, nutrients and seeds."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What's the biggest cost factor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually electricity, especially the light. The electricity cost calculator works out your exact figure from wattage, light hours and your price per kWh."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does grow equipment last?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A good tent, LED light and fan often last many years with normal use. Carbon filters usually need replacing after about 1–2 years depending on use. Enter above how many grows you expect."
+      }
+    }
+  ]
+}
+    </script>
+
+    <section class="card passende">
+      <h2>Related calculators</h2>
+      <div class="kacheln" style="margin-top:0">
+        <a class="kachel" href="electricity-cost-calculator.html"><div class="symbol">⚡</div><h3>Electricity Cost</h3><p>What do light and ventilation cost you in electricity?</p></a>
+        <a class="kachel" href="light-calculator.html"><div class="symbol">💡</div><h3>Light Calculator</h3><p>Which light do you really need? Saves power and purchase costs.</p></a>
+        <a class="kachel" href="harvest-calculator.html"><div class="symbol">📅</div><h3>Harvest Calculator</h3><p>How long does your grow take in total?</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="./">← All calculators</a><br><br>
+    For adults only. Only grow where home cultivation is legal where you live. All information without guarantee.
+    <br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a>
+  </footer>
+
+  <script>
+    const num = (v, d = 1) => v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+    const read = id => parseFloat(document.getElementById(id).value) || 0;
+
+    const posten = [
+      { name: "Seeds / clones",           euro: 24,  art: "grow" },
+      { name: "Soil / substrate",         euro: 15,  art: "grow" },
+      { name: "Nutrients",                euro: 25,  art: "grow" },
+      { name: "Electricity",              euro: 135, art: "grow" },
+      { name: "Grow tent",                euro: 80,  art: "ausruestung" },
+      { name: "LED grow light",           euro: 200, art: "ausruestung" },
+      { name: "Exhaust & carbon filter",  euro: 120, art: "ausruestung" },
+      { name: "Meters & small parts",     euro: 50,  art: "ausruestung" }
+    ];
+    const SYMBOL = { USD: "$", EUR: "€", GBP: "£", CAD: "CA$", AUD: "AU$" };
+    const safe = t => String(t).replace(/[&<>"']/g, z => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[z]));
+    const money = v => { const c = document.getElementById("waehrung").value; return c === "EUR" ? num(v, 2) + " €" : SYMBOL[c] + num(v, 2); };
+    const lang = navigator.language || "";
+    document.getElementById("waehrung").value = lang === "en-GB" ? "GBP" : lang === "en-CA" ? "CAD" : lang === "en-AU" ? "AUD" : lang.startsWith("en-US") || lang === "en" ? "USD" : "EUR";
+    if (lang === "en-US") { document.getElementById("units").value = "imperial"; document.getElementById("ertrag").value = 4; }
+
+    function zeichnePosten() {
+      document.getElementById("postenListe").innerHTML = posten.map((p, i) => `
+        <div class="geraet" data-index="${i}">
+          <div class="name"><label>Item</label><input data-feld="name" value="${safe(p.name)}"></div>
+          <div><label>Amount</label><input data-feld="euro" type="number" min="0" step="1" value="${p.euro}"></div>
+          <div><label>Type</label>
+            <select data-feld="art">
+              <option value="grow" ${p.art === "grow" ? "selected" : ""}>per grow</option>
+              <option value="ausruestung" ${p.art === "ausruestung" ? "selected" : ""}>one-time</option>
+            </select></div>
+          <button class="entfernen" title="Remove item" aria-label="Remove item">✕</button>
+        </div>`).join("");
+    }
+
+    function berechne() {
+      const grows = Math.max(1, read("grows")), ertrag = read("ertrag"), oz = document.getElementById("units").value === "imperial";
+      const anteil = p => p.art === "ausruestung" ? (p.euro || 0) / grows : (p.euro || 0);
+      const laufend = posten.filter(p => p.art === "grow").reduce((s, p) => s + (p.euro || 0), 0);
+      const ausr = posten.filter(p => p.art === "ausruestung").reduce((s, p) => s + (p.euro || 0), 0);
+      const proGrow = laufend + ausr / grows;
+      document.getElementById("proGrow").textContent = money(proGrow);
+      document.getElementById("proGrowInfo").textContent = `${money(laufend)} running costs + ${money(ausr / grows)} equipment share`;
+      document.getElementById("proEinheit").textContent = oz ? "per ounce" : "per gram";
+      document.getElementById("proGramm").textContent = ertrag > 0 ? money(proGrow / ertrag) : "–";
+      document.getElementById("ersterGrow").textContent = money(laufend + ausr);
+      document.getElementById("ausruestung").textContent = money(ausr);
+      const max = Math.max(...posten.map(anteil), 0.0001);
+      document.getElementById("aufteilung").innerHTML = posten.map(p => `
+        <div class="balken-zeile">
+          <div class="balken-kopf"><span>${safe(p.name || "Item")}${p.art === "ausruestung" ? " <small class=\"ideal\">(spread)</small>" : ""}</span><span><b>${money(anteil(p))}</b></span></div>
+          <div class="balken"><div style="width:${anteil(p) / max * 100}%"></div></div>
+        </div>`).join("");
+    }
+
+    const liste = document.getElementById("postenListe");
+    liste.addEventListener("input", e => {
+      const z = e.target.closest(".geraet"); if (!z) return;
+      const f = e.target.dataset.feld;
+      posten[z.dataset.index][f] = f === "euro" ? (parseFloat(e.target.value) || 0) : e.target.value;
+      berechne();
+    });
+    liste.addEventListener("click", e => {
+      if (!e.target.classList.contains("entfernen")) return;
+      posten.splice(e.target.closest(".geraet").dataset.index, 1); zeichnePosten(); berechne();
+    });
+    document.getElementById("postenHinzufuegen").addEventListener("click", () => {
+      posten.push({ name: "New item", euro: 0, art: "grow" }); zeichnePosten(); berechne();
+      liste.querySelector(".geraet:last-child input").select();
+    });
+    document.getElementById("units").addEventListener("input", e => {
+      const el = document.getElementById("ertrag"), v = parseFloat(el.value) || 0;
+      el.value = e.target.value === "imperial" ? (v / 28.35).toFixed(1) : Math.round(v * 28.35);
+      berechne();
+    });
+    for (const id of ["grows", "ertrag", "waehrung"]) document.getElementById(id).addEventListener("input", berechne);
+    zeichnePosten(); berechne();
+  </script>
+  <script src="../teilen.js"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "240a3daad4684410aa400a1933fb9034"}'></script>
+  <script src="../ui.js"></script>
+</body>
+</html>

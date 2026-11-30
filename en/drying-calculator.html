@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<!-- GROW CALCULATOR – Drying Calculator (English version of trocknungs-rechner.html) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drying Calculator – Dry Weight, Climate &amp; Curing | Grow Calculator</title>
+  <meta name="description" content="Free drying calculator for your harvest: expected dry weight, drying progress, ideal climate check (temperature and humidity in °C or °F) and curing tips.">
+  <link rel="canonical" href="https://b100d1.github.io/grow-rechner/en/drying-calculator.html">
+  <link rel="alternate" hreflang="en" href="https://b100d1.github.io/grow-rechner/en/drying-calculator.html">
+  <link rel="alternate" hreflang="de" href="https://b100d1.github.io/grow-rechner/trocknungs-rechner.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Grow Calculator">
+  <meta property="og:title" content="Drying Calculator – Dry Weight, Climate &amp; Curing">
+  <meta property="og:description" content="Free drying calculator for your harvest: expected dry weight, drying progress, ideal climate check (temperature and humidity in °C or °F) and curing tips.">
+  <meta property="og:url" content="https://b100d1.github.io/grow-rechner/en/drying-calculator.html">
+  <meta property="og:image" content="https://b100d1.github.io/grow-rechner/vorschau/en-drying-calculator.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#2f9a4f">
+</head>
+
+<body>
+  <div class="sprache"><a href="../trocknungs-rechner.html" hreflang="de">🇩🇪 Deutsch</a></div>
+  <header>
+    <a class="logo" href="./">🌱 Grow Calculator</a>
+    <h1>Drying Calculator</h1>
+    <p>How much is left after drying, is the climate right, and when is the harvest ready for the jar?</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="einheiten"><label for="units" style="margin:0">Units</label>
+        <select id="units"><option value="metric">Metric (g, °C)</option><option value="imperial">US (oz, °F)</option></select>
+      </div>
+      <h2>Your harvest</h2>
+      <div class="eingaben">
+        <div>
+          <label for="nass">Wet weight after trimming <small class="u-gew">(grams)</small></label>
+          <input id="nass" type="number" value="400" min="0" step="any">
+        </div>
+        <div>
+          <label for="aktuell">Weight today <small class="u-gew">(grams)</small> <small>optional</small></label>
+          <input id="aktuell" type="number" min="0" step="any" placeholder="e.g. 180">
+        </div>
+      </div>
+      <h2 style="margin-top:1.4rem">Climate in your drying space</h2>
+      <div class="eingaben">
+        <div>
+          <label for="temp">Temperature <small class="u-temp">(°C)</small></label>
+          <input id="temp" type="number" value="19" step="0.5">
+        </div>
+        <div>
+          <label for="rh">Relative humidity <small>(%)</small></label>
+          <input id="rh" type="number" value="60" min="30" max="90" step="1">
+        </div>
+      </div>
+    </section>
+
+    <section class="card ergebnis">
+      <div>Expected dry weight</div>
+      <div class="gross-wert" id="trocken">–</div>
+      <div class="status" id="status">–</div>
+      <p class="tipp" id="tipp"></p>
+      <div class="kennzahlen">
+        <div class="kennzahl"><b id="verlust">–</b><small>water evaporated so far</small></div>
+        <div class="kennzahl"><b>7–14 days</b><small>typical drying time</small></div>
+        <div class="kennzahl"><b>2–4 weeks</b><small>curing in jars</small></div>
+      </div>
+      <div class="balken" style="height:14px;margin:1.2rem 0 .4rem"><div id="fortschritt" style="width:0"></div></div>
+      <div class="ideal" id="fortschrittText" style="margin-top:0"></div>
+    </section>
+
+    <section class="card">
+      <h2>How to dry properly</h2>
+      <ol>
+        <li><strong>Dark, cool and airy:</strong> as a guide, about <strong>15–21 °C (60–70 °F)</strong> and <strong>55–65 % humidity</strong>. A fan should gently move the air but not blow directly on the buds.</li>
+        <li><strong>Slow is better:</strong> drying too fast hurts taste and aroma. Too slow and too humid raises the risk of mold.</li>
+        <li><strong>The stem test:</strong> when thin stems snap instead of just bending, the harvest is ready to cure.</li>
+      </ol>
+      <h2>Curing</h2>
+      <p>After drying, put the buds loosely into <strong>airtight jars</strong> (about three quarters full). A small hygrometer in the jar should read about <strong>58–65 %</strong>. In the first week, open the jars briefly every day (“burping”) so moisture can escape, then less often. If humidity in the jar rises above 70 %, let the buds dry in the air a little longer.</p>
+      <p class="ideal">How much weight is lost during drying varies with strain and how thoroughly it was trimmed. The values here are rules of thumb.</p>
+    </section>
+
+    <section class="card faq">
+      <h2>Frequently asked questions</h2>
+      <details><summary>How much weight does the harvest lose when drying?</summary><p>As a rule of thumb about <strong>75–80 %</strong>, because fresh buds are mostly water. So 400 g (14 oz) wet weight becomes roughly 80–100 g (2.8–3.5 oz) dried.</p></details>
+      <details><summary>How long does drying take?</summary><p>Usually <strong>7–14 days</strong>, depending on climate, bud size and whether you hang whole branches or single buds. Curing in jars for at least 2–4 weeks follows.</p></details>
+      <details><summary>What's the ideal drying climate?</summary><p>As a guide, about <strong>15–21 °C (60–70 °F)</strong> and <strong>55–65 % humidity</strong>, dark with gentle air movement. Too humid encourages mold, too dry and warm costs aroma.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much weight does the harvest lose when drying?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As a rule of thumb about 75–80 %, because fresh buds are mostly water. So 400 g (14 oz) wet weight becomes roughly 80–100 g (2.8–3.5 oz) dried."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does drying take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually 7–14 days, depending on climate, bud size and whether you hang whole branches or single buds. Curing in jars for at least 2–4 weeks follows."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What's the ideal drying climate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As a guide, about 15–21 °C (60–70 °F) and 55–65 % humidity, dark with gentle air movement. Too humid encourages mold, too dry and warm costs aroma."
+      }
+    }
+  ]
+}
+    </script>
+
+    <section class="card passende">
+      <h2>Related calculators</h2>
+      <div class="kacheln" style="margin-top:0">
+        <a class="kachel" href="harvest-calculator.html"><div class="symbol">📅</div><h3>Harvest Calculator</h3><p>When is your harvest ready? Trichomes and schedule.</p></a>
+        <a class="kachel" href="vpd-calculator.html"><div class="symbol">💧</div><h3>VPD Calculator</h3><p>Set humidity and temperature correctly.</p></a>
+        <a class="kachel" href="grow-cost-calculator.html"><div class="symbol">💶</div><h3>Grow Cost Calculator</h3><p>What did the whole grow cost you, also per gram?</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="./">← All calculators</a><br><br>
+    For adults only. Only grow where home cultivation is legal where you live. All information without guarantee.
+    <br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a>
+  </footer>
+
+  <script>
+    const num = (v, d = 1) => v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+    const read = id => parseFloat(document.getElementById(id).value) || 0;
+
+    const OZ = 28.35;
+    const unitsEl = document.getElementById("units");
+    const imperial = () => unitsEl.value === "imperial";
+    const toC = f => (f - 32) * 5 / 9;
+    if (navigator.language === "en-US") { unitsEl.value = "imperial"; document.getElementById("nass").value = 14; document.getElementById("temp").value = 66; }
+
+    function berechne() {
+      document.querySelectorAll(".u-gew").forEach(el => el.textContent = imperial() ? "(oz)" : "(grams)");
+      document.querySelectorAll(".u-temp").forEach(el => el.textContent = imperial() ? "(°F)" : "(°C)");
+      const nass = read("nass"), aktuell = read("aktuell"), rh = read("rh");
+      const temp = imperial() ? toC(read("temp")) : read("temp");
+      document.getElementById("trocken").innerHTML = nass > 0
+        ? (imperial() ? `${num(nass * 0.20)}–${num(nass * 0.25)} <span>oz</span>` : `${Math.round(nass * 0.20)}–${Math.round(nass * 0.25)} <span>g</span>`) : "–";
+
+      const status = document.getElementById("status");
+      let klasse, titel, tipp;
+      if (rh > 65 || temp < 15) { klasse = "low"; titel = "Too humid / too cool"; tipp = "The harvest dries very slowly here and the risk of mold rises. Lower humidity (dehumidifier, more air exchange) to 55–65 %."; }
+      else if (rh < 55 || temp > 21) { klasse = "high"; titel = "Too dry / too warm"; tipp = "The harvest dries too fast, which costs taste and aroma. Aim for about 15–21 °C (60–70 °F) and 55–65 % humidity."; }
+      else { klasse = "ok"; titel = "Good drying climate ✓"; tipp = "Temperature and humidity are right. The harvest dries slowly and evenly."; }
+      status.className = "status " + klasse; status.textContent = titel;
+      document.getElementById("tipp").textContent = tipp;
+
+      const balken = document.getElementById("fortschritt"), text = document.getElementById("fortschrittText");
+      if (nass > 0 && aktuell > 0 && aktuell <= nass) {
+        const verlust = (1 - aktuell / nass) * 100;
+        document.getElementById("verlust").textContent = num(verlust, 0) + " %";
+        balken.style.width = Math.min(100, verlust / 75 * 100) + "%";
+        text.textContent = verlust < 60 ? "Still very wet, keep drying."
+          : verlust < 70 ? "Almost there. Do the stem test daily from now on."
+          : verlust <= 80 ? "Probably ready: do the stem test, then into the jars for curing."
+          : "Already very dry. Get it into jars so the remaining moisture evens out.";
+      } else {
+        document.getElementById("verlust").textContent = "–";
+        balken.style.width = "0";
+        text.textContent = aktuell > nass ? "⚠️ Today's weight can't be higher than the wet weight." : "Enter today's weight to see the drying progress.";
+      }
+    }
+    unitsEl.addEventListener("change", () => {
+      for (const id of ["nass", "aktuell"]) { const e = document.getElementById(id); if (e.value) e.value = imperial() ? (read(id) / OZ).toFixed(1) : Math.round(read(id) * OZ); }
+      const t = document.getElementById("temp"); t.value = imperial() ? Math.round(read("temp") * 9 / 5 + 32) : (toC(read("temp"))).toFixed(1);
+      berechne();
+    });
+    for (const id of ["nass", "aktuell", "temp", "rh"]) document.getElementById(id).addEventListener("input", berechne);
+    berechne();
+  </script>
+  <script src="../teilen.js"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "240a3daad4684410aa400a1933fb9034"}'></script>
+  <script src="../ui.js"></script>
+</body>
+</html>

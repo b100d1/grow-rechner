@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<!-- GROW CALCULATOR – Water & EC Mixing Calculator (English version of ec-rechner.html) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EC Calculator: Mix Tap and RO Water – EC &amp; ppm | Grow Calculator</title>
+  <meta name="description" content="Free EC mixing calculator for growers: how much tap and RO water for your target EC? With ppm conversion (500/700 scale) and nutrient share. Liters or gallons.">
+  <link rel="canonical" href="https://b100d1.github.io/grow-rechner/en/ec-calculator.html">
+  <link rel="alternate" hreflang="en" href="https://b100d1.github.io/grow-rechner/en/ec-calculator.html">
+  <link rel="alternate" hreflang="de" href="https://b100d1.github.io/grow-rechner/ec-rechner.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Grow Calculator">
+  <meta property="og:title" content="EC Calculator: Mix Tap and RO Water – EC &amp; ppm">
+  <meta property="og:description" content="Free EC mixing calculator for growers: how much tap and RO water for your target EC? With ppm conversion (500/700 scale) and nutrient share. Liters or gallons.">
+  <meta property="og:url" content="https://b100d1.github.io/grow-rechner/en/ec-calculator.html">
+  <meta property="og:image" content="https://b100d1.github.io/grow-rechner/vorschau/en-ec-calculator.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#2f9a4f">
+</head>
+
+<body>
+  <div class="sprache"><a href="../ec-rechner.html" hreflang="de">🇩🇪 Deutsch</a></div>
+  <header>
+    <a class="logo" href="./">🌱 Grow Calculator</a>
+    <h1>Water &amp; EC Mixing Calculator</h1>
+    <p>How much tap and RO water do you need for the right EC? With ppm conversion and nutrient share.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="einheiten"><label for="units" style="margin:0">Units</label>
+        <select id="units"><option value="metric">Liters</option><option value="imperial">US gallons</option></select>
+      </div>
+      <h2>Your water</h2>
+      <div class="eingaben">
+        <div>
+          <label for="leitung">EC of tap water <small>(mS/cm)</small></label>
+          <input id="leitung" type="number" value="0.6" min="0" max="2" step="0.05">
+        </div>
+        <div>
+          <label for="osmose">EC of RO / rain water <small>(mS/cm)</small></label>
+          <input id="osmose" type="number" value="0" min="0" max="0.5" step="0.01">
+        </div>
+        <div>
+          <label for="ziel">Target EC of the mixed water</label>
+          <input id="ziel" type="number" value="0.4" min="0" max="2" step="0.05">
+        </div>
+        <div>
+          <label for="liter">Amount <small class="u-vol">(liters)</small></label>
+          <input id="liter" type="number" value="10" min="1" max="100" step="1">
+        </div>
+      </div>
+    </section>
+
+    <section class="card ergebnis">
+      <div>How to mix</div>
+      <div class="gross-wert" id="mischung" style="font-size:2.2rem">–</div>
+      <p class="tipp" id="tipp"></p>
+      <div class="kennzahlen">
+        <div class="kennzahl"><b id="mixEc">–</b><small>EC of mixed water</small></div>
+        <div class="kennzahl"><b id="ppm500">–</b><small>ppm (500 scale)</small></div>
+        <div class="kennzahl"><b id="ppm700">–</b><small>ppm (700 scale)</small></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>How much nutrient can you add?</h2>
+      <div class="eingaben">
+        <div>
+          <label for="zielLoesung">Target EC of the final nutrient solution <small>(mS/cm)</small></label>
+          <input id="zielLoesung" type="number" value="1.6" min="0" max="3.5" step="0.1">
+        </div>
+      </div>
+      <p class="tipp" id="duengerTipp" style="margin-left:0"></p>
+    </section>
+
+    <section class="card">
+      <h2>Why mix water?</h2>
+      <p>Tap water already contains dissolved minerals, mainly calcium and magnesium. The <strong>EC value</strong> (electrical conductivity) shows how much. If your tap water is very hard, there's less “room” for nutrients before the solution gets too strong. RO or rain water (EC close to 0) lets you lower the starting value.</p>
+      <p>Many manufacturers base their feeding charts on tap water with about <strong>EC 0.4</strong>, e.g. CANNA and Plagron. That's why 0.4 is preset here.</p>
+      <h2>Pure RO water? Not without Cal-Mag</h2>
+      <p>Pure RO water lacks calcium and magnesium. If you only use RO water, add a <strong>Cal-Mag supplement</strong>, otherwise deficiencies are likely. Mixing in some tap water is the easier route for many growers.</p>
+      <h2>EC, ppm 500 and ppm 700</h2>
+      <p>Meters often show conductivity as <strong>ppm</strong> too, but with different conversion factors: some use EC × 500, others EC × 700. Check your meter's manual to see which scale it uses, or you'll be comparing apples and oranges.</p>
+    </section>
+
+    <section class="card faq">
+      <h2>Frequently asked questions</h2>
+      <details><summary>What EC should my water have?</summary><p>Many feeding charts, e.g. from CANNA and Plagron, assume tap water with about <strong>EC 0.4</strong>. If your water is well above that, you can dilute it with RO or rain water.</p></details>
+      <details><summary>How do I find out the EC of my tap water?</summary><p>The easiest way is an <strong>EC meter</strong>. Alternatively, your water supplier publishes a water quality report. Conductivity is usually listed in µS/cm: 600 µS/cm equals EC 0.6 mS/cm.</p></details>
+      <details><summary>Can I use only RO water?</summary><p>Yes, but pure RO water lacks calcium and magnesium, so you should add a <strong>Cal-Mag supplement</strong>. Many manufacturers specify their own doses, e.g. BioBizz and DutchPro.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What EC should my water have?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Many feeding charts, e.g. from CANNA and Plagron, assume tap water with about EC 0.4. If your water is well above that, you can dilute it with RO or rain water."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find out the EC of my tap water?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The easiest way is an EC meter. Alternatively, your water supplier publishes a water quality report. Conductivity is usually listed in µS/cm: 600 µS/cm equals EC 0.6 mS/cm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use only RO water?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, but pure RO water lacks calcium and magnesium, so you should add a Cal-Mag supplement. Many manufacturers specify their own doses, e.g. BioBizz and DutchPro."
+      }
+    }
+  ]
+}
+    </script>
+
+    <section class="card passende">
+      <h2>Related calculators</h2>
+      <div class="kacheln" style="margin-top:0">
+        <a class="kachel" href="nutrient-calculator.html"><div class="symbol">🧪</div><h3>Nutrient Calculator</h3><p>The right nutrient dose for your brand and week.</p></a>
+        <a class="kachel" href="watering-calculator.html"><div class="symbol">🚿</div><h3>Watering Calculator</h3><p>How much water does your pot need per watering?</p></a>
+        <a class="kachel" href="vpd-calculator.html"><div class="symbol">💧</div><h3>VPD Calculator</h3><p>Are your temperature and humidity right?</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="./">← All calculators</a><br><br>
+    For adults only. Only grow where home cultivation is legal where you live. All information without guarantee.
+    <br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a>
+  </footer>
+
+  <script>
+    const num = (v, d = 1) => v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+    const read = id => parseFloat(document.getElementById(id).value) || 0;
+
+    const GAL = 3.785;
+    const unitsEl = document.getElementById("units");
+    const imperial = () => unitsEl.value === "imperial";
+    const ec = w => num(w, 2);
+    if (navigator.language === "en-US") { unitsEl.value = "imperial"; document.getElementById("liter").value = 5; }
+
+    function berechne() {
+      const u = imperial() ? "gal" : "L";
+      document.querySelectorAll(".u-vol").forEach(el => el.textContent = imperial() ? "(US gallons)" : "(liters)");
+      const tap = read("leitung"), ro = read("osmose"), ziel = read("ziel"), menge = read("liter");
+      const tipp = document.getElementById("tipp");
+      let anteil;
+      if (tap <= ro) { anteil = 1; tipp.textContent = "Your tap water isn't harder than your RO water – mixing won't help here."; }
+      else if (ziel >= tap) { anteil = 1; tipp.textContent = `Your tap water is already at EC ${ec(tap)}, below your target. Just use tap water.`; }
+      else if (ziel <= ro) { anteil = 0; tipp.textContent = "Your target equals the RO water itself. Remember Cal-Mag if you only use RO water."; }
+      else { anteil = (ziel - ro) / (tap - ro); tipp.textContent = "Mix both waters first, then stir in the nutrients and adjust pH last."; }
+      const lt = menge * anteil, lo = menge - lt, mix = ro + (tap - ro) * anteil;
+      document.getElementById("mischung").innerHTML = `${num(lt)} ${u} <span>tap water</span><br>+ ${num(lo)} ${u} <span>RO water</span>`;
+      document.getElementById("mixEc").textContent = ec(mix);
+      document.getElementById("ppm500").textContent = Math.round(mix * 500) + " ppm";
+      document.getElementById("ppm700").textContent = Math.round(mix * 700) + " ppm";
+      const zl = read("zielLoesung"), d = document.getElementById("duengerTipp");
+      d.innerHTML = zl > mix
+        ? `🧪 Your mixed water is at EC ${ec(mix)}. Add nutrients until your meter shows <strong>EC ${ec(zl)}</strong>. The nutrients then make up about <strong>EC ${ec(zl - mix)}</strong>.`
+        : `⚠️ Your mixed water is already at or above your target (EC ${ec(mix)} vs. ${ec(zl)}). Use less tap water.`;
+    }
+    unitsEl.addEventListener("change", () => {
+      const e = document.getElementById("liter"); e.value = Math.max(1, Math.round(read("liter") * (imperial() ? 1 / GAL : GAL)));
+      berechne();
+    });
+    for (const id of ["leitung", "osmose", "ziel", "liter", "zielLoesung"]) document.getElementById(id).addEventListener("input", berechne);
+    berechne();
+  </script>
+  <script src="../teilen.js"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "240a3daad4684410aa400a1933fb9034"}'></script>
+  <script src="../ui.js"></script>
+</body>
+</html>

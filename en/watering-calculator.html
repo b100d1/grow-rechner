@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<!-- GROW CALCULATOR – Watering Calculator (English version of giess-rechner.html) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watering Calculator – How Much Water Does My Plant Need? | Grow Calculator</title>
+  <meta name="description" content="Free watering calculator for indoor grows: how much water per pot and watering, how often to water in soil or coco – with the weight method against over- and underwatering. Liters or gallons.">
+  <link rel="canonical" href="https://b100d1.github.io/grow-rechner/en/watering-calculator.html">
+  <link rel="alternate" hreflang="en" href="https://b100d1.github.io/grow-rechner/en/watering-calculator.html">
+  <link rel="alternate" hreflang="de" href="https://b100d1.github.io/grow-rechner/giess-rechner.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Grow Calculator">
+  <meta property="og:title" content="Watering Calculator – How Much Water Does My Plant Need?">
+  <meta property="og:description" content="Free watering calculator for indoor grows: how much water per pot and watering, how often to water in soil or coco – with the weight method against over- and underwatering. Liters or gallons.">
+  <meta property="og:url" content="https://b100d1.github.io/grow-rechner/en/watering-calculator.html">
+  <meta property="og:image" content="https://b100d1.github.io/grow-rechner/vorschau/en-watering-calculator.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#2f9a4f">
+</head>
+
+<body>
+  <div class="sprache"><a href="../giess-rechner.html" hreflang="de">🇩🇪 Deutsch</a></div>
+  <header>
+    <a class="logo" href="./">🌱 Grow Calculator</a>
+    <h1>Watering Calculator</h1>
+    <p>How much water does your pot need, and when should you water again? For soil and coco, from seedling to flower.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="einheiten"><label for="units" style="margin:0">Units</label>
+        <select id="units"><option value="metric">Metric (L, kg)</option><option value="imperial">US (gal, lb)</option></select>
+      </div>
+      <h2>Your pots</h2>
+      <div class="eingaben">
+        <div>
+          <label for="topf">Pot size <small class="u-vol">(liters)</small></label>
+          <input id="topf" type="number" value="11" min="1" max="60" step="1">
+        </div>
+        <div>
+          <label for="anzahl">Number of pots</label>
+          <input id="anzahl" type="number" value="2" min="1" max="6" step="1">
+        </div>
+        <div>
+          <label for="medium">Medium</label>
+          <select id="medium"><option value="erde">Soil</option><option value="coco">Coco</option></select>
+        </div>
+        <div>
+          <label for="stadium">Stage</label>
+          <select id="stadium">
+            <option value="frisch">Freshly potted</option>
+            <option value="wachstum" selected>Vegetative</option>
+            <option value="bluete">Flowering</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="card ergebnis">
+      <div>Water per pot per watering</div>
+      <div class="gross-wert" id="menge">–</div>
+      <p class="tipp" id="tipp"></p>
+      <div class="kennzahlen">
+        <div class="kennzahl"><b id="gesamt">–</b><small>all pots together</small></div>
+        <div class="kennzahl"><b id="intervall">–</b><small>how often</small></div>
+        <div class="kennzahl"><b id="drainage">–</b><small>runoff</small></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>When to water again? The weight method</h2>
+      <p class="ideal" style="margin-top:0">The most reliable way to tell is by weight. Weigh one pot right after watering and once with dry soil (e.g. before the first watering).</p>
+      <div class="eingaben">
+        <div>
+          <label for="nass">Weight after watering <small class="u-gew">(kg)</small></label>
+          <input id="nass" type="number" min="0" step="0.1" placeholder="e.g. 9.5">
+        </div>
+        <div>
+          <label for="trocken">Weight with dry soil <small class="u-gew">(kg)</small></label>
+          <input id="trocken" type="number" min="0" step="0.1" placeholder="e.g. 5.0">
+        </div>
+      </div>
+      <p class="tipp" id="wiegen" style="margin-left:0"></p>
+    </section>
+
+    <section class="card">
+      <h2>The most common watering mistakes</h2>
+      <ul>
+        <li><strong>Watering too often:</strong> the classic beginner mistake. Roots need oxygen. If the soil is constantly wet, they suffocate, the plant droops and stops growing.</li>
+        <li><strong>Big pot, small plant:</strong> fresh seedlings and clones can't use a big pot yet. Only water a ring around the stem, not the whole pot.</li>
+        <li><strong>Always just a little:</strong> many small waterings only wet the top few centimeters while the bottom stays dry. Water less often, but thoroughly.</li>
+        <li><strong>Algae or moss on the soil</strong> is a sign that the surface stays too wet.</li>
+      </ul>
+      <h2>Soil or coco?</h2>
+      <p><strong>Soil</strong> holds a lot of water: water thoroughly, then let it dry out. <strong>Coco</strong> is airier and should never dry out completely. It's watered more often, usually daily, with nutrients, and some water should run off every time so salts don't build up.</p>
+      <p class="ideal">All amounts are rules of thumb. The right amount also depends on plant size, temperature, light and humidity. Watch your plants and adjust.</p>
+    </section>
+
+    <section class="card faq">
+      <h2>Frequently asked questions</h2>
+      <details><summary>How much water does a plant need per watering?</summary><p>It depends on plant size, pot, light and temperature. As a rule of thumb, in soil you give about <strong>15–30 % of the pot volume</strong> per watering – for a 3-gallon pot roughly 0.5–0.9 gallons – and only water again once the pot has become clearly lighter.</p></details>
+      <details><summary>How do I know if I'm overwatering?</summary><p>Typical signs are <strong>drooping but thick, firm leaves</strong>, slow growth, constantly wet soil and often algae or moss on the surface. With too little water, leaves hang limp and thin and the pot is very light.</p></details>
+      <details><summary>When should I transplant?</summary><p>When the old pot is well rooted, e.g. when white roots grow out of the drainage holes. Transplanting too early into a much bigger pot often leads to waterlogging because the roots can't use the wet soil yet.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much water does a plant need per watering?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on plant size, pot, light and temperature. As a rule of thumb, in soil you give about 15–30 % of the pot volume per watering – for a 3-gallon pot roughly 0.5–0.9 gallons – and only water again once the pot has become clearly lighter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I know if I'm overwatering?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Typical signs are drooping but thick, firm leaves, slow growth, constantly wet soil and often algae or moss on the surface. With too little water, leaves hang limp and thin and the pot is very light."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When should I transplant?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When the old pot is well rooted, e.g. when white roots grow out of the drainage holes. Transplanting too early into a much bigger pot often leads to waterlogging because the roots can't use the wet soil yet."
+      }
+    }
+  ]
+}
+    </script>
+
+    <section class="card passende">
+      <h2>Related calculators</h2>
+      <div class="kacheln" style="margin-top:0">
+        <a class="kachel" href="nutrient-calculator.html"><div class="symbol">🧪</div><h3>Nutrient Calculator</h3><p>How much nutrient goes into the water? For any brand and week.</p></a>
+        <a class="kachel" href="vpd-calculator.html"><div class="symbol">💧</div><h3>VPD Calculator</h3><p>Temperature and humidity determine how much the plant drinks.</p></a>
+        <a class="kachel" href="ec-calculator.html"><div class="symbol">🧂</div><h3>Water &amp; EC Mixing</h3><p>Mix tap and RO water correctly.</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="./">← All calculators</a><br><br>
+    For adults only. Only grow where home cultivation is legal where you live. All information without guarantee.
+    <br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a>
+  </footer>
+
+  <script>
+    const num = (v, d = 1) => v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+    const read = id => parseFloat(document.getElementById(id).value) || 0;
+
+    const GAL = 3.785, LB = 2.2046;
+    const ANTEIL = { frisch: [0.05, 0.10], wachstum: [0.15, 0.25], bluete: [0.20, 0.30] };
+    const INTERVALL = {
+      erde: { frisch: "every 3–5 days", wachstum: "every 2–4 days", bluete: "every 1–3 days" },
+      coco: { frisch: "a little daily", wachstum: "daily", bluete: "1–2× daily" }
+    };
+    const TIPP = {
+      erde: {
+        frisch: "The roots are still small: only water a ring around the stem. Water again when the top 1 inch (2–3 cm) is dry.",
+        wachstum: "Water thoroughly until a little runs out the bottom. Then let it dry until the pot feels clearly lighter.",
+        bluete: "Plants drink the most in flower. Water thoroughly and again as soon as the pot is clearly lighter."
+      },
+      coco: {
+        frisch: "Never let coco dry out completely, but only give small amounts around the stem at first.",
+        wachstum: "Coco is usually watered daily with nutrients. Water enough so 10–20 % runs off.",
+        bluete: "In flower, often water 1–2× daily. Always with nutrients, and let 10–20 % run off each time."
+      }
+    };
+    const unitsEl = document.getElementById("units");
+    const imperial = () => unitsEl.value === "imperial";
+    const vol = l => imperial() ? `${num(l / GAL, l / GAL < 1 ? 2 : 1)} gal` : `${num(l, l < 1 ? 2 : 1)} L`;
+    const volBig = (a, b) => imperial() ? `${num(a / GAL, a / GAL < 1 ? 2 : 1)}–${num(b / GAL, b / GAL < 1 ? 2 : 1)} <span>gallons</span>` : `${num(a, a < 1 ? 2 : 1)}–${num(b, b < 1 ? 2 : 1)} <span>liters</span>`;
+
+    if (navigator.language === "en-US") { unitsEl.value = "imperial"; document.getElementById("topf").value = 3; }
+
+    function berechne() {
+      document.querySelectorAll(".u-vol").forEach(el => el.textContent = imperial() ? "(gallons)" : "(liters)");
+      document.querySelectorAll(".u-gew").forEach(el => el.textContent = imperial() ? "(lb)" : "(kg)");
+      const topf = read("topf") * (imperial() ? GAL : 1), anzahl = Math.max(1, read("anzahl"));   // intern in Litern
+      const medium = document.getElementById("medium").value, stadium = document.getElementById("stadium").value;
+      const [a, b] = ANTEIL[stadium];
+      let min = topf * a, max = topf * b;
+      if (stadium === "frisch") { min = Math.min(min, 0.2); max = Math.min(max, 0.5); }
+      document.getElementById("menge").innerHTML = volBig(min, max);
+      // Gesamtmenge mit einheitlicher Anzahl Nachkommastellen
+      const gMin = (imperial() ? min / GAL : min) * anzahl, gMax = (imperial() ? max / GAL : max) * anzahl, st = gMax < 1 ? 2 : 1;
+      document.getElementById("gesamt").textContent = `${num(gMin, st)}–${num(gMax, st)} ${imperial() ? "gal" : "L"}`;
+      document.getElementById("intervall").textContent = INTERVALL[medium][stadium];
+      document.getElementById("drainage").textContent = medium === "coco" ? "10–20 %" : (stadium === "frisch" ? "none" : "a little");
+      document.getElementById("tipp").textContent = TIPP[medium][stadium];
+
+      const nass = read("nass"), trocken = read("trocken"), el = document.getElementById("wiegen"), u = imperial() ? "lb" : "kg";
+      if (nass > 0 && trocken > 0 && nass > trocken) {
+        const wasser = nass - trocken, signal = nass - wasser * (medium === "coco" ? 0.3 : 0.5);
+        el.innerHTML = `💧 Your pot holds about <strong>${num(wasser)} ${u} of water</strong>. Water again when it only weighs about <strong>${num(signal)} ${u}</strong>` +
+          (medium === "coco" ? " (coco: about a third used, never let it dry out completely)." : " (about half of the water used).");
+      } else if (nass > 0 && trocken > 0) {
+        el.textContent = "⚠️ The weight after watering has to be higher than the dry weight.";
+      } else {
+        el.textContent = "Enter both weights to see at what weight you should water again.";
+      }
+    }
+    unitsEl.addEventListener("change", () => {
+      const fv = imperial() ? 1 / GAL : GAL, fw = imperial() ? LB : 1 / LB;
+      const t = document.getElementById("topf"); t.value = Math.max(1, Math.round(read("topf") * fv));
+      for (const id of ["nass", "trocken"]) { const e = document.getElementById(id); if (e.value) e.value = (read(id) * fw).toFixed(1); }
+      berechne();
+    });
+    for (const id of ["topf", "anzahl", "medium", "stadium", "nass", "trocken"])
+      document.getElementById(id).addEventListener("input", berechne);
+    berechne();
+  </script>
+  <script src="../teilen.js"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "240a3daad4684410aa400a1933fb9034"}'></script>
+  <script src="../ui.js"></script>
+</body>
+</html>
