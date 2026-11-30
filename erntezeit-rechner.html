@@ -89,6 +89,8 @@
     <section class="card">
       <h2>Dein Zeitplan</h2>
       <div id="zeitplan"></div>
+      <p style="margin-bottom:0;text-align:center"><button type="button" id="kalenderExport" class="teilen-knopf">📅 In Kalender eintragen</button></p>
+      <p class="ideal" style="text-align:center;font-size:.85rem;margin-bottom:0">Lädt eine Kalenderdatei mit allen Terminen und Erinnerung um 9 Uhr – öffne sie mit deiner Kalender-App.</p>
     </section>
 
     <!-- Produktempfehlungen: erscheinen automatisch, sobald in empfehlungen.js Links eingetragen sind -->
@@ -291,6 +293,7 @@
       document.getElementById("fortschrittText").textContent = text;
 
       // Zeitplan
+      window.growZeitplan = { start: keim, schritte: schritte };   // für den Kalender-Export (kalender.js)
       document.getElementById("zeitplan").innerHTML = schritte.map(([tag, titel, info], i) => {
         const naechsterTag = i + 1 < schritte.length ? schritte[i + 1][0] : Infinity;
         const aktuell = vergangen >= tag && vergangen < naechsterTag;
@@ -319,6 +322,7 @@
   <script src="empfehlungen.js"></script>
   <!-- Cloudflare Web Analytics: anonyme Besucherstatistik ohne Cookies -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "240a3daad4684410aa400a1933fb9034"}'></script>
+  <script src="kalender.js"></script>
   <script src="ui.js"></script>
 </body>
 </html>

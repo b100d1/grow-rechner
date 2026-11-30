@@ -77,6 +77,7 @@
           <select id="wasser"><option value="hart">Hard water (tap)</option><option value="weich">Soft water / RO</option></select>
         </div>
       </div>
+      <p class="ideal nur-vorlage" id="planInfo" hidden style="margin:.9rem 0 0;font-size:.88rem"></p>
       <div class="optionen nur-vorlage" style="margin-top:1rem" hidden>
         <label><input type="checkbox" id="optional"> Show optional additives (boosters, root stimulators, Cal-Mag …)</label>
       </div>
@@ -201,7 +202,9 @@
       if (sel.dataset.vorlage === key) return;
       const alt = sel.value;
       sel.innerHTML = vorlageWochen(key, "en");
-      sel.value = VORLAGEN[key].wochen[alt] && sel.dataset.vorlage && VORLAGEN[sel.dataset.vorlage].wochen.length === VORLAGEN[key].wochen.length ? alt : VORLAGEN[key].start;
+      const ausPlan = growPlanWoche(key, growPlanLesen());
+      sel.value = ausPlan ? ausPlan.index
+        : VORLAGEN[key].wochen[alt] && sel.dataset.vorlage && VORLAGEN[sel.dataset.vorlage].wochen.length === VORLAGEN[key].wochen.length ? alt : VORLAGEN[key].start;
       sel.dataset.vorlage = key;
       document.getElementById("wocheLabel").textContent = VORLAGEN[key].phasen ? "Phase" : "Week";
     }
@@ -219,7 +222,33 @@
       document.getElementById("ergebnisTitel").textContent = `${VORLAGEN[key].titel.en}: ${r.titelWoche} · ${menge} ${volName()}`;
       document.getElementById("ergebnis").innerHTML = r.html;
       document.getElementById("hinweis").innerHTML = r.hinweis;
+      planAnzeigen(key);
     }
+
+    // Hinweis zum Erntezeit-Plan (aktuelle Woche) unter der Wochen-Auswahl
+    function planAnzeigen(key) {
+      const el = document.getElementById("planInfo");
+      const plan = growPlanLesen(), p = growPlanWoche(key, plan);
+      if (plan && plan.tage < 0) { el.innerHTML = `📅 According to your harvest plan, your grow starts in ${-plan.tage} days.`; return; }
+      if (!p) { el.innerHTML = 'Tip: enter your germination date in the <a href="harvest-calculator.html">harvest calculator</a> and tick “Remember my values” there – the nutrient calculator will then pick your current week automatically.'; return; }
+      const stand = p.vorbei ? "your planned harvest date has been reached" : `day ${p.tage} · ${p.inBluete ? "flower" : "veg"}, week ${p.woche}`;
+      const passt = String(p.index) === document.getElementById("woche").value;
+      el.innerHTML = "📅 According to your harvest plan: " + stand + "." + (passt ? " The matching week is selected."
+        : ` <button type="button" class="zuruecksetzen" id="planWaehlen" data-index="${p.index}">Jump to the current week</button>`);
+    }
+    document.getElementById("planInfo").addEventListener("click", e => {
+      if (e.target.id !== "planWaehlen") return;
+      document.getElementById("woche").value = e.target.dataset.index;
+      document.getElementById("woche").dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    // Nach dem Laden (auch nach gemerkten Werten): aktuelle Woche aus dem Plan wählen,
+    // außer die Woche kommt aus einem geteilten Link
+    window.addEventListener("load", () => {
+      const key = document.getElementById("vorlage").value;
+      if (key === "eigene" || new URLSearchParams(location.search).has("woche")) return;
+      const p = growPlanWoche(key, growPlanLesen());
+      if (p) { document.getElementById("woche").value = p.index; berechne(); }
+    });
 
     function berechne() {
       zeigeModus();

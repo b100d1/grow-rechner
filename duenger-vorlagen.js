@@ -458,3 +458,52 @@ function vorlageBerechnen(key, o) {
 
   return { titelWoche: L(woche), html, hinweis: h.join("<br>") };
 }
+
+// ============================================================
+// Verbindung zum Erntezeit-Rechner: aktuelle Woche automatisch vorschlagen
+// ============================================================
+// Liest nur Werte, die der Besucher im Erntezeit-Rechner selbst mit
+// "Werte auf diesem Gerät merken" gespeichert hat (localStorage, bleibt auf dem Gerät).
+function growPlanLesen() {
+  let roh = null;
+  try {
+    const basis = location.pathname.replace(/(en\/)?[^/]*$/, "");
+    for (const pfad of [basis + "erntezeit-rechner.html", basis + "en/harvest-calculator.html"]) {
+      if (localStorage.getItem("grow-rechner:" + pfad + ":an") === "1") {
+        roh = localStorage.getItem("grow-rechner:" + pfad);
+        if (roh) break;
+      }
+    }
+  } catch (e) { return null; }
+  if (!roh) return null;
+  const q = new URLSearchParams(roh), k = q.get("keimdatum");
+  if (!k) return null;
+  const [j, m, t] = k.split("-").map(Number);
+  const h = new Date();
+  const tage = Math.round((new Date(h.getFullYear(), h.getMonth(), h.getDate()) - new Date(j, m - 1, t)) / 86400000);
+  const auto = q.get("typ") === "auto";
+  // Gleiches Modell wie im Erntezeit-Rechner: Autoflower blühen ab Tag 28
+  const veg = auto ? 28 : (parseInt(q.get("wachstum")) || 5) * 7;
+  const ernte = auto ? (parseInt(q.get("gesamt")) || 11) * 7 : veg + (parseInt(q.get("bluete")) || 9) * 7;
+  return { tage, veg, ernte };
+}
+
+// Welche Zeile der Vorlage passt zum heutigen Tag?
+function growPlanWoche(key, plan) {
+  if (!plan || plan.tage < 0 || !VORLAGEN[key]) return null;
+  const v = VORLAGEN[key];
+  const zeilen = typ => v.wochen.map((w, i) => (w.typ === typ ? i : -1)).filter(i => i >= 0);
+  const vegI = zeilen("veg"), bluI = zeilen("bluete"), spI = zeilen("spuelen");
+  const inBluete = plan.tage >= plan.veg;
+  const woche = Math.floor((inBluete ? plan.tage - plan.veg : plan.tage) / 7) + 1;
+  const rest = plan.ernte - plan.tage;
+  let index;
+  if (v.phasen) {            // CANNA: Phasen statt Wochen
+    if (!inBluete) index = plan.tage < 5 ? 0 : 1;
+    else if (rest <= 10) index = 6;
+    else index = woche <= 2 ? 2 : woche <= 4 ? 3 : woche === 5 ? 4 : woche <= 7 ? 5 : 6;
+  } else if (spI.length && rest <= 7) index = spI[0];
+  else if (!inBluete) index = vegI[Math.min(woche, vegI.length) - 1];   // längeres Wachstum: letzte Wachstumswoche wiederholen
+  else index = bluI[Math.min(woche, bluI.length) - 1];
+  return { index, tage: plan.tage, inBluete, woche, vorbei: rest < 0 };
+}
