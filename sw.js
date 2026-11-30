@@ -1,0 +1,40 @@
+// ============================================================
+// GROW-RECHNER – Offline-Speicher für die installierte App
+// ============================================================
+// Strategie "Netz zuerst": Online gibt es immer die neueste Version,
+// offline wird die zuletzt gespeicherte Version angezeigt.
+// Wird nur registriert, wenn die Seite als App installiert ist (siehe ui.js).
+// ============================================================
+const CACHE = "grow-rechner-v1";
+const DATEIEN = [
+  "./", "index.html", "style.css", "teilen.js", "ui.js", "empfehlungen.js", "duenger-vorlagen.js",
+  "vpd-rechner.html", "stromkosten-rechner.html", "duenger-rechner.html", "erntezeit-rechner.html",
+  "licht-rechner.html", "zelt-rechner.html", "impressum.html", "datenschutz.html",
+  "en/", "en/index.html", "en/vpd-calculator.html", "en/electricity-cost-calculator.html", "en/nutrient-calculator.html",
+  "en/harvest-calculator.html", "en/light-calculator.html", "en/grow-tent-calculator.html",
+  "favicon.svg", "favicon-32.png", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "manifest.webmanifest"
+];
+
+self.addEventListener("install", e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(DATEIEN)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener("activate", e => {
+  e.waitUntil(caches.keys()
+    .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+
+self.addEventListener("fetch", e => {
+  const url = new URL(e.request.url);
+  if (e.request.method !== "GET" || url.origin !== location.origin) return;   // z. B. Statistik nicht anfassen
+  e.respondWith(
+    fetch(e.request)
+      .then(antwort => {
+        const kopie = antwort.clone();
+        caches.open(CACHE).then(c => c.put(e.request, kopie));
+        return antwort;
+      })
+      .catch(() => caches.match(e.request, { ignoreSearch: true }))
+  );
+});

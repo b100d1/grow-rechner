@@ -10,6 +10,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2f9a4f">
 </head>
 <body>
   <header>
@@ -28,6 +30,10 @@
 
       <h2>2. Grundsätzliches</h2>
       <p>Diese Website ist so gebaut, dass möglichst wenige Daten anfallen. Es gibt <strong>keine Anmeldung, keine Kontaktformulare, kein Tracking über mehrere Websites hinweg und keine Cookies</strong>. Für eine anonyme Besucherstatistik nutzen wir Cloudflare Web Analytics (siehe Abschnitt 4). Alle Berechnungen in den Rechnern finden ausschließlich in deinem Browser statt. Deine eingegebenen Werte werden nicht an uns oder Dritte übertragen und nicht gespeichert.</p>
+
+      <h3>Speicherung auf deinem Gerät (nur auf deinen Wunsch)</h3>
+      <p>Wenn du bei einem Rechner selbst das Häkchen <strong>„Werte auf diesem Gerät merken“</strong> setzt, werden deine Eingaben im lokalen Speicher deines Browsers (localStorage) abgelegt, damit sie beim nächsten Besuch wieder da sind. Diese Daten bleiben ausschließlich auf deinem Gerät und werden nicht an uns oder Dritte übertragen. Du kannst sie jederzeit löschen, indem du das Häkchen entfernst, auf „Zurücksetzen“ tippst oder die Websitedaten in deinem Browser löschst.</p>
+      <p>Wenn du die Website selbst <strong>als App installierst</strong> (z. B. „Zum Startbildschirm hinzufügen“), speichert dein Browser die Seiten zusätzlich in einem Offline-Speicher, damit die Rechner auch ohne Internetverbindung funktionieren. Auch diese Daten bleiben auf deinem Gerät. Rechtsgrundlage ist jeweils § 25 Abs. 2 Nr. 2 TDDDG, da die Speicherung für die von dir ausdrücklich gewünschte Funktion erforderlich ist.</p>
 
       <h2>3. Hosting durch GitHub Pages</h2>
       <p>Diese Website wird bei GitHub Pages gehostet, einem Dienst der GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf der Website verarbeitet GitHub technisch notwendige Daten, insbesondere deine <strong>IP-Adresse</strong>, Datum und Uhrzeit des Zugriffs, die aufgerufene Seite sowie Informationen zu Browser und Betriebssystem (Server-Logfiles). Dies ist erforderlich, um die Website auszuliefern und ihre Sicherheit zu gewährleisten.</p>
@@ -66,5 +72,6 @@
   </footer>
   <!-- Cloudflare Web Analytics: anonyme Besucherstatistik ohne Cookies -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "240a3daad4684410aa400a1933fb9034"}'></script>
+  <script src="ui.js"></script>
 </body>
 </html>
