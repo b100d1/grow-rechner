@@ -3,15 +3,17 @@
   ============================================================
   GROW-RECHNER – Seite 3: Dünger-Rechner
   ============================================================
-  Rechnet aus, wie viele Milliliter von jedem Dünger in die Gießkanne gehören.
-  Formel: ml pro Liter (laut Hersteller) × Liter Wasser × Stärke in %
+  Zwei Modi:
+    1. Eigene Dünger: ml pro Liter (laut Hersteller) × Liter Wasser × Stärke in %
+    2. Vorlagen (z. B. DutchPro): fertige Düngeschemata pro Woche aus duenger-vorlagen.js
+  Direktlink zu einer Vorlage: duenger-rechner.html?vorlage=dutchpro-erde (oder dutchpro-hydro)
 -->
 <html lang="de">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dünger-Rechner für Cannabis – wie viel ml pro Gießkanne? | Grow-Rechner</title>
-  <meta name="description" content="Kostenloser Dünger-Rechner für den Eigenanbau: Berechne die richtige Düngermenge in ml für deine Gießkanne – für jede Phase, jede Düngermarke und Erde, Coco oder Hydro.">
+  <title>Dünger-Rechner für Cannabis – wie viel ml pro Gießkanne? Mit DutchPro-Düngeschema | Grow-Rechner</title>
+  <meta name="description" content="Kostenloser Dünger-Rechner für den Eigenanbau: Berechne die richtige Düngermenge in ml für deine Gießkanne – für jede Düngermarke, mit fertigem DutchPro-Düngeschema für Erde und Hydro/Coco.">
   <link rel="stylesheet" href="style.css">
   <!-- Icon im Browser-Tab und auf dem Handy-Startbildschirm -->
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -23,19 +25,29 @@
   <header>
     <a class="logo" href="./">🌱 Grow-Rechner</a>
     <h1>Dünger-Rechner</h1>
-    <p>Wie viel Dünger gehört in deine Gießkanne? Trag deine Dünger mit der Herstellerangabe ein und bekomme die genaue Menge in Millilitern.</p>
+    <p>Wie viel Dünger gehört in deine Gießkanne? Wähle ein fertiges Düngeschema oder trag deine eigenen Dünger ein und bekomme die genaue Menge in Millilitern.</p>
   </header>
 
   <main>
-    <!-- ======== 1. WASSER & STÄRKE ======== -->
+    <!-- ======== 1. DÜNGESCHEMA & WASSER ======== -->
     <section class="card">
-      <h2>Wasser &amp; Stärke</h2>
+      <h2>Dein Düngeschema</h2>
       <div class="eingaben">
+        <div>
+          <label for="vorlage">Dünger</label>
+          <select id="vorlage">
+            <option value="eigene">Eigene Dünger eintragen</option>
+            <option value="dutchpro-erde">DutchPro – Erde (Soil)</option>
+            <option value="dutchpro-hydro">DutchPro – Hydro/Coco</option>
+          </select>
+        </div>
         <div>
           <label for="liter">Wassermenge <small>(Liter)</small></label>
           <input id="liter" type="number" value="10" min="0" step="0.5">
         </div>
-        <div>
+
+        <!-- Nur bei "Eigene Dünger" -->
+        <div class="nur-eigene">
           <label for="phase">Phase</label>
           <select id="phase">
             <option value="25">Keimling / Steckling</option>
@@ -45,11 +57,11 @@
             <option value="0">Spülen vor der Ernte</option>
           </select>
         </div>
-        <div>
+        <div class="nur-eigene">
           <label for="staerke">Stärke <small>(% der Herstellerangabe)</small></label>
           <input id="staerke" type="number" value="75" min="0" max="200" step="5">
         </div>
-        <div>
+        <div class="nur-eigene">
           <label for="medium">Medium</label>
           <select id="medium">
             <option value="erde">Erde</option>
@@ -57,11 +69,27 @@
             <option value="hydro">Hydro</option>
           </select>
         </div>
+
+        <!-- Nur bei Vorlagen -->
+        <div class="nur-vorlage" hidden>
+          <label for="woche">Woche</label>
+          <select id="woche"></select>
+        </div>
+        <div class="nur-vorlage" hidden>
+          <label for="wasser">Dein Wasser</label>
+          <select id="wasser">
+            <option value="hart">Hartes Wasser (Leitungswasser)</option>
+            <option value="weich">Weiches Wasser / Osmose</option>
+          </select>
+        </div>
+      </div>
+      <div class="optionen nur-vorlage" style="margin-top:1rem" hidden>
+        <label><input type="checkbox" id="optional"> Optionale Zusatzstoffe anzeigen (Quantum Massive, Amino, Calmag …)</label>
       </div>
     </section>
 
-    <!-- ======== 2. DÜNGER ======== -->
-    <section class="card">
+    <!-- ======== 2. EIGENE DÜNGER ======== -->
+    <section class="card nur-eigene">
       <h2>Deine Dünger</h2>
       <p class="ideal" style="margin-top:0">Die Menge pro Liter findest du im Düngeschema auf der Flasche oder der Website des Herstellers.</p>
       <div id="duengerListe"></div>
@@ -87,6 +115,8 @@
         <li><strong>Dann die Dünger einzeln</strong> dazugeben und nach jedem kurz umrühren. Nie zwei Konzentrate direkt miteinander mischen.</li>
         <li><strong>Zum Schluss den pH-Wert messen</strong> und mit pH-Minus oder pH-Plus anpassen.</li>
       </ol>
+      <h2>DutchPro-Düngeschema</h2>
+      <p>Die DutchPro-Vorlage folgt der offiziellen Düngetabelle des Herstellers (Version 6.1, ohne zusätzliches CO₂). Die Grunddünger <strong>A und B</strong> werden immer in <strong>gleicher Menge</strong> verwendet. Die Tabelle gibt einen Bereich an: Du startest mit der kleineren Menge und gibst so lange mehr dazu, bis der empfohlene <strong>EC-Wert</strong> erreicht ist. Dafür brauchst du ein EC-Messgerät. Ob dein Leitungswasser hart oder weich ist, erfährst du bei deinem Wasserversorger. Osmosewasser zählt immer als weich.</p>
       <h2>Warum nicht immer 100 %?</h2>
       <p>Die Herstellerangaben sind oft hoch angesetzt. Viele Grower starten mit <strong>50–75 %</strong> und steigern nur, wenn die Pflanze hellgrün wird oder Mangel zeigt. Braune, verbrannte Blattspitzen sind dagegen ein Zeichen für zu viel Dünger. In vorgedüngter Erde brauchen Pflanzen in den ersten 2–3 Wochen oft gar keinen zusätzlichen Dünger.</p>
       <h2>Kleine Mengen genau abmessen</h2>
@@ -101,19 +131,20 @@
     <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a>
   </footer>
 
+  <script src="duenger-vorlagen.js"></script>
   <script>
     // ============================================================
     // JAVASCRIPT – Düngermengen berechnen
     // ============================================================
 
-    // Startbeispiel: ein typischer 3-Komponenten-Dünger + CalMag
+    // Startbeispiel für "Eigene Dünger": ein typischer 3-Komponenten-Dünger + CalMag
     const duenger = [
       { name: "CalMag",        mlProLiter: 0.5 },
       { name: "Grow-Dünger",   mlProLiter: 2   },
       { name: "Bloom-Dünger",  mlProLiter: 1   }
     ];
 
-    // Empfohlene pH-Bereiche je Medium
+    // Empfohlene pH-Bereiche je Medium (für "Eigene Dünger")
     const PH = {
       erde:  "6,0 – 7,0",
       coco:  "5,5 – 6,5",
@@ -129,8 +160,30 @@
     function lies(id) {
       return parseFloat(document.getElementById(id).value) || 0;
     }
+    const literText = liter => zahl(liter, liter % 1 ? 1 : 0);
 
-    // Düngerzeilen zeichnen (nur beim Hinzufügen/Entfernen)
+    // Eine Ergebniszeile: Name links, Menge rechts, optional ein kleiner Hinweis darunter
+    function zeile(name, menge, notiz) {
+      return `
+        <div style="padding:.6rem 0;border-bottom:1px solid var(--border)">
+          <div class="balken-kopf" style="align-items:baseline">
+            <span>${sicher(name)}</span>
+            <span>${menge}</span>
+          </div>
+          ${notiz ? `<div class="ideal" style="margin:0;font-size:.85rem">${sicher(notiz)}</div>` : ""}
+        </div>`;
+    }
+    const gross = text => `<b style="font-size:1.4rem">${text}</b>`;
+
+    // Felder je nach Modus ein-/ausblenden
+    function zeigeModus() {
+      const eigene = document.getElementById("vorlage").value === "eigene";
+      document.querySelectorAll(".nur-eigene").forEach(el => el.hidden = !eigene);
+      document.querySelectorAll(".nur-vorlage").forEach(el => el.hidden = eigene);
+    }
+
+    // ---------------- Modus 1: Eigene Dünger ----------------
+
     function zeichneDuenger() {
       document.getElementById("duengerListe").innerHTML = duenger.map((d, i) => `
         <div class="produkt" data-index="${i}">
@@ -146,14 +199,13 @@
         </div>`).join("");
     }
 
-    // Berechnung und Anzeige
-    function berechne() {
+    function berechneEigene() {
       const liter = lies("liter");
       const staerke = lies("staerke");
       const medium = document.getElementById("medium").value;
 
       document.getElementById("ergebnisTitel").textContent =
-        `Das kommt in ${zahl(liter, liter % 1 ? 1 : 0)} Liter Wasser (${staerke} %)`;
+        `Das kommt in ${literText(liter)} Liter Wasser (${staerke} %)`;
 
       let gesamt = 0;
       let kleineMenge = false;
@@ -162,11 +214,7 @@
         const ml = (d.mlProLiter || 0) * liter * staerke / 100;
         gesamt += ml;
         if (ml > 0 && ml < 5) kleineMenge = true;
-        return `
-          <div class="balken-kopf" style="padding:.6rem 0;border-bottom:1px solid var(--border);align-items:baseline">
-            <span>${sicher(d.name || "Dünger")}</span>
-            <span><b style="font-size:1.4rem">${zahl(ml)}</b> ml</span>
-          </div>`;
+        return zeile(d.name || "Dünger", `${gross(zahl(ml))} ml`);
       });
 
       if (duenger.length === 0) {
@@ -179,20 +227,94 @@
           `<div class="balken-kopf" style="padding-top:.6rem"><span class="ideal" style="margin:0">Gesamt</span><span>${zahl(gesamt)} ml</span></div>`;
       }
 
-      // Hinweise
       let hinweis = `💧 Ziel-pH für ${medium === "erde" ? "Erde" : medium === "coco" ? "Coco" : "Hydro"}: <strong>${PH[medium]}</strong>. ${staerke > 0 ? "Erst alle Dünger einrühren, dann pH messen." : "Auch beim Spülen den pH-Wert des Wassers prüfen."}`;
       if (kleineMenge && staerke > 0) hinweis += "<br>💉 Für Mengen unter 5 ml nimmst du am besten eine Dosierspritze.";
       if (staerke > 100) hinweis += "<br>⚠️ Mehr als 100 % der Herstellerangabe kann die Wurzeln verbrennen. Steigere nur vorsichtig.";
       document.getElementById("hinweis").innerHTML = hinweis;
     }
 
-    // --- Ereignisse ---
+    // ---------------- Modus 2: Vorlage (z. B. DutchPro) ----------------
+
+    function berechneVorlage(key) {
+      const v = VORLAGEN[key];
+      const liter = lies("liter");
+      const w = parseInt(document.getElementById("woche").value);   // 0–10
+      const wasser = document.getElementById("wasser").value;
+      const mitOptional = document.getElementById("optional").checked;
+      const istWachstum = w <= 1, istSpuelen = w === 10;
+
+      document.getElementById("ergebnisTitel").textContent =
+        `${v.titel}: ${WOCHEN[w]} · ${literText(liter)} Liter`;
+
+      let html = "";
+
+      // Grunddünger A & B (Bereich, abhängig vom Wasser)
+      if (!istSpuelen) {
+        const name = istWachstum ? v.grundduenger.wachstum : v.grundduenger.bluete;
+        const min = 2.0 * liter, max = v.abMax[wasser] * liter;
+        const menge = `${gross(zahl(min) + "–" + zahl(max))} ml`;
+        html += zeile(name + " A", menge);
+        html += zeile(name + " B", menge, "A und B immer in gleicher Menge – mit der kleineren Menge starten und bis zum Ziel-EC erhöhen");
+      }
+
+      // Weitere Produkte aus der Tabelle
+      const produkte = DUTCHPRO_GEMEINSAM.basis.concat(mitOptional ? DUTCHPRO_GEMEINSAM.optional : []);
+      for (const p of produkte) {
+        const wert = p.ml[w];
+        if (wert === null || wert === undefined) continue;
+        const einheit = p.einheit || "ml";
+        const notiz = typeof p.notiz === "object" && p.notiz !== null ? p.notiz[w] : p.notiz;
+        let menge;
+        if (wert === "spray")              menge = "Blattspray";
+        else if (Array.isArray(wert))      menge = `${gross(zahl(wert[0] * liter) + "–" + zahl(wert[1] * liter))} ${einheit}`;
+        else                               menge = `${gross(zahl(wert * liter))} ${einheit}`;
+        html += zeile(p.name, menge, notiz);
+      }
+
+      if (istSpuelen) {
+        html = '<p><strong>Nur klares Wasser.</strong> In der Spülwoche gibt es laut DutchPro keine Dünger mehr' +
+               (mitOptional ? ', optional nur noch den Systemreiniger Keep it Clean:' : '.') + '</p>' +
+               (mitOptional ? html : "");
+      }
+      document.getElementById("ergebnis").innerHTML = html;
+
+      // Hinweise
+      let hinweis;
+      if (istSpuelen) {
+        hinweis = "💧 Den pH-Wert des Wassers auch beim Spülen prüfen.";
+      } else {
+        const ec = istWachstum ? v.ec.wachstum : v.ec.bluete[wasser];
+        hinweis = `🎯 Ziel-EC: <strong>${ec}</strong> · Ziel-pH: <strong>${v.ph}</strong><br>` +
+                  "💉 A und B nie direkt miteinander mischen. Jeden Dünger einzeln ins Wasser geben und umrühren. pH erst ganz zum Schluss einstellen.";
+        if (!mitOptional) hinweis += "<br>➕ Optionale Zusatzstoffe kannst du oben einblenden.";
+      }
+      hinweis += `<br><small class="ideal">Nach der offiziellen DutchPro-Düngetabelle V6.1 (ohne extra CO₂). Die Werte sind Richtwerte des Herstellers, ohne Gewähr.</small>`;
+      document.getElementById("hinweis").innerHTML = hinweis;
+    }
+
+    // ---------------- Steuerung ----------------
+
+    function berechne() {
+      zeigeModus();
+      const vorlage = document.getElementById("vorlage").value;
+      if (vorlage === "eigene") berechneEigene();
+      else berechneVorlage(vorlage);
+    }
+
+    // Wochen-Auswahl füllen
+    document.getElementById("woche").innerHTML =
+      WOCHEN.map((name, i) => `<option value="${i}"${i === 2 ? " selected" : ""}>${name}</option>`).join("");
+
+    // Direktlink: ?vorlage=dutchpro-erde
+    const ausLink = new URLSearchParams(location.search).get("vorlage");
+    if (ausLink && VORLAGEN[ausLink]) document.getElementById("vorlage").value = ausLink;
+
     const liste = document.getElementById("duengerListe");
 
     liste.addEventListener("input", e => {
-      const zeile = e.target.closest(".produkt");
-      if (!zeile) return;
-      const d = duenger[zeile.dataset.index];
+      const z = e.target.closest(".produkt");
+      if (!z) return;
+      const d = duenger[z.dataset.index];
       const feld = e.target.dataset.feld;
       d[feld] = feld === "mlProLiter" ? (parseFloat(e.target.value) || 0) : e.target.value;
       berechne();
@@ -218,7 +340,7 @@
       berechne();
     });
 
-    for (const id of ["liter", "staerke", "medium"]) {
+    for (const id of ["vorlage", "liter", "staerke", "medium", "woche", "wasser", "optional"]) {
       document.getElementById(id).addEventListener("input", berechne);
     }
 
