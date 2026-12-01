@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  GROW-RECHNER – Seite 11: Mangel-Diagnose
+  ============================================================
+  Bewertet ausgewählte Symptome mit einer einfachen Wissensbasis (Gewichte je Ursache)
+  und zeigt die drei wahrscheinlichsten Ursachen. Orientierungshilfe, keine sichere Diagnose.
+-->
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mangel-Diagnose für Cannabis – gelbe Blätter, braune Spitzen &amp; Flecken | Grow-Rechner</title>
+  <meta name="description" content="Kostenlose Mangel-Diagnose: Symptome wie gelbe Blätter, braune Spitzen, Flecken oder hängende Blätter antippen und mögliche Ursachen mit Lösung finden – von pH-Problem bis Schädlingen.">
+  <!-- Vorschau beim Teilen (WhatsApp, Reddit, Discord, Facebook …) -->
+  <link rel="canonical" href="https://b100d1.github.io/grow-rechner/diagnose.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Grow-Rechner">
+  <meta property="og:title" content="Mangel-Diagnose für Cannabis – gelbe Blätter, braune Spitzen &amp; Flecken | Grow-Rechner">
+  <meta property="og:description" content="Kostenlose Mangel-Diagnose: Symptome wie gelbe Blätter, braune Spitzen, Flecken oder hängende Blätter antippen und mögliche Ursachen mit Lösung finden – von pH-Problem bis Schädlingen.">
+  <meta property="og:url" content="https://b100d1.github.io/grow-rechner/diagnose.html">
+  <meta property="og:image" content="https://b100d1.github.io/grow-rechner/vorschau/diagnose.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <!-- Icon im Browser-Tab und auf dem Handy-Startbildschirm -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2f9a4f">
+</head>
+
+<body>
+  <div class="sprache"></div>
+  <header>
+    <a class="logo" href="./">🌱 Grow-Rechner</a>
+    <h1>Mangel-Diagnose</h1>
+    <p>Gelbe Blätter, braune Spitzen, Flecken? Tippe an, was du siehst, und finde die wahrscheinlichsten Ursachen mit Lösung.</p>
+  </header>
+
+  <main>
+    <!-- ======== 1. SYMPTOME ======== -->
+    <section class="card">
+      <h2>Was siehst du an deiner Pflanze?</h2>
+      <p class="ideal" style="margin-top:0">Tippe alle Symptome an, die passen. Je genauer, desto besser die Einschätzung.</p>
+      <div class="eingaben">
+        <div>
+          <label for="phase">Phase</label>
+          <select id="phase">
+            <option value="keimling">Keimling</option>
+            <option value="wachstum" selected>Wachstum</option>
+            <option value="bluete_frueh">Frühe Blüte</option>
+            <option value="bluete_spaet">Späte Blüte</option>
+          </select>
+        </div>
+        <div>
+          <label for="medium">Medium</label>
+          <select id="medium">
+            <option value="erde">Erde</option>
+            <option value="coco">Coco / Hydro</option>
+          </select>
+        </div>
+      </div>
+      <h3 style="margin:1.1rem 0 .5rem;font-size:1rem">Blattfarbe</h3>
+      <div class="optionen symptome">
+        <label><input type="checkbox" id="s_gelb_unten"> Untere, ältere Blätter werden gelb</label>
+        <label><input type="checkbox" id="s_gelb_neu"> Neue Blätter oben sind gelb oder sehr hell</label>
+        <label><input type="checkbox" id="s_gelb_adern"> Gelb zwischen den Blattadern, die Adern bleiben grün</label>
+        <label><input type="checkbox" id="s_dunkelgruen"> Blätter sehr dunkelgrün und glänzend</label>
+        <label><input type="checkbox" id="s_gebleicht"> Oberste Blätter direkt unter der Lampe ausgebleicht</label>
+      </div>
+      <h3 style="margin:1.1rem 0 .5rem;font-size:1rem">Blattschäden & Form</h3>
+      <div class="optionen symptome">
+        <label><input type="checkbox" id="s_spitzen"> Braune, verbrannte Blattspitzen</label>
+        <label><input type="checkbox" id="s_raender"> Gelb-braune, verbrannte Blattränder</label>
+        <label><input type="checkbox" id="s_flecken"> Braune oder rostige Flecken</label>
+        <label><input type="checkbox" id="s_krallen"> Blattspitzen krallen nach unten</label>
+        <label><input type="checkbox" id="s_taco"> Blätter rollen sich nach oben (Taco-Form)</label>
+        <label><input type="checkbox" id="s_haengen"> Blätter hängen schlaff herunter</label>
+      </div>
+      <h3 style="margin:1.1rem 0 .5rem;font-size:1rem">Wachstum</h3>
+      <div class="optionen symptome">
+        <label><input type="checkbox" id="s_langsam"> Wächst kaum oder sehr langsam</label>
+        <label><input type="checkbox" id="s_gestreckt"> Lange, dünne Stängel mit großen Abständen</label>
+        <label><input type="checkbox" id="s_lila"> Rote oder lila Stängel bzw. Blattstiele</label>
+      </div>
+      <h3 style="margin:1.1rem 0 .5rem;font-size:1rem">Schädlinge & Pilze</h3>
+      <div class="optionen symptome">
+        <label><input type="checkbox" id="s_punkte"> Viele feine, helle Pünktchen, evtl. feine Gespinste</label>
+        <label><input type="checkbox" id="s_fliegen"> Kleine schwarze Fliegen über der Erde</label>
+        <label><input type="checkbox" id="s_mehltau"> Weißer, mehliger Belag auf den Blättern</label>
+        <label><input type="checkbox" id="s_grau"> Graue, braune oder matschige Stellen in den Blüten</label>
+      </div>
+      <h3 style="margin:1.1rem 0 .5rem;font-size:1rem">Topf & Erde</h3>
+      <div class="optionen symptome">
+        <label><input type="checkbox" id="s_nass"> Die Erde ist fast immer nass</label>
+        <label><input type="checkbox" id="s_trocken"> Der Topf ist sehr leicht, die Erde staubtrocken</label>
+      </div>
+    </section>
+
+    <!-- ======== 2. ERGEBNIS ======== -->
+    <section class="card ergebnis" style="text-align:left">
+      <h2 style="text-align:center">Mögliche Ursachen</h2>
+      <div id="ergebnis"></div>
+    </section>
+
+    <!-- ======== 3. ERKLÄRTEXT ======== -->
+    <section class="card">
+      <h2>Erst messen, dann handeln</h2>
+      <p>Viele Symptome sehen sich ähnlich, und oft steckt gar kein echter Nährstoffmangel dahinter. Die <strong>häufigsten Ursachen</strong> sind ein falscher <strong>pH-Wert</strong>, der Nährstoffe blockiert, obwohl genug davon da ist, und <strong>falsches Gießen</strong>. Prüf deshalb immer zuerst:</p>
+      <ol>
+        <li><strong>pH-Wert</strong> des Gießwassers (und wenn möglich des Ablaufwassers)</li>
+        <li><strong>Gießverhalten:</strong> Ist der Topf vor dem Gießen deutlich leichter geworden?</li>
+        <li><strong>Düngermenge bzw. EC:</strong> zu viel oder zu wenig für die aktuelle Woche?</li>
+        <li><strong>Klima und Licht:</strong> Temperatur, Luftfeuchte, Abstand der Lampe</li>
+      </ol>
+      <p>Ändere möglichst <strong>immer nur eine Sache</strong> und beobachte ein paar Tage. Bereits geschädigte Blätter erholen sich meist nicht mehr. Entscheidend ist, ob die <strong>neuen</strong> Blätter wieder gesund wachsen.</p>
+      <p class="ideal">Diese Diagnose ist eine Orientierungshilfe anhand typischer Symptome, keine sichere Ferndiagnose. Mehrere Ursachen können gleichzeitig auftreten.</p>
+    </section>
+
+    <!-- Produktempfehlungen: erscheinen automatisch, sobald in empfehlungen.js Links eingetragen sind -->
+    <section id="empfehlungen" data-seite="diagnose"></section>
+
+    <!-- ======== HÄUFIGE FRAGEN ======== -->
+    <section class="card faq">
+      <h2>Häufige Fragen</h2>
+      <details><summary>Warum werden die unteren Blätter gelb?</summary><p>Meist ist es <strong>Stickstoffmangel</strong>: Die Pflanze holt sich Stickstoff aus den alten Blättern. Häufig steckt aber ein falscher <strong>pH-Wert</strong> oder zu viel Gießen dahinter. In den letzten Blütewochen ist das Vergilben der unteren Blätter dagegen normal.</p></details>
+      <details><summary>Was bedeuten braune Blattspitzen?</summary><p>Braune, verbrannte Spitzen sind das typische Zeichen für <strong>zu viel Dünger</strong>. Senke die Düngermenge, miss den EC-Wert und spüle bei starker Überdüngung einmal mit pH-korrigiertem Wasser.</p></details>
+      <details><summary>Warum rollen sich die Blätter nach oben?</summary><p>Nach oben gerollte Blätter (Taco-Form) deuten meist auf <strong>Hitze- oder Lichtstress</strong> hin. Senke die Temperatur am Blatt, häng die Lampe höher oder dimme sie.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Warum werden die unteren Blätter gelb?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Meist ist es Stickstoffmangel: Die Pflanze holt sich Stickstoff aus den alten Blättern. Häufig steckt aber ein falscher pH-Wert oder zu viel Gießen dahinter. In den letzten Blütewochen ist das Vergilben der unteren Blätter dagegen normal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was bedeuten braune Blattspitzen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Braune, verbrannte Spitzen sind das typische Zeichen für zu viel Dünger. Senke die Düngermenge, miss den EC-Wert und spüle bei starker Überdüngung einmal mit pH-korrigiertem Wasser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Warum rollen sich die Blätter nach oben?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nach oben gerollte Blätter (Taco-Form) deuten meist auf Hitze- oder Lichtstress hin. Senke die Temperatur am Blatt, häng die Lampe höher oder dimme sie."
+      }
+    }
+  ]
+}
+    </script>
+
+    <!-- ======== PASSENDE RECHNER (interne Verlinkung) ======== -->
+    <section class="card passende">
+      <h2>Passende Rechner</h2>
+      <div class="kacheln" style="margin-top:0">
+        <a class="kachel" href="duenger-rechner.html"><div class="symbol">🧪</div><h3>Dünger-Rechner</h3><p>Die richtige Düngermenge und der Ziel-pH für deine Marke.</p></a>
+        <a class="kachel" href="giess-rechner.html"><div class="symbol">🚿</div><h3>Gieß-Rechner</h3><p>Zu viel oder zu wenig gegossen? Mit Wiege-Methode.</p></a>
+        <a class="kachel" href="vpd-rechner.html"><div class="symbol">💧</div><h3>VPD-Rechner</h3><p>Passen Temperatur und Luftfeuchte?</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="./">← Alle Rechner</a><br><br>
+    Grow-Rechner – Informationen für den legalen Eigenanbau gemäß Konsumcannabisgesetz (KCanG), ab 18 Jahren.<br>
+    Alle Angaben ohne Gewähr.
+    <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a>
+  </footer>
+
+  <script>
+    // ============================================================
+    // JAVASCRIPT
+    // ============================================================
+    const zahl = (w, s = 1) => w.toLocaleString("de-DE", { minimumFractionDigits: s, maximumFractionDigits: s });
+    const lies = id => parseFloat(document.getElementById(id).value) || 0;
+
+    const SYMPTOM_TEXT = {};
+    document.querySelectorAll(".symptome input").forEach(cb => SYMPTOM_TEXT[cb.id] = cb.parentElement.textContent.trim());
+
+    // Wissensbasis: Gewicht = wie typisch ein Symptom für die Ursache ist (3 = sehr typisch)
+    const URSACHEN = [
+      { name: "pH-Wert falsch (Nährstoffblockade)", w: { s_gelb_adern: 2, s_flecken: 2, s_gelb_neu: 1, s_spitzen: 1, s_raender: 1, s_langsam: 1 },
+        info: "Der häufigste Grund für Mangelsymptome: Bei falschem pH-Wert kann die Pflanze Nährstoffe nicht aufnehmen, obwohl genug im Wasser ist. Typisch sind mehrere „Mängel“ gleichzeitig.",
+        tun: m => `Miss den pH-Wert deines Gießwassers nach dem Düngen. Richtwert ${m === "coco" ? "Coco/Hydro: etwa 5,5–6,2" : "Erde: etwa 6,0–7,0"}. Erst wenn der pH-Wert stimmt, lohnt es sich, an der Düngung zu drehen.`,
+        links: [["duenger-rechner", "Dünger-Rechner (Ziel-pH je Marke)"]] },
+      { name: "Stickstoffmangel", w: { s_gelb_unten: 3, s_langsam: 1, s_lila: 1 },
+        info: "Die Pflanze holt sich Stickstoff aus den alten Blättern: Sie werden von unten nach oben gleichmäßig hellgrün bis gelb.",
+        tun: () => "Prüf, ob du überhaupt bzw. genug düngst: Vorgedüngte Erde ist oft nach 2–4 Wochen leer. In Wachstum und früher Blüte den Grunddünger nach Schema geben und den pH-Wert prüfen.",
+        links: [["duenger-rechner", "Dünger-Rechner"]] },
+      { name: "Zu viel Stickstoff", w: { s_dunkelgruen: 3, s_krallen: 3 },
+        info: "Sehr dunkle, glänzende Blätter, deren Spitzen sich nach unten krallen, deuten auf zu viel Stickstoff hin, oft durch zu viel Wachstumsdünger.",
+        tun: () => "Düngermenge reduzieren. In der Blüte nicht mehr den Wachstumsdünger in voller Menge geben, sondern auf das Blüteschema wechseln.",
+        links: [["duenger-rechner", "Dünger-Rechner"]] },
+      { name: "Überdüngung (zu viele Salze)", w: { s_spitzen: 3, s_raender: 1, s_krallen: 1 },
+        info: "Braune, trockene Spitzen, die langsam weiter ins Blatt wandern, sind das klassische Zeichen für zu viel Dünger.",
+        tun: () => "Düngermenge um etwa 25–50 % senken und den EC-Wert messen. Bei starker Überdüngung einmal mit pH-korrigiertem Wasser kräftig durchspülen.",
+        links: [["duenger-rechner", "Dünger-Rechner"], ["ec-rechner", "EC-Mischrechner"]] },
+      { name: "Magnesiummangel", w: { s_gelb_adern: 3, s_flecken: 1 },
+        info: "Typisch an mittleren und älteren Blättern: gelb zwischen den Adern, die Adern bleiben grün. Häufig bei Osmose- oder sehr weichem Wasser.",
+        tun: () => "CalMag nach Herstellerangabe zugeben, besonders bei weichem Wasser, und den pH-Wert prüfen.",
+        links: [["ec-rechner", "EC-Mischrechner (weiches Wasser & CalMag)"]] },
+      { name: "Calciummangel", w: { s_flecken: 3, s_gelb_neu: 1 },
+        info: "Braune, oft rostige Flecken, vor allem an neueren Blättern. Tritt oft zusammen mit Magnesiummangel und bei weichem Wasser oder Coco auf.",
+        tun: () => "CalMag verwenden (gerade bei Coco und Osmosewasser) und den pH-Wert prüfen.",
+        links: [["ec-rechner", "EC-Mischrechner"]] },
+      { name: "Eisenmangel", w: { s_gelb_neu: 3, s_gelb_adern: 1 },
+        info: "Die jüngsten Blätter werden hellgelb, oft mit grünen Adern. Echter Eisenmangel ist selten, meist ist der pH-Wert zu hoch.",
+        tun: () => "Zuerst den pH-Wert prüfen und korrigieren. Das löst das Problem in den meisten Fällen.",
+        links: [] },
+      { name: "Kaliummangel", w: { s_raender: 3, s_spitzen: 1, s_flecken: 1 },
+        info: "Die Blattränder älterer Blätter werden gelb, dann braun und trocken, wie verbrannt.",
+        tun: () => "Nach Düngeschema düngen (Kalium steckt vor allem im Blütedünger) und den pH-Wert prüfen.",
+        links: [["duenger-rechner", "Dünger-Rechner"]] },
+      { name: "Zu viel gegossen (Staunässe)", w: { s_nass: 3, s_haengen: 2, s_langsam: 1, s_fliegen: 1, s_gelb_unten: 1 }, gegen: ["s_trocken"],
+        info: "Die Blätter hängen, wirken aber prall und fest. Die Wurzeln bekommen zu wenig Sauerstoff. Sehr häufig bei kleinen Pflanzen in großen Töpfen.",
+        tun: () => "Erst wieder gießen, wenn der Topf deutlich leichter ist. Bei kleinen Pflanzen nur rund um den Stängel gießen. Für Abfluss sorgen, der Topf darf nicht im Wasser stehen.",
+        links: [["giess-rechner", "Gieß-Rechner mit Wiege-Methode"]] },
+      { name: "Zu wenig Wasser", w: { s_trocken: 3, s_haengen: 2 }, gegen: ["s_nass"],
+        info: "Die Blätter hängen schlaff und dünn herab, der Topf ist sehr leicht.",
+        tun: () => "Gründlich gießen, bis etwas unten herausläuft. Sehr trockene Erde nimmt Wasser schlecht auf, also langsam in mehreren Durchgängen gießen.",
+        links: [["giess-rechner", "Gieß-Rechner"]] },
+      { name: "Zu viel Licht (Lichtstress)", w: { s_gebleicht: 3, s_taco: 2 },
+        info: "Die obersten Blätter direkt unter der Lampe bleichen aus oder werden gelblich-weiß, während tiefere Blätter grün bleiben.",
+        tun: () => "Lampe dimmen oder höher hängen und mit dem Licht-Rechner prüfen, ob die Lichtmenge zur Phase passt.",
+        links: [["licht-rechner", "Licht-Rechner"]] },
+      { name: "Hitzestress", w: { s_taco: 3, s_gebleicht: 1 },
+        info: "Die Blätter rollen sich an den Rändern nach oben (Taco-Form), um weniger Fläche zu bieten. Oft zu warm direkt unter der Lampe.",
+        tun: () => "Temperatur am Blatt senken: mehr Abluft, Lampe höher hängen, Umluft verbessern. Luftfeuchte und VPD prüfen.",
+        links: [["zelt-rechner", "Zelt- & Abluft-Rechner"], ["vpd-rechner", "VPD-Rechner"]] },
+      { name: "Zu wenig Licht", w: { s_gestreckt: 3, s_langsam: 1 },
+        info: "Die Pflanze streckt sich mit langen, dünnen Stängeln zum Licht.",
+        tun: () => "Lampe näher hängen oder höher dimmen und mit dem Licht-Rechner prüfen, ob die Lampe für dein Zelt reicht.",
+        links: [["licht-rechner", "Licht-Rechner"]] },
+      { name: "Spinnmilben", w: { s_punkte: 3 },
+        info: "Viele feine, helle Saugstellen auf den Blättern, bei starkem Befall feine Gespinste. Die Tiere sitzen meist auf der Blattunterseite.",
+        tun: () => "Blattunterseiten mit einer Lupe kontrollieren. Früh handeln, z. B. mit Raubmilben als Nützlingen. Sehr trockene, warme Luft begünstigt Spinnmilben.",
+        links: [["vpd-rechner", "VPD-Rechner"]] },
+      { name: "Trauermücken", w: { s_fliegen: 3, s_nass: 2 },
+        info: "Kleine schwarze Mücken über der Erde. Ihre Larven leben in dauerhaft feuchter Erde und können junge Wurzeln schädigen.",
+        tun: () => "Die Erdoberfläche zwischen dem Gießen abtrocknen lassen und Gelbtafeln aufhängen. Gegen die Larven helfen z. B. Nematoden als Nützlinge.",
+        links: [["giess-rechner", "Gieß-Rechner"]] },
+      { name: "Echter Mehltau", w: { s_mehltau: 3 },
+        info: "Ein weißer, mehliger Belag auf den Blättern, der sich abwischen lässt. Ein Pilz, der sich bei schlechter Luftzirkulation ausbreitet.",
+        tun: () => "Befallene Blätter vorsichtig entfernen, Umluft verbessern und Luftfeuchte senken. Früh handeln, damit er nicht auf die Blüten übergeht.",
+        links: [["vpd-rechner", "VPD-Rechner"], ["zelt-rechner", "Zelt- & Abluft-Rechner"]] },
+      { name: "Grauschimmel (Botrytis)", w: { s_grau: 3 },
+        info: "Graue, braune oder matschige Stellen im Inneren dichter Blüten, oft bei zu hoher Luftfeuchte in der Blüte.",
+        tun: () => "Befallene Stellen sofort großzügig entfernen, ohne die Sporen zu verteilen, und nicht konsumieren. Luftfeuchte in der Blüte deutlich senken und für gute Umluft sorgen.",
+        links: [["vpd-rechner", "VPD-Rechner"], ["trocknungs-rechner", "Trocknungs-Rechner"]] },
+      { name: "Lila Stängel: meist Genetik oder Kälte", w: { s_lila: 2 },
+        info: "Rote oder lila Stängel sind oft einfach sortentypisch oder eine Folge kühler Nächte. Seltener steckt ein Nährstoffproblem dahinter.",
+        tun: () => "Wenn die Pflanze sonst gesund wächst, ist es meist harmlos. Achte auf weitere Symptome und prüfe die Nachttemperatur.",
+        links: [] }
+    ];
+
+    function berechne() {
+      const phase = document.getElementById("phase").value, medium = document.getElementById("medium").value;
+      const gewaehlt = Object.keys(SYMPTOM_TEXT).filter(id => document.getElementById(id).checked);
+      const el = document.getElementById("ergebnis");
+      if (!gewaehlt.length) {
+        el.innerHTML = '<p class="ideal" style="text-align:center">Tippe oben die Symptome an, die du siehst.</p>';
+        return;
+      }
+      const treffer = URSACHEN.map(u => {
+        const passend = gewaehlt.filter(s => u.w[s]);
+        let punkte = passend.reduce((s, x) => s + u.w[x], 0);
+        let extra = "", name = u.name;
+        // Widersprüchliche Symptome schließen eine Ursache aus (z. B. "Erde nass" ↔ "zu wenig Wasser")
+        if ((u.gegen || []).some(x => gewaehlt.includes(x))) punkte = 0;
+        // Phase berücksichtigen
+        if (u.name === "Stickstoffmangel" && phase === "bluete_spaet") { punkte *= 0.5; name = "Natürliches Vergilben in der späten Blüte (oder Stickstoffmangel)"; extra = "In den letzten Blütewochen ist es normal, dass die unteren Blätter gelb werden. Die Pflanze nutzt ihre Reserven, das ist kein Grund zur Sorge."; }
+        if (u.name === "Zu viel gegossen (Staunässe)" && phase === "keimling") punkte *= 1.5;
+        if (u.name === "Zu viel Stickstoff" && phase.startsWith("bluete")) punkte *= 1.2;
+        return { u, name, passend, punkte, extra };
+      }).filter(t => t.punkte > 0).sort((a, b) => b.punkte - a.punkte).slice(0, 3);
+
+      if (!treffer.length) { el.innerHTML = '<p class="ideal">Dazu haben wir keine passende Ursache gefunden.</p>'; return; }
+      const max = treffer[0].punkte;
+      const naehrstoff = treffer.some(t => /mangel|Stickstoff|Überdüngung|pH/.test(t.u.name));
+      el.innerHTML = treffer.map((t, i) => `
+        <div style="padding:1rem 0;border-bottom:1px solid var(--border)">
+          <div class="balken-kopf" style="align-items:baseline"><b style="font-size:1.1rem">${i + 1}. ${t.name}</b>
+            <span class="ideal" style="margin:0;font-size:.85rem">${t.punkte === max ? "am wahrscheinlichsten" : "möglich"}</span></div>
+          <div class="balken" style="margin:.4rem 0 .6rem"><div style="width:${t.punkte / max * 100}%"></div></div>
+          <p style="margin:.3rem 0">${t.u.info}</p>
+          ${t.extra ? `<p style="margin:.3rem 0">ℹ️ ${t.extra}</p>` : ""}
+          <p style="margin:.3rem 0"><strong>Was tun:</strong> ${t.u.tun(medium)}</p>
+          <p class="ideal" style="margin:.3rem 0;font-size:.85rem">Passt zu: ${t.passend.map(s => SYMPTOM_TEXT[s]).join(" · ")}</p>
+          ${t.u.links.length ? `<p style="margin:.3rem 0">${t.u.links.map(([h, l]) => `<a href="${h}.html">${l} →</a>`).join(" &nbsp; ")}</p>` : ""}
+        </div>`).join("") +
+        (naehrstoff ? '<p class="tipp" style="margin-left:0">💡 Bei Nährstoff-Symptomen immer zuerst den <strong>pH-Wert</strong> und das <strong>Gießen</strong> prüfen. Das sind die häufigsten Ursachen.</p>' : "") +
+        '<p class="ideal" style="font-size:.85rem">Orientierungshilfe ohne Gewähr. Mehrere Ursachen können gleichzeitig auftreten.</p>';
+    }
+    for (const el of document.querySelectorAll("main input, main select")) el.addEventListener("input", berechne);
+    berechne();
+  </script>
+  <script src="teilen.js"></script>
+  <script src="empfehlungen.js"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "240a3daad4684410aa400a1933fb9034"}'></script>
+  <script src="ui.js"></script>
+</body>
+</html>

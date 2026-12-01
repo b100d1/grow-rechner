@@ -64,6 +64,12 @@ const EMPFEHLUNGEN = {
     { titel: "Einmachgläser (Bügelglas)",   grund: "Zum luftdichten Lagern und Fermentieren.", link: "" },
     { titel: "Feuchtigkeitsregulierer 62 %", grund: "Hält die Luftfeuchte im Glas konstant.", link: "" }
   ],
+  diagnose: [
+    { titel: "pH-Messgerät (digital)",      grund: "Der wichtigste Check bei fast allen Mangel-Symptomen.", link: "" },
+    { titel: "EC-Messgerät",                grund: "Zeigt, ob du zu viel oder zu wenig düngst.", link: "" },
+    { titel: "Lupe / Taschenmikroskop",     grund: "Damit erkennst du Spinnmilben, Eier und Trichome.", link: "" },
+    { titel: "Gelbtafeln",                  grund: "Fangen Trauermücken und zeigen früh, ob du ein Problem hast.", link: "" }
+  ],
   ernte: [
     { titel: "Taschenmikroskop (60–100x)",  grund: "Damit erkennst du, ob die Trichome klar, milchig oder bernsteinfarben sind.", link: "" },
     { titel: "Trocknungsnetz",              grund: "Platzsparendes Trocknen der Ernte mit guter Luftzirkulation.", link: "" },
