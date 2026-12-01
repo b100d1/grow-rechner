@@ -52,6 +52,7 @@ const EMPFEHLUNGEN = {
     { titel: "Hängewaage / Kofferwaage",    grund: "Für die Wiege-Methode: zeigt genau, wann der Topf wieder Wasser braucht.", link: shop("waage") },
     { titel: "Bodenfeuchtemesser",          grund: "Misst die Feuchte tiefer im Topf, wo du nicht hinfühlen kannst.", link: shop("feuchtigkeitsmesser") },
     { titel: "Gießkanne mit Literskala",    grund: "Damit gibst du genau die berechnete Menge.", link: shop("gießkanne") },
+    { titel: "Dünger",                      grund: "Passender Dünger für Erde, Coco oder Hydro, für jede Phase.", link: shop("dünger") },
     { titel: "Untersetzer mit Rand",        grund: "Fängt das Ablaufwasser auf, damit die Töpfe nicht im Wasser stehen.", link: shop("untersetzer") }
   ],
   ec: [
@@ -62,7 +63,8 @@ const EMPFEHLUNGEN = {
   ],
   kosten: [
     { titel: "Steckdosen-Strommessgerät",   grund: "Zeigt den echten Stromverbrauch deiner Geräte, die Basis für die Kostenrechnung.", link: shop("strommessgerät") },
-    { titel: "Effiziente LED-Growlampe",    grund: "Spart beim größten laufenden Kostenpunkt, dem Strom.", link: shop("led") }
+    { titel: "Effiziente LED-Growlampe",    grund: "Spart beim größten laufenden Kostenpunkt, dem Strom.", link: shop("led") },
+    { titel: "Dünger",                      grund: "Ein Dünger-Set reicht meist für mehrere Grows, das senkt die Kosten pro Gramm.", link: shop("dünger") }
   ],
   trocknung: [
     { titel: "Trocknungsnetz",              grund: "Platzsparendes Trocknen mit guter Luftzirkulation.", link: shop("trockennetz") },
@@ -74,7 +76,8 @@ const EMPFEHLUNGEN = {
     { titel: "pH-Messgerät (digital)",      grund: "Der wichtigste Check bei fast allen Mangel-Symptomen.", link: shop("ph messgerät") },
     { titel: "EC-Messgerät",                grund: "Zeigt, ob du zu viel oder zu wenig düngst.", link: shop("ec messgerät") },
     { titel: "Lupe / Taschenmikroskop",     grund: "Damit erkennst du Spinnmilben, Eier und Trichome.", link: shop("lupe") },
-    { titel: "Gelbtafeln",                  grund: "Fangen Trauermücken und zeigen früh, ob du ein Problem hast.", link: shop("gelbtafel") }
+    { titel: "Gelbtafeln",                  grund: "Fangen Trauermücken und zeigen früh, ob du ein Problem hast.", link: shop("gelbtafel") },
+    { titel: "CalMag",                      grund: "Hilft bei Kalzium- und Magnesiummangel, dem häufigsten Mangel bei weichem Wasser und Coco.", link: shop("calmag") }
   ],
   ernte: [
     { titel: "Taschenmikroskop (60–100x)",  grund: "Damit erkennst du, ob die Trichome klar, milchig oder bernsteinfarben sind.", link: shop("mikroskop") },
@@ -92,15 +95,23 @@ const EMPFEHLUNGEN = {
   if (!ziel) return;
 
   const vorschau = new URLSearchParams(location.search).has("vorschau");
-  const produkte = (EMPFEHLUNGEN[ziel.dataset.seite] || [])
-    .filter(p => p.link || vorschau);
-
-  if (produkte.length === 0) return; // nichts eingetragen → Kasten bleibt unsichtbar
-
   const sicher = t => String(t).replace(/[&<>"']/g, z => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[z]));
 
-  ziel.className = "card";
-  ziel.innerHTML = `
+  // Dünger-Rechner: zuerst der Dünger der gewählten Marke (oder allgemein „Dünger“)
+  function duengerDerMarke() {
+    const auswahl = document.getElementById("vorlage");
+    const v = auswahl && typeof VORLAGEN !== "undefined" && VORLAGEN[auswahl.value];
+    if (v) return { titel: `${v.marke}-Dünger`, grund: `Alle Dünger von ${v.marke} für dein Düngeschema, als Einzelflaschen oder im Set.`, link: shop(v.marke) };
+    return { titel: "Dünger", grund: "Bio- oder Mineraldünger für Erde, Coco und Hydro, von BioBizz bis CANNA.", link: shop("dünger") };
+  }
+
+  function anzeigen() {
+    let produkte = (EMPFEHLUNGEN[ziel.dataset.seite] || []).filter(p => p.link || vorschau);
+    if (ziel.dataset.seite === "duenger") produkte = [duengerDerMarke(), ...produkte];
+    if (produkte.length === 0) return; // nichts eingetragen → Kasten bleibt unsichtbar
+
+    ziel.className = "card";
+    ziel.innerHTML = `
     <div class="anzeige-kopf">
       <h2>Passende Ausrüstung</h2>
       <span class="anzeige-label">Anzeige</span>
@@ -114,4 +125,13 @@ const EMPFEHLUNGEN = {
         </a>`).join("")}
     </div>
     <p class="werbehinweis">* Affiliate-Link: Wenn du über diesen Link kaufst, erhalten wir eine kleine Provision. Für dich ändert sich am Preis nichts.</p>`;
+  }
+
+  anzeigen();
+  const auswahl = document.getElementById("vorlage");
+  if (auswahl && ziel.dataset.seite === "duenger") {
+    auswahl.addEventListener("change", anzeigen);
+    auswahl.addEventListener("input", anzeigen);
+    window.addEventListener("load", anzeigen); // nach gemerkten Werten / geteilten Links
+  }
 })();
