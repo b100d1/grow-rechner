@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://b100d1.github.io/grow-rechner/sitemap.xml
+Sitemap: https://grow-rechner.com/sitemap.xml
