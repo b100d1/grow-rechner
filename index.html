@@ -28,7 +28,7 @@
   <!-- Bestätigt bei der Google Search Console, dass die Seite uns gehört. Nicht löschen! -->
   <meta name="google-site-verification" content="2n1FBtsPp2Yl2s9xPiKvKRRFYKz3ayR3M6wHHAn-LD4" />
   <meta name="google-site-verification" content="tfXn5z5Ai-vfrSkafSkmHzSFsLzgqTEH0odNsGYAoio">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4">
   <!-- Icon im Browser-Tab und auf dem Handy-Startbildschirm -->
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -46,7 +46,37 @@
   </header>
 
   <main>
+    <!-- Willkommen zurück (nur wenn ein Grow-Plan gespeichert ist, siehe startseite.js) -->
+    <div id="willkommen"></div>
+
+    <!-- ======== EINSTIEG: Anfänger / Problem / Profi ======== -->
+    <div class="einstieg">
+      <a href="setup-planer.html">
+        <span>🌱 Neu hier?</span>
+        <b>Plane deinen ersten Grow</b>
+        <span>Zeltgröße eingeben und die komplette Einkaufsliste mit Kosten, Strom und Zeitplan bekommen.</span>
+        <em>Zum Setup-Planer →</em>
+      </a>
+      <a class="zweit" href="diagnose.html">
+        <span>🔍 Etwas stimmt nicht?</span>
+        <b>Gelbe Blätter, Flecken, Schimmel?</b>
+        <span>Symptome antippen und die wahrscheinlichste Ursache mit Lösung finden.</span>
+        <em>Zur Mangel-Diagnose →</em>
+      </a>
+      <a class="zweit" href="vpd-rechner.html">
+        <span>📈 Schon erfahren?</span>
+        <b>Klima, Licht und EC optimieren</b>
+        <span>VPD mit Blatttemperatur, PPFD und DLI, EC-Mischung mit Osmosewasser.</span>
+        <em>Zum VPD-Rechner →</em>
+      </a>
+    </div>
+
     <div class="kacheln">
+      <a class="kachel highlight" href="setup-planer.html">
+        <div class="symbol">🛒</div>
+        <h2>Setup-Planer</h2>
+        <p>Was brauche ich für meinen ersten Grow? Komplette Einkaufsliste mit Richtpreisen, Stromkosten und Ertrag.</p>
+      </a>
       <a class="kachel highlight" href="mein-grow.html">
         <div class="symbol">🌱</div>
         <h2>Mein Grow</h2>
@@ -108,6 +138,18 @@
         <p>Was kostet ein kompletter Grow mit Strom, Erde, Dünger und Ausrüstung, auch pro Gramm?</p>
       </a>
     </div>
+
+    <!-- ======== DIE 5 HÄUFIGSTEN ANFÄNGERFEHLER ======== -->
+    <section class="card" style="margin-top:1.5rem">
+      <h2>Die 5 häufigsten Anfängerfehler – und welcher Rechner hilft</h2>
+      <ol class="fehler-liste">
+        <li><div><b>Zu viel gießen</b><span>Wurzeln brauchen Luft. Wer jeden Tag gießt, ertränkt sie. Der <a href="giess-rechner.html">Gieß-Rechner</a> sagt dir, wie viel und wann – mit der Wiege-Methode.</span></div></li>
+        <li><div><b>Falscher pH-Wert</b><span>Stimmt der pH nicht, kann die Pflanze den Dünger nicht aufnehmen und zeigt Mangel, obwohl genug da ist. Der <a href="duenger-rechner.html">Dünger-Rechner</a> zeigt den Ziel-pH für dein Schema.</span></div></li>
+        <li><div><b>Zu viel Dünger</b><span>Verbrannte Blattspitzen sind das typische Zeichen. Lieber mit halber Dosis starten – der <a href="duenger-rechner.html">Dünger-Rechner</a> rechnet dir die ml aus, der <a href="ec-rechner.html">EC-Rechner</a> prüft die Stärke.</span></div></li>
+        <li><div><b>Zu wenig Licht oder Lampe zu weit weg</b><span>Lange, dünne Stängel („Spargeln“) zeigen Lichtmangel. Der <a href="licht-rechner.html">Licht-Rechner</a> prüft, ob deine Lampe reicht.</span></div></li>
+        <li><div><b>Falsches Klima und kein Aktivkohlefilter</b><span>Zu feuchte Luft bringt Schimmel, zu trockene bremst das Wachstum, und ohne Filter riecht es die ganze Wohnung. Nutze den <a href="vpd-rechner.html">VPD-Rechner</a> und den <a href="zelt-rechner.html">Abluft-Rechner</a>.</span></div></li>
+      </ol>
+    </section>
   </main>
 
   <footer>
@@ -117,7 +159,7 @@
   </footer>
   <!-- Cloudflare Web Analytics: anonyme Besucherstatistik ohne Cookies -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
-  <script src="startseite.js"></script>
+  <script src="startseite.js?v=2"></script>
   <script src="ui.js"></script>
 </body>
 </html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  GROW-RECHNER – Setup-Planer (Einkaufsliste für den ersten Grow)
+  ============================================================
+  Aus Zeltgröße, Pflanzenzahl, Sorte und Medium: komplette Einkaufsliste
+  mit Richtpreisen, laufenden Kosten, Zeitplan und Ertrag.
+  Die Rechnung steckt in setup-planer.js (gemeinsam mit der englischen Seite).
+-->
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Growbox Komplettset planen – Einkaufsliste &amp; Kosten für den ersten Grow | Grow-Rechner</title>
+  <meta name="description" content="Kostenloser Setup-Planer für deinen ersten Grow: Zeltgröße eingeben und die komplette Einkaufsliste bekommen – LED-Watt, Lüfter, Aktivkohlefilter, Töpfe, Erde, Dünger – mit Richtpreisen, Stromkosten und Zeitplan.">
+  <link rel="canonical" href="https://grow-rechner.com/setup-planer.html">
+  <link rel="alternate" hreflang="de" href="https://grow-rechner.com/setup-planer.html">
+  <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/setup-planner.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Grow-Rechner">
+  <meta property="og:title" content="Setup-Planer: Was brauche ich für meinen ersten Grow?">
+  <meta property="og:description" content="Zeltgröße eingeben, komplette Einkaufsliste mit Richtpreisen, Stromkosten und Zeitplan bekommen. Kostenlos, ohne Anmeldung.">
+  <meta property="og:url" content="https://grow-rechner.com/setup-planer.html">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/setup-planer.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2f9a4f">
+</head>
+
+<body>
+  <div class="sprache"><a href="en/setup-planner.html" hreflang="en">🇬🇧 English</a></div>
+  <header>
+    <a class="logo" href="./">🌱 Grow-Rechner</a>
+    <h1>Setup-Planer</h1>
+    <p>Was brauchst du für deinen ersten Grow? Gib dein Zelt ein und bekomm die komplette Einkaufsliste mit Richtpreisen, Stromkosten und Zeitplan.</p>
+  </header>
+
+  <main>
+    <!-- ======== 1. EINGABEN ======== -->
+    <section class="card">
+      <h2>Dein Grow</h2>
+      <div class="eingaben">
+        <div>
+          <label for="zelt">Zeltgröße</label>
+          <select id="zelt">
+            <option value="60x60x160">60 × 60 × 160 cm</option>
+            <option value="80x80x160" selected>80 × 80 × 160 cm</option>
+            <option value="100x100x200">100 × 100 × 200 cm</option>
+            <option value="120x120x200">120 × 120 × 200 cm</option>
+            <option value="150x150x200">150 × 150 × 200 cm</option>
+            <option value="120x60x180">120 × 60 × 180 cm</option>
+            <option value="eigene">Eigene Größe …</option>
+          </select>
+        </div>
+        <div>
+          <label for="breite">Breite <small>(cm)</small></label>
+          <input id="breite" type="number" value="80" min="30" max="300" step="5">
+        </div>
+        <div>
+          <label for="tiefe">Tiefe <small>(cm)</small></label>
+          <input id="tiefe" type="number" value="80" min="30" max="300" step="5">
+        </div>
+        <div>
+          <label for="hoehe">Höhe <small>(cm)</small></label>
+          <input id="hoehe" type="number" value="160" min="60" max="300" step="5">
+        </div>
+        <div>
+          <label for="pflanzen">Anzahl Pflanzen</label>
+          <select id="pflanzen">
+            <option value="1">1</option>
+            <option value="2" selected>2</option>
+            <option value="3">3 (Maximum)</option>
+          </select>
+        </div>
+        <div>
+          <label for="sorte">Sorte</label>
+          <select id="sorte">
+            <option value="auto" selected>Autoflower</option>
+            <option value="photo">Photoperiodisch</option>
+          </select>
+        </div>
+        <div>
+          <label for="medium">Medium</label>
+          <select id="medium">
+            <option value="erde" selected>Erde</option>
+            <option value="coco">Coco</option>
+          </select>
+        </div>
+        <div>
+          <label for="strompreis">Strompreis <small>(€ pro kWh)</small></label>
+          <input id="strompreis" type="number" value="0.35" min="0" max="1" step="0.01">
+        </div>
+      </div>
+      <div class="optionen" style="margin-top:1rem">
+        <label><input type="checkbox" id="filter" checked> Aktivkohlefilter gegen Geruch (für Wohnungen sehr empfohlen)</label>
+      </div>
+      <p class="ideal" style="font-size:.88rem">Neu dabei? Nimm <strong>Autoflower in Erde</strong>: kein Lichtwechsel nötig, die Erde verzeiht Fehler, und nach rund drei Monaten ist Ernte.</p>
+    </section>
+
+    <!-- ======== 2. KOSTEN-ÜBERBLICK ======== -->
+    <section class="card ergebnis">
+      <div>Startkosten für dein komplettes Setup</div>
+      <div class="gross-wert" id="summe">–</div>
+      <p class="ideal" style="margin-top:0">einmalig, Richtpreise ohne Samen</p>
+      <div class="kennzahlen">
+        <div class="kennzahl"><b id="grow">–</b><small>laufend pro Grow</small></div>
+        <div class="kennzahl"><b id="strom">–</b><small>davon Strom</small></div>
+        <div class="kennzahl"><b id="stromMonat">–</b><small>Strom pro Monat</small></div>
+        <div class="kennzahl"><b id="verbrauch">–</b><small>Erde &amp; Dünger pro Grow</small></div>
+        <div class="kennzahl"><b id="ertrag">–</b><small>realistischer Ertrag</small></div>
+        <div class="kennzahl"><b id="proGramm">–</b><small>laufende Kosten pro Gramm</small></div>
+      </div>
+      <p class="tipp" id="zeitplan"></p>
+      <p class="tipp" id="tippPflanzen" style="margin-top:.4rem"></p>
+    </section>
+
+    <!-- ======== 3. EINKAUFSLISTE ======== -->
+    <section class="card">
+      <div class="anzeige-kopf">
+        <h2>Deine Einkaufsliste</h2>
+      </div>
+      <p class="ideal" style="margin-top:0">Hak ab, was du schon hast. Mit „Werte merken“ (oben beim Ergebnis) bleibt deine Liste auf diesem Gerät gespeichert.</p>
+      <ul class="einkaufsliste" id="liste"></ul>
+      <p class="fortschritt-text" id="fortschritt"></p>
+      <div class="balken"><div id="fortschrittBalken" style="width:0"></div></div>
+      <p class="werbehinweis" id="werbehinweis" style="margin-top:1rem">* Anzeige / Affiliate-Link: Wenn du über diesen Link kaufst, erhalten wir eine kleine Provision. Für dich ändert sich am Preis nichts. Preise sind grobe Richtwerte und können je nach Marke stark abweichen.</p>
+    </section>
+
+    <!-- ======== 4. NÄCHSTE SCHRITTE ======== -->
+    <section class="card passende">
+      <h2>Deine nächsten Schritte</h2>
+      <ol class="fehler-liste">
+        <li><div><b><a href="erntezeit-rechner.html">Zeitplan erstellen</a></b><span>Keimdatum eintragen, „Werte merken“ anhaken – dann kennt die Seite ab sofort deinen Grow-Tag.</span></div></li>
+        <li><div><b><a href="licht-rechner.html">Lampe prüfen</a></b><span>Reicht die ausgesuchte LED wirklich für dein Zelt? PPFD und DLI für jede Phase.</span></div></li>
+        <li><div><b><a href="zelt-rechner.html">Abluft genau einstellen</a></b><span>Mit Zuschlägen für warme Räume, lange Rohre oder NDL-Lampen.</span></div></li>
+        <li><div><b><a href="duenger-rechner.html">Düngeplan wählen</a></b><span>Wie viel ml in die Kanne? Mit den Schemas von BioBizz, CANNA, Plagron und mehr.</span></div></li>
+        <li><div><b><a href="mein-grow.html">„Mein Grow“ öffnen</a></b><span>Dein Tag, deine Phase und die heutige Düngung auf einen Blick, plus Grow-Tagebuch.</span></div></li>
+      </ol>
+    </section>
+
+    <!-- ======== 5. ERKLÄRTEXT ======== -->
+    <section class="card">
+      <h2>So rechnet der Setup-Planer</h2>
+      <ul>
+        <li><strong>Lampe:</strong> Für die Blüte sind 600–900 µmol/m²/s ideal. Mit einer guten LED (ca. 2,5 µmol/J) ergibt sich daraus die nötige echte Leistung in Watt, genau wie im <a href="licht-rechner.html">Licht-Rechner</a>.</li>
+        <li><strong>Abluft:</strong> Die Luft im Zelt sollte etwa einmal pro Minute ausgetauscht werden, plus Zuschlag für den Aktivkohlefilter und 25 % Reserve, wie im <a href="zelt-rechner.html">Zelt-Rechner</a>.</li>
+        <li><strong>Töpfe:</strong> Faustregel ca. 40 Liter Substrat pro m² Grundfläche, aufgeteilt auf deine Pflanzen.</li>
+        <li><strong>Strom:</strong> Autoflower 11 Wochen mit 18 Stunden Licht, Photoperiodisch 5 Wochen mit 18 und 9 Wochen mit 12 Stunden. Abluft und Umluft laufen rund um die Uhr.</li>
+        <li><strong>Ertrag:</strong> Bewusst vorsichtig mit 0,4–0,8 g pro Watt. Erfahrene Grower schaffen mehr, beim ersten Grow ist das realistisch.</li>
+      </ul>
+      <p class="ideal">Preise sind grobe Richtwerte (Stand 2026) für solide Einsteiger-Ausrüstung. Komplettsets sind oft günstiger als Einzelteile, Markengeräte teurer.</p>
+    </section>
+
+    <!-- ======== HÄUFIGE FRAGEN ======== -->
+    <section class="card faq">
+      <h2>Häufige Fragen</h2>
+      <details>
+        <summary>Was kostet eine komplette Growbox für Anfänger?</summary>
+        <p>Für ein 80×80-Zelt mit LED, Abluft, Aktivkohlefilter, Töpfen, Erde, Dünger und Messgeräten liegst du je nach Qualität bei etwa <strong>500–950 €</strong>. Danach kostet jeder Grow vor allem Strom, Erde und Dünger, meist rund <strong>120–180 €</strong>.</p>
+      </details>
+      <details>
+        <summary>Welche Zeltgröße ist für Anfänger am besten?</summary>
+        <p><strong>80×80 cm</strong> ist ein guter Einstieg: genug Platz für 1–2 Pflanzen, eine LED um 200 W reicht, und Strom- und Anschaffungskosten bleiben überschaubar. Wer drei Pflanzen plant, nimmt besser 100×100 oder 120×120 cm.</p>
+      </details>
+      <details>
+        <summary>Autoflower oder photoperiodisch – was ist besser für den Anfang?</summary>
+        <p>Autoflowers blühen von selbst, brauchen keinen Lichtwechsel und sind nach rund 10–12 Wochen fertig. Das macht sie für den ersten Grow einfacher. Photoperiodische Sorten bringen oft mehr Ertrag, brauchen aber mehr Zeit und den Wechsel auf 12 Stunden Licht.</p>
+      </details>
+      <details>
+        <summary>Brauche ich einen pH-Messer?</summary>
+        <p>Ja. Ein falscher pH-Wert ist einer der häufigsten Anfängerfehler: Die Pflanze kann dann die Nährstoffe nicht aufnehmen, obwohl genug gedüngt wird. In Erde sollte das Gießwasser bei etwa pH 6,0–6,8 liegen, in Coco bei 5,6–6,2.</p>
+      </details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Was kostet eine komplette Growbox für Anfänger?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Für ein 80×80-Zelt mit LED, Abluft, Aktivkohlefilter, Töpfen, Erde, Dünger und Messgeräten liegst du je nach Qualität bei etwa 500–950 €. Danach kostet jeder Grow vor allem Strom, Erde und Dünger, meist rund 120–180 €." } },
+    { "@type": "Question", "name": "Welche Zeltgröße ist für Anfänger am besten?",
+      "acceptedAnswer": { "@type": "Answer", "text": "80×80 cm ist ein guter Einstieg: genug Platz für 1–2 Pflanzen, eine LED um 200 W reicht, und Strom- und Anschaffungskosten bleiben überschaubar. Wer drei Pflanzen plant, nimmt besser 100×100 oder 120×120 cm." } },
+    { "@type": "Question", "name": "Autoflower oder photoperiodisch – was ist besser für den Anfang?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Autoflowers blühen von selbst, brauchen keinen Lichtwechsel und sind nach rund 10–12 Wochen fertig. Das macht sie für den ersten Grow einfacher. Photoperiodische Sorten bringen oft mehr Ertrag, brauchen aber mehr Zeit und den Wechsel auf 12 Stunden Licht." } },
+    { "@type": "Question", "name": "Brauche ich einen pH-Messer?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Ja. Ein falscher pH-Wert ist einer der häufigsten Anfängerfehler: Die Pflanze kann dann die Nährstoffe nicht aufnehmen, obwohl genug gedüngt wird. In Erde sollte das Gießwasser bei etwa pH 6,0–6,8 liegen, in Coco bei 5,6–6,2." } }
+  ]
+}
+    </script>
+  </main>
+
+  <footer>
+    <a href="./">← Alle Rechner</a><br><br>
+    Grow-Rechner – Informationen für den legalen Eigenanbau gemäß Konsumcannabisgesetz (KCanG), ab 18 Jahren.<br>
+    Alle Angaben ohne Gewähr.
+    <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a>
+  </footer>
+
+  <script src="setup-planer.js?v=1"></script>
+  <script src="teilen.js"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
+  <script src="ui.js"></script>
+</body>
+</html>

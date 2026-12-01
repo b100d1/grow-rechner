@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<!-- GROW CALCULATOR – Setup Planner (English version of setup-planer.html, logic in ../setup-planer.js) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grow Tent Setup Planner – Complete Shopping List &amp; Cost for Your First Grow | Grow Calculator</title>
+  <meta name="description" content="Free grow setup planner: enter your tent size and get the complete shopping list – LED wattage, inline fan, carbon filter, pots, soil, nutrients – with price ranges, electricity cost and timeline.">
+  <link rel="canonical" href="https://grow-rechner.com/en/setup-planner.html">
+  <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/setup-planner.html">
+  <link rel="alternate" hreflang="de" href="https://grow-rechner.com/setup-planer.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Grow Calculator">
+  <meta property="og:title" content="Setup Planner: What do I need for my first grow?">
+  <meta property="og:description" content="Enter your tent size, get the complete shopping list with price ranges, electricity cost and timeline. Free, no sign-up.">
+  <meta property="og:url" content="https://grow-rechner.com/en/setup-planner.html">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/en-setup-planner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css?v=4">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#2f9a4f">
+</head>
+
+<body>
+  <div class="sprache"><a href="../setup-planer.html" hreflang="de">🇩🇪 Deutsch</a></div>
+  <header>
+    <a class="logo" href="./">🌱 Grow Calculator</a>
+    <h1>Setup Planner</h1>
+    <p>What do you need for your first grow? Enter your tent and get the complete shopping list with price ranges, electricity cost and a timeline.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Your grow</h2>
+      <div class="eingaben">
+        <div>
+          <label for="zelt">Tent size</label>
+          <select id="zelt">
+            <option value="60x60x160">2 × 2 ft (60 × 60 × 160 cm)</option>
+            <option value="80x80x160">2.7 × 2.7 ft (80 × 80 × 160 cm)</option>
+            <option value="90x90x180" selected>3 × 3 ft (90 × 90 × 180 cm)</option>
+            <option value="120x120x200">4 × 4 ft (120 × 120 × 200 cm)</option>
+            <option value="150x150x200">5 × 5 ft (150 × 150 × 200 cm)</option>
+            <option value="120x60x180">4 × 2 ft (120 × 60 × 180 cm)</option>
+            <option value="eigene">Custom size …</option>
+          </select>
+        </div>
+        <div>
+          <label for="breite">Width <small>(cm)</small></label>
+          <input id="breite" type="number" value="90" min="30" max="300" step="5">
+        </div>
+        <div>
+          <label for="tiefe">Depth <small>(cm)</small></label>
+          <input id="tiefe" type="number" value="90" min="30" max="300" step="5">
+        </div>
+        <div>
+          <label for="hoehe">Height <small>(cm)</small></label>
+          <input id="hoehe" type="number" value="180" min="60" max="300" step="5">
+        </div>
+        <div>
+          <label for="pflanzen">Number of plants</label>
+          <select id="pflanzen">
+            <option value="1">1</option>
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
+          </select>
+        </div>
+        <div>
+          <label for="sorte">Strain type</label>
+          <select id="sorte">
+            <option value="auto" selected>Autoflower</option>
+            <option value="photo">Photoperiod</option>
+          </select>
+        </div>
+        <div>
+          <label for="medium">Medium</label>
+          <select id="medium">
+            <option value="erde" selected>Soil</option>
+            <option value="coco">Coco</option>
+          </select>
+        </div>
+        <div>
+          <label for="strompreis">Electricity price <small>(per kWh)</small></label>
+          <input id="strompreis" type="number" value="0.20" min="0" max="1" step="0.01">
+        </div>
+      </div>
+      <div class="optionen" style="margin-top:1rem">
+        <label><input type="checkbox" id="filter" checked> Carbon filter against smell (highly recommended indoors)</label>
+      </div>
+      <p class="ideal" style="font-size:.88rem">New to growing? Go with <strong>autoflowers in soil</strong>: no light schedule change, soil forgives mistakes, and you harvest after about three months.</p>
+    </section>
+
+    <section class="card ergebnis">
+      <div>Start-up cost for your complete setup</div>
+      <div class="gross-wert" id="summe">–</div>
+      <p class="ideal" style="margin-top:0">one-time, rough price ranges, seeds not included</p>
+      <div class="kennzahlen">
+        <div class="kennzahl"><b id="grow">–</b><small>running cost per grow</small></div>
+        <div class="kennzahl"><b id="strom">–</b><small>of which electricity</small></div>
+        <div class="kennzahl"><b id="stromMonat">–</b><small>electricity per month</small></div>
+        <div class="kennzahl"><b id="verbrauch">–</b><small>soil &amp; nutrients per grow</small></div>
+        <div class="kennzahl"><b id="ertrag">–</b><small>realistic yield</small></div>
+        <div class="kennzahl"><b id="proGramm">–</b><small>running cost per gram</small></div>
+      </div>
+      <p class="tipp" id="zeitplan"></p>
+      <p class="tipp" id="tippPflanzen" style="margin-top:.4rem"></p>
+    </section>
+
+    <section class="card">
+      <h2>Your shopping list</h2>
+      <p class="ideal" style="margin-top:0">Tick off what you already have. With “Remember my values” (in the result box above), your list stays saved on this device.</p>
+      <ul class="einkaufsliste" id="liste"></ul>
+      <p class="fortschritt-text" id="fortschritt"></p>
+      <div class="balken"><div id="fortschrittBalken" style="width:0"></div></div>
+      <p class="werbehinweis" id="werbehinweis" hidden></p>
+      <p class="ideal" style="font-size:.85rem">Prices are rough ranges for solid beginner gear and vary a lot by brand and country. Complete kits are often cheaper than buying single parts.</p>
+    </section>
+
+    <section class="card passende">
+      <h2>Your next steps</h2>
+      <ol class="fehler-liste">
+        <li><div><b><a href="harvest-calculator.html">Create your schedule</a></b><span>Enter your germination date and tick “Remember my values” – from then on the site knows your grow day.</span></div></li>
+        <li><div><b><a href="light-calculator.html">Check your light</a></b><span>Is the LED you picked strong enough for your tent? PPFD and DLI for every stage.</span></div></li>
+        <li><div><b><a href="grow-tent-calculator.html">Fine-tune ventilation</a></b><span>With extras for warm rooms, long ducts or HPS lights.</span></div></li>
+        <li><div><b><a href="nutrient-calculator.html">Pick a feeding schedule</a></b><span>How many ml per gallon or liter? With BioBizz, CANNA, Plagron and more.</span></div></li>
+        <li><div><b><a href="my-grow.html">Open “My Grow”</a></b><span>Your day, stage and today's feeding at a glance, plus a grow diary.</span></div></li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>How the planner calculates</h2>
+      <ul>
+        <li><strong>Light:</strong> 600–900 µmol/m²/s is ideal for flowering. With a good LED (about 2.5 µmol/J) that gives the real power draw you need, just like the <a href="light-calculator.html">light calculator</a>.</li>
+        <li><strong>Ventilation:</strong> The air in the tent should be exchanged about once a minute, plus extra for the carbon filter and 25% headroom, like the <a href="grow-tent-calculator.html">tent calculator</a>.</li>
+        <li><strong>Pots:</strong> Rule of thumb: about 40 liters of medium per m² of floor space, split across your plants.</li>
+        <li><strong>Electricity:</strong> Autoflowers 11 weeks at 18 hours of light, photoperiods 5 weeks at 18 and 9 weeks at 12 hours. Exhaust and clip fans run around the clock.</li>
+        <li><strong>Yield:</strong> Deliberately conservative at 0.4–0.8 g per watt. Experienced growers get more, for a first grow this is realistic.</li>
+      </ul>
+    </section>
+
+    <section class="card faq">
+      <h2>FAQ</h2>
+      <details>
+        <summary>What does a complete beginner grow tent setup cost?</summary>
+        <p>For a 3×3 ft tent with LED, exhaust fan, carbon filter, pots, soil, nutrients and meters you will spend roughly <strong>$550–1,100</strong> depending on quality. After that, each grow mainly costs electricity, soil and nutrients.</p>
+      </details>
+      <details>
+        <summary>Which tent size is best for beginners?</summary>
+        <p>A <strong>2×2 to 3×3 ft</strong> tent is a great start: enough room for 1–2 plants, a 150–300 W LED is enough, and costs stay manageable. For three plants, a 4×4 ft tent is more comfortable.</p>
+      </details>
+      <details>
+        <summary>Autoflower or photoperiod for a first grow?</summary>
+        <p>Autoflowers flower on their own, need no light schedule change and are done in about 10–12 weeks, which makes them easier. Photoperiods often yield more but take longer and need a switch to 12 hours of light.</p>
+      </details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What does a complete beginner grow tent setup cost?",
+      "acceptedAnswer": { "@type": "Answer", "text": "For a 3×3 ft tent with LED, exhaust fan, carbon filter, pots, soil, nutrients and meters you will spend roughly $550–1,100 depending on quality. After that, each grow mainly costs electricity, soil and nutrients." } },
+    { "@type": "Question", "name": "Which tent size is best for beginners?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A 2×2 to 3×3 ft tent is a great start: enough room for 1–2 plants, a 150–300 W LED is enough, and costs stay manageable. For three plants, a 4×4 ft tent is more comfortable." } },
+    { "@type": "Question", "name": "Autoflower or photoperiod for a first grow?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Autoflowers flower on their own, need no light schedule change and are done in about 10–12 weeks, which makes them easier. Photoperiods often yield more but take longer and need a switch to 12 hours of light." } }
+  ]
+}
+    </script>
+  </main>
+
+  <footer>
+    <a href="./">← All calculators</a><br><br>
+    For adults only. Only grow where home cultivation is legal where you live, and check how many plants are allowed. All information without guarantee.
+    <br><br><a href="../impressum.html">Imprint</a> · <a href="privacy.html">Privacy policy</a>
+  </footer>
+
+  <script src="../setup-planer.js?v=1"></script>
+  <script src="../teilen.js"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
+  <script src="../ui.js"></script>
+</body>
+</html>

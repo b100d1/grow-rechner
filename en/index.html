@@ -16,7 +16,7 @@
   <meta property="og:url" content="https://grow-rechner.com/en/">
   <meta property="og:image" content="https://grow-rechner.com/vorschau/en-index.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../style.css?v=4">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -33,7 +33,31 @@
   </header>
 
   <main>
+    <div id="willkommen"></div>
+
+    <div class="einstieg">
+      <a href="setup-planner.html">
+        <span>🌱 New here?</span>
+        <b>Plan your first grow</b>
+        <span>Enter your tent size and get the complete shopping list with cost, electricity and timeline.</span>
+        <em>Open the Setup Planner →</em>
+      </a>
+      <a class="zweit" href="diagnosis.html">
+        <span>🔍 Something wrong?</span>
+        <b>Yellow leaves, spots, mold?</b>
+        <span>Tick the symptoms and find the most likely cause with a solution.</span>
+        <em>Open the Diagnosis →</em>
+      </a>
+      <a class="zweit" href="vpd-calculator.html">
+        <span>📈 Experienced grower?</span>
+        <b>Dial in climate, light and EC</b>
+        <span>VPD with leaf temperature, PPFD and DLI, EC mixing with RO water.</span>
+        <em>Open the VPD Calculator →</em>
+      </a>
+    </div>
+
     <div class="kacheln">
+      <a class="kachel highlight" href="setup-planner.html"><div class="symbol">🛒</div><h2>Setup Planner</h2><p>What do I need for my first grow? Complete shopping list with price ranges, electricity cost and yield.</p></a>
       <a class="kachel highlight" href="my-grow.html"><div class="symbol">🌱</div><h2>My Grow</h2><p>Your grow at a glance: day, stage, today's feeding, upcoming dates and your grow diary.</p></a>
       <a class="kachel highlight" href="diagnosis.html"><div class="symbol">🔍</div><h2>Deficiency Diagnosis</h2><p>Yellow leaves, brown tips, spots? Tick the symptoms and find possible causes with solutions.</p></a>
       <a class="kachel" href="vpd-calculator.html"><div class="symbol">💧</div><h2>VPD Calculator</h2><p>Are your temperature and humidity right? With a color VPD chart for every stage, in °C or °F.</p></a>
@@ -47,6 +71,17 @@
       <a class="kachel" href="drying-calculator.html"><div class="symbol">🍂</div><h2>Drying Calculator</h2><p>Dry weight, progress and climate check for drying and curing.</p></a>
       <a class="kachel" href="grow-cost-calculator.html"><div class="symbol">💶</div><h2>Grow Cost Calculator</h2><p>What does a complete grow cost with electricity, nutrients and equipment, per gram or ounce?</p></a>
     </div>
+
+    <section class="card" style="margin-top:1.5rem">
+      <h2>The 5 most common beginner mistakes – and which calculator helps</h2>
+      <ol class="fehler-liste">
+        <li><div><b>Overwatering</b><span>Roots need air. Watering every day drowns them. The <a href="watering-calculator.html">watering calculator</a> tells you how much and when, using the weight method.</span></div></li>
+        <li><div><b>Wrong pH</b><span>If the pH is off, the plant can't take up nutrients and shows deficiencies even though there's enough. The <a href="nutrient-calculator.html">nutrient calculator</a> shows the target pH for your schedule.</span></div></li>
+        <li><div><b>Too many nutrients</b><span>Burnt leaf tips are the classic sign. Start at half strength – the <a href="nutrient-calculator.html">nutrient calculator</a> works out the ml, the <a href="ec-calculator.html">EC calculator</a> checks the strength.</span></div></li>
+        <li><div><b>Not enough light, or light too far away</b><span>Long, thin, stretchy stems mean too little light. The <a href="light-calculator.html">light calculator</a> checks if your lamp is enough.</span></div></li>
+        <li><div><b>Bad climate and no carbon filter</b><span>Too humid brings mold, too dry slows growth, and without a filter the whole place smells. Use the <a href="vpd-calculator.html">VPD calculator</a> and the <a href="grow-tent-calculator.html">ventilation calculator</a>.</span></div></li>
+      </ol>
+    </section>
   </main>
 
   <footer>
@@ -54,7 +89,7 @@
     <br><br><a href="../impressum.html">Imprint</a> · <a href="privacy.html">Privacy policy</a>
   </footer>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
-  <script src="../startseite.js"></script>
+  <script src="../startseite.js?v=2"></script>
   <script src="../ui.js"></script>
 </body>
 </html>

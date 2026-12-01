@@ -12,9 +12,9 @@
 
   const KATEGORIEN = {
     klima:   { de: "🌡️ Klima",            en: "🌡️ Climate",          links: ["vpd-rechner", "zelt-rechner", "trocknungs-rechner", "vpd-calculator", "grow-tent-calculator", "drying-calculator"] },
-    licht:   { de: "💡 Licht & Strom",     en: "💡 Light & power",     links: ["licht-rechner", "stromkosten-rechner", "kosten-rechner", "light-calculator", "electricity-cost-calculator", "grow-cost-calculator"] },
+    licht:   { de: "💡 Licht & Strom",     en: "💡 Light & power",     links: ["licht-rechner", "stromkosten-rechner", "kosten-rechner", "setup-planer", "light-calculator", "electricity-cost-calculator", "grow-cost-calculator", "setup-planner"] },
     duengen: { de: "🧪 Düngen & Gießen",   en: "🧪 Feeding & watering", links: ["duenger-rechner", "giess-rechner", "ec-rechner", "diagnose", "diagnosis", "nutrient-calculator", "watering-calculator", "ec-calculator"] },
-    ernte:   { de: "📅 Planung & Ernte",   en: "📅 Planning & harvest", links: ["erntezeit-rechner", "trocknungs-rechner", "kosten-rechner", "mein-grow", "my-grow", "harvest-calculator", "drying-calculator", "grow-cost-calculator"] }
+    ernte:   { de: "📅 Planung & Ernte",   en: "📅 Planning & harvest", links: ["erntezeit-rechner", "trocknungs-rechner", "kosten-rechner", "mein-grow", "my-grow", "setup-planer", "setup-planner", "harvest-calculator", "drying-calculator", "grow-cost-calculator"] }
   };
 
   const kacheln = [...raster.querySelectorAll("a.kachel")];
@@ -53,3 +53,41 @@
     filtern();
   });
 })();
+
+// ---------- Willkommen zurück: aktueller Grow-Tag (nur wenn der Besucher seinen Plan gespeichert hat) ----------
+(function () {
+  const ziel = document.getElementById("willkommen");
+  if (!ziel) return;
+  const EN = document.documentElement.lang === "en";
+  let roh = null;
+  try {
+    const basis = location.pathname.replace(/(en\/)?[^/]*$/, "");
+    for (const pfad of [basis + "erntezeit-rechner.html", basis + "en/harvest-calculator.html"]) {
+      if (localStorage.getItem("grow-rechner:" + pfad + ":an") === "1" && (roh = localStorage.getItem("grow-rechner:" + pfad))) break;
+    }
+  } catch (e) { return; }
+  if (!roh) return;
+  const q = new URLSearchParams(roh), k = q.get("keimdatum");
+  if (!k) return;
+  const [j, m, t] = k.split("-").map(Number);
+  const h = new Date();
+  const tag = Math.round((new Date(h.getFullYear(), h.getMonth(), h.getDate()) - new Date(j, m - 1, t)) / 86400000);
+  const auto = q.get("typ") === "auto";
+  const veg = auto ? 28 : (parseInt(q.get("wachstum")) || 5) * 7;
+  const ernte = auto ? (parseInt(q.get("gesamt")) || 11) * 7 : veg + (parseInt(q.get("bluete")) || 9) * 7;
+  if (tag > ernte + 30) return;                                   // alter Grow: nicht mehr anzeigen
+
+  let text;
+  if (tag < 0) text = EN ? `Your grow starts in <b>${-tag} days</b>.` : `Dein Grow startet in <b>${-tag} Tagen</b>.`;
+  else if (tag >= ernte) text = EN ? `Day <b>${tag}</b> · harvest time is here! 🎉` : `Tag <b>${tag}</b> · Erntezeit ist da! 🎉`;
+  else {
+    const phase = tag < veg ? (EN ? "veg" : "Wachstum") : (EN ? "flower" : "Blüte");
+    const woche = tag < veg ? Math.floor(tag / 7) + 1 : Math.floor((tag - veg) / 7) + 1;
+    text = EN ? `Day <b>${tag}</b> · ${phase}, week ${woche} · about <b>${ernte - tag} days</b> to harvest`
+              : `Tag <b>${tag}</b> · ${phase}, Woche ${woche} · noch ca. <b>${ernte - tag} Tage</b> bis zur Ernte`;
+  }
+  ziel.className = "card willkommen";
+  ziel.innerHTML = `<div><span>${EN ? "👋 Welcome back! Your grow:" : "👋 Willkommen zurück! Dein Grow:"}</span><p>${text}</p></div>` +
+    `<a class="teilen-knopf" href="${EN ? "my-grow.html" : "mein-grow.html"}">${EN ? "Today's plan →" : "Heute im Grow →"}</a>`;
+})();
+
