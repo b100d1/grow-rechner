@@ -1,5 +1,7 @@
 # Erlaubt allen Suchmaschinen, die ganze Seite zu lesen
 User-agent: *
 Allow: /
+Disallow: /instagram/
+Disallow: /druck/
 
 Sitemap: https://grow-rechner.com/sitemap.xml

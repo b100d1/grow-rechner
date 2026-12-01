@@ -1,0 +1,155 @@
+# Instagram – alles zum Kopieren
+
+## Profil
+
+**Benutzername:** `grow.rechner` (falls vergeben: `growrechner` oder `grow_rechner`)
+
+**Name:** Grow-Rechner | Tools für Homegrower
+
+**Bio:**
+```
+🌱 Kostenlose Rechner für deinen Grow
+🧪 Dünger · VPD · Licht · Abluft · Diagnose
+📲 Ohne Anmeldung, direkt am Handy
+👇 Alle Rechner
+```
+
+**Link:** https://grow-rechner.com
+
+**Kategorie:** „Website“ oder „Bildung“ (nicht „Shop“)
+
+**Profilbild:** `profilbild.jpg`
+
+---
+
+## Reihenfolge zum Posten
+Am Anfang 2–3 Beiträge pro Woche reichen. Am besten abends zwischen 18 und 21 Uhr.
+Bei jedem Beitrag alle Bilder aus dem Ordner auswählen (Reihenfolge 01, 02, 03 …).
+
+---
+
+### 1 · Vorstellung (`01-vorstellung`)
+```
+Hey 👋 Ich bin Daniel, Hobby-Grower aus Niedersachsen.
+
+Bei jedem Grow habe ich dieselben Sachen nachgerechnet: Wie viel ml Dünger in die Kanne? Passt die Luftfeuchte? Reicht die Lampe? Daraus sind kostenlose Rechner geworden, die jetzt alle nutzen können.
+
+Dünger, VPD, Licht, Abluft, Gießen, Stromkosten, Mangel-Diagnose und ein Setup-Planer für deinen ersten Grow. Ohne Anmeldung, direkt am Handy.
+
+👉 Link in der Bio
+
+Welcher Rechner fehlt dir noch? Schreib's in die Kommentare 👇
+
+#homegrow #growbox #growtips #indoorgrowing #growzelt #growen #gardening #pflanzenliebe
+```
+
+### 2 · VPD erklärt (`02-vpd-erklaert`)
+```
+VPD klingt kompliziert, ist aber einer der wichtigsten Werte im Zelt 💧
+
+Kurz gesagt: Temperatur und Luftfeuchte gehören zusammen. Stimmt das Verhältnis, nimmt die Pflanze Wasser und Nährstoffe optimal auf.
+
+Speichern 📌 für deinen nächsten Klima-Check. Deinen VPD rechnest du in 10 Sekunden aus, Link in der Bio.
+
+#vpd #growtips #homegrow #growbox #indoorgrowing #growzelt #luftfeuchtigkeit #gardeningtips
+```
+
+### 3 · 5 Anfängerfehler (`03-anfaengerfehler`)
+```
+Erster Grow? Diese 5 Fehler macht fast jeder 🙈
+
+Ich hab selbst einige davon gemacht. Nummer 1 ist mit Abstand der häufigste.
+
+Welchen Fehler hast du schon gemacht? 👇
+
+Speichern 📌 und an jemanden schicken, der gerade anfängt.
+
+#growtips #homegrow #anfänger #growbox #indoorgrowing #growzelt #growen #pflanzenpflege
+```
+
+### 4 · LED-Watt (`04-led-watt`)
+```
+Wie viel Watt LED brauchst du für dein Zelt? 💡
+
+Wichtig: Es zählt die echte Leistung aus der Steckdose, nicht die Zahl auf der Packung.
+
+Für dein genaues Zelt mit PPFD und DLI: Licht-Rechner, Link in der Bio.
+
+#growlight #ledgrowlight #homegrow #growbox #indoorgrowing #growzelt #growtips #ppfd
+```
+
+### 5 · pH-Wert (`05-ph-wert`)
+```
+Deine Pflanze zeigt Mangel, obwohl du düngst? Dann check zuerst den pH-Wert 🧪
+
+Erde: 6,0–6,8
+Coco: 5,6–6,2
+Hydro: 5,5–6,0
+
+Speichern 📌 und beim nächsten Gießen dran denken.
+
+#phwert #growtips #homegrow #growbox #coco #indoorgrowing #dünger #pflanzenpflege
+```
+
+### 6 · Abluft (`06-abluft`)
+```
+Welcher Rohrlüfter passt zu deinem Zelt? 🌀
+
+Faustregel: Die Luft sollte etwa einmal pro Minute komplett ausgetauscht werden. Mit Aktivkohlefilter braucht es etwas mehr Leistung.
+
+Genau für dein Zelt ausrechnen: Abluft-Rechner, Link in der Bio.
+
+#abluft #growbox #growzelt #homegrow #indoorgrowing #aktivkohlefilter #growtips #growsetup
+```
+
+### 7 · Trichome / Erntezeitpunkt (`07-trichome`)
+```
+Aus meinem Zelt 🌸 Wann ist der richtige Zeitpunkt?
+
+Die Härchen färben sich oft schon früh orange. Viel verlässlicher sind die Trichome: mit einer 60x-Lupe auf den Blüten prüfen.
+
+Wie bestimmst du deinen Erntezeitpunkt? 👇
+
+#homegrow #trichome #growtips #indoorgrowing #growbox #plantphotography #growzelt
+```
+
+### 8 · Wiege-Methode (`08-giessen`)
+```
+Zu viel gießen ist Anfängerfehler Nummer 1 🚿
+
+Die einfachste Lösung: Topf anheben. Schwer = noch genug Wasser. Deutlich leichter = gießen.
+
+Wie viel Wasser dein Topf braucht, sagt dir der Gieß-Rechner. Link in der Bio.
+
+#gießen #growtips #homegrow #growbox #indoorgrowing #pflanzenpflege #growzelt #gardeningtips
+```
+
+### 9 · Was kostet eine Growbox? (`09-was-kostet-growbox`)
+```
+Was kostet eine Growbox wirklich? 💶
+
+Beispiel 80×80 cm mit 2 Pflanzen: einmalig ca. 480–980 €, danach pro Grow vor allem Strom.
+
+Dein eigenes Setup rechnest du im Setup-Planer aus: Zeltgröße eingeben, komplette Einkaufsliste bekommen. Link in der Bio.
+
+Was hat dein Setup gekostet? 👇
+
+#growbox #growsetup #homegrow #growzelt #indoorgrowing #growtips #anfänger #growen
+```
+
+### Reel · Werbevideo
+Datei: `druck/werbevideo-grow-rechner.mp4` (liegt im Projekt, Musik ist schon drin)
+```
+Kostenlose Grow-Rechner für deinen Homegrow 🌱 Dünger, VPD, Licht, Abluft und Mangel-Diagnose. Link in der Bio.
+
+#homegrow #growbox #growtips #indoorgrowing #growzelt
+```
+
+---
+
+## Wichtige Regeln, damit der Account nicht gesperrt wird
+- **Keine** Bilder oder Texte zu Konsum, Rauchen, Verkauf oder Samen
+- **Keine** Hashtags wie #weed, #kiffen, #cannabis, #420, #marihuana
+- Nicht mehr als ca. 30–40 Leuten pro Tag folgen oder schreiben (sonst sieht es nach Spam aus)
+- Kommentare unter anderen Grow-Beiträgen: **helfen**, nicht werben
+- Fotos aus dem Zelt: nur Pflanzen, nichts von der Wohnung oder dir
