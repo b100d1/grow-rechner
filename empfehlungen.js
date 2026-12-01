@@ -11,70 +11,76 @@
 //     z. B. stromkosten-rechner.html?vorschau
 // ============================================================
 
+// Partnerlink zu grow-shop24 (10 % Provision, Code "ref=growrechner").
+// Der Suchbegriff öffnet direkt die passende Produktsuche im Shop.
+function shop(suchbegriff) {
+  return "https://www.grow-shop24.de/?ref=growrechner#fcee/mobile/m=and&q=" + encodeURIComponent(suchbegriff).replace(/%20/g, "+");
+}
+
 const EMPFEHLUNGEN = {
   vpd: [
-    { titel: "Digitales Thermo-Hygrometer", grund: "Misst Temperatur und Luftfeuchte im Zelt, die Grundlage für jeden VPD-Wert.", link: "" },
-    { titel: "Infrarot-Thermometer",        grund: "Misst die echte Blatttemperatur, damit dein VPD noch genauer wird.", link: "" },
-    { titel: "Luftbefeuchter",              grund: "Hilft, wenn dein VPD zu hoch ist (Luft zu trocken).", link: "" },
-    { titel: "Luftentfeuchter",             grund: "Hilft, wenn dein VPD zu niedrig ist (Luft zu feucht), und beugt Schimmel vor.", link: "" }
+    { titel: "Digitales Thermo-Hygrometer", grund: "Misst Temperatur und Luftfeuchte im Zelt, die Grundlage für jeden VPD-Wert.", link: shop("hygrometer") },
+    { titel: "Infrarot-Thermometer",        grund: "Misst die echte Blatttemperatur, damit dein VPD noch genauer wird.", link: shop("infrarot thermometer") },
+    { titel: "Luftbefeuchter",              grund: "Hilft, wenn dein VPD zu hoch ist (Luft zu trocken).", link: shop("luftbefeuchter") },
+    { titel: "Luftentfeuchter",             grund: "Hilft, wenn dein VPD zu niedrig ist (Luft zu feucht), und beugt Schimmel vor.", link: shop("luftentfeuchter") }
   ],
   strom: [
-    { titel: "Steckdosen-Strommessgerät",   grund: "Zeigt den echten Verbrauch deiner Geräte in Watt, damit die Rechnung exakt wird.", link: "" },
-    { titel: "Dimmbare LED-Growlampe",      grund: "Spart gegenüber NDL deutlich Strom und lässt sich an die Phase anpassen.", link: "" },
-    { titel: "EC-Rohrlüfter mit Regler",    grund: "Läuft nur so stark wie nötig und verbraucht weniger als ein Lüfter ohne Regelung.", link: "" },
-    { titel: "Digitale Zeitschaltuhr",      grund: "Schaltet Lampe und Umluft zuverlässig nach deinem Lichtplan.", link: "" }
+    { titel: "Steckdosen-Strommessgerät",   grund: "Zeigt den echten Verbrauch deiner Geräte in Watt, damit die Rechnung exakt wird.", link: shop("strommessgerät") },
+    { titel: "Dimmbare LED-Growlampe",      grund: "Spart gegenüber NDL deutlich Strom und lässt sich an die Phase anpassen.", link: shop("led") },
+    { titel: "EC-Rohrlüfter mit Regler",    grund: "Läuft nur so stark wie nötig und verbraucht weniger als ein Lüfter ohne Regelung.", link: shop("ec rohrlüfter") },
+    { titel: "Digitale Zeitschaltuhr",      grund: "Schaltet Lampe und Umluft zuverlässig nach deinem Lichtplan.", link: shop("zeitschaltuhr") }
   ],
   duenger: [
-    { titel: "pH-Messgerät (digital)",      grund: "Unverzichtbar: Der pH-Wert entscheidet, ob die Pflanze den Dünger aufnehmen kann.", link: "" },
-    { titel: "pH-Minus / pH-Plus",          grund: "Zum Einstellen des pH-Werts nach dem Mischen.", link: "" },
-    { titel: "Dosierspritzen-Set",          grund: "Für genaue Mengen unter 5 ml, eine Spritze pro Dünger.", link: "" },
-    { titel: "EC-Messgerät",                grund: "Zeigt, wie stark deine Nährlösung wirklich ist.", link: "" }
+    { titel: "pH-Messgerät (digital)",      grund: "Unverzichtbar: Der pH-Wert entscheidet, ob die Pflanze den Dünger aufnehmen kann.", link: shop("ph messgerät") },
+    { titel: "pH-Minus / pH-Plus",          grund: "Zum Einstellen des pH-Werts nach dem Mischen.", link: shop("ph minus") },
+    { titel: "Dosierspritzen-Set",          grund: "Für genaue Mengen unter 5 ml, eine Spritze pro Dünger.", link: shop("spritze") },
+    { titel: "EC-Messgerät",                grund: "Zeigt, wie stark deine Nährlösung wirklich ist.", link: shop("ec messgerät") }
   ],
   licht: [
-    { titel: "Dimmbare LED-Growlampe",      grund: "Effiziente Vollspektrum-LED mit Dimmer, passend für die Größe deines Zelts.", link: "" },
-    { titel: "Growzelt mit Reflexion",      grund: "Reflektierende Innenwände bringen mehr Licht zu den Pflanzen.", link: "" },
-    { titel: "Lampenaufhängung (Rollen)",   grund: "Damit stellst du die Höhe der Lampe stufenlos ein.", link: "" },
-    { titel: "Digitale Zeitschaltuhr",      grund: "Sorgt für exakte Lichtzeiten, z. B. 18/6 oder 12/12.", link: "" }
+    { titel: "Dimmbare LED-Growlampe",      grund: "Effiziente Vollspektrum-LED mit Dimmer, passend für die Größe deines Zelts.", link: shop("led") },
+    { titel: "Growzelt mit Reflexion",      grund: "Reflektierende Innenwände bringen mehr Licht zu den Pflanzen.", link: shop("growbox") },
+    { titel: "Lampenaufhängung (Rollen)",   grund: "Damit stellst du die Höhe der Lampe stufenlos ein.", link: shop("aufhängung") },
+    { titel: "Digitale Zeitschaltuhr",      grund: "Sorgt für exakte Lichtzeiten, z. B. 18/6 oder 12/12.", link: shop("zeitschaltuhr") }
   ],
   zelt: [
-    { titel: "Growzelt (passende Größe)",   grund: "Lichtdicht, mit reflektierenden Wänden und fertigen Öffnungen für Abluft und Kabel.", link: "" },
-    { titel: "EC-Rohrlüfter mit Regler",    grund: "Leise, sparsam und stufenlos regelbar, im passenden Rohrdurchmesser.", link: "" },
-    { titel: "Aktivkohlefilter",            grund: "Hält Gerüche im Zelt. Muss zur Leistung und zum Anschluss des Lüfters passen.", link: "" },
-    { titel: "Clip-Ventilator",             grund: "Sorgt für Umluft im Zelt und stärkt die Stängel.", link: "" }
+    { titel: "Growzelt (passende Größe)",   grund: "Lichtdicht, mit reflektierenden Wänden und fertigen Öffnungen für Abluft und Kabel.", link: shop("growbox") },
+    { titel: "EC-Rohrlüfter mit Regler",    grund: "Leise, sparsam und stufenlos regelbar, im passenden Rohrdurchmesser.", link: shop("ec rohrlüfter") },
+    { titel: "Aktivkohlefilter",            grund: "Hält Gerüche im Zelt. Muss zur Leistung und zum Anschluss des Lüfters passen.", link: shop("aktivkohlefilter") },
+    { titel: "Clip-Ventilator",             grund: "Sorgt für Umluft im Zelt und stärkt die Stängel.", link: shop("clip ventilator") }
   ],
   giessen: [
-    { titel: "Hängewaage / Kofferwaage",    grund: "Für die Wiege-Methode: zeigt genau, wann der Topf wieder Wasser braucht.", link: "" },
-    { titel: "Bodenfeuchtemesser",          grund: "Misst die Feuchte tiefer im Topf, wo du nicht hinfühlen kannst.", link: "" },
-    { titel: "Gießkanne mit Literskala",    grund: "Damit gibst du genau die berechnete Menge.", link: "" },
-    { titel: "Untersetzer mit Rand",        grund: "Fängt das Ablaufwasser auf, damit die Töpfe nicht im Wasser stehen.", link: "" }
+    { titel: "Hängewaage / Kofferwaage",    grund: "Für die Wiege-Methode: zeigt genau, wann der Topf wieder Wasser braucht.", link: shop("waage") },
+    { titel: "Bodenfeuchtemesser",          grund: "Misst die Feuchte tiefer im Topf, wo du nicht hinfühlen kannst.", link: shop("feuchtigkeitsmesser") },
+    { titel: "Gießkanne mit Literskala",    grund: "Damit gibst du genau die berechnete Menge.", link: shop("gießkanne") },
+    { titel: "Untersetzer mit Rand",        grund: "Fängt das Ablaufwasser auf, damit die Töpfe nicht im Wasser stehen.", link: shop("untersetzer") }
   ],
   ec: [
-    { titel: "EC-Messgerät",                grund: "Zeigt den EC deines Wassers und der fertigen Nährlösung.", link: "" },
-    { titel: "Osmoseanlage",                grund: "Erzeugt weiches Wasser mit EC nahe 0 zum Mischen.", link: "" },
-    { titel: "CalMag",                      grund: "Ergänzt Kalzium und Magnesium bei Osmose- oder sehr weichem Wasser.", link: "" },
-    { titel: "Kalibrierlösung",             grund: "Damit dein EC-Messgerät genau bleibt.", link: "" }
+    { titel: "EC-Messgerät",                grund: "Zeigt den EC deines Wassers und der fertigen Nährlösung.", link: shop("ec messgerät") },
+    { titel: "Osmoseanlage",                grund: "Erzeugt weiches Wasser mit EC nahe 0 zum Mischen.", link: shop("osmose") },
+    { titel: "CalMag",                      grund: "Ergänzt Kalzium und Magnesium bei Osmose- oder sehr weichem Wasser.", link: shop("calmag") },
+    { titel: "Kalibrierlösung",             grund: "Damit dein EC-Messgerät genau bleibt.", link: shop("kalibrierlösung") }
   ],
   kosten: [
-    { titel: "Steckdosen-Strommessgerät",   grund: "Zeigt den echten Stromverbrauch deiner Geräte, die Basis für die Kostenrechnung.", link: "" },
-    { titel: "Effiziente LED-Growlampe",    grund: "Spart beim größten laufenden Kostenpunkt, dem Strom.", link: "" }
+    { titel: "Steckdosen-Strommessgerät",   grund: "Zeigt den echten Stromverbrauch deiner Geräte, die Basis für die Kostenrechnung.", link: shop("strommessgerät") },
+    { titel: "Effiziente LED-Growlampe",    grund: "Spart beim größten laufenden Kostenpunkt, dem Strom.", link: shop("led") }
   ],
   trocknung: [
-    { titel: "Trocknungsnetz",              grund: "Platzsparendes Trocknen mit guter Luftzirkulation.", link: "" },
-    { titel: "Mini-Hygrometer für Gläser",  grund: "Überwacht die Luftfeuchte beim Fermentieren.", link: "" },
-    { titel: "Einmachgläser (Bügelglas)",   grund: "Zum luftdichten Lagern und Fermentieren.", link: "" },
-    { titel: "Feuchtigkeitsregulierer 62 %", grund: "Hält die Luftfeuchte im Glas konstant.", link: "" }
+    { titel: "Trocknungsnetz",              grund: "Platzsparendes Trocknen mit guter Luftzirkulation.", link: shop("trockennetz") },
+    { titel: "Mini-Hygrometer für Gläser",  grund: "Überwacht die Luftfeuchte beim Fermentieren.", link: shop("mini hygrometer") },
+    { titel: "Einmachgläser (Bügelglas)",   grund: "Zum luftdichten Lagern und Fermentieren.", link: shop("einmachglas") },
+    { titel: "Feuchtigkeitsregulierer 62 %", grund: "Hält die Luftfeuchte im Glas konstant.", link: shop("boveda") }
   ],
   diagnose: [
-    { titel: "pH-Messgerät (digital)",      grund: "Der wichtigste Check bei fast allen Mangel-Symptomen.", link: "" },
-    { titel: "EC-Messgerät",                grund: "Zeigt, ob du zu viel oder zu wenig düngst.", link: "" },
-    { titel: "Lupe / Taschenmikroskop",     grund: "Damit erkennst du Spinnmilben, Eier und Trichome.", link: "" },
-    { titel: "Gelbtafeln",                  grund: "Fangen Trauermücken und zeigen früh, ob du ein Problem hast.", link: "" }
+    { titel: "pH-Messgerät (digital)",      grund: "Der wichtigste Check bei fast allen Mangel-Symptomen.", link: shop("ph messgerät") },
+    { titel: "EC-Messgerät",                grund: "Zeigt, ob du zu viel oder zu wenig düngst.", link: shop("ec messgerät") },
+    { titel: "Lupe / Taschenmikroskop",     grund: "Damit erkennst du Spinnmilben, Eier und Trichome.", link: shop("lupe") },
+    { titel: "Gelbtafeln",                  grund: "Fangen Trauermücken und zeigen früh, ob du ein Problem hast.", link: shop("gelbtafel") }
   ],
   ernte: [
-    { titel: "Taschenmikroskop (60–100x)",  grund: "Damit erkennst du, ob die Trichome klar, milchig oder bernsteinfarben sind.", link: "" },
-    { titel: "Trocknungsnetz",              grund: "Platzsparendes Trocknen der Ernte mit guter Luftzirkulation.", link: "" },
-    { titel: "Mini-Hygrometer für Gläser",  grund: "Überwacht die Luftfeuchte beim Fermentieren in Einmachgläsern.", link: "" },
-    { titel: "Einmachgläser (Bügelglas)",   grund: "Zum luftdichten Lagern und Fermentieren nach dem Trocknen.", link: "" }
+    { titel: "Taschenmikroskop (60–100x)",  grund: "Damit erkennst du, ob die Trichome klar, milchig oder bernsteinfarben sind.", link: shop("mikroskop") },
+    { titel: "Trocknungsnetz",              grund: "Platzsparendes Trocknen der Ernte mit guter Luftzirkulation.", link: shop("trockennetz") },
+    { titel: "Mini-Hygrometer für Gläser",  grund: "Überwacht die Luftfeuchte beim Fermentieren in Einmachgläsern.", link: shop("mini hygrometer") },
+    { titel: "Einmachgläser (Bügelglas)",   grund: "Zum luftdichten Lagern und Fermentieren nach dem Trocknen.", link: shop("einmachglas") }
   ]
 };
 
