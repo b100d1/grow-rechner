@@ -13,8 +13,8 @@
   const KATEGORIEN = {
     klima:   { de: "🌡️ Klima",            en: "🌡️ Climate",          links: ["vpd-rechner", "zelt-rechner", "trocknungs-rechner", "vpd-calculator", "grow-tent-calculator", "drying-calculator"] },
     licht:   { de: "💡 Licht & Strom",     en: "💡 Light & power",     links: ["licht-rechner", "stromkosten-rechner", "kosten-rechner", "light-calculator", "electricity-cost-calculator", "grow-cost-calculator"] },
-    duengen: { de: "🧪 Düngen & Gießen",   en: "🧪 Feeding & watering", links: ["duenger-rechner", "giess-rechner", "ec-rechner", "diagnose", "nutrient-calculator", "watering-calculator", "ec-calculator"] },
-    ernte:   { de: "📅 Planung & Ernte",   en: "📅 Planning & harvest", links: ["erntezeit-rechner", "trocknungs-rechner", "kosten-rechner", "mein-grow", "harvest-calculator", "drying-calculator", "grow-cost-calculator"] }
+    duengen: { de: "🧪 Düngen & Gießen",   en: "🧪 Feeding & watering", links: ["duenger-rechner", "giess-rechner", "ec-rechner", "diagnose", "diagnosis", "nutrient-calculator", "watering-calculator", "ec-calculator"] },
+    ernte:   { de: "📅 Planung & Ernte",   en: "📅 Planning & harvest", links: ["erntezeit-rechner", "trocknungs-rechner", "kosten-rechner", "mein-grow", "my-grow", "harvest-calculator", "drying-calculator", "grow-cost-calculator"] }
   };
 
   const kacheln = [...raster.querySelectorAll("a.kachel")];

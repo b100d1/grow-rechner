@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<!--
+  GROW CALCULATOR – My Grow (English version of mein-grow.html)
+  Reads the values the visitor saved in the calculators with "Remember my values"
+  (localStorage) and works them out for today. The diary is stored locally only
+  and is shared with the German page. Nothing is sent to a server.
+  Values saved on English pages may be in US units (gal, °F) – see "units" below.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Grow – Overview &amp; Grow Diary | Grow Calculator</title>
+  <meta name="description" content="Your grow at a glance: current day and stage, today's nutrient dose, watering amount, climate, upcoming dates and a simple grow diary – stored only on your device.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://b100d1.github.io/grow-rechner/en/my-grow.html">
+  <link rel="alternate" hreflang="en" href="https://b100d1.github.io/grow-rechner/en/my-grow.html">
+  <link rel="alternate" hreflang="de" href="https://b100d1.github.io/grow-rechner/mein-grow.html">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#2f9a4f">
+</head>
+
+<body>
+  <div class="sprache"><a href="../mein-grow.html" hreflang="de">🇩🇪 Deutsch</a></div>
+  <header>
+    <a class="logo" href="./">🌱 Grow Calculator</a>
+    <h1>My Grow</h1>
+    <p>Your grow at a glance: day, stage, today's feeding, watering amount and upcoming dates.</p>
+  </header>
+
+  <main>
+    <section class="card ergebnis" id="statusKarte">
+      <div>Your grow</div>
+      <div class="gross-wert" id="tag">–</div>
+      <div class="ideal" id="phaseText" style="margin-top:0"></div>
+      <div class="balken" style="height:14px;margin:1.2rem 0 .4rem"><div id="fortschritt" style="width:0"></div></div>
+      <div class="ideal" id="ernteText" style="margin-top:0"></div>
+    </section>
+
+    <section class="card" id="einrichten" hidden>
+      <h2>How to set up “My Grow”</h2>
+      <ol>
+        <li>Open the <a href="harvest-calculator.html"><strong>harvest calculator</strong></a>, enter your germination date and strain type and tick <strong>“Remember my values on this device”</strong>.</li>
+        <li>Optional: do the same in the <a href="nutrient-calculator.html">nutrient calculator</a> (your brand and amount of water), the <a href="watering-calculator.html">watering calculator</a> (your pots) and the <a href="vpd-calculator.html">VPD calculator</a>.</li>
+        <li>Come back here: from then on you'll see your current status and today's nutrient dose automatically every day.</li>
+      </ol>
+      <p class="ideal">💡 Tip: add Grow Calculator to your home screen as an app and open this page directly.</p>
+    </section>
+
+    <section class="card" id="termineKarte" hidden>
+      <h2>📅 Upcoming dates</h2>
+      <div id="termine"></div>
+      <p style="margin-bottom:0"><a href="harvest-calculator.html">View schedule and add it to your calendar →</a></p>
+    </section>
+
+    <section class="card">
+      <h2 id="duengerTitel">🧪 Today's feeding</h2>
+      <div id="duengerInhalt"></div>
+    </section>
+
+    <section class="card">
+      <h2>🚿 Watering &amp; 💧 Climate</h2>
+      <div class="kennzahlen" style="margin-top:0">
+        <div class="kennzahl"><b id="giessMenge">–</b><small id="giessInfo">per pot per watering</small></div>
+        <div class="kennzahl"><b id="vpdWert">–</b><small id="vpdInfo">VPD (last saved)</small></div>
+      </div>
+      <p class="ideal" id="giessKlimaHinweis"></p>
+    </section>
+
+    <section class="card" id="tagebuch">
+      <h2>📓 Grow diary</h2>
+      <div class="eingaben">
+        <div><label for="tbDatum">Date</label><input id="tbDatum" type="date"></div>
+        <div><label for="tbWasser">Watered <small class="u-vol">(liters, optional)</small></label><input id="tbWasser" type="number" step="0.1" inputmode="decimal"></div>
+        <div><label for="tbEc">EC <small>(optional)</small></label><input id="tbEc" type="number" step="0.1" inputmode="decimal"></div>
+        <div><label for="tbPh">pH <small>(optional)</small></label><input id="tbPh" type="number" step="0.1" inputmode="decimal"></div>
+      </div>
+      <div style="margin-top:1rem">
+        <label for="tbText">Note</label>
+        <textarea id="tbText" rows="3" placeholder="e.g. flipped to 12/12, first pistils, tied down plant 2 …"></textarea>
+      </div>
+      <p style="margin-bottom:0"><button type="button" class="teilen-knopf" id="tbSpeichern">+ Save entry</button> <span class="teilen-info" id="tbInfo"></span></p>
+      <div id="tbListe" style="margin-top:1.2rem"></div>
+      <div class="merken-leiste" style="justify-content:flex-start">
+        <button type="button" class="zuruecksetzen" id="tbExport">⬇️ Export as file</button>
+        <button type="button" class="zuruecksetzen" id="tbLoeschen">🗑️ Delete all entries</button>
+      </div>
+      <p class="ideal" style="font-size:.85rem">🔒 Your entries are stored <strong>only on this device</strong> in your browser and are never sent anywhere. If you clear your browser data they're gone, so export them now and then as a backup.</p>
+    </section>
+  </main>
+
+  <footer>
+    <a href="./">← All calculators</a><br><br>
+    For adults only. Only grow where home cultivation is legal where you live. All information without guarantee.
+    <br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a>
+  </footer>
+
+  <script src="../duenger-vorlagen.js"></script>
+  <script>
+    const GAL = 3.785;
+    const num = (v, d = 1) => v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+    const safe = t => String(t).replace(/[&<>"']/g, z => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[z]));
+    const DAY = 86400000;
+    const today = (() => { const h = new Date(); return new Date(h.getFullYear(), h.getMonth(), h.getDate()); })();
+    const plusDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+    const shortDate = d => d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+    const asText = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const BASE = location.pathname.replace(/(en\/)?[^/]*$/, "");
+
+    // Saved values of a calculator (only if "Remember my values" is on). English page first, then German.
+    function saved(en, de) {
+      for (const file of [en && "en/" + en, de].filter(Boolean)) {
+        try {
+          const path = BASE + file;
+          if (localStorage.getItem("grow-rechner:" + path + ":an") !== "1") continue;
+          const raw = localStorage.getItem("grow-rechner:" + path);
+          if (raw) return { q: new URLSearchParams(raw), english: file.startsWith("en/") };
+        } catch (e) { return null; }
+      }
+      return null;
+    }
+    // Values from German pages are always metric; English pages store their own "units" choice
+    const isImperial = s => s && s.english && s.q.get("units") === "imperial";
+
+    // ---------- 1. Status & dates ----------
+    const plan = growPlanLesen();
+    const harvestS = saved("harvest-calculator.html", "erntezeit-rechner.html");
+    const isAuto = harvestS && harvestS.q.get("typ") === "auto";
+
+    if (!plan) {
+      document.getElementById("tag").textContent = "No grow yet";
+      document.getElementById("phaseText").textContent = "Save your schedule in the harvest calculator and your status will appear here.";
+      document.getElementById("einrichten").hidden = false;
+    } else {
+      const inFlower = plan.tage >= plan.veg;
+      const week = Math.floor((inFlower ? plan.tage - plan.veg : plan.tage) / 7) + 1;
+      const rest = plan.ernte - plan.tage;
+      if (plan.tage < 0) {
+        document.getElementById("tag").textContent = `Starts in ${-plan.tage} days`;
+        document.getElementById("phaseText").textContent = `Germination planned for ${shortDate(plusDays(today, -plan.tage))}`;
+      } else {
+        document.getElementById("tag").textContent = `Day ${plan.tage}`;
+        document.getElementById("phaseText").textContent = `${inFlower ? "🌸 Flower" : "🌿 Veg"} · week ${week} · ${isAuto ? "autoflower" : "photoperiod"}`;
+      }
+      document.getElementById("fortschritt").style.width = Math.min(100, Math.max(0, plan.tage / plan.ernte * 100)) + "%";
+      document.getElementById("ernteText").textContent = rest > 0
+        ? `✂️ Estimated harvest on ${shortDate(plusDays(today, rest))} – about ${rest} days to go`
+        : rest === 0 ? "✂️ According to your plan, today is harvest day! Check the trichomes." : `✂️ The planned harvest was ${-rest} days ago – check the trichomes.`;
+
+      const dates = isAuto
+        ? [[28, "🌸 Flowering starts automatically"], [plan.ernte - 14, "💧 Flush (optional)"], [plan.ernte, "✂️ Estimated harvest"]]
+        : [[plan.veg, "🔄 Flip to 12/12"], [plan.veg + 10, "🌸 First flowers visible"], [plan.ernte - 14, "💧 Flush (optional)"], [plan.ernte, "✂️ Estimated harvest"]];
+      const upcoming = dates.filter(([d]) => d >= plan.tage).slice(0, 3);
+      if (upcoming.length) {
+        document.getElementById("termineKarte").hidden = false;
+        document.getElementById("termine").innerHTML = upcoming.map(([d, title]) => `
+          <div class="balken-kopf" style="padding:.55rem 0;border-bottom:1px solid var(--border)">
+            <span>${title}</span><span class="ideal" style="margin:0">${shortDate(plusDays(today, d - plan.tage))} · ${d === plan.tage ? "today" : "in " + (d - plan.tage) + " days"}</span>
+          </div>`).join("");
+      }
+    }
+
+    // ---------- 2. Today's feeding ----------
+    (function () {
+      const s = saved("nutrient-calculator.html", "duenger-rechner.html"), el = document.getElementById("duengerInhalt");
+      if (!s) {
+        el.innerHTML = '<p class="ideal" style="margin-top:0">Pick your brand and amount of water in the <a href="nutrient-calculator.html">nutrient calculator</a> and tick “Remember my values”. Then today\'s dose shows up here every day.</p>';
+        return;
+      }
+      const q = s.q, imp = isImperial(s), unit = imp ? "gal" : "L";
+      const key = q.get("vorlage"), amount = parseFloat(q.get("liter")) || (imp ? 2 : 10);
+      if (key && VORLAGEN[key]) {
+        const p = growPlanWoche(key, plan);
+        const week = p ? p.index : parseInt(q.get("woche")) || VORLAGEN[key].start;
+        const r = vorlageBerechnen(key, { liter: imp ? amount * GAL : amount, woche: week, wasser: q.get("wasser") || "hart", optional: q.get("optional") === "1", lang: "en" });
+        document.getElementById("duengerTitel").textContent = `🧪 Today's feeding: ${VORLAGEN[key].titel.en}`;
+        const link = `nutrient-calculator.html?vorlage=${key}&woche=${week}&liter=${amount}&units=${imp ? "imperial" : "metric"}&wasser=${q.get("wasser") || "hart"}&optional=${q.get("optional") || "0"}`;
+        el.innerHTML = `<p class="ideal" style="margin-top:0">${safe(r.titelWoche)} · ${amount} ${unit}${p ? " · automatically from your schedule" : ""}</p>` +
+          r.html + `<p class="tipp" style="margin-left:0">${r.hinweis.replace(/<br>➕[^<]*/, "")}</p><p style="margin-bottom:0"><a href="${link}">Open in the nutrient calculator →</a></p>`;
+      } else {
+        // Own nutrients: dose is per liter or per gallon, matching the saved amount
+        const strength = parseFloat(q.get("staerke")) || 0;
+        const list = (q.get("duenger") || "").split("|").filter(Boolean).map(t => { const [n, ml] = t.split("~"); return { n, ml: parseFloat(ml) || 0 }; });
+        el.innerHTML = `<p class="ideal" style="margin-top:0">Your own nutrients · ${amount} ${unit} · ${strength} % strength (last saved)</p>` +
+          list.map(d => `<div class="balken-kopf" style="padding:.55rem 0;border-bottom:1px solid var(--border)"><span>${safe(d.n)}</span><span><b style="font-size:1.3rem">${num(d.ml * amount * strength / 100)}</b> ml</span></div>`).join("") +
+          '<p style="margin-bottom:0"><a href="nutrient-calculator.html">Adjust in the nutrient calculator →</a></p>';
+      }
+    })();
+
+    // ---------- 3. Watering & climate ----------
+    (function () {
+      const notes = [];
+      const g = saved("watering-calculator.html", "giess-rechner.html");
+      if (g) {
+        const imp = isImperial(g), potIn = parseFloat(g.q.get("topf")) || (imp ? 3 : 11), pot = imp ? potIn * GAL : potIn;
+        const medium = g.q.get("medium") || "erde";
+        const stage = plan && plan.tage >= 0 ? (plan.tage < 14 ? "frisch" : plan.tage >= plan.veg ? "bluete" : "wachstum") : (g.q.get("stadium") || "wachstum");
+        const SHARE = { frisch: [0.05, 0.10], wachstum: [0.15, 0.25], bluete: [0.20, 0.30] };
+        let [a, b] = SHARE[stage].map(x => x * pot);
+        if (stage === "frisch") { a = Math.min(a, 0.2); b = Math.min(b, 0.5); }
+        if (imp) { a /= GAL; b /= GAL; }
+        const st = b < 1 ? 2 : 1;
+        document.getElementById("giessMenge").textContent = `${num(a, st)}–${num(b, st)} ${imp ? "gal" : "L"}`;
+        document.getElementById("giessInfo").textContent = `per ${num(potIn, 0)}-${imp ? "gallon" : "liter"} pot (${medium === "coco" ? "coco" : "soil"}) per watering`;
+      } else notes.push('Watering: save your pots in the <a href="watering-calculator.html">watering calculator</a>.');
+
+      const v = saved("vpd-calculator.html", "vpd-rechner.html");
+      if (v) {
+        const svp = t => 0.6108 * Math.exp((17.27 * t) / (t + 237.3));
+        const imp = isImperial(v);
+        let t = parseFloat(v.q.get("temp")), off = parseFloat(v.q.get("offset")) || 0;
+        const rh = parseFloat(v.q.get("rh"));
+        if (!isNaN(t) && !isNaN(rh)) {
+          const shown = imp ? `${num(t)} °F` : `${num(t)} °C`;
+          if (imp) { t = (t - 32) * 5 / 9; off = off * 5 / 9; }
+          const vpd = svp(t - off) - svp(t) * rh / 100;
+          const target = plan && plan.tage >= plan.veg ? [1.2, 1.6] : plan && plan.tage < 14 ? [0.4, 0.8] : [0.8, 1.2];
+          const verdict = vpd < target[0] ? "too humid" : vpd > target[1] ? "too dry" : "ideal ✓";
+          document.getElementById("vpdWert").textContent = `${num(vpd, 2)} kPa`;
+          document.getElementById("vpdInfo").textContent = `at ${shown} / ${num(rh, 0)} % · ${verdict} (target ${num(target[0])}–${num(target[1])})`;
+        }
+      } else notes.push('Climate: save your values in the <a href="vpd-calculator.html">VPD calculator</a>.');
+      document.getElementById("giessKlimaHinweis").innerHTML = notes.join(" · ");
+    })();
+
+    // ---------- 4. Diary (shared with the German page) ----------
+    const TB_KEY = "grow-rechner:tagebuch";
+    const nutrientS = saved("nutrient-calculator.html", null), wateringS = saved("watering-calculator.html", null);
+    const diaryUnit = isImperial(nutrientS) || isImperial(wateringS) || (!nutrientS && !wateringS && navigator.language === "en-US") ? "gal" : "l";
+    document.querySelector(".u-vol").textContent = diaryUnit === "gal" ? "(gallons, optional)" : "(liters, optional)";
+    const load = () => { try { return JSON.parse(localStorage.getItem(TB_KEY) || "[]"); } catch (e) { return []; } };
+    const store = list => { try { localStorage.setItem(TB_KEY, JSON.stringify(list)); return true; } catch (e) { return false; } };
+    const val = id => document.getElementById(id).value.trim();
+
+    function draw() {
+      const list = load().sort((a, b) => b.datum.localeCompare(a.datum) || b.id - a.id);
+      document.getElementById("tbListe").innerHTML = list.length ? list.map(e => {
+        const [y, m, d] = e.datum.split("-").map(Number);
+        const vals = [e.wasser !== "" ? `🚿 ${num(parseFloat(e.wasser))} ${e.einheit === "gal" ? "gal" : "L"}` : "", e.ec !== "" ? `EC ${num(parseFloat(e.ec))}` : "", e.ph !== "" ? `pH ${num(parseFloat(e.ph))}` : ""].filter(Boolean).join(" · ");
+        return `<div class="schritt" style="border-left-color:var(--accent)">
+          <div class="schritt-kopf"><b>${shortDate(new Date(y, m - 1, d))}${e.tag !== null && e.tag !== undefined ? ` · day ${e.tag}` : ""}</b>
+            <button type="button" class="zuruecksetzen" data-loeschen="${e.id}" aria-label="Delete entry">✕</button></div>
+          ${vals ? `<div class="schritt-info">${vals}</div>` : ""}
+          ${e.text ? `<div style="white-space:pre-wrap">${safe(e.text)}</div>` : ""}
+        </div>`;
+      }).join("") : '<p class="ideal">No entries yet. Note down when you watered, fed or flipped, for example.</p>';
+    }
+
+    document.getElementById("tbDatum").value = asText(today);
+    document.getElementById("tbSpeichern").addEventListener("click", () => {
+      const date = val("tbDatum") || asText(today);
+      const e = { id: Date.now(), datum: date, wasser: val("tbWasser"), einheit: diaryUnit, ec: val("tbEc"), ph: val("tbPh"), text: val("tbText") };
+      if (!e.wasser && !e.ec && !e.ph && !e.text) { document.getElementById("tbInfo").textContent = "Please fill in at least one field."; return; }
+      if (plan) { const [y, m, d] = date.split("-").map(Number); e.tag = plan.tage - Math.round((today - new Date(y, m - 1, d)) / DAY); } else e.tag = null;
+      const list = load(); list.push(e);
+      if (!store(list)) { document.getElementById("tbInfo").textContent = "⚠️ Couldn't save (browser storage blocked?)."; return; }
+      for (const id of ["tbWasser", "tbEc", "tbPh", "tbText"]) document.getElementById(id).value = "";
+      document.getElementById("tbInfo").textContent = "✓ Saved";
+      setTimeout(() => document.getElementById("tbInfo").textContent = "", 2500);
+      draw();
+    });
+    document.getElementById("tbListe").addEventListener("click", e => {
+      const id = e.target.dataset.loeschen; if (!id) return;
+      if (!confirm("Delete this entry?")) return;
+      store(load().filter(x => String(x.id) !== id)); draw();
+    });
+    document.getElementById("tbLoeschen").addEventListener("click", () => {
+      if (!load().length || !confirm("Really delete all diary entries? This can't be undone.")) return;
+      try { localStorage.removeItem(TB_KEY); } catch (e) {}
+      draw();
+    });
+    document.getElementById("tbExport").addEventListener("click", () => {
+      const list = load().sort((a, b) => a.datum.localeCompare(b.datum) || a.id - b.id);
+      if (!list.length) return;
+      const f = t => `"${String(t ?? "").replace(/"/g, '""')}"`;
+      const csv = ["Date,Day,Watered,Unit,EC,pH,Note", ...list.map(e => [e.datum, e.tag ?? "", e.wasser, e.wasser !== "" ? (e.einheit === "gal" ? "gal" : "L") : "", e.ec, e.ph, e.text].map(f).join(","))].join("\r\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
+      a.download = `grow-diary-${asText(today)}.csv`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    });
+    draw();
+  </script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "240a3daad4684410aa400a1933fb9034"}'></script>
+  <script src="../ui.js"></script>
+</body>
+</html>

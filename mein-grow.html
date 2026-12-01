@@ -16,6 +16,8 @@
   <meta name="description" content="Dein Grow auf einen Blick: aktueller Tag und Phase, heutige Düngermenge, Gießmenge, Klima, nächste Termine und ein einfaches Grow-Tagebuch – gespeichert nur auf deinem Gerät.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://b100d1.github.io/grow-rechner/mein-grow.html">
+  <link rel="alternate" hreflang="de" href="https://b100d1.github.io/grow-rechner/mein-grow.html">
+  <link rel="alternate" hreflang="en" href="https://b100d1.github.io/grow-rechner/en/my-grow.html">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -25,7 +27,7 @@
 </head>
 
 <body>
-  <div class="sprache"></div>
+  <div class="sprache"><a href="en/my-grow.html" hreflang="en">🇬🇧 English</a></div>
   <header>
     <a class="logo" href="./">🌱 Grow-Rechner</a>
     <h1>Mein Grow</h1>
@@ -239,7 +241,7 @@
       const liste = tbLaden().sort((a, b) => b.datum.localeCompare(a.datum) || b.id - a.id);
       document.getElementById("tbListe").innerHTML = liste.length ? liste.map(e => {
         const [j, m, t] = e.datum.split("-").map(Number);
-        const werte = [e.wasser !== "" ? `🚿 ${zahlText(e.wasser, " l")}` : "", e.ec !== "" ? `EC ${zahlText(e.ec)}` : "", e.ph !== "" ? `pH ${zahlText(e.ph)}` : ""].filter(Boolean).join(" · ");
+        const werte = [e.wasser !== "" ? `🚿 ${zahlText(e.wasser, e.einheit === "gal" ? " gal" : " l")}` : "", e.ec !== "" ? `EC ${zahlText(e.ec)}` : "", e.ph !== "" ? `pH ${zahlText(e.ph)}` : ""].filter(Boolean).join(" · ");
         return `<div class="schritt" style="border-left-color:var(--accent)">
           <div class="schritt-kopf"><b>${datumKurz(new Date(j, m - 1, t))}${e.tag !== null && e.tag !== undefined ? ` · Tag ${e.tag}` : ""}</b>
             <button type="button" class="zuruecksetzen" data-loeschen="${e.id}" aria-label="Eintrag löschen">✕</button></div>
@@ -252,7 +254,7 @@
     document.getElementById("tbDatum").value = alsText(heute);
     document.getElementById("tbSpeichern").addEventListener("click", () => {
       const datum = lies("tbDatum") || alsText(heute);
-      const e = { id: Date.now(), datum, wasser: lies("tbWasser"), ec: lies("tbEc"), ph: lies("tbPh"), text: lies("tbText") };
+      const e = { id: Date.now(), datum, wasser: lies("tbWasser"), einheit: "l", ec: lies("tbEc"), ph: lies("tbPh"), text: lies("tbText") };
       if (!e.wasser && !e.ec && !e.ph && !e.text) { document.getElementById("tbInfo").textContent = "Bitte mindestens ein Feld ausfüllen."; return; }
       if (plan) { const [j, m, t] = datum.split("-").map(Number); e.tag = plan.tage - Math.round((heute - new Date(j, m - 1, t)) / TAG); } else e.tag = null;
       const liste = tbLaden(); liste.push(e);
@@ -277,7 +279,7 @@
       if (!liste.length) return;
       // CSV mit Semikolon (öffnet sich in deutschem Excel/LibreOffice direkt richtig)
       const feld = t => `"${String(t ?? "").replace(/"/g, '""')}"`;
-      const csv = ["Datum;Tag;Gegossen (l);EC;pH;Notiz", ...liste.map(e => [e.datum, e.tag ?? "", e.wasser, e.ec, e.ph, e.text].map(feld).join(";"))].join("\r\n");
+      const csv = ["Datum;Tag;Gegossen;Einheit;EC;pH;Notiz", ...liste.map(e => [e.datum, e.tag ?? "", e.wasser, e.wasser !== "" ? (e.einheit === "gal" ? "gal" : "l") : "", e.ec, e.ph, e.text].map(feld).join(";"))].join("\r\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
       a.download = `grow-tagebuch-${alsText(heute)}.csv`;

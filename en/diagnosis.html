@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<!-- GROW CALCULATOR – Deficiency Diagnosis (English version of diagnose.html) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cannabis Deficiency Diagnosis – Yellow Leaves, Brown Tips &amp; Spots | Grow Calculator</title>
+  <meta name="description" content="Free deficiency diagnosis tool: tick symptoms like yellow leaves, brown tips, spots or drooping and find the likely causes with solutions – from pH problems to pests.">
+  <link rel="canonical" href="https://b100d1.github.io/grow-rechner/en/diagnosis.html">
+  <link rel="alternate" hreflang="en" href="https://b100d1.github.io/grow-rechner/en/diagnosis.html">
+  <link rel="alternate" hreflang="de" href="https://b100d1.github.io/grow-rechner/diagnose.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Grow Calculator">
+  <meta property="og:title" content="Cannabis Deficiency Diagnosis – Yellow Leaves, Brown Tips &amp; Spots">
+  <meta property="og:description" content="Free deficiency diagnosis tool: tick symptoms like yellow leaves, brown tips, spots or drooping and find the likely causes with solutions – from pH problems to pests.">
+  <meta property="og:url" content="https://b100d1.github.io/grow-rechner/en/diagnosis.html">
+  <meta property="og:image" content="https://b100d1.github.io/grow-rechner/vorschau/en-diagnosis.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#2f9a4f">
+</head>
+
+<body>
+  <div class="sprache"><a href="../diagnose.html" hreflang="de">🇩🇪 Deutsch</a></div>
+  <header>
+    <a class="logo" href="./">🌱 Grow Calculator</a>
+    <h1>Deficiency Diagnosis</h1>
+    <p>Yellow leaves, brown tips, spots? Tick what you see and find the most likely causes with solutions.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>What do you see on your plant?</h2>
+      <p class="ideal" style="margin-top:0">Tick every symptom that fits. The more precise, the better the assessment.</p>
+      <div class="eingaben">
+        <div>
+          <label for="phase">Stage</label>
+          <select id="phase">
+            <option value="keimling">Seedling</option>
+            <option value="wachstum" selected>Veg</option>
+            <option value="bluete_frueh">Early flower</option>
+            <option value="bluete_spaet">Late flower</option>
+          </select>
+        </div>
+        <div>
+          <label for="medium">Medium</label>
+          <select id="medium"><option value="erde">Soil</option><option value="coco">Coco / hydro</option></select>
+        </div>
+      </div>
+      <h3 style="margin:1.1rem 0 .5rem;font-size:1rem">Leaf color</h3>
+      <div class="optionen symptome">
+        <label><input type="checkbox" id="s_gelb_unten"> Lower, older leaves turn yellow</label>
+        <label><input type="checkbox" id="s_gelb_neu"> New leaves at the top are yellow or very pale</label>
+        <label><input type="checkbox" id="s_gelb_adern"> Yellow between the leaf veins, veins stay green</label>
+        <label><input type="checkbox" id="s_dunkelgruen"> Leaves very dark green and glossy</label>
+        <label><input type="checkbox" id="s_gebleicht"> Top leaves right under the light are bleached</label>
+      </div>
+      <h3 style="margin:1.1rem 0 .5rem;font-size:1rem">Leaf damage & shape</h3>
+      <div class="optionen symptome">
+        <label><input type="checkbox" id="s_spitzen"> Brown, burnt leaf tips</label>
+        <label><input type="checkbox" id="s_raender"> Yellow-brown, burnt leaf edges</label>
+        <label><input type="checkbox" id="s_flecken"> Brown or rusty spots</label>
+        <label><input type="checkbox" id="s_krallen"> Leaf tips claw downward</label>
+        <label><input type="checkbox" id="s_taco"> Leaves curl upward (taco shape)</label>
+        <label><input type="checkbox" id="s_haengen"> Leaves droop</label>
+      </div>
+      <h3 style="margin:1.1rem 0 .5rem;font-size:1rem">Growth</h3>
+      <div class="optionen symptome">
+        <label><input type="checkbox" id="s_langsam"> Barely growing or growing very slowly</label>
+        <label><input type="checkbox" id="s_gestreckt"> Long, thin stems with big gaps</label>
+        <label><input type="checkbox" id="s_lila"> Red or purple stems or leaf stalks</label>
+      </div>
+      <h3 style="margin:1.1rem 0 .5rem;font-size:1rem">Pests & mold</h3>
+      <div class="optionen symptome">
+        <label><input type="checkbox" id="s_punkte"> Lots of tiny pale dots, maybe fine webbing</label>
+        <label><input type="checkbox" id="s_fliegen"> Small black flies above the soil</label>
+        <label><input type="checkbox" id="s_mehltau"> White, powdery coating on the leaves</label>
+        <label><input type="checkbox" id="s_grau"> Grey, brown or mushy spots inside the buds</label>
+      </div>
+      <h3 style="margin:1.1rem 0 .5rem;font-size:1rem">Pot & soil</h3>
+      <div class="optionen symptome">
+        <label><input type="checkbox" id="s_nass"> The soil is almost always wet</label>
+        <label><input type="checkbox" id="s_trocken"> The pot is very light, the soil bone dry</label>
+      </div>
+    </section>
+
+    <section class="card ergebnis" style="text-align:left">
+      <h2 style="text-align:center">Possible causes</h2>
+      <div id="ergebnis"></div>
+    </section>
+
+    <section class="card">
+      <h2>Measure first, then act</h2>
+      <p>Many symptoms look alike, and often there's no real nutrient deficiency behind them. The <strong>most common causes</strong> are a wrong <strong>pH</strong>, which locks out nutrients even when enough is present, and <strong>incorrect watering</strong>. So always check first:</p>
+      <ol>
+        <li><strong>pH</strong> of your water (and runoff, if possible)</li>
+        <li><strong>Watering:</strong> was the pot clearly lighter before you watered?</li>
+        <li><strong>Nutrient dose / EC:</strong> too much or too little for the current week?</li>
+        <li><strong>Climate and light:</strong> temperature, humidity, light distance</li>
+      </ol>
+      <p>Change <strong>only one thing at a time</strong> and watch for a few days. Damaged leaves usually don't recover; what matters is whether the <strong>new</strong> leaves grow back healthy.</p>
+      <p class="ideal">This diagnosis is a guide based on typical symptoms, not a reliable remote diagnosis. Several causes can occur at the same time.</p>
+    </section>
+
+    <section class="card faq">
+      <h2>Frequently asked questions</h2>
+      <details><summary>Why are the lower leaves turning yellow?</summary><p>Usually it's <strong>nitrogen deficiency</strong>: the plant pulls nitrogen from its old leaves. Often, though, a wrong <strong>pH</strong> or overwatering is behind it. In the last weeks of flower, yellowing lower leaves are normal.</p></details>
+      <details><summary>What do brown leaf tips mean?</summary><p>Brown, burnt tips are the typical sign of <strong>too much fertilizer</strong>. Lower the dose, measure EC and, if heavily overfed, flush once with pH-adjusted water.</p></details>
+      <details><summary>Why are my leaves curling up?</summary><p>Leaves curling upward (taco shape) usually point to <strong>heat or light stress</strong>. Lower the temperature at the leaves, raise the light or dim it.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why are the lower leaves turning yellow?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually it's nitrogen deficiency: the plant pulls nitrogen from its old leaves. Often, though, a wrong pH or overwatering is behind it. In the last weeks of flower, yellowing lower leaves are normal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do brown leaf tips mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Brown, burnt tips are the typical sign of too much fertilizer. Lower the dose, measure EC and, if heavily overfed, flush once with pH-adjusted water."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are my leaves curling up?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Leaves curling upward (taco shape) usually point to heat or light stress. Lower the temperature at the leaves, raise the light or dim it."
+      }
+    }
+  ]
+}
+    </script>
+
+    <section class="card passende">
+      <h2>Related calculators</h2>
+      <div class="kacheln" style="margin-top:0">
+        <a class="kachel" href="nutrient-calculator.html"><div class="symbol">🧪</div><h3>Nutrient Calculator</h3><p>The right nutrient dose and target pH for your brand.</p></a>
+        <a class="kachel" href="watering-calculator.html"><div class="symbol">🚿</div><h3>Watering Calculator</h3><p>Over- or underwatering? With the weight method.</p></a>
+        <a class="kachel" href="vpd-calculator.html"><div class="symbol">💧</div><h3>VPD Calculator</h3><p>Are your temperature and humidity right?</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="./">← All calculators</a><br><br>
+    For adults only. Only grow where home cultivation is legal where you live. All information without guarantee.
+    <br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a>
+  </footer>
+
+  <script>
+    const num = (v, d = 1) => v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+    const read = id => parseFloat(document.getElementById(id).value) || 0;
+
+    const SYM = {};
+    document.querySelectorAll(".symptome input").forEach(cb => SYM[cb.id] = cb.parentElement.textContent.trim());
+    const CAUSES = [
+      { name: "Wrong pH (nutrient lockout)", w: { s_gelb_adern: 2, s_flecken: 2, s_gelb_neu: 1, s_spitzen: 1, s_raender: 1, s_langsam: 1 },
+        info: "The most common reason for deficiency symptoms: with the wrong pH the plant can't take up nutrients even though enough is in the water. Several “deficiencies” at once are typical.",
+        todo: m => `Measure the pH of your water after adding nutrients. Guide value ${m === "coco" ? "coco/hydro: about 5.5–6.2" : "soil: about 6.0–7.0"}. Only once the pH is right is it worth adjusting your feeding.`,
+        links: [["nutrient-calculator", "Nutrient calculator (target pH per brand)"]] },
+      { name: "Nitrogen deficiency", w: { s_gelb_unten: 3, s_langsam: 1, s_lila: 1 },
+        info: "The plant pulls nitrogen from its old leaves: they turn evenly pale green to yellow from the bottom up.",
+        todo: () => "Check whether you're feeding at all, or enough: pre-fertilized soil often runs out after 2–4 weeks. In veg and early flower, feed base nutrients according to the schedule and check pH.",
+        links: [["nutrient-calculator", "Nutrient calculator"]] },
+      { name: "Too much nitrogen", w: { s_dunkelgruen: 3, s_krallen: 3 },
+        info: "Very dark, glossy leaves whose tips claw downward point to too much nitrogen, often from too much grow nutrient.",
+        todo: () => "Reduce the nutrient dose. In flower, don't keep giving the full amount of grow nutrient, switch to the bloom schedule.",
+        links: [["nutrient-calculator", "Nutrient calculator"]] },
+      { name: "Overfeeding (too many salts)", w: { s_spitzen: 3, s_raender: 1, s_krallen: 1 },
+        info: "Brown, dry tips that slowly spread into the leaf are the classic sign of too much fertilizer.",
+        todo: () => "Lower the nutrient dose by about 25–50 % and measure EC. If heavily overfed, flush once thoroughly with pH-adjusted water.",
+        links: [["nutrient-calculator", "Nutrient calculator"], ["ec-calculator", "EC mixing calculator"]] },
+      { name: "Magnesium deficiency", w: { s_gelb_adern: 3, s_flecken: 1 },
+        info: "Typical on middle and older leaves: yellow between the veins while the veins stay green. Common with RO or very soft water.",
+        todo: () => "Add Cal-Mag according to the label, especially with soft water, and check pH.",
+        links: [["ec-calculator", "EC mixing calculator (soft water & Cal-Mag)"]] },
+      { name: "Calcium deficiency", w: { s_flecken: 3, s_gelb_neu: 1 },
+        info: "Brown, often rusty spots, mainly on newer leaves. Often appears together with magnesium deficiency and with soft water or coco.",
+        todo: () => "Use Cal-Mag (especially with coco and RO water) and check pH.",
+        links: [["ec-calculator", "EC mixing calculator"]] },
+      { name: "Iron deficiency", w: { s_gelb_neu: 3, s_gelb_adern: 1 },
+        info: "The youngest leaves turn pale yellow, often with green veins. True iron deficiency is rare; usually the pH is too high.",
+        todo: () => "Check and correct pH first. In most cases that solves it.",
+        links: [] },
+      { name: "Potassium deficiency", w: { s_raender: 3, s_spitzen: 1, s_flecken: 1 },
+        info: "The edges of older leaves turn yellow, then brown and dry, as if burnt.",
+        todo: () => "Feed according to the schedule (potassium is mainly in bloom nutrients) and check pH.",
+        links: [["nutrient-calculator", "Nutrient calculator"]] },
+      { name: "Overwatering (waterlogging)", w: { s_nass: 3, s_haengen: 2, s_langsam: 1, s_fliegen: 1, s_gelb_unten: 1 }, gegen: ["s_trocken"],
+        info: "The leaves droop but feel firm and full. The roots get too little oxygen. Very common with small plants in big pots.",
+        todo: () => "Only water again once the pot is clearly lighter. With small plants, only water around the stem. Make sure water drains – the pot must not stand in water.",
+        links: [["watering-calculator", "Watering calculator with weight method"]] },
+      { name: "Underwatering", w: { s_trocken: 3, s_haengen: 2 }, gegen: ["s_nass"],
+        info: "The leaves hang limp and thin, the pot is very light.",
+        todo: () => "Water thoroughly until some runs out the bottom. Very dry soil absorbs water poorly, so water slowly in several passes.",
+        links: [["watering-calculator", "Watering calculator"]] },
+      { name: "Too much light (light stress)", w: { s_gebleicht: 3, s_taco: 2 },
+        info: "The top leaves right under the light bleach or turn yellowish-white while lower leaves stay green.",
+        todo: () => "Dim the light or raise it, and check with the light calculator whether the amount of light fits the stage.",
+        links: [["light-calculator", "Light calculator"]] },
+      { name: "Heat stress", w: { s_taco: 3, s_gebleicht: 1 },
+        info: "Leaf edges curl upward (taco shape) to reduce surface area. Often too warm right under the light.",
+        todo: () => "Lower the temperature at the leaves: more exhaust, raise the light, improve air circulation. Check humidity and VPD.",
+        links: [["grow-tent-calculator", "Tent & ventilation calculator"], ["vpd-calculator", "VPD calculator"]] },
+      { name: "Not enough light", w: { s_gestreckt: 3, s_langsam: 1 },
+        info: "The plant stretches toward the light with long, thin stems.",
+        todo: () => "Lower the light or turn up the dimmer, and check with the light calculator whether your light is enough for your tent.",
+        links: [["light-calculator", "Light calculator"]] },
+      { name: "Spider mites", w: { s_punkte: 3 },
+        info: "Lots of tiny pale feeding spots on the leaves, fine webbing with heavy infestation. The mites usually sit on the underside of the leaves.",
+        todo: () => "Check the leaf undersides with a magnifier. Act early, e.g. with predatory mites as beneficials. Very dry, warm air favors spider mites.",
+        links: [["vpd-calculator", "VPD calculator"]] },
+      { name: "Fungus gnats", w: { s_fliegen: 3, s_nass: 2 },
+        info: "Small black gnats above the soil. Their larvae live in constantly moist soil and can damage young roots.",
+        todo: () => "Let the soil surface dry between waterings and hang up yellow sticky traps. Beneficial nematodes, for example, help against the larvae.",
+        links: [["watering-calculator", "Watering calculator"]] },
+      { name: "Powdery mildew", w: { s_mehltau: 3 },
+        info: "A white, powdery coating on the leaves that can be wiped off. A fungus that spreads with poor air circulation.",
+        todo: () => "Carefully remove affected leaves, improve air circulation and lower humidity. Act early so it doesn't spread to the buds.",
+        links: [["vpd-calculator", "VPD calculator"], ["grow-tent-calculator", "Tent & ventilation calculator"]] },
+      { name: "Bud rot (Botrytis)", w: { s_grau: 3 },
+        info: "Grey, brown or mushy spots inside dense buds, often due to high humidity in flower.",
+        todo: () => "Remove affected parts generously right away without spreading the spores, and don't consume them. Lower humidity in flower significantly and ensure good air circulation.",
+        links: [["vpd-calculator", "VPD calculator"], ["drying-calculator", "Drying calculator"]] },
+      { name: "Purple stems: usually genetics or cold", w: { s_lila: 2 },
+        info: "Red or purple stems are often simply typical of the strain or a result of cool nights. Less often there's a nutrient problem behind it.",
+        todo: () => "If the plant otherwise grows healthily, it's usually harmless. Watch for other symptoms and check the night temperature.",
+        links: [] }
+    ];
+
+    function berechne() {
+      const phase = document.getElementById("phase").value, medium = document.getElementById("medium").value;
+      const chosen = Object.keys(SYM).filter(id => document.getElementById(id).checked);
+      const el = document.getElementById("ergebnis");
+      if (!chosen.length) { el.innerHTML = '<p class="ideal" style="text-align:center">Tick the symptoms you see above.</p>'; return; }
+      const hits = CAUSES.map(c => {
+        const match = chosen.filter(s => c.w[s]);
+        let score = match.reduce((s, x) => s + c.w[x], 0), extra = "", name = c.name;
+        if ((c.gegen || []).some(x => chosen.includes(x))) score = 0;   // contradicting symptom rules it out
+        if (c.name === "Nitrogen deficiency" && phase === "bluete_spaet") { score *= 0.5; name = "Natural yellowing in late flower (or nitrogen deficiency)"; extra = "In the last weeks of flower it's normal for the lower leaves to yellow. The plant uses its reserves – no reason to worry."; }
+        if (c.name === "Overwatering (waterlogging)" && phase === "keimling") score *= 1.5;
+        if (c.name === "Too much nitrogen" && phase.startsWith("bluete")) score *= 1.2;
+        return { c, name, match, score, extra };
+      }).filter(h => h.score > 0).sort((a, b) => b.score - a.score).slice(0, 3);
+      if (!hits.length) { el.innerHTML = '<p class="ideal">No matching cause found.</p>'; return; }
+      const max = hits[0].score;
+      const nutrient = hits.some(h => /deficiency|nitrogen|Overfeeding|pH/i.test(h.c.name));
+      el.innerHTML = hits.map((h, i) => `
+        <div style="padding:1rem 0;border-bottom:1px solid var(--border)">
+          <div class="balken-kopf" style="align-items:baseline"><b style="font-size:1.1rem">${i + 1}. ${h.name}</b>
+            <span class="ideal" style="margin:0;font-size:.85rem">${h.score === max ? "most likely" : "possible"}</span></div>
+          <div class="balken" style="margin:.4rem 0 .6rem"><div style="width:${h.score / max * 100}%"></div></div>
+          <p style="margin:.3rem 0">${h.c.info}</p>
+          ${h.extra ? `<p style="margin:.3rem 0">ℹ️ ${h.extra}</p>` : ""}
+          <p style="margin:.3rem 0"><strong>What to do:</strong> ${h.c.todo(medium)}</p>
+          <p class="ideal" style="margin:.3rem 0;font-size:.85rem">Matches: ${h.match.map(s => SYM[s]).join(" · ")}</p>
+          ${h.c.links.length ? `<p style="margin:.3rem 0">${h.c.links.map(([l, t]) => `<a href="${l}.html">${t} →</a>`).join(" &nbsp; ")}</p>` : ""}
+        </div>`).join("") +
+        (nutrient ? '<p class="tipp" style="margin-left:0">💡 With nutrient symptoms, always check <strong>pH</strong> and <strong>watering</strong> first. They are the most common causes.</p>' : "") +
+        '<p class="ideal" style="font-size:.85rem">A guide without guarantee. Several causes can occur at the same time.</p>';
+    }
+    for (const el of document.querySelectorAll("main input, main select")) el.addEventListener("input", berechne);
+    berechne();
+  </script>
+  <script src="../teilen.js"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "240a3daad4684410aa400a1933fb9034"}'></script>
+  <script src="../ui.js"></script>
+</body>
+</html>
