@@ -16,7 +16,7 @@
   <link rel="canonical" href="https://grow-rechner.com/en/my-grow.html">
   <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/my-grow.html">
   <link rel="alternate" hreflang="de" href="https://grow-rechner.com/mein-grow.html">
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../style.css?v=4">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -40,6 +40,9 @@
       <div class="balken" style="height:14px;margin:1.2rem 0 .4rem"><div id="fortschritt" style="width:0"></div></div>
       <div class="ideal" id="ernteText" style="margin-top:0"></div>
     </section>
+
+    <!-- Aufgaben für die aktuelle Woche (wochenaufgaben.js) -->
+    <section class="card" id="aufgabenKarte" hidden></section>
 
     <section class="card" id="einrichten" hidden>
       <h2>How to set up “My Grow”</h2>
@@ -288,6 +291,7 @@
     draw();
   </script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
+  <script src="../wochenaufgaben.js?v=1"></script>
   <script src="../ui.js"></script>
 </body>
 </html>
