@@ -1,0 +1,4 @@
+Schriften (selbst gehostet, keine Verbindung zu Google):
+- Fraunces (Undercase Type) – SIL Open Font License 1.1
+- Source Sans 3 (Adobe) – SIL Open Font License 1.1
+Quelle: Fontsource (npm). Lizenztext: https://openfontlicense.org

@@ -28,7 +28,7 @@
   <!-- Bestätigt bei der Google Search Console, dass die Seite uns gehört. Nicht löschen! -->
   <meta name="google-site-verification" content="2n1FBtsPp2Yl2s9xPiKvKRRFYKz3ayR3M6wHHAn-LD4" />
   <meta name="google-site-verification" content="tfXn5z5Ai-vfrSkafSkmHzSFsLzgqTEH0odNsGYAoio">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <!-- Icon im Browser-Tab und auf dem Handy-Startbildschirm -->
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -38,9 +38,11 @@
 </head>
 
 <body>
-  <div class="sprache"><a href="en/" hreflang="en">🇬🇧 English</a></div>
+  <nav class="kopfleiste" aria-label="Hauptmenü">
+    <a class="marke" href="./"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span>Grow-Rechner</span></a>
+    <div class="nav-links sprache"><a href="setup-planer.html">Setup-Planer</a><a href="mein-grow.html">Mein Grow</a><a href="diagnose.html">Diagnose</a><a class="sprache-link" href="en/" hreflang="en" lang="en">English</a></div>
+  </nav>
   <header>
-    <a class="logo" href="./">🌱 Grow-Rechner</a>
     <h1>Kostenlose Rechner für deinen Grow</h1>
     <p>Einfache Werkzeuge für den legalen Eigenanbau. Ohne Anmeldung, direkt im Browser, auch auf dem Handy.</p>
   </header>
@@ -52,19 +54,19 @@
     <!-- ======== EINSTIEG: Anfänger / Problem / Profi ======== -->
     <div class="einstieg">
       <a href="setup-planer.html">
-        <span>🌱 Neu hier?</span>
+        <span>Neu hier?</span>
         <b>Plane deinen ersten Grow</b>
         <span>Zeltgröße eingeben und die komplette Einkaufsliste mit Kosten, Strom und Zeitplan bekommen.</span>
         <em>Zum Setup-Planer →</em>
       </a>
       <a class="zweit" href="diagnose.html">
-        <span>🔍 Etwas stimmt nicht?</span>
+        <span>Etwas stimmt nicht?</span>
         <b>Gelbe Blätter, Flecken, Schimmel?</b>
         <span>Symptome antippen und die wahrscheinlichste Ursache mit Lösung finden.</span>
         <em>Zur Mangel-Diagnose →</em>
       </a>
       <a class="zweit" href="vpd-rechner.html">
-        <span>📈 Schon erfahren?</span>
+        <span>Schon erfahren?</span>
         <b>Klima, Licht und EC optimieren</b>
         <span>VPD mit Blatttemperatur, PPFD und DLI, EC-Mischung mit Osmosewasser.</span>
         <em>Zum VPD-Rechner →</em>
@@ -73,67 +75,67 @@
 
     <div class="kacheln">
       <a class="kachel highlight" href="setup-planer.html">
-        <div class="symbol">🛒</div>
+        <div class="symbol"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17.5" cy="19.5" r="1.5"/><path d="M2.5 3.5h2.8l2.4 11.5h11.5l2.3-8H6.3"/></svg></div>
         <h2>Setup-Planer</h2>
         <p>Was brauche ich für meinen ersten Grow? Komplette Einkaufsliste mit Richtpreisen, Stromkosten und Ertrag.</p>
       </a>
       <a class="kachel highlight" href="mein-grow.html">
-        <div class="symbol">🌱</div>
+        <div class="symbol"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8.5"/><path d="M12 13C12 8 9.2 5 4 5c0 5 3 8 8 8z"/><path d="M12 15c0-4.2 2.6-7 7.5-7 0 4.2-2.6 7-7.5 7z"/></svg></div>
         <h2>Mein Grow</h2>
         <p>Dein Grow auf einen Blick: Tag, Phase, heutige Düngung, nächste Termine und dein Grow-Tagebuch.</p>
       </a>
       <a class="kachel highlight" href="diagnose.html">
-        <div class="symbol">🔍</div>
+        <div class="symbol"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/><path d="M8.5 11h5"/></svg></div>
         <h2>Mangel-Diagnose</h2>
         <p>Gelbe Blätter, braune Spitzen, Flecken? Symptome antippen und mögliche Ursachen mit Lösung finden.</p>
       </a>
       <a class="kachel" href="vpd-rechner.html">
-        <div class="symbol">💧</div>
+        <div class="symbol"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9 14.5a3 3 0 0 0 3 3"/></svg></div>
         <h2>VPD-Rechner</h2>
         <p>Passen Temperatur und Luftfeuchtigkeit zusammen? Mit farbiger VPD-Tabelle für jede Phase.</p>
       </a>
       <a class="kachel" href="stromkosten-rechner.html">
-        <div class="symbol">⚡</div>
+        <div class="symbol"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
         <h2>Stromkosten-Rechner</h2>
         <p>Was kosten Lampe, Abluft und Ventilatoren für einen ganzen Grow, pro Monat und pro Gramm?</p>
       </a>
       <a class="kachel" href="duenger-rechner.html">
-        <div class="symbol">🧪</div>
+        <div class="symbol"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.6 18.6A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.4-2.4L14 9.5V3"/><path d="M7.5 15h9"/></svg></div>
         <h2>Dünger-Rechner</h2>
         <p>Wie viel ml Dünger in deine Gießkanne? Für jede Phase und jede Düngermarke.</p>
       </a>
       <a class="kachel" href="licht-rechner.html">
-        <div class="symbol">💡</div>
+        <div class="symbol"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2v.5h5V16c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></div>
         <h2>Licht-Rechner</h2>
         <p>Ist deine Lampe stark genug fürs Zelt? PPFD, DLI und die passende Wattzahl für jede Phase.</p>
       </a>
       <a class="kachel" href="zelt-rechner.html">
-        <div class="symbol">🌀</div>
+        <div class="symbol"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1.8"/><path d="M12 10.2C11.5 6 12.8 3 15.5 3c2 0 2.8 2 1.6 3.7-1.1 1.6-2.8 2.6-5.1 3.5"/><path d="M13.8 12c4.2-.5 7.2.8 7.2 3.5 0 2-2 2.8-3.7 1.6-1.6-1.1-2.6-2.8-3.5-5.1"/><path d="M12 13.8c.5 4.2-.8 7.2-3.5 7.2-2 0-2.8-2-1.6-3.7 1.1-1.6 2.8-2.6 5.1-3.5"/><path d="M10.2 12C6 12.5 3 11.2 3 8.5c0-2 2-2.8 3.7-1.6 1.6 1.1 2.6 2.8 3.5 5.1"/></svg></div>
         <h2>Zelt- &amp; Abluft-Rechner</h2>
         <p>Welcher Lüfter passt zu deinem Zelt? Mit Aktivkohlefilter, Topfgröße und Lampenleistung.</p>
       </a>
       <a class="kachel" href="erntezeit-rechner.html">
-        <div class="symbol">📅</div>
+        <div class="symbol"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17.5h2"/></svg></div>
         <h2>Erntezeit-Rechner</h2>
         <p>Wann sind deine Pflanzen erntereif? Kompletter Zeitplan für Autoflower und photoperiodische Sorten.</p>
       </a>
       <a class="kachel" href="giess-rechner.html">
-        <div class="symbol">🚿</div>
+        <div class="symbol"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h10v8.5A2.5 2.5 0 0 1 11.5 21h-5A2.5 2.5 0 0 1 4 18.5z"/><path d="M14 12.5 19 8l2 .8"/><path d="M7 10V7.5A2.5 2.5 0 0 1 9.5 5H11"/></svg></div>
         <h2>Gieß-Rechner</h2>
         <p>Wie viel Wasser braucht dein Topf, und wann musst du wieder gießen? Mit Wiege-Methode.</p>
       </a>
       <a class="kachel" href="ec-rechner.html">
-        <div class="symbol">🧂</div>
+        <div class="symbol"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2.5" width="8" height="19" rx="2"/><path d="M10.5 6.5h3"/><path d="M12 18v-6.5"/><path d="M10.5 13.5h3"/></svg></div>
         <h2>Wasser- &amp; EC-Mischrechner</h2>
         <p>Leitungs- und Osmosewasser für den richtigen EC mischen, mit ppm-Umrechnung.</p>
       </a>
       <a class="kachel" href="trocknungs-rechner.html">
-        <div class="symbol">🍂</div>
+        <div class="symbol"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15z"/><path d="M5 19 13.5 10.5"/><path d="M9.5 14.5h3.5M12 12V9"/></svg></div>
         <h2>Trocknungs-Rechner</h2>
         <p>Trockengewicht, Fortschritt und Klima-Check für Trocknen und Fermentieren.</p>
       </a>
       <a class="kachel" href="kosten-rechner.html">
-        <div class="symbol">💶</div>
+        <div class="symbol"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></div>
         <h2>Grow-Kosten-Rechner</h2>
         <p>Was kostet ein kompletter Grow mit Strom, Erde, Dünger und Ausrüstung, auch pro Gramm?</p>
       </a>
@@ -150,6 +152,18 @@
         <li><div><b>Falsches Klima und kein Aktivkohlefilter</b><span>Zu feuchte Luft bringt Schimmel, zu trockene bremst das Wachstum, und ohne Filter riecht es die ganze Wohnung. Nutze den <a href="vpd-rechner.html">VPD-Rechner</a> und den <a href="zelt-rechner.html">Abluft-Rechner</a>.</span></div></li>
       </ol>
     </section>
+    <!-- ======== ÜBER DAS PROJEKT ======== -->
+    <section class="card">
+      <h2>Wer steckt dahinter?</h2>
+      <div class="ueber">
+        <div class="zeichen" aria-hidden="true">D</div>
+        <div>
+          <p>Ich bin Daniel, Hobby-Grower aus Niedersachsen. Bei meinen eigenen Grows habe ich ständig dieselben Sachen nachgerechnet: Wie viel ml Dünger kommen in die Kanne? Passt die Luftfeuchte? Reicht die Lampe für das Zelt? Irgendwann habe ich angefangen, mir dafür kleine Rechner zu bauen.</p>
+          <p>Daraus ist diese Seite geworden. Sie ist kostenlos, braucht keine Anmeldung und speichert nichts über dich. Ich baue sie nach und nach weiter aus.</p>
+          <p>Du hast eine Idee, einen Fehler gefunden oder vermisst einen Rechner? Schreib mir: <a href="mailto:growrechner.kontakt@gmail.com">growrechner.kontakt@gmail.com</a></p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -159,7 +173,7 @@
   </footer>
   <!-- Cloudflare Web Analytics: anonyme Besucherstatistik ohne Cookies -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
-  <script src="startseite.js?v=2"></script>
+  <script src="startseite.js?v=3"></script>
   <script src="ui.js"></script>
 </body>
 </html>

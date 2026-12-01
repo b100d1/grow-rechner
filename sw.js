@@ -5,9 +5,9 @@
 // offline wird die zuletzt gespeicherte Version angezeigt.
 // Wird nur registriert, wenn die Seite als App installiert ist (siehe ui.js).
 // ============================================================
-const CACHE = "grow-rechner-v12";
+const CACHE = "grow-rechner-v13";
 const DATEIEN = [
-  "./", "index.html", "style.css", "teilen.js", "ui.js", "empfehlungen.js", "duenger-vorlagen.js",
+  "./", "index.html", "style.css", "fonts/fraunces-latin-wght-normal.woff2", "fonts/source-sans-3-latin-400-normal.woff2", "fonts/source-sans-3-latin-600-normal.woff2", "fonts/source-sans-3-latin-700-normal.woff2", "teilen.js", "ui.js", "empfehlungen.js", "duenger-vorlagen.js",
   "vpd-rechner.html", "stromkosten-rechner.html", "duenger-rechner.html", "erntezeit-rechner.html",
   "licht-rechner.html", "zelt-rechner.html", "giess-rechner.html", "ec-rechner.html", "kosten-rechner.html", "trocknungs-rechner.html", "kalender.js", "mein-grow.html", "diagnose.html", "en/my-grow.html", "en/diagnosis.html", "startseite.js", "wochenaufgaben.js", "setup-planer.html", "setup-planer.js", "en/setup-planner.html", "impressum.html", "datenschutz.html",
   "en/", "en/index.html", "en/vpd-calculator.html", "en/electricity-cost-calculator.html", "en/nutrient-calculator.html",

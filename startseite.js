@@ -11,10 +11,10 @@
   const EN = document.documentElement.lang === "en";
 
   const KATEGORIEN = {
-    klima:   { de: "🌡️ Klima",            en: "🌡️ Climate",          links: ["vpd-rechner", "zelt-rechner", "trocknungs-rechner", "vpd-calculator", "grow-tent-calculator", "drying-calculator"] },
-    licht:   { de: "💡 Licht & Strom",     en: "💡 Light & power",     links: ["licht-rechner", "stromkosten-rechner", "kosten-rechner", "setup-planer", "light-calculator", "electricity-cost-calculator", "grow-cost-calculator", "setup-planner"] },
-    duengen: { de: "🧪 Düngen & Gießen",   en: "🧪 Feeding & watering", links: ["duenger-rechner", "giess-rechner", "ec-rechner", "diagnose", "diagnosis", "nutrient-calculator", "watering-calculator", "ec-calculator"] },
-    ernte:   { de: "📅 Planung & Ernte",   en: "📅 Planning & harvest", links: ["erntezeit-rechner", "trocknungs-rechner", "kosten-rechner", "mein-grow", "my-grow", "setup-planer", "setup-planner", "harvest-calculator", "drying-calculator", "grow-cost-calculator"] }
+    klima:   { de: "Klima",            en: "Climate",          links: ["vpd-rechner", "zelt-rechner", "trocknungs-rechner", "vpd-calculator", "grow-tent-calculator", "drying-calculator"] },
+    licht:   { de: "Licht & Strom",     en: "Light & power",     links: ["licht-rechner", "stromkosten-rechner", "kosten-rechner", "setup-planer", "light-calculator", "electricity-cost-calculator", "grow-cost-calculator", "setup-planner"] },
+    duengen: { de: "Düngen & Gießen",   en: "Feeding & watering", links: ["duenger-rechner", "giess-rechner", "ec-rechner", "diagnose", "diagnosis", "nutrient-calculator", "watering-calculator", "ec-calculator"] },
+    ernte:   { de: "Planung & Ernte",   en: "Planning & harvest", links: ["erntezeit-rechner", "trocknungs-rechner", "kosten-rechner", "mein-grow", "my-grow", "setup-planer", "setup-planner", "harvest-calculator", "drying-calculator", "grow-cost-calculator"] }
   };
 
   const kacheln = [...raster.querySelectorAll("a.kachel")];
@@ -27,7 +27,7 @@
   const leiste = document.createElement("div");
   leiste.className = "filter-leiste";
   leiste.innerHTML =
-    `<input type="search" class="filter-suche" placeholder="${EN ? "🔍 Search calculators … (e.g. humidity, fan, ml)" : "🔍 Rechner suchen … (z. B. Luftfeuchte, Lüfter, ml)"}" aria-label="${EN ? "Search calculators" : "Rechner suchen"}">` +
+    `<input type="search" class="filter-suche" placeholder="${EN ? "Search calculators … (e.g. humidity, fan, ml)" : "Rechner suchen … (z. B. Luftfeuchte, Lüfter, ml)"}" aria-label="${EN ? "Search calculators" : "Rechner suchen"}">` +
     `<div class="filter-chips"><button type="button" class="aktiv" data-kat="">${EN ? "All" : "Alle"}</button>` +
     Object.entries(KATEGORIEN).map(([k, v]) => `<button type="button" data-kat="${k}">${EN ? v.en : v.de}</button>`).join("") +
     `</div><p class="filter-leer" hidden>${EN ? "No calculator found." : "Kein Rechner gefunden."}</p>`;
@@ -87,7 +87,7 @@
               : `Tag <b>${tag}</b> · ${phase}, Woche ${woche} · noch ca. <b>${ernte - tag} Tage</b> bis zur Ernte`;
   }
   ziel.className = "card willkommen";
-  ziel.innerHTML = `<div><span>${EN ? "👋 Welcome back! Your grow:" : "👋 Willkommen zurück! Dein Grow:"}</span><p>${text}</p></div>` +
+  ziel.innerHTML = `<div><span>${EN ? "Welcome back! Your grow:" : "Willkommen zurück! Dein Grow:"}</span><p>${text}</p></div>` +
     `<a class="teilen-knopf" href="${EN ? "my-grow.html" : "mein-grow.html"}">${EN ? "Today's plan →" : "Heute im Grow →"}</a>`;
 })();
 

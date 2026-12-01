@@ -121,7 +121,7 @@
   window.addEventListener("beforeinstallprompt", e => {
     e.preventDefault();
     installEvent = e;
-    const leisteOben = document.querySelector(".sprache");
+    const leisteOben = document.querySelector(".nav-links") || document.querySelector(".sprache");
     if (!leisteOben || leisteOben.querySelector(".installieren")) return;
     const b = document.createElement("button");
     b.type = "button"; b.className = "installieren"; b.textContent = T.installieren;

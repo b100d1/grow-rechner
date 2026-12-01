@@ -131,6 +131,6 @@
   }
 
   karte.hidden = false;
-  karte.innerHTML = `<h2>✅ ${EN ? "This week" : "Diese Woche wichtig"}: ${titel}</h2>` +
+  karte.innerHTML = `<h2>${EN ? "This week" : "Diese Woche wichtig"}: ${titel}</h2>` +
     `<ul class="aufgaben">${liste.map(x => `<li>${x}</li>`).join("")}</ul>`;
 })();

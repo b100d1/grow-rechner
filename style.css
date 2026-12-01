@@ -399,3 +399,125 @@ textarea { font: inherit; resize: vertical; }
 .aufgaben { margin: .4rem 0 0; padding-left: 1.2rem; }
 .aufgaben li { margin: .5rem 0; line-height: 1.5; }
 .aufgaben li::marker { color: var(--accent); }
+
+/* ============================================================
+   DESIGN 3.0 – eigene Handschrift (überschreibt alles darüber)
+   Papier-Töne, Waldgrün, Terrakotta, eigene Schriften, Strich-Symbole
+   ============================================================ */
+@font-face { font-family: "Fraunces"; src: url("fonts/fraunces-latin-wght-normal.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("fonts/source-sans-3-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("fonts/source-sans-3-latin-700-normal.woff2") format("woff2"); font-weight: 700 900; font-display: swap; }
+
+:root {
+  --bg: #f4efe4;          /* Papier */
+  --card: #fffdf7;
+  --text: #1e2620;
+  --muted: #5d6559;
+  --accent: #2f5e3b;      /* Waldgrün */
+  --erde: #b4542d;        /* Terrakotta */
+  --border: #e0d6c2;
+  --ok-hell: #e7eedb; --low-hell: #e2eaef; --high-hell: #f5e4d6;
+  --schatten: none;
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141712;
+    --card: #1b1f19;
+    --text: #ebe5d6;
+    --muted: #a4a796;
+    --accent: #93c295;
+    --erde: #e2916a;
+    --border: #2f352c;
+    --ok-hell: #1c2a1d; --low-hell: #1a2429; --high-hell: #2e2119;
+  }
+}
+
+body { font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 17px; line-height: 1.6; }
+h1, h2, h3, .card h2, .kachel h2, .kachel h3, .gross-wert, .vpd-wert, .marke {
+  font-family: var(--serif); font-optical-sizing: auto; letter-spacing: -.01em;
+}
+h1 { font-weight: 650; }
+.card h2 { font-weight: 600; font-size: 1.35rem; }
+
+/* ---------- Kopfleiste ---------- */
+.kopfleiste {
+  max-width: 760px; margin: 0 auto; padding: .9rem 1rem .8rem;
+  display: flex; align-items: center; justify-content: space-between; gap: .6rem 1.2rem; flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+}
+.marke { display: flex; align-items: center; gap: .45rem; text-decoration: none; color: var(--accent); font-size: 1.3rem; font-weight: 700; }
+.marke-zeichen { width: 30px; height: 30px; }
+.nav-links { display: flex; align-items: center; gap: 1.1rem; font-size: .95rem; font-weight: 600; overflow-x: auto; scrollbar-width: none; }
+.nav-links a { color: var(--text); text-decoration: none; white-space: nowrap; padding: .2rem 0; border-bottom: 2px solid transparent; }
+.nav-links a:hover { border-bottom-color: var(--erde); }
+.nav-links .sprache-link { color: var(--muted); font-weight: 600; border: 1px solid var(--border); border-radius: 6px; padding: .15rem .5rem; }
+.installieren { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: .2rem .6rem; font-size: .85rem; margin-right: 0; }
+@media (max-width: 560px) {
+  .kopfleiste { padding-bottom: .6rem; }
+  .nav-links { width: 100%; gap: 1rem; }
+  .nav-links .sprache-link { margin-left: auto; }
+}
+
+/* ---------- Seitenkopf: linksbündig, ohne Farbverlauf ---------- */
+.sprache:not(.nav-links) { display: none; }
+header {
+  background: none; color: var(--text); text-align: left;
+  max-width: 760px; margin: 0 auto; padding: 2rem 1rem 1.2rem;
+}
+header h1 { color: var(--text); font-size: clamp(2rem, 6.5vw, 2.8rem); line-height: 1.1; margin: 0 0 .6rem; }
+header p { color: var(--muted); margin: 0; max-width: 600px; font-size: 1.08rem; }
+main { margin-top: 0; }
+main > .card:first-child, main > .kacheln:first-child { margin-top: .4rem; }
+
+/* ---------- Karten: ruhiger, weniger rund, kein weicher Schatten ---------- */
+.card, .kachel, .filter-leiste { border: 1px solid var(--border); border-radius: 10px; box-shadow: none; }
+.card { padding: 1.4rem 1.4rem 1.5rem; }
+.kachel:hover { box-shadow: none; border-color: var(--accent); transform: none; }
+input, select, textarea { border-radius: 8px; background: var(--card); }
+.segment { border-radius: 8px; background: var(--bg); }
+.segment button { border-radius: 6px; }
+button, .teilen-knopf { border-radius: 8px; }
+.teilen-knopf { background: var(--accent); border-color: var(--accent); color: #fff; }
+@media (prefers-color-scheme: dark) { .teilen-knopf { color: #10170f; } }
+.kennzahl { border-radius: 8px; border: 1px solid var(--border); background: var(--bg); }
+.status { border-radius: 6px; }
+
+/* ---------- Kacheln mit Strich-Symbolen ---------- */
+.kachel .symbol, .passende .kachel .symbol { font-size: 0; line-height: 0; }
+.kachel .symbol svg { width: 30px; height: 30px; color: var(--accent); }
+.passende .kachel .symbol svg { width: 24px; height: 24px; }
+.kachel h2 { font-size: 1.25rem; font-weight: 600; margin-top: .6rem; }
+.kachel.highlight { background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--erde); }
+.kacheln { gap: .8rem; }
+
+/* ---------- Startseite ---------- */
+.einstieg a { border-radius: 10px; border: 1px solid var(--border); background: var(--card); }
+.einstieg a:first-child { background: var(--accent); border-color: var(--accent); color: #fff; }
+.einstieg a:first-child span, .einstieg a:first-child em { color: rgba(255, 255, 255, .85); }
+.einstieg a:first-child b { color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .einstieg a:first-child, .einstieg a:first-child b { color: #10170f; }
+  .einstieg a:first-child span, .einstieg a:first-child em { color: rgba(16, 23, 15, .8); }
+}
+.einstieg a:hover { transform: none; border-color: var(--erde); }
+.einstieg b { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; }
+.einstieg em { text-decoration: underline; text-underline-offset: 3px; }
+.filter-chips button { border-radius: 6px; }
+.fehler-liste li::before { background: var(--erde); border-radius: 6px; font-family: var(--serif); }
+.willkommen { border: 1px solid var(--border); border-left: 4px solid var(--accent); }
+.stufe-pflicht { background: color-mix(in srgb, var(--erde) 14%, transparent); color: var(--erde); }
+
+/* ---------- Über das Projekt ---------- */
+.ueber { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; }
+.ueber .zeichen { width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: var(--card); display: grid; place-items: center; font-family: var(--serif); font-size: 1.5rem; font-weight: 700; }
+.ueber p { margin: 0 0 .6rem; }
+.ueber p:last-child { margin-bottom: 0; }
+
+footer { border-top: 1px solid var(--border); max-width: 760px; margin: 1rem auto 0; padding-top: 1.5rem; }
+.nav-links.sprache { background: none; color: inherit; max-width: none; padding: 0; justify-content: flex-start; font-size: .95rem; text-align: left; }
+.nav-links.sprache a { color: var(--text); opacity: 1; }
+.nav-links.sprache .sprache-link { color: var(--muted); }
+input, select, textarea, button { font-family: inherit; }
+.einstieg { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }

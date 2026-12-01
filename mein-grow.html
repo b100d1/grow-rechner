@@ -18,7 +18,7 @@
   <link rel="canonical" href="https://grow-rechner.com/mein-grow.html">
   <link rel="alternate" hreflang="de" href="https://grow-rechner.com/mein-grow.html">
   <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/my-grow.html">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -27,9 +27,11 @@
 </head>
 
 <body>
-  <div class="sprache"><a href="en/my-grow.html" hreflang="en">🇬🇧 English</a></div>
+  <nav class="kopfleiste" aria-label="Hauptmenü">
+    <a class="marke" href="./"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span>Grow-Rechner</span></a>
+    <div class="nav-links sprache"><a href="setup-planer.html">Setup-Planer</a><a href="mein-grow.html">Mein Grow</a><a href="diagnose.html">Diagnose</a><a class="sprache-link" href="en/my-grow.html" hreflang="en" lang="en">English</a></div>
+  </nav>
   <header>
-    <a class="logo" href="./">🌱 Grow-Rechner</a>
     <h1>Mein Grow</h1>
     <p>Dein Grow auf einen Blick: Tag, Phase, heutige Düngung, Gießmenge und die nächsten Termine.</p>
   </header>
@@ -61,20 +63,20 @@
 
     <!-- ======== 2. NÄCHSTE TERMINE ======== -->
     <section class="card" id="termineKarte" hidden>
-      <h2>📅 Nächste Termine</h2>
+      <h2>Nächste Termine</h2>
       <div id="termine"></div>
       <p style="margin-bottom:0"><a href="erntezeit-rechner.html">Zeitplan ansehen und in den Kalender eintragen →</a></p>
     </section>
 
     <!-- ======== 3. HEUTE DÜNGEN ======== -->
     <section class="card" id="duengerKarte">
-      <h2 id="duengerTitel">🧪 Heute düngen</h2>
+      <h2 id="duengerTitel">Heute düngen</h2>
       <div id="duengerInhalt"></div>
     </section>
 
     <!-- ======== 4. GIESSEN & KLIMA ======== -->
     <section class="card">
-      <h2>🚿 Gießen &amp; 💧 Klima</h2>
+      <h2>Gießen &amp; Klima</h2>
       <div class="kennzahlen" style="margin-top:0">
         <div class="kennzahl"><b id="giessMenge">–</b><small id="giessInfo">pro Topf und Gießgang</small></div>
         <div class="kennzahl"><b id="vpdWert">–</b><small id="vpdInfo">VPD (zuletzt gespeichert)</small></div>
@@ -84,7 +86,7 @@
 
     <!-- ======== 5. TAGEBUCH ======== -->
     <section class="card" id="tagebuch">
-      <h2>📓 Grow-Tagebuch</h2>
+      <h2>Grow-Tagebuch</h2>
       <div class="eingaben">
         <div><label for="tbDatum">Datum</label><input id="tbDatum" type="date"></div>
         <div><label for="tbWasser">Gegossen <small>(Liter, optional)</small></label><input id="tbWasser" type="number" step="0.1" inputmode="decimal"></div>
@@ -189,7 +191,7 @@
         const p = growPlanWoche(key, plan);
         const woche = p ? p.index : parseInt(q.get("woche")) || VORLAGEN[key].start;
         const r = vorlageBerechnen(key, { liter, woche, wasser: q.get("wasser") || "hart", optional: q.get("optional") === "1", lang: "de" });
-        document.getElementById("duengerTitel").textContent = `🧪 Heute düngen: ${VORLAGEN[key].titel.de}`;
+        document.getElementById("duengerTitel").textContent = `Heute düngen: ${VORLAGEN[key].titel.de}`;
         const link = `duenger-rechner.html?vorlage=${key}&woche=${woche}&liter=${liter}&wasser=${q.get("wasser") || "hart"}&optional=${q.get("optional") || "0"}`;
         el.innerHTML = `<p class="ideal" style="margin-top:0">${sicher(r.titelWoche)} · ${zahl(liter, liter % 1 ? 1 : 0)} Liter${p ? " · automatisch aus deinem Zeitplan" : ""}</p>` +
           r.html + `<p class="tipp" style="margin-left:0">${r.hinweis.replace(/<br>➕[^<]*/, "")}</p><p style="margin-bottom:0"><a href="${link}">Im Dünger-Rechner öffnen →</a></p>`;
@@ -293,7 +295,7 @@
     tbZeichnen();
   </script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
-  <script src="wochenaufgaben.js?v=1"></script>
+  <script src="wochenaufgaben.js?v=2"></script>
   <script src="ui.js"></script>
 </body>
 </html>
