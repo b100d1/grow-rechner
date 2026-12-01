@@ -67,7 +67,7 @@ main { max-width: 760px; margin: 0 auto; padding: 0 1rem 3rem; }
 }
 label { display: block; font-weight: 600; font-size: .92rem; margin-bottom: .3rem; }
 label small { font-weight: 400; color: var(--muted); }
-input, select {
+input, select, textarea {
   width: 100%;
   padding: .65rem .75rem;
   font-size: 1rem;
@@ -339,3 +339,15 @@ input:focus, select:focus { outline: none; border-color: var(--accent); box-shad
 .merken input { width: 1.05rem; height: 1.05rem; padding: 0; accent-color: var(--accent); }
 .zuruecksetzen { background: none; border: none; color: var(--muted); padding: .2rem .4rem; font-size: .85rem; text-decoration: underline; }
 .installieren { margin-right: auto; background: rgba(255, 255, 255, .15); color: #fff; border: 1px solid rgba(255, 255, 255, .35); padding: .3rem .7rem; font-size: .85rem; font-weight: 600; }
+
+/* ---------- Startseite: Suche & Kategorien ---------- */
+.filter-leiste { background: var(--card); border-radius: 18px; box-shadow: var(--schatten); padding: 1rem; }
+.filter-suche { margin-bottom: .7rem; }
+.filter-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.filter-chips button { border-radius: 999px; padding: .4rem .85rem; font-size: .88rem; font-weight: 600; color: var(--muted); }
+.filter-chips button.aktiv { background: var(--accent); border-color: var(--accent); color: #fff; }
+.filter-leer { margin: .8rem 0 0; color: var(--muted); }
+.kachel[hidden] { display: none !important; }
+/* Hervorgehobene Kacheln (Mein Grow, Diagnose) */
+.kachel.highlight { background: linear-gradient(135deg, var(--ok-hell), var(--card)); border: 2px solid var(--accent); }
+textarea { font: inherit; resize: vertical; }
