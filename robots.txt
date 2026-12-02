@@ -3,5 +3,6 @@ User-agent: *
 Allow: /
 Disallow: /instagram/
 Disallow: /druck/
+Disallow: /werbemittel/
 
 Sitemap: https://grow-rechner.com/sitemap.xml
