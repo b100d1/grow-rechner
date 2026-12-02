@@ -37,7 +37,7 @@
       </p>
 
       <h2>2. General</h2>
-      <p>This website is designed to collect as little data as possible. There is <strong>no sign-up, no contact forms, no cross-site tracking and no cookies</strong>. For anonymous visitor statistics we use Cloudflare Web Analytics (see section 4). All calculations take place exclusively in your browser. The values you enter are not transmitted to us or third parties and are not stored.</p>
+      <p>This website is designed to collect as little data as possible. There is <strong>no sign-up, no contact forms, no cross-site tracking and no cookies</strong>. For anonymous visitor statistics we use Cloudflare Web Analytics (see section 4). All calculations take place exclusively in your browser. The values you enter are not transmitted to us or third parties and are not stored. The only exception is the optional AI photo analysis, which you start yourself (see section 7).</p>
 
       <h3>Storage on your device (only if you choose)</h3>
       <p>If you tick <strong>“Remember my values on this device”</strong> in a calculator, your entries are saved in your browser's local storage so they are there on your next visit. This data stays on your device only and is not transmitted to us or third parties. You can delete it at any time by unticking the box, tapping “Reset” or clearing the site data in your browser.</p>
@@ -60,7 +60,12 @@
       <h2>6. Contact by email</h2>
       <p>If you contact us by email, your details (email address, content of the message) are stored to process your request. The legal basis is Art. 6 (1) (f) GDPR. The data is deleted once your request has been dealt with, unless statutory retention obligations apply.</p>
 
-      <h2>7. Your rights</h2>
+      <h2 id="ki">7. AI photo analysis (optional)</h2>
+      <p>On the “Deficiency Diagnosis” page you can choose to have a photo of your plant analyzed. The photo is only sent if you explicitly agree first (checkbox) and select a photo yourself. The legal basis is your consent under Art. 6 (1) (a) GDPR, which you can withdraw at any time for the future by simply not using the feature.</p>
+      <p>The photo is downsized in your browser first, which removes embedded metadata such as GPS coordinates. It is sent together with the selected growth stage via a server of <strong>Cloudflare, Inc.</strong> (101 Townsend St., San Francisco, CA 94107, USA) to <strong>Anthropic, PBC</strong> (548 Market St., San Francisco, CA 94104, USA), where the AI model “Claude” analyzes it; the result (detected symptoms and a short description) is sent back to your browser. We do not store the photo. For Anthropic's processing, see <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic's privacy policy</a>.</p>
+      <p>To prevent abuse, the number of analyses per day is limited. For this, a counter together with a non-reversible hash of your IP address is stored at Cloudflare for at most two days; the IP address itself is not stored. Data is transferred to the USA on the basis of the EU-US Data Privacy Framework or standard contractual clauses.</p>
+
+      <h2>8. Your rights</h2>
       <p>You have the right at any time to:</p>
       <ul>
         <li>access the data stored about you (Art. 15 GDPR)</li>
@@ -72,7 +77,7 @@
       </ul>
       <p>Simply contact us by email. You also have the right to lodge a complaint with a data protection supervisory authority.</p>
 
-      <p class="ideal">Last updated: 30 November 2026</p>
+      <p class="ideal">Last updated: 2 December 2026</p>
     </section>
   </main>
 

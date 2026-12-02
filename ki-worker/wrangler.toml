@@ -1,0 +1,16 @@
+# Cloudflare Worker für die KI-Foto-Analyse
+name = "grow-rechner-ki"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+# Zähler für das Tageslimit. Die id wird beim Einrichten eingetragen
+# (npx wrangler kv namespace create LIMITS).
+[[kv_namespaces]]
+binding = "LIMITS"
+id = "HIER_KV_ID"
+
+# Secrets (NICHT hier eintragen, sondern im Cloudflare-Dashboard bzw. mit wrangler secret put):
+#   ANTHROPIC_API_KEY  – API-Schlüssel von platform.claude.com
+#   SALT               – beliebiger langer Zufallstext
