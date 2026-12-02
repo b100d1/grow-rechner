@@ -1,0 +1,104 @@
+<!doctype html>
+<!-- Tischaufsteller (Dreieck) zum Ausdrucken auf A4 + Bauanleitung. PDF-Erzeugung: Playwright page.pdf (A4, ohne Ränder) -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Grow-Rechner – Tischaufsteller</title>
+<style>
+@font-face{font-family:F;src:url(../fonts/fraunces-latin-wght-normal.woff2);font-weight:300 900}
+@font-face{font-family:S;src:url(../fonts/source-sans-3-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:S;src:url(../fonts/source-sans-3-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:S;src:url(../fonts/source-sans-3-latin-700-normal.woff2);font-weight:700}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:S;color:#1e2620;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.blatt{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:#fff}
+.zone{position:absolute;left:0;width:210mm}
+.schnitt{position:absolute;left:0;width:210mm;border-top:.35mm solid #1e2620}
+.schnitt span,.falz span{position:absolute;right:6mm;top:-3.2mm;font-size:8.5pt;background:#fff;padding:0 1.5mm;color:#5d6559}
+.falz{position:absolute;left:0;width:210mm;border-top:.35mm dashed #8a8f80}
+.feld{background:#f4efe4;display:flex;align-items:center;gap:9mm;padding:0 12mm;height:100%;position:relative}
+.feld .qr{width:68mm;height:68mm;flex-shrink:0;background:#fff;padding:3mm;border-radius:3mm;border:.4mm solid #e0d6c2}
+.feld .qr img{width:100%;height:100%;display:block}
+.text{flex:1}
+.marke{display:flex;align-items:center;gap:2.5mm;font-family:F;font-weight:700;font-size:15pt;color:#2f5e3b}
+.marke svg{width:9mm;height:9mm}
+h1{font-family:F;font-weight:650;font-size:25pt;line-height:1.05;margin:3mm 0 3mm;letter-spacing:-.01em}
+.liste{font-size:12pt;font-weight:600;color:#2f5e3b;margin:0 0 3mm}
+.scan{display:inline-block;background:#b4542d;color:#fff;font-weight:700;font-size:12.5pt;padding:1.8mm 4mm;border-radius:2mm}
+.fuss{font-size:10.5pt;color:#5d6559;margin-top:3mm}
+.fuss b{color:#1e2620}
+.band{position:absolute;left:0;right:0;bottom:0;height:3.5mm;background:#2f5e3b}
+.band i{display:block;width:30%;height:100%;background:#b4542d}
+.kopfueber{transform:rotate(180deg)}
+.boden{background:#fbf8f1;display:flex;align-items:center;justify-content:center;font-size:10pt;color:#8a8f80;height:100%}
+.lasche{background:repeating-linear-gradient(45deg,#efe7d6 0 2mm,#fbf8f1 2mm 4mm);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:10pt;color:#5d6559;height:100%}
+/* Seite 2: Anleitung */
+.anl{padding:16mm 18mm}
+.anl h2{font-family:F;font-weight:650;font-size:24pt;margin:0 0 2mm}
+.anl .unter{color:#5d6559;font-size:12pt;margin:0 0 8mm}
+.schritt{display:flex;gap:6mm;margin-bottom:6.5mm}
+.nr{flex-shrink:0;width:11mm;height:11mm;border-radius:2.5mm;background:#b4542d;color:#fff;font-family:F;font-weight:700;font-size:15pt;display:grid;place-items:center}
+.schritt b{display:block;font-size:13.5pt;margin-bottom:1mm}
+.schritt p{margin:0;font-size:11.5pt;line-height:1.45;color:#3a423a}
+.skizze{display:flex;gap:10mm;align-items:center;justify-content:center;margin:4mm 0 8mm}
+.tipp{background:#f4efe4;border-left:1.5mm solid #2f5e3b;padding:4mm 5mm;font-size:11pt;line-height:1.45;border-radius:1.5mm}
+</style>
+</head>
+<body>
+<!-- ================= Seite 1: Bogen ================= -->
+<div class="blatt">
+  <div class="schnitt" style="top:6mm"><span>✂ hier abschneiden</span></div>
+  <div class="zone kopfueber" style="top:6mm;height:108mm">FELD</div>
+  <div class="falz" style="top:114mm"><span>falzen (wird die obere Kante)</span></div>
+  <div class="zone" style="top:114mm;height:108mm">FELD</div>
+  <div class="falz" style="top:222mm"><span>falzen</span></div>
+  <div class="zone" style="top:222mm;height:50mm"><div class="boden">Boden · steht auf dem Tisch</div></div>
+  <div class="falz" style="top:272mm"><span>falzen</span></div>
+  <div class="zone" style="top:272mm;height:15mm"><div class="lasche">KLEBEFLÄCHE</div></div>
+  <div class="schnitt" style="top:287mm"><span>✂ hier abschneiden</span></div>
+</div>
+
+<!-- ================= Seite 2: Anleitung ================= -->
+<div class="blatt anl">
+  <h2>So baust du den Aufsteller</h2>
+  <p class="unter">Dauert etwa 5 Minuten. Du brauchst: Schere, Lineal, Kleber oder Klebeband.</p>
+
+  <div class="skizze">
+    <svg width="230" height="150" viewBox="0 0 230 150">
+      <polygon points="40,135 115,15 190,135" fill="#f4efe4" stroke="#1e2620" stroke-width="2"/>
+      <line x1="115" y1="15" x2="115" y2="135" stroke="#8a8f80" stroke-dasharray="4 4"/>
+      <text x="60" y="95" font-size="11" fill="#2f5e3b" font-family="sans-serif" transform="rotate(-58 60 95)">Vorderseite</text>
+      <text x="150" y="60" font-size="11" fill="#2f5e3b" font-family="sans-serif" transform="rotate(58 150 60)">Rückseite</text>
+      <text x="96" y="148" font-size="11" fill="#5d6559" font-family="sans-serif">Boden</text>
+    </svg>
+  </div>
+
+  <div class="schritt"><div class="nr">1</div><div><b>Ausdrucken</b><p>Nur Seite 1 drucken, auf A4. Im Druckmenü <strong>„Tatsächliche Größe“ bzw. „100 %“</strong> wählen, nicht „An Seite anpassen“. Am besten auf dickerem Papier (160–250 g/m²). Normales Papier geht auch, dann einfach auf dünne Pappe kleben.</p></div></div>
+  <div class="schritt"><div class="nr">2</div><div><b>Ausschneiden</b><p>Oben und unten an den <strong>durchgezogenen Linien</strong> abschneiden.</p></div></div>
+  <div class="schritt"><div class="nr">3</div><div><b>Falzen</b><p>Die drei <strong>gestrichelten Linien</strong> mit Lineal und Kugelschreiber kräftig nachziehen, dann sauber knicken. Alle Knicke gehen in dieselbe Richtung, die bedruckte Seite bleibt außen.</p></div></div>
+  <div class="schritt"><div class="nr">4</div><div><b>Zusammenkleben</b><p>Kleber auf die <strong>Klebefläche</strong> geben und sie von innen an die untere Kante der Vorderseite kleben. Es entsteht ein Dreieck mit Boden.</p></div></div>
+  <div class="schritt"><div class="nr">5</div><div><b>Hinstellen</b><p>Auf den Tisch stellen. Der QR-Code ist von beiden Seiten zu sehen.</p></div></div>
+
+  <div class="tipp"><strong>Tipp:</strong> Vor dem Aufstellen einmal mit dem Handy scannen. Der Code führt direkt zu <strong>grow-rechner.com</strong>. Fragen oder Wünsche? <strong>growrechner.kontakt@gmail.com</strong> oder auf Instagram <strong>@dergrowrechner</strong>.</div>
+</div>
+
+<template id="feld">
+  <div class="feld">
+    <div class="qr"><img src="qr-grow-rechner.svg" alt="QR-Code grow-rechner.com"></div>
+    <div class="text">
+      <div class="marke"><svg viewBox="0 0 32 32"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>Grow-Rechner</div>
+      <h1>Kostenlose Rechner für deinen Grow</h1>
+      <div class="liste">Dünger in ml · VPD · Licht · Abluft · Mangel-Diagnose</div>
+      <span class="scan">Scannen &amp; loslegen</span>
+      <div class="fuss">Ohne Anmeldung, direkt am Handy · <b>grow-rechner.com</b> · @dergrowrechner</div>
+    </div>
+    <div class="band"><i></i></div>
+  </div>
+</template>
+<script>
+  const t = document.getElementById("feld").innerHTML;
+  document.querySelectorAll(".zone").forEach(z => { if (z.textContent.trim() === "FELD") z.innerHTML = t; });
+</script>
+</body>
+</html>
