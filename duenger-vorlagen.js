@@ -203,8 +203,8 @@ const VORLAGEN = {
         "Water by weight: only water when the pot is clearly lighter. Constantly wet soil attracts fungus gnats."),
       T("Gegen Trauermücken helfen Gelbtafeln, die obere Erdschicht abtrocknen lassen und Nützlinge wie Nematoden.",
         "Against fungus gnats: yellow sticky traps, let the top layer dry out, and beneficials like nematodes."),
-      T("Tipp aus der Praxis: Gebrauchte Erde enthält weniger Nährstoffe und eignet sich gut für die Anzucht von Jungpflanzen.",
-        "Tip from practice: used soil has fewer nutrients and works well for raising young plants."),
+      T("Praxistipp vom CSC Gronau: Die Erde reicht dort rund 6 Monate ohne Nachdüngen. Gebrauchte Erde enthält weniger Nährstoffe und eignet sich gut für die Anzucht von Jungpflanzen.",
+        "Tip from practice (CSC Gronau): the soil lasts about 6 months there without extra feeding. Used soil has fewer nutrients and works well for raising young plants."),
       T("Zeigen die Pflanzen in der späten Blüte deutlichen Mangel, ist eine leichte Nachdüngung möglich. Herstellerangaben beachten.",
         "If plants show clear deficiencies in late flower, light extra feeding is possible. Follow the manufacturer's guidance.")
     ],
