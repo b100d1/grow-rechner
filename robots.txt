@@ -4,5 +4,7 @@ Allow: /
 Disallow: /instagram/
 Disallow: /druck/
 Disallow: /werbemittel/
+Disallow: /werkzeuge/
+Disallow: /ki-worker/
 
 Sitemap: https://grow-rechner.com/sitemap.xml

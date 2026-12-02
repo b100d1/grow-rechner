@@ -1,0 +1,4 @@
+Bauskripte für Instagram-Inhalte (nicht Teil der Website).
+- insta-karussell.js: Karussell-Beiträge 1080x1350 (Array 'beitraege' anpassen)
+- reel/: Reel-Vorlage (reel3.html), Renderer (render-reel3.js, Pfade anpassen), Musik (musik_reel.py), Screenshot-Skripte
+Benötigt: lokaler Server auf Port 8765 im Projektordner, Playwright, ffmpeg, numpy.
