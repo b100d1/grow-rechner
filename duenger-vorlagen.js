@@ -194,6 +194,24 @@ const VORLAGEN = {
   },
 
   // ---------- BioBizz ----------
+  // ---------- Vorgedüngte All-in-One-Erde (kein Dünger nötig) ----------
+  "aio-erde": {
+    marke: T("Vorgedüngte Erde", "Pre-fertilized soil"), titel: T("All-in-One-Erde – nur gießen (z. B. The Dope Mix)", "All-in-one soil – just water (e.g. The Dope Mix)"), medium: T("Erde", "soil"),
+    wochen: WOCHEN_DURCHGEHEND, start: 2, ohneDuenger: true, produkte: [],
+    hinweise: [
+      T("Gießen nach Gewicht: erst gießen, wenn der Topf deutlich leichter ist. Dauerhaft nasse Erde lockt Trauermücken an.",
+        "Water by weight: only water when the pot is clearly lighter. Constantly wet soil attracts fungus gnats."),
+      T("Gegen Trauermücken helfen Gelbtafeln, die obere Erdschicht abtrocknen lassen und Nützlinge wie Nematoden.",
+        "Against fungus gnats: yellow sticky traps, let the top layer dry out, and beneficials like nematodes."),
+      T("Tipp aus der Praxis: Gebrauchte Erde enthält weniger Nährstoffe und eignet sich gut für die Anzucht von Jungpflanzen.",
+        "Tip from practice: used soil has fewer nutrients and works well for raising young plants."),
+      T("Zeigen die Pflanzen in der späten Blüte deutlichen Mangel, ist eine leichte Nachdüngung möglich. Herstellerangaben beachten.",
+        "If plants show clear deficiencies in late flower, light extra feeding is possible. Follow the manufacturer's guidance.")
+    ],
+    quelle: T("Herstellerangaben vorgedüngter Komplett-Erden (z. B. The Dope Mix von Highland Hum: „Plant. Water. Enjoy.“)",
+              "manufacturer information for pre-fertilized all-in-one soils (e.g. The Dope Mix by Highland Hum)")
+  },
+
   "biobizz-lightmix": {
     marke: "BioBizz", titel: T("BioBizz – Light-Mix (Erde)", "BioBizz – Light-Mix (soil)"), medium: T("Erde", "soil"),
     wochen: WOCHEN_DURCHGEHEND, start: 2, ph: "6,2 – 6,5",
@@ -385,7 +403,10 @@ const VORLAGEN = {
 // Auswahlliste der Vorlagen, nach Marke gruppiert
 function vorlageOptionen(lang) {
   const marken = {};
-  for (const [key, v] of Object.entries(VORLAGEN)) (marken[v.marke] = marken[v.marke] || []).push(`<option value="${key}">${v.titel[lang]}</option>`);
+  for (const [key, v] of Object.entries(VORLAGEN)) {
+    const m = typeof v.marke === "object" ? v.marke[lang] : v.marke;
+    (marken[m] = marken[m] || []).push(`<option value="${key}">${v.titel[lang]}</option>`);
+  }
   return Object.entries(marken).map(([m, opts]) => `<optgroup label="${m}">${opts.join("")}</optgroup>`).join("");
 }
 
@@ -428,6 +449,18 @@ function vorlageBerechnen(key, o) {
     else menge = `${gross(fmt(x * o.liter))} ${einheit}`;
     const notiz = p.notiz ? (p.notiz.de ? p.notiz : p.notiz[w]) : null;
     zeilen.push(zeile(p.name, menge, L(notiz)));
+  }
+
+  if (v.ohneDuenger) {                     // vorgedüngte Erde: nur Wasser
+    const h0 = (v.hinweise || []).map(x => "ℹ️ " + L(x));
+    h0.push(`<small class="ideal">${en ? "Source:" : "Quelle:"} ${L(v.quelle)}. ${en ? "No guarantee." : "Ohne Gewähr."}</small>`);
+    return {
+      titelWoche: L(woche),
+      html: `<p style="font-size:1.15rem"><strong>${en ? "No nutrients needed – just water." : "Kein Dünger nötig – nur Wasser."}</strong></p>` +
+            `<p class="ideal">${en ? `The soil already contains everything for a full grow (good all-in-one soils last about 4–6 months). Plain tap water is fine, no pH adjustment needed. For ${fmt(o.liter)} liters: just water.`
+                                   : `Die Erde enthält schon alles für einen kompletten Grow (gute All-in-One-Erden reichen etwa 4–6 Monate). Normales Leitungswasser reicht, pH-Einstellen ist nicht nötig. Für ${fmt(o.liter)} Liter: einfach nur Wasser.`}</p>`,
+      hinweis: h0.join("<br>")
+    };
   }
 
   let html;

@@ -12,7 +12,7 @@ const US = () => EN && document.getElementById("einheit") && document.getElement
 // ---------- Texte ----------
 const TX = EN ? {
   zelt: "Grow tent", led: "LED grow light", luefter: "Inline fan (EC, with speed control)", akf: "Carbon filter",
-  schlauch: "Ducting + clamps", umluft: "Clip fan", toepfe: "Fabric pots", erde: "Soil (light-mix)", coco: "Coco coir",
+  schlauch: "Ducting + clamps", umluft: "Clip fan", toepfe: "Fabric pots", erde: "Soil (light-mix)", coco: "Coco coir", aio: "All-in-one soil (pre-fertilized)",
   duenger: "Nutrients (grow + bloom)", ph: "pH meter + pH down", ec: "EC meter", hygro: "Thermo-hygrometer",
   timer: "Timer", spritzen: "Syringes / measuring cup", haenge: "Light hangers (ratchets)",
   pflicht: "essential", sinnvoll: "recommended", optional: "optional",
@@ -25,7 +25,7 @@ const TX = EN ? {
   shop: "Ansehen →"
 } : {
   zelt: "Growzelt", led: "LED-Growlampe", luefter: "Rohrlüfter (EC, mit Drehzahlregler)", akf: "Aktivkohlefilter",
-  schlauch: "Abluftschlauch + Schellen", umluft: "Clip-Ventilator", toepfe: "Stofftöpfe", erde: "Erde (Light-Mix)", coco: "Coco-Substrat",
+  schlauch: "Abluftschlauch + Schellen", umluft: "Clip-Ventilator", toepfe: "Stofftöpfe", erde: "Erde (Light-Mix)", coco: "Coco-Substrat", aio: "All-in-One-Erde (vorgedüngt)",
   duenger: "Dünger (Wachstum + Blüte)", ph: "pH-Messgerät + pH-Minus", ec: "EC-Messgerät", hygro: "Thermo-Hygrometer",
   timer: "Zeitschaltuhr", spritzen: "Dosierspritzen / Messbecher", haenge: "Lampenaufhängung (Rollen)",
   pflicht: "Pflicht", sinnvoll: "sinnvoll", optional: "optional",
@@ -77,6 +77,7 @@ function berechne() {
   const pflanzen = parseInt(wert("pflanzen"));
   const auto = wert("sorte") === "auto";
   const coco = wert("medium") === "coco";
+  const aio = wert("medium") === "aio";          // vorgedüngte Erde: kein Dünger, kein pH-Messen
   const filter = document.getElementById("filter").checked;
   const preisKwh = lies("strompreis");
 
@@ -109,13 +110,13 @@ function berechne() {
     [TX.schlauch, `${lf.mm} mm`, 15, 30, "pflicht", "abluftschlauch"],
     [TX.umluft, TX.stueck(umluftN), 15 * umluftN, 30 * umluftN, "pflicht", "clip ventilator"],
     [TX.toepfe, TX.toepfeTxt(pflanzen, topfL), 4 * pflanzen, 8 * pflanzen, "pflicht", "stofftopf"],
-    [coco ? TX.coco : TX.erde, TX.erdeTxt(substratL), saecke * (coco ? 12 : 12), saecke * (coco ? 20 : 22), "pflicht", coco ? "coco" : "light mix"],
-    [TX.duenger, "", 30, 70, "pflicht", "dünger"],
-    [TX.ph, "", 25, 60, "pflicht", "ph messgerät"],
-    [TX.ec, "", 20, 50, coco ? "pflicht" : "sinnvoll", "ec messgerät"],
+    [aio ? TX.aio : coco ? TX.coco : TX.erde, TX.erdeTxt(substratL), saecke * (aio ? 28 : 12), saecke * (aio ? 40 : coco ? 20 : 22), "pflicht", aio ? "erde" : coco ? "coco" : "light mix"],
+    [TX.duenger, "", 30, 70, aio ? null : "pflicht", "dünger"],
+    [TX.ph, "", 25, 60, aio ? null : "pflicht", "ph messgerät"],
+    [TX.ec, "", 20, 50, aio ? null : coco ? "pflicht" : "sinnvoll", "ec messgerät"],
     [TX.hygro, "", 10, 25, "pflicht", "hygrometer"],
     [TX.timer, "", 10, 20, "pflicht", "zeitschaltuhr"],
-    [TX.spritzen, "", 5, 10, "sinnvoll", "spritze"]
+    [TX.spritzen, "", 5, 10, aio ? null : "sinnvoll", "spritze"]
   ].filter(z => z[4]);
 
   let summeMin = 0, summeMax = 0;
@@ -127,7 +128,7 @@ function berechne() {
   const kwhLicht = wMitte * 0.95 * lichtStunden / 1000;      // LEDs laufen selten auf 100 %
   const kwhLuft = (lf.watt * 0.6 * 24 + umluftN * 15 * 24) * wochen * 7 / 1000;
   const stromEuro = (kwhLicht + kwhLuft) * preisKwh;
-  const verbrauchEuro = saecke * 16 + 25;                     // Substrat + anteilig Dünger/pH-Minus
+  const verbrauchEuro = aio ? saecke * 34 : saecke * 16 + 25; // Substrat (+ anteilig Dünger/pH-Minus)
   const growEuro = stromEuro + verbrauchEuro;
 
   // Ertrag (vorsichtig, für Einsteiger): 0,4–0,8 g pro Watt

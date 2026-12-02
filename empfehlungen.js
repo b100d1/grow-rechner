@@ -101,6 +101,7 @@ const EMPFEHLUNGEN = {
   function duengerDerMarke() {
     const auswahl = document.getElementById("vorlage");
     const v = auswahl && typeof VORLAGEN !== "undefined" && VORLAGEN[auswahl.value];
+    if (v && v.ohneDuenger) return { titel: "Vorgedüngte Erde", grund: "All-in-One-Erde für den ganzen Grow: nur gießen, kein Dünger und kein pH-Messen nötig.", link: shop("erde") };
     if (v) return { titel: `${v.marke}-Dünger`, grund: `Alle Dünger von ${v.marke} für dein Düngeschema, als Einzelflaschen oder im Set.`, link: shop(v.marke) };
     return { titel: "Dünger", grund: "Bio- oder Mineraldünger für Erde, Coco und Hydro, von BioBizz bis CANNA.", link: shop("dünger") };
   }
