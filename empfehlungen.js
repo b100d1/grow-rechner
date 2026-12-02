@@ -101,7 +101,7 @@ const EMPFEHLUNGEN = {
   function duengerDerMarke() {
     const auswahl = document.getElementById("vorlage");
     const v = auswahl && typeof VORLAGEN !== "undefined" && VORLAGEN[auswahl.value];
-    if (v && v.ohneDuenger) return { titel: "Vorgedüngte Erde", grund: "All-in-One-Erde für den ganzen Grow: nur gießen, kein Dünger und kein pH-Messen nötig.", link: shop("erde") };
+    if (v && v.ohneDuenger) return { titel: "The Dope Mix (All-in-One-Erde)", grund: "Vorgedüngte Erde für den ganzen Grow: nur gießen, kein Dünger und kein pH-Messen nötig.", link: "https://dopemix.de/", partner: false };
     if (v) return { titel: `${v.marke}-Dünger`, grund: `Alle Dünger von ${v.marke} für dein Düngeschema, als Einzelflaschen oder im Set.`, link: shop(v.marke) };
     return { titel: "Dünger", grund: "Bio- oder Mineraldünger für Erde, Coco und Hydro, von BioBizz bis CANNA.", link: shop("dünger") };
   }
@@ -119,8 +119,8 @@ const EMPFEHLUNGEN = {
     </div>
     <div class="empfehlungen">
       ${produkte.map(p => `
-        <a class="empfehlung" href="${sicher(p.link || "#")}" target="_blank" rel="sponsored nofollow noopener">
-          <b>${sicher(p.titel)} *</b>
+        <a class="empfehlung" href="${sicher(p.link || "#")}" target="_blank" rel="${p.partner === false ? "noopener" : "sponsored nofollow noopener"}">
+          <b>${sicher(p.titel)}${p.partner === false ? "" : " *"}</b>
           <span>${sicher(p.grund)}</span>
           <em>Ansehen →</em>
         </a>`).join("")}
