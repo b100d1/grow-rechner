@@ -8,7 +8,7 @@
 
 (function () {
   // Adresse des Workers. Leer = Funktion ausgeblendet (noch nicht eingerichtet).
-  const KI_URL = "";
+  const KI_URL = "https://grow-rechner-ki.grow-rechner-ki.workers.dev";
 
   const karte = document.getElementById("kiKarte");
   if (!karte || !KI_URL) return;
