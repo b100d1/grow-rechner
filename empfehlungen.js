@@ -17,6 +17,9 @@ function shop(suchbegriff) {
   return "https://www.grow-shop24.de/?ref=growrechner#fcee/mobile/m=and&q=" + encodeURIComponent(suchbegriff).replace(/%20/g, "+");
 }
 
+// DryFerm-Partnerprogramm (5 % Provision, 30 Tage Cookie). Gutscheincode DANIEL = 5 % Rabatt für Besucher.
+const DRYFERM = "https://dryferm.de?bg_ref=y77Lnpzd9h";
+
 const EMPFEHLUNGEN = {
   vpd: [
     { titel: "Digitales Thermo-Hygrometer", grund: "Misst Temperatur und Luftfeuchte im Zelt, die Grundlage für jeden VPD-Wert.", link: shop("hygrometer") },
@@ -67,6 +70,7 @@ const EMPFEHLUNGEN = {
     { titel: "Dünger",                      grund: "Ein Dünger-Set reicht meist für mehrere Grows, das senkt die Kosten pro Gramm.", link: shop("dünger") }
   ],
   trocknung: [
+    { titel: "DryFerm Bag: Trocknen & Fermentieren im Beutel", grund: "Trocknet und fermentiert in einem Schritt, ohne Gläser lüften. Mit Code DANIEL sparst du 5 %.", link: DRYFERM },
     { titel: "Trocknungsnetz",              grund: "Platzsparendes Trocknen mit guter Luftzirkulation.", link: shop("trockennetz") },
     { titel: "Mini-Hygrometer für Gläser",  grund: "Überwacht die Luftfeuchte beim Fermentieren.", link: shop("mini hygrometer") },
     { titel: "Einmachgläser (Bügelglas)",   grund: "Zum luftdichten Lagern und Fermentieren.", link: shop("einmachglas") },
@@ -80,6 +84,7 @@ const EMPFEHLUNGEN = {
     { titel: "CalMag",                      grund: "Hilft bei Kalzium- und Magnesiummangel, dem häufigsten Mangel bei weichem Wasser und Coco.", link: shop("calmag") }
   ],
   ernte: [
+    { titel: "DryFerm Harvest-Kit", grund: "Beutel, Clips und Trimmschere für Trocknen und Fermentieren. Mit Code DANIEL sparst du 5 %.", link: DRYFERM },
     { titel: "Taschenmikroskop (60–100x)",  grund: "Damit erkennst du, ob die Trichome klar, milchig oder bernsteinfarben sind.", link: shop("mikroskop") },
     { titel: "Trocknungsnetz",              grund: "Platzsparendes Trocknen der Ernte mit guter Luftzirkulation.", link: shop("trockennetz") },
     { titel: "Mini-Hygrometer für Gläser",  grund: "Überwacht die Luftfeuchte beim Fermentieren in Einmachgläsern.", link: shop("mini hygrometer") },
