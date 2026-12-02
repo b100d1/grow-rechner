@@ -9,7 +9,7 @@ workers_dev = true
 # (npx wrangler kv namespace create LIMITS).
 [[kv_namespaces]]
 binding = "LIMITS"
-id = "HIER_KV_ID"
+id = "28e6996a9f104aff9c776924ea067a80"
 
 # Secrets (NICHT hier eintragen, sondern im Cloudflare-Dashboard bzw. mit wrangler secret put):
 #   ANTHROPIC_API_KEY  – API-Schlüssel von platform.claude.com
