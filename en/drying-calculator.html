@@ -42,6 +42,13 @@
       <h2>Your harvest</h2>
       <div class="eingaben">
         <div>
+          <label for="methode">Drying method</label>
+          <select id="methode">
+            <option value="haengen" selected>Hanging / net</option>
+            <option value="dryferm">DryFerm Bag</option>
+          </select>
+        </div>
+        <div>
           <label for="nass">Wet weight after trimming <small class="u-gew">(grams)</small></label>
           <input id="nass" type="number" value="400" min="0" step="any">
         </div>
@@ -71,11 +78,31 @@
       <p class="ideal" id="idealKlima"></p>
       <div class="kennzahlen">
         <div class="kennzahl"><b id="verlust">–</b><small>water evaporated so far</small></div>
-        <div class="kennzahl"><b>7–14 days</b><small>typical drying time</small></div>
-        <div class="kennzahl"><b>2–4 weeks</b><small>curing in jars</small></div>
+        <div class="kennzahl"><b id="dauer">7–14 days</b><small>typical drying time</small></div>
+        <div class="kennzahl"><b id="ferm">2–4 weeks</b><small id="fermText">curing in jars</small></div>
       </div>
       <div class="balken" style="height:14px;margin:1.2rem 0 .4rem"><div id="fortschritt" style="width:0"></div></div>
       <div class="ideal" id="fortschrittText" style="margin-top:0"></div>
+    </section>
+
+
+    <section class="card" id="dryfermKarte">
+      <div class="anzeige-kopf"><h2>How to dry in the DryFerm Bag</h2><span class="anzeige-label">Ad</span></div>
+      <p class="ideal" style="margin-top:0">Dry and cure in one bag: the film lets moisture out but keeps oxygen out. No hanging, no burping jars.</p>
+      <ol class="fehler-liste">
+        <li><div><b>Fill the bag</b><span>Remove the buds from the stem and take off excess leaves. Small resinous sugar leaves can stay.</span></div></li>
+        <li><div><b>Seal it airtight</b><span>With an impulse sealer, clamps or the DryFerm Bag Clips. A tight seal protects against mold and oxygen.</span></div></li>
+        <li><div><b>Store dark, ventilated &amp; temperate</b><span>Ideal is <strong>18–23 °C (64–73 °F)</strong> and at most <strong>45–55 % humidity</strong> in the room. Put the bags on a rack or net so air reaches all sides, not flat on a table.</span></div></li>
+        <li><div><b>Weigh daily</b><span>Enter the weight above under “Weight today”. The harvest loses the most in the first days. After <strong>7–12 days</strong> the weight stays constant and it's dry. Then let it rest another <strong>2–3 days</strong> so the remaining moisture evens out.</span></div></li>
+        <li><div><b>Cure &amp; store in the same bag</b><span>The bag replaces jars and humidity packs. The longer it cures, the more intense the result. Only open it when you want to use the harvest.</span></div></li>
+      </ol>
+      <p style="margin:1rem 0 .3rem"><a class="teilen-knopf" style="display:inline-block;text-decoration:none" href="https://dryferm.de?bg_ref=y77Lnpzd9h" target="_blank" rel="sponsored nofollow noopener">View the DryFerm Bag *</a></p>
+      <p class="ideal" style="margin:.4rem 0 0">Use code <strong>DANIEL</strong> for 5 % off your whole order (ships from Germany).</p>
+      <p class="werbehinweis" style="margin-top:.6rem">* Affiliate link: if you buy through this link or with the code, we earn a small commission at no extra cost to you. Instructions based on DryFerm's own guide.</p>
+    </section>
+    <section class="card" id="dryfermTeaser" style="border-left:4px solid var(--erde)">
+      <b>Tip: drying without hanging</b>
+      <p style="margin:.3rem 0 0">In the DryFerm Bag you dry and cure in one bag, no burping jars. <a href="#" id="zuDryferm">Select “DryFerm Bag” as method →</a></p>
     </section>
 
     <section class="card">
@@ -155,6 +182,13 @@
     const toC = f => (f - 32) * 5 / 9;
     if (navigator.language === "en-US") { unitsEl.value = "imperial"; document.getElementById("nass").value = 14; document.getElementById("temp").value = 66; }
 
+    const METHODS = {
+      haengen: { name: "Hanging", tMin: 15, tMax: 21, rMin: 55, rMax: 65, dauer: "7–14 days", ferm: "2–4 weeks", fermText: "curing in jars",
+                 ok: "Perfect drying climate: the harvest dries slowly and evenly." },
+      dryferm: { name: "DryFerm Bag", tMin: 18, tMax: 23, rMin: 45, rMax: 55, dauer: "7–12 days", ferm: "+ 2–3 days", fermText: "rest, then cure in the bag",
+                 ok: "Perfect room climate for the DryFerm Bag: put the bags on a rack and weigh daily." }
+    };
+
     function berechne() {
       document.querySelectorAll(".u-gew").forEach(el => el.textContent = imperial() ? "(oz)" : "(grams)");
       document.querySelectorAll(".u-temp").forEach(el => el.textContent = imperial() ? "(°F)" : "(°C)");
@@ -165,15 +199,22 @@
 
       const status = document.getElementById("status");
       let klasse, titel, tipp;
+      const m = METHODS[document.getElementById("methode").value] || METHODS.haengen;
       const probleme = [];
-      if (rh > 65) probleme.push("too humid"); else if (rh < 55) probleme.push("too dry");
-      if (temp < 15) probleme.push("too cool"); else if (temp > 21) probleme.push("too warm");
+      if (rh > m.rMax) probleme.push("too humid"); else if (rh < m.rMin) probleme.push("too dry");
+      if (temp < m.tMin) probleme.push("too cool"); else if (temp > m.tMax) probleme.push("too warm");
       const cap = x => x[0].toUpperCase() + x.slice(1);
-      if (!probleme.length) { klasse = "ok"; titel = "Ideal ✓"; tipp = "Perfect drying climate: the harvest dries slowly and evenly."; }
-      else if (rh > 65 || temp < 15) { klasse = "low"; titel = probleme.map(cap).join(" & "); tipp = "The harvest dries very slowly here and the risk of mold rises." + (rh > 65 ? " Lower the humidity (dehumidifier, more air exchange)." : "") + (temp < 15 ? " Make the drying room a little warmer." : ""); }
-      else { klasse = "high"; titel = probleme.map(cap).join(" & "); tipp = "The harvest dries too fast, which costs taste and aroma." + (rh < 55 ? " Raise the humidity, e.g. with a bowl of water or less exhaust." : "") + (temp > 21 ? " Find a cooler room." : ""); }
+      if (!probleme.length) { klasse = "ok"; titel = "Ideal ✓"; tipp = m.ok; }
+      else if (rh > m.rMax || temp < m.tMin) { klasse = "low"; titel = probleme.map(cap).join(" & "); tipp = "The harvest dries very slowly here and the risk of mold rises." + (rh > m.rMax ? " Lower the humidity (dehumidifier, more air exchange)." : "") + (temp < m.tMin ? " Make the room a little warmer." : ""); }
+      else { klasse = "high"; titel = probleme.map(cap).join(" & "); tipp = "The harvest dries too fast, which costs taste and aroma." + (rh < m.rMin ? " Raise the humidity, e.g. with a bowl of water or less exhaust." : "") + (temp > m.tMax ? " Find a cooler room." : ""); }
       const tAnz = imperial() ? `${Math.round(temp * 9 / 5 + 32)} °F` : `${Math.round(temp * 10) / 10} °C`;
-      document.getElementById("idealKlima").innerHTML = `Ideal for drying: <strong>${imperial() ? "60–70 °F" : "15–21 °C"}</strong> and <strong>55–65 % humidity</strong> · Yours: ${tAnz}, ${Math.round(rh)} %`;
+      const f = c => Math.round(c * 9 / 5 + 32);
+      document.getElementById("idealKlima").innerHTML = `${m.name}: ideal is <strong>${imperial() ? f(m.tMin) + "–" + f(m.tMax) + " °F" : m.tMin + "–" + m.tMax + " °C"}</strong> and <strong>${m.rMin}–${m.rMax} % humidity</strong> · Yours: ${tAnz}, ${Math.round(rh)} %`;
+      document.getElementById("dauer").textContent = m.dauer;
+      if (document.getElementById("ferm")) { document.getElementById("ferm").textContent = m.ferm; document.getElementById("fermText").textContent = m.fermText; }
+      const istBag = m === METHODS.dryferm;
+      document.getElementById("dryfermKarte").hidden = !istBag;
+      document.getElementById("dryfermTeaser").hidden = istBag;
       status.className = "status " + klasse; status.textContent = titel;
       document.getElementById("tipp").textContent = tipp;
 
@@ -182,7 +223,11 @@
         const verlust = (1 - aktuell / nass) * 100;
         document.getElementById("verlust").textContent = num(verlust, 0) + " %";
         balken.style.width = Math.min(100, verlust / 75 * 100) + "%";
-        text.textContent = verlust < 60 ? "Still very wet, keep drying."
+        text.textContent = document.getElementById("methode").value === "dryferm"
+          ? (verlust < 60 ? "Still very wet. Keep the bag closed and keep weighing daily."
+            : verlust < 70 ? "Almost there. Keep weighing daily until the weight stays the same."
+            : "If the weight stays the same now, it's dry. Let it rest 2–3 more days in the bag.")
+          : verlust < 60 ? "Still very wet, keep drying."
           : verlust < 70 ? "Almost there. Do the stem test daily from now on."
           : verlust <= 80 ? "Probably ready: do the stem test, then into the jars for curing."
           : "Already very dry. Get it into jars so the remaining moisture evens out.";
@@ -197,7 +242,8 @@
       const t = document.getElementById("temp"); t.value = imperial() ? Math.round(read("temp") * 9 / 5 + 32) : (toC(read("temp"))).toFixed(1);
       berechne();
     });
-    for (const id of ["nass", "aktuell", "temp", "rh"]) document.getElementById(id).addEventListener("input", berechne);
+    for (const id of ["nass", "aktuell", "temp", "rh", "methode"]) document.getElementById(id).addEventListener("input", berechne);
+    document.getElementById("zuDryferm").addEventListener("click", e => { e.preventDefault(); const sel = document.getElementById("methode"); sel.value = "dryferm"; sel.dispatchEvent(new Event("input", { bubbles: true })); sel.dispatchEvent(new Event("change", { bubbles: true })); document.querySelector(".card.ergebnis").scrollIntoView({ behavior: "smooth" }); });
     berechne();
   </script>
   <script src="../teilen.js"></script>

@@ -50,6 +50,13 @@
       <h2>Deine Ernte</h2>
       <div class="eingaben">
         <div>
+          <label for="methode">Trockenmethode</label>
+          <select id="methode">
+            <option value="haengen" selected>Hängend / Netz</option>
+            <option value="dryferm">DryFerm Bag</option>
+          </select>
+        </div>
+        <div>
           <label for="nass">Nassgewicht nach dem Trimmen <small>(Gramm)</small></label>
           <input id="nass" type="number" value="400" min="0" step="10">
         </div>
@@ -80,11 +87,32 @@
       <p class="ideal" id="idealKlima"></p>
       <div class="kennzahlen">
         <div class="kennzahl"><b id="verlust">–</b><small>Wasser bisher verdunstet</small></div>
-        <div class="kennzahl"><b>7–14 Tage</b><small>übliche Trocknungsdauer</small></div>
-        <div class="kennzahl"><b>2–4 Wochen</b><small>Fermentieren im Glas</small></div>
+        <div class="kennzahl"><b id="dauer">7–14 Tage</b><small>übliche Trocknungsdauer</small></div>
+        <div class="kennzahl"><b id="ferm">2–4 Wochen</b><small id="fermText">Fermentieren im Glas</small></div>
       </div>
       <div class="balken" style="height:14px;margin:1.2rem 0 .4rem"><div id="fortschritt" style="width:0"></div></div>
       <div class="ideal" id="fortschrittText" style="margin-top:0"></div>
+    </section>
+
+
+    <!-- ======== DRYFERM-ANLEITUNG (Anzeige) ======== -->
+    <section class="card" id="dryfermKarte">
+      <div class="anzeige-kopf"><h2>So trocknest du im DryFerm Bag</h2><span class="anzeige-label">Anzeige</span></div>
+      <p class="ideal" style="margin-top:0">Trocknen und Fermentieren in einem Beutel: Die Folie lässt Feuchtigkeit raus, aber keinen Sauerstoff rein. Kein Aufhängen, kein Gläser-Lüften.</p>
+      <ol class="fehler-liste">
+        <li><div><b>Beutel befüllen</b><span>Blüten vom Stiel trennen und überschüssige Blätter entfernen. Kleine harzige Blätter (Sugarleaves) dürfen bleiben.</span></div></li>
+        <li><div><b>Luftdicht verschließen</b><span>Mit Impulsschweißgerät, Klammern oder den DryFerm Bag Clips. Ein dichter Verschluss schützt vor Schimmel und Sauerstoff.</span></div></li>
+        <li><div><b>Dunkel, belüftet &amp; temperiert lagern</b><span>Ideal sind <strong>18–23 °C</strong> und höchstens <strong>45–55 % Luftfeuchte</strong> im Raum. Beutel auf ein Gitter oder Netz legen, damit Luft von allen Seiten drankommt, nicht flach auf den Tisch.</span></div></li>
+        <li><div><b>Täglich wiegen</b><span>Trag das Gewicht oben bei „Gewicht heute“ ein. In den ersten Tagen verliert die Ernte am meisten. Nach <strong>7–12 Tagen</strong> bleibt das Gewicht konstant, dann ist sie trocken. Danach noch <strong>2–3 Tage</strong> ruhen lassen, damit sich die Restfeuchte ausgleicht.</span></div></li>
+        <li><div><b>Reifen &amp; lagern im selben Beutel</b><span>Der Beutel ersetzt Gläser und Feuchtigkeitspads. Je länger die Reifung, desto intensiver das Ergebnis. Erst öffnen, wenn du die Ernte nutzen willst.</span></div></li>
+      </ol>
+      <p style="margin:1rem 0 .3rem"><a class="teilen-knopf" style="display:inline-block;text-decoration:none" href="https://dryferm.de?bg_ref=y77Lnpzd9h" target="_blank" rel="sponsored nofollow noopener">DryFerm Bag ansehen *</a></p>
+      <p class="ideal" style="margin:.4rem 0 0">Mit dem Code <strong>DANIEL</strong> sparst du 5 % auf die ganze Bestellung.</p>
+      <p class="werbehinweis" style="margin-top:.6rem">* Affiliate-Link: Wenn du über diesen Link oder mit dem Code kaufst, erhalten wir eine kleine Provision. Für dich ändert sich am Preis nichts. Anleitung nach Herstellerangaben von DryFerm.</p>
+    </section>
+    <section class="card" id="dryfermTeaser" style="border-left:4px solid var(--erde)">
+      <b>Tipp: Trocknen ohne Aufhängen</b>
+      <p style="margin:.3rem 0 0">Im DryFerm Bag trocknest und fermentierst du in einem Beutel, ganz ohne Gläser-Lüften. <a href="#" id="zuDryferm">Methode „DryFerm Bag“ auswählen →</a></p>
     </section>
 
     <!-- ======== 3. ERKLÄRTEXT ======== -->
@@ -168,6 +196,14 @@
     const zahl = (w, s = 1) => w.toLocaleString("de-DE", { minimumFractionDigits: s, maximumFractionDigits: s });
     const lies = id => parseFloat(document.getElementById(id).value) || 0;
 
+    // Trockenmethoden: Zielklima im Raum (DryFerm: Herstellerangaben)
+    const METHODEN = {
+      haengen: { name: "Hängend trocknen", tMin: 15, tMax: 21, rMin: 55, rMax: 65, dauer: "7–14 Tage", ferm: "2–4 Wochen", fermText: "Fermentieren im Glas",
+                 ok: "Perfektes Trocknungsklima: Die Ernte trocknet langsam und gleichmäßig." },
+      dryferm: { name: "DryFerm Bag", tMin: 18, tMax: 23, rMin: 45, rMax: 55, dauer: "7–12 Tage", ferm: "+ 2–3 Tage", fermText: "ruhen lassen, dann im Beutel reifen",
+                 ok: "Perfektes Raumklima für den DryFerm Bag: Beutel auf ein Gitter legen und täglich wiegen." }
+    };
+
     function berechne() {
       const nass = lies("nass"), aktuell = lies("aktuell"), temp = lies("temp"), rh = lies("rh");
       // Faustregel: ca. 75–80 % des Gewichts ist Wasser → Trockengewicht 20–25 % des Nassgewichts
@@ -176,14 +212,21 @@
       // Klima-Check
       const status = document.getElementById("status");
       let klasse, titel, tipp;
+      const m = METHODEN[document.getElementById("methode").value] || METHODEN.haengen;
       const probleme = [];
-      if (rh > 65) probleme.push("zu feucht"); else if (rh < 55) probleme.push("zu trocken");
-      if (temp < 15) probleme.push("zu kühl"); else if (temp > 21) probleme.push("zu warm");
-      const nass_ = rh > 65 || temp < 15;
-      if (!probleme.length) { klasse = "ok"; titel = "Ideal ✓"; tipp = "Perfektes Trocknungsklima: Die Ernte trocknet langsam und gleichmäßig."; }
-      else if (nass_) { klasse = "low"; titel = probleme.map(x => x[0].toUpperCase() + x.slice(1)).join(" & "); tipp = "Hier trocknet die Ernte sehr langsam, und das Schimmelrisiko steigt." + (rh > 65 ? " Senke die Luftfeuchte (Entfeuchter, mehr Luftaustausch)." : "") + (temp < 15 ? " Stell den Trockenraum etwas wärmer." : ""); }
-      else { klasse = "high"; titel = probleme.map(x => x[0].toUpperCase() + x.slice(1)).join(" & "); tipp = "Die Ernte trocknet zu schnell, das kostet Geschmack und Aroma." + (rh < 55 ? " Erhöhe die Luftfeuchte, z. B. mit einer Schale Wasser oder weniger Abluft." : "") + (temp > 21 ? " Such einen kühleren Raum." : ""); }
-      document.getElementById("idealKlima").innerHTML = `Ideal zum Trocknen: <strong>15–21 °C</strong> und <strong>55–65 % Luftfeuchte</strong> · Bei dir: ${zahl(temp, temp % 1 ? 1 : 0)} °C, ${zahl(rh, 0)} %`;
+      if (rh > m.rMax) probleme.push("zu feucht"); else if (rh < m.rMin) probleme.push("zu trocken");
+      if (temp < m.tMin) probleme.push("zu kühl"); else if (temp > m.tMax) probleme.push("zu warm");
+      const gross = x => x[0].toUpperCase() + x.slice(1);
+      if (!probleme.length) { klasse = "ok"; titel = "Ideal ✓"; tipp = m.ok; }
+      else if (rh > m.rMax || temp < m.tMin) { klasse = "low"; titel = probleme.map(gross).join(" & "); tipp = "Hier trocknet die Ernte sehr langsam, und das Schimmelrisiko steigt." + (rh > m.rMax ? " Senke die Luftfeuchte (Entfeuchter, mehr Luftaustausch)." : "") + (temp < m.tMin ? " Stell den Raum etwas wärmer." : ""); }
+      else { klasse = "high"; titel = probleme.map(gross).join(" & "); tipp = "Die Ernte trocknet zu schnell, das kostet Geschmack und Aroma." + (rh < m.rMin ? " Erhöhe die Luftfeuchte, z. B. mit einer Schale Wasser oder weniger Abluft." : "") + (temp > m.tMax ? " Such einen kühleren Raum." : ""); }
+      document.getElementById("idealKlima").innerHTML = `${m.name}: ideal sind <strong>${m.tMin}–${m.tMax} °C</strong> und <strong>${m.rMin}–${m.rMax} % Luftfeuchte</strong> · Bei dir: ${zahl(temp, temp % 1 ? 1 : 0)} °C, ${zahl(rh, 0)} %`;
+      document.getElementById("dauer").textContent = m.dauer;
+      document.getElementById("ferm").textContent = m.ferm;
+      document.getElementById("fermText").textContent = m.fermText;
+      const istBag = m === METHODEN.dryferm;
+      document.getElementById("dryfermKarte").hidden = !istBag;
+      document.getElementById("dryfermTeaser").hidden = istBag;
       status.className = "status " + klasse; status.textContent = titel;
       document.getElementById("tipp").textContent = tipp;
 
@@ -193,7 +236,11 @@
         const verlust = (1 - aktuell / nass) * 100;
         document.getElementById("verlust").textContent = zahl(verlust, 0) + " %";
         balken.style.width = Math.min(100, verlust / 75 * 100) + "%";
-        text.textContent = verlust < 60 ? "Noch sehr feucht, weiter trocknen lassen."
+        text.textContent = document.getElementById("methode").value === "dryferm"
+          ? (verlust < 60 ? "Noch sehr feucht. Beutel zu lassen und weiter täglich wiegen."
+            : verlust < 70 ? "Fast geschafft. Weiter täglich wiegen, bis das Gewicht konstant bleibt."
+            : "Bleibt das Gewicht jetzt gleich, ist die Ernte trocken. Noch 2–3 Tage im Beutel ruhen lassen.")
+          : verlust < 60 ? "Noch sehr feucht, weiter trocknen lassen."
           : verlust < 70 ? "Fast geschafft. Ab jetzt täglich den Stängel-Test machen."
           : verlust <= 80 ? "Wahrscheinlich bereit: Stängel-Test machen, dann ab ins Glas zum Fermentieren."
           : "Schon sehr trocken. Ab ins Glas, damit die Restfeuchte sich gleichmäßig verteilt.";
@@ -203,7 +250,8 @@
         text.textContent = aktuell > nass ? "⚠️ Das heutige Gewicht kann nicht höher sein als das Nassgewicht." : "Trag das heutige Gewicht ein, um den Trocknungsfortschritt zu sehen.";
       }
     }
-    for (const id of ["nass", "aktuell", "temp", "rh"]) document.getElementById(id).addEventListener("input", berechne);
+    for (const id of ["nass", "aktuell", "temp", "rh", "methode"]) document.getElementById(id).addEventListener("input", berechne);
+    document.getElementById("zuDryferm").addEventListener("click", e => { e.preventDefault(); const sel = document.getElementById("methode"); sel.value = "dryferm"; sel.dispatchEvent(new Event("input", { bubbles: true })); sel.dispatchEvent(new Event("change", { bubbles: true })); document.querySelector(".card.ergebnis").scrollIntoView({ behavior: "smooth" }); });
     berechne();
   </script>
   <script src="teilen.js"></script>
