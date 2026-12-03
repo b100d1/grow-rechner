@@ -10,8 +10,8 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-01 | Beitrag | VPD einfach erklärt | instagram/02-vpd-erklaert | gepostet |
 | 2026-12-01 | Beitrag | 5 Anfängerfehler | instagram/03-anfaengerfehler | gepostet |
 | 2026-12-02 | Reel | JETZT NEU: Mängel erkennen mit KI | druck/reel-grow-rechner-ki.mp4 | erinnert |
-| 2026-12-03 | Beitrag | KI-Mängelerkennung (4 Bilder) | instagram/10-ki-erkennung | erinnert |
-| 2026-12-04 | Beitrag | Wie viel Watt LED fürs Zelt? | instagram/04-led-watt | geplant |
+| 2026-12-03 | Beitrag | KI-Mängelerkennung (4 Bilder) | instagram/10-ki-erkennung | gepostet |
+| 2026-12-03 | Beitrag | Wie viel Watt LED fürs Zelt? (vorgezogen) | instagram/04-led-watt | erinnert |
 | 2026-12-06 | Reel | Was kostet dein erster Grow? | druck/reel-grow-kosten.mp4 | geplant |
 | 2026-12-08 | Beitrag | Der pH-Wert entscheidet alles | instagram/05-ph-wert | geplant |
 | 2026-12-10 | Beitrag | Welcher Lüfter passt? | instagram/06-abluft | geplant |
