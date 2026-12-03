@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!-- GROW-RECHNER – Ratgeber (erzeugt mit werkzeuge/ratgeber.py) -->
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rechner einbinden: VPD-Widget für deine Website | Grow-Rechner</title>
+  <meta name="description" content="Kostenloses VPD-Widget für Websites von Clubs, Shops und Blogs. Ein Code-Schnipsel, keine Cookies, kein Tracking.">
+  <link rel="canonical" href="https://grow-rechner.com/einbetten.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Grow-Rechner">
+  <meta property="og:title" content="Rechner einbinden: VPD-Widget">
+  <meta property="og:description" content="Kurze, verständliche Grow-Ratgeber mit Tabellen und Richtwerten, jeweils mit passendem Rechner zum direkten Ausrechnen.">
+  <meta property="og:url" content="https://grow-rechner.com/einbetten.html">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/index.jpg?v=3">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2f5e3b">
+</head>
+
+<body>
+  <nav class="kopfleiste" aria-label="Hauptmenü">
+    <a class="marke" href="./"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span>Grow-Rechner</span></a>
+    <div class="nav-links sprache"><a href="setup-planer.html">Setup-Planer</a><a href="mein-grow.html">Mein Grow</a><a href="diagnose.html">Diagnose</a><a href="ratgeber.html">Ratgeber</a><a class="sprache-link" href="en/setup-planner.html" hreflang="en" lang="en">English</a></div>
+  </nav>
+  <header>
+    <h1>Rechner auf deiner Website</h1>
+    <p>Für Clubs, Shops und Blogs: Bau den VPD-Rechner kostenlos auf deiner eigenen Seite ein. Ein Code-Schnipsel, fertig.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>So sieht es aus</h2>
+      <iframe src="widget/vpd.html" title="VPD-Rechner" width="100%" height="330" style="border:0;max-width:520px;display:block;margin:0 auto" loading="lazy"></iframe>
+    </section>
+    <section class="card">
+      <h2>Code zum Kopieren</h2>
+      <p class="ideal" style="margin-top:0">Füge diesen Code an der Stelle deiner Website ein, an der der Rechner erscheinen soll (z. B. in WordPress als Block „Individuelles HTML“).</p>
+      <pre id="code" style="white-space:pre-wrap;word-break:break-all;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:.8rem;font-size:.85rem">&lt;iframe src="https://grow-rechner.com/widget/vpd.html" title="VPD-Rechner" width="100%" height="330" style="border:0;max-width:520px" loading="lazy"&gt;&lt;/iframe&gt;</pre>
+      <button type="button" class="teilen-knopf" id="kopieren">Code kopieren</button> <span class="teilen-info" id="kopiert" aria-live="polite"></span>
+    </section>
+    <section class="card">
+      <h2>Gut zu wissen</h2>
+      <ul>
+        <li><strong>Kostenlos</strong> für alle nicht-kommerziellen und kommerziellen Seiten.</li>
+        <li><strong>Keine Cookies, kein Tracking:</strong> Das Widget lädt nur die Seite selbst und eine Schrift von grow-rechner.com. Für deine Datenschutzerklärung reicht in der Regel ein Hinweis auf eingebettete Inhalte von grow-rechner.com (GitHub Pages).</li>
+        <li>Passt sich automatisch an <strong>hellen und dunklen Modus</strong> und an die Breite an.</li>
+        <li>Fragen oder Wunsch nach einem anderen Rechner als Widget? <a href="mailto:growrechner.kontakt@gmail.com">growrechner.kontakt@gmail.com</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById("kopieren").addEventListener("click", async () => {
+      const t = document.getElementById("code").textContent;
+      try { await navigator.clipboard.writeText(t); document.getElementById("kopiert").textContent = "✓ Kopiert"; }
+      catch (e) { prompt("Code kopieren:", t); }
+    });
+  </script>
+  <footer>
+    <a href="./">← Alle Rechner</a> · <a href="ratgeber.html">Alle Ratgeber</a><br><br>
+    Grow-Rechner – Informationen für den legalen Eigenanbau gemäß Konsumcannabisgesetz (KCanG), ab 18 Jahren.<br>
+    Alle Angaben ohne Gewähr.
+    <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
+  </footer>
+  <script src="empfehlungen.js?v=7"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
+  <script src="ui.js"></script>
+</body>
+</html>

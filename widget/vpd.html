@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- GROW-RECHNER – VPD-Widget zum Einbetten (iframe). Ohne Tracking, ohne Cookies. -->
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>VPD-Rechner · Grow-Rechner</title>
+<style>
+@font-face{font-family:F;src:url(../fonts/fraunces-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:S;src:url(../fonts/source-sans-3-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:S;src:url(../fonts/source-sans-3-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--bg:#fffdf7;--text:#1e2620;--muted:#5d6559;--accent:#2f5e3b;--erde:#b4542d;--border:#e0d6c2;--feld:#f4efe4;--ok:#22a04b;--low:#3b7dd8;--high:#d9682a}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1f19;--text:#ebe5d6;--muted:#a4a796;--accent:#93c295;--erde:#e2916a;--border:#2f352c;--feld:#141712}}
+*{box-sizing:border-box}
+body{margin:0;font-family:S,system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.45}
+.w{padding:14px 16px 12px;border:1px solid var(--border);border-radius:10px;min-height:100vh}
+h1{font-family:F,Georgia,serif;font-weight:650;font-size:20px;margin:0 0 10px;color:var(--accent)}
+.e{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px}
+label{display:block;font-size:12px;font-weight:700;margin-bottom:3px}
+input,select{width:100%;font:inherit;padding:7px 8px;border:1px solid var(--border);border-radius:7px;background:var(--feld);color:var(--text)}
+.r{text-align:center;margin:12px 0 6px}
+.v{font-family:F,Georgia,serif;font-size:34px;font-weight:700;line-height:1.1}
+.v span{font-size:15px;color:var(--muted)}
+.s{display:inline-block;color:#fff;font-weight:700;font-size:13px;padding:3px 12px;border-radius:6px;margin-top:4px}
+.t{font-size:13px;color:var(--muted);margin:6px 0 0}
+.f{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--border);margin-top:10px;padding-top:8px;font-size:12px;color:var(--muted)}
+.f a{color:var(--accent);font-weight:700;text-decoration:none}
+@media (max-width:360px){.e{grid-template-columns:1fr 1fr}.e div:last-child{grid-column:span 2}}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>VPD-Rechner</h1>
+  <div class="e">
+    <div><label for="temp">Temperatur °C</label><input id="temp" type="number" value="25" step="0.5"></div>
+    <div><label for="rh">Luftfeuchte %</label><input id="rh" type="number" value="60" step="1" min="0" max="100"></div>
+    <div><label for="phase">Phase</label><select id="phase"><option value="keimling">Keimling</option><option value="wachstum" selected>Wachstum</option><option value="bluete">Blüte</option></select></div>
+  </div>
+  <div class="r">
+    <div class="v" id="vpd">–</div>
+    <div class="s" id="status">–</div>
+    <p class="t" id="tipp"></p>
+  </div>
+  <div class="f"><span>Blatt 2 °C kühler angenommen</span><a id="mehr" href="https://grow-rechner.com/vpd-rechner.html" target="_blank" rel="noopener">Mehr auf grow-rechner.com →</a></div>
+</div>
+<script>
+  const PH = { keimling: [0.4, 0.8], wachstum: [0.8, 1.2], bluete: [1.2, 1.6] };
+  const svp = t => 0.6108 * Math.exp((17.27 * t) / (t + 237.3));
+  const $ = id => document.getElementById(id);
+  const z = (w, s) => w.toLocaleString("de-DE", { minimumFractionDigits: s, maximumFractionDigits: s });
+  function rechnen() {
+    const t = parseFloat($("temp").value), rh = parseFloat($("rh").value), ph = $("phase").value, [mi, ma] = PH[ph];
+    if (isNaN(t) || isNaN(rh)) return;
+    const vpd = svp(t - 2) - svp(t) * rh / 100;
+    $("vpd").innerHTML = `${z(vpd, 2)} <span>kPa</span>`;
+    const lo = Math.round((svp(t - 2) - ma) / svp(t) * 100), hi = Math.round((svp(t - 2) - mi) / svp(t) * 100);
+    const [farbe, text] = vpd < mi ? ["var(--low)", "Zu niedrig (zu feucht)"] : vpd > ma ? ["var(--high)", "Zu hoch (zu trocken)"] : ["var(--ok)", "Ideal ✓"];
+    $("status").style.background = farbe; $("status").textContent = text;
+    $("tipp").textContent = `Ideal bei ${z(t, t % 1 ? 1 : 0)} °C: ca. ${Math.max(0, lo)}–${Math.min(100, hi)} % Luftfeuchte`;
+    $("mehr").href = `https://grow-rechner.com/vpd-rechner.html?temp=${t}&rh=${rh}&phase=${ph}`;
+  }
+  ["temp", "rh", "phase"].forEach(id => $(id).addEventListener("input", rechnen));
+  rechnen();
+</script>
+</body>
+</html>

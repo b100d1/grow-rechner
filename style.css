@@ -536,3 +536,8 @@ input, select, textarea, button { font-family: inherit; }
 .kontext-tipp a { display: flex; flex-direction: column; gap: .15rem; text-decoration: none; color: var(--text); }
 .kontext-tipp a span { font-size: .9rem; color: var(--muted); }
 .kontext-tipp a em { font-style: normal; font-weight: 700; color: var(--accent); font-size: .92rem; margin-top: .2rem; }
+
+/* ---------- Ratgeber-Tabellen (ohne VPD-Farben) ---------- */
+.info-tabelle { font-size: .95rem; text-align: left; }
+.info-tabelle th, .info-tabelle td { color: var(--text); font-weight: 400; border: 0; border-bottom: 1px solid var(--border); padding: .55rem .5rem; }
+.info-tabelle th { color: var(--muted); font-weight: 600; }
