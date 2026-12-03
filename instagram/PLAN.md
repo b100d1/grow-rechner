@@ -16,7 +16,9 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-08 | Beitrag | Der pH-Wert entscheidet alles | instagram/05-ph-wert | geplant |
 | 2026-12-10 | Beitrag | Welcher Lüfter passt? | instagram/06-abluft | geplant |
 | 2026-12-11 | Beitrag | Die Wiege-Methode beim Gießen | instagram/08-giessen | geplant |
+| 2026-12-12 | Beitrag | ANZEIGE: Trocknen – Netz oder Beutel? (DryFerm, Code DANIEL) | instagram/11-trocknen-netz-oder-beutel | geplant |
 | 2026-12-13 | Reel | VPD in 15 Sekunden (noch erstellen) | druck/reel-vpd.mp4 | zu erstellen |
+| 2026-12-14 | Story | Was brauchst du alles? Link-Sticker → grow-rechner.com/setup-planer.html (Partnerlinks grow-shop24 dort) | instagram/story-setup-planer.jpg | geplant |
 | 2026-12-15 | Beitrag | Was kostet eine Growbox? | instagram/09-was-kostet-growbox | geplant |
 
 Texte zu den Beiträgen: instagram/TEXTE.md. Neue Themen-Ideen: Trocknen & Fermentieren (DryFerm, Anzeige),

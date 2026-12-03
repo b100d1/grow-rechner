@@ -153,3 +153,21 @@ Kostenlose Grow-Rechner für deinen Homegrow 🌱 Dünger, VPD, Licht, Abluft un
 - Nicht mehr als ca. 30–40 Leuten pro Tag folgen oder schreiben (sonst sieht es nach Spam aus)
 - Kommentare unter anderen Grow-Beiträgen: **helfen**, nicht werben
 - Fotos aus dem Zelt: nur Pflanzen, nichts von der Wohnung oder dir
+
+### 11 · Trocknen: Netz oder Beutel? (`11-trocknen-netz-oder-beutel`) – ANZEIGE
+Bei Instagram zusätzlich „Bezahlte Partnerschaft“-Label nicht nötig (kein Auftrag), aber „Anzeige“ am Textanfang lassen.
+```
+Anzeige | Trocknen: Netz oder Beutel? 🍂
+
+Nach der Ernte entscheidet das Trocknen über Geschmack und Aroma. Hängend im Netz ist bewährt und günstig, im DryFerm Bag sparst du dir Aufhängen und Gläser-Lüften. Wichtig: Beide brauchen ein anderes Raumklima.
+
+Welche Methode nutzt du? 👇
+
+Den passenden Klima-Check für beide Methoden gibt's im Trocknungs-Rechner, Link in der Bio. Mit dem Code DANIEL sparst du 5 % bei DryFerm.
+
+#ernte #trocknen #homegrow #growtips #growbox #indoorgrowing #curing
+```
+
+### Story · Setup-Planer (`story-setup-planer.jpg`)
+Link-Sticker: `https://grow-rechner.com/setup-planer.html` · Sticker-Text: „Einkaufsliste“
+Text-Sticker oben: `erster grow? hier steht alles, was du brauchst`
