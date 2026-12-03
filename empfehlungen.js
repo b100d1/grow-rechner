@@ -141,3 +141,74 @@ const EMPFEHLUNGEN = {
     window.addEventListener("load", anzeigen); // nach gemerkten Werten / geteilten Links
   }
 })();
+
+// ------------------------------------------------------------
+// Empfehlung passend zum Ergebnis (erscheint direkt in der Ergebnis-Karte)
+// Nur, wenn das Ergebnis ein konkretes Problem zeigt, das ein Produkt löst.
+// ------------------------------------------------------------
+(function () {
+  const seite = (document.getElementById("empfehlungen") || {}).dataset?.seite;
+  if (!seite || document.documentElement.lang === "en") return;
+  const statusKlasse = () => { const s = document.getElementById("status"); return s ? ["low", "ok", "high"].find(k => s.classList.contains(k)) : null; };
+  const text = id => (document.getElementById(id) || {}).textContent || "";
+
+  const REGELN = {
+    vpd: () => statusKlasse() === "high"
+        ? { titel: "Luftbefeuchter", grund: "Deine Luft ist zu trocken. Ein Luftbefeuchter bringt den VPD in den Idealbereich.", link: shop("luftbefeuchter") }
+      : statusKlasse() === "low"
+        ? { titel: "Luftentfeuchter", grund: "Deine Luft ist zu feucht. Ein Entfeuchter senkt die Luftfeuchte und beugt Schimmel vor.", link: shop("luftentfeuchter") }
+      : null,
+    licht: () => {
+      if (statusKlasse() !== "low") return null;
+      const m = text("tipp").match(/ca\. ([\d.]+)–([\d.]+) echte Watt/);
+      return { titel: m ? `LED mit ${m[1]}–${m[2]} W` : "Stärkere LED-Growlampe",
+               grund: m ? "So viel echte Leistung braucht dein Zelt laut Rechner. Achte auf die echte Wattzahl, nicht auf die Werbeangabe." : "Deine Lampe ist für das Zelt zu schwach.", link: shop("led") };
+    },
+    zelt: () => {
+      const mm = (text("luefter").match(/\d+/) || [])[0];
+      if (!mm) return null;
+      return { titel: `Rohrlüfter ${mm} mm + Aktivkohlefilter`, grund: `Genau diese Größe empfiehlt der Rechner für dein Zelt. Lüfter und Filter brauchen denselben Anschluss (${mm} mm).`, link: shop(`rohrlüfter ${mm}`) };
+    },
+    diagnose: () => {
+      const top = (document.querySelector("#ergebnis b") || {}).textContent || "";
+      const KARTE = [
+        [/Spinnmilben/, "Raubmilben & Neemöl", "Gegen Spinnmilben helfen Raubmilben als Nützlinge oder Neemöl im Wachstum.", "raubmilben"],
+        [/Trauermücken/, "Gelbtafeln & Nematoden", "Gelbtafeln fangen die Mücken, Nematoden bekämpfen die Larven in der Erde.", "gelbtafel"],
+        [/pH-Wert/, "pH-Messgerät", "Ohne Messen ist der pH-Wert reine Glückssache. Ein digitales pH-Messgerät klärt das in Sekunden.", "ph messgerät"],
+        [/Überdüngung|Zu viel Stickstoff/, "EC-Messgerät", "Zeigt, wie stark deine Nährlösung wirklich ist, damit du nicht überdüngst.", "ec messgerät"],
+        [/Magnesium|Calcium/, "CalMag", "Ergänzt Calcium und Magnesium, besonders bei weichem Wasser oder Coco.", "calmag"],
+        [/Stickstoffmangel|Eisen|Kalium/, "Dünger", "Passender Dünger für deine Phase, mit dem Dünger-Rechner richtig dosiert.", "dünger"],
+        [/Grauschimmel|Mehltau/, "Luftentfeuchter", "Schimmel mag feuchte, stehende Luft. Ein Entfeuchter senkt die Luftfeuchte.", "luftentfeuchter"],
+        [/Zu viel gegossen/, "Feuchtigkeitsmesser", "Zeigt, ob der Topf wirklich Wasser braucht.", "feuchtigkeitsmesser"],
+        [/Hitzestress/, "Thermo-Hygrometer", "Behalte Temperatur und Luftfeuchte im Zelt immer im Blick.", "hygrometer"]
+      ];
+      const t = KARTE.find(([re]) => re.test(top));
+      return t ? { titel: t[1], grund: t[2], link: shop(t[3]) } : null;
+    }
+  };
+  const regel = REGELN[seite];
+  if (!regel) return;
+  const sicher = t => String(t).replace(/[&<>"']/g, z => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[z]));
+
+  function zeigen() {
+    const karte = document.querySelector(".card.ergebnis");
+    if (!karte) return;
+    let box = karte.querySelector(".kontext-tipp");
+    const e = regel();
+    if (!e) { if (box) box.remove(); return; }
+    if (!box) {
+      box = document.createElement("div"); box.className = "kontext-tipp";
+      const leiste = karte.querySelector(".teilen-leiste");
+      leiste ? leiste.before(box) : karte.appendChild(box);
+    }
+    box.innerHTML = `<div class="kontext-kopf"><span>Passt zu deinem Ergebnis</span><span class="anzeige-label">Anzeige</span></div>
+      <a href="${sicher(e.link)}" target="_blank" rel="sponsored nofollow noopener"><b>${sicher(e.titel)} *</b><span>${sicher(e.grund)}</span><em>Im Shop ansehen →</em></a>`;
+  }
+  const spaeter = () => setTimeout(zeigen, 60);
+  document.addEventListener("input", spaeter);
+  document.addEventListener("change", spaeter);
+  document.addEventListener("click", spaeter);
+  window.addEventListener("load", spaeter);
+  spaeter();
+})();
+

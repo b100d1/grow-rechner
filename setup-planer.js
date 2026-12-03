@@ -158,6 +158,8 @@ function zeichne(r) {
     </li>`;
   }).join("");
   document.getElementById("werbehinweis").hidden = !werbung;
+  const set = document.getElementById("komplettset");
+  if (set) set.hidden = EN;
 
   const erledigt = r.liste.filter(z => haken["h-" + z[5].replace(/\W+/g, "-")]).length;
   document.getElementById("fortschritt").textContent = EN

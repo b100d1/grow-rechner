@@ -133,4 +133,28 @@
   karte.hidden = false;
   karte.innerHTML = `<h2>${EN ? "This week" : "Diese Woche wichtig"}: ${titel}</h2>` +
     `<ul class="aufgaben">${liste.map(x => `<li>${x}</li>`).join("")}</ul>`;
+
+  // ---------- Rechtzeitig besorgen (nur deutsche Seite, Partnerlinks) ----------
+  if (EN) return;
+  const shop = q => "https://www.grow-shop24.de/?ref=growrechner#fcee/mobile/m=and&q=" + encodeURIComponent(q).replace(/%20/g, "+");
+  let marke = null;
+  try {
+    const basis = location.pathname.replace(/(en\/)?[^/]*$/, "");
+    const k = "grow-rechner:" + basis + "duenger-rechner.html";
+    if (localStorage.getItem(k + ":an") === "1") {
+      const v = new URLSearchParams(localStorage.getItem(k) || "").get("vorlage");
+      if (v && typeof VORLAGEN !== "undefined" && VORLAGEN[v] && !VORLAGEN[v].ohneDuenger) marke = typeof VORLAGEN[v].marke === "object" ? VORLAGEN[v].marke.de : VORLAGEN[v].marke;
+    }
+  } catch (e) {}
+  let tipp = null;
+  const blueteStart = auto ? 28 : veg;
+  if (t >= 0 && t < blueteStart && blueteStart - t <= 10)
+    tipp = { titel: marke ? `${marke}-Blütedünger` : "Blütedünger", text: `In ca. ${blueteStart - t} Tagen beginnt die Blüte. Hast du den Blütedünger schon da?`, link: shop(marke ? marke + " bloom" : "blütedünger") };
+  else if (t >= ernte - 21 && t <= ernte + 7)
+    tipp = { titel: "DryFerm Bag", text: "Die Ernte naht: Trocknen und Fermentieren in einem Beutel. Mit Code DANIEL sparst du 5 %.", link: "https://dryferm.de?bg_ref=y77Lnpzd9h" };
+  else if (t < 0)
+    tipp = { titel: "Setup-Planer", text: "Fehlt noch Ausrüstung? Der Setup-Planer zeigt dir die komplette Einkaufsliste.", link: "setup-planer.html", intern: true };
+  if (tipp) karte.insertAdjacentHTML("beforeend",
+    `<div class="kontext-tipp" style="margin:1rem 0 0;max-width:none"><div class="kontext-kopf"><span>Rechtzeitig besorgen</span>${tipp.intern ? "" : '<span class="anzeige-label">Anzeige</span>'}</div>` +
+    `<a href="${tipp.link}"${tipp.intern ? "" : ' target="_blank" rel="sponsored nofollow noopener"'}><b>${tipp.titel}${tipp.intern ? "" : " *"}</b><span>${tipp.text}</span><em>${tipp.intern ? "Zum Setup-Planer →" : "Im Shop ansehen →"}</em></a></div>`);
 })();
