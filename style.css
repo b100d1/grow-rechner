@@ -541,3 +541,8 @@ input, select, textarea, button { font-family: inherit; }
 .info-tabelle { font-size: .95rem; text-align: left; }
 .info-tabelle th, .info-tabelle td { color: var(--text); font-weight: 400; border: 0; border-bottom: 1px solid var(--border); padding: .55rem .5rem; }
 .info-tabelle th { color: var(--muted); font-weight: 600; }
+.ratgeber-foto { margin: .4rem 0 1.2rem; }
+.ratgeber-foto img { object-fit: cover; max-height: 70vh; }
+.ratgeber-foto figcaption { position: static; display: block; background: var(--card); color: var(--muted); font-weight: 400; font-size: .88rem; padding: .55rem .8rem; border-radius: 0; }
+.sym-bild { width: 40px; height: 40px; flex-shrink: 0; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 2px; }
+.symptome label { align-items: center; }

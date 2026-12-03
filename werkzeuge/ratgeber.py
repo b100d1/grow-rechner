@@ -36,7 +36,7 @@ def kopf(datei, titel, beschreibung, bild):
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="https://grow-rechner.com/vorschau/{bild}.jpg?v=3">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -61,6 +61,15 @@ def faq_block(faq):
     </script>
 '''
 
+def foto(s):
+    if "foto" not in s: return ""
+    src, w, h, alt, unter = s["foto"]
+    return f'''
+    <figure class="banner ratgeber-foto">
+      <img src="bilder/{src}" width="{w}" height="{h}" alt="{alt}" loading="lazy" style="aspect-ratio:{w}/{h}">
+      <figcaption>{unter}</figcaption>
+    </figure>'''
+
 def rechner_box(links):
     k = "".join(f'<li><div><b><a href="{h}">{t}</a></b><span>{d}</span></div></li>' for h, t, d in links)
     return f'''
@@ -72,6 +81,7 @@ def rechner_box(links):
 
 SEITEN = [
   dict(datei="ratgeber-led-watt-growzelt.html", bild="licht-rechner", seite="licht",
+    foto=("zelt-led.jpg", 1200, 792, "Growzelt mit LED über einer gleichmäßigen Fläche aus Blüten", "Aus meinem Zelt: eine LED, gleichmäßige Fläche bis in die Ecken"),
     titel="Wie viel Watt LED für mein Growzelt? Tabelle für jede Zeltgröße",
     h1="Wie viel Watt LED braucht mein Zelt?",
     intro="Die kurze Antwort für jede gängige Zeltgröße, plus warum die Zahl auf der Verpackung oft nicht stimmt.",
@@ -133,6 +143,7 @@ SEITEN = [
          ("Muss ich vor oder nach dem Düngen messen?", "<strong>Nach dem Düngen.</strong> Dünger verändert den pH-Wert, deshalb erst alles mischen, dann messen und einstellen.")]),
 
   dict(datei="ratgeber-gelbe-blaetter.html", bild="diagnose", seite="diagnose",
+    foto=("vergilben-spaete-bluete.jpg", 900, 1200, "Blüte mit gelben Blatträndern und Spitzen in der späten Blüte", "Aus meinem Zelt, späte Blüte: Gelbe Ränder an den Blättern rund um die Blüte sind hier normal. Die Pflanze zieht ihre Reserven aus den Blättern."),
     titel="Gelbe Blätter beim Growen: Ursachen erkennen und beheben",
     h1="Gelbe Blätter: Was steckt dahinter?",
     intro="Wo die Blätter gelb werden, verrät meist schon die Ursache. Hier die häufigsten Muster und was du dagegen tun kannst.",
@@ -195,7 +206,7 @@ for s in SEITEN:
     <p>{s["intro"]}</p>
   </header>
 
-  <main>{s["inhalt"]}
+  <main>{foto(s)}{s["inhalt"]}
 {rechner_box(s["links"])}
     <section id="empfehlungen" data-seite="{s["seite"]}"></section>
 {faq_block(s["faq"])}  </main>
