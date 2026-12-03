@@ -77,6 +77,7 @@
       <div class="gross-wert" id="trocken">–</div>
       <div class="status" id="status">–</div>
       <p class="tipp" id="tipp"></p>
+      <p class="ideal" id="idealKlima"></p>
       <div class="kennzahlen">
         <div class="kennzahl"><b id="verlust">–</b><small>Wasser bisher verdunstet</small></div>
         <div class="kennzahl"><b>7–14 Tage</b><small>übliche Trocknungsdauer</small></div>
@@ -175,9 +176,14 @@
       // Klima-Check
       const status = document.getElementById("status");
       let klasse, titel, tipp;
-      if (rh > 65 || temp < 15) { klasse = "low"; titel = "Zu feucht / zu kühl"; tipp = "Hier trocknet die Ernte sehr langsam, und das Schimmelrisiko steigt. Senke die Luftfeuchte (Entfeuchter, mehr Luftaustausch) auf 55–65 %."; }
-      else if (rh < 55 || temp > 21) { klasse = "high"; titel = "Zu trocken / zu warm"; tipp = "Die Ernte trocknet zu schnell, das kostet Geschmack und Aroma. Ziel sind etwa 15–21 °C und 55–65 % Luftfeuchte."; }
-      else { klasse = "ok"; titel = "Gutes Trocknungsklima ✓"; tipp = "Temperatur und Luftfeuchte passen. Die Ernte trocknet langsam und gleichmäßig."; }
+      const probleme = [];
+      if (rh > 65) probleme.push("zu feucht"); else if (rh < 55) probleme.push("zu trocken");
+      if (temp < 15) probleme.push("zu kühl"); else if (temp > 21) probleme.push("zu warm");
+      const nass_ = rh > 65 || temp < 15;
+      if (!probleme.length) { klasse = "ok"; titel = "Ideal ✓"; tipp = "Perfektes Trocknungsklima: Die Ernte trocknet langsam und gleichmäßig."; }
+      else if (nass_) { klasse = "low"; titel = probleme.map(x => x[0].toUpperCase() + x.slice(1)).join(" & "); tipp = "Hier trocknet die Ernte sehr langsam, und das Schimmelrisiko steigt." + (rh > 65 ? " Senke die Luftfeuchte (Entfeuchter, mehr Luftaustausch)." : "") + (temp < 15 ? " Stell den Trockenraum etwas wärmer." : ""); }
+      else { klasse = "high"; titel = probleme.map(x => x[0].toUpperCase() + x.slice(1)).join(" & "); tipp = "Die Ernte trocknet zu schnell, das kostet Geschmack und Aroma." + (rh < 55 ? " Erhöhe die Luftfeuchte, z. B. mit einer Schale Wasser oder weniger Abluft." : "") + (temp > 21 ? " Such einen kühleren Raum." : ""); }
+      document.getElementById("idealKlima").innerHTML = `Ideal zum Trocknen: <strong>15–21 °C</strong> und <strong>55–65 % Luftfeuchte</strong> · Bei dir: ${zahl(temp, temp % 1 ? 1 : 0)} °C, ${zahl(rh, 0)} %`;
       status.className = "status " + klasse; status.textContent = titel;
       document.getElementById("tipp").textContent = tipp;
 

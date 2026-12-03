@@ -68,6 +68,7 @@
       <div class="gross-wert" id="trocken">–</div>
       <div class="status" id="status">–</div>
       <p class="tipp" id="tipp"></p>
+      <p class="ideal" id="idealKlima"></p>
       <div class="kennzahlen">
         <div class="kennzahl"><b id="verlust">–</b><small>water evaporated so far</small></div>
         <div class="kennzahl"><b>7–14 days</b><small>typical drying time</small></div>
@@ -164,9 +165,15 @@
 
       const status = document.getElementById("status");
       let klasse, titel, tipp;
-      if (rh > 65 || temp < 15) { klasse = "low"; titel = "Too humid / too cool"; tipp = "The harvest dries very slowly here and the risk of mold rises. Lower humidity (dehumidifier, more air exchange) to 55–65 %."; }
-      else if (rh < 55 || temp > 21) { klasse = "high"; titel = "Too dry / too warm"; tipp = "The harvest dries too fast, which costs taste and aroma. Aim for about 15–21 °C (60–70 °F) and 55–65 % humidity."; }
-      else { klasse = "ok"; titel = "Good drying climate ✓"; tipp = "Temperature and humidity are right. The harvest dries slowly and evenly."; }
+      const probleme = [];
+      if (rh > 65) probleme.push("too humid"); else if (rh < 55) probleme.push("too dry");
+      if (temp < 15) probleme.push("too cool"); else if (temp > 21) probleme.push("too warm");
+      const cap = x => x[0].toUpperCase() + x.slice(1);
+      if (!probleme.length) { klasse = "ok"; titel = "Ideal ✓"; tipp = "Perfect drying climate: the harvest dries slowly and evenly."; }
+      else if (rh > 65 || temp < 15) { klasse = "low"; titel = probleme.map(cap).join(" & "); tipp = "The harvest dries very slowly here and the risk of mold rises." + (rh > 65 ? " Lower the humidity (dehumidifier, more air exchange)." : "") + (temp < 15 ? " Make the drying room a little warmer." : ""); }
+      else { klasse = "high"; titel = probleme.map(cap).join(" & "); tipp = "The harvest dries too fast, which costs taste and aroma." + (rh < 55 ? " Raise the humidity, e.g. with a bowl of water or less exhaust." : "") + (temp > 21 ? " Find a cooler room." : ""); }
+      const tAnz = imperial() ? `${Math.round(temp * 9 / 5 + 32)} °F` : `${Math.round(temp * 10) / 10} °C`;
+      document.getElementById("idealKlima").innerHTML = `Ideal for drying: <strong>${imperial() ? "60–70 °F" : "15–21 °C"}</strong> and <strong>55–65 % humidity</strong> · Yours: ${tAnz}, ${Math.round(rh)} %`;
       status.className = "status " + klasse; status.textContent = titel;
       document.getElementById("tipp").textContent = tipp;
 
