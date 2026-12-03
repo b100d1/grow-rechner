@@ -159,7 +159,7 @@ Bei Instagram zusätzlich „Bezahlte Partnerschaft“-Label nicht nötig (kein 
 ```
 Anzeige | Trocknen: Netz oder Beutel? 🍂
 
-Nach der Ernte entscheidet das Trocknen über Geschmack und Aroma. Hängend im Netz ist bewährt und günstig, im DryFerm Bag sparst du dir Aufhängen und Gläser-Lüften. Wichtig: Beide brauchen ein anderes Raumklima.
+Nach der Ernte entscheidet das Trocknen über Geschmack und Aroma. Hängend im Netz ist bewährt und günstig. Ich hab zuletzt den DryFerm Bag getestet: kein Aufhängen, kein Gläser-Lüften, und er funktioniert genau wie beschrieben. Wichtig: Beide Methoden brauchen ein anderes Raumklima.
 
 Welche Methode nutzt du? 👇
 
