@@ -19,7 +19,7 @@
   const sicher = s => String(s).replace(/[&<>"']/g, z => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[z]));
 
   // Schemata, die für Hydro/DWC gedacht sind
-  const HYDRO = ["canna-aqua", "canna-hydro", "tripart-hydro", "hesi-hydro", "plagron-hydro", "dutchpro-hydro", "advanced-ph-perfect"];
+  const HYDRO = ["canna-aqua", "canna-hydro", "tripart-hydro", "athena-pro-konzentrat", "athena-pro-pulver", "hesi-hydro", "plagron-hydro", "dutchpro-hydro", "advanced-ph-perfect"];
   const PH_ZIEL = 5.8, PH_MIN = 5.5, PH_MAX = 6.0;
 
   // ---------- Auswahl aufbauen ----------

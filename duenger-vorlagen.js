@@ -12,7 +12,7 @@
 //
 // Quellen (offizielle Herstellertabellen, abgelesen von den Bildern):
 //   DutchPro Düngetabellen V6.1 ohne extra CO2 · BioBizz Düngerschema DE 2020 ·
-//   CANNA Terra / Coco / Hydro / Aqua / BIOCANNA (canna-de.com, Stand 12/2026) · Terra Aquatica TriPart · Plagron Zuchtschema PL-23-083/04/DE ·
+//   CANNA Terra / Coco / Hydro / Aqua / BIOCANNA (canna-de.com, Stand 12/2026) · Terra Aquatica TriPart · Athena Pro Program with Fade (metrisch) · Plagron Zuchtschema PL-23-083/04/DE ·
 //   Hesi Zuchtschema Erde/Coco/Hydro · Advanced Nutrients Top Shelf pH Perfect Recipe (Global)
 // ============================================================
 
@@ -214,6 +214,40 @@ const HESI_PK = { name: "PK 13/14", ml: [_, _, _, _, _, _, 0.25, 0.5, 0.75, 1.5,
 const HESI_HINWEISE = [T("Licht laut Hesi: 18 Stunden bis zum Ende der Wachstumsphase, ab der Blüte 12 Stunden.",
                          "Light according to Hesi: 18 hours until the end of veg, 12 hours from flowering.")];
 
+// Athena Pro Line – "Pro Program with Fade" (metrisch). Spalten: Klon, Wachstum W1–W4, Blüte W1–W9, Spülen
+const WOCHEN_ATHENA = [
+  { ...T("Klon / Steckling (Vorbehandlung & Düngung)", "Clone (pre-soak & feed)"), typ: "veg" },
+  ...[1, 2, 3, 4].map(n => ({ ...T(`Wachstum – Woche ${n}`, `Veg – week ${n}`), typ: "veg" })),
+  ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => ({ ...T(`Blüte – Woche ${n}`, `Flower – week ${n}`), typ: "bluete" })),
+  { ...T("Spülen (Coco: letzte 3 Tage, Steinwolle: letzter Tag)", "Flush (coco: last 3 days, rockwool: last day)"), typ: "spuelen" }
+];
+const athenaPlan = p => !p.inBluete ? Math.min(Math.max(p.woche, 1), 4)
+  : p.rest <= 3 ? 14 : 4 + Math.min(p.woche, 9);
+// Werte pro 10 l → pro Liter. g = Pulver abwiegen, k = ml aus 226-g/l-Konzentrat
+function athena(einheit) {
+  const g = einheit === "g";
+  const grow = g ? 2.03 : 9, bloom = g ? 2.03 : 9, bloomKlon = g ? 1.29 : 5.7, core = g ? 1.22 : 5.4, coreKlon = g ? 0.77 : 3.4;
+  const e = g ? "g" : "ml";
+  return [
+    { name: "Pro Grow",  ml: [_, grow, grow, grow, grow, _, _, _, _, _, _, _, _, _, _], einheit: e },
+    { name: "Pro Bloom", ml: [bloomKlon, _, _, _, _, ...Array(9).fill(bloom), _], einheit: e },
+    { name: "Pro Core",  ml: [coreKlon, core, core, core, core, core, core, core, core, core, core, core, _, _, _], einheit: e,
+      notiz: { 11: T("bei robusten Sorten laut Athena schon ab Woche 7 gegen Fade tauschen", "for resilient cultivars Athena suggests swapping to Fade from week 7") } },
+    { name: "Fade",      ml: [_, _, _, _, _, _, _, _, _, _, _, _, 5.1, 5.1, _], notiz: T("ersetzt Pro Core in Woche 8–9 – danach pH-Wert prüfen", "replaces Pro Core in weeks 8–9 – check pH after switching") },
+    { name: "Cleanse",   ml: [0.3, ...Array(13).fill([0.5, 1.3]), 2.6], notiz: { 14: T("mit Osmosewasser, Ziel-EC unter 0,1", "with RO water, target EC below 0.1") } }
+  ];
+}
+const ATHENA_EC = ["2,0", ...Array(13).fill("3,0"), "unter 0,1"];
+const ATHENA_HINWEISE = [
+  T("Reihenfolge: Balance → Pro Grow/Bloom → Pro Core → Fade → Cleanse. Jedes Produkt einzeln einrühren – Konzentrate nie miteinander mischen, sonst flockt es aus.",
+    "Order: Balance → Pro Grow/Bloom → Pro Core → Fade → Cleanse. Stir in each product separately – never combine concentrates, they precipitate."),
+  T("Balance dient als pH-Plus (beim Klon zur pH-Erhöhung). Ziel-pH: Coco/Steinwolle 5,8–6,2, Torf 6,0–6,4, Klon 5,6.",
+    "Balance is used as pH up (for clones). Target pH: coco/rockwool 5.8–6.2, peat 6.0–6.4, clones 5.6."),
+  T("Vorbehandlung: Coco auf pH 5,5–5,8 und EC 3,5–4,0 einweichen, Steinwolle auf pH 5,0–5,5 und EC 2,5–3,0.",
+    "Pre-soak: coco at pH 5.5–5.8 and EC 3.5–4.0, rockwool at pH 5.0–5.5 and EC 2.5–3.0."),
+  T("Die Wochenzahl an die Sorte anpassen – Athena nennt das Schema ausdrücklich eine Basisempfehlung.", "Adjust the number of weeks to the cultivar – Athena calls this a baseline recommendation.")
+];
+
 // Advanced Nutrients – Rezept "Top Shelf pH Perfect Grow, Micro, Bloom" (Global)
 const WOCHEN_AN = [
   ...[1, 2, 3, 4].map(n => ({ ...T(`Wachstum – Woche ${n} (18 h Licht)`, `Grow – week ${n} (18 h light)`), typ: "veg" })),
@@ -340,6 +374,24 @@ const VORLAGEN = {
       { name: "Aqua Flores B", ml: cannaFlores([30, 38], [26, 34], [26, 34]), notiz: NOTIZ_AB }
     ], { flush: false }),
     hinweise: cannaHinweise("0,2"), quelle: T("aktuelles CANNA-Aqua-Düngeschema (canna-de.com)", "current CANNA Aqua feeding chart (canna-de.com)")
+  },
+
+  // ---------- Athena ----------
+  "athena-pro-konzentrat": {
+    marke: "Athena", titel: T("Athena Pro Line – aus Konzentrat (226 g/l)", "Athena Pro Line – from concentrate (226 g/L)"), medium: T("Coco/Steinwolle/Hydro", "coco/rockwool/hydro"),
+    wochen: WOCHEN_ATHENA, start: 5, ph: "5,8 – 6,2", ec: ATHENA_EC, planIndex: athenaPlan,
+    produkte: athena("k"),
+    hinweise: [T("Mengen in ml aus selbst angesetztem Konzentrat: 226 g Pulver pro Liter. Konzentrat prüfen: 5,4 ml Pro Core in 1 l Osmosewasser ≈ EC 1,5 · 9 ml Pro Grow/Bloom in 1 l ≈ EC 1,9.",
+                 "Amounts in ml of your own stock concentrate: 226 g powder per liter. Validate: 5.4 ml Pro Core in 1 L RO water ≈ EC 1.5 · 9 ml Pro Grow/Bloom in 1 L ≈ EC 1.9."), ...ATHENA_HINWEISE],
+    quelle: T("offizielles Athena „Pro Program with Fade“ (metrisch, Konzentrat 226 g/l)", "official Athena “Pro Program with Fade” (metric, 226 g/L concentrate)")
+  },
+  "athena-pro-pulver": {
+    marke: "Athena", titel: T("Athena Pro Line – Pulver abwiegen", "Athena Pro Line – weighing powder"), medium: T("Coco/Steinwolle/Hydro", "coco/rockwool/hydro"),
+    wochen: WOCHEN_ATHENA, start: 5, ph: "5,8 – 6,2", ec: ATHENA_EC, planIndex: athenaPlan,
+    produkte: athena("g"),
+    hinweise: [T("Pro Grow, Pro Bloom und Pro Core in Gramm (Feinwaage), Fade und Cleanse in ml. Für gleichmäßige Ergebnisse empfiehlt Athena, aus einem Konzentrat zu mischen.",
+                 "Pro Grow, Pro Bloom and Pro Core in grams (precision scale), Fade and Cleanse in ml. For the most consistent results Athena recommends mixing from a stock concentrate."), ...ATHENA_HINWEISE],
+    quelle: T("offizielles Athena „Pro Program with Fade“ (metrisch, nach Gewicht)", "official Athena “Pro Program with Fade” (metric, by weight)")
   },
 
   // ---------- Terra Aquatica ----------
