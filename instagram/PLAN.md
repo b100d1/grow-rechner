@@ -12,7 +12,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-02 | Reel | JETZT NEU: Mängel erkennen mit KI | druck/reel-grow-rechner-ki.mp4 | erinnert |
 | 2026-12-03 | Beitrag | Wie viel Watt LED fürs Zelt? (vorgezogen) | instagram/04-led-watt | erinnert |
 | 2026-12-06 | Reel | Was kostet dein erster Grow? | druck/reel-grow-kosten.mp4 | geplant |
-| 2026-12-08 | Beitrag | Der pH-Wert entscheidet alles | instagram/05-ph-wert | geplant |
+| 2026-12-04 | Beitrag | Der pH-Wert entscheidet alles (vorgezogen) | instagram/05-ph-wert | erinnert |
 | 2026-12-10 | Beitrag | Welcher Lüfter passt? | instagram/06-abluft | geplant |
 | 2026-12-11 | Beitrag | Die Wiege-Methode beim Gießen | instagram/08-giessen | geplant |
 | 2026-12-12 | Beitrag | ANZEIGE: Trocknen – Netz oder Beutel? (DryFerm, Code DANIEL) | instagram/11-trocknen-netz-oder-beutel | geplant |
