@@ -136,7 +136,7 @@ def seite(s):
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="{p}style.css?v=9">
+  <link rel="stylesheet" href="{p}style.css?v=10">
   <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
   <link rel="icon" href="{p}favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
@@ -273,6 +273,7 @@ def seite(s):
 
   <script src="{p}duenger-vorlagen.js?v=4"></script>
   <script src="{p}dwc.js?v=2"></script>
+  <script src="{p}duenger-auswahl.js?v=1"></script>
   <script src="{p}teilen.js"></script>{empf_js}
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
   <script src="{p}ui.js"></script>

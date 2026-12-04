@@ -546,3 +546,31 @@ input, select, textarea, button { font-family: inherit; }
 .ratgeber-foto figcaption { position: static; display: block; background: var(--card); color: var(--muted); font-weight: 400; font-size: .88rem; padding: .55rem .8rem; border-radius: 0; }
 .sym-bild { width: 40px; height: 40px; flex-shrink: 0; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 2px; }
 .symptome label { align-items: center; }
+
+/* ---------- Dünger-Auswahl: Firma aufklappen, darunter die Schemata ---------- */
+.duenger-wahl { position: relative; }
+.duenger-wahl button { font: inherit; color: inherit; }
+.dw-aktuell { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: .6rem; text-align: left;
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: .6rem .8rem; cursor: pointer; }
+.dw-aktuell[aria-expanded="true"] { border-color: var(--accent); }
+.dw-aktuell[aria-expanded="true"] svg { transform: rotate(180deg); }
+.dw-text { display: flex; flex-direction: column; line-height: 1.25; font-weight: 600; }
+.dw-text small { font-weight: 400; color: var(--muted); font-size: .8rem; }
+.dw-liste { margin-top: .4rem; border: 1px solid var(--border); border-radius: 12px; background: var(--card); overflow: hidden; }
+.dw-marke { border-bottom: 1px solid var(--border); }
+.dw-marke summary { list-style: none; display: flex; align-items: center; gap: .6rem; padding: .75rem .9rem; cursor: pointer; }
+.dw-marke summary::-webkit-details-marker { display: none; }
+.dw-marke summary small { color: var(--muted); margin-left: auto; font-size: .82rem; }
+.dw-marke summary svg { transition: transform .15s; color: var(--muted); }
+.dw-marke[open] summary { background: var(--bg); }
+.dw-marke[open] summary svg { transform: rotate(180deg); }
+.dw-optionen { padding: .3rem 0 .5rem; }
+.dw-option { display: flex; width: 100%; align-items: baseline; justify-content: space-between; gap: .8rem; text-align: left;
+  background: none; border: 0; padding: .55rem .9rem .55rem 1.6rem; cursor: pointer; }
+.dw-option small { color: var(--muted); font-size: .8rem; white-space: nowrap; }
+.dw-option:hover { background: var(--bg); }
+.dw-option.aktiv { color: var(--accent); font-weight: 600; }
+.dw-option.aktiv span::before { content: "✓ "; }
+.dw-einzeln .dw-option { padding-left: .9rem; }
+.duenger-wahl svg { flex-shrink: 0; }
+.dw-marke summary small, .dw-option small { white-space: nowrap; }
