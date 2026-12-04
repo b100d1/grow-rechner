@@ -17,13 +17,13 @@ S = {
   datei="dwc-rechner.html", pre="", lang="de", locale="de_DE", andere="en/dwc-calculator.html",
   url="https://grow-rechner.com/dwc-rechner.html", bild="https://grow-rechner.com/vorschau/dwc-rechner.jpg",
   titel="DWC-Rechner: Dünger, pH &amp; Nachfüllen für deinen Tank | Grow-Rechner",
-  desc="Kostenloser DWC-Rechner: Wie viel Dünger in deinen Tank (z. B. 47 Liter)? pH zu niedrig oder zu hoch? Mit Nachfüll-Rechner nach EC, Wassertemperatur-Check und Hydro-Schemata von CANNA, Hesi, Plagron, DutchPro und Advanced Nutrients.",
+  desc="Kostenloser DWC-Rechner: Wie viel Dünger in deinen Tank (z. B. 47 Liter)? pH zu niedrig oder zu hoch? Mit Nachfüll-Rechner nach EC, Wassertemperatur-Check und Hydro-Schemata von CANNA (Aqua &amp; Hydro), Terra Aquatica TriPart, Hesi, Plagron, DutchPro und Advanced Nutrients.",
   nav='<a href="setup-planer.html">Setup-Planer</a><a href="mein-grow.html">Mein Grow</a><a href="diagnose.html">Diagnose</a><a href="ratgeber.html">Ratgeber</a><a class="sprache-link" href="en/dwc-calculator.html" hreflang="en" lang="en">English</a>',
   navlabel="Hauptmenü", marke="Grow-Rechner",
   h1="DWC-Rechner", sub="Wassermenge und pH eintragen – der Rechner sagt dir, was alles in deinen Tank muss.",
   k_tank="Dein Tank", l_vorlage="Dünger", l_tank='Wasser im Tank <small>(Liter)</small>', l_modus="Was machst du?",
   o_wechsel="Komplettwechsel", o_nach="Nachfüllen", l_fehlt='Wie viel fehlt? <small>(Liter)</small>',
-  l_woche="Woche", l_eigenEc='Ziel-EC laut Hersteller <small>(optional)</small>',
+  l_woche="Woche", l_wasser="Dein Wasser", o_hart="Leitungswasser (hart)", o_weich="Weich / Osmose", l_eigenEc='Ziel-EC laut Hersteller <small>(optional)</small>',
   opt="Optionale Zusatzstoffe anzeigen (Booster, Wurzelstimulatoren …)",
   k_eigene="Deine Dünger", eigene_info="Die Menge pro Liter steht im Hydro-Schema auf der Flasche oder beim Hersteller.", dazu="+ Dünger hinzufügen",
   k_mess="Deine Messwerte", l_ph='pH im Tank <small>(gemessen)</small>', l_ec='EC im Tank <small>(mS/cm, optional)</small>', l_wt='Wassertemperatur <small>(°C, optional)</small>',
@@ -61,13 +61,13 @@ S = {
   datei="en/dwc-calculator.html", pre="../", lang="en", locale="en_US", andere="dwc-rechner.html",
   url="https://grow-rechner.com/en/dwc-calculator.html", bild="https://grow-rechner.com/vorschau/en-dwc-calculator.jpg",
   titel="DWC Calculator: Nutrients, pH &amp; Top-Up for Your Reservoir | Grow Calculator",
-  desc="Free DWC calculator: how many ml of nutrients for your reservoir? pH too low or too high? With EC-based top-up, water temperature check and hydro charts from CANNA, Hesi, Plagron, DutchPro and Advanced Nutrients.",
+  desc="Free DWC calculator: how many ml of nutrients for your reservoir? pH too low or too high? With EC-based top-up, water temperature check and hydro charts from CANNA (Aqua &amp; Hydro), Terra Aquatica TriPart, Hesi, Plagron, DutchPro and Advanced Nutrients.",
   nav='<a href="setup-planner.html">Setup Planner</a><a href="my-grow.html">My Grow</a><a href="diagnosis.html">Diagnosis</a><a class="sprache-link" href="../dwc-rechner.html" hreflang="de" lang="de">Deutsch</a>',
   navlabel="Main", marke="Grow Calculator",
   h1="DWC Calculator", sub="Enter your reservoir size and pH – the calculator tells you exactly what goes into your tank.",
   k_tank="Your reservoir", l_vorlage="Nutrients", l_tank='Water in reservoir <small>(liters)</small>', l_modus="What are you doing?",
   o_wechsel="Full change", o_nach="Top-up", l_fehlt='How much is missing? <small>(liters)</small>',
-  l_woche="Week", l_eigenEc='Target EC from the chart <small>(optional)</small>',
+  l_woche="Week", l_wasser="Your water", o_hart="Tap water (hard)", o_weich="Soft / RO", l_eigenEc='Target EC from the chart <small>(optional)</small>',
   opt="Show optional additives (boosters, root stimulators …)",
   k_eigene="Your nutrients", eigene_info="The amount per liter is on the bottle's hydro chart or the manufacturer's website.", dazu="+ Add nutrient",
   k_mess="Your readings", l_ph='Reservoir pH <small>(measured)</small>', l_ec='Reservoir EC <small>(mS/cm, optional)</small>', l_wt='Water temperature <small>(°C, optional)</small>',
@@ -184,6 +184,10 @@ def seite(s):
           <label for="woche" id="wocheLabel">{s["l_woche"]}</label>
           <select id="woche"></select>
         </div>
+        <div id="wasserFeld" hidden>
+          <label for="wasser">{s["l_wasser"]}</label>
+          <select id="wasser"><option value="hart">{s["o_hart"]}</option><option value="weich">{s["o_weich"]}</option></select>
+        </div>
         <div class="nur-eigene" hidden>
           <label for="eigenEc">{s["l_eigenEc"]}</label>
           <input id="eigenEc" type="number" value="" min="0" max="3" step="0.1">
@@ -267,8 +271,8 @@ def seite(s):
     {s["footer"]}
   </footer>
 
-  <script src="{p}duenger-vorlagen.js?v=3"></script>
-  <script src="{p}dwc.js?v=1"></script>
+  <script src="{p}duenger-vorlagen.js?v=4"></script>
+  <script src="{p}dwc.js?v=2"></script>
   <script src="{p}teilen.js"></script>{empf_js}
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
   <script src="{p}ui.js"></script>

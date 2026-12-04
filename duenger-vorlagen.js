@@ -12,7 +12,7 @@
 //
 // Quellen (offizielle Herstellertabellen, abgelesen von den Bildern):
 //   DutchPro Düngetabellen V6.1 ohne extra CO2 · BioBizz Düngerschema DE 2020 ·
-//   CANNA Terra / Coco / Hydro Dosierschema · Plagron Zuchtschema PL-23-083/04/DE ·
+//   CANNA Terra / Coco / Hydro / Aqua / BIOCANNA (canna-de.com, Stand 12/2026) · Terra Aquatica TriPart · Plagron Zuchtschema PL-23-083/04/DE ·
 //   Hesi Zuchtschema Erde/Coco/Hydro · Advanced Nutrients Top Shelf pH Perfect Recipe (Global)
 // ============================================================
 
@@ -34,17 +34,6 @@ const WOCHEN_DURCHGEHEND = Array.from({ length: 11 }, (_x, i) => {
   const en = { veg: "veg", bluete: "flower", spuelen: "plain water / flush" }[typ];
   return { de: `Woche ${i + 1} · ${de}`, en: `Week ${i + 1} · ${en}`, typ };
 });
-
-// CANNA arbeitet mit Phasen statt festen Wochen
-const PHASEN_CANNA = [
-  { ...T("Erste Wurzelbildung (3–5 Tage, 18 h Licht)", "First rooting (3–5 days, 18 h light)"), typ: "veg" },
-  { ...T("Wachstum 1 (0–3 Wochen, 18 h Licht)", "Veg 1 (0–3 weeks, 18 h light)"), typ: "veg" },
-  { ...T("Wachstum 2 (2–4 Wochen, 12 h Licht)", "Veg 2 (2–4 weeks, 12 h light)"), typ: "veg" },
-  { ...T("Blüte 1 – Streckung (2–3 Wochen)", "Flower 1 – stretch (2–3 weeks)"), typ: "bluete" },
-  { ...T("Blüte 2 – Blüten werden kompakter (1 Woche)", "Flower 2 – buds get denser (1 week)"), typ: "bluete" },
-  { ...T("Blüte 3 – Blüten werden schwerer (2–3 Wochen)", "Flower 3 – buds gain weight (2–3 weeks)"), typ: "bluete" },
-  { ...T("Blüte 4 – Reifung (1–2 Wochen, 10–12 h Licht)", "Flower 4 – ripening (1–2 weeks, 10–12 h light)"), typ: "bluete" }
-];
 
 // ---------- wiederkehrende Bausteine ----------
 const NOTIZ_AB = T("A und B immer in gleicher Menge – nie unverdünnt miteinander mischen",
@@ -109,19 +98,85 @@ const BB_GROW_ALL   = [1, 1, 1, 1, 1, 1, 1, 1, 1];
 const BB_CALMAG_ERDE = [0.3, 0.3, 0.3, 0.3, 0.3, 0.5, 0.5, 0.8, 0.8, 0.8];
 const BB_CALMAG_COCO = [0.5, 0.5, 0.5, 0.5, 0.5, 1, 1, 1, 1, 1];
 
-// CANNA (Werte pro 10 l aus der Tabelle → pro Liter)
-function canna(basis) {
-  return [
+// CANNA – aktuelle Düngeschemata von canna-de.com (Werte pro 10 l aus der Tabelle → pro Liter)
+// Spalten: Bewurzelung (T1–5), Wachstum I (T6–25), Wachstum II W1–W2 (12 h), Blüte I W3–W5, II W6, III W7, IV W8–W9
+const WOCHEN_CANNA = [
+  { ...T("Bewurzelung (Tag 1–5, 18 h Licht)", "Rooting (day 1–5, 18 h light)"), typ: "veg" },
+  { ...T("Wachstum I (Tag 6–25, 18 h Licht)", "Veg I (day 6–25, 18 h light)"), typ: "veg" },
+  { ...T("Wachstum II – Woche 1 (12 h Licht)", "Veg II – week 1 (12 h light)"), typ: "bluete" },
+  { ...T("Wachstum II – Woche 2 (12 h Licht)", "Veg II – week 2 (12 h light)"), typ: "bluete" },
+  ...[3, 4, 5].map(n => ({ ...T(`Blüte I – Woche ${n}`, `Flower I – week ${n}`), typ: "bluete" })),
+  { ...T("Blüte II – Woche 6", "Flower II – week 6"), typ: "bluete" },
+  { ...T("Blüte III – Woche 7", "Flower III – week 7"), typ: "bluete" },
+  { ...T("Blüte IV – Woche 8", "Flower IV – week 8"), typ: "bluete" },
+  { ...T("Blüte IV – Woche 9 · Reifung", "Flower IV – week 9 · ripening"), typ: "spuelen" }
+];
+const r10 = (a, b) => [a / 10, b / 10];
+// 4 Wachstumsspalten (vega) + Blütespalten W3–W8 (flores), W9 ohne Grunddünger
+const cannaVega = (...v) => [...v.map(x => r10(...x)), _, _, _, _, _, _, _];
+const cannaFlores = (voll, w7, w8) => [_, _, _, _, r10(...voll), r10(...voll), r10(...voll), r10(...voll), r10(...w7), r10(...w8), _];
+function canna(basis, { flush = true, calmag = [0, 0.7] } = {}) {
+  const p = [
     ...basis,
-    { name: "Rhizotonic",  ml: [4, 2, 2, 0.5, 0.5, 0.5, _] },
-    { name: "Cannazym",    ml: [_, 2.5, 2.5, 2.5, 2.5, 2.5, [2.5, 5]],
-      notiz: { 6: T("bei wiederverwendetem Substrat laut CANNA bis 5 ml/l", "up to 5 ml/l with reused substrate according to CANNA") } },
-    { name: "Cannaboost",  ml: [_, _, 2, [2, 4], [2, 4], [2, 4], [2, 4]], optional: true,
-      notiz: T("Standard 2 ml/l, für mehr Blühkraft laut CANNA bis 4 ml/l", "standard 2 ml/l, up to 4 ml/l for more flower power according to CANNA") },
-    { name: "PK 13/14",    ml: [_, _, _, _, 1.5, _, _] }
+    { name: "Rhizotonic",  ml: [4, 2, 2, 2, 0.5, 0.5, 0.5, 0.5, 0.5, _, _] },
+    { name: "Cannazym",    ml: [_, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, [2.5, 5], [2.5, 5]],
+      notiz: T("bei wiederverwendetem Substrat laut CANNA bis 5 ml/l", "up to 5 ml/l with reused substrate according to CANNA") },
+    { name: "Cannaboost",  ml: [_, _, 2, 2, ...Array(7).fill([2, 4])], optional: true,
+      notiz: T("in der Blüte laut CANNA bis 4 ml/l für mehr Blühkraft", "up to 4 ml/l in flower for more flower power according to CANNA") },
+    { name: "PK 13/14",    ml: [_, _, _, _, _, _, _, 1.5, _, _, _] }
+  ];
+  if (flush) p.push({ name: "CANNA Flush", ml: [_, _, _, _, _, _, _, _, 4, _, 4], optional: true });
+  if (calmag) p.push({ name: "CANNA Calmag Agent", ml: Array(11).fill(calmag), optional: true,
+    notiz: T("nur bei weichem Wasser: so viel, bis das Wasser vor dem Düngen ca. EC 0,4 hat", "only with soft water: enough to bring the water to about EC 0.4 before feeding") });
+  return p;
+}
+const cannaEc = (...v) => v.map(x => x.replace(".", ","));
+const cannaHinweise = ecWasser => [
+  T(`Die EC-Werte sind Gesamtwerte inklusive Ausgangswasser mit EC ${ecWasser}.`, `EC values are totals including base water with EC ${ecWasser.replace(",", ".")}.`),
+  T("Längere Wachstumsphase: Werte von Wachstum I (Tag 6–25) wiederholen. Längere Blüte: Blüte I (Woche 3–5) wiederholen. PK 13/14 kommt 3–4 Wochen vor der Ernte.",
+    "Longer veg: repeat Veg I (day 6–25). Longer flower: repeat Flower I (weeks 3–5). Add PK 13/14 3–4 weeks before harvest.")
+];
+
+// BIOCANNA (Erde, Indoor-Schema)
+const BIOCANNA = [
+  { name: "BioCanna Bio Vega",   ml: [r10(15, 20), r10(20, 25), r10(25, 30), r10(25, 30), _, _, _, _, _, _, _] },
+  { name: "BioCanna Bio Flores", ml: [_, _, _, _, r10(30, 40), r10(30, 40), r10(30, 40), r10(30, 40), r10(20, 30), _, _] },
+  { name: "BioCanna Bio Rhizotonic", ml: [4, 2, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, _, _] },
+  { name: "BioCanna Bio Boost",  ml: [_, _, _, [2, 4], ...Array(7).fill([2, 4])],
+    notiz: T("in der Blüte laut CANNA bis max. 4 ml/l", "up to 4 ml/l in flower according to CANNA") }
+];
+
+// Terra Aquatica TriPart (früher GHE Flora Series) – Easy-Programm, Expert-Zusätze optional
+const WOCHEN_TRIPART = [
+  { ...T("Erste Wurzeln", "1st roots"), typ: "veg" },
+  { ...T("Erste echte Blätter", "1st true leaves"), typ: "veg" },
+  { ...T("Wachstum", "Growing"), typ: "veg" },
+  { ...T("Vorblüte", "Preflowering"), typ: "bluete" },
+  { ...T("Blüte", "Flowering"), typ: "bluete" },
+  { ...T("Reifung (Final Part)", "Ripening (Final Part)"), typ: "bluete" },
+  { ...T("Spülen / Reinigen (Flash Clean)", "Flush / cleaning (Flash Clean)"), typ: "spuelen" }
+];
+const tripartPlan = p => !p.inBluete ? (p.tage < 7 ? 0 : p.tage < 21 ? 1 : 2)
+  : p.rest <= 7 ? 6 : p.rest <= 14 ? 5 : p.woche <= 2 ? 3 : 4;
+const TP_ODER_ROOTS = T("entweder Pro Roots oder Roots Booster", "either Pro Roots or Roots Booster");
+const TP_ODER_BLOOM = T("entweder Pro Bloom oder Bloom Booster", "either Pro Bloom or Bloom Booster");
+function tripart(grow, micro, bloom, erde) {
+  return [
+    { name: "TriPart Grow", ml: [...grow, _, _] }, { name: "TriPart Micro", ml: [...micro, _, _] }, { name: "TriPart Bloom", ml: [...bloom, _, _] },
+    { name: "Final Part", ml: [_, _, _, _, _, 5, _] },
+    { name: "Flash Clean", ml: [_, _, _, _, _, _, 2] },
+    { name: "Pro Roots", ml: [0.2, 0.2, _, _, _, _, _], optional: true, notiz: TP_ODER_ROOTS },
+    { name: "Roots Booster", ml: [5, 3, _, _, _, _, _], optional: true, notiz: TP_ODER_ROOTS },
+    erde ? { name: "Humic", ml: [3, 4, 4, 4, _, _, _], optional: true } : { name: "Fulvic", ml: [_, 2, 2, 2, _, _, _], optional: true },
+    { name: "Seaweed", ml: [_, 5, 5, 5, 5, _, _], optional: true },
+    { name: "Pro Bloom", ml: [_, _, _, 0.2, 0.2, 0.2, _], optional: true, notiz: TP_ODER_BLOOM },
+    { name: "Bloom Booster", ml: [_, _, _, 5, 5, 5, _], optional: true, notiz: TP_ODER_BLOOM },
+    { name: "Silicate", ml: [_, 0.4, 0.4, 0.4, 0.4, _, _], einheit: "g", optional: true }
   ];
 }
-const CANNA_HINWEISE = [HINWEIS_EC_04, T("Die Dauer jeder Phase hängt von Sorte und Pflanze ab.", "The length of each phase depends on strain and plant.")];
+const TP_HINWEISE = [T("Wie lange jede Phase dauert, gibt Terra Aquatica nicht vor – richte dich nach deiner Pflanze.",
+                       "Terra Aquatica doesn't set a length for each phase – go by your plant."),
+                     T("Grow, Micro und Bloom einzeln ins Wasser geben, nie unverdünnt mischen.", "Add Grow, Micro and Bloom to the water separately, never mix them undiluted.")];
 
 // Plagron (Werte pro 10 l aus der Tabelle → pro Liter)
 const PL = {
@@ -236,35 +291,71 @@ const VORLAGEN = {
   // ---------- CANNA ----------
   "canna-terra": {
     marke: "CANNA", titel: T("CANNA Terra (Erde)", "CANNA Terra (soil)"), medium: T("Erde", "soil"),
-    wochen: PHASEN_CANNA, start: 3, ph: "5,8 – 6,2", phasen: true,
-    ec: ["0,8 – 1,2", "1,1 – 1,5", "1,3 – 1,7", "1,6 – 2,0", "1,9 – 2,3", "1,4 – 1,8", "0,4"],
+    wochen: WOCHEN_CANNA, start: 4, ph: "5,8 – 6,2",
+    ec: cannaEc("1,2 – 1,6", "1,5 – 1,9", "1,7 – 2,1", "1,7 – 2,1", "1,7 – 2,1", "1,7 – 2,1", "1,7 – 2,1", "2,1 – 2,5", "1,7 – 2,1", "1,2 – 1,6", "0,4"),
     produkte: canna([
-      { name: "Terra Vega",   ml: [[1.5, 3.5], [3, 5], [3.5, 5.5], _, _, _, _] },
-      { name: "Terra Flores", ml: [_, _, _, [5, 7], [5, 7], [4, 6], _] }
+      { name: "Terra Vega",   ml: cannaVega([32, 49], [45, 62], [54, 71], [54, 71]) },
+      { name: "Terra Flores", ml: cannaFlores([57, 76], [57, 76], [34, 53]) }
     ]),
-    hinweise: CANNA_HINWEISE, quelle: T("offizielles CANNA-Terra-Dosierschema", "official CANNA Terra feeding chart")
+    hinweise: cannaHinweise("0,4"), quelle: T("aktuelles CANNA-Terra-Düngeschema (canna-de.com)", "current CANNA Terra feeding chart (canna-de.com)")
+  },
+  "biocanna": {
+    marke: "CANNA", titel: T("BIOCANNA (Bio, Erde)", "BIOCANNA (organic, soil)"), medium: T("Erde", "soil"),
+    wochen: WOCHEN_CANNA, start: 4, produkte: BIOCANNA,
+    hinweise: [T("Die Dauer jeder Phase kann je nach Sorte variieren.", "The length of each phase can vary by strain.")],
+    quelle: T("aktuelles BIOCANNA-Indoor-Düngeschema (canna-de.com)", "current BIOCANNA indoor feeding chart (canna-de.com)")
   },
   "canna-coco": {
     marke: "CANNA", titel: T("CANNA Coco A+B", "CANNA Coco A+B"), medium: T("Coco", "coco"),
-    wochen: PHASEN_CANNA, start: 3, ph: "5,5 – 6,2", phasen: true,
-    ec: ["1,1 – 1,5", "1,3 – 1,7", "1,5 – 1,9", "1,8 – 2,2", "2,0 – 2,4", "1,4 – 1,8", "0,4"],
+    wochen: WOCHEN_CANNA, start: 4, ph: "5,5 – 6,2",
+    ec: cannaEc("1,8 – 2,2", "1,8 – 2,2", "2,0 – 2,4", "2,0 – 2,4", "2,0 – 2,4", "2,0 – 2,4", "2,0 – 2,4", "2,4 – 2,9", "1,8 – 2,2", "1,8 – 2,2", "0,4"),
     produkte: canna([
-      { name: "Coco A", ml: [[1.5, 2.5], [2, 3], [2.5, 3.5], [3, 4], [3, 4], [2, 3], _] },
-      { name: "Coco B", ml: [[1.5, 2.5], [2, 3], [2.5, 3.5], [3, 4], [3, 4], [2, 3], _], notiz: NOTIZ_AB }
+      { name: "Coco A", ml: cannaVega([26, 33], [26, 33], [29, 37], [29, 37]).map((x, i) => x || cannaFlores([29, 37], [26, 33], [26, 33])[i]) },
+      { name: "Coco B", ml: cannaVega([26, 33], [26, 33], [29, 37], [29, 37]).map((x, i) => x || cannaFlores([29, 37], [26, 33], [26, 33])[i]), notiz: NOTIZ_AB }
     ]),
-    hinweise: CANNA_HINWEISE, quelle: T("offizielles CANNA-Coco-Dosierschema", "official CANNA Coco feeding chart")
+    hinweise: cannaHinweise("0,4"), quelle: T("aktuelles CANNA-Coco-Düngeschema (canna-de.com)", "current CANNA Coco feeding chart (canna-de.com)")
   },
   "canna-hydro": {
     marke: "CANNA", titel: T("CANNA Hydro Vega/Flores", "CANNA Hydro Vega/Flores"), medium: T("Hydro", "hydro"),
-    wochen: PHASEN_CANNA, start: 3, ph: "5,2 – 6,2", phasen: true,
-    ec: ["1,1 – 1,5", "1,3 – 1,7", "1,6 – 2,0", "1,8 – 2,2", "1,9 – 2,3", "1,4 – 1,8", "0,4"],
+    wochen: WOCHEN_CANNA, start: 4, ph: "5,2 – 6,2", wasser: true,
+    ec: { hart:  cannaEc("2,1 – 2,5", "2,3 – 2,7", "2,3 – 2,7", "2,3 – 2,7", "2,3 – 2,7", "2,3 – 2,7", "2,3 – 2,7", "2,6 – 3,0", "2,0 – 2,5", "1,8 – 2,3", "0,6"),
+          weich: cannaEc("1,6 – 2,0", "1,8 – 2,2", "1,8 – 2,2", "1,8 – 2,2", "1,8 – 2,2", "1,8 – 2,2", "1,8 – 2,2", "2,2 – 2,7", "1,6 – 2,0", "1,4 – 1,8", "0,2") },
     produkte: canna([
-      { name: "Hydro Vega A",   ml: [[1, 2], [1.5, 2.5], [2, 3], _, _, _, _] },
-      { name: "Hydro Vega B",   ml: [[1, 2], [1.5, 2.5], [2, 3], _, _, _, _], notiz: NOTIZ_AB },
-      { name: "Hydro Flores A", ml: [_, _, _, [2.5, 3.5], [2.5, 3.5], [1.5, 2.5], _] },
-      { name: "Hydro Flores B", ml: [_, _, _, [2.5, 3.5], [2.5, 3.5], [1.5, 2.5], _], notiz: NOTIZ_AB }
-    ]),
-    hinweise: CANNA_HINWEISE, quelle: T("offizielles CANNA-Hydro-Dosierschema", "official CANNA Hydro feeding chart")
+      { name: "Hydro Vega A",   ml: cannaVega([24, 31], [28, 35], [28, 35], [28, 35]), notiz: T("HW-Flasche bei hartem, SW-Flasche bei weichem Wasser", "HW bottle for hard water, SW bottle for soft water") },
+      { name: "Hydro Vega B",   ml: cannaVega([24, 31], [28, 35], [28, 35], [28, 35]), notiz: NOTIZ_AB },
+      { name: "Hydro Flores A", ml: cannaFlores([28, 35], [24, 32], [21, 28]), notiz: T("HW-Flasche bei hartem, SW-Flasche bei weichem Wasser", "HW bottle for hard water, SW bottle for soft water") },
+      { name: "Hydro Flores B", ml: cannaFlores([28, 35], [24, 32], [21, 28]), notiz: NOTIZ_AB }
+    ], { calmag: { hart: null, weich: [0, 0.4] } }),
+    hinweise: [T("EC-Werte sind Gesamtwerte inklusive Ausgangswasser (hartes Wasser EC 0,6, weiches Wasser EC 0,2).", "EC values are totals including base water (hard water EC 0.6, soft water EC 0.2)."), cannaHinweise("0,4")[1]],
+    quelle: T("aktuelles CANNA-Hydro-Düngeschema für hartes und weiches Wasser (canna-de.com)", "current CANNA Hydro feeding chart for hard and soft water (canna-de.com)")
+  },
+  "canna-aqua": {
+    marke: "CANNA", titel: T("CANNA Aqua Vega/Flores (Umlauf, DWC)", "CANNA Aqua Vega/Flores (recirculating, DWC)"), medium: T("Hydro", "hydro"),
+    wochen: WOCHEN_CANNA, start: 4, ph: "5,2 – 6,2",
+    ec: cannaEc("1,4 – 1,8", "1,6 – 2,0", "1,8 – 2,2", "1,8 – 2,2", "1,8 – 2,2", "1,8 – 2,2", "1,8 – 2,2", "2,2 – 2,7", "1,6 – 2,0", "1,6 – 2,0", "0,2"),
+    produkte: canna([
+      { name: "Aqua Vega A",   ml: cannaVega([21, 28], [25, 32], [28, 36], [28, 36]) },
+      { name: "Aqua Vega B",   ml: cannaVega([21, 28], [25, 32], [28, 36], [28, 36]), notiz: NOTIZ_AB },
+      { name: "Aqua Flores A", ml: cannaFlores([30, 38], [26, 34], [26, 34]) },
+      { name: "Aqua Flores B", ml: cannaFlores([30, 38], [26, 34], [26, 34]), notiz: NOTIZ_AB }
+    ], { flush: false }),
+    hinweise: cannaHinweise("0,2"), quelle: T("aktuelles CANNA-Aqua-Düngeschema (canna-de.com)", "current CANNA Aqua feeding chart (canna-de.com)")
+  },
+
+  // ---------- Terra Aquatica ----------
+  "tripart-hydro": {
+    marke: "Terra Aquatica", titel: T("TriPart Grow/Micro/Bloom – Hydro/Coco", "TriPart Grow/Micro/Bloom – hydro/coco"), medium: T("Hydro/Coco", "hydro/coco"),
+    wochen: WOCHEN_TRIPART, start: 4, phasen: true, planIndex: tripartPlan,
+    ec: cannaEc("0,3 – 0,6", "0,8 – 1,2", "1,3 – 1,8", "1,8 – 2,0", "1,4 – 2,2", "1,4 – 2,6", "–"),
+    produkte: tripart([0.5, 1, 1.8, 2, 0.8], [0.5, 1, 1.2, 2, 1.6], [0.5, 1, 0.6, 1.5, 2.4], false),
+    hinweise: TP_HINWEISE, quelle: T("offizielle TriPart-Düngetabelle Hydro/Coco von Terra Aquatica (Easy, Expert-Zusätze optional)", "official Terra Aquatica TriPart hydro/coco chart (Easy, Expert additives optional)")
+  },
+  "tripart-erde": {
+    marke: "Terra Aquatica", titel: T("TriPart Grow/Micro/Bloom – Erde", "TriPart Grow/Micro/Bloom – soil"), medium: T("Erde", "soil"),
+    wochen: WOCHEN_TRIPART, start: 4, phasen: true, planIndex: tripartPlan,
+    ec: cannaEc("0,2 – 0,5", "0,6 – 1,0", "1,1 – 1,6", "1,4 – 1,8", "1,3 – 1,7", "1,3 – 2,0", "–"),
+    produkte: tripart([0.2, 0.6, 1.5, 1.5, 0.7], [0.2, 0.6, 1, 1.5, 1.4], [0.2, 0.6, 0.5, 1, 2.1], true),
+    hinweise: TP_HINWEISE, quelle: T("offizielle TriPart-Düngetabelle Erde von Terra Aquatica (Easy, Expert-Zusätze optional)", "official Terra Aquatica TriPart soil chart (Easy, Expert additives optional)")
   },
 
   // ---------- Hesi ----------
@@ -531,7 +622,8 @@ function growPlanWoche(key, plan) {
   const woche = Math.floor((inBluete ? plan.tage - plan.veg : plan.tage) / 7) + 1;
   const rest = plan.ernte - plan.tage;
   let index;
-  if (v.phasen) {            // CANNA: Phasen statt Wochen
+  if (v.planIndex) index = v.planIndex({ ...plan, inBluete, woche, rest });
+  else if (v.phasen) {            // CANNA: Phasen statt Wochen
     if (!inBluete) index = plan.tage < 5 ? 0 : 1;
     else if (rest <= 10) index = 6;
     else index = woche <= 2 ? 2 : woche <= 4 ? 3 : woche === 5 ? 4 : woche <= 7 ? 5 : 6;

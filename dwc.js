@@ -19,7 +19,7 @@
   const sicher = s => String(s).replace(/[&<>"']/g, z => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[z]));
 
   // Schemata, die für Hydro/DWC gedacht sind
-  const HYDRO = ["canna-hydro", "hesi-hydro", "plagron-hydro", "dutchpro-hydro", "advanced-ph-perfect"];
+  const HYDRO = ["canna-aqua", "canna-hydro", "tripart-hydro", "hesi-hydro", "plagron-hydro", "dutchpro-hydro", "advanced-ph-perfect"];
   const PH_ZIEL = 5.8, PH_MIN = 5.5, PH_MAX = 6.0;
 
   // ---------- Auswahl aufbauen ----------
@@ -45,8 +45,8 @@
     const v = VORLAGEN[key];
     if (key === "eigene") { const z = lies("eigenEc"); return z ? [z - 0.1, z + 0.1] : null; }
     if (!v || !v.ec) return null;
-    const roh = Array.isArray(v.ec) ? v.ec[woche] : v.ec.hart[woche];
-    if (!roh) return null;
+    const roh = Array.isArray(v.ec) ? v.ec[woche] : v.ec[$("wasser").value][woche];
+    if (!roh || !/\d/.test(roh)) return null;
     const z = String(roh).replace(/,/g, ".").match(/[\d.]+/g).map(Number);
     return z.length >= 2 ? [z[0], z[1]] : [z[0] - 0.1, z[0] + 0.1];
   }
@@ -85,6 +85,7 @@
     document.querySelectorAll(".nur-eigene").forEach(el => el.hidden = !istEigene);
     document.querySelectorAll(".nur-vorlage").forEach(el => el.hidden = istEigene);
     wochenAufbauen();
+    $("wasserFeld").hidden = istEigene || !VORLAGEN[key].wasser;
 
     const tank = Math.max(0, lies("tank") || 0);
     const nachfuellen = $("modus").value === "nachfuellen";
@@ -115,7 +116,7 @@
       html = zeilen.length ? zeilen.join("") : `<p class="ideal">${t("Trag oben deine Dünger ein.", "Add your nutrients above.")}</p>`;
       hinweis.push(t("💉 Jeden Dünger einzeln einrühren, A und B nie unverdünnt zusammenkippen. pH ganz zum Schluss einstellen.", "💉 Stir in each nutrient separately, never mix A and B undiluted. Adjust pH last."));
     } else {
-      const r = vorlageBerechnen(key, { liter: liter * faktor, woche, wasser: "hart", optional: $("optional").checked, lang });
+      const r = vorlageBerechnen(key, { liter: liter * faktor, woche, wasser: $("wasser").value, optional: $("optional").checked, lang });
       html = r.html; hinweis.push(r.hinweis);
       titel += " · " + r.titelWoche;
     }
@@ -175,7 +176,7 @@
     $("wechsel").textContent = naechster.toLocaleDateString(EN ? "en-GB" : "de-DE", { day: "numeric", month: "short" });
   }
 
-  for (const id of ["vorlage", "tank", "modus", "fehlt", "woche", "phIst", "ecIst", "wasserTemp", "optional", "erfMl", "erfL", "erfVor", "erfNach", "eigenEc"])
+  for (const id of ["vorlage", "tank", "modus", "fehlt", "woche", "phIst", "ecIst", "wasserTemp", "optional", "wasser", "erfMl", "erfL", "erfVor", "erfNach", "eigenEc"])
     $(id).addEventListener("input", berechne);
   eigeneZeichnen();
   berechne();
