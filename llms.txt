@@ -1,0 +1,43 @@
+# Grow-Rechner
+
+> Kostenlose Online-Rechner für den legalen Cannabis-Eigenanbau zu Hause (Deutschland, KCanG), auf Deutsch und Englisch. Ohne Anmeldung, direkt im Browser und am Handy nutzbar. Betrieben von einem Hobby-Grower aus Niedersachsen. Free grow calculators for home growers in German and English.
+
+Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Plagron, Hesi, Advanced Nutrients, DutchPro, Terra Aquatica TriPart) und gängige Faustregeln für Klima und Licht. Alle Angaben ohne Gewähr.
+
+## Rechner (Deutsch)
+
+- [Dünger-Rechner](https://grow-rechner.com/duenger-rechner.html): Wie viel ml Dünger in die Gießkanne? Fertige Herstellerschemata pro Woche oder eigene Dünger, für Erde, Coco und Hydro.
+- [DWC-Rechner](https://grow-rechner.com/dwc-rechner.html): Was muss in den DWC-Tank? Dünger für die Tankgröße, pH-Korrektur mit pH-Plus/Minus, Nachfüllen nach EC, Wassertemperatur-Check.
+- [VPD-Rechner](https://grow-rechner.com/vpd-rechner.html): Dampfdruckdefizit aus Temperatur und Luftfeuchte, mit Zielbereichen pro Phase.
+- [Licht-Rechner](https://grow-rechner.com/licht-rechner.html): PPFD und DLI fürs Growzelt – reicht die LED?
+- [Abluft- & Zelt-Rechner](https://grow-rechner.com/zelt-rechner.html): Welcher Rohrlüfter und Aktivkohlefilter passt zum Growzelt?
+- [Gieß-Rechner](https://grow-rechner.com/giess-rechner.html): Wie viel Wasser pro Topf und Gießgang?
+- [EC-Rechner](https://grow-rechner.com/ec-rechner.html): Leitungs- und Osmosewasser auf den Ziel-EC mischen, mit ppm-Umrechnung.
+- [Erntezeit-Rechner](https://grow-rechner.com/erntezeit-rechner.html): Wann ist die Pflanze erntereif? Zeitplan vom Keimen bis zur Ernte.
+- [Trocknungs-Rechner](https://grow-rechner.com/trocknungs-rechner.html): Trockengewicht, Trocknungsklima, Netz oder DryFerm-Beutel.
+- [Stromkosten-Rechner](https://grow-rechner.com/stromkosten-rechner.html): Was kostet der Strom für Growbox und Lampe?
+- [Grow-Kosten-Rechner](https://grow-rechner.com/kosten-rechner.html): Gesamtkosten eines Grows pro Gramm.
+- [Setup-Planer](https://grow-rechner.com/setup-planer.html): Komplette Einkaufsliste und Kosten für den ersten Grow, passend zur Zeltgröße.
+- [Mangel-Diagnose](https://grow-rechner.com/diagnose.html): Gelbe Blätter, braune Spitzen, Flecken – Symptome anklicken oder Foto per KI prüfen lassen.
+
+## Ratgeber
+
+- [Wie viel Watt LED fürs Growzelt?](https://grow-rechner.com/ratgeber-led-watt-growzelt.html)
+- [Der richtige pH-Wert für Erde, Coco und Hydro](https://grow-rechner.com/ratgeber-ph-wert.html)
+- [Gelbe Blätter: Ursachen und Lösungen](https://grow-rechner.com/ratgeber-gelbe-blaetter.html)
+- [Ideale Luftfeuchtigkeit im Growzelt](https://grow-rechner.com/ratgeber-luftfeuchtigkeit.html)
+
+## Calculators (English)
+
+- [Nutrient calculator](https://grow-rechner.com/en/nutrient-calculator.html)
+- [DWC calculator](https://grow-rechner.com/en/dwc-calculator.html)
+- [VPD calculator](https://grow-rechner.com/en/vpd-calculator.html)
+- [Light calculator (PPFD/DLI)](https://grow-rechner.com/en/light-calculator.html)
+- [Grow tent & fan calculator](https://grow-rechner.com/en/grow-tent-calculator.html)
+- [Deficiency diagnosis](https://grow-rechner.com/en/diagnosis.html)
+- [Setup planner](https://grow-rechner.com/en/setup-planner.html)
+
+## Optional
+
+- [VPD-Widget zum Einbetten](https://grow-rechner.com/einbetten.html): Vereine und Blogs können den VPD-Rechner kostenlos auf ihrer Website einbinden.
+- [Instagram @dergrowrechner](https://www.instagram.com/dergrowrechner/)
