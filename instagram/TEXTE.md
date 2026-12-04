@@ -137,6 +137,21 @@ Was hat dein Setup gekostet? 👇
 #growbox #growsetup #homegrow #growzelt #indoorgrowing #growtips #anfänger #growen
 ```
 
+### Reel · 3 Zahlen entscheiden über deine Ernte (`druck/reel-3-zahlen.mp4`)
+```
+3 Zahlen entscheiden über deine Ernte 👇
+
+1️⃣ pH-Wert: Erde 6,0–6,8 · Coco 5,6–6,2 · Hydro 5,5–6,0
+2️⃣ VPD: im Wachstum 0,8–1,2 kPa
+3️⃣ PPFD: in der Blüte 600–900 µmol/m²/s
+
+Stimmt eine davon nicht, bringt auch der beste Dünger nichts.
+
+Alle 3 rechnest du kostenlos in Sekunden aus, Link in der Bio. Speichern 📌 für den nächsten Grow.
+
+#growtips #homegrow #growbox #indoorgrowing #growzelt #vpd #phwert #growlight
+```
+
 ### Reel · Werbevideo
 Datei: `druck/werbevideo-grow-rechner.mp4` (liegt im Projekt, Musik ist schon drin)
 ```
