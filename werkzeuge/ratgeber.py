@@ -10,7 +10,7 @@ FOOT = '''  <footer>
     Alle Angaben ohne Gewähr.
     <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
   </footer>
-  <script src="empfehlungen.js?v=7"></script>
+  <script src="empfehlungen.js?v=8"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
   <script src="ui.js"></script>
 </body>

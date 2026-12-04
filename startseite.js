@@ -13,7 +13,7 @@
   const KATEGORIEN = {
     klima:   { de: "Klima",            en: "Climate",          links: ["vpd-rechner", "zelt-rechner", "trocknungs-rechner", "vpd-calculator", "grow-tent-calculator", "drying-calculator"] },
     licht:   { de: "Licht & Strom",     en: "Light & power",     links: ["licht-rechner", "stromkosten-rechner", "kosten-rechner", "setup-planer", "light-calculator", "electricity-cost-calculator", "grow-cost-calculator", "setup-planner"] },
-    duengen: { de: "Düngen & Gießen",   en: "Feeding & watering", links: ["duenger-rechner", "giess-rechner", "ec-rechner", "diagnose", "diagnosis", "nutrient-calculator", "watering-calculator", "ec-calculator"] },
+    duengen: { de: "Düngen & Gießen",   en: "Feeding & watering", links: ["duenger-rechner", "dwc-rechner", "dwc-calculator", "giess-rechner", "ec-rechner", "diagnose", "diagnosis", "nutrient-calculator", "watering-calculator", "ec-calculator"] },
     ernte:   { de: "Planung & Ernte",   en: "Planning & harvest", links: ["erntezeit-rechner", "trocknungs-rechner", "kosten-rechner", "mein-grow", "my-grow", "setup-planer", "setup-planner", "harvest-calculator", "drying-calculator", "grow-cost-calculator"] }
   };
 
@@ -21,7 +21,7 @@
   kacheln.forEach(k => {
     const name = (k.getAttribute("href") || "").replace(/\.html$/, "");
     k.dataset.kat = Object.keys(KATEGORIEN).filter(kat => KATEGORIEN[kat].links.includes(name)).join(" ");
-    k.dataset.text = k.textContent.toLowerCase();
+    k.dataset.text = k.textContent.toLowerCase() + (name.startsWith("dwc") ? " hydro wasserkultur deep water culture tank" : "");
   });
 
   const leiste = document.createElement("div");

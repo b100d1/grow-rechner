@@ -83,6 +83,13 @@ const EMPFEHLUNGEN = {
     { titel: "Gelbtafeln",                  grund: "Fangen Trauermücken und zeigen früh, ob du ein Problem hast.", link: shop("gelbtafel") },
     { titel: "CalMag",                      grund: "Hilft bei Kalzium- und Magnesiummangel, dem häufigsten Mangel bei weichem Wasser und Coco.", link: shop("calmag") }
   ],
+  dwc: [
+    { titel: "Luftpumpe + Sprudelsteine",   grund: "Das Herz jedes DWC: versorgt die Wurzeln rund um die Uhr mit Sauerstoff.", link: shop("luftpumpe") },
+    { titel: "pH-Messgerät (digital)",      grund: "Im DWC täglich nötig, der pH wandert schneller als in Erde.", link: shop("ph messgerät") },
+    { titel: "pH-Plus / pH-Minus",          grund: "Zum Einstellen nach dem Ansetzen und Nachfüllen.", link: shop("ph plus") },
+    { titel: "EC-Messgerät",                grund: "Zeigt, ob du mit Wasser oder Dünger nachfüllen musst.", link: shop("ec messgerät") },
+    { titel: "Hydro-Dünger",                grund: "Mineralischer A+B- oder Hydro-Dünger, der das Wasser nicht kippen lässt.", link: shop("hydro dünger") }
+  ],
   ernte: [
     { titel: "DryFerm Harvest-Kit", grund: "Beutel, Clips und Trimmschere für Trocknen und Fermentieren. Mit Code DANIEL sparst du 5 %.", link: DRYFERM },
     { titel: "Taschenmikroskop (60–100x)",  grund: "Damit erkennst du, ob die Trichome klar, milchig oder bernsteinfarben sind.", link: shop("mikroskop") },
@@ -113,7 +120,7 @@ const EMPFEHLUNGEN = {
 
   function anzeigen() {
     let produkte = (EMPFEHLUNGEN[ziel.dataset.seite] || []).filter(p => p.link || vorschau);
-    if (ziel.dataset.seite === "duenger") produkte = [duengerDerMarke(), ...produkte];
+    if ((ziel.dataset.seite === "duenger" || ziel.dataset.seite === "dwc")) produkte = [duengerDerMarke(), ...produkte];
     if (produkte.length === 0) return; // nichts eingetragen → Kasten bleibt unsichtbar
 
     ziel.className = "card";
@@ -135,7 +142,7 @@ const EMPFEHLUNGEN = {
 
   anzeigen();
   const auswahl = document.getElementById("vorlage");
-  if (auswahl && ziel.dataset.seite === "duenger") {
+  if (auswahl && (ziel.dataset.seite === "duenger" || ziel.dataset.seite === "dwc")) {
     auswahl.addEventListener("change", anzeigen);
     auswahl.addEventListener("input", anzeigen);
     window.addEventListener("load", anzeigen); // nach gemerkten Werten / geteilten Links
@@ -185,6 +192,14 @@ const EMPFEHLUNGEN = {
       const t = KARTE.find(([re]) => re.test(top));
       return t ? { titel: t[1], grund: t[2], link: shop(t[3]) } : null;
     }
+  };
+  REGELN.dwc = () => {
+    const wt = (document.getElementById("wtBox") || {}).dataset?.stufe;
+    if (wt === "heiss" || wt === "warm") return { titel: "Wasserkühler / Chiller", grund: "Dein Tankwasser ist zu warm. Warmes Wasser hält wenig Sauerstoff, ein Kühler schützt vor Wurzelfäule.", link: shop("wasserkühler") };
+    const st = statusKlasse();
+    if (st === "low") return { titel: "pH-Plus", grund: "Dein pH ist zu sauer. Mit pH-Plus hebst du ihn in kleinen Schritten auf 5,5–6,0.", link: shop("ph plus") };
+    if (st === "high") return { titel: "pH-Minus", grund: "Dein pH ist zu hoch. Mit pH-Minus senkst du ihn in kleinen Schritten auf 5,5–6,0.", link: shop("ph minus") };
+    return null;
   };
   const regel = REGELN[seite];
   if (!regel) return;

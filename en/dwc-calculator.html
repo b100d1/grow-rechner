@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  GROW-RECHNER – DWC-Rechner (erzeugt von werkzeuge/dwc_seiten.py – dort ändern)
+  ============================================================
+  Rechnung in dwc.js, Düngeschemata aus duenger-vorlagen.js.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DWC Calculator: Nutrients, pH &amp; Top-Up for Your Reservoir | Grow Calculator</title>
+  <meta name="description" content="Free DWC calculator: how many ml of nutrients for your reservoir? pH too low or too high? With EC-based top-up, water temperature check and hydro charts from CANNA, Hesi, Plagron, DutchPro and Advanced Nutrients.">
+  <link rel="canonical" href="https://grow-rechner.com/en/dwc-calculator.html">
+  <link rel="alternate" hreflang="de" href="https://grow-rechner.com/dwc-rechner.html">
+  <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/dwc-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Grow Calculator">
+  <meta property="og:title" content="DWC Calculator: Nutrients, pH &amp; Top-Up for Your Reservoir | Grow Calculator">
+  <meta property="og:description" content="Free DWC calculator: how many ml of nutrients for your reservoir? pH too low or too high? With EC-based top-up, water temperature check and hydro charts from CANNA, Hesi, Plagron, DutchPro and Advanced Nutrients.">
+  <meta property="og:url" content="https://grow-rechner.com/en/dwc-calculator.html">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/en-dwc-calculator.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css?v=9">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#2f5e3b">
+  <style>
+    .wt[data-stufe="ok"] b { color: var(--ok); }
+    .wt[data-stufe="warm"] b, .wt[data-stufe="kalt"] b { color: #b58a1a; }
+    .wt[data-stufe="heiss"] b { color: var(--high); }
+    .erfahrung summary { cursor: pointer; font-weight: 600; }
+  </style>
+</head>
+
+<body>
+  <nav class="kopfleiste" aria-label="Main">
+    <a class="marke" href="./"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span>Grow Calculator</span></a>
+    <div class="nav-links sprache"><a href="setup-planner.html">Setup Planner</a><a href="my-grow.html">My Grow</a><a href="diagnosis.html">Diagnosis</a><a class="sprache-link" href="../dwc-rechner.html" hreflang="de" lang="de">Deutsch</a></div>
+  </nav>
+  <header>
+    <h1>DWC Calculator</h1>
+    <p>Enter your reservoir size and pH – the calculator tells you exactly what goes into your tank.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Your reservoir</h2>
+      <div class="eingaben">
+        <div>
+          <label for="vorlage">Nutrients</label>
+          <select id="vorlage"></select>
+        </div>
+        <div>
+          <label for="tank">Water in reservoir <small>(liters)</small></label>
+          <input id="tank" type="number" value="40" min="1" max="200" step="1">
+        </div>
+        <div>
+          <label for="modus">What are you doing?</label>
+          <select id="modus"><option value="wechsel">Full change</option><option value="nachfuellen">Top-up</option></select>
+        </div>
+        <div class="nur-nachfuellen" hidden>
+          <label for="fehlt">How much is missing? <small>(liters)</small></label>
+          <input id="fehlt" type="number" value="8" min="0" max="200" step="0.5">
+        </div>
+        <div class="nur-vorlage">
+          <label for="woche" id="wocheLabel">Week</label>
+          <select id="woche"></select>
+        </div>
+        <div class="nur-eigene" hidden>
+          <label for="eigenEc">Target EC from the chart <small>(optional)</small></label>
+          <input id="eigenEc" type="number" value="" min="0" max="3" step="0.1">
+        </div>
+      </div>
+      <div class="optionen nur-vorlage" style="margin-top:1rem">
+        <label><input type="checkbox" id="optional"> Show optional additives (boosters, root stimulators …)</label>
+      </div>
+    </section>
+
+    <section class="card nur-eigene" hidden>
+      <h2>Your nutrients</h2>
+      <p class="ideal" style="margin-top:0">The amount per liter is on the bottle's hydro chart or the manufacturer's website.</p>
+      <div id="eigeneListe"></div>
+      <p style="margin-bottom:0"><button id="eigeneDazu" type="button">+ Add nutrient</button></p>
+    </section>
+
+    <section class="card">
+      <h2>Your readings</h2>
+      <div class="eingaben">
+        <div>
+          <label for="phIst">Reservoir pH <small>(measured)</small></label>
+          <input id="phIst" type="number" value="" min="3" max="9" step="0.1" placeholder="e.g. 5.0">
+        </div>
+        <div>
+          <label for="ecIst">Reservoir EC <small>(mS/cm, optional)</small></label>
+          <input id="ecIst" type="number" value="" min="0" max="4" step="0.1">
+        </div>
+        <div>
+          <label for="wasserTemp">Water temperature <small>(°C, optional)</small></label>
+          <input id="wasserTemp" type="number" value="" min="5" max="35" step="0.5">
+        </div>
+      </div>
+      <details class="erfahrung" style="margin-top:1rem">
+        <summary>Enter your own pH value (makes the pH dose more precise)</summary>
+        <p class="ideal">Last time: how much pH product did you add to how many liters, and how did the pH change?</p>
+        <div class="eingaben">
+          <div><label for="erfMl">pH product <small>(ml)</small></label><input id="erfMl" type="number" value="" min="0" step="0.5"></div>
+          <div><label for="erfL">into liters</label><input id="erfL" type="number" value="" min="0" step="1"></div>
+          <div><label for="erfVor">pH before</label><input id="erfVor" type="number" value="" min="3" max="9" step="0.1"></div>
+          <div><label for="erfNach">pH after</label><input id="erfNach" type="number" value="" min="3" max="9" step="0.1"></div>
+        </div>
+      </details>
+    </section>
+
+    <section class="card ergebnis">
+      <h2 id="ergebnisTitel">This goes into your reservoir</h2>
+      <div id="ergebnis"></div>
+      <p class="tipp" id="hinweis" style="margin-left:0"></p>
+      <h2 style="margin-top:1.4rem">Adjust pH</h2>
+      <div class="status" id="status">–</div>
+      <p class="tipp" id="phText" style="margin-left:0"></p>
+      <div class="kennzahlen">
+        <div class="kennzahl"><b id="ecZiel">–</b><small>Target EC this week</small></div>
+        <div class="kennzahl wt" id="wtBox"><b id="wtWert">–</b><small id="wtText"></small></div>
+        <div class="kennzahl"><b id="pumpe">–</b><small>Air pump at least</small></div>
+        <div class="kennzahl"><b id="wechsel">–</b><small>next change</small></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>DWC in a nutshell</h2>
+      <p>In <strong>Deep Water Culture</strong> the roots hang directly in a nutrient solution that an air stone keeps oxygenated around the clock. Growth is fast, but mistakes hit faster than in soil: there is no buffer. That's why precise numbers matter here.</p>
+      <h2>The right mixing order</h2>
+      <p>1. Fill the reservoir (ideally already at 18–21 °C).<br>2. Stir in each nutrient <strong>separately</strong>, in the order listed. Never mix A and B undiluted.<br>3. Let it bubble for 10–15 minutes.<br>4. Measure EC, then adjust <strong>pH last</strong> to 5.5–6.0.</p>
+      <h2>Why no calculator knows the exact pH dose</h2>
+      <p>How much pH Up or Down you need depends on your tap water hardness, the nutrients and the strength of your pH product. So you first get a <strong>safe starting dose</strong>. Enter how much you actually needed – from then on the calculator uses your real value (with a 20 % safety margin).</p>
+      <h2>Top up or change?</h2>
+      <p>Between changes, water evaporates and gets used. EC tells you what to do: <strong>EC rising</strong> → the plant drinks more than it eats, top up with plain water. <strong>EC falling</strong> → it's hungry, top up at full strength. Change the reservoir completely every 7–10 days.</p>
+    </section>
+
+    <section class="card faq">
+      <h2>FAQ</h2>
+      <details><summary>What pH is right for DWC?</summary><p>The target range in DWC is pH 5.5 to 6.0, ideally around 5.8. A pH of 5.0 is too acidic: raise it with pH Up in small steps and re-measure after 15 minutes each time.</p></details>
+      <details><summary>How often should I change the reservoir?</summary><p>Completely about every 7 to 10 days. In between, top up: with plain water if EC is rising, at full strength if EC is falling, otherwise at half strength.</p></details>
+      <details><summary>How warm can DWC water be?</summary><p>18 to 21 °C is ideal. Above about 23 °C the water holds much less oxygen and the risk of root rot rises sharply.</p></details>
+      <details><summary>Which nutrients are used for DWC?</summary><p>A hydro nutrient, usually A+B or a three-part, e.g. CANNA Hydro or Aqua, Hesi Hydro, Plagron Hydro A+B or Terra Aquatica TriPart (GHE Flora). Organic soil nutrients are not suitable for DWC because they make the water go bad.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What pH is right for DWC?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The target range in DWC is pH 5.5 to 6.0, ideally around 5.8. A pH of 5.0 is too acidic: raise it with pH Up in small steps and re-measure after 15 minutes each time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often should I change the reservoir?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Completely about every 7 to 10 days. In between, top up: with plain water if EC is rising, at full strength if EC is falling, otherwise at half strength."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How warm can DWC water be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "18 to 21 °C is ideal. Above about 23 °C the water holds much less oxygen and the risk of root rot rises sharply."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which nutrients are used for DWC?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A hydro nutrient, usually A+B or a three-part, e.g. CANNA Hydro or Aqua, Hesi Hydro, Plagron Hydro A+B or Terra Aquatica TriPart (GHE Flora). Organic soil nutrients are not suitable for DWC because they make the water go bad."
+      }
+    }
+  ]
+}
+    </script>
+
+    <section class="card passende">
+      <h2>Related calculators</h2>
+      <div class="kacheln" style="margin-top:0">
+        <a class="kachel" href="nutrient-calculator.html"><div class="symbol"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.6 18.6A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.4-2.4L14 9.5V3"/><path d="M7.5 15h9"/></svg></div><h3>Nutrient Calculator</h3><p>The right nutrient dose for soil and coco.</p></a>
+        <a class="kachel" href="ec-calculator.html"><div class="symbol"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2.5" width="8" height="19" rx="2"/><path d="M10.5 6.5h3"/><path d="M12 18v-6.5"/><path d="M10.5 13.5h3"/></svg></div><h3>EC Calculator</h3><p>Mix tap and RO water to the right EC.</p></a>
+        <a class="kachel" href="diagnosis.html"><div class="symbol"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></svg></div><h3>Deficiency Diagnosis</h3><p>Yellow leaves, spots? Click the symptom or check a photo.</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="./">← All calculators</a><br><br>
+    For adults only. Only grow where home cultivation is legal where you live. All information without guarantee.
+    <br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
+  </footer>
+
+  <script src="../duenger-vorlagen.js?v=3"></script>
+  <script src="../dwc.js?v=1"></script>
+  <script src="../teilen.js"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
+  <script src="../ui.js"></script>
+</body>
+</html>
