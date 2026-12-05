@@ -109,7 +109,7 @@ def seite(s):
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in s["faq"]]}, ensure_ascii=False, indent=2)
     de_url, en_url = "https://grow-rechner.com/dwc-rechner.html", "https://grow-rechner.com/en/dwc-calculator.html"
     empf = '\n    <section id="empfehlungen" data-seite="dwc"></section>\n' if s["empf"] else ""
-    empf_js = f'\n  <script src="{p}empfehlungen.js?v=8"></script>' if s["empf"] else ""
+    empf_js = f'\n  <script src="{p}empfehlungen.js?v=9"></script>' if s["empf"] else ""
     return f'''<!DOCTYPE html>
 <!--
   ============================================================

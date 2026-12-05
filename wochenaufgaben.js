@@ -151,7 +151,7 @@
   if (t >= 0 && t < blueteStart && blueteStart - t <= 10)
     tipp = { titel: marke ? `${marke}-Blütedünger` : "Blütedünger", text: `In ca. ${blueteStart - t} Tagen beginnt die Blüte. Hast du den Blütedünger schon da?`, link: shop(marke ? marke + " bloom" : "blütedünger") };
   else if (t >= ernte - 21 && t <= ernte + 7)
-    tipp = { titel: "DryFerm Bag", text: "Die Ernte naht: Trocknen und Fermentieren in einem Beutel. Mit Code DANIEL sparst du 5 %.", link: "https://dryferm.de?bg_ref=y77Lnpzd9h" };
+    tipp = { titel: "DryFerm Bag", text: "Die Ernte naht: Trocknen und Fermentieren in einem Beutel. Mit Code GROWRECHNER sparst du 5 %.", link: "https://dryferm.de?bg_ref=y77Lnpzd9h" };
   else if (t < 0)
     tipp = { titel: "Setup-Planer", text: "Fehlt noch Ausrüstung? Der Setup-Planer zeigt dir die komplette Einkaufsliste.", link: "setup-planer.html", intern: true };
   if (tipp) karte.insertAdjacentHTML("beforeend",
