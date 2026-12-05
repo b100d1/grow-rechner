@@ -17,7 +17,7 @@ S = {
   datei="dwc-rechner.html", pre="", lang="de", locale="de_DE", andere="en/dwc-calculator.html",
   url="https://grow-rechner.com/dwc-rechner.html", bild="https://grow-rechner.com/vorschau/dwc-rechner.jpg",
   titel="DWC-Rechner: Dünger, pH &amp; Nachfüllen für deinen Tank | Grow-Rechner",
-  desc="Kostenloser DWC-Rechner: Wie viel Dünger in deinen Tank (z. B. 47 Liter)? pH zu niedrig oder zu hoch? Mit Nachfüll-Rechner nach EC, Wassertemperatur-Check und Hydro-Schemata von CANNA (Aqua &amp; Hydro), Terra Aquatica TriPart, Hesi, Plagron, DutchPro und Advanced Nutrients.",
+  desc="DWC-Rechner: Dünger für deinen Tank, pH-Korrektur, Nachfüllen nach EC und Wassertemperatur-Check. Mit Hydro-Schemata von CANNA, Athena, TriPart und mehr.",
   nav='<a href="setup-planer.html">Setup-Planer</a><a href="mein-grow.html">Mein Grow</a><a href="diagnose.html">Diagnose</a><a href="ratgeber.html">Ratgeber</a><a class="sprache-link" href="en/dwc-calculator.html" hreflang="en" lang="en">English</a>',
   navlabel="Hauptmenü", marke="Grow-Rechner",
   h1="DWC-Rechner", sub="Wassermenge und pH eintragen – der Rechner sagt dir, was alles in deinen Tank muss.",
@@ -61,7 +61,7 @@ S = {
   datei="en/dwc-calculator.html", pre="../", lang="en", locale="en_US", andere="dwc-rechner.html",
   url="https://grow-rechner.com/en/dwc-calculator.html", bild="https://grow-rechner.com/vorschau/en-dwc-calculator.jpg",
   titel="DWC Calculator: Nutrients, pH &amp; Top-Up for Your Reservoir | Grow Calculator",
-  desc="Free DWC calculator: how many ml of nutrients for your reservoir? pH too low or too high? With EC-based top-up, water temperature check and hydro charts from CANNA (Aqua &amp; Hydro), Terra Aquatica TriPart, Hesi, Plagron, DutchPro and Advanced Nutrients.",
+  desc="DWC calculator: nutrients for your reservoir, pH correction, EC-based top-up and water temperature check. With hydro charts from CANNA, Athena, TriPart and more.",
   nav='<a href="setup-planner.html">Setup Planner</a><a href="my-grow.html">My Grow</a><a href="diagnosis.html">Diagnosis</a><a class="sprache-link" href="../dwc-rechner.html" hreflang="de" lang="de">Deutsch</a>',
   navlabel="Main", marke="Grow Calculator",
   h1="DWC Calculator", sub="Enter your reservoir size and pH – the calculator tells you exactly what goes into your tank.",
@@ -136,7 +136,7 @@ def seite(s):
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="{p}style.css?v=12">
+  <link rel="stylesheet" href="{p}style.css?v=13">
   <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
   <link rel="icon" href="{p}favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
@@ -277,7 +277,7 @@ def seite(s):
   <script src="{p}teilen.js"></script>
   <script src="{p}teilen-bild.js?v=1"></script>{empf_js}
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="{p}menue.js?v=3"></script>
+  <script src="{p}menue.js?v=4"></script>
   <script src="{p}ui.js"></script>
 </body>
 </html>

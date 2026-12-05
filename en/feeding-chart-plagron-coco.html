@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<!-- GROW-RECHNER – Düngeschema-Seite (erzeugt mit werkzeuge/schema_seiten.py aus duenger-vorlagen.js – dort ändern) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plagron Cocos A+B Feeding Chart: ml per Liter</title>
+  <meta name="description" content="Complete Plagron Cocos A+B feeding chart: every week in ml per liter, EC and pH, with a converter for your watering can or reservoir.">
+  <link rel="canonical" href="https://grow-rechner.com/en/feeding-chart-plagron-coco.html">
+  <link rel="alternate" hreflang="de" href="https://grow-rechner.com/duengeschema-plagron-coco.html">
+  <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/feeding-chart-plagron-coco.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Grow Calculator">
+  <meta property="og:title" content="Plagron Cocos A+B Feeding Chart: ml per Liter">
+  <meta property="og:description" content="Complete Plagron Cocos A+B feeding chart: every week in ml per liter, EC and pH, with a converter for your watering can or reservoir.">
+  <meta property="og:url" content="https://grow-rechner.com/en/feeding-chart-plagron-coco.html">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/en-nutrient-calculator.jpg?v=3">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css?v=13">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#2f5e3b">
+</head>
+
+<body>
+  <nav class="kopfleiste" aria-label="Main">
+    <a class="marke" href="./"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span>Grow Calculator</span></a>
+    <div class="nav-links sprache"><a href="my-grow.html">My Grow</a><a class="sprache-link" href="../duengeschema-plagron-coco.html" hreflang="de" lang="de">Deutsch</a></div>
+  </nav>
+  <header>
+    <p class="ideal" style="margin:0 0 .3rem"><a href="feeding-charts.html">Feeding charts</a> › Plagron</p>
+    <h1>Plagron Cocos A+B: feeding chart</h1>
+    <p>Every week at a glance, in ml per liter, with EC. For coco. Enter your water amount and the table converts it for your can or reservoir.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="eingaben schema-steuerung">
+        <div><label for="liter">Water <small>(liters)</small></label><input id="liter" type="number" value="1" min="0.5" max="2000" step="0.5"></div>
+        
+      </div>
+      <p class="ideal" id="einheitInfo" style="margin:.6rem 0 0">Amounts per 1 liter of water.</p>
+      <div class="tabelle-wrapper"><table class="info-tabelle schema-tabelle" data-wasser="hart"><tr><th>Week / stage</th><th>Cocos A<br><small>ml/l</small></th><th>Cocos B<br><small>ml/l</small></th><th>Power Roots <small>(optional)</small><br><small>ml/l</small></th><th>Pure Zym <small>(optional)</small><br><small>ml/l</small></th><th>Green Sensation <small>(optional)</small><br><small>ml/l</small></th><th>Sugar Royal <small>(optional)</small><br><small>ml/l</small></th><th>Power Buds <small>(optional)</small><br><small>ml/l</small></th><th>EC<br><small>mS/cm</small></th></tr><tr class="typ-veg"><td class="woche">Week 1 · veg</td><td data-v="1.5">1.5</td><td data-v="1.5">1.5</td><td data-v="1">1</td><td data-v="1">1</td><td class="leer">–</td><td data-v="1">1</td><td class="leer">–</td><td>1,3</td></tr><tr class="typ-veg"><td class="woche">Week 2 · veg</td><td data-v="2">2</td><td data-v="2">2</td><td data-v="1">1</td><td data-v="1">1</td><td class="leer">–</td><td data-v="1">1</td><td class="leer">–</td><td>1,5</td></tr><tr class="typ-bluete"><td class="woche">Week 3 · flower</td><td data-v="2.5">2.5</td><td data-v="2.5">2.5</td><td data-v="1">1</td><td data-v="1">1</td><td class="leer">–</td><td data-v="1">1</td><td data-v="1">1</td><td>1,7</td></tr><tr class="typ-bluete"><td class="woche">Week 4 · flower</td><td data-v="3">3</td><td data-v="3">3</td><td data-v="1">1</td><td data-v="1">1</td><td class="leer">–</td><td data-v="1">1</td><td data-v="1">1</td><td>1,9</td></tr><tr class="typ-bluete"><td class="woche">Week 5 · flower</td><td data-v="3.5">3.5</td><td data-v="3.5">3.5</td><td data-v="1">1</td><td data-v="1">1</td><td class="leer">–</td><td data-v="1">1</td><td data-v="1">1</td><td>2,1</td></tr><tr class="typ-bluete"><td class="woche">Week 6 · flower</td><td data-v="3.5">3.5</td><td data-v="3.5">3.5</td><td class="leer">–</td><td data-v="1">1</td><td data-v="1">1</td><td data-v="1">1</td><td data-v="1">1</td><td>2,5</td></tr><tr class="typ-bluete"><td class="woche">Week 7 · flower</td><td data-v="3.5">3.5</td><td data-v="3.5">3.5</td><td class="leer">–</td><td class="leer">–</td><td data-v="1">1</td><td data-v="1">1</td><td data-v="1">1</td><td>2,5</td></tr><tr class="typ-bluete"><td class="woche">Week 8 · flower</td><td data-v="3.5">3.5</td><td data-v="3.5">3.5</td><td class="leer">–</td><td class="leer">–</td><td data-v="1">1</td><td data-v="1">1</td><td data-v="1">1</td><td>2,5</td></tr><tr class="typ-bluete"><td class="woche">Week 9 · flower</td><td data-v="3.5">3.5</td><td data-v="3.5">3.5</td><td class="leer">–</td><td class="leer">–</td><td data-v="1">1</td><td data-v="1">1</td><td data-v="1">1</td><td>2,5</td></tr><tr class="typ-bluete"><td class="woche">Week 10 · flower</td><td data-v="3.5">3.5</td><td data-v="3.5">3.5</td><td class="leer">–</td><td class="leer">–</td><td data-v="1">1</td><td data-v="1">1</td><td data-v="1">1</td><td>2,5</td></tr><tr class="typ-spuelen"><td class="woche">Week 11 · plain water / flush</td><td class="leer">–</td><td class="leer">–</td><td class="leer">–</td><td class="leer">–</td><td class="leer">–</td><td class="leer">–</td><td class="leer">–</td><td>–</td></tr></table></div>
+      <p class="ideal"><strong>Target pH: 5.5 – 6.5</strong></p>
+      <p style="margin-bottom:0"><a class="teilen-knopf" style="display:inline-block;text-decoration:none" href="nutrient-calculator.html?vorlage=plagron-coco">Open in the nutrient calculator →</a>
+      <button type="button" class="zuruecksetzen" onclick="window.print()">🖨 Print chart</button></p>
+    </section>
+
+    <section class="card">
+      <h2>Good to know</h2>
+      <ul><li>EC values include tap water with an EC of 0.4. Adjust accordingly for other water.</li><li>Values for hand watering. For irrigation systems Plagron recommends Hydro Roots instead of Power Roots/Pure Zym/Sugar Royal.</li><li>According to Plagron, feed with every watering. To extend veg, repeat the week 2 dose.</li><li>Add each nutrient separately and stir. Never mix A and B undiluted. Adjust pH last.</li></ul>
+      <p class="ideal">Source: official Plagron 100% Coco grow schedule. No guarantee.</p>
+    </section>
+
+    <section class="card"><h2>More Plagron charts</h2><ul><li><a href="feeding-chart-plagron-terra-lightmix.html">Plagron Terra – with Lightmix</a> <small>(soil)</small></li><li><a href="feeding-chart-plagron-terra-growmix.html">Plagron Terra – with Growmix (pre-fertilized)</a> <small>(soil)</small></li><li><a href="feeding-chart-plagron-natural-promix.html">Plagron Natural (Alga) – with Promix</a> <small>(soil)</small></li><li><a href="feeding-chart-plagron-natural-allmix.html">Plagron Natural (Alga) – with Allmix/Royalmix/Batmix</a> <small>(soil)</small></li><li><a href="feeding-chart-plagron-hydro.html">Plagron Hydro A+B</a> <small>(hydro)</small></li></ul><p style="margin-bottom:0"><a href="feeding-charts.html">All feeding charts →</a></p></section>
+
+    <section class="card faq">
+      <h2>FAQ</h2>
+      <details><summary>How much Cocos A in flower with Plagron Cocos A+B?</summary><p>In “Week 3 · flower” the chart gives 2.5 ml per liter, so about <strong>25 ml for a 10-liter can</strong> (about 9.5 per gallon).</p></details>
+      <details><summary>What pH?</summary><p>The chart gives <strong>pH 5.5 – 6.5</strong>. Measure pH only after all nutrients are mixed in.</p></details>
+      <details><summary>Are the values per liter?</summary><p>Yes, all amounts are per liter of water. Enter your water amount above and the table converts it for your can or reservoir.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much Cocos A in flower with Plagron Cocos A+B?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In “Week 3 · flower” the chart gives 2.5 ml per liter, so about 25 ml for a 10-liter can (about 9.5 per gallon)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What pH?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The chart gives pH 5.5 – 6.5. Measure pH only after all nutrients are mixed in."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are the values per liter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, all amounts are per liter of water. Enter your water amount above and the table converts it for your can or reservoir."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Grow Calculator",
+          "item": "https://grow-rechner.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Feeding charts",
+          "item": "https://grow-rechner.com/en/feeding-charts.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Plagron Cocos A+B",
+          "item": "https://grow-rechner.com/en/feeding-chart-plagron-coco.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </main>
+
+  <footer>
+    <a href="./">← All calculators</a> · <a href="feeding-charts.html">All feeding charts</a><br><br>For adults only. Only grow where home cultivation is legal where you live. All information without guarantee.<br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a> · <a href="about.html">About</a>
+  </footer>
+  <script>
+    (function () {
+      const EN = true;
+      const f = n => EN ? (Math.round(n * 100) / 100).toString() : (Math.round(n * 100) / 100).toLocaleString("de-DE");
+      const liter = document.getElementById("liter"), wasser = document.getElementById("wasser");
+      function rechnen() {
+        const l = parseFloat(String(liter.value).replace(",", ".")) || 1;
+        document.querySelectorAll(".schema-tabelle td[data-v]").forEach(td => {
+          const [a, b] = td.dataset.v.split(",").map(Number);
+          td.textContent = b !== undefined && !isNaN(b) ? f(a * l) + "–" + f(b * l) : f(a * l);
+        });
+        document.getElementById("einheitInfo").textContent = l === 1 ? (EN ? "Amounts per 1 liter of water." : "Mengen pro 1 Liter Wasser.") : (EN ? `Amounts for ${f(l)} liters of water.` : `Mengen für ${f(l)} Liter Wasser.`);
+        document.querySelectorAll(".schema-tabelle th small").forEach(s => { if (/[/]l$/.test(s.dataset.orig || s.textContent)) { s.dataset.orig = s.dataset.orig || s.textContent; s.textContent = l === 1 ? s.dataset.orig : s.dataset.orig.replace("/l", ""); } });
+      }
+      liter.addEventListener("input", rechnen);
+      if (wasser) wasser.addEventListener("change", () => document.querySelectorAll(".schema-tabelle").forEach(t => t.closest(".tabelle-wrapper").hidden = t.dataset.wasser !== wasser.value));
+      const q = new URLSearchParams(location.search).get("liter");
+      if (q) { liter.value = q; rechnen(); }
+    })();
+  </script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
+  <script src="../menue.js?v=4"></script>
+  <script src="../ui.js"></script>
+</body>
+</html>

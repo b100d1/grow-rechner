@@ -30,7 +30,7 @@ S = {
   datei="klima-rechner.html", pre="", lang="de", locale="de_DE",
   url="https://grow-rechner.com/klima-rechner.html", bild="https://grow-rechner.com/vorschau/klima-rechner.jpg",
   titel="Heizung &amp; Kühlung fürs Growzelt: Klima-Rechner | Grow-Rechner",
-  desc="Kostenloser Klima-Rechner fürs Growzelt: Wird dein Zelt im Winter zu kalt oder im Sommer zu heiß? Berechnet die Temperatur bei Licht an und aus, die passende Heizung in Watt, die nötige Abluft und die Kühlleistung fürs Klimagerät.",
+  desc="Wird dein Growzelt zu kalt oder zu heiß? Temperatur bei Licht an und aus, passende Heizung in Watt, nötige Abluft und Kühlleistung fürs Klimagerät.",
   nav='<a href="setup-planer.html">Setup-Planer</a><a href="mein-grow.html">Mein Grow</a><a href="diagnose.html">Diagnose</a><a href="ratgeber.html">Ratgeber</a><a class="sprache-link" href="en/heating-cooling-calculator.html" hreflang="en" lang="en">English</a>',
   navlabel="Hauptmenü", marke="Grow-Rechner",
   h1="Heizung- &amp; Kühlung-Rechner", sub="Zu kalt im Winter, zu heiß im Sommer? Der Rechner zeigt, welche Temperatur dein Zelt erreicht und was du brauchst.",
@@ -66,7 +66,7 @@ S = {
   datei="en/heating-cooling-calculator.html", pre="../", lang="en", locale="en_US",
   url="https://grow-rechner.com/en/heating-cooling-calculator.html", bild="https://grow-rechner.com/vorschau/en-heating-cooling-calculator.jpg",
   titel="Grow Tent Heating &amp; Cooling Calculator | Grow Calculator",
-  desc="Free grow tent heating and cooling calculator: will your tent get too cold in winter or too hot in summer? Estimates the temperature with lights on and off, the heater size in watts, the exhaust you need and the AC cooling power in W and BTU.",
+  desc="Will your grow tent get too cold or too hot? Temperature with lights on and off, heater size in watts, exhaust needed and AC cooling power in W and BTU.",
   nav='<a href="setup-planner.html">Setup Planner</a><a href="my-grow.html">My Grow</a><a href="diagnosis.html">Diagnosis</a><a class="sprache-link" href="../klima-rechner.html" hreflang="de" lang="de">Deutsch</a>',
   navlabel="Main", marke="Grow Calculator",
   h1="Heating &amp; Cooling Calculator", sub="Too cold in winter, too hot in summer? See what temperature your tent will reach and what you need.",
@@ -136,7 +136,7 @@ def seite(s):
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="{p}style.css?v=12">
+  <link rel="stylesheet" href="{p}style.css?v=13">
   <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
   <link rel="icon" href="{p}favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
@@ -232,7 +232,7 @@ def seite(s):
   <script src="{p}teilen.js"></script>
   <script src="{p}teilen-bild.js?v=1"></script>{empf_js}
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="{p}menue.js?v=3"></script>
+  <script src="{p}menue.js?v=4"></script>
   <script src="{p}ui.js"></script>
 </body>
 </html>

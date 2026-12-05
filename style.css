@@ -691,3 +691,4 @@ input, select, textarea, button { font-family: inherit; }
 :root[data-theme="dark"] .einstieg a:first-child span, :root[data-theme="dark"] .einstieg a:first-child em { color: rgba(16, 23, 15, .8); }
 .thema-knopf { background: transparent; border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: .2rem .35rem; margin: 0; display: inline-flex; align-items: center; cursor: pointer; }
 .thema-knopf:hover { color: var(--accent); }
+h1, h2 { overflow-wrap: break-word; hyphens: auto; }

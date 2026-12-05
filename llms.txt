@@ -7,6 +7,7 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 ## Rechner (Deutsch)
 
 - [Dünger-Rechner](https://grow-rechner.com/duenger-rechner.html): Wie viel ml Dünger in die Gießkanne? Fertige Herstellerschemata pro Woche oder eigene Dünger, für Erde, Coco und Hydro.
+- [Düngeschemata als Tabelle](https://grow-rechner.com/duengeschemata.html): Alle Herstellerschemata (CANNA, BioBizz, Plagron, Athena, Terra Aquatica TriPart, Hesi, Advanced Nutrients, DutchPro) Woche für Woche in ml pro Liter mit EC und pH, je eine eigene Seite.
 - [DWC-Rechner](https://grow-rechner.com/dwc-rechner.html): Was muss in den DWC-Tank? Dünger für die Tankgröße, pH-Korrektur mit pH-Plus/Minus, Nachfüllen nach EC, Wassertemperatur-Check.
 - [VPD-Rechner](https://grow-rechner.com/vpd-rechner.html): Dampfdruckdefizit aus Temperatur und Luftfeuchte, mit Zielbereichen pro Phase.
 - [Licht-Rechner](https://grow-rechner.com/licht-rechner.html): PPFD und DLI fürs Growzelt – reicht die LED?
@@ -36,6 +37,7 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 ## Calculators (English)
 
 - [Nutrient calculator](https://grow-rechner.com/en/nutrient-calculator.html): ml per liter or gallon for every week, manufacturer feeding charts.
+- [Feeding charts as tables](https://grow-rechner.com/en/feeding-charts.html): every manufacturer chart week by week in ml per liter.
 - [DWC calculator](https://grow-rechner.com/en/dwc-calculator.html): nutrients, pH correction and EC-based top-up for your reservoir.
 - [VPD calculator](https://grow-rechner.com/en/vpd-calculator.html): vapor pressure deficit in °C or °F with target ranges.
 - [Light calculator (PPFD/DLI)](https://grow-rechner.com/en/light-calculator.html)
