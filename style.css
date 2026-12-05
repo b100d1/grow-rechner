@@ -16,7 +16,7 @@
   --high: #d9682a;  /* zu hoch / Blüte        = orange */
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+:root:not([data-theme="light"]) {
     --bg: #101712;
     --card: #18221b;
     --text: #e4eee6;
@@ -279,7 +279,7 @@ footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 0 1
   --ok-hell: #e7f6ec; --low-hell: #e8f0fb; --high-hell: #fbefe6;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+:root:not([data-theme="light"]) {
     --band1: #1f5f34; --band2: #143f23;
     --schatten: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
     --ok-hell: #17301f; --low-hell: #172434; --high-hell: #33231a;
@@ -422,7 +422,7 @@ textarea { font: inherit; resize: vertical; }
   --serif: "Fraunces", Georgia, "Times New Roman", serif;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+:root:not([data-theme="light"]) {
     --bg: #141712;
     --card: #1b1f19;
     --text: #ebe5d6;
@@ -480,7 +480,9 @@ input, select, textarea { border-radius: 8px; background: var(--card); }
 .segment button { border-radius: 6px; }
 button, .teilen-knopf { border-radius: 8px; }
 .teilen-knopf { background: var(--accent); border-color: var(--accent); color: #fff; }
-@media (prefers-color-scheme: dark) { .teilen-knopf { color: #10170f; } }
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) .teilen-knopf { color: #10170f; }
+}
 .kennzahl { border-radius: 8px; border: 1px solid var(--border); background: var(--bg); }
 .status { border-radius: 6px; }
 
@@ -498,8 +500,8 @@ button, .teilen-knopf { border-radius: 8px; }
 .einstieg a:first-child span, .einstieg a:first-child em { color: rgba(255, 255, 255, .85); }
 .einstieg a:first-child b { color: #fff; }
 @media (prefers-color-scheme: dark) {
-  .einstieg a:first-child, .einstieg a:first-child b { color: #10170f; }
-  .einstieg a:first-child span, .einstieg a:first-child em { color: rgba(16, 23, 15, .8); }
+:root:not([data-theme="light"]) .einstieg a:first-child, :root:not([data-theme="light"]) .einstieg a:first-child b { color: #10170f; }
+:root:not([data-theme="light"]) .einstieg a:first-child span, :root:not([data-theme="light"]) .einstieg a:first-child em { color: rgba(16, 23, 15, .8); }
 }
 .einstieg a:hover { transform: none; border-color: var(--erde); }
 .einstieg b { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; }
@@ -651,3 +653,41 @@ input, select, textarea, button { font-family: inherit; }
 .menue-alle { display: block; margin-top: .8rem; padding-top: .6rem; border-top: 1px solid var(--border); font-size: .9rem; font-weight: 600; color: var(--accent); text-decoration: none; }
 @media (max-width: 640px) { .menue-gruppen { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 380px) { .menue-gruppen { grid-template-columns: 1fr; } }
+.menue-zuletzt { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 0 0 .9rem; font-size: .85rem; }
+.menue-zuletzt span { color: var(--muted); font-weight: 600; margin-right: .2rem; }
+.menue-zuletzt a { background: var(--ok-hell); color: var(--accent); text-decoration: none; font-weight: 700; padding: .3rem .7rem; border-radius: 999px; }
+.start-zuletzt { margin: 0 0 1rem; }
+.menue-fuss { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: .8rem; padding-top: .6rem; border-top: 1px solid var(--border); }
+.menue-fuss a { font-size: .9rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+.menue-fuss .menue-alle { margin: 0; padding: 0; border: 0; }
+
+
+/* ---------- Dunkelmodus per Schalter (data-theme auf <html>, gesetzt von menue.js) ---------- */
+:root[data-theme="dark"] {
+    --bg: #101712;
+    --card: #18221b;
+    --text: #e4eee6;
+    --muted: #9aae9e;
+    --accent: #4cc46a;
+    --border: #2a392e;
+  }
+:root[data-theme="dark"] {
+    --band1: #1f5f34; --band2: #143f23;
+    --schatten: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+    --ok-hell: #17301f; --low-hell: #172434; --high-hell: #33231a;
+  }
+:root[data-theme="dark"] {
+    --bg: #141712;
+    --card: #1b1f19;
+    --text: #ebe5d6;
+    --muted: #a4a796;
+    --accent: #93c295;
+    --erde: #e2916a;
+    --border: #2f352c;
+    --ok-hell: #1c2a1d; --low-hell: #1a2429; --high-hell: #2e2119;
+  }
+:root[data-theme="dark"] .teilen-knopf { color: #10170f; }
+:root[data-theme="dark"] .einstieg a:first-child, :root[data-theme="dark"] .einstieg a:first-child b { color: #10170f; }
+:root[data-theme="dark"] .einstieg a:first-child span, :root[data-theme="dark"] .einstieg a:first-child em { color: rgba(16, 23, 15, .8); }
+.thema-knopf { background: transparent; border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: .2rem .35rem; margin: 0; display: inline-flex; align-items: center; cursor: pointer; }
+.thema-knopf:hover { color: var(--accent); }

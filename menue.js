@@ -6,6 +6,13 @@
 // „Rechner ▾“ öffnet eine Übersicht aller Rechner, nach Themen sortiert.
 // Ohne JavaScript bleiben die Links aus dem HTML stehen.
 // ============================================================
+// ---------- Hell / Dunkel (Wahl wird nur in diesem Browser gespeichert) ----------
+(function () {
+  let wahl = null;
+  try { wahl = localStorage.getItem("grow-rechner:thema"); } catch (e) {}
+  if (wahl === "dark" || wahl === "light") document.documentElement.dataset.theme = wahl;
+})();
+
 (function () {
   const leiste = document.querySelector(".kopfleiste");
   const nav = leiste && leiste.querySelector(".nav-links");
@@ -41,6 +48,20 @@
   ];
 
   const hier = location.pathname.split("/").pop() || "index.html";
+
+  // ---------- Zuletzt benutzt (nur in diesem Browser) ----------
+  const SPEICHER = "grow-rechner:zuletzt";
+  const alleLinks = GRUPPEN.flatMap(([, , l]) => l);
+  let zuletzt = [];
+  try { zuletzt = JSON.parse(localStorage.getItem(SPEICHER)) || []; } catch (e) { zuletzt = []; }
+  const aktuell = alleLinks.find(([, h]) => h.split("/").pop() === hier && !/ratgeber|einbetten/.test(h));
+  if (aktuell) {
+    const eintrag = { t: aktuell[0], p: (imEn ? "en/" : "") + hier };
+    zuletzt = [eintrag, ...zuletzt.filter(z => z.p !== eintrag.p)].slice(0, 4);
+    try { localStorage.setItem(SPEICHER, JSON.stringify(zuletzt)); } catch (e) {}
+  }
+  const zuletztLinks = zuletzt.filter(z => z.p.startsWith("en/") === EN).slice(0, 3)
+    .map(z => [z.t, (imEn ? "../" : "") + z.p]);
   const svg = d => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 
   // Sprachlink aus dem HTML übernehmen (zeigt auf die passende Seite in der anderen Sprache)
@@ -53,14 +74,40 @@
     mehr.map(([t, h]) => `<a href="${h}"${h.endsWith(hier) ? ' aria-current="page"' : ""}>${t}</a>`).join("");
   if (sprache) { sprache.textContent = EN ? "DE" : "EN"; sprache.title = EN ? "Deutsch" : "English"; nav.appendChild(sprache); }
 
+  // Schalter Hell/Dunkel
+  const MOND = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+  const SONNE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  const istDunkel = () => document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  const thema = document.createElement("button");
+  thema.type = "button"; thema.className = "thema-knopf";
+  const zeigen = () => { const d = istDunkel(); thema.innerHTML = d ? SONNE : MOND; thema.setAttribute("aria-label", d ? (EN ? "Light mode" : "Heller Modus") : (EN ? "Dark mode" : "Dunkler Modus")); thema.title = thema.getAttribute("aria-label"); };
+  thema.addEventListener("click", () => {
+    const neu = istDunkel() ? "light" : "dark";
+    document.documentElement.dataset.theme = neu;
+    try { localStorage.setItem("grow-rechner:thema", neu); } catch (e) {}
+    zeigen();
+  });
+  zeigen();
+  nav.appendChild(thema);
+
   const panel = document.createElement("div");
   panel.id = "menue-panel";
   panel.className = "menue-panel";
   panel.hidden = true;
-  panel.innerHTML = `<div class="menue-gruppen">${GRUPPEN.map(([ic, titel, links]) => `
+  const zuletztHtml = zuletztLinks.length ? `<div class="menue-zuletzt"><span>${EN ? "Recently used:" : "Zuletzt benutzt:"}</span>${zuletztLinks.map(([t, h]) => `<a href="${h}">${t}</a>`).join("")}</div>` : "";
+  panel.innerHTML = zuletztHtml + `<div class="menue-gruppen">${GRUPPEN.map(([ic, titel, links]) => `
     <div class="menue-gruppe${ic === "verein" ? " menue-verein" : ""}"><p class="menue-titel">${svg(ICON[ic])}${titel}</p>
       ${links.map(([t, h]) => `<a href="${h}"${h.split("/").pop() === hier ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</div>`).join("")}</div>
-    <a class="menue-alle" href="${EN ? en("") || "./" : de("") || "./"}">${EN ? "All calculators on the start page →" : "Alle Rechner auf der Startseite →"}</a>`;
+    <div class="menue-fuss"><a class="menue-alle" href="${EN ? en("") || "./" : de("") || "./"}">${EN ? "All calculators on the start page →" : "Alle Rechner auf der Startseite →"}</a><a href="${EN ? en("about.html") : de("ueber-mich.html")}">${EN ? "About" : "Über mich"}</a></div>`;
+
+  // Startseite: „Zuletzt benutzt“ über den Kacheln
+  const kacheln = document.querySelector("main .kacheln");
+  if (kacheln && /^(index\.html)?$/.test(location.pathname.split("/").pop()) && zuletztLinks.length) {
+    const box = document.createElement("div");
+    box.className = "menue-zuletzt start-zuletzt";
+    box.innerHTML = `<span>${EN ? "Recently used:" : "Zuletzt benutzt:"}</span>` + zuletztLinks.map(([t, h]) => `<a href="${h}">${t}</a>`).join("");
+    kacheln.parentNode.insertBefore(box, document.querySelector(".filter-leiste") || kacheln);
+  }
   leiste.appendChild(panel);
 
   const knopf = nav.querySelector(".menue-knopf");

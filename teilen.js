@@ -20,15 +20,15 @@
   // Listen (Geräte beim Stromkosten-Rechner, eigene Dünger beim Dünger-Rechner)
   // werden als "name~wert~wert|name~wert" gespeichert.
   const LISTEN = [];
-  if (typeof geraete !== "undefined") LISTEN.push({
+  if (typeof geraete !== "undefined" && Array.isArray(geraete)) LISTEN.push({
     key: "geraete", liste: geraete, felder: ["name", "watt", "modus"], zahlen: ["watt"],
     zeichnen: () => zeichneGeraete()
   });
-  if (typeof posten !== "undefined") LISTEN.push({
+  if (typeof posten !== "undefined" && Array.isArray(posten)) LISTEN.push({
     key: "posten", liste: posten, felder: ["name", "euro", "art"], zahlen: ["euro"],
     zeichnen: () => zeichnePosten()
   });
-  if (typeof duenger !== "undefined") LISTEN.push({
+  if (typeof duenger !== "undefined" && Array.isArray(duenger)) LISTEN.push({
     key: "duenger", liste: duenger, felder: ["name", "mlProLiter"], zahlen: ["mlProLiter"],
     zeichnen: () => zeichneDuenger()
   });
