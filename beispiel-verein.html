@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!-- GROW-RECHNER – Beispiel-Vereinsseite: zeigt, wie die Widgets auf einer Vereins-Website aussehen. Fiktiver Verein. -->
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Musterverein Grüne Wiese e.V. – Beispielseite</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root { --dunkel:#17301f; --gruen:#2f6a43; --hell:#eaf3ec; --text:#1d2420; --grau:#5f6b63; --linie:#dfe6e0; --akzent:#d98a2b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color:var(--text); background:#f6f8f6; line-height:1.55; }
+  .hinweis { background:#fff4d6; color:#5b4710; font-size:.85rem; text-align:center; padding:.55rem 1rem; border-bottom:1px solid #f0dca0; }
+  .hinweis a { color:inherit; font-weight:700; }
+  header.kopf { background:var(--dunkel); color:#fff; }
+  .innen { max-width:1100px; margin:0 auto; padding:0 1rem; }
+  .leiste { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.9rem 0; flex-wrap:wrap; }
+  .logo { display:flex; align-items:center; gap:.6rem; font-weight:800; font-size:1.15rem; }
+  .logo svg { width:34px; height:34px; }
+  nav a { color:#cfe3d4; text-decoration:none; margin-left:1.1rem; font-size:.95rem; }
+  nav a:first-child { margin-left:0; }
+  .held { padding:3rem 0 3.4rem; }
+  .held h1 { font-size:clamp(1.8rem, 5vw, 2.8rem); line-height:1.15; margin:0 0 .7rem; }
+  .held p { color:#cfe3d4; max-width:620px; margin:0 0 1.4rem; font-size:1.05rem; }
+  .knopf { display:inline-block; background:var(--akzent); color:#fff; text-decoration:none; font-weight:700; padding:.7rem 1.2rem; border-radius:8px; }
+  section { padding:2.6rem 0; }
+  h2 { font-size:1.6rem; margin:0 0 .4rem; }
+  .unter { color:var(--grau); margin:0 0 1.6rem; max-width:680px; }
+  .karten { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1rem; }
+  .karte { background:#fff; border:1px solid var(--linie); border-radius:12px; padding:1.1rem 1.2rem; }
+  .karte small { color:var(--grau); }
+  .karte h3 { margin:.3rem 0 .4rem; font-size:1.05rem; }
+  .karte p { margin:0; color:var(--grau); font-size:.95rem; }
+  .werkzeuge { background:var(--hell); }
+  .widgets { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; align-items:start; }
+  .spalte { display:grid; gap:1.2rem; }
+  @media (max-width:760px) { .widgets { grid-template-columns:1fr; } }
+  .widget { background:#fff; border-radius:14px; padding:.8rem; box-shadow:0 2px 10px rgba(23,48,31,.08); }
+  .widget h3 { margin:.2rem .3rem .6rem; font-size:1rem; color:var(--gruen); }
+  .widget iframe { width:100%; border:0; display:block; }
+  .kontakt { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1rem; }
+  footer { background:var(--dunkel); color:#a9c2b0; font-size:.85rem; padding:1.6rem 0; text-align:center; }
+  footer a { color:#fff; }
+  @media (max-width:420px) { nav a { margin-left:.7rem; } }
+</style>
+</head>
+<body>
+  <div class="hinweis">Beispielseite von <a href="https://grow-rechner.com/einbetten.html">grow-rechner.com</a>: So können die kostenlosen Rechner auf eurer Vereins-Website aussehen. Der Verein ist ausgedacht.</div>
+
+  <header class="kopf">
+    <div class="innen">
+      <div class="leiste">
+        <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#2f6a43"/><path d="M16 25v-8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M15.7 18.5c-4.6.2-7.5-2.7-7.8-7.3 4.6-.2 7.5 2.7 7.8 7.3z" fill="#fff"/><path d="M16.3 16.5c.8-4.9 4.3-7.6 8.9-7.4-.3 4.9-3.8 7.6-8.9 7.4z" fill="#cfe3d4"/></svg>Musterverein Grüne Wiese e.V.</div>
+        <nav><a href="#">Start</a><a href="#werkzeuge">Grow-Werkzeuge</a><a href="#">Mitglied werden</a><a href="#kontakt">Kontakt</a></nav>
+      </div>
+      <div class="held">
+        <h1>Gemeinsam anbauen.<br>Mit Wissen statt Bauchgefühl.</h1>
+        <p>Wir sind eine Anbauvereinigung nach dem KCanG. Für unsere Mitglieder gibt es hier die wichtigsten Grow-Rechner direkt auf unserer Seite.</p>
+        <a class="knopf" href="#werkzeuge">Zu den Grow-Werkzeugen</a>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="innen">
+      <h2>Neuigkeiten</h2>
+      <p class="unter">Was gerade im Verein passiert.</p>
+      <div class="karten">
+        <div class="karte"><small>Dezember</small><h3>Mitgliederversammlung</h3><p>Alle Infos zur nächsten Versammlung findet ihr im Mitgliederbereich.</p></div>
+        <div class="karte"><small>Neu</small><h3>Grow-Rechner auf unserer Seite</h3><p>Dünger, Klima, Gießen und VPD könnt ihr ab sofort direkt hier ausrechnen.</p></div>
+        <div class="karte"><small>Winter</small><h3>Zelt im Keller?</h3><p>Prüft mit dem Heizungs-Rechner unten, ob es nachts warm genug bleibt.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="werkzeuge" id="werkzeuge">
+    <div class="innen">
+      <h2>Grow-Werkzeuge für Mitglieder</h2>
+      <p class="unter">Kostenlose Rechner von grow-rechner.com, direkt auf unserer Seite. Werte eingeben, Ergebnis sofort sehen.</p>
+      <div class="widgets">
+        <div class="spalte">
+        <div class="widget"><h3>Wie viel Dünger in die Kanne?</h3><iframe src="https://grow-rechner.com/widget/duenger.html" title="Dünger-Rechner" height="620" loading="lazy"></iframe></div>
+        <div class="widget"><h3>Wie viel gießen?</h3><iframe src="https://grow-rechner.com/widget/giessen.html" title="Gieß-Rechner" height="390" loading="lazy"></iframe></div>
+        </div>
+        <div class="spalte">
+        <div class="widget"><h3>Stimmt das Klima im Zelt?</h3><iframe src="https://grow-rechner.com/widget/vpd.html" title="VPD-Rechner" height="370" loading="lazy"></iframe></div>
+        <div class="widget"><h3>Zu kalt oder zu warm?</h3><iframe src="https://grow-rechner.com/widget/klima.html" title="Heizung und Kühlung" height="370" loading="lazy"></iframe></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <div class="innen">
+      <h2>Kontakt</h2>
+      <p class="unter">Hier stehen bei euch Adresse, E-Mail und Öffnungszeiten.</p>
+      <div class="kontakt">
+        <div class="karte"><h3>Ausgabe</h3><p>Öffnungszeiten eures Vereins</p></div>
+        <div class="karte"><h3>E-Mail</h3><p>info@euer-verein.de</p></div>
+        <div class="karte"><h3>Mitglied werden</h3><p>Ab 18 Jahren, Wohnsitz in Deutschland.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Beispielseite · Rechner von <a href="https://grow-rechner.com/einbetten.html">grow-rechner.com</a> · Impressum · Datenschutz</footer>
+</body>
+</html>
