@@ -175,13 +175,13 @@ const VEREIN = (() => {
     }
     return liste.filter(t => t.tag >= gestern).sort((a, b) => a.tag - b.tag);
   }
-  function ics(d) {
+  function ics(d, filter) {
     const f = t => `${t.getFullYear()}${String(t.getMonth() + 1).padStart(2, "0")}${String(t.getDate()).padStart(2, "0")}`;
     const esc = s => String(s).replace(/\\/g, "\\\\").replace(/[,;]/g, m => "\\" + m).replace(/\n/g, "\\n");
     const jetzt = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
     const zeilen = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//grow-rechner.com//Vereins-Planer//DE", "CALSCALE:GREGORIAN",
       `X-WR-CALNAME:${esc(d.name ? "Düngeplan " + d.name : "Düngeplan")}`];
-    termine(d).forEach((t, i) => {
+    termine(d).filter(filter || (() => true)).forEach((t, i) => {
       zeilen.push("BEGIN:VEVENT", `UID:${f(t.tag)}-${i}-${Math.random().toString(36).slice(2, 8)}@grow-rechner.com`, `DTSTAMP:${jetzt}`,
         `DTSTART;VALUE=DATE:${f(t.tag)}`, `DTEND;VALUE=DATE:${f(plusTage(t.tag, 1))}`, `SUMMARY:${esc(t.titel)}`, `DESCRIPTION:${esc(t.text)}`,
         "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${esc(t.titel)}`, "TRIGGER:PT9H", "END:VALARM", "END:VEVENT");

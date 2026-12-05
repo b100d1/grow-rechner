@@ -65,7 +65,9 @@
     <section class="card" id="termineKarte" hidden>
       <h2>Nächste Termine</h2>
       <div id="termine"></div>
-      <p style="margin-bottom:0"><a href="erntezeit-rechner.html">Zeitplan ansehen und in den Kalender eintragen →</a></p>
+      <p><button type="button" class="teilen-knopf" id="erinnerungen">🔔 Erinnerungen ins Handy</button> <span class="teilen-info" id="erinnerungenInfo" aria-live="polite"></span></p>
+      <p class="ideal" style="font-size:.85rem">Lädt eine Kalenderdatei mit allen Terminen: Umstellung auf 12/12, Ernte und, wenn du im Dünger-Rechner „Werte merken“ eingeschaltet hast, jeder Dünger-Wechsel mit den neuen Mengen. Am Handy öffnen und in Google- oder Apple-Kalender übernehmen.</p>
+      <p style="margin-bottom:0"><a href="erntezeit-rechner.html">Zeitplan im Erntezeit-Rechner ansehen →</a></p>
     </section>
 
     <!-- ======== 3. HEUTE DÜNGEN ======== -->
@@ -295,6 +297,37 @@
     tbZeichnen();
   </script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
+  <script src="verein-kern.js?v=3"></script>
+  <script>
+    // Erinnerungen als Kalenderdatei (nutzt die Kalender-Funktion des Vereins-Planers)
+    (function () {
+      const knopf = document.getElementById("erinnerungen");
+      const p = typeof growPlanLesen === "function" ? growPlanLesen() : null;
+      if (!knopf || !p) return;
+      knopf.addEventListener("click", () => {
+        let q = null;
+        try {
+          const basis = location.pathname.replace(/[^/]*$/, "") + "duenger-rechner.html";
+          if (localStorage.getItem("grow-rechner:" + basis + ":an") === "1") q = new URLSearchParams(localStorage.getItem("grow-rechner:" + basis) || "");
+        } catch (e) {}
+        const key = q && VORLAGEN[q.get("vorlage")] ? q.get("vorlage") : null;
+        const h = new Date(), start = new Date(h.getFullYear(), h.getMonth(), h.getDate() - p.tage);
+        const iso = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, "0")}-${String(start.getDate()).padStart(2, "0")}`;
+        const auto = typeof istAuto !== "undefined" && istAuto;
+        const zelt = { name: "Mein Grow", vorlage: key || "biobizz-lightmix", start: iso, typ: auto ? "auto" : "photo", gesamt: Math.round(p.ernte / 7),
+          veg: Math.round(p.veg / 7), bluete: Math.round((p.ernte - p.veg) / 7), liter: key ? parseFloat(q.get("liter")) || 10 : 10,
+          wasser: q && q.get("wasser") === "weich" ? "weich" : "hart", bewaesserung: "kanne" };
+        const daten = { name: "", zelte: [zelt] };
+        const nurDaten = t => key || /Blüte starten|Erntezeit/.test(t.titel);
+        const blob = new Blob([VEREIN.ics(daten, nurDaten)], { type: "text/calendar;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob); a.download = "Mein-Grow.ics";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        document.getElementById("erinnerungenInfo").textContent = `✓ ${VEREIN.termine(daten).filter(nurDaten).length} Termine heruntergeladen`;
+      });
+    })();
+  </script>
   <script src="wochenaufgaben.js?v=4"></script>
   <script src="grow-karte.js?v=1"></script>
   <script src="menue.js?v=2"></script>
