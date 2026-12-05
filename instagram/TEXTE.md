@@ -186,3 +186,19 @@ Den passenden Klima-Check für beide Methoden gibt's im Trocknungs-Rechner, Link
 ### Story · Setup-Planer (`story-setup-planer.jpg`)
 Link-Sticker: `https://grow-rechner.com/setup-planer.html` · Sticker-Text: „Einkaufsliste“
 Text-Sticker oben: `erster grow? hier steht alles, was du brauchst`
+
+
+## 12-neue-werkzeuge (Beitrag, 05.12.)
+
+4 neue Werkzeuge auf grow-rechner.com 🌱
+
+1️⃣ Heizung & Kühlung: Wie warm wird dein Zelt im Keller bei Licht an und aus, und welche Heizung brauchst du?
+2️⃣ Ertrags-Rechner: Wie viel bringt dein Zelt, mit Gramm pro Watt.
+3️⃣ Vereins-Planer: Düngeplan für alle Zelte eures Anbauvereins, mit Gießplänen und QR-Aufklebern zum Ausdrucken.
+4️⃣ Ergebnis als Bild teilen: Dein VPD oder Düngeplan direkt in WhatsApp oder deine Story.
+
+Alles kostenlos, ohne Anmeldung. Link in der Bio.
+
+Was soll als Nächstes kommen? Schreib's in die Kommentare 👇
+
+#growtips #homegrow #growbox #indoorgarden #growzelt #anbauverein #hydroponik #growrechner
