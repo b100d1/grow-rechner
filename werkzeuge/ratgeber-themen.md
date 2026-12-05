@@ -3,7 +3,7 @@
 Ablauf pro Lauf: oberstes offenes Thema nehmen, Artikel schreiben, hier mit [x] und Datei abhaken.
 Reihenfolge darf angepasst werden (Saison, Zahlen aus Cloudflare/Instagram, Wünsche von Daniel).
 
-- [ ] Growzelt im Keller: Temperatur im Winter richtig halten → klima-rechner, vpd-rechner
+- [x] Growzelt im Keller: Temperatur im Winter richtig halten → klima-rechner, vpd-rechner (ratgeber-growzelt-keller-winter.html, 05.12.)
 - [ ] Wie lange dauert die Blüte? Wochen für Autoflower und photoperiodische Sorten → erntezeit-rechner
 - [ ] Autoflower oder photoperiodisch: Was passt zu dir? → erntezeit-rechner, ertrags-rechner
 - [ ] Wann ernten? Trichome richtig erkennen → erntezeit-rechner, trocknungs-rechner

@@ -198,6 +198,42 @@ SEITEN = [
     faq=[("Welche Luftfeuchtigkeit in der Blüte?", "Etwa <strong>45–55 %</strong>, in den letzten Wochen eher <strong>40–50 %</strong>, damit die dichten Blüten nicht schimmeln."),
          ("Welche Luftfeuchtigkeit im Wachstum?", "Etwa <strong>55–65 %</strong> bei 22–26 °C."),
          ("Was ist VPD?", "Das <strong>Dampfdruckdefizit</strong>: ein Wert aus Temperatur und Luftfeuchte, der zeigt, wie gut die Pflanze Wasser verdunsten und Nährstoffe aufnehmen kann.")]),
+  dict(datei="ratgeber-growzelt-keller-winter.html", bild="klima-rechner", seite="klima",
+    titel="Growzelt im Keller: Temperatur im Winter richtig halten",
+    h1="Growzelt im Keller: So bleibt es im Winter warm genug",
+    intro="Im Winter wird es im Keller oder in der Garage schnell zu kalt, vor allem nachts. Welche Temperaturen richtig sind und was wirklich hilft.",
+    beschreibung="Growzelt im Keller zu kalt? Richtige Temperatur bei Licht an und aus, die passende Heizung in Watt, Dämmung, Abluft und Luftfeuchte im Winter, einfach erklärt.",
+    inhalt='''
+    <section class="card">
+      <h2>Die richtigen Temperaturen</h2>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Phase</th><th>Licht an</th><th>Licht aus</th></tr>
+        <tr><td>Keimling / Steckling</td><td><strong>22–27 °C</strong></td><td>20–24 °C</td></tr>
+        <tr><td>Wachstum</td><td><strong>22–28 °C</strong></td><td>18–24 °C</td></tr>
+        <tr><td>Blüte</td><td><strong>20–26 °C</strong></td><td>17–22 °C</td></tr>
+      </table></div>
+      <p class="ideal">Gemessen in Höhe der Pflanzen, nicht am Zeltboden und nicht direkt unter der Lampe.</p>
+      <h2>Das eigentliche Problem ist die Nacht</h2>
+      <p>Solange die Lampe an ist, heizt sie das Zelt mit. Eine LED mit 240 W macht ein 80×80-Zelt je nach Abluft etwa 4–6 °C wärmer als den Raum. Geht das Licht aus, fällt diese Wärme weg, und das Zelt kühlt fast auf Raumtemperatur ab. In einem Keller mit 14 °C sind das nachts also auch im Zelt nur rund 14–15 °C. Das ist für die Pflanze zu kalt.</p>
+      <h2>Was wirklich hilft</h2>
+      <ol class="fehler-liste">
+        <li><div><b>Licht in die Nacht legen</b><span>Lass die Lampe dann laufen, wenn es am kältesten ist, zum Beispiel von 20 bis 8 Uhr. Die Lampenwärme fällt so in die kalten Stunden. Das kostet nichts extra.</span></div></li>
+        <li><div><b>Abluft bei Licht aus drosseln</b><span>Ein Lüfter mit Controller oder Drehzahlregler läuft nachts nur so stark wie nötig. Ganz ausschalten solltest du ihn aber nicht, sonst steigt die Luftfeuchte.</span></div></li>
+        <li><div><b>Das Zelt vom kalten Boden trennen</b><span>Eine Styropor-, Styrodur- oder Holzplatte unter dem Zelt hält die Kälte vom Boden ab. Töpfe nie direkt auf den kalten Boden stellen, kalte Wurzeln bremsen das Wachstum.</span></div></li>
+        <li><div><b>Kleine Heizung mit Thermostat</b><span>Ein Zeltheizer oder kleiner Heizlüfter springt nur an, wenn es zu kalt wird. Für ein 80×80-Zelt im Keller reichen meist 100–200 W. Wie viel genau, rechnet der Klima-Rechner aus.</span></div></li>
+        <li><div><b>Gießwasser nicht eiskalt</b><span>Wasser aus der Leitung im Keller ist oft unter 12 °C. Lass es vorher auf etwa 18–22 °C kommen, zum Beispiel über Nacht im warmen Raum.</span></div></li>
+      </ol>
+      <h2>Kalt heißt oft auch feucht</h2>
+      <p>Kalte Luft kann wenig Wasser halten. Kühlt das Zelt nachts stark ab, steigt die Luftfeuchte schnell über 70 %. In der Blüte erhöht das die Gefahr von Schimmel. Behalte die Werte mit einem Thermo-Hygrometer mit Min/Max-Anzeige im Blick. Ist es dauerhaft zu feucht, hilft ein kleiner Luftentfeuchter, der auch ein wenig mitheizt.</p>
+      <h2>Ein Rechenbeispiel</h2>
+      <p>Zelt 80×80×160 cm, LED mit 240 W echter Leistung, Keller mit 14 °C, Blüte. Laut Klima-Rechner sind es bei Licht an etwa 19 °C, bei Licht aus etwa 14,5 °C. Beides ist zu kalt. Eine Heizung mit rund <strong>200 W</strong> und Thermostat bringt das Zelt in den Zielbereich.</p>
+    </section>''',
+    links=[("klima-rechner.html", "Heizung- & Kühlung-Rechner", "Zelttemperatur bei Licht an und aus und die passende Heizung in Watt."),
+           ("vpd-rechner.html", "VPD-Rechner", "Passen Temperatur und Luftfeuchte zusammen?"),
+           ("stromkosten-rechner.html", "Stromkosten-Rechner", "Was kostet die Heizung zusätzlich?")],
+    faq=[("Wie kalt darf es im Growzelt nachts sein?", "In der Blüte sollten es nachts mindestens etwa <strong>17 °C</strong> sein, im Wachstum etwa <strong>18 °C</strong>. Darunter wächst die Pflanze langsamer, und die Luftfeuchte steigt."),
+         ("Welche Heizung für ein Growzelt im Keller?", "Meist reicht ein kleiner Zeltheizer oder Heizlüfter mit <strong>100–200 W</strong> und Thermostat. Bei sehr kalten Räumen wie einer Garage im Winter kann es auch mehr sein."),
+         ("Soll ich das Licht im Winter nachts laufen lassen?", "Ja, das ist der einfachste Trick. Die Lampe heizt dann in den kältesten Stunden mit, und tagsüber, wenn es wärmer ist, ist Licht aus.")])
 ]
 
 for s in SEITEN:
