@@ -633,3 +633,21 @@ input, select, textarea, button { font-family: inherit; }
 .zs-skala { position: absolute; top: 0; bottom: 0; left: 8rem; right: 0; }
 .zs-heute b { top: auto; bottom: -1.2rem; left: -1rem; }
 @media (max-width: 520px) { .zs-skala { left: 5.5rem; } }
+
+/* ---------- Hauptmenü mit Rechner-Übersicht (menue.js) ---------- */
+.kopfleiste { position: relative; }
+.menue-knopf { display: inline-flex; align-items: center; gap: .25rem; background: var(--accent); color: var(--bg, #fff); border: none; border-radius: 8px; padding: .35rem .7rem; font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer; margin: 0; white-space: nowrap; }
+.menue-knopf svg { transition: transform .15s; }
+.menue-offen .menue-knopf svg { transform: rotate(180deg); }
+.nav-links a[aria-current="page"] { border-bottom-color: var(--erde); }
+.menue-panel { position: absolute; left: .5rem; right: .5rem; top: 100%; z-index: 50; margin-top: .3rem; background: var(--card); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 12px 32px rgba(0, 0, 0, .14); padding: 1rem 1.1rem .8rem; max-height: calc(100vh - 7rem); overflow-y: auto; }
+.menue-gruppen { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem 1.2rem; }
+.menue-gruppe { display: flex; flex-direction: column; gap: .1rem; }
+.menue-titel { display: flex; align-items: center; gap: .4rem; margin: 0 0 .25rem; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--erde); }
+.menue-gruppe a { color: var(--text); text-decoration: none; padding: .32rem .4rem; border-radius: 6px; font-weight: 600; font-size: .95rem; }
+.menue-gruppe a:hover, .menue-gruppe a:focus-visible { background: var(--bg); color: var(--accent); }
+.menue-gruppe a[aria-current="page"] { background: var(--ok-hell); color: var(--accent); }
+.menue-verein { background: var(--ok-hell); border-radius: 10px; padding: .5rem .5rem .4rem; }
+.menue-alle { display: block; margin-top: .8rem; padding-top: .6rem; border-top: 1px solid var(--border); font-size: .9rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+@media (max-width: 640px) { .menue-gruppen { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 380px) { .menue-gruppen { grid-template-columns: 1fr; } }
