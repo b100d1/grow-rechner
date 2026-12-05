@@ -11,6 +11,7 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [VPD-Rechner](https://grow-rechner.com/vpd-rechner.html): Dampfdruckdefizit aus Temperatur und Luftfeuchte, mit Zielbereichen pro Phase.
 - [Licht-Rechner](https://grow-rechner.com/licht-rechner.html): PPFD und DLI fürs Growzelt – reicht die LED?
 - [Abluft- & Zelt-Rechner](https://grow-rechner.com/zelt-rechner.html): Welcher Rohrlüfter und Aktivkohlefilter passt zum Growzelt?
+- [Heizung- & Kühlung-Rechner](https://grow-rechner.com/klima-rechner.html): Wird das Growzelt im Keller zu kalt oder im Sommer zu heiß? Zelttemperatur bei Licht an/aus, Heizung in Watt, nötige Abluft, Kühlleistung in W/BTU.
 - [Gieß-Rechner](https://grow-rechner.com/giess-rechner.html): Wie viel Wasser pro Topf und Gießgang?
 - [EC-Rechner](https://grow-rechner.com/ec-rechner.html): Leitungs- und Osmosewasser auf den Ziel-EC mischen, mit ppm-Umrechnung.
 - [Ertrags-Rechner](https://grow-rechner.com/ertrags-rechner.html): Wie viel Ertrag bringt mein Growzelt? Schätzung in Gramm aus Zeltgröße, echter LED-Leistung, Medium und Erfahrung, mit Gramm pro Watt und pro m².
@@ -35,6 +36,7 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [VPD calculator](https://grow-rechner.com/en/vpd-calculator.html): vapor pressure deficit in °C or °F with target ranges.
 - [Light calculator (PPFD/DLI)](https://grow-rechner.com/en/light-calculator.html)
 - [Yield calculator](https://grow-rechner.com/en/yield-calculator.html): estimated dry yield in grams from tent size, real LED watts and setup.
+- [Heating & cooling calculator](https://grow-rechner.com/en/heating-cooling-calculator.html): tent temperature with lights on/off, heater watts, exhaust and AC size in BTU.
 - [Grow tent & fan calculator](https://grow-rechner.com/en/grow-tent-calculator.html)
 - [Watering calculator](https://grow-rechner.com/en/watering-calculator.html)
 - [Water & EC mixing calculator](https://grow-rechner.com/en/ec-calculator.html)

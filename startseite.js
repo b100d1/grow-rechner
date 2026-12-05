@@ -11,7 +11,7 @@
   const EN = document.documentElement.lang === "en";
 
   const KATEGORIEN = {
-    klima:   { de: "Klima",            en: "Climate",          links: ["vpd-rechner", "zelt-rechner", "trocknungs-rechner", "vpd-calculator", "grow-tent-calculator", "drying-calculator"] },
+    klima:   { de: "Klima",            en: "Climate",          links: ["vpd-rechner", "zelt-rechner", "klima-rechner", "heating-cooling-calculator", "trocknungs-rechner", "vpd-calculator", "grow-tent-calculator", "drying-calculator"] },
     licht:   { de: "Licht & Strom",     en: "Light & power",     links: ["licht-rechner", "stromkosten-rechner", "kosten-rechner", "setup-planer", "light-calculator", "electricity-cost-calculator", "grow-cost-calculator", "setup-planner"] },
     duengen: { de: "Düngen & Gießen",   en: "Feeding & watering", links: ["duenger-rechner", "dwc-rechner", "dwc-calculator", "giess-rechner", "ec-rechner", "diagnose", "diagnosis", "nutrient-calculator", "watering-calculator", "ec-calculator"] },
     ernte:   { de: "Planung & Ernte",   en: "Planning & harvest", links: ["erntezeit-rechner", "ertrags-rechner", "yield-calculator", "trocknungs-rechner", "kosten-rechner", "mein-grow", "my-grow", "setup-planer", "setup-planner", "harvest-calculator", "drying-calculator", "grow-cost-calculator"] }
@@ -21,7 +21,7 @@
   kacheln.forEach(k => {
     const name = (k.getAttribute("href") || "").replace(/\.html$/, "");
     k.dataset.kat = Object.keys(KATEGORIEN).filter(kat => KATEGORIEN[kat].links.includes(name)).join(" ");
-    k.dataset.text = k.textContent.toLowerCase() + (name.startsWith("dwc") ? " hydro wasserkultur deep water culture tank" : "") + (/ertrag|yield/.test(name) ? " gramm g/w gramm pro watt ertrag harvest grams per watt" : "");
+    k.dataset.text = k.textContent.toLowerCase() + (name.startsWith("dwc") ? " hydro wasserkultur deep water culture tank" : "") + (/klima|heating/.test(name) ? " heizung heizen kalt winter keller kühlung klimagerät sommer heiß temperatur heater cooling ac btu" : "") + (/ertrag|yield/.test(name) ? " gramm g/w gramm pro watt ertrag harvest grams per watt" : "");
   });
 
   const leiste = document.createElement("div");

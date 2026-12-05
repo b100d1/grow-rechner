@@ -51,6 +51,12 @@ const EMPFEHLUNGEN = {
     { titel: "SCROG-Netz",                  grund: "Verteilt die Triebe gleichmäßig unter dem Licht.", link: shop("scrog") },
     { titel: "Digitales Thermo-Hygrometer", grund: "Stabiles Klima mit passendem VPD bringt verlässlich mehr Ertrag.", link: shop("hygrometer") }
   ],
+  klima: [
+    { titel: "Thermo-Hygrometer mit Min/Max", grund: "Zeigt, wie kalt es nachts im Zelt wirklich wird.", link: shop("hygrometer") },
+    { titel: "Heizung fürs Growzelt",       grund: "Kleiner Heizer oder Heizlüfter, am besten mit Thermostat.", link: shop("heizung") },
+    { titel: "EC-Rohrlüfter mit Controller", grund: "Regelt die Abluft nach Temperatur: tagsüber mehr, nachts weniger.", link: shop("ec rohrlüfter") },
+    { titel: "Mobiles Klimagerät",          grund: "Wenn der Raum im Sommer selbst zu warm ist.", link: shop("klimagerät") }
+  ],
   zelt: [
     { titel: "Growzelt (passende Größe)",   grund: "Lichtdicht, mit reflektierenden Wänden und fertigen Öffnungen für Abluft und Kabel.", link: shop("growbox") },
     { titel: "EC-Rohrlüfter mit Regler",    grund: "Leise, sparsam und stufenlos regelbar, im passenden Rohrdurchmesser.", link: shop("ec rohrlüfter") },
@@ -198,6 +204,13 @@ const EMPFEHLUNGEN = {
       const t = KARTE.find(([re]) => re.test(top));
       return t ? { titel: t[1], grund: t[2], link: shop(t[3]) } : null;
     }
+  };
+  REGELN.klima = () => {
+    const k = (document.querySelector(".card.ergebnis") || {}).dataset || {};
+    if (k.bedarf === "heizen") return { titel: `Heizung mit ca. ${k.heizung} W`, grund: "So viel Heizleistung braucht dein Zelt laut Rechner. Am besten mit Thermostat, damit sie nur bei Kälte läuft.", link: shop("heizung") };
+    if (k.bedarf === "abluft") return { titel: "Stärkerer Rohrlüfter + Aktivkohlefilter", grund: `Dein Zelt braucht ca. ${k.abluft} m³/h echte Abluft. Ein EC-Lüfter mit Controller regelt sie nach Temperatur.`, link: shop("ec rohrlüfter") };
+    if (k.bedarf === "klima") return { titel: "Mobiles Klimagerät", grund: "Dein Raum ist selbst zu warm, Abluft allein kühlt hier nicht mehr.", link: shop("klimagerät") };
+    return null;
   };
   REGELN.dwc = () => {
     const wt = (document.getElementById("wtBox") || {}).dataset?.stufe;

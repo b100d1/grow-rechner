@@ -105,7 +105,7 @@ def seite(s):
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in s["faq"]]}, ensure_ascii=False, indent=2)
     de_url, en_url = S["de"]["url"], S["en"]["url"]
     empf = '\n    <section id="empfehlungen" data-seite="ertrag"></section>\n' if s["empf"] else ""
-    empf_js = f'\n  <script src="{p}empfehlungen.js?v=10"></script>' if s["empf"] else ""
+    empf_js = f'\n  <script src="{p}empfehlungen.js?v=11"></script>' if s["empf"] else ""
     zelte = "".join(f'<option value="{v}">{n} cm</option>' for v, n in ZELTE)
     return f'''<!DOCTYPE html>
 <!--
