@@ -45,6 +45,12 @@ const EMPFEHLUNGEN = {
     { titel: "Lampenaufhängung (Rollen)",   grund: "Damit stellst du die Höhe der Lampe stufenlos ein.", link: shop("aufhängung") },
     { titel: "Digitale Zeitschaltuhr",      grund: "Sorgt für exakte Lichtzeiten, z. B. 18/6 oder 12/12.", link: shop("zeitschaltuhr") }
   ],
+  ertrag: [
+    { titel: "Dimmbare LED-Growlampe",      grund: "Mehr nutzbares Licht ist meist der größte Hebel für mehr Ertrag.", link: shop("led") },
+    { titel: "Pflanzenbinder / LST-Clips",  grund: "Zum Herunterbinden: So füllt die Pflanze die Fläche gleichmäßig aus.", link: shop("pflanzenbinder") },
+    { titel: "SCROG-Netz",                  grund: "Verteilt die Triebe gleichmäßig unter dem Licht.", link: shop("scrog") },
+    { titel: "Digitales Thermo-Hygrometer", grund: "Stabiles Klima mit passendem VPD bringt verlässlich mehr Ertrag.", link: shop("hygrometer") }
+  ],
   zelt: [
     { titel: "Growzelt (passende Größe)",   grund: "Lichtdicht, mit reflektierenden Wänden und fertigen Öffnungen für Abluft und Kabel.", link: shop("growbox") },
     { titel: "EC-Rohrlüfter mit Regler",    grund: "Leise, sparsam und stufenlos regelbar, im passenden Rohrdurchmesser.", link: shop("ec rohrlüfter") },

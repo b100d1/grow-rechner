@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  GROW-RECHNER – Ertrags-Rechner (erzeugt von werkzeuge/ertrag_seiten.py – dort ändern)
+  ============================================================
+  Rechnung in ertrag.js.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yield Calculator: How Much Will My Grow Tent Yield? | Grow Calculator</title>
+  <meta name="description" content="Free grow yield calculator: estimate your grow tent's dry yield in grams from tent size, real LED watts, medium and experience. With grams per watt, per m² and tips for a bigger harvest.">
+  <link rel="canonical" href="https://grow-rechner.com/en/yield-calculator.html">
+  <link rel="alternate" hreflang="de" href="https://grow-rechner.com/ertrags-rechner.html">
+  <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/yield-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Grow Calculator">
+  <meta property="og:title" content="Yield Calculator: How Much Will My Grow Tent Yield? | Grow Calculator">
+  <meta property="og:description" content="Free grow yield calculator: estimate your grow tent's dry yield in grams from tent size, real LED watts, medium and experience. With grams per watt, per m² and tips for a bigger harvest.">
+  <meta property="og:url" content="https://grow-rechner.com/en/yield-calculator.html">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/en-yield-calculator.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css?v=10">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#2f5e3b">
+</head>
+
+<body>
+  <nav class="kopfleiste" aria-label="Main">
+    <a class="marke" href="./"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span>Grow Calculator</span></a>
+    <div class="nav-links sprache"><a href="setup-planner.html">Setup Planner</a><a href="my-grow.html">My Grow</a><a href="diagnosis.html">Diagnosis</a><a class="sprache-link" href="../ertrags-rechner.html" hreflang="de" lang="de">Deutsch</a></div>
+  </nav>
+  <header>
+    <h1>Yield Calculator</h1>
+    <p>How much will your tent yield? Enter its size, your light and setup to estimate the harvest.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Your setup</h2>
+      <div class="eingaben">
+        <div>
+          <label for="zeltwahl">Tent size</label>
+          <select id="zeltwahl"><option value="">Quick pick …</option><option value="60x60">60 × 60 cm</option><option value="80x80">80 × 80 cm</option><option value="100x100">100 × 100 cm</option><option value="120x120">120 × 120 cm</option><option value="150x150">150 × 150 cm</option><option value="120x60">120 × 60 cm</option><option value="150x80">150 × 80 cm</option><option value="240x120">240 × 120 cm</option></select>
+        </div>
+        <div>
+          <label for="watt">LED power <small>(real watts)</small></label>
+          <input id="watt" type="number" value="240" min="10" max="2000" step="10">
+        </div>
+        <div>
+          <label for="breite">Width <small>(cm)</small></label>
+          <input id="breite" type="number" value="80" min="30" max="500" step="5">
+        </div>
+        <div>
+          <label for="tiefe">Depth <small>(cm)</small></label>
+          <input id="tiefe" type="number" value="80" min="30" max="500" step="5">
+        </div>
+        <div>
+          <label for="typ">Strain type</label>
+          <select id="typ"><option value="photo">Photoperiod</option><option value="auto">Autoflower</option></select>
+        </div>
+        <div>
+          <label for="medium">Medium</label>
+          <select id="medium"><option value="erde">Soil</option><option value="coco">Coco</option><option value="hydro">Hydro / DWC</option></select>
+        </div>
+        <div>
+          <label for="erfahrung">Experience</label>
+          <select id="erfahrung"><option value="anfaenger">First grow</option><option value="fortgeschritten">A few grows</option><option value="profi">Experienced</option></select>
+        </div>
+        <div>
+          <label for="pflanzen">Number of plants</label>
+          <input id="pflanzen" type="number" value="2" min="1" max="12" step="1">
+        </div>
+      </div>
+      <div class="optionen" style="margin-top:1rem">
+        <label><input type="checkbox" id="training"> I train my plants (LST, net, topping)</label>
+      </div>
+    </section>
+
+    <section class="card ergebnis">
+      <div>Estimated yield</div>
+      <div class="gross-wert" id="ertrag">–</div>
+      <div class="ideal" id="ertragInfo"></div>
+      <div class="kennzahlen">
+        <div class="kennzahl"><b id="proM2">–</b><small>per m²</small></div>
+        <div class="kennzahl"><b id="proWatt">–</b><small>per watt</small></div>
+        <div class="kennzahl"><b id="proPflanze">–</b><small>per plant</small></div>
+        <div class="kennzahl"><b id="dichte">–</b><small>light per m²</small></div>
+      </div>
+      <p class="ideal">An estimate, not a promise: genetics, climate and care make a big difference. Plan with the lower number. Check the laws where you live.</p>
+      
+    </section>
+
+    <section class="card">
+      <h2>How to get more out of it</h2>
+      <ul id="tipps"></ul>
+    </section>
+
+    <section class="card">
+      <h2>How the estimate works</h2>
+      <p>It starts with the well-known <strong>grams per watt</strong> rule of thumb: 0.4–0.7 g per watt of real LED power is typical for a first grow, 0.7–1.0 g with some experience, and more than 1 g with a dialed-in setup. On top of that come the medium (coco and hydro usually yield a bit more than soil), strain type (autoflowers stay smaller) and how well your plants fill the space.</p>
+      <h2>Why more watts don't help forever</h2>
+      <p>Up to roughly <strong>600–700 W of real LED power per m²</strong>, yield rises with light. Beyond that, plants can barely use the extra light without added CO₂. The calculator takes this into account.</p>
+      <h2>Important: real watts</h2>
+      <p>Enter your lamp's <strong>actual power draw</strong>, not the marketing number. A “1000 W LED” often draws only 100–150 W. The real number is in the spec sheet, or measure it with a plug-in power meter.</p>
+    </section>
+
+    <section class="card faq">
+      <h2>FAQ</h2>
+      <details><summary>How much does a 2x2 or 80×80 tent yield?</summary><p>With a good LED drawing around 200–250 real watts, about 70–150 g dry is realistic for a first grow, more with experience. The calculator estimates it for your exact setup.</p></details>
+      <details><summary>How many grams per watt are realistic?</summary><p>About 0.4–0.7 g per real LED watt for beginners and 0.7–1.0 g with experience. Over 1.2 g per watt is only reached by very experienced growers with ideal conditions.</p></details>
+      <details><summary>Do autoflowers yield less?</summary><p>Usually yes, roughly 30 % less per area because the plants stay smaller. In return they finish faster.</p></details>
+      <details><summary>What increases yield the most?</summary><p>Usually enough light, a fully used canopy (training) and a stable climate with the right VPD. In a first grow, watering mistakes often cost the most yield.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does a 2x2 or 80×80 tent yield?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With a good LED drawing around 200–250 real watts, about 70–150 g dry is realistic for a first grow, more with experience. The calculator estimates it for your exact setup."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many grams per watt are realistic?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "About 0.4–0.7 g per real LED watt for beginners and 0.7–1.0 g with experience. Over 1.2 g per watt is only reached by very experienced growers with ideal conditions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do autoflowers yield less?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually yes, roughly 30 % less per area because the plants stay smaller. In return they finish faster."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What increases yield the most?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually enough light, a fully used canopy (training) and a stable climate with the right VPD. In a first grow, watering mistakes often cost the most yield."
+      }
+    }
+  ]
+}
+    </script>
+
+    <section class="card passende">
+      <h2>Related calculators</h2>
+      <div class="kacheln" style="margin-top:0">
+        <a class="kachel" href="light-calculator.html"><div class="symbol"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2v.5h5V16c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></div><h3>Light Calculator</h3><p>PPFD and DLI: is your lamp strong enough?</p></a>
+        <a class="kachel" href="setup-planner.html"><div class="symbol"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17.5" cy="19.5" r="1.5"/><path d="M2.5 3.5h2.8l2.4 11.5h11.5l2.3-8H6.3"/></svg></div><h3>Setup Planner</h3><p>Complete shopping list for your tent size.</p></a>
+        <a class="kachel" href="grow-cost-calculator.html"><div class="symbol"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></div><h3>Grow Cost Calculator</h3><p>What does a grow cost, also per gram?</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="./">← All calculators</a><br><br>
+    Grow Calculator – information for legal home growing, 18+ only. No guarantee for any values.
+    <br><br><a href="../impressum.html">Imprint</a> · <a href="privacy.html">Privacy</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
+  </footer>
+
+  <script src="../ertrag.js?v=1"></script>
+  <script src="../teilen.js"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
+  <script src="../ui.js"></script>
+</body>
+</html>

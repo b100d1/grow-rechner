@@ -5,13 +5,13 @@
 // offline wird die zuletzt gespeicherte Version angezeigt.
 // Wird nur registriert, wenn die Seite als App installiert ist (siehe ui.js).
 // ============================================================
-const CACHE = "grow-rechner-v28";
+const CACHE = "grow-rechner-v29";
 const DATEIEN = [
   "./", "index.html", "style.css", "fonts/fraunces-latin-wght-normal.woff2", "fonts/source-sans-3-latin-400-normal.woff2", "fonts/source-sans-3-latin-600-normal.woff2", "fonts/source-sans-3-latin-700-normal.woff2", "teilen.js", "ui.js", "empfehlungen.js", "duenger-vorlagen.js", "duenger-auswahl.js",
   "vpd-rechner.html", "stromkosten-rechner.html", "duenger-rechner.html", "erntezeit-rechner.html",
-  "licht-rechner.html", "zelt-rechner.html", "giess-rechner.html", "ec-rechner.html", "dwc-rechner.html", "dwc.js", "kosten-rechner.html", "trocknungs-rechner.html", "kalender.js", "mein-grow.html", "diagnose.html", "en/my-grow.html", "en/diagnosis.html", "startseite.js", "wochenaufgaben.js", "grow-karte.js", "diagnose-bilder.js", "ratgeber.html", "ki-foto.js", "setup-planer.html", "setup-planer.js", "en/setup-planner.html", "impressum.html", "datenschutz.html",
+  "licht-rechner.html", "zelt-rechner.html", "giess-rechner.html", "ec-rechner.html", "dwc-rechner.html", "dwc.js", "ertrags-rechner.html", "ertrag.js", "kosten-rechner.html", "trocknungs-rechner.html", "kalender.js", "mein-grow.html", "diagnose.html", "en/my-grow.html", "en/diagnosis.html", "startseite.js", "wochenaufgaben.js", "grow-karte.js", "diagnose-bilder.js", "ratgeber.html", "ki-foto.js", "setup-planer.html", "setup-planer.js", "en/setup-planner.html", "impressum.html", "datenschutz.html",
   "en/", "en/index.html", "en/vpd-calculator.html", "en/electricity-cost-calculator.html", "en/nutrient-calculator.html",
-  "en/harvest-calculator.html", "en/light-calculator.html", "en/grow-tent-calculator.html", "en/privacy.html", "en/watering-calculator.html", "en/ec-calculator.html", "en/dwc-calculator.html", "en/grow-cost-calculator.html", "en/drying-calculator.html",
+  "en/harvest-calculator.html", "en/light-calculator.html", "en/grow-tent-calculator.html", "en/privacy.html", "en/watering-calculator.html", "en/ec-calculator.html", "en/dwc-calculator.html", "en/grow-cost-calculator.html", "en/drying-calculator.html", "en/yield-calculator.html",
   "favicon.svg", "favicon-32.png", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "manifest.webmanifest"
 ];
 

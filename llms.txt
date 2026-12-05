@@ -13,6 +13,7 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [Abluft- & Zelt-Rechner](https://grow-rechner.com/zelt-rechner.html): Welcher Rohrlüfter und Aktivkohlefilter passt zum Growzelt?
 - [Gieß-Rechner](https://grow-rechner.com/giess-rechner.html): Wie viel Wasser pro Topf und Gießgang?
 - [EC-Rechner](https://grow-rechner.com/ec-rechner.html): Leitungs- und Osmosewasser auf den Ziel-EC mischen, mit ppm-Umrechnung.
+- [Ertrags-Rechner](https://grow-rechner.com/ertrags-rechner.html): Wie viel Ertrag bringt mein Growzelt? Schätzung in Gramm aus Zeltgröße, echter LED-Leistung, Medium und Erfahrung, mit Gramm pro Watt und pro m².
 - [Erntezeit-Rechner](https://grow-rechner.com/erntezeit-rechner.html): Wann ist die Pflanze erntereif? Zeitplan vom Keimen bis zur Ernte.
 - [Trocknungs-Rechner](https://grow-rechner.com/trocknungs-rechner.html): Trockengewicht, Trocknungsklima, Netz oder DryFerm-Beutel.
 - [Stromkosten-Rechner](https://grow-rechner.com/stromkosten-rechner.html): Was kostet der Strom für Growbox und Lampe?
@@ -29,13 +30,21 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 
 ## Calculators (English)
 
-- [Nutrient calculator](https://grow-rechner.com/en/nutrient-calculator.html)
-- [DWC calculator](https://grow-rechner.com/en/dwc-calculator.html)
-- [VPD calculator](https://grow-rechner.com/en/vpd-calculator.html)
+- [Nutrient calculator](https://grow-rechner.com/en/nutrient-calculator.html): ml per liter or gallon for every week, manufacturer feeding charts.
+- [DWC calculator](https://grow-rechner.com/en/dwc-calculator.html): nutrients, pH correction and EC-based top-up for your reservoir.
+- [VPD calculator](https://grow-rechner.com/en/vpd-calculator.html): vapor pressure deficit in °C or °F with target ranges.
 - [Light calculator (PPFD/DLI)](https://grow-rechner.com/en/light-calculator.html)
+- [Yield calculator](https://grow-rechner.com/en/yield-calculator.html): estimated dry yield in grams from tent size, real LED watts and setup.
 - [Grow tent & fan calculator](https://grow-rechner.com/en/grow-tent-calculator.html)
-- [Deficiency diagnosis](https://grow-rechner.com/en/diagnosis.html)
+- [Watering calculator](https://grow-rechner.com/en/watering-calculator.html)
+- [Water & EC mixing calculator](https://grow-rechner.com/en/ec-calculator.html)
+- [Harvest calculator](https://grow-rechner.com/en/harvest-calculator.html)
+- [Drying calculator](https://grow-rechner.com/en/drying-calculator.html)
+- [Electricity cost calculator](https://grow-rechner.com/en/electricity-cost-calculator.html)
+- [Grow cost calculator](https://grow-rechner.com/en/grow-cost-calculator.html)
 - [Setup planner](https://grow-rechner.com/en/setup-planner.html)
+- [Deficiency diagnosis](https://grow-rechner.com/en/diagnosis.html)
+- [My Grow](https://grow-rechner.com/en/my-grow.html): grow schedule and diary.
 
 ## Optional
 
