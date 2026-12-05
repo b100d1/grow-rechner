@@ -37,13 +37,29 @@ const VEREIN = (() => {
       gesamt: Math.round(zahl(z.gesamt, 8, 16, 11)),
       liter: zahl(z.liter, 0.5, 2000, 10),
       wasser: z.wasser === "weich" ? "weich" : "hart",
-      bewaesserung: BEWAESSERUNG[z.bewaesserung] ? z.bewaesserung : "kanne"
+      bewaesserung: BEWAESSERUNG[z.bewaesserung] ? z.bewaesserung : "kanne",
+      verbrauch: z.verbrauch === "" || z.verbrauch == null ? null : zahl(z.verbrauch, 0, 100000, null)
     }));
-    return { name: text(d.name, 60), zelte };
+    const preise = {};
+    if (d.preise && typeof d.preise === "object")
+      Object.entries(d.preise).slice(0, 60).forEach(([k, v]) => { const n = Number(v); if (isFinite(n) && n > 0) preise[text(k, 60)] = Math.min(n, 10000); });
+    return { name: text(d.name, 60), zelte, preise };
   }
 
   function kodieren(d) {
-    const json = JSON.stringify(pruefen(d));
+    // Standardwerte weglassen, damit Link und QR-Code kurz bleiben (pruefen() setzt sie beim Lesen wieder)
+    const k = pruefen(d);
+    k.zelte = k.zelte.map(z => {
+      const o = { ...z };
+      if (o.verbrauch == null) delete o.verbrauch;
+      if (o.wasser === "hart") delete o.wasser;
+      if (o.bewaesserung === "kanne") delete o.bewaesserung;
+      if (o.typ === "photo") { delete o.typ; delete o.gesamt; } else { delete o.veg; delete o.bluete; }
+      return o;
+    });
+    if (!Object.keys(k.preise).length) delete k.preise;
+    if (!k.name) delete k.name;
+    const json = JSON.stringify(k);
     return btoa(unescape(encodeURIComponent(json))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   }
   function dekodieren(s) {
@@ -104,8 +120,78 @@ const VEREIN = (() => {
     return bloecke.map(b => ({ ...b, titel: b.zeile != null ? VORLAGEN[z.vorlage].wochen[b.zeile].de : "–", mengen: mengen(z, b.zeile) }));
   }
 
+  // Liter Nährlösung pro Woche: eigener Wert oder Schätzung aus Kannen-/Tankgröße
+  const STD_MISCHUNGEN = { kanne: 3, tropf: 1, flut: 1.3, dwc: 1.2 };
+  const wochenLiter = z => z.verbrauch != null ? z.verbrauch : z.liter * STD_MISCHUNGEN[z.bewaesserung];
+
+  // Menge pro Liter als Zahl (Mitte einer Spanne), null wenn kein Dünger
+  function proLiter(z, zeile) {
+    const v = VORLAGEN[z.vorlage], liste = [];
+    if (!v || zeile == null) return liste;
+    for (const p of v.produkte) {
+      if (p.optional) continue;
+      let x = p.ml[zeile];
+      if (x && typeof x === "object" && !Array.isArray(x) && "hart" in x) x = x[z.wasser];
+      if (x === null || x === undefined || x === "spray" || (typeof x === "object" && !Array.isArray(x))) continue;
+      const wert = Array.isArray(x) ? (x[0] + x[1]) / 2 : x;
+      if (!wert) continue;
+      const einheit = typeof p.einheit === "object" ? p.einheit.de : (p.einheit || "ml");
+      liste.push({ name: p.name, wert, einheit });
+    }
+    return liste;
+  }
+
+  // Gesamtbedarf aller Zelte von heute bis zur Ernte (Zelte, die noch nicht laufen: ganzer Durchgang)
+  function bedarf(d) {
+    const heute = new Date(), summe = {};
+    for (const z of d.zelte) {
+      const { veg, ernte } = eckdaten(z), start = datum(z.start), wl = wochenLiter(z);
+      const ab = Math.max(0, tageZwischen(start, new Date(heute.getFullYear(), heute.getMonth(), heute.getDate())));
+      for (let t = ab; t < ernte; t += 7) {
+        const tage = Math.min(7, ernte - t);
+        const r = growPlanWoche(z.vorlage, { tage: t, veg, ernte });
+        if (!r) continue;
+        for (const p of proLiter(z, r.index)) {
+          const key = `${marke(z.vorlage)}|${p.name}|${p.einheit}`;
+          summe[key] = summe[key] || { marke: marke(z.vorlage), name: p.name, einheit: p.einheit, menge: 0 };
+          summe[key].menge += p.wert * wl * tage / 7;
+        }
+      }
+    }
+    return Object.values(summe).sort((a, b) => a.marke.localeCompare(b.marke) || a.name.localeCompare(b.name));
+  }
+
+  // Termine für den Kalender: Wochenwechsel (neue Mischung), Blütebeginn, Ernte
+  function termine(d) {
+    const liste = [], h = new Date(), gestern = new Date(h.getFullYear(), h.getMonth(), h.getDate() - 1);
+    for (const z of d.zelte) {
+      const { veg, ernte } = eckdaten(z), start = datum(z.start);
+      for (const b of plan(z)) {
+        const m = b.mengen.length ? b.mengen.map(x => `${x.name}: ${x.menge} ${x.einheit}`).join(", ") : "nur Wasser";
+        liste.push({ tag: b.von, titel: `${z.name}: ${b.titel}`, text: `Neue Mischung (${BEWAESSERUNG[z.bewaesserung].menge}, ${z.liter} l): ${m}` });
+      }
+      if (z.typ === "photo") liste.push({ tag: plusTage(start, veg), titel: `${z.name}: Blüte starten (12/12)`, text: "Lichtzeit auf 12 Stunden umstellen." });
+      liste.push({ tag: plusTage(start, ernte), titel: `${z.name}: Erntezeit`, text: "Geplantes Ende des Durchgangs. Trichome prüfen." });
+    }
+    return liste.filter(t => t.tag >= gestern).sort((a, b) => a.tag - b.tag);
+  }
+  function ics(d) {
+    const f = t => `${t.getFullYear()}${String(t.getMonth() + 1).padStart(2, "0")}${String(t.getDate()).padStart(2, "0")}`;
+    const esc = s => String(s).replace(/\\/g, "\\\\").replace(/[,;]/g, m => "\\" + m).replace(/\n/g, "\\n");
+    const jetzt = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+    const zeilen = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//grow-rechner.com//Vereins-Planer//DE", "CALSCALE:GREGORIAN",
+      `X-WR-CALNAME:${esc(d.name ? "Düngeplan " + d.name : "Düngeplan")}`];
+    termine(d).forEach((t, i) => {
+      zeilen.push("BEGIN:VEVENT", `UID:${f(t.tag)}-${i}-${Math.random().toString(36).slice(2, 8)}@grow-rechner.com`, `DTSTAMP:${jetzt}`,
+        `DTSTART;VALUE=DATE:${f(t.tag)}`, `DTEND;VALUE=DATE:${f(plusTage(t.tag, 1))}`, `SUMMARY:${esc(t.titel)}`, `DESCRIPTION:${esc(t.text)}`,
+        "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${esc(t.titel)}`, "TRIGGER:PT9H", "END:VALARM", "END:VEVENT");
+    });
+    zeilen.push("END:VCALENDAR");
+    return zeilen.join("\r\n");
+  }
+
   const marke = key => { const v = VORLAGEN[key]; return typeof v.marke === "object" ? v.marke.de : v.marke; };
   const kurzDatum = d => d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" });
 
-  return { BEWAESSERUNG, neuesZelt, pruefen, kodieren, dekodieren, stand, mengen, plan, eckdaten, marke, kurzDatum, datum, plusTage, MAX_ZELTE };
+  return { BEWAESSERUNG, wochenLiter, bedarf, termine, ics, neuesZelt, pruefen, kodieren, dekodieren, stand, mengen, plan, eckdaten, marke, kurzDatum, datum, plusTage, MAX_ZELTE };
 })();

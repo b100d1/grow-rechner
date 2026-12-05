@@ -14,7 +14,7 @@
   const m = location.hash.match(/v=([A-Za-z0-9_-]+)/);
   if (m) { daten = VEREIN.dekodieren(m[1]); ausLink = !!daten; }
   if (!daten) { try { daten = VEREIN.pruefen(JSON.parse(localStorage.getItem(SPEICHER))); } catch (e) { daten = null; } }
-  if (!daten || !daten.zelte.length) daten = { name: daten ? daten.name : "", zelte: [VEREIN.neuesZelt(1)] };
+  if (!daten || !daten.zelte.length) daten = { name: daten ? daten.name : "", zelte: [VEREIN.neuesZelt(1)], preise: daten ? daten.preise : {} };
   if (ausLink) $("linkHinweis").hidden = false;
 
   function speichern() {
@@ -25,7 +25,87 @@
     $("mitgliederLink").value = link;
     $("widgetCode").textContent = `<iframe src="https://grow-rechner.com/widget/vereinsplan.html#v=${code}" title="Düngeplan ${daten.name || "Verein"}" width="100%" height="${Math.min(1400, 190 + daten.zelte.length * 230)}" style="border:0;max-width:640px" loading="lazy"></iframe>`;
     if (ausLink) history.replaceState(null, "", "#v=" + code);
+    zeitstrahl();
+    einkauf();
   }
+
+  // ---------- Zeitstrahl ----------
+  const tagMs = 86400000;
+  function zeitstrahl() {
+    const heute = new Date(); heute.setHours(0, 0, 0, 0);
+    const zeilen = daten.zelte.map(z => {
+      const { veg, ernte } = VEREIN.eckdaten(z), start = VEREIN.datum(z.start);
+      return { z, start, bluete: VEREIN.plusTage(start, veg), ende: VEREIN.plusTage(start, ernte) };
+    });
+    const von = new Date(Math.min(heute - 14 * tagMs, ...zeilen.map(r => +r.start)));
+    const bis = new Date(Math.max(+heute + 60 * tagMs, ...zeilen.map(r => +r.ende)) + 7 * tagMs);
+    const spanne = bis - von, pos = d => ((d - von) / spanne * 100).toFixed(2) + "%";
+    const breite = (a, b) => (Math.max(0, b - a) / spanne * 100).toFixed(2) + "%";
+    // Monatsmarken
+    const monate = [];
+    for (let d = new Date(von.getFullYear(), von.getMonth() + 1, 1); d < bis; d = new Date(d.getFullYear(), d.getMonth() + 1, 1))
+      monate.push(`<span class="zs-monat" style="left:${pos(d)}">${d.toLocaleDateString("de-DE", { month: "short" })}</span>`);
+    const balken = zeilen.map(r => `
+      <div class="zs-zeile"><div class="zs-name">${sicher(r.z.name)}</div>
+        <div class="zs-bahn">
+          <span class="zs-veg" style="left:${pos(r.start)};width:${breite(r.start, r.z.typ === "auto" ? r.ende : r.bluete)}"></span>
+          ${r.z.typ === "photo" ? `<span class="zs-bluete" style="left:${pos(r.bluete)};width:${breite(r.bluete, r.ende)}"></span>` : ""}
+          <span class="zs-ernte" style="left:${pos(r.ende)}" title="Ernte ${r.ende.toLocaleDateString("de-DE")}">✂</span>
+        </div></div>`).join("");
+    // Ernten und größte Lücke → Vorschlag für den nächsten Start
+    const ernten = zeilen.map(r => r.ende).filter(d => d >= heute).sort((a, b) => a - b);
+    let vorschlag = "";
+    const vorlage = daten.zelte[daten.zelte.length - 1], dauer = VEREIN.eckdaten(vorlage).ernte;
+    const fruehesteErnte = VEREIN.plusTage(heute, dauer);
+    if (ernten.length) {
+      const punkte = [...ernten.filter(d => d > heute)];
+      let ziel = null, luecke = 0;
+      for (let i = 0; i < punkte.length - 1; i++) {
+        const g = punkte[i + 1] - punkte[i];
+        const mitte = new Date(+punkte[i] + g / 2);
+        if (g > luecke && mitte >= fruehesteErnte) { luecke = g; ziel = mitte; }
+      }
+      const letzte = punkte[punkte.length - 1];
+      const abstand = punkte.length > 1 ? (letzte - punkte[0]) / (punkte.length - 1) : 28 * tagMs;
+      if (!ziel) ziel = new Date(Math.max(+fruehesteErnte, +letzte + Math.max(14 * tagMs, abstand)));
+      const start = VEREIN.plusTage(ziel, -dauer);
+      vorschlag = `<p class="ideal"><strong>Vorschlag für den nächsten Start:</strong> ${start.toLocaleDateString("de-DE", { weekday: "short", day: "numeric", month: "long" })}. Dann wird um den ${ziel.toLocaleDateString("de-DE", { day: "numeric", month: "long" })} geerntet und die Ernten verteilen sich gleichmäßiger (gerechnet mit der Dauer von „${sicher(vorlage.name)}“).</p>`;
+    }
+    const liste = ernten.length ? `<p class="ideal" style="margin-bottom:0">Nächste Ernten: ${zeilen.filter(r => r.ende >= heute).sort((a, b) => a.ende - b.ende).map(r => `${sicher(r.z.name)} ${r.ende.toLocaleDateString("de-DE", { day: "numeric", month: "short" })}`).join(" · ")}</p>` : "";
+    $("zeitstrahl").innerHTML = `<div class="zs"><div class="zs-skala">${monate.join("")}<span class="zs-heute" style="left:${pos(heute)}"><b>heute</b></span></div>${balken}</div>
+      <p class="zs-legende"><span class="zs-veg"></span> Wachstum <span class="zs-bluete"></span> Blüte ✂ Ernte</p>${liste}${vorschlag}`;
+  }
+
+  // ---------- Einkaufsliste & Kosten ----------
+  const zahlDe = (n, s = 0) => n.toLocaleString("de-DE", { minimumFractionDigits: s, maximumFractionDigits: s });
+  function einkauf() {
+    const liste = VEREIN.bedarf(daten);
+    if (!liste.length) { $("einkauf").innerHTML = `<p class="ideal">Kein Dünger nötig.</p>`; return; }
+    let summe = 0, alleMitPreis = true;
+    const zeilen = liste.map(p => {
+      const gross = p.einheit === "g" ? "kg" : "l", basis = p.menge / 1000;
+      const key = `${p.marke} ${p.name}`, preis = daten.preise[key];
+      const kosten = preis ? basis * preis : null;
+      if (kosten) summe += kosten; else alleMitPreis = false;
+      const link = typeof shop === "function" ? ` <a class="ek-shop" href="${shop(p.marke + " " + p.name)}" target="_blank" rel="sponsored nofollow noopener">Shop*</a>` : "";
+      return `<tr><td>${sicher(p.marke)} <b>${sicher(p.name)}</b>${link}</td><td>${zahlDe(Math.ceil(basis * 10) / 10, 1)} ${gross}</td>
+        <td><input type="number" class="ek-preis" data-key="${sicher(key)}" value="${preis ?? ""}" min="0" step="0.5" placeholder="€" aria-label="Preis pro ${gross} für ${sicher(key)}"></td>
+        <td>${kosten ? zahlDe(kosten, 2) + " €" : "–"}</td></tr>`;
+    }).join("");
+    const offen = document.activeElement && document.activeElement.classList.contains("ek-preis") ? document.activeElement.dataset.key : null;
+    $("einkauf").innerHTML = `<div class="tabelle-wrapper"><table class="info-tabelle ek">
+      <tr><th>Dünger</th><th>Bedarf bis Ernte</th><th>Preis pro l/kg</th><th>Kosten</th></tr>${zeilen}
+      <tr><td colspan="3"><b>Summe${alleMitPreis ? "" : " (nur Posten mit Preis)"}</b></td><td><b>${zahlDe(summe, 2)} €</b></td></tr></table></div>
+      <p class="werbehinweis">* Anzeige: Partnerlink zu grow-shop24. Wenn du darüber kaufst, erhalten wir eine kleine Provision, für dich ändert sich am Preis nichts.</p>`;
+    if (offen) { const el = $("einkauf").querySelector(`.ek-preis[data-key="${CSS.escape(offen)}"]`); if (el) { el.focus(); el.setSelectionRange && el.type === "text" && el.setSelectionRange(99, 99); } }
+  }
+  document.addEventListener("change", e => {
+    if (!e.target.classList || !e.target.classList.contains("ek-preis")) return;
+    const n = parseFloat(String(e.target.value).replace(",", "."));
+    if (n > 0) daten.preise[e.target.dataset.key] = n; else delete daten.preise[e.target.dataset.key];
+    daten = { ...daten, ...VEREIN.pruefen(daten) };
+    speichern();
+  });
 
   // ---------- Auswahl der Dünger ----------
   const gruppen = {};
@@ -48,6 +128,7 @@
         <div class="nur-auto" hidden><label>Gesamt <small>(Wochen)</small></label><input type="number" data-feld="gesamt" value="${z.gesamt}" min="8" max="16"></div>
         <div><label>Bewässerung</label><select data-feld="bewaesserung">${Object.entries(VEREIN.BEWAESSERUNG).map(([k, b]) => `<option value="${k}">${b.name}</option>`).join("")}</select></div>
         <div><label class="vz-liter-label">Wasser pro Kanne / Tank <small>(Liter)</small></label><input type="number" data-feld="liter" value="${z.liter}" min="0.5" max="2000" step="0.5"></div>
+        <div><label>Verbrauch pro Woche <small>(Liter, optional)</small></label><input type="number" data-feld="verbrauch" class="vz-verbrauch" value="${z.verbrauch ?? ""}" min="0" max="100000" step="1"></div>
         <div class="nur-wasser" hidden><label>Wasser</label><select data-feld="wasser"><option value="hart">Leitungswasser (hart)</option><option value="weich">Weich / Osmose</option></select></div>
       </div>
       <div class="vz-heute"></div>
@@ -83,6 +164,7 @@
     karte.querySelectorAll(".nur-photo").forEach(e => e.hidden = z.typ === "auto");
     karte.querySelector(".nur-auto").hidden = z.typ !== "auto";
     karte.querySelector(".nur-wasser").hidden = !VORLAGEN[z.vorlage].wasser;
+    karte.querySelector(".vz-verbrauch").placeholder = `ca. ${Math.round(VEREIN.wochenLiter({ ...z, verbrauch: null }))} (geschätzt)`;
     karte.querySelector(".vz-liter-label").innerHTML = z.bewaesserung === "kanne" ? "Wasser pro Gießkanne <small>(Liter)</small>" : "Tankgröße / Mischmenge <small>(Liter)</small>";
   }
 
@@ -140,6 +222,32 @@
     }).join("");
   }
   $("drucken").addEventListener("click", () => { $("druckbereich").innerHTML = druckHtml(); window.print(); });
+
+  // ---------- QR-Aufkleber ----------
+  function qrSvg(text) {
+    const q = qrcode(0, "L"); q.addData(text); q.make();
+    return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+  }
+  function aufkleberHtml() {
+    return `<div class="druck-aufkleber">${daten.zelte.map(z => {
+      const code = VEREIN.kodieren({ name: daten.name, zelte: [z] });
+      const url = `https://grow-rechner.com/widget/vereinsplan.html#v=${code}`;
+      return `<div class="aufkleber">${qrSvg(url)}<div class="ak-text">${daten.name ? `<small>${sicher(daten.name)}</small>` : ""}<b>${sicher(z.name)}</b>
+        <span>Scannen: Was kommt heute in ${z.bewaesserung === "kanne" ? "die Kanne" : "den Tank"}?</span><em>grow-rechner.com</em></div></div>`;
+    }).join("")}</div>`;
+  }
+  $("aufkleber").addEventListener("click", () => { $("druckbereich").innerHTML = aufkleberHtml(); window.print(); });
+
+  // ---------- Kalender ----------
+  $("kalender").addEventListener("click", () => {
+    const blob = new Blob([VEREIN.ics(daten)], { type: "text/calendar;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = (daten.name ? "Duengeplan-" + daten.name.replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/Ä/g, "Ae").replace(/Ö/g, "Oe").replace(/Ü/g, "Ue").replace(/ß/g, "ss").replace(/[^A-Za-z0-9-]+/g, "-").replace(/^-+|-+$/g, "") : "Duengeplan") + ".ics";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    $("kalenderInfo").textContent = `✓ ${VEREIN.termine(daten).length} Termine heruntergeladen`;
+  });
 
   anzeigen();
 })();

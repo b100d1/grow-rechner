@@ -36,7 +36,7 @@
   </nav>
   <header>
     <h1>Vereins-Planer</h1>
-    <p>Für Anbauvereinigungen: alle Zelte auf einen Blick, die Düngung für heute, Gießpläne zum Ausdrucken und ein Link, mit dem alle Mitglieder denselben Plan sehen.</p>
+    <p>Für Anbauvereinigungen: alle Zelte auf einen Blick, die Düngung für heute, Ernte-Zeitstrahl, Dünger-Einkaufsliste mit Kosten, Gießpläne und QR-Aufkleber zum Ausdrucken, Kalender-Termine und ein Link für alle Mitglieder.</p>
   </header>
 
   <main>
@@ -52,6 +52,18 @@
     <div id="zelte"></div>
     <p style="margin:0 0 1.5rem"><button type="button" id="zeltDazu">+ Zelt hinzufügen</button></p>
 
+    <section class="card">
+      <h2>Zeitstrahl &amp; Ernteplanung</h2>
+      <p class="ideal" style="margin-top:0">Alle Zelte auf einer Zeitleiste: Wann blüht was, wann wird geerntet, und wann sollte das nächste Zelt starten, damit regelmäßig geerntet wird.</p>
+      <div id="zeitstrahl"></div>
+    </section>
+
+    <section class="card">
+      <h2>Dünger-Einkaufsliste &amp; Kosten</h2>
+      <p class="ideal" style="margin-top:0">So viel Dünger brauchen alle Zelte zusammen von heute bis zur Ernte. Grundlage ist der Verbrauch pro Woche je Zelt (eigener Wert oder geschätzt aus Kannen- bzw. Tankgröße). Preise eintragen, dann rechnet der Planer die Kosten aus.</p>
+      <div id="einkauf"></div>
+    </section>
+
     <section class="card ergebnis">
       <h2>Teilen &amp; drucken</h2>
       <h3 style="margin-bottom:.3rem">Link für alle Mitglieder</h3>
@@ -62,6 +74,14 @@
       <h3 style="margin-bottom:.3rem">Gießplan zum Ausdrucken</h3>
       <p class="ideal" style="margin-top:0">Pro Zelt eine Seite mit allen Wochen, Daten und ml pro Kanne. Zum Aufhängen im Anbauraum.</p>
       <p><button type="button" class="teilen-knopf" id="drucken">Gießpläne drucken</button></p>
+
+      <h3 style="margin-bottom:.3rem">QR-Aufkleber für die Zelte</h3>
+      <p class="ideal" style="margin-top:0">Ein Aufkleber pro Zelt. Wer am Zelt steht, scannt ihn mit dem Handy und sieht sofort, was heute in Kanne oder Tank kommt. Nach Änderungen am Plan neu drucken.</p>
+      <p><button type="button" class="teilen-knopf" id="aufkleber">QR-Aufkleber drucken</button></p>
+
+      <h3 style="margin-bottom:.3rem">Termine in den Kalender</h3>
+      <p class="ideal" style="margin-top:0">Alle Wochenwechsel mit den neuen Mengen, Blütebeginn und Ernte als Kalenderdatei. Am Handy öffnen und in Google- oder Apple-Kalender übernehmen, mit Erinnerung am Morgen.</p>
+      <p><button type="button" class="teilen-knopf" id="kalender">In Kalender übernehmen</button> <span class="teilen-info" id="kalenderInfo" aria-live="polite"></span></p>
 
       <h3 style="margin-bottom:.3rem">Auf eurer Website</h3>
       <p class="ideal" style="margin-top:0">Zeigt euren Mitgliedern auf der Vereinsseite jeden Tag die aktuelle Düngung aller Zelte. Code kopieren und einfügen (WordPress: Block „Individuelles HTML“). Nach Änderungen den Code neu einfügen.</p>
@@ -102,8 +122,10 @@
   </footer>
 
   <script src="duenger-vorlagen.js?v=5"></script>
-  <script src="verein-kern.js?v=1"></script>
-  <script src="verein.js?v=1"></script>
+  <script src="qrcode.js"></script>
+  <script src="empfehlungen.js?v=11"></script>
+  <script src="verein-kern.js?v=2"></script>
+  <script src="verein.js?v=2"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
 </body>
 </html>
