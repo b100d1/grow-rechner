@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- GROW-RECHNER – Gieß-Rechner-Widget zum Einbetten (iframe). Ohne Tracking, ohne Cookies. -->
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Gieß-Rechner · Grow-Rechner</title>
+<style>
+@font-face{font-family:F;src:url(../fonts/fraunces-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:S;src:url(../fonts/source-sans-3-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:S;src:url(../fonts/source-sans-3-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--bg:#fffdf7;--text:#1e2620;--muted:#5d6559;--accent:#2f5e3b;--erde:#b4542d;--border:#e0d6c2;--feld:#f4efe4;--ok:#22a04b;--low:#3b7dd8;--high:#d9682a}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1f19;--text:#ebe5d6;--muted:#a4a796;--accent:#93c295;--erde:#e2916a;--border:#2f352c;--feld:#141712}}
+*{box-sizing:border-box}
+body{margin:0;font-family:S,system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.45}
+.w{padding:14px 16px 12px;border:1px solid var(--border);border-radius:10px;min-height:100vh}
+h1{font-family:F,Georgia,serif;font-weight:650;font-size:20px;margin:0 0 10px;color:var(--accent)}
+.e{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px}
+label{display:block;font-size:12px;font-weight:700;margin-bottom:3px}
+input,select{width:100%;font:inherit;padding:7px 8px;border:1px solid var(--border);border-radius:7px;background:var(--feld);color:var(--text)}
+.r{text-align:center;margin:12px 0 6px}
+.v{font-family:F,Georgia,serif;font-size:34px;font-weight:700;line-height:1.1}
+.v span{font-size:15px;color:var(--muted)}
+.s{display:inline-block;color:#fff;font-weight:700;font-size:13px;padding:3px 12px;border-radius:6px;margin-top:4px}
+.t{font-size:13px;color:var(--muted);margin:6px 0 0}
+.f{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--border);margin-top:10px;padding-top:8px;font-size:12px;color:var(--muted)}
+.f a{color:var(--accent);font-weight:700;text-decoration:none}
+@media (max-width:360px){.e{grid-template-columns:1fr 1fr}.e div:last-child{grid-column:span 2}}
+.e2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.liste{margin:10px 0 0;text-align:left}
+.liste .balken-kopf{display:flex;justify-content:space-between;gap:10px}
+.liste .balken-kopf b{font-family:F,Georgia,serif;font-size:20px!important}
+.liste .ideal{color:var(--muted);font-size:12px}
+.liste>div{padding:6px 0!important;border-bottom:1px solid var(--border)}
+.hw{font-size:12px;color:var(--muted);margin-top:6px;text-align:left}
+.zw{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;margin-top:10px}
+.zw .v{font-size:26px}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>Gieß-Rechner</h1>
+  <div class="e">
+    <div><label for="topf">Topf (Liter)</label><input id="topf" type="number" value="11" min="0.5" max="200" step="0.5"></div>
+    <div><label for="medium">Medium</label><select id="medium"><option value="erde">Erde</option><option value="coco">Coco</option></select></div>
+    <div><label for="stadium">Stadium</label><select id="stadium"><option value="frisch">Frisch eingetopft</option><option value="wachstum" selected>Wachstum</option><option value="bluete">Blüte</option></select></div>
+  </div>
+  <div class="r">
+    <div class="v" id="menge">–</div>
+    <div class="s" id="intervall" style="background:var(--accent)">–</div>
+    <p class="t" id="tipp"></p>
+  </div>
+  <div class="f"><span>Faustregel, Topfgewicht prüfen</span><a id="mehr" href="https://grow-rechner.com/giess-rechner.html" target="_blank" rel="noopener">Mehr auf grow-rechner.com →</a></div>
+</div>
+<script>
+
+  const $ = id => document.getElementById(id);
+  const z = (w, s) => w.toLocaleString("de-DE", { minimumFractionDigits: s, maximumFractionDigits: s });
+  const ANTEIL = { frisch: [0.05, 0.10], wachstum: [0.15, 0.25], bluete: [0.20, 0.30] };
+  const INTERVALL = { erde: { frisch: "alle 3–5 Tage", wachstum: "alle 2–4 Tage", bluete: "alle 1–3 Tage" },
+                      coco: { frisch: "täglich wenig", wachstum: "täglich", bluete: "1–2× täglich" } };
+  const TIPP = { erde: "Gründlich gießen, dann warten, bis der Topf deutlich leichter ist.",
+                 coco: "Coco nie austrocknen lassen, immer mit Dünger gießen, 10–20 % ablaufen lassen." };
+  const liter = l => z(l, l < 1 ? 2 : 1);
+  function rechnen() {
+    const topf = parseFloat(String($("topf").value).replace(",", ".")) || 0, m = $("medium").value, s = $("stadium").value;
+    let [a, b] = ANTEIL[s], min = topf * a, max = topf * b;
+    if (s === "frisch") { min = Math.min(min, 0.2); max = Math.min(max, 0.5); }
+    $("menge").innerHTML = `${liter(min)}–${liter(max)} <span>Liter pro Topf</span>`;
+    $("intervall").textContent = INTERVALL[m][s];
+    $("tipp").textContent = s === "frisch" ? "Kleine Wurzeln: nur einen Ring rund um den Stängel gießen." : TIPP[m];
+    $("mehr").href = `https://grow-rechner.com/giess-rechner.html?topf=${topf}&medium=${m}&stadium=${s}`;
+  }
+  ["topf", "medium", "stadium"].forEach(id => $(id).addEventListener("input", rechnen));
+  rechnen();
+
+</script>
+</body>
+</html>

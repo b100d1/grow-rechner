@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- GROW-RECHNER – Heizung & Kühlung-Widget zum Einbetten (iframe). Ohne Tracking, ohne Cookies. -->
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Heizung & Kühlung · Grow-Rechner</title>
+<style>
+@font-face{font-family:F;src:url(../fonts/fraunces-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:S;src:url(../fonts/source-sans-3-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:S;src:url(../fonts/source-sans-3-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--bg:#fffdf7;--text:#1e2620;--muted:#5d6559;--accent:#2f5e3b;--erde:#b4542d;--border:#e0d6c2;--feld:#f4efe4;--ok:#22a04b;--low:#3b7dd8;--high:#d9682a}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1f19;--text:#ebe5d6;--muted:#a4a796;--accent:#93c295;--erde:#e2916a;--border:#2f352c;--feld:#141712}}
+*{box-sizing:border-box}
+body{margin:0;font-family:S,system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.45}
+.w{padding:14px 16px 12px;border:1px solid var(--border);border-radius:10px;min-height:100vh}
+h1{font-family:F,Georgia,serif;font-weight:650;font-size:20px;margin:0 0 10px;color:var(--accent)}
+.e{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px}
+label{display:block;font-size:12px;font-weight:700;margin-bottom:3px}
+input,select{width:100%;font:inherit;padding:7px 8px;border:1px solid var(--border);border-radius:7px;background:var(--feld);color:var(--text)}
+.r{text-align:center;margin:12px 0 6px}
+.v{font-family:F,Georgia,serif;font-size:34px;font-weight:700;line-height:1.1}
+.v span{font-size:15px;color:var(--muted)}
+.s{display:inline-block;color:#fff;font-weight:700;font-size:13px;padding:3px 12px;border-radius:6px;margin-top:4px}
+.t{font-size:13px;color:var(--muted);margin:6px 0 0}
+.f{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--border);margin-top:10px;padding-top:8px;font-size:12px;color:var(--muted)}
+.f a{color:var(--accent);font-weight:700;text-decoration:none}
+@media (max-width:360px){.e{grid-template-columns:1fr 1fr}.e div:last-child{grid-column:span 2}}
+.e2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.liste{margin:10px 0 0;text-align:left}
+.liste .balken-kopf{display:flex;justify-content:space-between;gap:10px}
+.liste .balken-kopf b{font-family:F,Georgia,serif;font-size:20px!important}
+.liste .ideal{color:var(--muted);font-size:12px}
+.liste>div{padding:6px 0!important;border-bottom:1px solid var(--border)}
+.hw{font-size:12px;color:var(--muted);margin-top:6px;text-align:left}
+.zw{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;margin-top:10px}
+.zw .v{font-size:26px}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>Heizung &amp; Kühlung</h1>
+  <div class="e">
+    <div><label for="raum">Raum °C</label><input id="raum" type="number" value="16" step="0.5"></div>
+    <div><label for="watt">LED (Watt)</label><input id="watt" type="number" value="240" step="10" min="0"></div>
+    <div><label for="zelt">Zelt</label><select id="zelt"><option value="60x60x160">60×60</option><option value="80x80x160" selected>80×80</option><option value="100x100x200">100×100</option><option value="120x120x200">120×120</option><option value="150x150x200">150×150</option></select></div>
+  </div>
+  <div class="zw">
+    <div><label>Licht an</label><div class="v" id="an">–</div><div class="s" id="sAn">–</div></div>
+    <div><label>Licht aus</label><div class="v" id="aus">–</div><div class="s" id="sAus">–</div></div>
+  </div>
+  <p class="t" id="tipp" style="text-align:center"></p>
+  <div class="f"><span>Schätzung für die Blüte</span><a id="mehr" href="https://grow-rechner.com/klima-rechner.html" target="_blank" rel="noopener">Mehr auf grow-rechner.com →</a></div>
+</div>
+<script>
+
+  const $ = id => document.getElementById(id);
+  const z = (w, s) => w.toLocaleString("de-DE", { minimumFractionDigits: s, maximumFractionDigits: s });
+  const AN = [20, 26], AUS = [17, 22], EXTRA = 20, HEIZER = [25, 50, 75, 100, 150, 200, 300, 400, 600, 800, 1000, 1500, 2000];
+  const FARBE = { low: ["var(--low)", "zu kalt"], ok: ["var(--ok)", "passt"], high: ["var(--high)", "zu warm"] };
+  const stufe = (t, [a, b]) => t < a ? "low" : t > b ? "high" : "ok";
+  function rechnen() {
+    const raum = parseFloat($("raum").value), led = parseFloat($("watt").value) || 0;
+    if (isNaN(raum)) return;
+    const [b, t, h] = $("zelt").value.split("x").map(x => x / 100);
+    const abluft = b * t * h * 60, UA = 5 * 2 * (b * t + b * h + t * h);
+    const G = 0.335 * abluft + UA, Gn = 0.335 * abluft * 0.4 + UA;
+    const an = raum + (led + EXTRA) / G, aus = raum + EXTRA / Gn;
+    $("an").textContent = `${z(an, 1)} °C`; $("aus").textContent = `${z(aus, 1)} °C`;
+    for (const [id, s] of [["sAn", stufe(an, AN)], ["sAus", stufe(aus, AUS)]]) { $(id).style.background = FARBE[s][0]; $(id).textContent = FARBE[s][1]; }
+    const fehlt = Math.max(0, (AUS[0] + 1 - raum) * Gn - EXTRA, (AN[0] + 1 - raum) * G - (led + EXTRA));
+    let tipp;
+    if (fehlt > 0) tipp = `Heizung mit ca. ${z(HEIZER.find(w => w >= fehlt * 1.25) || Math.ceil(fehlt * 1.25 / 100) * 100, 0)} W und Thermostat einplanen.`;
+    else if (an > AN[1]) tipp = raum < AN[1] - 1.5 ? "Mehr Abluft einplanen oder die LED dimmen." : "Raum selbst zu warm: Licht nachts laufen lassen, dimmen oder Klimagerät.";
+    else tipp = "Passt, weder Heizung noch Kühlung nötig.";
+    $("tipp").textContent = tipp;
+    $("mehr").href = `https://grow-rechner.com/klima-rechner.html?raumTemp=${raum}&watt=${led}&breite=${b * 100}&tiefe=${t * 100}&hoehe=${h * 100}`;
+  }
+  ["raum", "watt", "zelt"].forEach(id => $(id).addEventListener("input", rechnen));
+  rechnen();
+
+</script>
+</body>
+</html>

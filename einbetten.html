@@ -4,14 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rechner einbinden: VPD-Widget für deine Website | Grow-Rechner</title>
-  <meta name="description" content="Kostenloses VPD-Widget für Websites von Clubs, Shops und Blogs. Ein Code-Schnipsel, keine Cookies, kein Tracking.">
+  <title>Rechner einbinden: Widgets für deine Website | Grow-Rechner</title>
+  <meta name="description" content="Kostenlose Grow-Rechner als Widget für Websites von Anbauvereinen, Shops und Blogs: VPD, Dünger, Gießen, Heizung &amp; Kühlung. Ein Code-Schnipsel, keine Cookies, kein Tracking.">
   <link rel="canonical" href="https://grow-rechner.com/einbetten.html">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="Grow-Rechner">
-  <meta property="og:title" content="Rechner einbinden: VPD-Widget">
-  <meta property="og:description" content="Kurze, verständliche Grow-Ratgeber mit Tabellen und Richtwerten, jeweils mit passendem Rechner zum direkten Ausrechnen.">
+  <meta property="og:title" content="Rechner einbinden: Widgets für deine Website">
+  <meta property="og:description" content="Kostenlose Grow-Rechner als Widget für Vereins-Websites: VPD, Dünger, Gießen, Heizung &amp; Kühlung.">
   <meta property="og:url" content="https://grow-rechner.com/einbetten.html">
   <meta property="og:image" content="https://grow-rechner.com/vorschau/index.jpg?v=3">
   <meta name="twitter:card" content="summary_large_image">
@@ -30,18 +30,28 @@
   </nav>
   <header>
     <h1>Rechner auf deiner Website</h1>
-    <p>Für Clubs, Shops und Blogs: Bau den VPD-Rechner kostenlos auf deiner eigenen Seite ein. Ein Code-Schnipsel, fertig.</p>
+    <p>Für Anbauvereine, Shops und Blogs: Bau unsere Rechner kostenlos auf deiner eigenen Seite ein. Rechner auswählen, Code kopieren, fertig.</p>
   </header>
 
   <main>
     <section class="card">
+      <h2>Rechner auswählen</h2>
+      <div class="segment" role="group" id="widgetWahl" style="flex-wrap:wrap">
+        <button type="button" data-w="vpd" data-h="370" data-t="VPD-Rechner" class="aktiv">VPD</button>
+        <button type="button" data-w="duenger" data-h="620" data-t="Dünger-Rechner">Dünger</button>
+        <button type="button" data-w="giessen" data-h="390" data-t="Gieß-Rechner">Gießen</button>
+        <button type="button" data-w="klima" data-h="370" data-t="Heizung und Kühlung">Heizung &amp; Kühlung</button>
+      </div>
+      <p class="ideal" id="widgetInfo"></p>
+    </section>
+    <section class="card">
       <h2>So sieht es aus</h2>
-      <iframe src="widget/vpd.html" title="VPD-Rechner" width="100%" height="370" style="border:0;max-width:520px;display:block;margin:0 auto" loading="lazy"></iframe>
+      <iframe id="vorschau" src="widget/vpd.html" title="VPD-Rechner" width="100%" height="370" style="border:0;max-width:520px;display:block;margin:0 auto" loading="lazy"></iframe>
     </section>
     <section class="card">
       <h2>Code zum Kopieren</h2>
-      <p class="ideal" style="margin-top:0">Füge diesen Code an der Stelle deiner Website ein, an der der Rechner erscheinen soll (z. B. in WordPress als Block „Individuelles HTML“).</p>
-      <pre id="code" style="white-space:pre-wrap;word-break:break-all;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:.8rem;font-size:.85rem">&lt;iframe src="https://grow-rechner.com/widget/vpd.html" title="VPD-Rechner" width="100%" height="370" style="border:0;max-width:520px" loading="lazy"&gt;&lt;/iframe&gt;</pre>
+      <p class="ideal" style="margin-top:0">Füge diesen Code an der Stelle deiner Website ein, an der der Rechner erscheinen soll (z. B. in WordPress als Block „Individuelles HTML“). Du kannst auch mehrere Rechner untereinander einbauen.</p>
+      <pre id="code" style="white-space:pre-wrap;word-break:break-all;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:.8rem;font-size:.85rem"></pre>
       <button type="button" class="teilen-knopf" id="kopieren">Code kopieren</button> <span class="teilen-info" id="kopiert" aria-live="polite"></span>
     </section>
     <section class="card">
@@ -56,6 +66,22 @@
   </main>
 
   <script>
+    const INFO = {
+      vpd: "Temperatur und Luftfeuchte eingeben, der VPD wird sofort für Keimling, Wachstum oder Blüte bewertet.",
+      duenger: "Alle Düngeschemata vom Dünger-Rechner (CANNA, BioBizz, Plagron, Athena, TriPart …): ml pro Gießkanne für jede Woche. Ideal für Vereine mit eigenem Anbau.",
+      giessen: "Wie viel Wasser pro Topf und wie oft gießen, für Erde und Coco.",
+      klima: "Wird das Zelt zu kalt oder zu warm? Temperatur bei Licht an und aus und die passende Heizung in Watt."
+    };
+    function waehlen(b) {
+      document.querySelectorAll("#widgetWahl button").forEach(x => x.classList.toggle("aktiv", x === b));
+      const f = document.getElementById("vorschau");
+      f.src = `widget/${b.dataset.w}.html`; f.height = b.dataset.h; f.title = b.dataset.t;
+      document.getElementById("code").textContent = `<iframe src="https://grow-rechner.com/widget/${b.dataset.w}.html" title="${b.dataset.t}" width="100%" height="${b.dataset.h}" style="border:0;max-width:520px" loading="lazy"></iframe>`;
+      document.getElementById("widgetInfo").textContent = INFO[b.dataset.w];
+      document.getElementById("kopiert").textContent = "";
+    }
+    document.querySelectorAll("#widgetWahl button").forEach(b => b.addEventListener("click", () => waehlen(b)));
+    waehlen(document.querySelector("#widgetWahl button"));
     document.getElementById("kopieren").addEventListener("click", async () => {
       const t = document.getElementById("code").textContent;
       try { await navigator.clipboard.writeText(t); document.getElementById("kopiert").textContent = "✓ Kopiert"; }

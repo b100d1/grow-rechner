@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- GROW-RECHNER – Dünger-Rechner-Widget zum Einbetten (iframe). Ohne Tracking, ohne Cookies. -->
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Dünger-Rechner · Grow-Rechner</title>
+<style>
+@font-face{font-family:F;src:url(../fonts/fraunces-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:S;src:url(../fonts/source-sans-3-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:S;src:url(../fonts/source-sans-3-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--bg:#fffdf7;--text:#1e2620;--muted:#5d6559;--accent:#2f5e3b;--erde:#b4542d;--border:#e0d6c2;--feld:#f4efe4;--ok:#22a04b;--low:#3b7dd8;--high:#d9682a}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1f19;--text:#ebe5d6;--muted:#a4a796;--accent:#93c295;--erde:#e2916a;--border:#2f352c;--feld:#141712}}
+*{box-sizing:border-box}
+body{margin:0;font-family:S,system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.45}
+.w{padding:14px 16px 12px;border:1px solid var(--border);border-radius:10px;min-height:100vh}
+h1{font-family:F,Georgia,serif;font-weight:650;font-size:20px;margin:0 0 10px;color:var(--accent)}
+.e{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px}
+label{display:block;font-size:12px;font-weight:700;margin-bottom:3px}
+input,select{width:100%;font:inherit;padding:7px 8px;border:1px solid var(--border);border-radius:7px;background:var(--feld);color:var(--text)}
+.r{text-align:center;margin:12px 0 6px}
+.v{font-family:F,Georgia,serif;font-size:34px;font-weight:700;line-height:1.1}
+.v span{font-size:15px;color:var(--muted)}
+.s{display:inline-block;color:#fff;font-weight:700;font-size:13px;padding:3px 12px;border-radius:6px;margin-top:4px}
+.t{font-size:13px;color:var(--muted);margin:6px 0 0}
+.f{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--border);margin-top:10px;padding-top:8px;font-size:12px;color:var(--muted)}
+.f a{color:var(--accent);font-weight:700;text-decoration:none}
+@media (max-width:360px){.e{grid-template-columns:1fr 1fr}.e div:last-child{grid-column:span 2}}
+.e2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.liste{margin:10px 0 0;text-align:left}
+.liste .balken-kopf{display:flex;justify-content:space-between;gap:10px}
+.liste .balken-kopf b{font-family:F,Georgia,serif;font-size:20px!important}
+.liste .ideal{color:var(--muted);font-size:12px}
+.liste>div{padding:6px 0!important;border-bottom:1px solid var(--border)}
+.hw{font-size:12px;color:var(--muted);margin-top:6px;text-align:left}
+.zw{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;margin-top:10px}
+.zw .v{font-size:26px}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>Dünger-Rechner</h1>
+  <div><label for="vorlage">Dünger</label><select id="vorlage"></select></div>
+  <div class="e2">
+    <div><label for="woche">Woche</label><select id="woche"></select></div>
+    <div><label for="liter">Wasser (Liter)</label><input id="liter" type="number" value="10" min="0.5" max="500" step="0.5"></div>
+  </div>
+  <div class="e2" id="wasserFeld" hidden><div style="grid-column:span 2"><label for="wasser">Wasser</label><select id="wasser"><option value="hart">Leitungswasser (hart)</option><option value="weich">Weich / Osmose</option></select></div></div>
+  <div class="liste" id="ergebnis"></div>
+  <div class="hw" id="hinweis"></div>
+  <div class="f"><span>Werte laut Hersteller, ohne Gewähr</span><a id="mehr" href="https://grow-rechner.com/duenger-rechner.html" target="_blank" rel="noopener">Mehr auf grow-rechner.com →</a></div>
+</div>
+<script src="../duenger-vorlagen.js?v=5"></script>
+<script>
+
+  const $ = id => document.getElementById(id);
+  const sel = $("vorlage"), woche = $("woche");
+  const gruppen = {};
+  for (const [k, v] of Object.entries(VORLAGEN)) { const m = typeof v.marke === "object" ? v.marke.de : v.marke; (gruppen[m] = gruppen[m] || []).push([k, v]); }
+  sel.innerHTML = Object.entries(gruppen).map(([m, l]) => `<optgroup label="${m}">${l.map(([k, v]) => `<option value="${k}">${v.titel.de}</option>`).join("")}</optgroup>`).join("");
+  if (VORLAGEN["biobizz-lightmix"]) sel.value = "biobizz-lightmix";
+  function wochen() { woche.innerHTML = vorlageWochen(sel.value, "de"); woche.value = VORLAGEN[sel.value].start; $("wasserFeld").hidden = !VORLAGEN[sel.value].wasser; }
+  function rechnen() {
+    const liter = parseFloat(String($("liter").value).replace(",", ".")) || 0;
+    const r = vorlageBerechnen(sel.value, { liter, woche: parseInt(woche.value, 10), wasser: $("wasser").value, optional: false, lang: "de" });
+    $("ergebnis").innerHTML = r.html;
+    $("hinweis").innerHTML = (r.hinweis || "").split("<br>").filter(z => /pH|EC/.test(z) && !/Quelle/.test(z)).slice(0, 2).join("<br>");
+    $("mehr").href = `https://grow-rechner.com/duenger-rechner.html?vorlage=${sel.value}&woche=${woche.value}&liter=${liter}`;
+  }
+  sel.addEventListener("change", () => { wochen(); rechnen(); });
+  ["woche", "liter", "wasser"].forEach(id => $(id).addEventListener("input", rechnen));
+  wochen(); rechnen();
+
+</script>
+</body>
+</html>
