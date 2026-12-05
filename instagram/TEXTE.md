@@ -178,7 +178,7 @@ Nach der Ernte entscheidet das Trocknen über Geschmack und Aroma. Hängend im N
 
 Welche Methode nutzt du? 👇
 
-Den passenden Klima-Check für beide Methoden gibt's im Trocknungs-Rechner, Link in der Bio. Mit dem Code DANIEL sparst du 5 % bei DryFerm.
+Den passenden Klima-Check für beide Methoden gibt's im Trocknungs-Rechner, Link in der Bio. Mit dem Code GROWRECHNER sparst du 5 % bei DryFerm.
 
 #ernte #trocknen #homegrow #growtips #growbox #indoorgrowing #curing
 ```
