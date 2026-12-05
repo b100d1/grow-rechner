@@ -12,14 +12,21 @@ FOOT = '''  <footer>
   </footer>
   <script src="empfehlungen.js?v=11"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
-  <script src="menue.js?v=2"></script>
+  <script src="menue.js?v=3"></script>
   <script src="ui.js"></script>
 </body>
 </html>
 '''
 
+EN_GEGEN = {"ratgeber.html": "en/guides.html", "ratgeber-led-watt-growzelt.html": "en/guide-led-watts-grow-tent.html",
+            "ratgeber-ph-wert.html": "en/guide-ph.html", "ratgeber-gelbe-blaetter.html": "en/guide-yellow-leaves.html",
+            "ratgeber-luftfeuchtigkeit.html": "en/guide-humidity.html"}
+
 def kopf(datei, titel, beschreibung, bild):
     url = f"https://grow-rechner.com/{datei}"
+    en = EN_GEGEN.get(datei)
+    hl = f'\n  <link rel="alternate" hreflang="de" href="{url}">\n  <link rel="alternate" hreflang="en" href="https://grow-rechner.com/{en}">' if en else ""
+    navi = nav.replace('href="en/setup-planner.html"', f'href="{en}"') if en else nav.replace('<a class="sprache-link" href="en/setup-planner.html" hreflang="en" lang="en">English</a>', '')
     return f'''<!DOCTYPE html>
 <!-- GROW-RECHNER – Ratgeber (erzeugt mit werkzeuge/ratgeber.py) -->
 <html lang="de">
@@ -28,7 +35,7 @@ def kopf(datei, titel, beschreibung, bild):
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{html.escape(titel)} | Grow-Rechner</title>
   <meta name="description" content="{html.escape(beschreibung)}">
-  <link rel="canonical" href="{url}">
+  <link rel="canonical" href="{url}">{hl}
   <meta property="og:type" content="article">
   <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="Grow-Rechner">
@@ -46,7 +53,7 @@ def kopf(datei, titel, beschreibung, bild):
 </head>
 
 <body>
-{nav}'''
+{navi}'''
 
 def faq_block(faq):
     if not faq: return ""
@@ -234,7 +241,79 @@ SEITEN = [
            ("stromkosten-rechner.html", "Stromkosten-Rechner", "Was kostet die Heizung zusätzlich?")],
     faq=[("Wie kalt darf es im Growzelt nachts sein?", "In der Blüte sollten es nachts mindestens etwa <strong>17 °C</strong> sein, im Wachstum etwa <strong>18 °C</strong>. Darunter wächst die Pflanze langsamer, und die Luftfeuchte steigt."),
          ("Welche Heizung für ein Growzelt im Keller?", "Meist reicht ein kleiner Zeltheizer oder Heizlüfter mit <strong>100–200 W</strong> und Thermostat. Bei sehr kalten Räumen wie einer Garage im Winter kann es auch mehr sein."),
-         ("Soll ich das Licht im Winter nachts laufen lassen?", "Ja, das ist der einfachste Trick. Die Lampe heizt dann in den kältesten Stunden mit, und tagsüber, wenn es wärmer ist, ist Licht aus.")])
+         ("Soll ich das Licht im Winter nachts laufen lassen?", "Ja, das ist der einfachste Trick. Die Lampe heizt dann in den kältesten Stunden mit, und tagsüber, wenn es wärmer ist, ist Licht aus.")]),
+  dict(datei="ratgeber-rohrluefter-growzelt.html", bild="zelt-rechner", seite="zelt",
+    titel="Welcher Rohrlüfter für welches Growzelt? Tabelle mit m³/h und mm",
+    h1="Welcher Rohrlüfter passt zu meinem Zelt?",
+    intro="Die passende Lüftergröße für jede gängige Zeltgröße, mit Aktivkohlefilter gerechnet, plus worauf es beim Kauf ankommt.",
+    beschreibung="Rohrlüfter fürs Growzelt: Tabelle mit nötiger Abluft in m³/h und passendem Anschluss (100, 125, 150 mm) für 60×60 bis 240×120. Mit Aktivkohlefilter gerechnet, EC- oder AC-Lüfter, Lautstärke.",
+    inhalt='''
+    <section class="card">
+      <h2>Die Tabelle</h2>
+      <p>Faustregel: Die Luft im Zelt sollte etwa <strong>einmal pro Minute</strong> ausgetauscht werden. Ein Aktivkohlefilter bremst die Luft, deshalb sind 30 % aufgeschlagen. Die Lüfterempfehlung enthält zusätzlich 25 % Reserve, damit der Lüfter gedrosselt leise laufen kann.</p>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Zelt</th><th>Volumen</th><th>Abluft mit Filter</th><th>Rohrlüfter</th></tr>
+        <tr><td>60 × 60 × 160 cm</td><td>0,58 m³</td><td>ca. 40 m³/h</td><td><strong>100 mm</strong> (ca. 250 m³/h)</td></tr>
+        <tr><td>80 × 80 × 160 cm</td><td>1,02 m³</td><td>ca. 80 m³/h</td><td><strong>100 mm</strong> (ca. 250 m³/h)</td></tr>
+        <tr><td>120 × 60 × 180 cm</td><td>1,30 m³</td><td>ca. 100 m³/h</td><td><strong>100 mm</strong> (ca. 250 m³/h)</td></tr>
+        <tr><td>100 × 100 × 200 cm</td><td>2,00 m³</td><td>ca. 160 m³/h</td><td><strong>100 mm</strong> (ca. 250 m³/h)</td></tr>
+        <tr><td>150 × 80 × 200 cm</td><td>2,40 m³</td><td>ca. 190 m³/h</td><td><strong>100 mm</strong> (ca. 250 m³/h)</td></tr>
+        <tr><td>120 × 120 × 200 cm</td><td>2,88 m³</td><td>ca. 220 m³/h</td><td><strong>125 mm</strong> (ca. 400 m³/h)</td></tr>
+        <tr><td>150 × 150 × 200 cm</td><td>4,50 m³</td><td>ca. 350 m³/h</td><td><strong>150 mm</strong> (ca. 600 m³/h)</td></tr>
+        <tr><td>240 × 120 × 200 cm</td><td>5,76 m³</td><td>ca. 450 m³/h</td><td><strong>150 mm</strong> (ca. 600 m³/h)</td></tr>
+      </table></div>
+      <p class="ideal">Gerechnet für LED im normal temperierten Raum. Mit NDL-Lampe, im warmen Dachgeschoss oder mit langen Rohren lieber eine Nummer größer.</p>
+      <h2>Worauf es beim Kauf ankommt</h2>
+      <ol class="fehler-liste">
+        <li><div><b>EC-Lüfter statt einfacher AC-Lüfter</b><span>EC-Lüfter lassen sich stufenlos regeln, sind leiser und brauchen weniger Strom. Viele haben einen Controller, der nach Temperatur oder Luftfeuchte regelt.</span></div></li>
+        <li><div><b>Filter und Lüfter mit gleichem Anschluss</b><span>Der Aktivkohlefilter muss denselben Durchmesser haben wie der Lüfter und mindestens so viel Luft schaffen.</span></div></li>
+        <li><div><b>Die Herstellerangabe gilt ohne Widerstand</b><span>Mit Filter und Rohr schafft ein Lüfter oft nur noch 60–70 % seiner Nennleistung. Darum die Reserve in der Tabelle.</span></div></li>
+        <li><div><b>Leise läuft gedrosselt</b><span>Ein etwas größerer Lüfter auf halber Stufe ist meist leiser als ein kleiner auf voller Stufe.</span></div></li>
+      </ol>
+    </section>''',
+    links=[("zelt-rechner.html", "Abluft-Rechner", "Lüfter und Filter genau für dein Zelt, mit Zuschlägen für NDL, warmen Raum und lange Rohre."),
+           ("klima-rechner.html", "Heizung- & Kühlung-Rechner", "Wie warm wird dein Zelt mit dieser Abluft?"),
+           ("stromkosten-rechner.html", "Stromkosten-Rechner", "Was kostet der Lüfter im Dauerbetrieb?")],
+    faq=[("Welcher Rohrlüfter für ein 80×80-Zelt?", "Mit Aktivkohlefilter brauchst du rund <strong>80 m³/h</strong>. Ein Rohrlüfter mit <strong>100 mm</strong> Anschluss (ca. 250 m³/h laut Hersteller) reicht, am besten mit Drehzahlregler."),
+         ("Welcher Rohrlüfter für ein 120×120-Zelt?", "Rund <strong>220 m³/h</strong> mit Aktivkohlefilter. Ein <strong>125-mm</strong>-Lüfter mit ca. 400 m³/h hat genug Reserve."),
+         ("100 mm oder 125 mm?", "Bis etwa 2,5 m³ Zeltvolumen reichen 100 mm. Darüber, bei NDL-Lampe oder warmem Raum lieber 125 mm, gedrosselt betrieben.")]),
+
+  dict(datei="ratgeber-luftentfeuchter-growzelt.html", bild="vpd-rechner", seite="vpd",
+    titel="Luftentfeuchter fürs Growzelt: Welche Größe brauche ich?",
+    h1="Welcher Luftentfeuchter fürs Growzelt?",
+    intro="Wann du einen Entfeuchter brauchst, wie groß er sein sollte und warum die Literangabe auf der Packung täuscht.",
+    beschreibung="Luftentfeuchter fürs Growzelt: Wann er nötig ist, welche Größe in Litern pro Tag zu deiner Pflanzenanzahl passt und warum die Herstellerangabe unter echten Bedingungen deutlich niedriger ist.",
+    inhalt='''
+    <section class="card">
+      <h2>Brauchst du überhaupt einen?</h2>
+      <p>Fast das ganze Gießwasser verdunstet über die Blätter wieder in die Luft. Solange die Abluft trockene Raumluft ansaugt, trägt sie diese Feuchte raus. Ein Entfeuchter lohnt sich vor allem, wenn:</p>
+      <ul>
+        <li>die Luftfeuchte in der <strong>späten Blüte</strong> dauerhaft über etwa 55 % liegt,</li>
+        <li>das Zelt in einem <strong>feuchten Keller</strong> steht oder die Raumluft selbst schon feucht ist,</li>
+        <li>du nachts die Abluft drosselst, damit es im Winter nicht zu kalt wird.</li>
+      </ul>
+      <h2>Welche Größe?</h2>
+      <p>Faustregel: Der Entfeuchter muss etwa so viel Wasser aus der Luft holen, wie du pro Tag gießt. Die Angabe auf der Packung (z. B. „12 l/Tag“) gilt aber meist bei 30 °C und 80 % Luftfeuchte. Bei 24 °C und 55 % schaffen die Geräte oft nur ein Drittel bis die Hälfte davon. Darum: <strong>Gießmenge pro Tag mal 2 bis 3</strong>.</p>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Setup in der Blüte</th><th>Gießwasser pro Tag (ca.)</th><th>Entfeuchter laut Packung</th></tr>
+        <tr><td>1 Pflanze, 11-l-Topf</td><td>0,5–1 l</td><td><strong>ab 3 l/Tag</strong></td></tr>
+        <tr><td>3 Pflanzen, 18-l-Töpfe</td><td>2–4 l</td><td><strong>ab 10 l/Tag</strong></td></tr>
+        <tr><td>6 Pflanzen oder großer Raum</td><td>5–8 l</td><td><strong>ab 20 l/Tag</strong></td></tr>
+      </table></div>
+      <p class="ideal">Richtwerte. Wie viel du wirklich gießt, rechnet der Gieß-Rechner aus.</p>
+      <h2>Darauf achten</h2>
+      <ul>
+        <li><strong>Hygrostat:</strong> Das Gerät schaltet sich bei der eingestellten Luftfeuchte selbst ab.</li>
+        <li><strong>Dauerablauf:</strong> Ein Schlauchanschluss spart das tägliche Ausleeren des Tanks.</li>
+        <li><strong>Wärme:</strong> Ein Kompressor-Entfeuchter heizt mit. Im Winter ist das praktisch, im Sommer eher nicht.</li>
+      </ul>
+    </section>''',
+    links=[("vpd-rechner.html", "VPD-Rechner", "Ist deine Luftfeuchte für die Phase zu hoch?"),
+           ("giess-rechner.html", "Gieß-Rechner", "Wie viel Wasser gießt du pro Tag?"),
+           ("klima-rechner.html", "Heizung- & Kühlung-Rechner", "Wie warm und feucht wird es nachts im Zelt?")],
+    faq=[("Wie groß muss ein Luftentfeuchter fürs Growzelt sein?", "Faustregel: Gießmenge pro Tag mal 2 bis 3, weil die Packungsangabe bei 30 °C und 80 % gemessen wird. Für 3 Pflanzen in der Blüte sind etwa <strong>10 Liter pro Tag</strong> laut Packung sinnvoll."),
+         ("Ab welcher Luftfeuchte brauche ich einen Entfeuchter?", "Wenn die Luftfeuchte in der Blüte trotz Abluft dauerhaft über <strong>55 %</strong> liegt, in der späten Blüte schon über 50 %."),
+         ("Kommt der Entfeuchter ins Zelt oder davor?", "Kleine Geräte können ins Zelt. Größere stehen oft davor, und die Abluft saugt die getrocknete Raumluft an. Beides funktioniert.")])
 ]
 
 for s in SEITEN:

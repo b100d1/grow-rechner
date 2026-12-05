@@ -74,3 +74,148 @@ SEITEN.append(dict(
       "mainEntity": {"@type": "Person", "name": "Daniel", "homeLocation": {"@type": "Place", "name": "Ilsede, Lower Saxony, Germany"},
                      "sameAs": ["https://www.instagram.com/dergrowrechner/"]}},
 ))
+
+# ------------------------------------------------------------
+# Englische Ratgeber (Gegenstück zu den deutschen ratgeber-*.html)
+# ------------------------------------------------------------
+EN_GUIDES = []
+
+EN_GUIDES.append(dict(
+  datei="en/guide-led-watts-grow-tent.html", lang="en", gegenstueck="ratgeber-led-watt-growzelt.html", bild="en-light-calculator",
+  titel="How Many LED Watts for My Grow Tent? Chart for Every Tent Size",
+  beschreibung="How many watts of LED for a 2x2, 3x3, 4x4 or 5x5 grow tent? Chart with real power draw for veg and flower, and why the number on the box is often wrong.",
+  h1="How many LED watts does my tent need?",
+  intro="The short answer for every common tent size, plus why the wattage on the box often isn't the real number.",
+  inhalt='''
+    <figure class="banner ratgeber-foto">
+      <img src="../bilder/zelt-led.jpg" width="1200" height="792" alt="Grow tent with an LED over an even canopy" loading="lazy" style="aspect-ratio:1200/792">
+      <figcaption>From my tent: one LED, an even canopy right into the corners.</figcaption>
+    </figure>
+    <section class="card">
+      <h2>The chart</h2>
+      <p>Real power draw of a good LED (about 2.5 µmol/J) for <strong>flowering</strong> at 600–900 µmol/m²/s. In veg, about half to two thirds of that is enough (use the dimmer).</p>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Tent size</th><th>Area</th><th>LED for flowering</th><th>Plants</th></tr>
+        <tr><td>60 × 60 cm (2×2 ft)</td><td>0.36 m²</td><td><strong>100–150 W</strong></td><td>1</td></tr>
+        <tr><td>80 × 80 cm (2.7×2.7 ft)</td><td>0.64 m²</td><td><strong>180–270 W</strong></td><td>1–2</td></tr>
+        <tr><td>100 × 100 cm (3×3 ft)</td><td>1.00 m²</td><td><strong>280–420 W</strong></td><td>2–3</td></tr>
+        <tr><td>120 × 120 cm (4×4 ft)</td><td>1.44 m²</td><td><strong>410–610 W</strong></td><td>3–4</td></tr>
+        <tr><td>150 × 150 cm (5×5 ft)</td><td>2.25 m²</td><td><strong>640–950 W</strong></td><td>4–6</td></tr>
+      </table></div>
+      <h2>Real watts, not marketing watts</h2>
+      <p>Many cheap lights are sold as “1000 W” but only draw 100 W from the wall. What matters is the <strong>actual power draw</strong>. It's usually printed small on the label or in the spec sheet (“actual power”). The surest way is a plug-in power meter.</p>
+      <h2>Why PPFD matters more than watts</h2>
+      <p>Plants don't care about watts, only about how much usable light reaches them (PPFD, in µmol/m²/s). An efficient LED turns 200 W into more light than a cheap one. If you know your light's efficiency, the light calculator works out PPFD and DLI for you.</p>
+    </section>''',
+  links=[("light-calculator.html", "Light calculator", "PPFD and DLI for your light and tent size."),
+         ("setup-planner.html", "Setup planner", "Complete shopping list with the right wattage."),
+         ("electricity-cost-calculator.html", "Electricity cost calculator", "What does the light cost per grow?")],
+  faq=[("How many LED watts for a 2x2 tent?", "For flowering about <strong>100–150 real watts</strong> from a good LED. In veg, about half of that, dimmed."),
+       ("How many LED watts for a 4x4 tent?", "For flowering about <strong>410–610 real watts</strong>. With very efficient lights the lower end is enough."),
+       ("Is a cheap “1000 W” LED enough?", "Usually not. “1000 W” is often just a comparison figure. The real draw is frequently only 100–150 W. Check the label.")]))
+
+EN_GUIDES.append(dict(
+  datei="en/guide-ph.html", lang="en", gegenstueck="ratgeber-ph-wert.html", bild="en-nutrient-calculator",
+  titel="The Right pH for Soil, Coco and Hydro",
+  beschreibung="What pH for soil, coco and hydro? Target ranges, how to measure, how to adjust with pH down, and common mistakes, explained simply.",
+  h1="The right pH when watering",
+  intro="Why pH decides between deficiencies and healthy plants, which values are right and how to adjust it.",
+  inhalt='''
+    <section class="card">
+      <h2>Target ranges</h2>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Medium</th><th>pH of your water</th></tr>
+        <tr><td>Soil</td><td><strong>6.0 – 6.8</strong></td></tr>
+        <tr><td>Coco</td><td><strong>5.6 – 6.2</strong></td></tr>
+        <tr><td>Hydro / DWC</td><td><strong>5.5 – 6.0</strong></td></tr>
+      </table></div>
+      <p class="ideal">Pre-fertilized all-in-one or living soils usually don't need pH adjustment. Follow the manufacturer's advice.</p>
+      <h2>Why pH matters so much</h2>
+      <p>Every nutrient is only taken up well within a certain pH range. Outside of it, nutrients get “locked out”: the plant shows deficiencies even though there's enough fertilizer in the water. Typically you'll see several symptoms at once, such as yellow leaves and rusty spots.</p>
+      <h2>How to adjust it</h2>
+      <ol>
+        <li>Add <strong>all nutrients</strong> to the water first and stir.</li>
+        <li><strong>Then</strong> measure the pH. Nutrients change it.</li>
+        <li>Adjust with <strong>pH down</strong> (or pH up) in small steps, stir, measure again.</li>
+        <li>Check your pH meter regularly with calibration solution.</li>
+      </ol>
+    </section>''',
+  links=[("nutrient-calculator.html", "Nutrient calculator", "Amounts in ml and target pH for your brand."),
+         ("diagnosis.html", "Deficiency diagnosis", "Tick symptoms or analyze a photo."),
+         ("ec-calculator.html", "Water & EC mixing", "Mix tap and RO water correctly.")],
+  faq=[("What pH for soil?", "Your water should be around <strong>pH 6.0–6.8</strong>."),
+       ("What pH for coco?", "For coco the target is about <strong>pH 5.6–6.2</strong>."),
+       ("Measure before or after adding nutrients?", "<strong>After.</strong> Nutrients change the pH, so mix everything first, then measure and adjust.")]))
+
+EN_GUIDES.append(dict(
+  datei="en/guide-yellow-leaves.html", lang="en", gegenstueck="ratgeber-gelbe-blaetter.html", bild="en-diagnosis",
+  titel="Yellow Leaves When Growing: Find the Cause and Fix It",
+  beschreibung="Yellow leaves on your plant? Bottom, top, between the veins or with brown tips: the most common causes and fixes, plus free photo diagnosis.",
+  h1="Yellow leaves: what's behind them?",
+  intro="Where the leaves turn yellow usually tells you the cause. Here are the most common patterns and what to do about them.",
+  inhalt='''
+    <section class="card">
+      <h2>The most common patterns</h2>
+      <ol class="fehler-liste">
+        <li><div><b>Lower, older leaves turn evenly yellow</b><span>Usually <strong>nitrogen deficiency</strong>. The plant pulls nitrogen from old leaves. Normal in late flower, a sign of underfeeding in veg.</span></div></li>
+        <li><div><b>Yellow between the veins, veins stay green</b><span>Typical of <strong>magnesium deficiency</strong>, often with soft water or coco. Frequently a <strong>wrong pH</strong> is behind it.</span></div></li>
+        <li><div><b>New leaves at the top are yellow or very pale</b><span>Could be <strong>iron deficiency</strong>, usually from a pH that's too high. Right under the light it can also be <strong>light stress</strong>.</span></div></li>
+        <li><div><b>Yellow with brown, burnt tips</b><span>Classic sign of <strong>overfeeding</strong>. Lower the dose and measure EC.</span></div></li>
+        <li><div><b>Whole plant pale and droopy, soil always wet</b><span><strong>Overwatering.</strong> The roots get no air. Only water again when the pot feels clearly lighter.</span></div></li>
+      </ol>
+      <h2>Check pH first</h2>
+      <p>With almost any deficiency symptom, check pH first. If it's off, the plant can't take up nutrients, and more fertilizer only makes it worse.</p>
+    </section>''',
+  links=[("diagnosis.html", "Deficiency diagnosis with AI", "Tick symptoms or analyze a photo."),
+         ("guide-ph.html", "pH guide", "Target ranges for soil, coco and hydro."),
+         ("watering-calculator.html", "Watering calculator", "How much water does your pot really need?")],
+  faq=[("Why are the bottom leaves turning yellow?", "Usually <strong>nitrogen deficiency</strong>: the plant pulls nitrogen from old leaves. In late flower this is normal."),
+       ("Are yellow leaves normal in flowering?", "In the <strong>last 2–3 weeks</strong>, yes. Earlier in flower it points to a deficiency or pH problem."),
+       ("Can I check yellow leaves with a photo?", "Yes. The <strong>deficiency diagnosis</strong> on grow-rechner.com has a free AI photo analysis.")]))
+
+EN_GUIDES.append(dict(
+  datei="en/guide-humidity.html", lang="en", gegenstueck="ratgeber-luftfeuchtigkeit.html", bild="en-vpd-calculator",
+  titel="Ideal Humidity in a Grow Tent: Values for Every Stage",
+  beschreibung="What humidity in a grow tent? Guidelines for seedlings, veg, flower and drying, plus VPD explained simply.",
+  h1="The ideal humidity in your tent",
+  intro="From seedling to drying: which humidity fits when, and why you should always look at it together with temperature.",
+  inhalt='''
+    <section class="card">
+      <h2>Guidelines at 22–26 °C (72–79 °F)</h2>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Stage</th><th>Humidity</th><th>VPD</th></tr>
+        <tr><td>Seedling / clone</td><td><strong>65–75 %</strong></td><td>0.4–0.8 kPa</td></tr>
+        <tr><td>Veg</td><td><strong>55–65 %</strong></td><td>0.8–1.2 kPa</td></tr>
+        <tr><td>Flower</td><td><strong>45–55 %</strong></td><td>1.2–1.6 kPa</td></tr>
+        <tr><td>Late flower</td><td><strong>40–50 %</strong></td><td>1.2–1.6 kPa</td></tr>
+        <tr><td>Drying (hanging)</td><td><strong>55–65 %</strong></td><td>at 15–21 °C</td></tr>
+      </table></div>
+      <h2>Why temperature belongs with it</h2>
+      <p>60 % humidity at 20 °C is something completely different for the plant than 60 % at 28 °C. That's why experienced growers use <strong>VPD</strong> (vapor pressure deficit): it combines temperature and humidity into one number that shows how strongly the air “pulls” at the leaves.</p>
+      <h2>Too humid or too dry?</h2>
+      <ul>
+        <li><strong>Too humid:</strong> risk of mold and powdery mildew, especially in dense buds. Helps: more exhaust, air circulation, a dehumidifier.</li>
+        <li><strong>Too dry:</strong> plants close their stomata and grow slower, leaf edges curl. Helps: less exhaust, a tray of water, a humidifier.</li>
+      </ul>
+    </section>''',
+  links=[("vpd-calculator.html", "VPD calculator", "Enter temperature and humidity, see the result instantly."),
+         ("grow-tent-calculator.html", "Tent & fan calculator", "The right fan also controls humidity."),
+         ("drying-calculator.html", "Drying calculator", "The right climate after harvest.")],
+  faq=[("What humidity in flower?", "About <strong>45–55 %</strong>, in the last weeks rather <strong>40–50 %</strong>, so dense buds don't mold."),
+       ("What humidity in veg?", "About <strong>55–65 %</strong> at 22–26 °C."),
+       ("What is VPD?", "The <strong>vapor pressure deficit</strong>: one number from temperature and humidity that shows how well the plant can transpire and take up nutrients.")]))
+
+# Übersicht der englischen Ratgeber
+_liste = "".join(f'''
+      <a class="kachel" href="{g["datei"].split("/")[-1]}"><h2>{g["h1"]}</h2><p>{g["intro"]}</p></a>''' for g in EN_GUIDES)
+EN_GUIDES.append(dict(
+  datei="en/guides.html", lang="en", gegenstueck="ratgeber.html", bild="en-index", og_typ="website",
+  titel="Grow Guides: Light, pH, Humidity and Deficiencies",
+  beschreibung="Short, easy grow guides with charts and guidelines, each with a matching calculator.",
+  h1="Guides",
+  intro="Short answers to the most common grow questions, with charts and the matching calculator.",
+  inhalt=f'''
+    <div class="kacheln">{_liste}
+    </div>'''))
+
+SEITEN += EN_GUIDES

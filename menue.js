@@ -37,7 +37,7 @@
     ["klima", "Climate & light", [["VPD calculator", en("vpd-calculator.html")], ["Heating & cooling", en("heating-cooling-calculator.html")], ["Light calculator", en("light-calculator.html")], ["Tent & fan calculator", en("grow-tent-calculator.html")]]],
     ["planung", "Planning & harvest", [["Setup planner", en("setup-planner.html")], ["Harvest calculator", en("harvest-calculator.html")], ["Yield calculator", en("yield-calculator.html")], ["Drying calculator", en("drying-calculator.html")], ["My Grow", en("my-grow.html")]]],
     ["kosten", "Costs", [["Electricity cost", en("electricity-cost-calculator.html")], ["Grow cost", en("grow-cost-calculator.html")]]],
-    ["hilfe", "Help", [["Deficiency diagnosis", en("diagnosis.html")]]]
+    ["hilfe", "Help", [["Deficiency diagnosis", en("diagnosis.html")], ["Guides", en("guides.html")]]]
   ] : [
     ["duenger", "Düngen & Gießen", [["Dünger-Rechner", de("duenger-rechner.html")], ["DWC-Rechner", de("dwc-rechner.html")], ["Gieß-Rechner", de("giess-rechner.html")], ["EC-Mischrechner", de("ec-rechner.html")]]],
     ["klima", "Klima & Licht", [["VPD-Rechner", de("vpd-rechner.html")], ["Heizung & Kühlung", de("klima-rechner.html")], ["Licht-Rechner", de("licht-rechner.html")], ["Abluft & Zelt", de("zelt-rechner.html")]]],
@@ -67,7 +67,7 @@
   // Sprachlink aus dem HTML übernehmen (zeigt auf die passende Seite in der anderen Sprache)
   const sprache = nav.querySelector(".sprache-link");
   const mehr = EN
-    ? [["My Grow", en("my-grow.html")], ["Diagnosis", en("diagnosis.html")]]
+    ? [["My Grow", en("my-grow.html")], ["Guides", en("guides.html")]]
     : [["Mein Grow", de("mein-grow.html")], ["Ratgeber", de("ratgeber.html")]];
 
   nav.innerHTML = `<button type="button" class="menue-knopf" aria-expanded="false" aria-controls="menue-panel">${EN ? "Calculators" : "Rechner"}<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>` +

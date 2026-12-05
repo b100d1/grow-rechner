@@ -30,6 +30,8 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [Gelbe Blätter: Ursachen und Lösungen](https://grow-rechner.com/ratgeber-gelbe-blaetter.html)
 - [Ideale Luftfeuchtigkeit im Growzelt](https://grow-rechner.com/ratgeber-luftfeuchtigkeit.html)
 - [Growzelt im Keller: Temperatur im Winter](https://grow-rechner.com/ratgeber-growzelt-keller-winter.html)
+- [Welcher Rohrlüfter für welches Growzelt?](https://grow-rechner.com/ratgeber-rohrluefter-growzelt.html): Tabelle mit m³/h und Anschluss in mm für 60×60 bis 240×120.
+- [Luftentfeuchter fürs Growzelt: welche Größe?](https://grow-rechner.com/ratgeber-luftentfeuchter-growzelt.html)
 
 ## Calculators (English)
 
@@ -49,6 +51,17 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [Setup planner](https://grow-rechner.com/en/setup-planner.html)
 - [Deficiency diagnosis](https://grow-rechner.com/en/diagnosis.html)
 - [My Grow](https://grow-rechner.com/en/my-grow.html): grow schedule and diary.
+
+## Guides (English)
+
+- [How many LED watts for my grow tent?](https://grow-rechner.com/en/guide-led-watts-grow-tent.html)
+- [The right pH for soil, coco and hydro](https://grow-rechner.com/en/guide-ph.html)
+- [Yellow leaves: causes and fixes](https://grow-rechner.com/en/guide-yellow-leaves.html)
+- [Ideal humidity in a grow tent](https://grow-rechner.com/en/guide-humidity.html)
+
+## Über die Seite
+
+- [Über mich](https://grow-rechner.com/ueber-mich.html): Betrieben von Daniel, Hobby-Grower aus Ilsede (Niedersachsen). Quellen der Werte, Finanzierung über gekennzeichnete Partnerlinks, keine Tracking-Cookies.
 
 ## Optional
 

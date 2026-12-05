@@ -277,7 +277,7 @@ def seite(s):
   <script src="{p}teilen.js"></script>
   <script src="{p}teilen-bild.js?v=1"></script>{empf_js}
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="{p}menue.js?v=2"></script>
+  <script src="{p}menue.js?v=3"></script>
   <script src="{p}ui.js"></script>
 </body>
 </html>
