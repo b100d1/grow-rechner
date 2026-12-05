@@ -20,6 +20,7 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [Stromkosten-Rechner](https://grow-rechner.com/stromkosten-rechner.html): Was kostet der Strom für Growbox und Lampe?
 - [Grow-Kosten-Rechner](https://grow-rechner.com/kosten-rechner.html): Gesamtkosten eines Grows pro Gramm.
 - [Setup-Planer](https://grow-rechner.com/setup-planer.html): Komplette Einkaufsliste und Kosten für den ersten Grow, passend zur Zeltgröße.
+- [Vereins-Planer](https://grow-rechner.com/verein.html): Für Anbauvereinigungen: Düngeplan für mehrere Zelte (Gießkanne, Tropfbewässerung, Ebbe-Flut, DWC), heutige Düngung je Zelt, Gießpläne zum Ausdrucken, Link für Mitglieder und Widget für die Vereins-Website.
 - [Mangel-Diagnose](https://grow-rechner.com/diagnose.html): Gelbe Blätter, braune Spitzen, Flecken – Symptome anklicken oder Foto per KI prüfen lassen.
 
 ## Ratgeber
@@ -51,5 +52,5 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 
 ## Optional
 
-- [VPD-Widget zum Einbetten](https://grow-rechner.com/einbetten.html): Vereine und Blogs können den VPD-Rechner kostenlos auf ihrer Website einbinden.
+- [Widgets zum Einbetten](https://grow-rechner.com/einbetten.html): Vereine und Blogs können VPD-, Dünger-, Gieß- und Klima-Rechner kostenlos auf ihrer Website einbinden, mit Vereinsname und -farbe.
 - [Instagram @dergrowrechner](https://www.instagram.com/dergrowrechner/)

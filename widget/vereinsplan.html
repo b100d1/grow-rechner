@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- GROW-RECHNER – Vereinsplan-Widget: heutige Düngung aller Zelte eines Vereins. Daten nur im Link (#v=…), ohne Tracking, ohne Cookies. -->
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Düngeplan · Grow-Rechner</title>
+<style>
+@font-face{font-family:F;src:url(../fonts/fraunces-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:S;src:url(../fonts/source-sans-3-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:S;src:url(../fonts/source-sans-3-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--bg:#fffdf7;--text:#1e2620;--muted:#5d6559;--accent:#2f5e3b;--erde:#b4542d;--border:#e0d6c2;--feld:#f4efe4;--ok:#22a04b;--low:#3b7dd8;--high:#d9682a}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1f19;--text:#ebe5d6;--muted:#a4a796;--accent:#93c295;--erde:#e2916a;--border:#2f352c;--feld:#141712}}
+*{box-sizing:border-box}
+body{margin:0;font-family:S,system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.45}
+.w{padding:14px 16px 12px;border:1px solid var(--border);border-radius:10px;min-height:100vh}
+h1{font-family:F,Georgia,serif;font-weight:650;font-size:20px;margin:0 0 10px;color:var(--accent)}
+.e{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px}
+label{display:block;font-size:12px;font-weight:700;margin-bottom:3px}
+input,select{width:100%;font:inherit;padding:7px 8px;border:1px solid var(--border);border-radius:7px;background:var(--feld);color:var(--text)}
+.r{text-align:center;margin:12px 0 6px}
+.v{font-family:F,Georgia,serif;font-size:34px;font-weight:700;line-height:1.1}
+.v span{font-size:15px;color:var(--muted)}
+.s{display:inline-block;color:#fff;font-weight:700;font-size:13px;padding:3px 12px;border-radius:6px;margin-top:4px}
+.t{font-size:13px;color:var(--muted);margin:6px 0 0}
+.f{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--border);margin-top:10px;padding-top:8px;font-size:12px;color:var(--muted)}
+.f a{color:var(--accent);font-weight:700;text-decoration:none}
+@media (max-width:360px){.e{grid-template-columns:1fr 1fr}.e div:last-child{grid-column:span 2}}
+
+.zelt{border:1px solid var(--border);border-radius:9px;padding:10px 12px;margin-top:10px}
+.zk{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.zk b{font-family:F,Georgia,serif;font-size:17px}
+.zk span{font-size:12px;color:var(--muted);text-align:right}
+.m{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-top:1px solid var(--border);font-size:14px}
+.m b{font-family:F,Georgia,serif;font-size:17px;white-space:nowrap}
+.hint{font-size:12px;color:var(--muted);margin:4px 0 0}
+.datum{font-size:13px;color:var(--muted);margin:-6px 0 4px}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1 id="titel">Düngeplan</h1>
+  <p class="datum" id="datum"></p>
+  <div id="zelte"><p class="t">Kein Plan im Link gefunden.</p></div>
+  <div class="f"><span>Werte laut Hersteller, ohne Gewähr</span><a id="mehr" href="https://grow-rechner.com/verein.html" target="_blank" rel="noopener">Ganzer Plan auf grow-rechner.com →</a></div>
+</div>
+<script src="../duenger-vorlagen.js?v=5"></script>
+<script src="../verein-kern.js?v=1"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  const sicher = t => String(t).replace(/[&<>"']/g, z => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[z]));
+  const m = location.hash.match(/v=([A-Za-z0-9_-]+)/);
+  const d = m ? VEREIN.dekodieren(m[1]) : null;
+  if (d && d.zelte.length) {
+    $("titel").textContent = d.name ? `Düngeplan ${d.name}` : "Düngeplan";
+    $("datum").textContent = "Heute, " + new Date().toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" });
+    $("zelte").innerHTML = d.zelte.map(z => {
+      const s = VEREIN.stand(z), v = VORLAGEN[z.vorlage];
+      let kopf = s.nochNicht ? `startet am ${VEREIN.datum(z.start).toLocaleDateString("de-DE")}` : s.vorbei ? "Erntezeit erreicht" : `${s.inBluete ? "Blüte" : "Wachstum"}, Woche ${s.woche} · ${VEREIN.BEWAESSERUNG[z.bewaesserung].menge} (${z.liter.toLocaleString("de-DE")} l)`;
+      let inhalt = "";
+      if (!s.nochNicht && !s.vorbei) {
+        const l = VEREIN.mengen(z, s.zeile);
+        inhalt = v.ohneDuenger ? '<p class="hint">Kein Dünger nötig, nur Wasser.</p>' :
+          l.length ? l.map(p => `<div class="m"><span>${sicher(p.name)}</span><b>${p.menge} ${sicher(p.einheit)}</b></div>`).join("") : '<p class="hint">Diese Woche nur Wasser.</p>';
+        inhalt += `<p class="hint">${sicher(VEREIN.marke(z.vorlage))} · ${sicher(v.wochen[s.zeile].de)}</p>`;
+      }
+      return `<div class="zelt"><div class="zk"><b>${sicher(z.name)}</b><span>${kopf}</span></div>${inhalt}</div>`;
+    }).join("");
+    $("mehr").href = "https://grow-rechner.com/verein.html#v=" + m[1];
+  }
+</script>
+</body>
+</html>

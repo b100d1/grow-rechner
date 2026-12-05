@@ -15,7 +15,7 @@
   <meta property="og:url" content="https://grow-rechner.com/einbetten.html">
   <meta property="og:image" content="https://grow-rechner.com/vorschau/index.jpg?v=3">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -43,6 +43,15 @@
         <button type="button" data-w="klima" data-h="370" data-t="Heizung und Kühlung">Heizung &amp; Kühlung</button>
       </div>
       <p class="ideal" id="widgetInfo"></p>
+      <div class="eingaben" style="margin-top:1rem">
+        <div><label for="vName">Vereinsname <small>(optional)</small></label><input id="vName" type="text" maxlength="50" placeholder="z. B. Grüne Wiese e.V."></div>
+        <div><label for="vFarbe">Vereinsfarbe</label><input id="vFarbe" type="color" value="#2f5e3b" style="height:2.6rem;padding:.2rem"></div>
+      </div>
+    </section>
+    <section class="card" style="border:2px solid var(--accent)">
+      <h2>Neu: Vereins-Planer</h2>
+      <p>Für Anbauvereine mit mehreren Zelten: Düngeplan für alle Zelte, heutige Düngung, Gießpläne zum Ausdrucken und ein Widget, das euren Mitgliedern jeden Tag die aktuelle Düngung zeigt.</p>
+      <p style="margin-bottom:0"><a class="teilen-knopf" style="display:inline-block;text-decoration:none" href="verein.html">Zum Vereins-Planer →</a></p>
     </section>
     <section class="card">
       <h2>So sieht es aus</h2>
@@ -72,16 +81,30 @@
       giessen: "Wie viel Wasser pro Topf und wie oft gießen, für Erde und Coco.",
       klima: "Wird das Zelt zu kalt oder zu warm? Temperatur bei Licht an und aus und die passende Heizung in Watt."
     };
+    let aktiv = null;
+    function parameter() {
+      const n = document.getElementById("vName").value.trim(), f = document.getElementById("vFarbe").value.replace("#", "");
+      const q = new URLSearchParams();
+      if (n) q.set("verein", n);
+      if (f.toLowerCase() !== "2f5e3b") q.set("farbe", f);
+      const s = q.toString();
+      return s ? "?" + s : "";
+    }
     function waehlen(b) {
+      aktiv = b;
       document.querySelectorAll("#widgetWahl button").forEach(x => x.classList.toggle("aktiv", x === b));
       const f = document.getElementById("vorschau");
-      f.src = `widget/${b.dataset.w}.html`; f.height = b.dataset.h; f.title = b.dataset.t;
-      document.getElementById("code").textContent = `<iframe src="https://grow-rechner.com/widget/${b.dataset.w}.html" title="${b.dataset.t}" width="100%" height="${b.dataset.h}" style="border:0;max-width:520px" loading="lazy"></iframe>`;
+      const par = parameter();
+      const hoehe = +b.dataset.h + (document.getElementById("vName").value.trim() ? 24 : 0);
+      f.src = `widget/${b.dataset.w}.html${par}`; f.height = hoehe; f.title = b.dataset.t;
+      document.getElementById("code").textContent = `<iframe src="https://grow-rechner.com/widget/${b.dataset.w}.html${par.replace(/&/g, "&amp;")}" title="${b.dataset.t}" width="100%" height="${hoehe}" style="border:0;max-width:520px" loading="lazy"></iframe>`;
       document.getElementById("widgetInfo").textContent = INFO[b.dataset.w];
       document.getElementById("kopiert").textContent = "";
     }
     document.querySelectorAll("#widgetWahl button").forEach(b => b.addEventListener("click", () => waehlen(b)));
     waehlen(document.querySelector("#widgetWahl button"));
+    let warte;
+    ["vName", "vFarbe"].forEach(id => document.getElementById(id).addEventListener("input", () => { clearTimeout(warte); warte = setTimeout(() => waehlen(aktiv), 300); }));
     document.getElementById("kopieren").addEventListener("click", async () => {
       const t = document.getElementById("code").textContent;
       try { await navigator.clipboard.writeText(t); document.getElementById("kopiert").textContent = "✓ Kopiert"; }

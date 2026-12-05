@@ -574,3 +574,30 @@ input, select, textarea, button { font-family: inherit; }
 .dw-einzeln .dw-option { padding-left: .9rem; }
 .duenger-wahl svg { flex-shrink: 0; }
 .dw-marke summary small, .dw-option small { white-space: nowrap; }
+
+/* ---------- Vereins-Planer ---------- */
+.verein-zelt .vz-kopf { display: flex; gap: .6rem; align-items: center; margin-bottom: .8rem; }
+.verein-zelt .vz-name { flex: 1; font-family: "Fraunces", Georgia, serif; font-size: 1.3rem; font-weight: 700; border: 1px solid transparent; background: transparent; padding: .3rem .4rem; border-radius: 8px; color: var(--text); }
+.verein-zelt .vz-name:hover, .verein-zelt .vz-name:focus { border-color: var(--border); background: var(--bg); }
+.verein-zelt .vz-weg { background: transparent; border: 1px solid var(--border); color: var(--muted); border-radius: 8px; padding: .3rem .6rem; }
+.vz-heute { margin-top: 1rem; padding: .8rem 1rem; border-radius: 10px; background: var(--ok-hell); }
+.vz-heute-kopf { display: flex; flex-direction: column; margin-bottom: .4rem; }
+.vz-heute-kopf span { font-weight: 700; }
+.vz-heute-kopf small { color: var(--muted); }
+.vz-menge { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; border-top: 1px solid var(--border); }
+.vz-menge b { font-size: 1.1rem; white-space: nowrap; }
+.vz-heute p { margin: .3rem 0 0; }
+#druckbereich { display: none; }
+@media print {
+  body > *:not(#druckbereich) { display: none !important; }
+  #druckbereich { display: block !important; color: #000; }
+  .druck-seite { page-break-after: always; font-family: Arial, sans-serif; }
+  .druck-seite h1 { font-size: 16pt; margin: 0; }
+  .druck-seite h2 { font-size: 22pt; margin: .2em 0 .3em; }
+  .druck-seite table { width: 100%; border-collapse: collapse; font-size: 11pt; margin-top: .8em; }
+  .druck-seite th, .druck-seite td { border: 1px solid #999; padding: 6px 8px; text-align: left; }
+  .druck-seite th { background: #eee !important; color: #000 !important; }
+  .druck-seite td { background: #fff !important; color: #000 !important; }
+  html, body { background: #fff !important; }
+  .druck-fuss { font-size: 9pt; color: #444; margin-top: 1em; }
+}
