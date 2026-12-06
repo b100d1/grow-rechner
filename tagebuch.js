@@ -435,7 +435,13 @@
     $("genDetailNotiz").textContent = x.notiz || "";
     $("genLexZeile").hidden = !(x.lex && window.SORTEN && window.SORTEN[x.lex]);
     if (x.lex) $("genLexLink").href = (EN ? "strain-" : "sorte-") + x.lex + ".html";
-    $("stammbaum").innerHTML = baum(x.id);
+    const tbInfo = nid => {
+      const k = knoten(nid); if (!k) return null;
+      const land = /^(Landrasse|Landrace)/.test(k.herkunft || "");
+      return { name: k.name, sub: [ARTEN[k.art], k.generation, land ? "" : k.herkunft].filter(Boolean).join(" · "), farbe: land ? "landrasse" : k.art,
+        eltern: elternRollen(k.mutter, k.vater).map(([e, r]) => [e, /^(aus|from)$/.test(r) ? "" : r]), attrs: { "data-gen": k.id } };
+    };
+    if (window.Stammbaum) Stammbaum.zeichnen($("stammbaum"), x.id, tbInfo, { liste: baum(x.id) }); else $("stammbaum").innerHTML = baum(x.id);
     const k = kinder(x.id);
     $("genKinder").innerHTML = k.length ? k.map(c => `<button type="button" class="tb-chip" data-gen="${c.id}">${sicher(c.name)}</button>`).join("") : `<span class="ideal">${t("noch keine", "none yet")}</span>`;
     const gr = growsMit(x.name);
@@ -523,7 +529,7 @@
   function lexZeigen(lid) {
     lexWahl = lid; const x = LEX[lid];
     $("lexVorschau").hidden = !x; if (!x) return;
-    $("lexBaum").innerHTML = lexBaum(lid);
+    if (window.Stammbaum) Stammbaum.zeichnen($("lexBaum"), lid, Stammbaum.lexInfo(null), { liste: lexBaum(lid) }); else $("lexBaum").innerHTML = lexBaum(lid);
     $("lexInfo").textContent = [LEX_STAND[x[4]], x[5], x[6] ? t(`Blüte ca. ${x[6]} Wochen`, `flowering approx. ${x[6]} weeks`) : ""].filter(Boolean).join(" · ");
     $("lexLink").href = lexSeite(lid);
     const da = D.genetiken.some(g => g.lex === lid);

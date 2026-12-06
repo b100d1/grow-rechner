@@ -89,7 +89,7 @@ def kopf(en, titel, desc, url, gegen_url, p):
 </head>
 '''
 
-def fuss(en, p):
+def fuss(en, p, extra=""):
     f = T(en, '<a href="./">← Alle Rechner</a> · <a href="sorten.html">Sorten-Lexikon</a> · <a href="tagebuch.html">Grow-Tagebuch</a><br><br>Grow-Rechner – Informationen für den legalen Eigenanbau gemäß Konsumcannabisgesetz (KCanG), ab 18 Jahren.<br>Alle Angaben ohne Gewähr.<br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="ueber-mich.html">Über mich</a>',
           '<a href="./">← All calculators</a> · <a href="strains.html">Strain library</a> · <a href="diary.html">Grow diary</a><br><br>For adults only. Only grow where home cultivation is legal where you live. All information without guarantee.<br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a> · <a href="about.html">About</a>')
     return f'''
@@ -97,7 +97,7 @@ def fuss(en, p):
     {f}
   </footer>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="{p}menue.js?v=6"></script>
+{extra}  <script src="{p}menue.js?v=6"></script>
   <script src="{p}ui.js"></script>
 </body>
 </html>
@@ -172,8 +172,8 @@ def seite(i, en):
   <main>
     <section class="card">
       <h2>{T(en, "Stammbaum", "Family tree")}</h2>
-      <div class="stammbaum-rahmen"><div class="stammbaum">{baum(i, en)}</div></div>
-      <p class="ideal" style="margin-bottom:0">{STAND_LANG[v["s"]][en] if not landrasse else ""} {T(en, "Oben steht die Sorte, darunter ihre Eltern (♀ Mutter, ♂ Vater), deren Eltern und so weiter. Antippen öffnet die jeweilige Sorte.", "The strain is at the top, below it its parents (♀ mother, ♂ father), their parents and so on. Tap a name to open that strain.")}</p>
+      <div class="stammbaum" data-stammbaum-sorte="{i}">{baum(i, en)}</div>
+      <p class="ideal" style="margin-bottom:0">{STAND_LANG[v["s"]][en] if not landrasse else ""} {T(en, "Links steht die Sorte, rechts davon ihre Eltern (♀ Mutter, ♂ Vater), Großeltern und so weiter bis zu den Landrassen. Antippen öffnet die jeweilige Sorte.", "The strain is on the left, to the right its parents (♀ mother, ♂ father), grandparents and so on back to the landraces. Tap a name to open that strain.")}</p>
     </section>
 
     <section class="card">
@@ -203,7 +203,7 @@ def seite(i, en):
     </script>
     <p><a href="{T(en, "sorten.html", "strains.html")}">{T(en, "← Alle Sorten im Lexikon", "← All strains in the library")}</a></p>
   </main>
-''' + fuss(en, p)
+''' + fuss(en, p, f'  <script src="{p}sorten-daten.js?v=1"></script>\n  <script src="{p}stammbaum.js?v=1"></script>\n')
 
 def uebersicht(en):
     p = "../" if en else ""

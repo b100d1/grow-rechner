@@ -101,7 +101,7 @@
         <input id="lexSuche" type="search" autocomplete="off" placeholder="e.g. Gelato, Wedding Cake, OG Kush …" style="width:100%">
         <div id="lexTreffer" class="gen-suche-treffer"></div>
         <div id="lexVorschau" class="gen-vorschau" hidden>
-          <div class="stammbaum-rahmen"><div id="lexBaum" class="stammbaum"></div></div>
+          <div id="lexBaum" class="stammbaum"></div>
           <p id="lexInfo" class="ideal"></p>
           <p style="display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-bottom:0"><button type="button" class="teilen-knopf" id="lexUebernehmen">Add family tree</button> <a id="lexLink" href="#">View in strain library →</a></p>
         </div>
@@ -116,7 +116,7 @@
         <p id="genDetailNotiz" class="gen-notiz"></p>
         <p id="genLexZeile" hidden style="margin:.3rem 0 0"><a id="genLexLink" href="#">View in strain library →</a></p>
         <h4>Family tree</h4>
-        <div class="stammbaum-rahmen"><div id="stammbaum" class="stammbaum"></div></div>
+        <div id="stammbaum" class="stammbaum"></div>
         <h4>Offspring</h4><div id="genKinder" class="gen-chips"></div>
         <h4>Grows with this strain</h4><div id="genGrows" class="gen-chips"></div>
         <div id="genMutterBox" class="gen-mutter" hidden>
@@ -226,7 +226,8 @@
     <a href="./">← All calculators</a> · <a href="my-grow.html">My Grow</a><br><br>For adults only. Only grow where home cultivation is legal where you live. All information without guarantee.<br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a> · <a href="about.html">About</a>
   </footer>
   <script src="../sorten-daten.js?v=1"></script>
-  <script src="../tagebuch.js?v=4"></script>
+  <script src="../stammbaum.js?v=1"></script>
+  <script src="../tagebuch.js?v=5"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
   <script src="../menue.js?v=6"></script>
 </body>

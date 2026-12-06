@@ -180,7 +180,7 @@ def seite(s):
         <input id="lexSuche" type="search" autocomplete="off" placeholder="{s["lex_ph"]}" style="width:100%">
         <div id="lexTreffer" class="gen-suche-treffer"></div>
         <div id="lexVorschau" class="gen-vorschau" hidden>
-          <div class="stammbaum-rahmen"><div id="lexBaum" class="stammbaum"></div></div>
+          <div id="lexBaum" class="stammbaum"></div>
           <p id="lexInfo" class="ideal"></p>
           <p style="display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-bottom:0"><button type="button" class="teilen-knopf" id="lexUebernehmen">{s["lex_k"]}</button> <a id="lexLink" href="#">{s["lex_link"]}</a></p>
         </div>
@@ -195,7 +195,7 @@ def seite(s):
         <p id="genDetailNotiz" class="gen-notiz"></p>
         <p id="genLexZeile" hidden style="margin:.3rem 0 0"><a id="genLexLink" href="#">{s["lex_link"]}</a></p>
         <h4>{s["g_baum"]}</h4>
-        <div class="stammbaum-rahmen"><div id="stammbaum" class="stammbaum"></div></div>
+        <div id="stammbaum" class="stammbaum"></div>
         <h4>{s["g_kinder"]}</h4><div id="genKinder" class="gen-chips"></div>
         <h4>{s["g_grows"]}</h4><div id="genGrows" class="gen-chips"></div>
         <div id="genMutterBox" class="gen-mutter" hidden>
@@ -260,7 +260,8 @@ def seite(s):
     {s["footer"]}
   </footer>
   <script src="{p}sorten-daten.js?v=1"></script>
-  <script src="{p}tagebuch.js?v=4"></script>
+  <script src="{p}stammbaum.js?v=1"></script>
+  <script src="{p}tagebuch.js?v=5"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
   <script src="{p}menue.js?v=6"></script>
 </body>
