@@ -398,15 +398,32 @@
     $("genGenerationFeld").hidden = art !== "kreuzung";
   }
 
-  function baum(gid, tiefe, gesehen) {
-    const x = knoten(gid); if (!x) return "";
-    if (gesehen.has(gid) || tiefe > 6) return `<div class="sb-knoten"><b>${sicher(x.name)}</b> …</div>`;
-    const g2 = new Set(gesehen).add(gid);
-    const selbst = x.mutter && x.mutter === x.vater;   // z. B. F2 aus F1 × F1 oder S1
-    const eltern = selbst ? [x.mutter] : [x.mutter, x.vater].filter(Boolean);
-    const rolle = i => selbst ? "♀ × ♂" : x.mutter && x.vater ? (i ? "♂" : "♀") : "↑";
-    const zweige = eltern.length ? `<div class="sb-eltern">${eltern.map((e, i) => `<div class="sb-zweig"><span class="sb-rolle">${rolle(i)}</span>${baum(e, tiefe + 1, g2)}</div>`).join("")}</div>` : "";
-    return `<div class="sb-ast">${zweige}<button type="button" class="sb-knoten sb-${x.art}${x.id === gewaehlt ? " sb-aktiv" : ""}" data-gen="${x.id}"><small>${ARTEN[x.art]}${x.generation ? " · " + x.generation : ""}</small><b>${sicher(x.name)}</b>${x.herkunft ? `<em>${sicher(x.herkunft)}</em>` : ""}</button></div>`;
+  // Stammbaum als eingerückte Liste: Pflanze oben, darunter ihre Eltern, Großeltern … (bleibt bei jeder Tiefe lesbar)
+  function elternRollen(m, v) {
+    if (m && m === v) return [[m, "♀×♂"]];
+    if (m && v) return [[m, "♀"], [v, "♂"]];
+    return m ? [[m, t("aus", "from")]] : v ? [[v, t("aus", "from")]] : [];
+  }
+  function stammListe(wurzel, info) {
+    const schon = new Set();
+    const li = (nid, rolle, tiefe, pfad) => {
+      const x = info(nid); if (!x) return "";
+      const doppelt = schon.has(nid) || pfad.has(nid);
+      schon.add(nid);
+      const el = doppelt || tiefe > 12 ? [] : x.eltern;
+      const p2 = new Set(pfad).add(nid);
+      const unter = el.length ? `<ul>${el.map(([e, r]) => li(e, r, tiefe + 1, p2)).join("")}</ul>` : "";
+      return `<li>${x.knoten(doppelt, tiefe, rolle ? `<i>${rolle}</i>` : "")}${unter}</li>`;
+    };
+    return `<ul class="sb-liste">${li(wurzel, "", 0, new Set())}</ul>`;
+  }
+  const SIEHE_OBEN = t("siehe oben", "see above");
+  function baum(gid) {
+    return stammListe(gid, nid => {
+      const x = knoten(nid); if (!x) return null;
+      return { eltern: elternRollen(x.mutter, x.vater), knoten: (doppelt, tiefe, r) =>
+        `<button type="button" class="sb-knoten sb-${x.art}${tiefe === 0 ? " sb-aktiv" : ""}" data-gen="${x.id}"><b>${r}${sicher(x.name)}</b><small>${ARTEN[x.art]}${x.generation ? " · " + x.generation : ""}${doppelt ? " · " + SIEHE_OBEN : x.herkunft && tiefe < 3 ? " · " + sicher(x.herkunft) : ""}</small></button>` };
+    });
   }
 
   function detailZeichnen() {
@@ -416,8 +433,9 @@
     $("genDetailName").textContent = x.name;
     $("genDetailInfo").textContent = [ARTEN[x.art], x.generation, x.herkunft, x.datum ? kurz(x.datum) : ""].filter(Boolean).join(" · ");
     $("genDetailNotiz").textContent = x.notiz || "";
-    $("stammbaum").innerHTML = baum(x.id, 0, new Set());
-    const r = $("stammbaum").parentElement; r.scrollLeft = (r.scrollWidth - r.clientWidth) / 2;
+    $("genLexZeile").hidden = !(x.lex && window.SORTEN && window.SORTEN[x.lex]);
+    if (x.lex) $("genLexLink").href = (EN ? "strain-" : "sorte-") + x.lex + ".html";
+    $("stammbaum").innerHTML = baum(x.id);
     const k = kinder(x.id);
     $("genKinder").innerHTML = k.length ? k.map(c => `<button type="button" class="tb-chip" data-gen="${c.id}">${sicher(c.name)}</button>`).join("") : `<span class="ideal">${t("noch keine", "none yet")}</span>`;
     const gr = growsMit(x.name);
@@ -487,10 +505,69 @@
     D.grows.push(n); aktiv = n.id; speichern(); merkeAktiv(); alles(); window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
+
+  // ---------- Sorten-Lexikon (sorten-daten.js) ----------
+  const LEX = window.SORTEN || {};
+  const LEX_ART = { L: t("Landrasse", "Landrace"), S: t("Sorte", "Strain"), P: t("Pheno / Schnitt", "Pheno / cut"), Z: t("Zwischenkreuzung", "Intermediate cross") };
+  const LEX_STAND = { g: t("Abstammung weithin gesichert", "Lineage widely accepted"), z: t("Abstammung laut Züchter", "Lineage according to the breeder"), u: t("Abstammung umstritten / unklar", "Lineage disputed / unclear") };
+  const lexSeite = lid => (EN ? "strain-" : "sorte-") + lid + ".html";
+  let lexWahl = null;
+  function lexBaum(lid) {
+    return stammListe(lid, nid => {
+      const x = LEX[nid]; if (!x) return null;
+      const cls = { L: "sorte", S: "kreuzung", P: "pheno", Z: "sorte" }[x[1]];
+      return { eltern: elternRollen(x[2], x[3]), knoten: (doppelt, tiefe, r) =>
+        `<span class="sb-knoten sb-${cls}${tiefe === 0 ? " sb-aktiv" : ""}"><b>${r}${sicher(x[0])}</b><small>${LEX_ART[x[1]]}${doppelt ? " · " + SIEHE_OBEN : x[5] && x[1] !== "Z" && tiefe < 3 ? " · " + sicher(x[5]) : ""}</small></span>` };
+    });
+  }
+  function lexZeigen(lid) {
+    lexWahl = lid; const x = LEX[lid];
+    $("lexVorschau").hidden = !x; if (!x) return;
+    $("lexBaum").innerHTML = lexBaum(lid);
+    $("lexInfo").textContent = [LEX_STAND[x[4]], x[5], x[6] ? t(`Blüte ca. ${x[6]} Wochen`, `flowering approx. ${x[6]} weeks`) : ""].filter(Boolean).join(" · ");
+    $("lexLink").href = lexSeite(lid);
+    const da = D.genetiken.some(g => g.lex === lid);
+    $("lexUebernehmen").textContent = da ? t("✓ Schon in deiner Bibliothek – öffnen", "✓ Already in your library – open") : t("Stammbaum übernehmen", "Add family tree");
+  }
+  function lexTreffer() {
+    const q = $("lexSuche").value.trim().toLowerCase();
+    const ids = q.length < 2 ? [] : Object.keys(LEX).filter(i => LEX[i][1] !== "Z" && (LEX[i][0].toLowerCase().includes(q) || i.includes(q)))
+      .sort((a, b) => LEX[a][0].toLowerCase().indexOf(q) - LEX[b][0].toLowerCase().indexOf(q) || LEX[a][0].localeCompare(LEX[b][0])).slice(0, 10);
+    $("lexTreffer").innerHTML = ids.map(i => `<button type="button" class="tb-chip${i === lexWahl ? " aktiv" : ""}" data-lex="${i}">${sicher(LEX[i][0])}</button>`).join("")
+      + (q.length >= 2 && !ids.length ? `<span class="ideal">${t("Nicht im Lexikon. Leg die Sorte unten selbst an.", "Not in the library. Add it yourself below.")}</span>` : "");
+    if (ids.length === 1) lexZeigen(ids[0]); else if (!ids.includes(lexWahl)) { lexWahl = null; $("lexVorschau").hidden = true; }
+  }
+  function lexImport(lid) {
+    const [n, k, m, v, st, z, b] = LEX[lid];
+    const da = D.genetiken.find(g => g.lex === lid) || D.genetiken.find(g => g.name.trim().toLowerCase() === n.toLowerCase());
+    if (da) { if (!da.lex) da.lex = lid; return da.id; }
+    const mi = m ? lexImport(m) : null, vi = v && k !== "P" ? lexImport(v) : null;
+    const x = { id: id(), name: n, art: k === "P" ? "pheno" : "sorte", mutter: mi, vater: vi, generation: "",
+      herkunft: (k === "L" ? t("Landrasse", "Landrace") + (z ? " · " : "") : "") + (z || ""), datum: "",
+      notiz: [LEX_STAND[st], b ? t(`Blüte ca. ${b} Wochen`, `Flowering approx. ${b} weeks`) : "", t("Aus dem Sorten-Lexikon übernommen.", "Added from the strain library.")].filter(Boolean).join(". "), stecklinge: [], lex: lid };
+    D.genetiken.push(x); return x.id;
+  }
+  $("lexSuche").addEventListener("input", lexTreffer);
+  $("lexTreffer").addEventListener("click", e => { const b = e.target.closest("[data-lex]"); if (b) { lexZeigen(b.dataset.lex); lexTreffer(); } });
+  $("lexUebernehmen").addEventListener("click", () => {
+    if (!lexWahl) return;
+    const vorher = D.genetiken.length;
+    gewaehlt = lexImport(lexWahl); speichern(); bearbeiten = null;
+    const neu = D.genetiken.length - vorher;
+    $("lexSuche").value = ""; $("lexTreffer").innerHTML = ""; $("lexVorschau").hidden = true; lexWahl = null;
+    alles();
+    $("genInfo").textContent = neu ? t(`✓ ${neu} Einträge übernommen`, `✓ ${neu} entries added`) : "";
+    $("genDetail").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
   // ---------- Start ----------
   laden();
   try { aktiv = localStorage.getItem(AKTIV); } catch (e) {}
   if (!D.grows.some(g => g.id === aktiv)) aktiv = D.grows.length ? D.grows[D.grows.length - 1].id : null;
   $("ersterGrow").addEventListener("click", () => { const n = neuerGrow(t("Mein erster Grow", "My first grow")); D.grows.push(n); aktiv = n.id; speichern(); merkeAktiv(); alles(); $("gName").focus(); $("gName").select(); });
   alles();
+  if (/^#sorte=/.test(location.hash)) {
+    const lid = decodeURIComponent(location.hash.slice(7));
+    if (LEX[lid]) { $("lexSuche").value = LEX[lid][0]; lexZeigen(lid); setTimeout(() => $("genetikKarte").scrollIntoView({ block: "start" }), 50); }
+  }
 })();

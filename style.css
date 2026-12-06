@@ -771,3 +771,29 @@ h1, h2 { overflow-wrap: break-word; hyphens: auto; }
 .sb-mutter { border-color: #2f5e3b; }
 .sb-kreuzung { border-color: #9b5fb0; }
 .sb-aktiv { box-shadow: 0 0 0 3px rgba(47, 94, 59, .3); font-weight: 600; }
+
+/* ---------- Sorten-Lexikon ---------- */
+a.sb-knoten { text-decoration: none; }
+a.sb-knoten:hover { border-style: dashed; }
+span.sb-knoten { cursor: default; }
+.sorte-fakten { width: 100%; border-collapse: collapse; }
+.sorte-fakten th, .sorte-fakten td { color: var(--text); background: none; font-weight: 400; border: 0; text-align: left; padding: .45rem .3rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+.sorte-fakten th { width: 40%; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--border); }
+.sorte-fakten td { border-bottom: 1px solid var(--border); }
+.sorten-liste { list-style: none; padding: 0; margin: 0; columns: 2 16rem; column-gap: 1.5rem; }
+.sorten-liste li { break-inside: avoid; padding: .3rem 0; }
+.sorten-liste small { display: block; color: var(--muted); font-size: .8rem; }
+.gen-chips a.tb-chip { display: inline-block; text-decoration: none; margin: 0 .35rem .35rem 0; }
+.gen-suche-treffer { display: flex; flex-wrap: wrap; gap: .35rem; margin: .5rem 0; }
+.gen-vorschau { margin: .6rem 0 1rem; padding: .8rem; border: 1px dashed var(--border); border-radius: 12px; }
+/* Stammbaum als eingerückte Liste */
+.stammbaum { display: block; }
+.sb-liste, .sb-liste ul { list-style: none; margin: 0; padding: 0; }
+.sb-liste ul { margin-left: .55rem; padding-left: .65rem; border-left: 2px solid var(--border); }
+.sb-liste li { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: .45rem 0 0; }
+.sb-liste ul > li::before { content: ""; position: absolute; left: -.65rem; top: 1.1rem; width: .5rem; border-top: 2px solid var(--border); }
+.sb-liste li > ul { flex-basis: 100%; }
+.sb-liste .sb-rolle { order: 0; margin: 0; min-width: 1.6rem; font-size: .8rem; font-weight: 700; color: var(--muted); }
+.sb-liste .sb-knoten { display: inline-flex; flex-direction: column; align-items: flex-start; text-align: left; min-width: 0; max-width: 100%; padding: .35rem .65rem; border-width: 2px; }
+.sb-liste .sb-knoten small { font-size: .72rem; }
+.sb-liste .sb-knoten i { font-style: normal; color: var(--muted); font-weight: 700; margin-right: .25rem; }

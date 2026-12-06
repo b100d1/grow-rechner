@@ -58,6 +58,10 @@ S = {
 }
 
 TX = {'de': {'k_gen': 'Genetik-Bibliothek & Stammbaum', 'gen_p': 'Leg deine Sorten, ausgewählten Phenos, Mutterpflanzen und eigenen Kreuzungen an. So siehst du später über mehrere Generationen, woher ein Strain kommt und welche Grows daraus entstanden sind.', 'g_name': 'Name', 'g_ph': 'z. B. Gelato #2 Mutter', 'g_art': 'Art', 'g_vater': 'Vater (♂)', 'g_gen': 'Generation', 'g_herkunft': 'Herkunft', 'g_herkunft_ph': 'z. B. Samenbank, Freund, eigener Pollen', 'g_datum': 'Datum (Keimung / Bestäubung)', 'g_notiz': 'Notiz', 'g_notiz_ph': 'z. B. kompakt, terpenreich, früh fertig, Keeper', 'g_speichern': 'Genetik speichern', 'g_abbrechen': 'Abbrechen', 'g_baum': 'Stammbaum', 'g_kinder': 'Nachkommen', 'g_grows': 'Grows mit dieser Genetik', 'g_bearb': 'Bearbeiten', 'g_nach': '+ Nachkomme / Kreuzung', 'g_loesch': 'Löschen', 'g_mutterbox': 'Stecklinge dieser Mutterpflanze', 'st_anzahl': 'Anzahl', 'st_notiz': 'Notiz', 'st_speichern': '+ Stecklinge eintragen', 'st_grow': '🌱 Grow aus Steckling starten', 'g_hinweis': 'Hinweis: Mutterpflanzen zählen zu den erlaubten Pflanzen. Im privaten Eigenanbau sind das nach KCanG höchstens drei pro volljähriger Person.'}, 'en': {'k_gen': 'Strain library & family tree', 'gen_p': 'Add your strains, selected phenos, mother plants and your own crosses. Later you can see across several generations where a strain comes from and which grows came out of it.', 'g_name': 'Name', 'g_ph': 'e.g. Gelato #2 mother', 'g_art': 'Type', 'g_vater': 'Father (♂)', 'g_gen': 'Generation', 'g_herkunft': 'Source', 'g_herkunft_ph': 'e.g. seed bank, friend, own pollen', 'g_datum': 'Date (germination / pollination)', 'g_notiz': 'Note', 'g_notiz_ph': 'e.g. compact, terpy, finishes early, keeper', 'g_speichern': 'Save strain', 'g_abbrechen': 'Cancel', 'g_baum': 'Family tree', 'g_kinder': 'Offspring', 'g_grows': 'Grows with this strain', 'g_bearb': 'Edit', 'g_nach': '+ Offspring / cross', 'g_loesch': 'Delete', 'g_mutterbox': 'Cuttings from this mother', 'st_anzahl': 'Number', 'st_notiz': 'Note', 'st_speichern': '+ Log cuttings', 'st_grow': '🌱 Start grow from clone', 'g_hinweis': 'Note: mother plants count towards your plant limit. Check the rules where you live.'}}
+TX["de"].update(lex_l="Bekannte Sorte aus dem Lexikon übernehmen", lex_ph="z. B. Gelato, Wedding Cake, OG Kush …", lex_k="Stammbaum übernehmen", lex_link="Im Sorten-Lexikon ansehen →",
+  lex_hinweis='Über 100 Sorten und Landrassen mit Abstammung, siehe <a href="sorten.html">Sorten-Lexikon</a>. Vorfahren, die du schon angelegt hast, werden wiederverwendet.', lex_meine="Deine Genetiken")
+TX["en"].update(lex_l="Add a known strain from the library", lex_ph="e.g. Gelato, Wedding Cake, OG Kush …", lex_k="Add family tree", lex_link="View in strain library →",
+  lex_hinweis='Over 100 strains and landraces with lineage, see the <a href="strains.html">strain library</a>. Ancestors you already have are reused.', lex_meine="Your strains")
 for _l in S: S[_l].update(TX[_l])
 S["de"]["faq"].append(("Wie funktioniert der Stammbaum?", "In der Genetik-Bibliothek legst du Sorten, ausgewählte Phenos, Mutterpflanzen und eigene Kreuzungen an und gibst jeweils an, wovon sie abstammen. Bei einer Kreuzung wählst du Mutter und Vater sowie die Generation (F1, F2, S1, BX …). Der Stammbaum zeigt dann alle Vorfahren über mehrere Generationen, dazu die Nachkommen und alle Grows mit dieser Genetik."))
 S["en"]["faq"].append(("How does the family tree work?", "In the strain library you add strains, selected phenos, mother plants and your own crosses, each with what it comes from. For a cross you pick mother, father and generation (F1, F2, S1, BX …). The family tree then shows all ancestors across several generations, plus offspring and every grow with that strain."))
@@ -90,7 +94,7 @@ def seite(s):
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="https://grow-rechner.com/vorschau/{"en-index" if en else "index"}.jpg?v=3">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="{p}style.css?v=15">
+  <link rel="stylesheet" href="{p}style.css?v=16">
   <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
   <link rel="icon" href="{p}favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
@@ -171,12 +175,25 @@ def seite(s):
     <section class="card" id="genetikKarte">
       <h2>{s["k_gen"]}</h2>
       <p class="ideal" style="margin-top:0">{s["gen_p"]}</p>
+      <div class="gen-lex">
+        <label for="lexSuche">{s["lex_l"]}</label>
+        <input id="lexSuche" type="search" autocomplete="off" placeholder="{s["lex_ph"]}" style="width:100%">
+        <div id="lexTreffer" class="gen-suche-treffer"></div>
+        <div id="lexVorschau" class="gen-vorschau" hidden>
+          <div class="stammbaum-rahmen"><div id="lexBaum" class="stammbaum"></div></div>
+          <p id="lexInfo" class="ideal"></p>
+          <p style="display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-bottom:0"><button type="button" class="teilen-knopf" id="lexUebernehmen">{s["lex_k"]}</button> <a id="lexLink" href="#">{s["lex_link"]}</a></p>
+        </div>
+        <p class="ideal" style="font-size:.85rem;margin-top:.3rem">{s["lex_hinweis"]}</p>
+      </div>
+      <h3 style="margin-bottom:.4rem">{s["lex_meine"]}</h3>
       <div id="genListe" class="gen-liste"></div>
 
       <div id="genDetail" class="gen-detail" hidden>
         <h3 id="genDetailName"></h3>
         <p class="ideal" id="genDetailInfo" style="margin-top:0"></p>
         <p id="genDetailNotiz" class="gen-notiz"></p>
+        <p id="genLexZeile" hidden style="margin:.3rem 0 0"><a id="genLexLink" href="#">{s["lex_link"]}</a></p>
         <h4>{s["g_baum"]}</h4>
         <div class="stammbaum-rahmen"><div id="stammbaum" class="stammbaum"></div></div>
         <h4>{s["g_kinder"]}</h4><div id="genKinder" class="gen-chips"></div>
@@ -242,9 +259,10 @@ def seite(s):
   <footer>
     {s["footer"]}
   </footer>
-  <script src="{p}tagebuch.js?v=3"></script>
+  <script src="{p}sorten-daten.js?v=1"></script>
+  <script src="{p}tagebuch.js?v=4"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="{p}menue.js?v=5"></script>
+  <script src="{p}menue.js?v=6"></script>
 </body>
 </html>
 '''

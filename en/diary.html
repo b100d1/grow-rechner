@@ -15,7 +15,7 @@
   <meta property="og:url" content="https://grow-rechner.com/en/diary.html">
   <meta property="og:image" content="https://grow-rechner.com/vorschau/en-index.jpg?v=3">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="../style.css?v=15">
+  <link rel="stylesheet" href="../style.css?v=16">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -96,12 +96,25 @@
     <section class="card" id="genetikKarte">
       <h2>Strain library & family tree</h2>
       <p class="ideal" style="margin-top:0">Add your strains, selected phenos, mother plants and your own crosses. Later you can see across several generations where a strain comes from and which grows came out of it.</p>
+      <div class="gen-lex">
+        <label for="lexSuche">Add a known strain from the library</label>
+        <input id="lexSuche" type="search" autocomplete="off" placeholder="e.g. Gelato, Wedding Cake, OG Kush …" style="width:100%">
+        <div id="lexTreffer" class="gen-suche-treffer"></div>
+        <div id="lexVorschau" class="gen-vorschau" hidden>
+          <div class="stammbaum-rahmen"><div id="lexBaum" class="stammbaum"></div></div>
+          <p id="lexInfo" class="ideal"></p>
+          <p style="display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-bottom:0"><button type="button" class="teilen-knopf" id="lexUebernehmen">Add family tree</button> <a id="lexLink" href="#">View in strain library →</a></p>
+        </div>
+        <p class="ideal" style="font-size:.85rem;margin-top:.3rem">Over 100 strains and landraces with lineage, see the <a href="strains.html">strain library</a>. Ancestors you already have are reused.</p>
+      </div>
+      <h3 style="margin-bottom:.4rem">Your strains</h3>
       <div id="genListe" class="gen-liste"></div>
 
       <div id="genDetail" class="gen-detail" hidden>
         <h3 id="genDetailName"></h3>
         <p class="ideal" id="genDetailInfo" style="margin-top:0"></p>
         <p id="genDetailNotiz" class="gen-notiz"></p>
+        <p id="genLexZeile" hidden style="margin:.3rem 0 0"><a id="genLexLink" href="#">View in strain library →</a></p>
         <h4>Family tree</h4>
         <div class="stammbaum-rahmen"><div id="stammbaum" class="stammbaum"></div></div>
         <h4>Offspring</h4><div id="genKinder" class="gen-chips"></div>
@@ -212,8 +225,9 @@
   <footer>
     <a href="./">← All calculators</a> · <a href="my-grow.html">My Grow</a><br><br>For adults only. Only grow where home cultivation is legal where you live. All information without guarantee.<br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a> · <a href="about.html">About</a>
   </footer>
-  <script src="../tagebuch.js?v=3"></script>
+  <script src="../sorten-daten.js?v=1"></script>
+  <script src="../tagebuch.js?v=4"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
-  <script src="../menue.js?v=5"></script>
+  <script src="../menue.js?v=6"></script>
 </body>
 </html>
