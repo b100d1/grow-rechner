@@ -268,3 +268,127 @@ Was hat dein erstes Setup gekostet? 👇
 
 #growtips #homegrow #growbox #growzelt #indoorgarden #anfänger #setup #growrechner
 ```
+
+
+## Tägliche Beiträge ab 07.12. (Wissens-Karussells, werkzeuge/insta-wissen.js)
+
+### 16-gelbe-blaetter (Mo 07.12.)
+```
+Gelbe Blätter? Das sind die 4 häufigsten Gründe 🍂
+
+Stickstoffmangel, falscher pH-Wert, zu viel Wasser oder zu viel Licht. Woran du sie unterscheidest, siehst du im Karussell.
+
+Unsicher? Die Mangel-Diagnose auf grow-rechner.com hilft: Symptome antippen oder Foto hochladen. Link in der Bio.
+
+Welche Ursache hattest du schon? 👇
+
+Speichern 📌 für den Notfall.
+
+#pflanzenpflege #growtips #homegrow #growbox #indoorgarden #anfänger #growrechner
+```
+
+### 17-luftfeuchte-bluete (Mi 09.12.)
+```
+Schimmel in der Blüte vermeiden 🌫️
+
+Dichte Blüten und feuchte Luft sind die perfekte Mischung für Grauschimmel. Mit diesen Zielwerten und 3 einfachen Tipps bleibt deine Ernte sauber. Besonders wichtig: nachts!
+
+Wie hoch ist deine Luftfeuchte nachts? 👇
+
+Dein Klima prüfen: VPD- und Klima-Rechner, Link in der Bio.
+
+#luftfeuchtigkeit #growtips #homegrow #growbox #growzelt #indoorgarden #growrechner
+```
+
+### 18-vpd-tabelle (So 13.12.)
+```
+Die VPD-Tabelle für dein Zelt 📌
+
+Temperatur und Luftfeuchte ablesen, Feld suchen, Farbe prüfen. So siehst du in 5 Sekunden, ob dein Klima zur Phase passt.
+
+Speichern und beim nächsten Blick aufs Hygrometer rausholen.
+
+Genauer für dein Blatt und jede Phase: VPD-Rechner, Link in der Bio.
+
+Welcher Wert steht gerade bei dir? 👇
+
+#vpd #growtips #homegrow #growbox #growzelt #indoorgarden #growrechner
+```
+
+### 19-strom (Mo 14.12.)
+```
+So viel Strom frisst ein Zelt im Monat ⚡
+
+Beispiel mit 200-W-LED und Abluft: rund 45 € im Wachstum, rund 33 € in der Blüte. Und 4 Tipps, wie du sparst.
+
+Für dein eigenes Setup: Stromkosten-Rechner, Link in der Bio.
+
+Wie viel zahlst du pro kWh? 👇
+
+#stromkosten #growtips #homegrow #growbox #growzelt #indoorgarden #growrechner
+```
+
+### 21-ppfd (Mi 16.12.)
+```
+Wie viel Licht braucht deine Pflanze wirklich? 💡
+
+Nicht die Watt zählen, sondern was ankommt: PPFD für jede Phase und was DLI bedeutet, einfach erklärt.
+
+Für deine Lampe und dein Zelt: Licht-Rechner, Link in der Bio.
+
+Mit wie viel Prozent läuft deine Lampe? 👇
+
+#ledgrowlight #growtips #homegrow #growbox #growzelt #indoorgarden #growrechner
+```
+
+### 22-zu-viel-giessen (Fr 18.12.)
+```
+5 Zeichen, dass du zu viel gießt 💧
+
+Prall hängende Blätter, nasse Erde nach Tagen, Trauermücken … Zu viel Wasser ist Fehler Nummer 1 bei Anfängern. Die Lösung ist einfacher als gedacht.
+
+Wie viel pro Topf: Gieß-Rechner, Link in der Bio.
+
+Wie oft gießt du gerade? 👇
+
+#gießen #growtips #homegrow #growbox #anfänger #indoorgarden #growrechner
+```
+
+### 24-stecklinge (Sa 19.12.)
+```
+5 Schritte zum eigenen Steckling ✂️
+
+Deine beste Pflanze einfach weiterführen: richtig schneiden, Bewurzelung, Luftfeuchte und Geduld.
+
+Neu im Grow-Tagebuch: Mutterpflanzen anlegen, jeden Schnitt eintragen und deine Kreuzungen als Stammbaum sehen. Link in der Bio.
+
+Hast du schon mal Stecklinge geschnitten? 👇
+
+#stecklinge #mutterpflanze #growtips #homegrow #growbox #pflanzenzucht #growrechner
+```
+
+### 23-wochencheck (So 20.12.)
+```
+Der Sonntags-Check fürs Zelt 📌
+
+6 Dinge, 5 Minuten, einmal pro Woche. Damit fallen dir Probleme auf, bevor sie groß werden.
+
+Werte und Fotos eintragen und den Verlauf sehen: Grow-Tagebuch, Link in der Bio.
+
+Was prüfst du jede Woche? 👇
+
+#growtips #homegrow #growbox #growzelt #checkliste #indoorgarden #growrechner
+```
+
+### 20-duenger-mischen (Mo 21.12.)
+```
+Dünger mischen: die richtige Reihenfolge 🧪
+
+CalMag, A, B, Zusätze, EC und pH ganz zum Schluss. Warum die Reihenfolge wichtig ist, steht im Karussell.
+
+Wie viel ml für deine Kanne: Dünger-Rechner mit 24 Schemata, Link in der Bio.
+
+In welcher Reihenfolge mischst du? 👇
+
+#dünger #growtips #homegrow #growbox #hydroponik #indoorgarden #growrechner
+```
