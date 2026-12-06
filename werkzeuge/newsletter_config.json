@@ -1,0 +1,30 @@
+{
+ "liste": 3,
+ "absender": "info@grow-rechner.com",
+ "duenger": {
+  "1": "dutchpro-erde",
+  "2": "dutchpro-hydro",
+  "3": "biobizz-lightmix",
+  "4": "biobizz-cocomix",
+  "5": "biobizz-allmix",
+  "6": "canna-terra",
+  "7": "biocanna",
+  "8": "canna-coco",
+  "9": "canna-hydro",
+  "10": "canna-aqua",
+  "11": "athena-pro-konzentrat",
+  "12": "athena-pro-pulver",
+  "13": "tripart-hydro",
+  "14": "tripart-erde",
+  "15": "hesi-erde",
+  "16": "hesi-coco",
+  "17": "hesi-hydro",
+  "18": "advanced-ph-perfect",
+  "19": "plagron-terra-lightmix",
+  "20": "plagron-terra-growmix",
+  "21": "plagron-natural-promix",
+  "22": "plagron-natural-allmix",
+  "23": "plagron-coco",
+  "24": "plagron-hydro"
+ }
+}
