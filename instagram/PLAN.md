@@ -24,7 +24,11 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-12 | Beitrag | ANZEIGE: Trocknen – Netz oder Beutel? (DryFerm, Code GROWRECHNER) | instagram/11-trocknen-netz-oder-beutel | geplant |
 | 2026-12-13 | Reel | VPD in 15 Sekunden (noch erstellen) | druck/reel-vpd.mp4 | zu erstellen |
 | 2026-12-14 | Story | Was brauchst du alles? Link-Sticker → grow-rechner.com/setup-planer.html (Partnerlinks grow-shop24 dort) | instagram/story-setup-planer.jpg | geplant |
-| 2026-12-15 | Beitrag | Was kostet eine Growbox? | instagram/09-was-kostet-growbox | geplant |
+| 2026-12-08 | Beitrag | Genetik-Serie 1: Woher kommt eigentlich Gelato? | instagram/13-genetik-gelato | geplant |
+| 2026-12-15 | Beitrag | Genetik-Serie 2: Woher kommt eigentlich Wedding Cake? | instagram/14-genetik-wedding-cake | geplant |
+| 2026-12-17 | Beitrag | Was kostet eine Growbox? (vom 15.12. verschoben) | instagram/09-was-kostet-growbox | geplant |
+| 2026-12-22 | Beitrag | Genetik-Serie 3: Woher kommt eigentlich OG Kush? | instagram/15-genetik-og-kush | geplant |
 
+Genetik-Serie: jeden Dienstag eine Sorte. Folien neu: node werkzeuge/insta-stammbaum.js <sorte-id> (Liste SERIE im Skript ergänzen). Farbe lila #5b3f73.
 Texte zu den Beiträgen: instagram/TEXTE.md. Neue Themen-Ideen: Trocknen & Fermentieren (DryFerm, Anzeige),
 All-in-One-Erde (CSC-Gronau-Tipp), Licht-Rechner/DLI, Erntezeitpunkt/Trichome (später, mit Foto).

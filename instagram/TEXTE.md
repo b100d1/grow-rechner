@@ -202,3 +202,52 @@ Alles kostenlos, ohne Anmeldung. Link in der Bio.
 Was soll als Nächstes kommen? Schreib's in die Kommentare 👇
 
 #growtips #homegrow #growbox #indoorgarden #growzelt #anbauverein #hydroponik #growrechner
+
+
+## Genetik-Serie „Woher kommt eigentlich …?“ (jeden Dienstag)
+Folien: `node werkzeuge/insta-stammbaum.js <sorte-id>`. Nur Abstammung und Grow-Eckdaten, kein Wort zu Wirkung, THC, Samenkauf oder Konsum. Keine Shop-Links.
+
+### 13 · Woher kommt eigentlich Gelato? (`13-genetik-gelato`, Di 08.12.)
+```
+Woher kommt eigentlich Gelato? 🌳
+
+Gelato ist Sunset Sherbet × Thin Mint GSC. Geht man weiter zurück, landet man bei OG Kush, Chemdog und zwei Landrassen: Hindu Kush aus dem Hindukusch und Durban Poison aus Südafrika. 5 Generationen in einem Stammbaum.
+
+Und es geht weiter: Runtz, Biscotti und Ice Cream Cake haben Gelato selbst im Stammbaum.
+
+Den ganzen Stammbaum findest du im neuen Sorten-Lexikon auf grow-rechner.com, mit über 100 Sorten. Übernimm ihn in dein Grow-Tagebuch und häng deine eigenen Phenos, Mutterpflanzen und Kreuzungen dran. Link in der Bio.
+
+Welche Sorte soll nächste Woche kommen? 👇
+
+#genetik #pflanzenzucht #stammbaum #growtips #homegrow #growbox #indoorgarden #anbauverein #growrechner
+```
+
+### 14 · Woher kommt eigentlich Wedding Cake? (`14-genetik-wedding-cake`, Di 15.12.)
+```
+Woher kommt eigentlich Wedding Cake? 🌳
+
+Triangle Kush × Animal Mints, gezüchtet von Seed Junky Genetics. Klingt simpel, aber im Stammbaum stecken 7 Generationen: OG Kush taucht gleich mehrfach auf, dazu Girl Scout Cookies, Fire OG und am Ende Hindu Kush und Durban Poison.
+
+Spannend: Teils wird auch Cherry Pie × GSC als Abstammung genannt. Wir zeigen die Version laut Züchter und kennzeichnen das auch so.
+
+Ganzer Stammbaum im Sorten-Lexikon auf grow-rechner.com, mit einem Klick in dein Grow-Tagebuch. Link in der Bio.
+
+Welche Sorte als Nächstes? 👇
+
+#genetik #pflanzenzucht #stammbaum #growtips #homegrow #growbox #indoorgarden #anbauverein #growrechner
+```
+
+### 15 · Woher kommt eigentlich OG Kush? (`15-genetik-og-kush`, Di 22.12.)
+```
+Woher kommt eigentlich OG Kush? 🌳
+
+Ehrliche Antwort: So genau weiß das niemand. Am häufigsten wird Chemdog × Hindu Kush genannt, manchmal mit Lemon Thai. Und Chemdog selbst soll aus Samen von einem Konzert in den 90ern stammen.
+
+Sicher ist nur, was daraus wurde: 38 Sorten in unserem Lexikon haben OG Kush im Stammbaum, von Headband über Fire OG bis Girl Scout Cookies.
+
+Welche Herkunfts-Geschichte kennst du? Schreib sie in die Kommentare 👇
+
+Ganzer Stammbaum im Sorten-Lexikon auf grow-rechner.com, Link in der Bio.
+
+#genetik #pflanzenzucht #stammbaum #growtips #homegrow #growbox #indoorgarden #anbauverein #growrechner
+```
