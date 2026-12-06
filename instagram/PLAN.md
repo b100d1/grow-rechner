@@ -32,3 +32,9 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 Genetik-Serie: jeden Dienstag eine Sorte. Folien neu: node werkzeuge/insta-stammbaum.js <sorte-id> (Liste SERIE im Skript ergänzen). Farbe lila #5b3f73.
 Texte zu den Beiträgen: instagram/TEXTE.md. Neue Themen-Ideen: Trocknen & Fermentieren (DryFerm, Anzeige),
 All-in-One-Erde (CSC-Gronau-Tipp), Licht-Rechner/DLI, Erntezeitpunkt/Trichome (später, mit Foto).
+
+## Auswertung 06.12. (erste Woche)
+675 Aufrufe / 130 Betrachter in 30 Tagen, 68 % Follower, 32 % Nicht-Follower. Kommentare: 0.
+Top: Story „Danke an den CSC Gronau“ (99, mit Markierung), Vorstellung (63), KI-Mängel (61), VPD (54), Reel 3 Zahlen (49).
+Schwach: Werbe-/Ankündigungsposts (4 neue Werkzeuge 17, DryFerm-Stories 9–13), normale Stories ohne Sticker (7–14).
+Folgerung: mehr Markierungen/Collabs mit Clubs, Wissens-Karussells vor Ankündigungen, jede Story mit Umfrage/Frage-Sticker, Beiträge mit einer konkreten Frage am Ende.
