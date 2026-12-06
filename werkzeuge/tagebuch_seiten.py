@@ -57,12 +57,20 @@ S = {
    footer='<a href="./">← All calculators</a> · <a href="my-grow.html">My Grow</a><br><br>For adults only. Only grow where home cultivation is legal where you live. All information without guarantee.<br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a> · <a href="about.html">About</a>'),
 }
 
+TX = {'de': {'k_gen': 'Genetik-Bibliothek & Stammbaum', 'gen_p': 'Leg deine Sorten, ausgewählten Phenos, Mutterpflanzen und eigenen Kreuzungen an. So siehst du später über mehrere Generationen, woher ein Strain kommt und welche Grows daraus entstanden sind.', 'g_name': 'Name', 'g_ph': 'z. B. Gelato #2 Mutter', 'g_art': 'Art', 'g_vater': 'Vater (♂)', 'g_gen': 'Generation', 'g_herkunft': 'Herkunft', 'g_herkunft_ph': 'z. B. Samenbank, Freund, eigener Pollen', 'g_datum': 'Datum (Keimung / Bestäubung)', 'g_notiz': 'Notiz', 'g_notiz_ph': 'z. B. kompakt, terpenreich, früh fertig, Keeper', 'g_speichern': 'Genetik speichern', 'g_abbrechen': 'Abbrechen', 'g_baum': 'Stammbaum', 'g_kinder': 'Nachkommen', 'g_grows': 'Grows mit dieser Genetik', 'g_bearb': 'Bearbeiten', 'g_nach': '+ Nachkomme / Kreuzung', 'g_loesch': 'Löschen', 'g_mutterbox': 'Stecklinge dieser Mutterpflanze', 'st_anzahl': 'Anzahl', 'st_notiz': 'Notiz', 'st_speichern': '+ Stecklinge eintragen', 'st_grow': '🌱 Grow aus Steckling starten', 'g_hinweis': 'Hinweis: Mutterpflanzen zählen zu den erlaubten Pflanzen. Im privaten Eigenanbau sind das nach KCanG höchstens drei pro volljähriger Person.'}, 'en': {'k_gen': 'Strain library & family tree', 'gen_p': 'Add your strains, selected phenos, mother plants and your own crosses. Later you can see across several generations where a strain comes from and which grows came out of it.', 'g_name': 'Name', 'g_ph': 'e.g. Gelato #2 mother', 'g_art': 'Type', 'g_vater': 'Father (♂)', 'g_gen': 'Generation', 'g_herkunft': 'Source', 'g_herkunft_ph': 'e.g. seed bank, friend, own pollen', 'g_datum': 'Date (germination / pollination)', 'g_notiz': 'Note', 'g_notiz_ph': 'e.g. compact, terpy, finishes early, keeper', 'g_speichern': 'Save strain', 'g_abbrechen': 'Cancel', 'g_baum': 'Family tree', 'g_kinder': 'Offspring', 'g_grows': 'Grows with this strain', 'g_bearb': 'Edit', 'g_nach': '+ Offspring / cross', 'g_loesch': 'Delete', 'g_mutterbox': 'Cuttings from this mother', 'st_anzahl': 'Number', 'st_notiz': 'Note', 'st_speichern': '+ Log cuttings', 'st_grow': '🌱 Start grow from clone', 'g_hinweis': 'Note: mother plants count towards your plant limit. Check the rules where you live.'}}
+for _l in S: S[_l].update(TX[_l])
+S["de"]["faq"].append(("Wie funktioniert der Stammbaum?", "In der Genetik-Bibliothek legst du Sorten, ausgewählte Phenos, Mutterpflanzen und eigene Kreuzungen an und gibst jeweils an, wovon sie abstammen. Bei einer Kreuzung wählst du Mutter und Vater sowie die Generation (F1, F2, S1, BX …). Der Stammbaum zeigt dann alle Vorfahren über mehrere Generationen, dazu die Nachkommen und alle Grows mit dieser Genetik."))
+S["en"]["faq"].append(("How does the family tree work?", "In the strain library you add strains, selected phenos, mother plants and your own crosses, each with what it comes from. For a cross you pick mother, father and generation (F1, F2, S1, BX …). The family tree then shows all ancestors across several generations, plus offspring and every grow with that strain."))
+
 def seite(s):
     p = s["p"]; en = s["lang"] == "en"
     url = f"https://grow-rechner.com/{s['datei']}"
     ziele = "".join(f'<tr><th>{n}</th>' + "".join(f'<td><input type="number" step="any" inputmode="decimal" data-ziel="{ph}.{k}.0" placeholder="{s["von"]}" aria-label="{n} {pn} {s["von"]}"><input type="number" step="any" inputmode="decimal" data-ziel="{ph}.{k}.1" placeholder="{s["bis"]}" aria-label="{n} {pn} {s["bis"]}"></td>' for ph, pn in s["phasen"]) + '</tr>' for k, n in s["felder"])
     zielkopf = "<tr><th></th>" + "".join(f"<th>{pn}</th>" for _, pn in s["phasen"]) + "</tr>"
     medien = "".join(f'<option value="{k}">{n}</option>' for k, n in s["m"])
+    arten = [("sorte", "Sorte / Samen", "Strain / seeds"), ("pheno", "Ausgewählter Pheno", "Selected pheno"), ("mutter", "Mutterpflanze", "Mother plant"), ("kreuzung", "Eigene Kreuzung", "Own cross")]
+    gen_arten = "".join(f'<option value="{k}">{e if en else d}</option>' for k, d, e in arten)
+    gen_gens = "".join(f'<option>{g}</option>' for g in ["F1", "F2", "F3", "S1", "S2", "BX1", "BX2", "IBL"])
     faq_html = "".join(f"\n      <details><summary>{q}</summary><p>{a}</p></details>" for q, a in s["faq"])
     ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in s["faq"]]}, ensure_ascii=False, indent=2)
     return f'''<!DOCTYPE html>
@@ -112,7 +120,7 @@ def seite(s):
       <h2>{s["k_grow"]} <small class="ideal" id="growStand" style="font-size:.9rem;font-weight:600"></small></h2>
       <div class="eingaben">
         <div><label for="gName">{s["l_name"]}</label><input id="gName" type="text" maxlength="60"></div>
-        <div><label for="gGenetik">{s["l_genetik"]}</label><input id="gGenetik" type="text" maxlength="60" placeholder="{s["ph_genetik"]}"></div>
+        <div><label for="gGenetik">{s["l_genetik"]}</label><input id="gGenetik" type="text" maxlength="60" list="genetikListe" placeholder="{s["ph_genetik"]}"><datalist id="genetikListe"></datalist></div>
         <div><label for="gMedium">{s["l_medium"]}</label><select id="gMedium" class="kein-segment">{medien}</select></div>
         <div><label for="gStart">{s["l_start"]}</label><input id="gStart" type="date"></div>
         <div><label for="gBluete">{s["l_bluete"]}</label><input id="gBluete" type="number" min="1" max="200" step="1" placeholder="{"z. B. 29" if not en else "e.g. 29"}"></div>
@@ -160,6 +168,54 @@ def seite(s):
       <div id="liste"></div>
     </section>
 
+    <section class="card" id="genetikKarte">
+      <h2>{s["k_gen"]}</h2>
+      <p class="ideal" style="margin-top:0">{s["gen_p"]}</p>
+      <div id="genListe" class="gen-liste"></div>
+
+      <div id="genDetail" class="gen-detail" hidden>
+        <h3 id="genDetailName"></h3>
+        <p class="ideal" id="genDetailInfo" style="margin-top:0"></p>
+        <p id="genDetailNotiz" class="gen-notiz"></p>
+        <h4>{s["g_baum"]}</h4>
+        <div class="stammbaum-rahmen"><div id="stammbaum" class="stammbaum"></div></div>
+        <h4>{s["g_kinder"]}</h4><div id="genKinder" class="gen-chips"></div>
+        <h4>{s["g_grows"]}</h4><div id="genGrows" class="gen-chips"></div>
+        <div id="genMutterBox" class="gen-mutter" hidden>
+          <h4>{s["g_mutterbox"]}</h4>
+          <p class="ideal" id="stSumme" style="margin-top:0"></p>
+          <div class="eingaben">
+            <div><label for="stDatum">{s["l_datum"]}</label><input id="stDatum" type="date"></div>
+            <div><label for="stAnzahl">{s["st_anzahl"]}</label><input id="stAnzahl" type="number" min="1" step="1" inputmode="numeric"></div>
+            <div style="grid-column:1 / -1"><label for="stNotiz">{s["st_notiz"]}</label><input id="stNotiz" type="text" maxlength="200"></div>
+          </div>
+          <p style="display:flex;gap:.6rem;flex-wrap:wrap"><button type="button" class="zuruecksetzen" id="stSpeichern">{s["st_speichern"]}</button><button type="button" class="teilen-knopf" id="stGrow">{s["st_grow"]}</button></p>
+          <ul id="stListe" class="gen-stliste"></ul>
+          <p class="ideal" style="font-size:.85rem">{s["g_hinweis"]}</p>
+        </div>
+        <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:0">
+          <button type="button" class="teilen-knopf" id="genNachkomme">{s["g_nach"]}</button>
+          <button type="button" class="zuruecksetzen" id="genBearbeiten">{s["g_bearb"]}</button>
+          <button type="button" class="zuruecksetzen" id="genLoeschen">{s["g_loesch"]}</button>
+        </p>
+      </div>
+
+      <div id="genForm" class="gen-form">
+        <h3 id="genFormTitel"></h3>
+        <div class="eingaben">
+          <div><label for="genName">{s["g_name"]}</label><input id="genName" type="text" maxlength="60" placeholder="{s["g_ph"]}"></div>
+          <div><label for="genArt">{s["g_art"]}</label><select id="genArt" class="kein-segment">{gen_arten}</select></div>
+          <div><label for="genMutter" id="genMutterLabel"></label><select id="genMutter" class="kein-segment"></select></div>
+          <div id="genVaterFeld"><label for="genVater">{s["g_vater"]}</label><select id="genVater" class="kein-segment"></select></div>
+          <div id="genGenerationFeld"><label for="genGeneration">{s["g_gen"]}</label><select id="genGeneration" class="kein-segment"><option value="">–</option>{gen_gens}</select></div>
+          <div><label for="genHerkunft">{s["g_herkunft"]}</label><input id="genHerkunft" type="text" maxlength="80" placeholder="{s["g_herkunft_ph"]}"></div>
+          <div><label for="genDatum">{s["g_datum"]}</label><input id="genDatum" type="date"></div>
+          <div style="grid-column:1 / -1"><label for="genNotiz">{s["g_notiz"]}</label><textarea id="genNotiz" rows="2" maxlength="2000" placeholder="{s["g_notiz_ph"]}"></textarea></div>
+        </div>
+        <p style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:0"><button type="button" class="teilen-knopf" id="genSpeichern">{s["g_speichern"]}</button><button type="button" class="zuruecksetzen" id="genAbbrechen" hidden>{s["g_abbrechen"]}</button> <span class="teilen-info" id="genInfo" aria-live="polite"></span></p>
+      </div>
+    </section>
+
     <section class="card">
       <h2>{s["k_sicher"]}</h2>
       <p class="ideal" style="margin-top:0">{s["sicher_p"]}</p>
@@ -186,7 +242,7 @@ def seite(s):
   <footer>
     {s["footer"]}
   </footer>
-  <script src="{p}tagebuch.js?v=2"></script>
+  <script src="{p}tagebuch.js?v=3"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
   <script src="{p}menue.js?v=5"></script>
 </body>

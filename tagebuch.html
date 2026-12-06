@@ -45,7 +45,7 @@
       <h2>Dein Grow <small class="ideal" id="growStand" style="font-size:.9rem;font-weight:600"></small></h2>
       <div class="eingaben">
         <div><label for="gName">Name</label><input id="gName" type="text" maxlength="60"></div>
-        <div><label for="gGenetik">Genetik / Pheno</label><input id="gGenetik" type="text" maxlength="60" placeholder="z. B. Gelato #2"></div>
+        <div><label for="gGenetik">Genetik / Pheno</label><input id="gGenetik" type="text" maxlength="60" list="genetikListe" placeholder="z. B. Gelato #2"><datalist id="genetikListe"></datalist></div>
         <div><label for="gMedium">Medium</label><select id="gMedium" class="kein-segment"><option value="erde">Erde</option><option value="coco">Coco</option><option value="hydro">Hydro / DWC</option><option value="living">Living Soil</option></select></div>
         <div><label for="gStart">Start (Keimung / Steckling)</label><input id="gStart" type="date"></div>
         <div><label for="gBluete">Blüte ab Tag</label><input id="gBluete" type="number" min="1" max="200" step="1" placeholder="z. B. 29"></div>
@@ -93,6 +93,54 @@
       <div id="liste"></div>
     </section>
 
+    <section class="card" id="genetikKarte">
+      <h2>Genetik-Bibliothek & Stammbaum</h2>
+      <p class="ideal" style="margin-top:0">Leg deine Sorten, ausgewählten Phenos, Mutterpflanzen und eigenen Kreuzungen an. So siehst du später über mehrere Generationen, woher ein Strain kommt und welche Grows daraus entstanden sind.</p>
+      <div id="genListe" class="gen-liste"></div>
+
+      <div id="genDetail" class="gen-detail" hidden>
+        <h3 id="genDetailName"></h3>
+        <p class="ideal" id="genDetailInfo" style="margin-top:0"></p>
+        <p id="genDetailNotiz" class="gen-notiz"></p>
+        <h4>Stammbaum</h4>
+        <div class="stammbaum-rahmen"><div id="stammbaum" class="stammbaum"></div></div>
+        <h4>Nachkommen</h4><div id="genKinder" class="gen-chips"></div>
+        <h4>Grows mit dieser Genetik</h4><div id="genGrows" class="gen-chips"></div>
+        <div id="genMutterBox" class="gen-mutter" hidden>
+          <h4>Stecklinge dieser Mutterpflanze</h4>
+          <p class="ideal" id="stSumme" style="margin-top:0"></p>
+          <div class="eingaben">
+            <div><label for="stDatum">Datum</label><input id="stDatum" type="date"></div>
+            <div><label for="stAnzahl">Anzahl</label><input id="stAnzahl" type="number" min="1" step="1" inputmode="numeric"></div>
+            <div style="grid-column:1 / -1"><label for="stNotiz">Notiz</label><input id="stNotiz" type="text" maxlength="200"></div>
+          </div>
+          <p style="display:flex;gap:.6rem;flex-wrap:wrap"><button type="button" class="zuruecksetzen" id="stSpeichern">+ Stecklinge eintragen</button><button type="button" class="teilen-knopf" id="stGrow">🌱 Grow aus Steckling starten</button></p>
+          <ul id="stListe" class="gen-stliste"></ul>
+          <p class="ideal" style="font-size:.85rem">Hinweis: Mutterpflanzen zählen zu den erlaubten Pflanzen. Im privaten Eigenanbau sind das nach KCanG höchstens drei pro volljähriger Person.</p>
+        </div>
+        <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:0">
+          <button type="button" class="teilen-knopf" id="genNachkomme">+ Nachkomme / Kreuzung</button>
+          <button type="button" class="zuruecksetzen" id="genBearbeiten">Bearbeiten</button>
+          <button type="button" class="zuruecksetzen" id="genLoeschen">Löschen</button>
+        </p>
+      </div>
+
+      <div id="genForm" class="gen-form">
+        <h3 id="genFormTitel"></h3>
+        <div class="eingaben">
+          <div><label for="genName">Name</label><input id="genName" type="text" maxlength="60" placeholder="z. B. Gelato #2 Mutter"></div>
+          <div><label for="genArt">Art</label><select id="genArt" class="kein-segment"><option value="sorte">Sorte / Samen</option><option value="pheno">Ausgewählter Pheno</option><option value="mutter">Mutterpflanze</option><option value="kreuzung">Eigene Kreuzung</option></select></div>
+          <div><label for="genMutter" id="genMutterLabel"></label><select id="genMutter" class="kein-segment"></select></div>
+          <div id="genVaterFeld"><label for="genVater">Vater (♂)</label><select id="genVater" class="kein-segment"></select></div>
+          <div id="genGenerationFeld"><label for="genGeneration">Generation</label><select id="genGeneration" class="kein-segment"><option value="">–</option><option>F1</option><option>F2</option><option>F3</option><option>S1</option><option>S2</option><option>BX1</option><option>BX2</option><option>IBL</option></select></div>
+          <div><label for="genHerkunft">Herkunft</label><input id="genHerkunft" type="text" maxlength="80" placeholder="z. B. Samenbank, Freund, eigener Pollen"></div>
+          <div><label for="genDatum">Datum (Keimung / Bestäubung)</label><input id="genDatum" type="date"></div>
+          <div style="grid-column:1 / -1"><label for="genNotiz">Notiz</label><textarea id="genNotiz" rows="2" maxlength="2000" placeholder="z. B. kompakt, terpenreich, früh fertig, Keeper"></textarea></div>
+        </div>
+        <p style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:0"><button type="button" class="teilen-knopf" id="genSpeichern">Genetik speichern</button><button type="button" class="zuruecksetzen" id="genAbbrechen" hidden>Abbrechen</button> <span class="teilen-info" id="genInfo" aria-live="polite"></span></p>
+      </div>
+    </section>
+
     <section class="card">
       <h2>Sichern & übertragen</h2>
       <p class="ideal" style="margin-top:0">Deine Daten liegen nur in diesem Browser. Mach ab und zu eine Sicherung, vor allem vor einem Handywechsel oder wenn du den Browserverlauf löschst.</p>
@@ -117,6 +165,7 @@
       <details><summary>Wo werden meine Daten gespeichert?</summary><p>Nur in deinem Browser auf diesem Gerät. Es gibt keinen Server und kein Konto. Mit „Sicherung herunterladen“ kannst du alles als Datei speichern und auf einem anderen Gerät wieder laden.</p></details>
       <details><summary>Was bringen Zielwerte pro Genetik?</summary><p>Du trägst für eine Genetik ein, welche EC-, pH-, VPD- und PPFD-Werte bei dir gut funktioniert haben. Jeder neue Grow mit dieser Genetik nutzt sie automatisch, Einträge außerhalb werden markiert und die Kurve zeigt den Bereich.</p></details>
       <details><summary>Kann ich zwei Grows vergleichen?</summary><p>Ja. Im Verlauf wählst du einen zweiten Grow aus. Beide Kurven liegen dann übereinander, gezählt ab dem Starttag, sodass du gleiche Phasen direkt vergleichen kannst.</p></details>
+      <details><summary>Wie funktioniert der Stammbaum?</summary><p>In der Genetik-Bibliothek legst du Sorten, ausgewählte Phenos, Mutterpflanzen und eigene Kreuzungen an und gibst jeweils an, wovon sie abstammen. Bei einer Kreuzung wählst du Mutter und Vater sowie die Generation (F1, F2, S1, BX …). Der Stammbaum zeigt dann alle Vorfahren über mehrere Generationen, dazu die Nachkommen und alle Grows mit dieser Genetik.</p></details>
     </section>
     <script type="application/ld+json">
 {
@@ -146,6 +195,14 @@
         "@type": "Answer",
         "text": "Ja. Im Verlauf wählst du einen zweiten Grow aus. Beide Kurven liegen dann übereinander, gezählt ab dem Starttag, sodass du gleiche Phasen direkt vergleichen kannst."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie funktioniert der Stammbaum?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In der Genetik-Bibliothek legst du Sorten, ausgewählte Phenos, Mutterpflanzen und eigene Kreuzungen an und gibst jeweils an, wovon sie abstammen. Bei einer Kreuzung wählst du Mutter und Vater sowie die Generation (F1, F2, S1, BX …). Der Stammbaum zeigt dann alle Vorfahren über mehrere Generationen, dazu die Nachkommen und alle Grows mit dieser Genetik."
+      }
     }
   ]
 }
@@ -155,7 +212,7 @@
   <footer>
     <a href="./">← Alle Rechner</a> · <a href="mein-grow.html">Mein Grow</a><br><br>Grow-Rechner – Informationen für den legalen Eigenanbau gemäß Konsumcannabisgesetz (KCanG), ab 18 Jahren.<br>Alle Angaben ohne Gewähr.<br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="ueber-mich.html">Über mich</a>
   </footer>
-  <script src="tagebuch.js?v=2"></script>
+  <script src="tagebuch.js?v=3"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
   <script src="menue.js?v=5"></script>
 </body>

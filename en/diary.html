@@ -45,7 +45,7 @@
       <h2>Your grow <small class="ideal" id="growStand" style="font-size:.9rem;font-weight:600"></small></h2>
       <div class="eingaben">
         <div><label for="gName">Name</label><input id="gName" type="text" maxlength="60"></div>
-        <div><label for="gGenetik">Strain / pheno</label><input id="gGenetik" type="text" maxlength="60" placeholder="e.g. Gelato #2"></div>
+        <div><label for="gGenetik">Strain / pheno</label><input id="gGenetik" type="text" maxlength="60" list="genetikListe" placeholder="e.g. Gelato #2"><datalist id="genetikListe"></datalist></div>
         <div><label for="gMedium">Medium</label><select id="gMedium" class="kein-segment"><option value="erde">Soil</option><option value="coco">Coco</option><option value="hydro">Hydro / DWC</option><option value="living">Living soil</option></select></div>
         <div><label for="gStart">Start (germination / clone)</label><input id="gStart" type="date"></div>
         <div><label for="gBluete">Flower from day</label><input id="gBluete" type="number" min="1" max="200" step="1" placeholder="e.g. 29"></div>
@@ -93,6 +93,54 @@
       <div id="liste"></div>
     </section>
 
+    <section class="card" id="genetikKarte">
+      <h2>Strain library & family tree</h2>
+      <p class="ideal" style="margin-top:0">Add your strains, selected phenos, mother plants and your own crosses. Later you can see across several generations where a strain comes from and which grows came out of it.</p>
+      <div id="genListe" class="gen-liste"></div>
+
+      <div id="genDetail" class="gen-detail" hidden>
+        <h3 id="genDetailName"></h3>
+        <p class="ideal" id="genDetailInfo" style="margin-top:0"></p>
+        <p id="genDetailNotiz" class="gen-notiz"></p>
+        <h4>Family tree</h4>
+        <div class="stammbaum-rahmen"><div id="stammbaum" class="stammbaum"></div></div>
+        <h4>Offspring</h4><div id="genKinder" class="gen-chips"></div>
+        <h4>Grows with this strain</h4><div id="genGrows" class="gen-chips"></div>
+        <div id="genMutterBox" class="gen-mutter" hidden>
+          <h4>Cuttings from this mother</h4>
+          <p class="ideal" id="stSumme" style="margin-top:0"></p>
+          <div class="eingaben">
+            <div><label for="stDatum">Date</label><input id="stDatum" type="date"></div>
+            <div><label for="stAnzahl">Number</label><input id="stAnzahl" type="number" min="1" step="1" inputmode="numeric"></div>
+            <div style="grid-column:1 / -1"><label for="stNotiz">Note</label><input id="stNotiz" type="text" maxlength="200"></div>
+          </div>
+          <p style="display:flex;gap:.6rem;flex-wrap:wrap"><button type="button" class="zuruecksetzen" id="stSpeichern">+ Log cuttings</button><button type="button" class="teilen-knopf" id="stGrow">🌱 Start grow from clone</button></p>
+          <ul id="stListe" class="gen-stliste"></ul>
+          <p class="ideal" style="font-size:.85rem">Note: mother plants count towards your plant limit. Check the rules where you live.</p>
+        </div>
+        <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:0">
+          <button type="button" class="teilen-knopf" id="genNachkomme">+ Offspring / cross</button>
+          <button type="button" class="zuruecksetzen" id="genBearbeiten">Edit</button>
+          <button type="button" class="zuruecksetzen" id="genLoeschen">Delete</button>
+        </p>
+      </div>
+
+      <div id="genForm" class="gen-form">
+        <h3 id="genFormTitel"></h3>
+        <div class="eingaben">
+          <div><label for="genName">Name</label><input id="genName" type="text" maxlength="60" placeholder="e.g. Gelato #2 mother"></div>
+          <div><label for="genArt">Type</label><select id="genArt" class="kein-segment"><option value="sorte">Strain / seeds</option><option value="pheno">Selected pheno</option><option value="mutter">Mother plant</option><option value="kreuzung">Own cross</option></select></div>
+          <div><label for="genMutter" id="genMutterLabel"></label><select id="genMutter" class="kein-segment"></select></div>
+          <div id="genVaterFeld"><label for="genVater">Father (♂)</label><select id="genVater" class="kein-segment"></select></div>
+          <div id="genGenerationFeld"><label for="genGeneration">Generation</label><select id="genGeneration" class="kein-segment"><option value="">–</option><option>F1</option><option>F2</option><option>F3</option><option>S1</option><option>S2</option><option>BX1</option><option>BX2</option><option>IBL</option></select></div>
+          <div><label for="genHerkunft">Source</label><input id="genHerkunft" type="text" maxlength="80" placeholder="e.g. seed bank, friend, own pollen"></div>
+          <div><label for="genDatum">Date (germination / pollination)</label><input id="genDatum" type="date"></div>
+          <div style="grid-column:1 / -1"><label for="genNotiz">Note</label><textarea id="genNotiz" rows="2" maxlength="2000" placeholder="e.g. compact, terpy, finishes early, keeper"></textarea></div>
+        </div>
+        <p style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:0"><button type="button" class="teilen-knopf" id="genSpeichern">Save strain</button><button type="button" class="zuruecksetzen" id="genAbbrechen" hidden>Cancel</button> <span class="teilen-info" id="genInfo" aria-live="polite"></span></p>
+      </div>
+    </section>
+
     <section class="card">
       <h2>Back up & transfer</h2>
       <p class="ideal" style="margin-top:0">Your data lives only in this browser. Make a backup now and then, especially before switching phones or clearing your browser data.</p>
@@ -117,6 +165,7 @@
       <details><summary>Where is my data stored?</summary><p>Only in your browser on this device. There is no server and no account. Use “Download backup” to save everything as a file and load it on another device.</p></details>
       <details><summary>What are targets per strain for?</summary><p>You enter the EC, pH, VPD and PPFD values that worked for a strain. Every new grow with that strain uses them automatically, entries outside are highlighted and the chart shows the range.</p></details>
       <details><summary>Can I compare two grows?</summary><p>Yes. Pick a second grow in the trend view. Both curves are shown on top of each other, counted from day one, so you can compare the same stages directly.</p></details>
+      <details><summary>How does the family tree work?</summary><p>In the strain library you add strains, selected phenos, mother plants and your own crosses, each with what it comes from. For a cross you pick mother, father and generation (F1, F2, S1, BX …). The family tree then shows all ancestors across several generations, plus offspring and every grow with that strain.</p></details>
     </section>
     <script type="application/ld+json">
 {
@@ -146,6 +195,14 @@
         "@type": "Answer",
         "text": "Yes. Pick a second grow in the trend view. Both curves are shown on top of each other, counted from day one, so you can compare the same stages directly."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the family tree work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the strain library you add strains, selected phenos, mother plants and your own crosses, each with what it comes from. For a cross you pick mother, father and generation (F1, F2, S1, BX …). The family tree then shows all ancestors across several generations, plus offspring and every grow with that strain."
+      }
     }
   ]
 }
@@ -155,7 +212,7 @@
   <footer>
     <a href="./">← All calculators</a> · <a href="my-grow.html">My Grow</a><br><br>For adults only. Only grow where home cultivation is legal where you live. All information without guarantee.<br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a> · <a href="about.html">About</a>
   </footer>
-  <script src="../tagebuch.js?v=2"></script>
+  <script src="../tagebuch.js?v=3"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
   <script src="../menue.js?v=5"></script>
 </body>

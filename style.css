@@ -740,3 +740,34 @@ h1, h2 { overflow-wrap: break-word; hyphens: auto; }
 .tb-zieltabelle th:first-child { min-width: 4.6rem; font-size: .85rem; }
 .tb-zieltabelle input { width: 3.2rem; padding: .3rem .3rem; font-size: .9rem; margin-right: .15rem; }
 .tb-zieltabelle th, .tb-zieltabelle td { padding: .4rem .2rem; }
+
+/* ---------- Genetik-Bibliothek & Stammbaum ---------- */
+.gen-gruppe { margin: .4rem 0 .6rem; }
+.gen-art { margin: 0 0 .3rem; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted, #6b7a6f); }
+.gen-gruppe .tb-chip, .gen-chips .tb-chip { margin: 0 .35rem .35rem 0; }
+.gen-detail { margin: 1rem 0; padding: 1rem; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
+.gen-detail h3 { margin: 0 0 .2rem; }
+.gen-detail h4 { margin: 1rem 0 .4rem; font-size: .95rem; }
+.gen-notiz { white-space: pre-wrap; margin: .3rem 0 0; }
+.gen-notiz:empty { display: none; }
+.gen-form { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px dashed var(--border); }
+.gen-form h3 { margin-top: 0; }
+.gen-stliste { margin: .5rem 0; padding-left: 1.2rem; }
+.gen-mutter { margin-top: 1rem; padding-top: .5rem; border-top: 1px dashed var(--border); }
+.stammbaum-rahmen { overflow-x: auto; padding: .3rem 0 .6rem; -webkit-overflow-scrolling: touch; }
+.stammbaum { display: flex; justify-content: center; min-width: min-content; }
+.sb-ast { display: flex; flex-direction: column; align-items: center; }
+.sb-eltern { display: flex; gap: .6rem; align-items: flex-end; position: relative; padding-bottom: .9rem; }
+.sb-eltern::after { content: ""; position: absolute; bottom: 0; left: 50%; width: 2px; height: .9rem; background: var(--border); transform: translateX(-50%); }
+.sb-zweig { display: flex; flex-direction: column; align-items: center; position: relative; }
+.sb-rolle { font-size: .75rem; color: var(--muted, #6b7a6f); order: 2; margin-top: .1rem; }
+.sb-zweig > .sb-ast { order: 1; }
+.sb-knoten { display: flex; flex-direction: column; align-items: center; gap: .1rem; min-width: 7rem; max-width: 11rem; padding: .45rem .6rem; border: 2px solid var(--border); border-radius: 10px; background: var(--card, #fff); color: inherit; font: inherit; font-size: .85rem; text-align: center; cursor: pointer; line-height: 1.25; }
+.sb-knoten small { font-size: .68rem; opacity: .75; }
+.sb-knoten em { font-size: .7rem; font-style: normal; opacity: .7; }
+.sb-knoten b { overflow-wrap: anywhere; }
+.sb-sorte { border-color: #8aa594; }
+.sb-pheno { border-color: #c9a227; }
+.sb-mutter { border-color: #2f5e3b; }
+.sb-kreuzung { border-color: #9b5fb0; }
+.sb-aktiv { box-shadow: 0 0 0 3px rgba(47, 94, 59, .3); font-weight: 600; }

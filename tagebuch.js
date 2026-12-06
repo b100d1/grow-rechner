@@ -27,6 +27,7 @@
     try { D = JSON.parse(localStorage.getItem(KEY)); } catch (e) { D = null; }
     if (!D || !Array.isArray(D.grows)) D = { v: 1, grows: [], eintraege: [], ziele: {} };
     D.ziele = D.ziele || {};
+    D.genetiken = Array.isArray(D.genetiken) ? D.genetiken : [];
     // Einmalige Übernahme aus dem alten Tagebuch
     if (!D.grows.length) {
       let alt = [];
@@ -115,6 +116,7 @@
 
   // ---------- Anzeige ----------
   function alles() {
+    genetikZeichnen();
     const g = grow();
     // Grow-Auswahl
     $("growListe").innerHTML = D.grows.map(x => `<button type="button" class="tb-chip${x.id === aktiv ? " aktiv" : ""}" data-grow="${x.id}">${sicher(x.name)}${x.genetik ? ` <small>${sicher(x.genetik)}</small>` : ""}</button>`).join("") +
@@ -335,12 +337,154 @@
       D.grows = D.grows.filter(g => !ids.has(g.id)).concat(neu.grows.map(g => ({ ...neuerGrow(), ...g, id: String(g.id) })));
       D.eintraege = D.eintraege.filter(e => !ids.has(e.grow)).concat(neu.eintraege.map(e => ({ ...e, id: String(e.id), grow: String(e.grow) })));
       D.ziele = { ...D.ziele, ...(neu.ziele || {}) };
+      if (Array.isArray(neu.genetiken)) { const gids = new Set(neu.genetiken.map(x => String(x.id))); D.genetiken = D.genetiken.filter(x => !gids.has(x.id)).concat(neu.genetiken.map(x => ({ ...x, id: String(x.id) }))); }
       for (const [k, url] of Object.entries(neu.fotos || {})) { try { await fotoSpeichern(k, await (await fetch(url)).blob()); } catch (x) {} }
       aktiv = D.grows[D.grows.length - 1]?.id || null;
       speichern(); merkeAktiv(); alles();
       alert(t("✓ Sicherung geladen.", "✓ Backup loaded."));
     } catch (x) { alert(t("Diese Datei ist keine gültige Tagebuch-Sicherung.", "This file is not a valid diary backup.")); }
     $("import").value = "";
+  });
+
+
+  // ============================================================
+  // Genetik-Bibliothek & Stammbaum
+  // Knoten: { id, name, art: sorte|pheno|mutter|kreuzung, mutter, vater, generation, herkunft, datum, notiz, stecklinge: [{datum, anzahl}] }
+  // ============================================================
+  const ARTEN = { sorte: t("Sorte / Samen", "Strain / seeds"), pheno: t("Ausgewählter Pheno", "Selected pheno"), mutter: t("Mutterpflanze", "Mother plant"), kreuzung: t("Eigene Kreuzung", "Own cross") };
+  const GENERATIONEN = ["F1", "F2", "F3", "S1", "S2", "BX1", "BX2", "IBL"];
+  let gewaehlt = null, bearbeiten = null;
+  const knoten = gid => D.genetiken.find(x => x.id === gid) || null;
+  const kinder = gid => D.genetiken.filter(x => x.mutter === gid || x.vater === gid);
+  function nachfahren(gid, set = new Set()) { for (const k of kinder(gid)) if (!set.has(k.id)) { set.add(k.id); nachfahren(k.id, set); } return set; }
+  const growsMit = name => D.grows.filter(g => name && g.genetik.trim().toLowerCase() === name.trim().toLowerCase());
+
+  function auswahlOptionen(ausschluss, wert) {
+    return `<option value="">${t("– keine / unbekannt –", "– none / unknown –")}</option>` + D.genetiken.filter(x => !ausschluss.has(x.id))
+      .sort((a, b) => a.name.localeCompare(b.name)).map(x => `<option value="${x.id}"${x.id === wert ? " selected" : ""}>${sicher(x.name)} (${ARTEN[x.art]})</option>`).join("");
+  }
+
+  function genetikZeichnen() {
+    // Datalist für das Genetik-Feld im Grow
+    $("genetikListe").innerHTML = D.genetiken.map(x => `<option value="${sicher(x.name)}">`).join("");
+    // Übersicht nach Art
+    const gruppen = Object.keys(ARTEN).map(art => [art, D.genetiken.filter(x => x.art === art).sort((a, b) => a.name.localeCompare(b.name))]).filter(([, l]) => l.length);
+    $("genListe").innerHTML = gruppen.length ? gruppen.map(([art, l]) => `<div class="gen-gruppe"><p class="gen-art">${ARTEN[art]}</p>${l.map(x =>
+      `<button type="button" class="tb-chip${x.id === gewaehlt ? " aktiv" : ""}" data-gen="${x.id}">${sicher(x.name)}${x.generation ? ` <small>${x.generation}</small>` : ""}</button>`).join("")}</div>`).join("")
+      : `<p class="ideal">${t("Noch keine Genetik angelegt. Leg zuerst deine Ausgangssorten an, dann Phenos, Mutterpflanzen und Kreuzungen.", "No strains yet. Start with your source strains, then phenos, mother plants and crosses.")}</p>`;
+    formZeichnen();
+    detailZeichnen();
+  }
+
+  function formZeichnen() {
+    const x = bearbeiten ? knoten(bearbeiten) : null;
+    $("genFormTitel").textContent = x ? t(`„${x.name}“ bearbeiten`, `Edit “${x.name}”`) : t("Neue Genetik", "New strain");
+    const aus = x ? new Set([x.id, ...nachfahren(x.id)]) : new Set();   // keine Kreisläufe
+    $("genName").value = x ? x.name : "";
+    $("genArt").value = x ? x.art : "sorte";
+    $("genMutter").innerHTML = auswahlOptionen(aus, x ? x.mutter : "");
+    $("genVater").innerHTML = auswahlOptionen(aus, x ? x.vater : "");
+    $("genGeneration").value = x ? (x.generation || "") : "";
+    $("genHerkunft").value = x ? (x.herkunft || "") : "";
+    $("genDatum").value = x ? (x.datum || "") : "";
+    $("genNotiz").value = x ? (x.notiz || "") : "";
+    $("genAbbrechen").hidden = !x;
+    artAnpassen();
+  }
+  function artAnpassen() {
+    const art = $("genArt").value;
+    $("genMutterLabel").textContent = art === "kreuzung" ? t("Mutter (♀)", "Mother (♀)") : art === "sorte" ? t("Abstammung (optional)", "Parent (optional)") : t("Stammt ab von", "Comes from");
+    $("genVaterFeld").hidden = art !== "kreuzung" && art !== "sorte";
+    $("genGenerationFeld").hidden = art !== "kreuzung";
+  }
+
+  function baum(gid, tiefe, gesehen) {
+    const x = knoten(gid); if (!x) return "";
+    if (gesehen.has(gid) || tiefe > 6) return `<div class="sb-knoten"><b>${sicher(x.name)}</b> …</div>`;
+    const g2 = new Set(gesehen).add(gid);
+    const selbst = x.mutter && x.mutter === x.vater;   // z. B. F2 aus F1 × F1 oder S1
+    const eltern = selbst ? [x.mutter] : [x.mutter, x.vater].filter(Boolean);
+    const rolle = i => selbst ? "♀ × ♂" : x.mutter && x.vater ? (i ? "♂" : "♀") : "↑";
+    const zweige = eltern.length ? `<div class="sb-eltern">${eltern.map((e, i) => `<div class="sb-zweig"><span class="sb-rolle">${rolle(i)}</span>${baum(e, tiefe + 1, g2)}</div>`).join("")}</div>` : "";
+    return `<div class="sb-ast">${zweige}<button type="button" class="sb-knoten sb-${x.art}${x.id === gewaehlt ? " sb-aktiv" : ""}" data-gen="${x.id}"><small>${ARTEN[x.art]}${x.generation ? " · " + x.generation : ""}</small><b>${sicher(x.name)}</b>${x.herkunft ? `<em>${sicher(x.herkunft)}</em>` : ""}</button></div>`;
+  }
+
+  function detailZeichnen() {
+    const x = gewaehlt ? knoten(gewaehlt) : null;
+    $("genDetail").hidden = !x;
+    if (!x) return;
+    $("genDetailName").textContent = x.name;
+    $("genDetailInfo").textContent = [ARTEN[x.art], x.generation, x.herkunft, x.datum ? kurz(x.datum) : ""].filter(Boolean).join(" · ");
+    $("genDetailNotiz").textContent = x.notiz || "";
+    $("stammbaum").innerHTML = baum(x.id, 0, new Set());
+    const r = $("stammbaum").parentElement; r.scrollLeft = (r.scrollWidth - r.clientWidth) / 2;
+    const k = kinder(x.id);
+    $("genKinder").innerHTML = k.length ? k.map(c => `<button type="button" class="tb-chip" data-gen="${c.id}">${sicher(c.name)}</button>`).join("") : `<span class="ideal">${t("noch keine", "none yet")}</span>`;
+    const gr = growsMit(x.name);
+    $("genGrows").innerHTML = gr.length ? gr.map(g => `<button type="button" class="tb-chip" data-grow-wahl="${g.id}">${sicher(g.name)} <small>${kurz(g.start)}</small></button>`).join("") : `<span class="ideal">${t("noch keine", "none yet")}</span>`;
+    // Mutterpflanze: Steckling-Protokoll
+    $("genMutterBox").hidden = x.art !== "mutter";
+    if (x.art === "mutter") {
+      const st = (x.stecklinge || []).slice().sort((a, b) => b.datum.localeCompare(a.datum));
+      const summe = st.reduce((s, e) => s + (e.anzahl || 0), 0);
+      $("stSumme").textContent = t(`${summe} Stecklinge insgesamt`, `${summe} cuttings in total`);
+      $("stListe").innerHTML = st.map((e, i) => `<li>${kurz(e.datum)}: <b>${e.anzahl}</b> ${t("Stecklinge", "cuttings")}${e.notiz ? " · " + sicher(e.notiz) : ""}</li>`).join("");
+      $("stDatum").value = $("stDatum").value || heuteISO();
+    }
+  }
+
+  // Ereignisse Genetik
+  $("genArt").addEventListener("change", artAnpassen);
+  $("genAbbrechen").addEventListener("click", () => { bearbeiten = null; formZeichnen(); });
+  $("genSpeichern").addEventListener("click", () => {
+    const name = $("genName").value.trim().slice(0, 60);
+    if (!name) { $("genInfo").textContent = t("Bitte einen Namen eingeben.", "Please enter a name."); return; }
+    const art = $("genArt").value;
+    const daten = { name, art, mutter: $("genMutter").value || null, vater: (art === "kreuzung" || art === "sorte") ? ($("genVater").value || null) : null,
+      generation: art === "kreuzung" ? ($("genGeneration").value || "") : "", herkunft: $("genHerkunft").value.trim().slice(0, 80), datum: $("genDatum").value || "", notiz: $("genNotiz").value.trim().slice(0, 2000) };
+    if (art === "kreuzung" && (!daten.mutter || !daten.vater)) { $("genInfo").textContent = t("Für eine Kreuzung bitte Mutter und Vater wählen.", "For a cross, pick mother and father."); return; }
+    let x = bearbeiten ? knoten(bearbeiten) : null;
+    if (x) {
+      if (x.name !== name) D.grows.forEach(g => { if (g.genetik.trim().toLowerCase() === x.name.toLowerCase()) g.genetik = name; });   // Grows mit umbenennen
+      Object.assign(x, daten);
+    } else { x = { id: id(), stecklinge: [], ...daten }; D.genetiken.push(x); }
+    speichern(); gewaehlt = x.id; bearbeiten = null;
+    $("genInfo").textContent = t("✓ Gespeichert", "✓ Saved"); setTimeout(() => $("genInfo").textContent = "", 2500);
+    alles();
+  });
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-gen]");
+    if (b && b.closest("#genetikKarte")) { gewaehlt = b.dataset.gen; genetikZeichnen(); $("genDetail").scrollIntoView({ behavior: "smooth", block: "nearest" }); return; }
+    const w = e.target.closest("[data-grow-wahl]");
+    if (w) { aktiv = w.dataset.growWahl; merkeAktiv(); alles(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  });
+  $("genBearbeiten").addEventListener("click", () => { bearbeiten = gewaehlt; formZeichnen(); $("genForm").scrollIntoView({ behavior: "smooth", block: "start" }); $("genName").focus(); });
+  $("genLoeschen").addEventListener("click", () => {
+    const x = knoten(gewaehlt); if (!x) return;
+    const k = kinder(x.id).length;
+    if (!confirm(t(`„${x.name}“ löschen?${k ? ` ${k} Nachkommen verlieren damit diesen Elternteil.` : ""}`, `Delete “${x.name}”?${k ? ` ${k} descendants will lose this parent.` : ""}`))) return;
+    D.genetiken.forEach(c => { if (c.mutter === x.id) c.mutter = null; if (c.vater === x.id) c.vater = null; });
+    D.genetiken = D.genetiken.filter(c => c.id !== x.id); gewaehlt = null; speichern(); genetikZeichnen();
+  });
+  $("genNachkomme").addEventListener("click", () => {
+    const x = knoten(gewaehlt); if (!x) return;
+    bearbeiten = null; formZeichnen();
+    $("genArt").value = x.art === "sorte" ? "pheno" : x.art === "pheno" ? "mutter" : "kreuzung";
+    artAnpassen(); $("genMutter").value = x.id;
+    $("genForm").scrollIntoView({ behavior: "smooth", block: "start" }); $("genName").focus();
+  });
+  $("stSpeichern").addEventListener("click", () => {
+    const x = knoten(gewaehlt); if (!x) return;
+    const anzahl = Math.round(num($("stAnzahl").value) || 0);
+    if (anzahl <= 0) return;
+    (x.stecklinge = x.stecklinge || []).push({ datum: $("stDatum").value || heuteISO(), anzahl, notiz: $("stNotiz").value.trim().slice(0, 200) });
+    $("stAnzahl").value = ""; $("stNotiz").value = "";
+    speichern(); detailZeichnen();
+  });
+  $("stGrow").addEventListener("click", () => {
+    const x = knoten(gewaehlt); if (!x) return;
+    const n = neuerGrow(t(`${x.name} – Steckling`, `${x.name} – clone`)); n.genetik = x.name;
+    D.grows.push(n); aktiv = n.id; speichern(); merkeAktiv(); alles(); window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
   // ---------- Start ----------
