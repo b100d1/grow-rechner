@@ -13,6 +13,15 @@
   <link rel="stylesheet" href="/style.css?v=16">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#2f5e3b">
+  <script>
+    // Kaputte fremde Links retten: "/seite.html&utm..." oder "/grow-rechner/seite.html" (alte GitHub-Adresse) → richtige Seite
+    (function () {
+      var p = location.pathname, neu = p;
+      var i = neu.search(/[&;]/); if (i > 0) neu = neu.slice(0, i);
+      neu = neu.replace(/^\/grow-rechner(\/|$)/, "/").replace(/(\.html).+$/, "$1");
+      if (neu !== p) location.replace(neu + location.search + location.hash);
+    })();
+  </script>
 </head>
 <body>
   <nav class="kopfleiste" aria-label="Hauptmenü">
