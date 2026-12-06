@@ -17,7 +17,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-03 | Beitrag | Wie viel Watt LED fürs Zelt? (vorgezogen) | instagram/04-led-watt | erinnert |
 | 2026-12-04 | Reel | 3 Zahlen entscheiden über deine Ernte (pH, VPD, PPFD) | druck/reel-3-zahlen.mp4 | erinnert |
 | 2026-12-05 | Beitrag | 4 neue Werkzeuge (Heizung/Kühlung, Ertrag, Vereins-Planer, Bild teilen) | instagram/12-neue-werkzeuge | erinnert |
-| 2026-12-06 | Reel | Was kostet dein erster Grow? | druck/reel-grow-kosten.mp4 | geplant |
+| 2026-12-06 | Reel | Was kostet dein erster Grow? | druck/reel-grow-kosten.mp4 | erinnert |
 | 2026-12-04 | Beitrag | Der pH-Wert entscheidet alles (vorgezogen) | instagram/05-ph-wert | erinnert |
 | 2026-12-10 | Beitrag | Welcher Lüfter passt? | instagram/06-abluft | geplant |
 | 2026-12-11 | Beitrag | Die Wiege-Methode beim Gießen | instagram/08-giessen | geplant |

@@ -251,3 +251,20 @@ Ganzer Stammbaum im Sorten-Lexikon auf grow-rechner.com, Link in der Bio.
 
 #genetik #pflanzenzucht #stammbaum #growtips #homegrow #growbox #indoorgarden #anbauverein #growrechner
 ```
+
+
+### Reel · Was kostet dein erster Grow? (`druck/reel-grow-kosten.mp4`, So 06.12.)
+```
+Was kostet dein erster Grow? 💸
+
+60 × 60 cm für 1 Pflanze: ab ca. 390 €
+80 × 80 cm für 2 Pflanzen: ab ca. 480 €
+
+Dazu kommen Strom, Erde und Dünger. Der Setup-Planer rechnet dir alles aus: komplette Einkaufsliste, Stromkosten pro Monat und was dich jeder Grow laufend kostet.
+
+Kostenlos und ohne Anmeldung, Link in der Bio.
+
+Was hat dein erstes Setup gekostet? 👇
+
+#growtips #homegrow #growbox #growzelt #indoorgarden #anfänger #setup #growrechner
+```
