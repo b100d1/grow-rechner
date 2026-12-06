@@ -204,10 +204,10 @@ Was soll als Nächstes kommen? Schreib's in die Kommentare 👇
 #growtips #homegrow #growbox #indoorgarden #growzelt #anbauverein #hydroponik #growrechner
 
 
-## Genetik-Serie „Woher kommt eigentlich …?“ (jeden Dienstag)
+## Genetik-Serie „Woher kommt eigentlich …?“ (jeden Montag)
 Folien: `node werkzeuge/insta-stammbaum.js <sorte-id>`. Nur Abstammung und Grow-Eckdaten, kein Wort zu Wirkung, THC, Samenkauf oder Konsum. Keine Shop-Links.
 
-### 13 · Woher kommt eigentlich Gelato? (`13-genetik-gelato`, Di 08.12.)
+### 13 · Woher kommt eigentlich Gelato? (`13-genetik-gelato`, Mo 07.12.)
 ```
 Woher kommt eigentlich Gelato? 🌳
 
@@ -222,7 +222,7 @@ Welche Sorte soll nächste Woche kommen? 👇
 #genetik #pflanzenzucht #stammbaum #growtips #homegrow #growbox #indoorgarden #anbauverein #growrechner
 ```
 
-### 14 · Woher kommt eigentlich Wedding Cake? (`14-genetik-wedding-cake`, Di 15.12.)
+### 14 · Woher kommt eigentlich Wedding Cake? (`14-genetik-wedding-cake`, Mo 14.12.)
 ```
 Woher kommt eigentlich Wedding Cake? 🌳
 
@@ -237,7 +237,7 @@ Welche Sorte als Nächstes? 👇
 #genetik #pflanzenzucht #stammbaum #growtips #homegrow #growbox #indoorgarden #anbauverein #growrechner
 ```
 
-### 15 · Woher kommt eigentlich OG Kush? (`15-genetik-og-kush`, Di 22.12.)
+### 15 · Woher kommt eigentlich OG Kush? (`15-genetik-og-kush`, Mo 21.12.)
 ```
 Woher kommt eigentlich OG Kush? 🌳
 
@@ -272,7 +272,7 @@ Was hat dein erstes Setup gekostet? 👇
 
 ## Tägliche Beiträge ab 07.12. (Wissens-Karussells, werkzeuge/insta-wissen.js)
 
-### 16-gelbe-blaetter (Mo 07.12.)
+### 16-gelbe-blaetter (Di 08.12.)
 ```
 Gelbe Blätter? Das sind die 4 häufigsten Gründe 🍂
 
@@ -315,7 +315,7 @@ Welcher Wert steht gerade bei dir? 👇
 #vpd #growtips #homegrow #growbox #growzelt #indoorgarden #growrechner
 ```
 
-### 19-strom (Mo 14.12.)
+### 19-strom (Di 15.12.)
 ```
 So viel Strom frisst ein Zelt im Monat ⚡
 
@@ -380,7 +380,7 @@ Was prüfst du jede Woche? 👇
 #growtips #homegrow #growbox #growzelt #checkliste #indoorgarden #growrechner
 ```
 
-### 20-duenger-mischen (Mo 21.12.)
+### 20-duenger-mischen (Di 22.12.)
 ```
 Dünger mischen: die richtige Reihenfolge 🧪
 

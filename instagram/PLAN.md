@@ -16,28 +16,28 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-02 | Reel | JETZT NEU: Mängel erkennen mit KI | druck/reel-grow-rechner-ki.mp4 | erinnert |
 | 2026-12-03 | Beitrag | Wie viel Watt LED fürs Zelt? (vorgezogen) | instagram/04-led-watt | erinnert |
 | 2026-12-04 | Reel | 3 Zahlen entscheiden über deine Ernte (pH, VPD, PPFD) | druck/reel-3-zahlen.mp4 | erinnert |
+| 2026-12-04 | Beitrag | Der pH-Wert entscheidet alles (vorgezogen) | instagram/05-ph-wert | erinnert |
 | 2026-12-05 | Beitrag | 4 neue Werkzeuge (Heizung/Kühlung, Ertrag, Vereins-Planer, Bild teilen) | instagram/12-neue-werkzeuge | erinnert |
 | 2026-12-06 | Reel | Was kostet dein erster Grow? | druck/reel-grow-kosten.mp4 | erinnert |
-| 2026-12-04 | Beitrag | Der pH-Wert entscheidet alles (vorgezogen) | instagram/05-ph-wert | erinnert |
+| 2026-12-07 | Beitrag | Genetik-Serie 1: Woher kommt eigentlich Gelato? | instagram/13-genetik-gelato | geplant |
+| 2026-12-08 | Beitrag | 4 Gründe für gelbe Blätter (→ Mangel-Diagnose) | instagram/16-gelbe-blaetter | geplant |
+| 2026-12-09 | Beitrag | Schimmel in der Blüte vermeiden (Luftfeuchte) | instagram/17-luftfeuchte-bluete | geplant |
 | 2026-12-10 | Beitrag | Welcher Lüfter passt? | instagram/06-abluft | geplant |
 | 2026-12-11 | Beitrag | Die Wiege-Methode beim Gießen | instagram/08-giessen | geplant |
 | 2026-12-12 | Beitrag | ANZEIGE: Trocknen – Netz oder Beutel? (DryFerm, Code GROWRECHNER) | instagram/11-trocknen-netz-oder-beutel | geplant |
 | 2026-12-13 | Beitrag | VPD-Tabelle zum Speichern (statt Reel) | instagram/18-vpd-tabelle | geplant |
 | 2026-12-14 | Story | Was brauchst du alles? Link-Sticker → grow-rechner.com/setup-planer.html (Partnerlinks grow-shop24 dort) | instagram/story-setup-planer.jpg | geplant |
-| 2026-12-08 | Beitrag | Genetik-Serie 1: Woher kommt eigentlich Gelato? | instagram/13-genetik-gelato | geplant |
-| 2026-12-15 | Beitrag | Genetik-Serie 2: Woher kommt eigentlich Wedding Cake? | instagram/14-genetik-wedding-cake | geplant |
-| 2026-12-17 | Beitrag | Was kostet eine Growbox? (vom 15.12. verschoben) | instagram/09-was-kostet-growbox | geplant |
-| 2026-12-22 | Beitrag | Genetik-Serie 3: Woher kommt eigentlich OG Kush? | instagram/15-genetik-og-kush | geplant |
-| 2026-12-07 | Beitrag | 4 Gründe für gelbe Blätter (→ Mangel-Diagnose) | instagram/16-gelbe-blaetter | geplant |
-| 2026-12-09 | Beitrag | Schimmel in der Blüte vermeiden (Luftfeuchte) | instagram/17-luftfeuchte-bluete | geplant |
-| 2026-12-14 | Beitrag | So viel Strom frisst ein Zelt (→ Stromkosten-Rechner) | instagram/19-strom | geplant |
+| 2026-12-14 | Beitrag | Genetik-Serie 2: Woher kommt eigentlich Wedding Cake? | instagram/14-genetik-wedding-cake | geplant |
+| 2026-12-15 | Beitrag | So viel Strom frisst ein Zelt (→ Stromkosten-Rechner) | instagram/19-strom | geplant |
 | 2026-12-16 | Beitrag | Wie viel Licht braucht deine Pflanze? PPFD & DLI | instagram/21-ppfd | geplant |
+| 2026-12-17 | Beitrag | Was kostet eine Growbox? (vom 15.12. verschoben) | instagram/09-was-kostet-growbox | geplant |
 | 2026-12-18 | Beitrag | 5 Zeichen, dass du zu viel gießt | instagram/22-zu-viel-giessen | geplant |
 | 2026-12-19 | Beitrag | 5 Schritte zum eigenen Steckling (→ Tagebuch: Mutterpflanzen) | instagram/24-stecklinge | geplant |
 | 2026-12-20 | Beitrag | Der Sonntags-Check fürs Zelt (→ Grow-Tagebuch) | instagram/23-wochencheck | geplant |
-| 2026-12-21 | Beitrag | Dünger mischen: die richtige Reihenfolge | instagram/20-duenger-mischen | geplant |
+| 2026-12-21 | Beitrag | Genetik-Serie 3: Woher kommt eigentlich OG Kush? | instagram/15-genetik-og-kush | geplant |
+| 2026-12-22 | Beitrag | Dünger mischen: die richtige Reihenfolge | instagram/20-duenger-mischen | geplant |
 
-Wissens-Karussells: node werkzeuge/insta-wissen.js <ordner> (Inhalte im Skript, Themenfarben). Genetik-Serie: jeden Dienstag eine Sorte. Folien neu: node werkzeuge/insta-stammbaum.js <sorte-id> (Liste SERIE im Skript ergänzen). Farbe lila #5b3f73.
+Wissens-Karussells: node werkzeuge/insta-wissen.js <ordner> (Inhalte im Skript, Themenfarben). Genetik-Serie: jeden Montag eine Sorte. Folien neu: node werkzeuge/insta-stammbaum.js <sorte-id> (Liste SERIE im Skript ergänzen). Farbe lila #5b3f73.
 Texte zu den Beiträgen: instagram/TEXTE.md. Neue Themen-Ideen: Trocknen & Fermentieren (DryFerm, Anzeige),
 All-in-One-Erde (CSC-Gronau-Tipp), Licht-Rechner/DLI, Erntezeitpunkt/Trichome (später, mit Foto).
 
