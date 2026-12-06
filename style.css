@@ -692,3 +692,51 @@ input, select, textarea, button { font-family: inherit; }
 .thema-knopf { background: transparent; border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: .2rem .35rem; margin: 0; display: inline-flex; align-items: center; cursor: pointer; }
 .thema-knopf:hover { color: var(--accent); }
 h1, h2 { overflow-wrap: break-word; hyphens: auto; }
+
+/* ---------- Grow-Tagebuch 2.0 (tagebuch.js) ---------- */
+.tb-grows { display: flex; gap: .5rem; flex-wrap: wrap; margin: 0 0 1rem; }
+.tb-chip { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: .45rem .9rem; font-weight: 700; font-size: .92rem; margin: 0; cursor: pointer; }
+.tb-chip small { color: var(--muted); font-weight: 600; margin-left: .2rem; }
+.tb-chip.aktiv { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.tb-chip.aktiv small { color: inherit; opacity: .8; }
+.tb-chip.tb-neu { border-style: dashed; color: var(--accent); }
+.tb-zieltabelle th { white-space: nowrap; }
+.tb-zieltabelle td { white-space: nowrap; }
+.tb-zieltabelle input { width: 4.6rem; padding: .35rem .4rem; margin: 0 .2rem .2rem 0; }
+.tb-ziele summary { cursor: pointer; }
+.tb-vpd { font-size: 1.3rem; font-weight: 800; padding: .45rem 0; }
+.tb-check ul { margin: .8rem 0 0; padding-left: 1.1rem; }
+.tb-check li { font-weight: 600; }
+.tb-hoch, .tb-check .tb-hoch { color: var(--high); }
+.tb-tief, .tb-check .tb-tief { color: var(--low); }
+.tb-fotoknopf { cursor: pointer; display: inline-block; }
+.tb-kurve svg { width: 100%; height: auto; display: block; }
+.tb-band { fill: var(--ok); opacity: .14; }
+.tb-gitter { stroke: var(--border); stroke-width: 1; }
+.tb-achse { fill: var(--muted); font-size: 11px; font-family: inherit; }
+.tb-blueteline { stroke: var(--erde); stroke-dasharray: 4 4; stroke-width: 1.5; }
+.tb-linie1 { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+.tb-linie1-punkt { fill: var(--accent); }
+.tb-linie2 { fill: none; stroke: var(--erde); stroke-width: 2; stroke-dasharray: 6 4; }
+.tb-linie2-punkt { fill: var(--erde); }
+.tb-legende { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; font-size: .85rem; color: var(--muted); margin: .5rem 0 0; }
+.tb-legende span { display: inline-block; width: 18px; height: 4px; border-radius: 2px; margin-left: .4rem; }
+.tb-l1 { background: var(--accent); } .tb-l2 { background: var(--erde); } .tb-lb { background: var(--ok); opacity: .35; height: 10px !important; }
+.tb-eintrag { border: 1px solid var(--border); border-radius: 12px; padding: .7rem .9rem; margin-bottom: .7rem; background: var(--card); }
+.tb-kopf { display: flex; align-items: baseline; gap: .6rem; }
+.tb-kopf span { color: var(--muted); font-size: .85rem; flex: 1; }
+.tb-x { background: transparent; border: 1px solid var(--border); color: var(--muted); border-radius: 6px; padding: .1rem .45rem; margin: 0; }
+.tb-werte { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+.tb-wert { background: var(--bg); border-radius: 8px; padding: .25rem .55rem; font-weight: 700; font-size: .92rem; }
+.tb-wert small { display: block; font-size: .7rem; font-weight: 600; color: var(--muted); }
+.tb-wert.tb-ok { box-shadow: inset 0 0 0 1.5px var(--ok); }
+.tb-wert.tb-hoch { box-shadow: inset 0 0 0 1.5px var(--high); color: var(--text); }
+.tb-wert.tb-tief { box-shadow: inset 0 0 0 1.5px var(--low); color: var(--text); }
+.tb-notiz { white-space: pre-wrap; margin: .5rem 0 0; }
+.tb-foto { display: block; max-width: 100%; max-height: 320px; border-radius: 10px; margin-top: .6rem; }
+.tb-achse { font-size: 12px; }
+.tb-zieltabelle th:first-child { min-width: 5.8rem; white-space: normal; color: var(--text); font-weight: 600; }
+.tb-zieltabelle input { width: 3.7rem; }
+.tb-zieltabelle th:first-child { min-width: 4.6rem; font-size: .85rem; }
+.tb-zieltabelle input { width: 3.2rem; padding: .3rem .3rem; font-size: .9rem; margin-right: .15rem; }
+.tb-zieltabelle th, .tb-zieltabelle td { padding: .4rem .2rem; }

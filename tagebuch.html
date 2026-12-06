@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<!-- GROW-RECHNER – Grow-Tagebuch (erzeugt mit werkzeuge/tagebuch_seiten.py – dort ändern; Logik in tagebuch.js) -->
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grow-Tagebuch: Werte, Fotos und Verlauf | Grow-Rechner</title>
+  <meta name="description" content="Kostenloses Grow-Tagebuch: mehrere Grows anlegen, eigene Zielwerte pro Genetik, Temperatur, Luftfeuchte, VPD, EC, pH und PPFD als Verlauf, Runs vergleichen, Fotos. Alles bleibt auf deinem Handy.">
+  <link rel="canonical" href="https://grow-rechner.com/tagebuch.html">
+  <link rel="alternate" hreflang="de" href="https://grow-rechner.com/tagebuch.html">
+  <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/diary.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Grow-Tagebuch: Werte, Fotos und Verlauf | Grow-Rechner">
+  <meta property="og:description" content="Kostenloses Grow-Tagebuch: mehrere Grows anlegen, eigene Zielwerte pro Genetik, Temperatur, Luftfeuchte, VPD, EC, pH und PPFD als Verlauf, Runs vergleichen, Fotos. Alles bleibt auf deinem Handy.">
+  <meta property="og:url" content="https://grow-rechner.com/tagebuch.html">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/index.jpg?v=3">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2f5e3b">
+</head>
+<body>
+  <nav class="kopfleiste" aria-label="Hauptmenü">
+    <a class="marke" href="./"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span>Grow-Rechner</span></a>
+    <div class="nav-links sprache"><a href="mein-grow.html">Mein Grow</a><a class="sprache-link" href="en/diary.html" hreflang="en" lang="en">English</a></div>
+  </nav>
+  <header>
+    <h1>Grow-Tagebuch</h1>
+    <p>Halte fest, was deine Pflanzen wirklich brauchen: Werte und Fotos pro Grow, eigene Zielwerte pro Genetik und der Vergleich mit deinen letzten Runs.</p>
+  </header>
+
+  <main>
+    <div class="tb-grows" id="growListe"></div>
+
+    <section class="card" id="leer" hidden>
+      <h2>Noch kein Grow angelegt</h2>
+      <p>Leg deinen ersten Grow an. Alles, was du einträgst, bleibt nur in diesem Browser auf deinem Gerät.</p>
+      <p style="margin-bottom:0"><button type="button" class="teilen-knopf" id="ersterGrow">+ Ersten Grow anlegen</button></p>
+    </section>
+
+    <section class="card nur-grow">
+      <h2>Dein Grow <small class="ideal" id="growStand" style="font-size:.9rem;font-weight:600"></small></h2>
+      <div class="eingaben">
+        <div><label for="gName">Name</label><input id="gName" type="text" maxlength="60"></div>
+        <div><label for="gGenetik">Genetik / Pheno</label><input id="gGenetik" type="text" maxlength="60" placeholder="z. B. Gelato #2"></div>
+        <div><label for="gMedium">Medium</label><select id="gMedium" class="kein-segment"><option value="erde">Erde</option><option value="coco">Coco</option><option value="hydro">Hydro / DWC</option><option value="living">Living Soil</option></select></div>
+        <div><label for="gStart">Start (Keimung / Steckling)</label><input id="gStart" type="date"></div>
+        <div><label for="gBluete">Blüte ab Tag</label><input id="gBluete" type="number" min="1" max="200" step="1" placeholder="z. B. 29"></div>
+        <div style="grid-column:1 / -1"><label for="gNotiz">Notizen zum Grow</label><textarea id="gNotiz" rows="2" maxlength="2000"></textarea></div>
+      </div>
+      <details class="tb-ziele" style="margin-top:1rem">
+        <summary><b id="zielTitel">Zielwerte</b></summary>
+        <p class="ideal">Trag ein, welche Werte für diese Genetik gut funktionieren. Die Einträge werden dann farbig geprüft und die Kurve zeigt deinen Zielbereich.</p>
+        <div id="zielFelder"><div class="tabelle-wrapper"><table class="info-tabelle tb-zieltabelle"><tr><th></th><th>Wachstum</th><th>Blüte</th></tr><tr><th>EC</th><td><input type="number" step="any" inputmode="decimal" data-ziel="veg.ec.0" placeholder="von" aria-label="EC Wachstum von"><input type="number" step="any" inputmode="decimal" data-ziel="veg.ec.1" placeholder="bis" aria-label="EC Wachstum bis"></td><td><input type="number" step="any" inputmode="decimal" data-ziel="bluete.ec.0" placeholder="von" aria-label="EC Blüte von"><input type="number" step="any" inputmode="decimal" data-ziel="bluete.ec.1" placeholder="bis" aria-label="EC Blüte bis"></td></tr><tr><th>pH</th><td><input type="number" step="any" inputmode="decimal" data-ziel="veg.ph.0" placeholder="von" aria-label="pH Wachstum von"><input type="number" step="any" inputmode="decimal" data-ziel="veg.ph.1" placeholder="bis" aria-label="pH Wachstum bis"></td><td><input type="number" step="any" inputmode="decimal" data-ziel="bluete.ph.0" placeholder="von" aria-label="pH Blüte von"><input type="number" step="any" inputmode="decimal" data-ziel="bluete.ph.1" placeholder="bis" aria-label="pH Blüte bis"></td></tr><tr><th>VPD (kPa)</th><td><input type="number" step="any" inputmode="decimal" data-ziel="veg.vpd.0" placeholder="von" aria-label="VPD (kPa) Wachstum von"><input type="number" step="any" inputmode="decimal" data-ziel="veg.vpd.1" placeholder="bis" aria-label="VPD (kPa) Wachstum bis"></td><td><input type="number" step="any" inputmode="decimal" data-ziel="bluete.vpd.0" placeholder="von" aria-label="VPD (kPa) Blüte von"><input type="number" step="any" inputmode="decimal" data-ziel="bluete.vpd.1" placeholder="bis" aria-label="VPD (kPa) Blüte bis"></td></tr><tr><th>PPFD</th><td><input type="number" step="any" inputmode="decimal" data-ziel="veg.ppfd.0" placeholder="von" aria-label="PPFD Wachstum von"><input type="number" step="any" inputmode="decimal" data-ziel="veg.ppfd.1" placeholder="bis" aria-label="PPFD Wachstum bis"></td><td><input type="number" step="any" inputmode="decimal" data-ziel="bluete.ppfd.0" placeholder="von" aria-label="PPFD Blüte von"><input type="number" step="any" inputmode="decimal" data-ziel="bluete.ppfd.1" placeholder="bis" aria-label="PPFD Blüte bis"></td></tr><tr><th>Temp (°C)</th><td><input type="number" step="any" inputmode="decimal" data-ziel="veg.temp.0" placeholder="von" aria-label="Temp (°C) Wachstum von"><input type="number" step="any" inputmode="decimal" data-ziel="veg.temp.1" placeholder="bis" aria-label="Temp (°C) Wachstum bis"></td><td><input type="number" step="any" inputmode="decimal" data-ziel="bluete.temp.0" placeholder="von" aria-label="Temp (°C) Blüte von"><input type="number" step="any" inputmode="decimal" data-ziel="bluete.temp.1" placeholder="bis" aria-label="Temp (°C) Blüte bis"></td></tr><tr><th>Luftfeuchte (%)</th><td><input type="number" step="any" inputmode="decimal" data-ziel="veg.rf.0" placeholder="von" aria-label="Luftfeuchte (%) Wachstum von"><input type="number" step="any" inputmode="decimal" data-ziel="veg.rf.1" placeholder="bis" aria-label="Luftfeuchte (%) Wachstum bis"></td><td><input type="number" step="any" inputmode="decimal" data-ziel="bluete.rf.0" placeholder="von" aria-label="Luftfeuchte (%) Blüte von"><input type="number" step="any" inputmode="decimal" data-ziel="bluete.rf.1" placeholder="bis" aria-label="Luftfeuchte (%) Blüte bis"></td></tr></table></div>
+        <p class="ideal" id="zielInfo" style="font-size:.85rem"></p></div>
+      </details>
+      <p style="margin:1rem 0 0"><button type="button" class="zuruecksetzen" id="gLoeschen">🗑 Grow löschen</button></p>
+    </section>
+
+    <section class="card nur-grow">
+      <h2>Neuer Eintrag <small class="ideal" id="ePhase" style="font-size:.9rem;font-weight:600"></small></h2>
+      <div class="eingaben">
+        <div><label for="eDatum">Datum</label><input id="eDatum" type="date"></div>
+        <div><label for="eTemp">Temperatur (°C)</label><input id="eTemp" type="number" step="0.1" inputmode="decimal"></div>
+        <div><label for="eRf">Luftfeuchte (%)</label><input id="eRf" type="number" step="1" inputmode="decimal"></div>
+        <div><label for="eVersatz">Blatt kühler um (°C)</label><input id="eVersatz" type="number" step="0.5" value="2" inputmode="decimal"></div>
+        <div><label>VPD</label><div class="tb-vpd" id="eVpd">–</div></div>
+        <div><label for="eEc">EC (mS/cm)</label><input id="eEc" type="number" step="0.1" inputmode="decimal"></div>
+        <div><label for="ePh">pH</label><input id="ePh" type="number" step="0.1" inputmode="decimal"></div>
+        <div><label for="ePpfd">PPFD (µmol/m²/s)</label><input id="ePpfd" type="number" step="10" inputmode="decimal"></div>
+        <div><label for="eWasser">Gegossen (Liter)</label><input id="eWasser" type="number" step="0.1" inputmode="decimal"></div>
+        <div style="grid-column:1 / -1"><label for="eNotiz">Notiz</label><textarea id="eNotiz" rows="3" maxlength="2000" placeholder="z. B. auf 12/12 umgestellt, Pflanze 2 hochgebunden, leichte Krallen an den Blättern …"></textarea></div>
+      </div>
+      <div id="eCheck" class="tb-check"></div>
+      <p style="margin:1rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
+        <label class="zuruecksetzen tb-fotoknopf">📷 Foto hinzufügen<input id="eFoto" type="file" accept="image/*" hidden></label><span class="ideal" id="eFotoName" style="margin:0"></span>
+        <button type="button" class="teilen-knopf" id="eSpeichern">+ Eintrag speichern</button> <span class="teilen-info" id="eInfo" aria-live="polite"></span>
+      </p>
+    </section>
+
+    <section class="card nur-grow">
+      <h2>Verlauf</h2>
+      <div class="segment" id="messTabs" role="group"></div>
+      <div style="margin:.8rem 0"><label for="vergleich">Vergleichen mit</label><select id="vergleich" class="kein-segment"></select></div>
+      <div id="kurve" class="tb-kurve"></div>
+    </section>
+
+    <section class="card nur-grow">
+      <h2>Einträge <small class="ideal" style="font-size:.9rem">(<span id="anzahl">0</span>)</small></h2>
+      <div id="liste"></div>
+    </section>
+
+    <section class="card">
+      <h2>Sichern & übertragen</h2>
+      <p class="ideal" style="margin-top:0">Deine Daten liegen nur in diesem Browser. Mach ab und zu eine Sicherung, vor allem vor einem Handywechsel oder wenn du den Browserverlauf löschst.</p>
+      <p style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
+        <button type="button" class="teilen-knopf" id="export">⬇ Sicherung herunterladen</button>
+        <label style="font-size:.9rem"><input type="checkbox" id="exportFotos"> mit Fotos (größere Datei)</label>
+      </p>
+      <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:0">
+        <label class="zuruecksetzen tb-fotoknopf">⬆ Sicherung laden<input id="import" type="file" accept="application/json,.json" hidden></label>
+        <button type="button" class="zuruecksetzen" id="csv">⬇ Als Tabelle (CSV) exportieren</button>
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Warum ein eigenes Tagebuch?</h2>
+      <p>Herstellerschemata und Richtwerte sind ein guter Start, aber jede Genetik und jeder Pheno reagiert anders. Wer festhält, bei welchen Werten die Pflanzen gut liefen, hat beim nächsten Run seine eigenen, erprobten Zielwerte. Genau dafür ist dieses Tagebuch gedacht.</p>
+      <h2>Deine Daten bleiben bei dir</h2>
+      <p>Es gibt kein Konto und keinen Server. Einträge und Zielwerte liegen im Speicher deines Browsers, Fotos werden verkleinert ebenfalls nur dort abgelegt. Mit der Sicherung nimmst du alles auf ein neues Gerät mit.</p>
+    </section>
+    <section class="card faq">
+      <h2>Häufige Fragen</h2>
+      <details><summary>Wo werden meine Daten gespeichert?</summary><p>Nur in deinem Browser auf diesem Gerät. Es gibt keinen Server und kein Konto. Mit „Sicherung herunterladen“ kannst du alles als Datei speichern und auf einem anderen Gerät wieder laden.</p></details>
+      <details><summary>Was bringen Zielwerte pro Genetik?</summary><p>Du trägst für eine Genetik ein, welche EC-, pH-, VPD- und PPFD-Werte bei dir gut funktioniert haben. Jeder neue Grow mit dieser Genetik nutzt sie automatisch, Einträge außerhalb werden markiert und die Kurve zeigt den Bereich.</p></details>
+      <details><summary>Kann ich zwei Grows vergleichen?</summary><p>Ja. Im Verlauf wählst du einen zweiten Grow aus. Beide Kurven liegen dann übereinander, gezählt ab dem Starttag, sodass du gleiche Phasen direkt vergleichen kannst.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wo werden meine Daten gespeichert?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nur in deinem Browser auf diesem Gerät. Es gibt keinen Server und kein Konto. Mit „Sicherung herunterladen“ kannst du alles als Datei speichern und auf einem anderen Gerät wieder laden."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was bringen Zielwerte pro Genetik?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Du trägst für eine Genetik ein, welche EC-, pH-, VPD- und PPFD-Werte bei dir gut funktioniert haben. Jeder neue Grow mit dieser Genetik nutzt sie automatisch, Einträge außerhalb werden markiert und die Kurve zeigt den Bereich."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich zwei Grows vergleichen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Im Verlauf wählst du einen zweiten Grow aus. Beide Kurven liegen dann übereinander, gezählt ab dem Starttag, sodass du gleiche Phasen direkt vergleichen kannst."
+      }
+    }
+  ]
+}
+    </script>
+  </main>
+
+  <footer>
+    <a href="./">← Alle Rechner</a> · <a href="mein-grow.html">Mein Grow</a><br><br>Grow-Rechner – Informationen für den legalen Eigenanbau gemäß Konsumcannabisgesetz (KCanG), ab 18 Jahren.<br>Alle Angaben ohne Gewähr.<br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="ueber-mich.html">Über mich</a>
+  </footer>
+  <script src="tagebuch.js?v=2"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
+  <script src="menue.js?v=5"></script>
+</body>
+</html>

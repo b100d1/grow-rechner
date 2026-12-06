@@ -1,0 +1,352 @@
+// ============================================================
+// GROW-RECHNER – Grow-Tagebuch 2.0 (DE + EN)
+// ============================================================
+// Mehrere Grows, Zielwerte pro Genetik, Einträge mit Klima/EC/pH/PPFD und Foto,
+// Verlaufskurven mit Zielband, Vergleich zweier Runs, Sicherung als Datei.
+// Alles bleibt im Browser: Daten in localStorage, Fotos (verkleinert) in IndexedDB.
+// Alte Einträge aus "Mein Grow" (grow-rechner:tagebuch) werden einmalig übernommen.
+// ============================================================
+(function () {
+  const EN = document.documentElement.lang === "en";
+  const t = (de, en) => (EN ? en : de);
+  const $ = id => document.getElementById(id);
+  const sicher = s => String(s ?? "").replace(/[&<>"']/g, z => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[z]));
+  const zahl = (w, s = 1) => w == null || w === "" || isNaN(w) ? "" : Number(w).toLocaleString(EN ? "en-US" : "de-DE", { minimumFractionDigits: 0, maximumFractionDigits: s });
+  const num = v => { const n = parseFloat(String(v ?? "").replace(",", ".")); return isNaN(n) ? null : n; };
+  const heuteISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+  const datum = iso => { const [j, m, d] = iso.split("-").map(Number); return new Date(j, m - 1, d); };
+  const tageSeit = (start, iso) => Math.round((datum(iso) - datum(start)) / 86400000);
+  const kurz = iso => datum(iso).toLocaleDateString(EN ? "en-GB" : "de-DE", { day: "numeric", month: "short" });
+  const svp = tc => 0.6108 * Math.exp((17.27 * tc) / (tc + 237.3));
+  const vpdBerechnen = (temp, rf, versatz) => temp == null || rf == null ? null : Math.max(0, svp(temp - (versatz ?? 2)) - svp(temp) * rf / 100);
+
+  // ---------- Speicher ----------
+  const KEY = "grow-rechner:tagebuch2", ALT = "grow-rechner:tagebuch", AKTIV = "grow-rechner:tagebuch2-aktiv";
+  let D;
+  function laden() {
+    try { D = JSON.parse(localStorage.getItem(KEY)); } catch (e) { D = null; }
+    if (!D || !Array.isArray(D.grows)) D = { v: 1, grows: [], eintraege: [], ziele: {} };
+    D.ziele = D.ziele || {};
+    // Einmalige Übernahme aus dem alten Tagebuch
+    if (!D.grows.length) {
+      let alt = [];
+      try { alt = JSON.parse(localStorage.getItem(ALT) || "[]"); } catch (e) {}
+      if (alt.length) {
+        const g = neuerGrow(t("Mein Grow (übernommen)", "My grow (imported)"));
+        g.start = alt.map(e => e.datum).sort()[0];
+        D.grows.push(g);
+        alt.forEach(e => D.eintraege.push({ id: String(e.id), grow: g.id, datum: e.datum, wasser: num(e.wasser), ec: num(e.ec), ph: num(e.ph), notiz: e.text || "" }));
+        speichern();
+      }
+    }
+  }
+  function speichern() {
+    try { localStorage.setItem(KEY, JSON.stringify(D)); return true; }
+    catch (e) { alert(t("Speichern nicht möglich. Ist der Browser-Speicher gesperrt oder voll?", "Could not save. Is browser storage blocked or full?")); return false; }
+  }
+  const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  function neuerGrow(name) {
+    return { id: id(), name: name || t("Neuer Grow", "New grow"), genetik: "", medium: "erde", start: heuteISO(), bluete: null, notiz: "" };
+  }
+
+  // ---------- Fotos in IndexedDB ----------
+  let dbVersprechen = null;
+  function db() {
+    if (dbVersprechen) return dbVersprechen;
+    dbVersprechen = new Promise((ok, fehler) => {
+      if (!window.indexedDB) return fehler(new Error("kein IndexedDB"));
+      const r = indexedDB.open("grow-rechner-fotos", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("fotos");
+      r.onsuccess = () => ok(r.result);
+      r.onerror = () => fehler(r.error);
+    });
+    return dbVersprechen;
+  }
+  async function fotoSpeichern(key, blob) {
+    const d = await db();
+    return new Promise((ok, f) => { const tx = d.transaction("fotos", "readwrite"); tx.objectStore("fotos").put(blob, key); tx.oncomplete = ok; tx.onerror = () => f(tx.error); });
+  }
+  async function fotoLaden(key) {
+    const d = await db();
+    return new Promise(ok => { const r = d.transaction("fotos").objectStore("fotos").get(key); r.onsuccess = () => ok(r.result || null); r.onerror = () => ok(null); });
+  }
+  async function fotoLoeschen(key) {
+    try { const d = await db(); d.transaction("fotos", "readwrite").objectStore("fotos").delete(key); } catch (e) {}
+  }
+  function verkleinern(datei) {
+    return new Promise((ok, f) => {
+      const img = new Image();
+      img.onload = () => {
+        const max = 1200, s = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement("canvas"); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        c.toBlob(b => b ? ok(b) : f(new Error("Bild")), "image/jpeg", 0.8);
+        URL.revokeObjectURL(img.src);
+      };
+      img.onerror = f;
+      img.src = URL.createObjectURL(datei);
+    });
+  }
+
+  // ---------- Hilfen ----------
+  let aktiv = null;
+  const grow = () => D.grows.find(g => g.id === aktiv) || null;
+  const eintraegeVon = gid => D.eintraege.filter(e => e.grow === gid).sort((a, b) => a.datum.localeCompare(b.datum) || a.id.localeCompare(b.id));
+  const phaseVon = (g, iso) => g.bluete != null && tageSeit(g.start, iso) >= g.bluete ? "bluete" : "veg";
+  const MESS = [
+    { k: "temp", name: t("Temperatur", "Temperature"), e: "°C", s: 1 },
+    { k: "rf", name: t("Luftfeuchte", "Humidity"), e: "%", s: 0 },
+    { k: "vpd", name: "VPD", e: "kPa", s: 2 },
+    { k: "ec", name: "EC", e: "mS/cm", s: 2 },
+    { k: "ph", name: "pH", e: "", s: 1 },
+    { k: "ppfd", name: "PPFD", e: "µmol", s: 0 },
+    { k: "wasser", name: t("Wasser", "Water"), e: "l", s: 1 }
+  ];
+  const ZIELFELDER = ["ec", "ph", "vpd", "ppfd", "temp", "rf"];
+  const zielVon = (g, phase, k) => {
+    const z = g && g.genetik && D.ziele[g.genetik.trim().toLowerCase()], b = z && z[phase] && z[phase][k];
+    return b && b[0] != null && b[1] != null ? b : null;   // nur vollständige Bereiche (von–bis) zählen
+  };
+  const pruefen = (g, e, k) => {
+    const z = zielVon(g, phaseVon(g, e.datum), k), w = k === "vpd" ? e.vpd : e[k];
+    if (!z || w == null) return "";
+    return w < z[0] ? "tief" : w > z[1] ? "hoch" : "ok";
+  };
+
+  // ---------- Anzeige ----------
+  function alles() {
+    const g = grow();
+    // Grow-Auswahl
+    $("growListe").innerHTML = D.grows.map(x => `<button type="button" class="tb-chip${x.id === aktiv ? " aktiv" : ""}" data-grow="${x.id}">${sicher(x.name)}${x.genetik ? ` <small>${sicher(x.genetik)}</small>` : ""}</button>`).join("") +
+      `<button type="button" class="tb-chip tb-neu" id="growNeu">+ ${t("Neuer Grow", "New grow")}</button>`;
+    $("growNeu").onclick = () => { const n = neuerGrow(); D.grows.push(n); aktiv = n.id; speichern(); merkeAktiv(); alles(); $("gName").focus(); $("gName").select(); };
+    $("leer").hidden = !!g;
+    document.querySelectorAll(".nur-grow").forEach(el => el.hidden = !g);
+    if (!g) return;
+    // Grow-Formular
+    $("gName").value = g.name; $("gGenetik").value = g.genetik; $("gMedium").value = g.medium; $("gStart").value = g.start;
+    $("gBluete").value = g.bluete != null ? g.bluete + 1 : ""; $("gNotiz").value = g.notiz || "";
+    const tag = tageSeit(g.start, heuteISO());
+    $("growStand").textContent = tag >= 0
+      ? t(`Tag ${tag + 1} · ${phaseVon(g, heuteISO()) === "bluete" ? `Blüte, Tag ${tag - g.bluete + 1}` : "Wachstum"}`, `Day ${tag + 1} · ${phaseVon(g, heuteISO()) === "bluete" ? `flower, day ${tag - g.bluete + 1}` : "veg"}`)
+      : t(`Start in ${-tag} Tagen`, `Starts in ${-tag} days`);
+    zieleZeichnen(g);
+    $("eDatum").value = $("eDatum").value || heuteISO();
+    liveCheck();
+    vergleichAuswahl();
+    kurveZeichnen();
+    listeZeichnen();
+  }
+
+  function zieleZeichnen(g) {
+    const name = g.genetik.trim();
+    $("zielTitel").textContent = name ? t(`Zielwerte für „${name}“`, `Targets for “${name}”`) : t("Zielwerte (erst Genetik eintragen)", "Targets (enter a strain first)");
+    $("zielFelder").hidden = !name;
+    if (!name) return;
+    const z = D.ziele[name.toLowerCase()] || {};
+    document.querySelectorAll("[data-ziel]").forEach(inp => {
+      const [ph, k, i] = inp.dataset.ziel.split(".");
+      inp.value = z[ph] && z[ph][k] ? z[ph][k][+i] : "";
+    });
+    const andere = D.grows.filter(x => x.id !== g.id && x.genetik.trim().toLowerCase() === name.toLowerCase()).length;
+    $("zielInfo").textContent = andere ? t(`Gilt auch für ${andere} weitere${andere > 1 ? "" : "n"} Grow${andere > 1 ? "s" : ""} mit dieser Genetik.`, `Also used by ${andere} other grow${andere > 1 ? "s" : ""} with this strain.`) : t("Gilt für alle Grows mit dieser Genetik.", "Used by every grow with this strain.");
+  }
+
+  function liveCheck() {
+    const g = grow(); if (!g) return;
+    const e = { datum: $("eDatum").value || heuteISO(), temp: num($("eTemp").value), rf: num($("eRf").value), ec: num($("eEc").value), ph: num($("ePh").value), ppfd: num($("ePpfd").value) };
+    e.vpd = vpdBerechnen(e.temp, e.rf, num($("eVersatz").value));
+    $("eVpd").textContent = e.vpd != null ? `${zahl(e.vpd, 2)} kPa` : "–";
+    const hinweise = ZIELFELDER.map(k => {
+      const s = pruefen(g, e, k); if (!s || s === "ok") return "";
+      const m = MESS.find(x => x.k === k), z = zielVon(g, phaseVon(g, e.datum), k);
+      return `<li class="tb-${s}">${m.name} ${s === "hoch" ? t("über", "above") : t("unter", "below")} ${t("deinem Ziel", "your target")} (${zahl(z[0], m.s)}–${zahl(z[1], m.s)}${m.e ? " " + m.e : ""})</li>`;
+    }).filter(Boolean);
+    $("eCheck").innerHTML = hinweise.length ? `<ul>${hinweise.join("")}</ul>` : "";
+    $("ePhase").textContent = phaseVon(g, e.datum) === "bluete" ? t("Blüte", "Flower") : t("Wachstum", "Veg");
+  }
+
+  // ---------- Kurve ----------
+  let messgroesse = "vpd";
+  function vergleichAuswahl() {
+    const sel = $("vergleich"), alt = sel.value;
+    sel.innerHTML = `<option value="">${t("– kein Vergleich –", "– no comparison –")}</option>` +
+      D.grows.filter(x => x.id !== aktiv).map(x => `<option value="${x.id}">${sicher(x.name)}${x.genetik ? " · " + sicher(x.genetik) : ""}</option>`).join("");
+    sel.value = [...sel.options].some(o => o.value === alt) ? alt : "";
+  }
+  function punkte(g, k) {
+    return eintraegeVon(g.id).map(e => ({ x: tageSeit(g.start, e.datum), y: k === "vpd" ? e.vpd : e[k], d: e.datum })).filter(p => p.y != null && !isNaN(p.y));
+  }
+  function kurveZeichnen() {
+    const g = grow(), m = MESS.find(x => x.k === messgroesse);
+    document.querySelectorAll("#messTabs button").forEach(b => b.classList.toggle("aktiv", b.dataset.k === messgroesse));
+    const v = D.grows.find(x => x.id === $("vergleich").value);
+    const p1 = punkte(g, m.k), p2 = v ? punkte(v, m.k) : [];
+    const alle = [...p1, ...p2];
+    if (!alle.length) { $("kurve").innerHTML = `<p class="ideal">${t("Noch keine Werte für", "No values yet for")} ${m.name}.</p>`; return; }
+    // Zielbänder (Wachstum / Blüte) einbeziehen
+    const zv = zielVon(g, "veg", m.k), zb = zielVon(g, "bluete", m.k);
+    const ys = [...alle.map(p => p.y), ...(zv || []), ...(zb || [])];
+    let ymin = Math.min(...ys), ymax = Math.max(...ys);
+    if (ymin === ymax) { ymin -= 1; ymax += 1; }
+    const pad = (ymax - ymin) * 0.12; ymin -= pad; ymax += pad;
+    const xmax = Math.max(7, ...alle.map(p => p.x)), xmin = Math.min(0, ...alle.map(p => p.x));
+    const B = 420, H = 240, L = 40, R = 10, O = 14, U = 28;
+    const X = x => L + (x - xmin) / (xmax - xmin || 1) * (B - L - R), Y = y => O + (1 - (y - ymin) / (ymax - ymin)) * (H - O - U);
+    let svg = "";
+    // Zielbänder
+    const bs = g.bluete != null ? g.bluete : xmax + 1;
+    if (zv) svg += `<rect x="${X(Math.max(xmin, 0))}" y="${Y(zv[1])}" width="${Math.max(0, X(Math.min(bs, xmax)) - X(Math.max(xmin, 0)))}" height="${Y(zv[0]) - Y(zv[1])}" class="tb-band"/>`;
+    if (zb && g.bluete != null) svg += `<rect x="${X(bs)}" y="${Y(zb[1])}" width="${Math.max(0, X(xmax) - X(bs))}" height="${Y(zb[0]) - Y(zb[1])}" class="tb-band"/>`;
+    if (g.bluete != null && g.bluete <= xmax) svg += `<line x1="${X(bs)}" x2="${X(bs)}" y1="${O}" y2="${H - U}" class="tb-blueteline"/><text x="${X(bs) + 4}" y="${O + 10}" class="tb-achse">${t("Blüte", "Flower")}</text>`;
+    // Achsen
+    for (let i = 0; i <= 4; i++) { const y = ymin + (ymax - ymin) * i / 4; svg += `<line x1="${L}" x2="${B - R}" y1="${Y(y)}" y2="${Y(y)}" class="tb-gitter"/><text x="${L - 6}" y="${Y(y) + 4}" text-anchor="end" class="tb-achse">${zahl(y, m.s)}</text>`; }
+    const schritt = xmax - xmin > 120 ? 28 : xmax - xmin > 50 ? 14 : 7;
+    for (let x = Math.ceil(xmin / schritt) * schritt; x <= xmax; x += schritt) svg += `<text x="${X(x)}" y="${H - 10}" text-anchor="middle" class="tb-achse">${t("Tag", "Day")} ${x + 1}</text>`;
+    // Linien
+    const linie = (p, cls) => p.length ? `<polyline points="${p.map(q => `${X(q.x).toFixed(1)},${Y(q.y).toFixed(1)}`).join(" ")}" class="${cls}"/>` + p.map(q => `<circle cx="${X(q.x).toFixed(1)}" cy="${Y(q.y).toFixed(1)}" r="3.5" class="${cls}-punkt"><title>${kurz(q.d)}: ${zahl(q.y, m.s)} ${m.e}</title></circle>`).join("") : "";
+    svg += linie(p2, "tb-linie2") + linie(p1, "tb-linie1");
+    $("kurve").innerHTML = `<svg viewBox="0 0 ${B} ${H}" role="img" aria-label="${sicher(m.name)} ${t("im Verlauf", "over time")}">${svg}</svg>
+      <p class="tb-legende"><span class="tb-l1"></span>${sicher(g.name)}${v ? `<span class="tb-l2"></span>${sicher(v.name)}` : ""}${zv || zb ? `<span class="tb-lb"></span>${t("dein Zielbereich", "your target range")}` : ""}</p>`;
+  }
+
+  // ---------- Liste ----------
+  async function listeZeichnen() {
+    const g = grow(), liste = eintraegeVon(g.id).reverse();
+    $("anzahl").textContent = liste.length;
+    if (!liste.length) { $("liste").innerHTML = `<p class="ideal">${t("Noch keine Einträge in diesem Grow.", "No entries in this grow yet.")}</p>`; return; }
+    $("liste").innerHTML = liste.map(e => {
+      const tag = tageSeit(g.start, e.datum);
+      const werte = MESS.map(m => {
+        const w = m.k === "vpd" ? e.vpd : e[m.k]; if (w == null) return "";
+        const s = ZIELFELDER.includes(m.k) ? pruefen(g, e, m.k) : "";
+        return `<span class="tb-wert${s ? " tb-" + s : ""}"><small>${m.name}</small>${zahl(w, m.s)}${m.e ? " " + m.e : ""}</span>`;
+      }).join("");
+      return `<div class="tb-eintrag" data-id="${e.id}">
+        <div class="tb-kopf"><b>${kurz(e.datum)}</b><span>${t("Tag", "Day")} ${tag + 1} · ${phaseVon(g, e.datum) === "bluete" ? t("Blüte", "Flower") : t("Wachstum", "Veg")}</span>
+          <button type="button" class="tb-x" data-loeschen="${e.id}" aria-label="${t("Eintrag löschen", "Delete entry")}">✕</button></div>
+        ${werte ? `<div class="tb-werte">${werte}</div>` : ""}
+        ${e.notiz ? `<p class="tb-notiz">${sicher(e.notiz)}</p>` : ""}
+        ${e.foto ? `<img class="tb-foto" data-foto="${e.foto}" alt="${t("Foto vom", "Photo from")} ${kurz(e.datum)}" loading="lazy">` : ""}
+      </div>`;
+    }).join("");
+    for (const img of document.querySelectorAll("img[data-foto]")) {
+      try { const b = await fotoLaden(img.dataset.foto); if (b) img.src = URL.createObjectURL(b); else img.remove(); } catch (x) { img.remove(); }
+    }
+  }
+
+  // ---------- Ereignisse ----------
+  function merkeAktiv() { try { localStorage.setItem(AKTIV, aktiv || ""); } catch (e) {} }
+  $("growListe").addEventListener("click", e => { const b = e.target.closest("[data-grow]"); if (!b) return; aktiv = b.dataset.grow; merkeAktiv(); $("vergleich").value = ""; alles(); });
+  [["gName", "name"], ["gGenetik", "genetik"], ["gMedium", "medium"], ["gStart", "start"], ["gBluete", "bluete"], ["gNotiz", "notiz"]].forEach(([el, k]) =>
+    $(el).addEventListener("change", () => {
+      const g = grow(); if (!g) return;
+      let w = $(el).value;
+      if (k === "bluete") w = w === "" ? null : Math.max(0, Math.round(num(w) - 1));
+      if (k === "start" && !w) w = heuteISO();
+      if (k === "name") w = w.trim().slice(0, 60) || t("Grow", "Grow");
+      if (k === "genetik") w = w.trim().slice(0, 60);
+      g[k] = w; speichern(); alles();
+    }));
+  $("gLoeschen").addEventListener("click", async () => {
+    const g = grow(); if (!g) return;
+    const n = eintraegeVon(g.id).length;
+    if (!confirm(t(`„${g.name}“ mit ${n} Einträgen löschen? Das kann nicht rückgängig gemacht werden.`, `Delete “${g.name}” with ${n} entries? This cannot be undone.`))) return;
+    for (const e of eintraegeVon(g.id)) if (e.foto) await fotoLoeschen(e.foto);
+    D.eintraege = D.eintraege.filter(e => e.grow !== g.id); D.grows = D.grows.filter(x => x.id !== g.id);
+    aktiv = D.grows.length ? D.grows[D.grows.length - 1].id : null; speichern(); merkeAktiv(); alles();
+  });
+  document.querySelectorAll("[data-ziel]").forEach(inp => inp.addEventListener("change", () => {
+    const g = grow(); const name = g && g.genetik.trim().toLowerCase(); if (!name) return;
+    const z = D.ziele[name] = D.ziele[name] || {};
+    const [ph, k, i] = inp.dataset.ziel.split(".");
+    z[ph] = z[ph] || {};
+    const w = num(inp.value), paar = z[ph][k] || [null, null];
+    paar[+i] = w;
+    if (paar[0] == null && paar[1] == null) delete z[ph][k];
+    else if (paar[0] != null && paar[1] != null) z[ph][k] = paar[0] <= paar[1] ? paar : [paar[1], paar[0]];
+    else z[ph][k] = paar;
+    speichern(); liveCheck(); kurveZeichnen(); listeZeichnen();
+  }));
+  ["eDatum", "eTemp", "eRf", "eVersatz", "eEc", "ePh", "ePpfd"].forEach(x => $(x).addEventListener("input", liveCheck));
+  $("eFoto").addEventListener("change", () => { $("eFotoName").textContent = $("eFoto").files[0] ? $("eFoto").files[0].name : ""; });
+  $("eSpeichern").addEventListener("click", async () => {
+    const g = grow(); if (!g) return;
+    const e = { id: id(), grow: g.id, datum: $("eDatum").value || heuteISO(), temp: num($("eTemp").value), rf: num($("eRf").value), versatz: num($("eVersatz").value) ?? 2,
+      ec: num($("eEc").value), ph: num($("ePh").value), ppfd: num($("ePpfd").value), wasser: num($("eWasser").value), notiz: $("eNotiz").value.trim().slice(0, 2000) };
+    e.vpd = vpdBerechnen(e.temp, e.rf, e.versatz);
+    const datei = $("eFoto").files[0];
+    if (!["temp", "rf", "ec", "ph", "ppfd", "wasser"].some(k => e[k] != null) && !e.notiz && !datei) { $("eInfo").textContent = t("Bitte mindestens einen Wert, eine Notiz oder ein Foto eintragen.", "Please enter at least one value, a note or a photo."); return; }
+    if (datei) {
+      try { const b = await verkleinern(datei); e.foto = "f-" + e.id; await fotoSpeichern(e.foto, b); }
+      catch (x) { $("eInfo").textContent = t("Foto konnte nicht gespeichert werden, der Eintrag schon.", "The photo could not be saved, the entry was."); delete e.foto; }
+    }
+    D.eintraege.push(e);
+    if (!speichern()) return;
+    ["eTemp", "eRf", "eEc", "ePh", "ePpfd", "eWasser", "eNotiz"].forEach(x => $(x).value = "");
+    $("eFoto").value = ""; $("eFotoName").textContent = "";
+    $("eInfo").textContent = t("✓ Gespeichert", "✓ Saved"); setTimeout(() => $("eInfo").textContent = "", 2500);
+    liveCheck(); kurveZeichnen(); listeZeichnen();
+  });
+  $("liste").addEventListener("click", async ev => {
+    const b = ev.target.closest("[data-loeschen]"); if (!b) return;
+    if (!confirm(t("Diesen Eintrag löschen?", "Delete this entry?"))) return;
+    const e = D.eintraege.find(x => x.id === b.dataset.loeschen);
+    if (e && e.foto) await fotoLoeschen(e.foto);
+    D.eintraege = D.eintraege.filter(x => x.id !== b.dataset.loeschen); speichern(); kurveZeichnen(); listeZeichnen();
+  });
+  $("messTabs").innerHTML = MESS.filter(m => m.k !== "wasser").map(m => `<button type="button" data-k="${m.k}">${m.name}</button>`).join("") + `<button type="button" data-k="wasser">${t("Wasser", "Water")}</button>`;
+  $("messTabs").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (!b) return; messgroesse = b.dataset.k; kurveZeichnen(); });
+  $("vergleich").addEventListener("change", kurveZeichnen);
+
+  // ---------- Sicherung ----------
+  const speichernAls = (inhalt, name, typ) => {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([inhalt], { type: typ })); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+  $("export").addEventListener("click", async () => {
+    const mitFotos = $("exportFotos").checked, kopie = JSON.parse(JSON.stringify(D));
+    kopie.quelle = "grow-rechner.com"; kopie.exportiert = new Date().toISOString();
+    if (mitFotos) {
+      kopie.fotos = {};
+      for (const e of D.eintraege) if (e.foto) {
+        const b = await fotoLaden(e.foto).catch(() => null);
+        if (b) kopie.fotos[e.foto] = await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); });
+      }
+    }
+    speichernAls(JSON.stringify(kopie), `grow-tagebuch-${heuteISO()}.json`, "application/json");
+  });
+  $("csv").addEventListener("click", () => {
+    const f = v => `"${String(v ?? "").replace(/"/g, '""')}"`, sep = EN ? "," : ";";
+    const kopf = EN ? ["Grow", "Strain", "Date", "Day", "Stage", "Temp °C", "Humidity %", "VPD kPa", "EC", "pH", "PPFD", "Water l", "Note"]
+                    : ["Grow", "Genetik", "Datum", "Tag", "Phase", "Temp °C", "Luftfeuchte %", "VPD kPa", "EC", "pH", "PPFD", "Wasser l", "Notiz"];
+    const zeilen = D.grows.flatMap(g => eintraegeVon(g.id).map(e => [g.name, g.genetik, e.datum, tageSeit(g.start, e.datum) + 1, phaseVon(g, e.datum), e.temp, e.rf, e.vpd != null ? e.vpd.toFixed(2) : "", e.ec, e.ph, e.ppfd, e.wasser, e.notiz]));
+    const fmt = v => typeof v === "number" && !EN ? String(v).replace(".", ",") : v;
+    speichernAls("﻿" + [kopf, ...zeilen].map(z => z.map(v => f(fmt(v))).join(sep)).join("\r\n"), `grow-tagebuch-${heuteISO()}.csv`, "text/csv;charset=utf-8");
+  });
+  $("import").addEventListener("change", async () => {
+    const datei = $("import").files[0]; if (!datei) return;
+    try {
+      const neu = JSON.parse(await datei.text());
+      if (!neu || !Array.isArray(neu.grows) || !Array.isArray(neu.eintraege)) throw new Error("Format");
+      if (!confirm(t(`Sicherung mit ${neu.grows.length} Grows und ${neu.eintraege.length} Einträgen laden? Grows mit gleicher Kennung werden ersetzt, alle anderen bleiben.`,
+                     `Load backup with ${neu.grows.length} grows and ${neu.eintraege.length} entries? Grows with the same ID are replaced, all others stay.`))) return;
+      const ids = new Set(neu.grows.map(g => String(g.id)));
+      D.grows = D.grows.filter(g => !ids.has(g.id)).concat(neu.grows.map(g => ({ ...neuerGrow(), ...g, id: String(g.id) })));
+      D.eintraege = D.eintraege.filter(e => !ids.has(e.grow)).concat(neu.eintraege.map(e => ({ ...e, id: String(e.id), grow: String(e.grow) })));
+      D.ziele = { ...D.ziele, ...(neu.ziele || {}) };
+      for (const [k, url] of Object.entries(neu.fotos || {})) { try { await fotoSpeichern(k, await (await fetch(url)).blob()); } catch (x) {} }
+      aktiv = D.grows[D.grows.length - 1]?.id || null;
+      speichern(); merkeAktiv(); alles();
+      alert(t("✓ Sicherung geladen.", "✓ Backup loaded."));
+    } catch (x) { alert(t("Diese Datei ist keine gültige Tagebuch-Sicherung.", "This file is not a valid diary backup.")); }
+    $("import").value = "";
+  });
+
+  // ---------- Start ----------
+  laden();
+  try { aktiv = localStorage.getItem(AKTIV); } catch (e) {}
+  if (!D.grows.some(g => g.id === aktiv)) aktiv = D.grows.length ? D.grows[D.grows.length - 1].id : null;
+  $("ersterGrow").addEventListener("click", () => { const n = neuerGrow(t("Mein erster Grow", "My first grow")); D.grows.push(n); aktiv = n.id; speichern(); merkeAktiv(); alles(); $("gName").focus(); $("gName").select(); });
+  alles();
+})();

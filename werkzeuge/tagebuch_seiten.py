@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+# Erzeugt tagebuch.html (DE) und en/diary.html (EN). Logik in tagebuch.js.
+# Aufruf aus dem Projektordner: python3 werkzeuge/tagebuch_seiten.py
+import json, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+LOGO = '<svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>'
+
+S = {
+ "de": dict(datei="tagebuch.html", p="", lang="de", gegen="en/diary.html", marke="Grow-Rechner",
+   titel="Grow-Tagebuch: Werte, Fotos und Verlauf | Grow-Rechner",
+   desc="Kostenloses Grow-Tagebuch: mehrere Grows anlegen, eigene Zielwerte pro Genetik, Temperatur, Luftfeuchte, VPD, EC, pH und PPFD als Verlauf, Runs vergleichen, Fotos. Alles bleibt auf deinem Handy.",
+   h1="Grow-Tagebuch", sub="Halte fest, was deine Pflanzen wirklich brauchen: Werte und Fotos pro Grow, eigene Zielwerte pro Genetik und der Vergleich mit deinen letzten Runs.",
+   leer_h="Noch kein Grow angelegt", leer_p="Leg deinen ersten Grow an. Alles, was du einträgst, bleibt nur in diesem Browser auf deinem Gerät.", leer_k="+ Ersten Grow anlegen",
+   k_grow="Dein Grow", l_name="Name", l_genetik="Genetik / Pheno", ph_genetik="z. B. Gelato #2", l_medium="Medium", m=[("erde","Erde"),("coco","Coco"),("hydro","Hydro / DWC"),("living","Living Soil")],
+   l_start="Start (Keimung / Steckling)", l_bluete="Blüte ab Tag", l_notiz="Notizen zum Grow", loeschen="Grow löschen",
+   k_ziel="Zielwerte", ziel_info="Trag ein, welche Werte für diese Genetik gut funktionieren. Die Einträge werden dann farbig geprüft und die Kurve zeigt deinen Zielbereich.",
+   phasen=[("veg","Wachstum"),("bluete","Blüte")], felder=[("ec","EC"),("ph","pH"),("vpd","VPD (kPa)"),("ppfd","PPFD"),("temp","Temp (°C)"),("rf","Luftfeuchte (%)")], von="von", bis="bis",
+   k_eintrag="Neuer Eintrag", l_datum="Datum", l_temp="Temperatur (°C)", l_rf="Luftfeuchte (%)", l_versatz="Blatt kühler um (°C)", l_vpd="VPD", l_ec="EC (mS/cm)", l_ph="pH", l_ppfd="PPFD (µmol/m²/s)", l_wasser="Gegossen (Liter)",
+   l_eintragnotiz="Notiz", ph_notiz="z. B. auf 12/12 umgestellt, Pflanze 2 hochgebunden, leichte Krallen an den Blättern …", l_foto="📷 Foto hinzufügen", speichern="+ Eintrag speichern",
+   k_verlauf="Verlauf", l_vergleich="Vergleichen mit",
+   k_liste="Einträge", k_sicher="Sichern & übertragen",
+   sicher_p="Deine Daten liegen nur in diesem Browser. Mach ab und zu eine Sicherung, vor allem vor einem Handywechsel oder wenn du den Browserverlauf löschst.",
+   export="⬇ Sicherung herunterladen", export_fotos="mit Fotos (größere Datei)", import_="⬆ Sicherung laden", csv="⬇ Als Tabelle (CSV) exportieren",
+   erkl="""
+      <h2>Warum ein eigenes Tagebuch?</h2>
+      <p>Herstellerschemata und Richtwerte sind ein guter Start, aber jede Genetik und jeder Pheno reagiert anders. Wer festhält, bei welchen Werten die Pflanzen gut liefen, hat beim nächsten Run seine eigenen, erprobten Zielwerte. Genau dafür ist dieses Tagebuch gedacht.</p>
+      <h2>Deine Daten bleiben bei dir</h2>
+      <p>Es gibt kein Konto und keinen Server. Einträge und Zielwerte liegen im Speicher deines Browsers, Fotos werden verkleinert ebenfalls nur dort abgelegt. Mit der Sicherung nimmst du alles auf ein neues Gerät mit.</p>""",
+   faq=[("Wo werden meine Daten gespeichert?", "Nur in deinem Browser auf diesem Gerät. Es gibt keinen Server und kein Konto. Mit „Sicherung herunterladen“ kannst du alles als Datei speichern und auf einem anderen Gerät wieder laden."),
+        ("Was bringen Zielwerte pro Genetik?", "Du trägst für eine Genetik ein, welche EC-, pH-, VPD- und PPFD-Werte bei dir gut funktioniert haben. Jeder neue Grow mit dieser Genetik nutzt sie automatisch, Einträge außerhalb werden markiert und die Kurve zeigt den Bereich."),
+        ("Kann ich zwei Grows vergleichen?", "Ja. Im Verlauf wählst du einen zweiten Grow aus. Beide Kurven liegen dann übereinander, gezählt ab dem Starttag, sodass du gleiche Phasen direkt vergleichen kannst.")],
+   footer='<a href="./">← Alle Rechner</a> · <a href="mein-grow.html">Mein Grow</a><br><br>Grow-Rechner – Informationen für den legalen Eigenanbau gemäß Konsumcannabisgesetz (KCanG), ab 18 Jahren.<br>Alle Angaben ohne Gewähr.<br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="ueber-mich.html">Über mich</a>'),
+ "en": dict(datei="en/diary.html", p="../", lang="en", gegen="tagebuch.html", marke="Grow Calculator",
+   titel="Grow Diary: Values, Photos and Trends | Grow Calculator",
+   desc="Free grow diary: track several grows, your own targets per strain, temperature, humidity, VPD, EC, pH and PPFD over time, compare runs, add photos. Everything stays on your phone.",
+   h1="Grow diary", sub="Record what your plants really need: values and photos per grow, your own targets per strain, and a comparison with your previous runs.",
+   leer_h="No grow yet", leer_p="Create your first grow. Everything you enter stays only in this browser on your device.", leer_k="+ Create first grow",
+   k_grow="Your grow", l_name="Name", l_genetik="Strain / pheno", ph_genetik="e.g. Gelato #2", l_medium="Medium", m=[("erde","Soil"),("coco","Coco"),("hydro","Hydro / DWC"),("living","Living soil")],
+   l_start="Start (germination / clone)", l_bluete="Flower from day", l_notiz="Notes on this grow", loeschen="Delete grow",
+   k_ziel="Targets", ziel_info="Enter the values that work well for this strain. Entries are then checked and the chart shows your target range.",
+   phasen=[("veg","Veg"),("bluete","Flower")], felder=[("ec","EC"),("ph","pH"),("vpd","VPD (kPa)"),("ppfd","PPFD"),("temp","Temp (°C)"),("rf","Humidity (%)")], von="from", bis="to",
+   k_eintrag="New entry", l_datum="Date", l_temp="Temperature (°C)", l_rf="Humidity (%)", l_versatz="Leaf cooler by (°C)", l_vpd="VPD", l_ec="EC (mS/cm)", l_ph="pH", l_ppfd="PPFD (µmol/m²/s)", l_wasser="Watered (liters)",
+   l_eintragnotiz="Note", ph_notiz="e.g. switched to 12/12, tied down plant 2, slight clawing …", l_foto="📷 Add photo", speichern="+ Save entry",
+   k_verlauf="Trend", l_vergleich="Compare with",
+   k_liste="Entries", k_sicher="Back up & transfer",
+   sicher_p="Your data lives only in this browser. Make a backup now and then, especially before switching phones or clearing your browser data.",
+   export="⬇ Download backup", export_fotos="include photos (larger file)", import_="⬆ Load backup", csv="⬇ Export as table (CSV)",
+   erkl="""
+      <h2>Why your own diary?</h2>
+      <p>Feeding charts and guidelines are a good start, but every strain and pheno reacts differently. If you record which values worked, your next run starts from your own proven targets. That's what this diary is for.</p>
+      <h2>Your data stays with you</h2>
+      <p>No account, no server. Entries and targets are stored in your browser, photos are resized and kept there too. Use the backup to move everything to a new device.</p>""",
+   faq=[("Where is my data stored?", "Only in your browser on this device. There is no server and no account. Use “Download backup” to save everything as a file and load it on another device."),
+        ("What are targets per strain for?", "You enter the EC, pH, VPD and PPFD values that worked for a strain. Every new grow with that strain uses them automatically, entries outside are highlighted and the chart shows the range."),
+        ("Can I compare two grows?", "Yes. Pick a second grow in the trend view. Both curves are shown on top of each other, counted from day one, so you can compare the same stages directly.")],
+   footer='<a href="./">← All calculators</a> · <a href="my-grow.html">My Grow</a><br><br>For adults only. Only grow where home cultivation is legal where you live. All information without guarantee.<br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a> · <a href="about.html">About</a>'),
+}
+
+def seite(s):
+    p = s["p"]; en = s["lang"] == "en"
+    url = f"https://grow-rechner.com/{s['datei']}"
+    ziele = "".join(f'<tr><th>{n}</th>' + "".join(f'<td><input type="number" step="any" inputmode="decimal" data-ziel="{ph}.{k}.0" placeholder="{s["von"]}" aria-label="{n} {pn} {s["von"]}"><input type="number" step="any" inputmode="decimal" data-ziel="{ph}.{k}.1" placeholder="{s["bis"]}" aria-label="{n} {pn} {s["bis"]}"></td>' for ph, pn in s["phasen"]) + '</tr>' for k, n in s["felder"])
+    zielkopf = "<tr><th></th>" + "".join(f"<th>{pn}</th>" for _, pn in s["phasen"]) + "</tr>"
+    medien = "".join(f'<option value="{k}">{n}</option>' for k, n in s["m"])
+    faq_html = "".join(f"\n      <details><summary>{q}</summary><p>{a}</p></details>" for q, a in s["faq"])
+    ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in s["faq"]]}, ensure_ascii=False, indent=2)
+    return f'''<!DOCTYPE html>
+<!-- GROW-RECHNER – Grow-Tagebuch (erzeugt mit werkzeuge/tagebuch_seiten.py – dort ändern; Logik in tagebuch.js) -->
+<html lang="{s["lang"]}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{s["titel"]}</title>
+  <meta name="description" content="{s["desc"]}">
+  <link rel="canonical" href="{url}">
+  <link rel="alternate" hreflang="de" href="https://grow-rechner.com/tagebuch.html">
+  <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/diary.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{s["titel"]}">
+  <meta property="og:description" content="{s["desc"]}">
+  <meta property="og:url" content="{url}">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/{"en-index" if en else "index"}.jpg?v=3">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="{p}style.css?v=15">
+  <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{p}favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
+  <link rel="manifest" href="{p}manifest.webmanifest">
+  <meta name="theme-color" content="#2f5e3b">
+</head>
+<body>
+  <nav class="kopfleiste" aria-label="{"Main" if en else "Hauptmenü"}">
+    <a class="marke" href="./">{LOGO}<span>{s["marke"]}</span></a>
+    <div class="nav-links sprache"><a href="{"my-grow.html" if en else "mein-grow.html"}">{"My Grow" if en else "Mein Grow"}</a><a class="sprache-link" href="{p + s["gegen"] if en else s["gegen"]}" hreflang="{"de" if en else "en"}" lang="{"de" if en else "en"}">{"Deutsch" if en else "English"}</a></div>
+  </nav>
+  <header>
+    <h1>{s["h1"]}</h1>
+    <p>{s["sub"]}</p>
+  </header>
+
+  <main>
+    <div class="tb-grows" id="growListe"></div>
+
+    <section class="card" id="leer" hidden>
+      <h2>{s["leer_h"]}</h2>
+      <p>{s["leer_p"]}</p>
+      <p style="margin-bottom:0"><button type="button" class="teilen-knopf" id="ersterGrow">{s["leer_k"]}</button></p>
+    </section>
+
+    <section class="card nur-grow">
+      <h2>{s["k_grow"]} <small class="ideal" id="growStand" style="font-size:.9rem;font-weight:600"></small></h2>
+      <div class="eingaben">
+        <div><label for="gName">{s["l_name"]}</label><input id="gName" type="text" maxlength="60"></div>
+        <div><label for="gGenetik">{s["l_genetik"]}</label><input id="gGenetik" type="text" maxlength="60" placeholder="{s["ph_genetik"]}"></div>
+        <div><label for="gMedium">{s["l_medium"]}</label><select id="gMedium" class="kein-segment">{medien}</select></div>
+        <div><label for="gStart">{s["l_start"]}</label><input id="gStart" type="date"></div>
+        <div><label for="gBluete">{s["l_bluete"]}</label><input id="gBluete" type="number" min="1" max="200" step="1" placeholder="{"z. B. 29" if not en else "e.g. 29"}"></div>
+        <div style="grid-column:1 / -1"><label for="gNotiz">{s["l_notiz"]}</label><textarea id="gNotiz" rows="2" maxlength="2000"></textarea></div>
+      </div>
+      <details class="tb-ziele" style="margin-top:1rem">
+        <summary><b id="zielTitel">{s["k_ziel"]}</b></summary>
+        <p class="ideal">{s["ziel_info"]}</p>
+        <div id="zielFelder"><div class="tabelle-wrapper"><table class="info-tabelle tb-zieltabelle">{zielkopf}{ziele}</table></div>
+        <p class="ideal" id="zielInfo" style="font-size:.85rem"></p></div>
+      </details>
+      <p style="margin:1rem 0 0"><button type="button" class="zuruecksetzen" id="gLoeschen">🗑 {s["loeschen"]}</button></p>
+    </section>
+
+    <section class="card nur-grow">
+      <h2>{s["k_eintrag"]} <small class="ideal" id="ePhase" style="font-size:.9rem;font-weight:600"></small></h2>
+      <div class="eingaben">
+        <div><label for="eDatum">{s["l_datum"]}</label><input id="eDatum" type="date"></div>
+        <div><label for="eTemp">{s["l_temp"]}</label><input id="eTemp" type="number" step="0.1" inputmode="decimal"></div>
+        <div><label for="eRf">{s["l_rf"]}</label><input id="eRf" type="number" step="1" inputmode="decimal"></div>
+        <div><label for="eVersatz">{s["l_versatz"]}</label><input id="eVersatz" type="number" step="0.5" value="2" inputmode="decimal"></div>
+        <div><label>{s["l_vpd"]}</label><div class="tb-vpd" id="eVpd">–</div></div>
+        <div><label for="eEc">{s["l_ec"]}</label><input id="eEc" type="number" step="0.1" inputmode="decimal"></div>
+        <div><label for="ePh">{s["l_ph"]}</label><input id="ePh" type="number" step="0.1" inputmode="decimal"></div>
+        <div><label for="ePpfd">{s["l_ppfd"]}</label><input id="ePpfd" type="number" step="10" inputmode="decimal"></div>
+        <div><label for="eWasser">{s["l_wasser"]}</label><input id="eWasser" type="number" step="0.1" inputmode="decimal"></div>
+        <div style="grid-column:1 / -1"><label for="eNotiz">{s["l_eintragnotiz"]}</label><textarea id="eNotiz" rows="3" maxlength="2000" placeholder="{s["ph_notiz"]}"></textarea></div>
+      </div>
+      <div id="eCheck" class="tb-check"></div>
+      <p style="margin:1rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
+        <label class="zuruecksetzen tb-fotoknopf">{s["l_foto"]}<input id="eFoto" type="file" accept="image/*" hidden></label><span class="ideal" id="eFotoName" style="margin:0"></span>
+        <button type="button" class="teilen-knopf" id="eSpeichern">{s["speichern"]}</button> <span class="teilen-info" id="eInfo" aria-live="polite"></span>
+      </p>
+    </section>
+
+    <section class="card nur-grow">
+      <h2>{s["k_verlauf"]}</h2>
+      <div class="segment" id="messTabs" role="group"></div>
+      <div style="margin:.8rem 0"><label for="vergleich">{s["l_vergleich"]}</label><select id="vergleich" class="kein-segment"></select></div>
+      <div id="kurve" class="tb-kurve"></div>
+    </section>
+
+    <section class="card nur-grow">
+      <h2>{s["k_liste"]} <small class="ideal" style="font-size:.9rem">(<span id="anzahl">0</span>)</small></h2>
+      <div id="liste"></div>
+    </section>
+
+    <section class="card">
+      <h2>{s["k_sicher"]}</h2>
+      <p class="ideal" style="margin-top:0">{s["sicher_p"]}</p>
+      <p style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
+        <button type="button" class="teilen-knopf" id="export">{s["export"]}</button>
+        <label style="font-size:.9rem"><input type="checkbox" id="exportFotos"> {s["export_fotos"]}</label>
+      </p>
+      <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:0">
+        <label class="zuruecksetzen tb-fotoknopf">{s["import_"]}<input id="import" type="file" accept="application/json,.json" hidden></label>
+        <button type="button" class="zuruecksetzen" id="csv">{s["csv"]}</button>
+      </p>
+    </section>
+
+    <section class="card">{s["erkl"]}
+    </section>
+    <section class="card faq">
+      <h2>{"FAQ" if en else "Häufige Fragen"}</h2>{faq_html}
+    </section>
+    <script type="application/ld+json">
+{ld}
+    </script>
+  </main>
+
+  <footer>
+    {s["footer"]}
+  </footer>
+  <script src="{p}tagebuch.js?v=2"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
+  <script src="{p}menue.js?v=5"></script>
+</body>
+</html>
+'''
+
+for s in S.values():
+    (ROOT / s["datei"]).write_text(seite(s), encoding="utf-8")
+    print("geschrieben:", s["datei"])

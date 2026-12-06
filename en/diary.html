@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<!-- GROW-RECHNER – Grow-Tagebuch (erzeugt mit werkzeuge/tagebuch_seiten.py – dort ändern; Logik in tagebuch.js) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grow Diary: Values, Photos and Trends | Grow Calculator</title>
+  <meta name="description" content="Free grow diary: track several grows, your own targets per strain, temperature, humidity, VPD, EC, pH and PPFD over time, compare runs, add photos. Everything stays on your phone.">
+  <link rel="canonical" href="https://grow-rechner.com/en/diary.html">
+  <link rel="alternate" hreflang="de" href="https://grow-rechner.com/tagebuch.html">
+  <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/diary.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Grow Diary: Values, Photos and Trends | Grow Calculator">
+  <meta property="og:description" content="Free grow diary: track several grows, your own targets per strain, temperature, humidity, VPD, EC, pH and PPFD over time, compare runs, add photos. Everything stays on your phone.">
+  <meta property="og:url" content="https://grow-rechner.com/en/diary.html">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/en-index.jpg?v=3">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css?v=15">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#2f5e3b">
+</head>
+<body>
+  <nav class="kopfleiste" aria-label="Main">
+    <a class="marke" href="./"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span>Grow Calculator</span></a>
+    <div class="nav-links sprache"><a href="my-grow.html">My Grow</a><a class="sprache-link" href="../tagebuch.html" hreflang="de" lang="de">Deutsch</a></div>
+  </nav>
+  <header>
+    <h1>Grow diary</h1>
+    <p>Record what your plants really need: values and photos per grow, your own targets per strain, and a comparison with your previous runs.</p>
+  </header>
+
+  <main>
+    <div class="tb-grows" id="growListe"></div>
+
+    <section class="card" id="leer" hidden>
+      <h2>No grow yet</h2>
+      <p>Create your first grow. Everything you enter stays only in this browser on your device.</p>
+      <p style="margin-bottom:0"><button type="button" class="teilen-knopf" id="ersterGrow">+ Create first grow</button></p>
+    </section>
+
+    <section class="card nur-grow">
+      <h2>Your grow <small class="ideal" id="growStand" style="font-size:.9rem;font-weight:600"></small></h2>
+      <div class="eingaben">
+        <div><label for="gName">Name</label><input id="gName" type="text" maxlength="60"></div>
+        <div><label for="gGenetik">Strain / pheno</label><input id="gGenetik" type="text" maxlength="60" placeholder="e.g. Gelato #2"></div>
+        <div><label for="gMedium">Medium</label><select id="gMedium" class="kein-segment"><option value="erde">Soil</option><option value="coco">Coco</option><option value="hydro">Hydro / DWC</option><option value="living">Living soil</option></select></div>
+        <div><label for="gStart">Start (germination / clone)</label><input id="gStart" type="date"></div>
+        <div><label for="gBluete">Flower from day</label><input id="gBluete" type="number" min="1" max="200" step="1" placeholder="e.g. 29"></div>
+        <div style="grid-column:1 / -1"><label for="gNotiz">Notes on this grow</label><textarea id="gNotiz" rows="2" maxlength="2000"></textarea></div>
+      </div>
+      <details class="tb-ziele" style="margin-top:1rem">
+        <summary><b id="zielTitel">Targets</b></summary>
+        <p class="ideal">Enter the values that work well for this strain. Entries are then checked and the chart shows your target range.</p>
+        <div id="zielFelder"><div class="tabelle-wrapper"><table class="info-tabelle tb-zieltabelle"><tr><th></th><th>Veg</th><th>Flower</th></tr><tr><th>EC</th><td><input type="number" step="any" inputmode="decimal" data-ziel="veg.ec.0" placeholder="from" aria-label="EC Veg from"><input type="number" step="any" inputmode="decimal" data-ziel="veg.ec.1" placeholder="to" aria-label="EC Veg to"></td><td><input type="number" step="any" inputmode="decimal" data-ziel="bluete.ec.0" placeholder="from" aria-label="EC Flower from"><input type="number" step="any" inputmode="decimal" data-ziel="bluete.ec.1" placeholder="to" aria-label="EC Flower to"></td></tr><tr><th>pH</th><td><input type="number" step="any" inputmode="decimal" data-ziel="veg.ph.0" placeholder="from" aria-label="pH Veg from"><input type="number" step="any" inputmode="decimal" data-ziel="veg.ph.1" placeholder="to" aria-label="pH Veg to"></td><td><input type="number" step="any" inputmode="decimal" data-ziel="bluete.ph.0" placeholder="from" aria-label="pH Flower from"><input type="number" step="any" inputmode="decimal" data-ziel="bluete.ph.1" placeholder="to" aria-label="pH Flower to"></td></tr><tr><th>VPD (kPa)</th><td><input type="number" step="any" inputmode="decimal" data-ziel="veg.vpd.0" placeholder="from" aria-label="VPD (kPa) Veg from"><input type="number" step="any" inputmode="decimal" data-ziel="veg.vpd.1" placeholder="to" aria-label="VPD (kPa) Veg to"></td><td><input type="number" step="any" inputmode="decimal" data-ziel="bluete.vpd.0" placeholder="from" aria-label="VPD (kPa) Flower from"><input type="number" step="any" inputmode="decimal" data-ziel="bluete.vpd.1" placeholder="to" aria-label="VPD (kPa) Flower to"></td></tr><tr><th>PPFD</th><td><input type="number" step="any" inputmode="decimal" data-ziel="veg.ppfd.0" placeholder="from" aria-label="PPFD Veg from"><input type="number" step="any" inputmode="decimal" data-ziel="veg.ppfd.1" placeholder="to" aria-label="PPFD Veg to"></td><td><input type="number" step="any" inputmode="decimal" data-ziel="bluete.ppfd.0" placeholder="from" aria-label="PPFD Flower from"><input type="number" step="any" inputmode="decimal" data-ziel="bluete.ppfd.1" placeholder="to" aria-label="PPFD Flower to"></td></tr><tr><th>Temp (°C)</th><td><input type="number" step="any" inputmode="decimal" data-ziel="veg.temp.0" placeholder="from" aria-label="Temp (°C) Veg from"><input type="number" step="any" inputmode="decimal" data-ziel="veg.temp.1" placeholder="to" aria-label="Temp (°C) Veg to"></td><td><input type="number" step="any" inputmode="decimal" data-ziel="bluete.temp.0" placeholder="from" aria-label="Temp (°C) Flower from"><input type="number" step="any" inputmode="decimal" data-ziel="bluete.temp.1" placeholder="to" aria-label="Temp (°C) Flower to"></td></tr><tr><th>Humidity (%)</th><td><input type="number" step="any" inputmode="decimal" data-ziel="veg.rf.0" placeholder="from" aria-label="Humidity (%) Veg from"><input type="number" step="any" inputmode="decimal" data-ziel="veg.rf.1" placeholder="to" aria-label="Humidity (%) Veg to"></td><td><input type="number" step="any" inputmode="decimal" data-ziel="bluete.rf.0" placeholder="from" aria-label="Humidity (%) Flower from"><input type="number" step="any" inputmode="decimal" data-ziel="bluete.rf.1" placeholder="to" aria-label="Humidity (%) Flower to"></td></tr></table></div>
+        <p class="ideal" id="zielInfo" style="font-size:.85rem"></p></div>
+      </details>
+      <p style="margin:1rem 0 0"><button type="button" class="zuruecksetzen" id="gLoeschen">🗑 Delete grow</button></p>
+    </section>
+
+    <section class="card nur-grow">
+      <h2>New entry <small class="ideal" id="ePhase" style="font-size:.9rem;font-weight:600"></small></h2>
+      <div class="eingaben">
+        <div><label for="eDatum">Date</label><input id="eDatum" type="date"></div>
+        <div><label for="eTemp">Temperature (°C)</label><input id="eTemp" type="number" step="0.1" inputmode="decimal"></div>
+        <div><label for="eRf">Humidity (%)</label><input id="eRf" type="number" step="1" inputmode="decimal"></div>
+        <div><label for="eVersatz">Leaf cooler by (°C)</label><input id="eVersatz" type="number" step="0.5" value="2" inputmode="decimal"></div>
+        <div><label>VPD</label><div class="tb-vpd" id="eVpd">–</div></div>
+        <div><label for="eEc">EC (mS/cm)</label><input id="eEc" type="number" step="0.1" inputmode="decimal"></div>
+        <div><label for="ePh">pH</label><input id="ePh" type="number" step="0.1" inputmode="decimal"></div>
+        <div><label for="ePpfd">PPFD (µmol/m²/s)</label><input id="ePpfd" type="number" step="10" inputmode="decimal"></div>
+        <div><label for="eWasser">Watered (liters)</label><input id="eWasser" type="number" step="0.1" inputmode="decimal"></div>
+        <div style="grid-column:1 / -1"><label for="eNotiz">Note</label><textarea id="eNotiz" rows="3" maxlength="2000" placeholder="e.g. switched to 12/12, tied down plant 2, slight clawing …"></textarea></div>
+      </div>
+      <div id="eCheck" class="tb-check"></div>
+      <p style="margin:1rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
+        <label class="zuruecksetzen tb-fotoknopf">📷 Add photo<input id="eFoto" type="file" accept="image/*" hidden></label><span class="ideal" id="eFotoName" style="margin:0"></span>
+        <button type="button" class="teilen-knopf" id="eSpeichern">+ Save entry</button> <span class="teilen-info" id="eInfo" aria-live="polite"></span>
+      </p>
+    </section>
+
+    <section class="card nur-grow">
+      <h2>Trend</h2>
+      <div class="segment" id="messTabs" role="group"></div>
+      <div style="margin:.8rem 0"><label for="vergleich">Compare with</label><select id="vergleich" class="kein-segment"></select></div>
+      <div id="kurve" class="tb-kurve"></div>
+    </section>
+
+    <section class="card nur-grow">
+      <h2>Entries <small class="ideal" style="font-size:.9rem">(<span id="anzahl">0</span>)</small></h2>
+      <div id="liste"></div>
+    </section>
+
+    <section class="card">
+      <h2>Back up & transfer</h2>
+      <p class="ideal" style="margin-top:0">Your data lives only in this browser. Make a backup now and then, especially before switching phones or clearing your browser data.</p>
+      <p style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
+        <button type="button" class="teilen-knopf" id="export">⬇ Download backup</button>
+        <label style="font-size:.9rem"><input type="checkbox" id="exportFotos"> include photos (larger file)</label>
+      </p>
+      <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:0">
+        <label class="zuruecksetzen tb-fotoknopf">⬆ Load backup<input id="import" type="file" accept="application/json,.json" hidden></label>
+        <button type="button" class="zuruecksetzen" id="csv">⬇ Export as table (CSV)</button>
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Why your own diary?</h2>
+      <p>Feeding charts and guidelines are a good start, but every strain and pheno reacts differently. If you record which values worked, your next run starts from your own proven targets. That's what this diary is for.</p>
+      <h2>Your data stays with you</h2>
+      <p>No account, no server. Entries and targets are stored in your browser, photos are resized and kept there too. Use the backup to move everything to a new device.</p>
+    </section>
+    <section class="card faq">
+      <h2>FAQ</h2>
+      <details><summary>Where is my data stored?</summary><p>Only in your browser on this device. There is no server and no account. Use “Download backup” to save everything as a file and load it on another device.</p></details>
+      <details><summary>What are targets per strain for?</summary><p>You enter the EC, pH, VPD and PPFD values that worked for a strain. Every new grow with that strain uses them automatically, entries outside are highlighted and the chart shows the range.</p></details>
+      <details><summary>Can I compare two grows?</summary><p>Yes. Pick a second grow in the trend view. Both curves are shown on top of each other, counted from day one, so you can compare the same stages directly.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Where is my data stored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only in your browser on this device. There is no server and no account. Use “Download backup” to save everything as a file and load it on another device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are targets per strain for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You enter the EC, pH, VPD and PPFD values that worked for a strain. Every new grow with that strain uses them automatically, entries outside are highlighted and the chart shows the range."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I compare two grows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick a second grow in the trend view. Both curves are shown on top of each other, counted from day one, so you can compare the same stages directly."
+      }
+    }
+  ]
+}
+    </script>
+  </main>
+
+  <footer>
+    <a href="./">← All calculators</a> · <a href="my-grow.html">My Grow</a><br><br>For adults only. Only grow where home cultivation is legal where you live. All information without guarantee.<br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a> · <a href="about.html">About</a>
+  </footer>
+  <script src="../tagebuch.js?v=2"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
+  <script src="../menue.js?v=5"></script>
+</body>
+</html>
