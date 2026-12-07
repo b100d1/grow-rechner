@@ -871,3 +871,21 @@ span.sb-knoten { cursor: default; }
 .neu-liste a:hover { border-color: var(--accent); }
 .neu-liste b { display: block; color: var(--accent); margin-bottom: .2rem; }
 .neu-liste span { display: block; color: var(--muted); font-size: .9rem; }
+/* Outdoor-Kalender: Wetter-Check */
+.wt-suche { display: flex; flex-wrap: wrap; gap: .5rem; }
+.wt-suche input { flex: 1 1 180px; min-width: 0; }
+#wetterErgebnis h3 { margin: 1rem 0 .5rem; }
+.wt-warnung { border-left: 5px solid #e2b93b; border-radius: 8px; padding: .5rem .7rem; margin: .4rem 0; background: var(--card); text-align: left; }
+.wt-warnung summary { cursor: pointer; }
+.wt-warnung small { display: block; color: var(--muted); }
+.wt-warnung.wt-orange { border-color: #e8853b; }
+.wt-warnung.wt-rot { border-color: #d0453a; }
+.wt-warnung.wt-violett { border-color: #8e3ab0; }
+.wt-ruhig { background: color-mix(in srgb, var(--accent) 14%, transparent); border-radius: 8px; padding: .6rem .8rem; }
+.wt-tage { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+.wt-tage li { display: grid; grid-template-columns: 6.5rem 1fr; gap: .1rem .6rem; padding: .5rem .7rem; border-radius: 8px; border-left: 5px solid var(--accent); background: color-mix(in srgb, var(--accent) 6%, transparent); text-align: left; }
+.wt-tage li.wt-gelb { border-color: #e2b93b; background: rgba(226, 185, 59, .14); }
+.wt-tage li.wt-rot { border-color: #d0453a; background: rgba(217, 119, 106, .18); }
+.wt-datum { font-weight: 700; }
+.wt-werte { color: var(--muted); font-size: .9rem; }
+.wt-tipp { grid-column: 1 / -1; font-size: .92rem; }

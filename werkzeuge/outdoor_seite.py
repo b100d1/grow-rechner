@@ -38,7 +38,7 @@ html = f'''<!DOCTYPE html>
   <meta property="og:url" content="https://grow-rechner.com/outdoor-kalender.html">
   <meta property="og:image" content="https://grow-rechner.com/vorschau/erntezeit-rechner.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=18">
   <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2f5e3b">
 </head>
@@ -69,6 +69,19 @@ html = f'''<!DOCTYPE html>
       <ol class="ol-zeitplan" id="zeitplan"></ol>
       <p class="ideal" id="regionTipp"></p>
       <p style="margin-bottom:0"><button type="button" class="teilen-knopf" id="ics">📅 In den Kalender übernehmen</button> <span class="teilen-info" id="icsInfo" aria-live="polite"></span></p>
+    </section>
+
+    <section class="card" id="wetter">
+      <h2>⛈️ Wetter-Check: Sturm, Frost, Hagel</h2>
+      <p style="margin-top:0">Live-Warnungen des Deutschen Wetterdienstes und die nächsten 7 Tage, übersetzt in Tipps für deine Pflanzen draußen.</p>
+      <div class="wt-suche">
+        <input id="wetterOrt" type="text" placeholder="Ort oder PLZ, z. B. 31241" autocomplete="postal-code" aria-label="Ort oder Postleitzahl">
+        <button type="button" class="teilen-knopf" id="wetterSuchen">Prüfen</button>
+        <button type="button" class="teilen-knopf" id="wetterStandort">📍 Mein Standort</button>
+      </div>
+      <p class="teilen-info" id="wetterStatus" aria-live="polite"></p>
+      <div id="wetterErgebnis" hidden></div>
+      <p class="werbehinweis" style="margin-bottom:0">Daten: <a href="https://www.dwd.de/" target="_blank" rel="noopener">Deutscher Wetterdienst</a> über <a href="https://brightsky.dev/" target="_blank" rel="noopener">Bright Sky</a> und <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Abgefragt wird erst, wenn du einen Ort eingibst. Ohne Gewähr, im Zweifel gilt <a href="https://www.dwd.de/DE/wetter/warnungen/warnWetter_node.html" target="_blank" rel="noopener">warnwetter.de</a>. <a href="datenschutz.html#wetter">Datenschutz</a></p>
     </section>
 
     <section class="card nl-hinweis" data-newsletter hidden>
@@ -103,6 +116,7 @@ html = f'''<!DOCTYPE html>
   </footer>
   <script src="sorten-daten.js?v=1"></script>
   <script src="outdoor.js?v=1"></script>
+  <script src="wetter.js?v=1"></script>
   <script src="newsletter.js?v=2"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
   <script src="menue.js?v=9"></script>
