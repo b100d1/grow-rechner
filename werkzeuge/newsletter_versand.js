@@ -83,13 +83,20 @@ function mail(kontakt) {
  <a href="{{ unsubscribe }}" style="color:#5d6559">Abmelden</a> · <a href="mailto:info@grow-rechner.com?subject=Grow-Plan%20abmelden" style="color:#5d6559">per Mail abmelden</a> · <a href="https://grow-rechner.com/datenschutz.html#newsletter" style="color:#5d6559">Datenschutz</a> · <a href="https://grow-rechner.com/impressum.html" style="color:#5d6559">Impressum</a><br>
  Grow-Rechner · grow-rechner.com</p>
 </div></body></html>`;
-  return { betreff, html, s };
+  const text = [`Dein Plan für diese Woche: Tag ${s.tage + 1} · ${phase}`, `${L(v.titel)}${sorte ? " · " + sorte : ""}`, "",
+    `${zeile.de || ""} – für ${liter.toLocaleString("de-DE")} Liter Wasser:`,
+    ...(mengen.length ? mengen.map(m => `- ${m.name}: ${m.menge} ${m.einheit}`) : ["- diese Woche nur Wasser mit eingestelltem pH-Wert"]),
+    v.ph ? `Ziel-pH: ${v.ph}` : "", naechster ? `Nächste Änderung ab ${naechster.von.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" })}: ${naechster.titel}` : "", "",
+    `Tipp der Woche: ${tippDerWoche(s, z)}`, "", `Im Dünger-Rechner öffnen: ${link}`, "",
+    "Du bekommst diese Mail, weil du dich auf grow-rechner.com für den Grow-Plan angemeldet hast.",
+    "Abmelden: {{ unsubscribe }}", "Datenschutz: https://grow-rechner.com/datenschutz.html · Impressum: https://grow-rechner.com/impressum.html"].filter((x, i, a) => x !== "" || a[i - 1] !== "").join("\n");
+  return { betreff, html, text, s };
 }
 
 function senden(an, m) {
   return api("POST", "/smtp/email", {
     sender: { name: "Grow-Rechner", email: CFG.absender }, to: [{ email: an }], replyTo: { email: CFG.absender },
-    subject: m.betreff, htmlContent: m.html, tags: ["grow-plan"],
+    subject: m.betreff, htmlContent: m.html, textContent: m.text, tags: ["grow-plan"],
     headers: { "List-Unsubscribe": "<mailto:info@grow-rechner.com?subject=Grow-Plan%20abmelden>" },
   });
 }

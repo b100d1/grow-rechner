@@ -52,6 +52,7 @@ SEITEN = [
       <h2>Keine Mail bekommen?</h2>
       <ul>
         <li>Schau im <strong>Spam- oder Werbung-Ordner</strong> nach. Absender ist <strong>info@grow-rechner.com</strong>.</li>
+        <li>Liegt sie dort: bitte auf <strong>„Kein Spam“</strong> tippen und <strong>info@grow-rechner.com</strong> zu deinen Kontakten hinzufügen. Dann kommen die Montags-Mails sicher im Posteingang an.</li>
         <li>Die Mail kann ein paar Minuten dauern.</li>
         <li>Erst nach dem Bestätigen bekommst du Mails von uns. Ohne Bestätigung wirst du nicht eingetragen.</li>
       </ul>
@@ -67,6 +68,7 @@ SEITEN = [
         <li>Was diese Woche wichtig ist, z. B. Umstellen auf Blüte, Spülen oder Erntezeitpunkt prüfen.</li>
         <li>Ab und zu: neue Rechner und Ratgeber.</li>
       </ul>
+      <p><strong>Tipp:</strong> Füg <strong>info@grow-rechner.com</strong> zu deinen Kontakten hinzu. Dann landet dein Grow-Plan nicht im Spam.</p>
       <p>Abmelden geht jederzeit mit einem Klick unten in jeder Mail.</p>
       <p style="margin-bottom:0"><a class="teilen-knopf" style="display:inline-block;text-decoration:none" href="./">Zu den Rechnern →</a></p>
     </section>'''),
