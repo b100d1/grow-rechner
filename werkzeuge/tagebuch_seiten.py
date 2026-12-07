@@ -62,6 +62,12 @@ TX["de"].update(lex_l="Bekannte Sorte aus dem Lexikon übernehmen", lex_ph="z. B
   lex_hinweis='Über 100 Sorten und Landrassen mit Abstammung, siehe <a href="sorten.html">Sorten-Lexikon</a>. Vorfahren, die du schon angelegt hast, werden wiederverwendet.', lex_meine="Deine Genetiken")
 TX["en"].update(lex_l="Add a known strain from the library", lex_ph="e.g. Gelato, Wedding Cake, OG Kush …", lex_k="Add family tree", lex_link="View in strain library →",
   lex_hinweis='Over 100 strains and landraces with lineage, see the <a href="strains.html">strain library</a>. Ancestors you already have are reused.', lex_meine="Your strains")
+TX["de"].update(tl_h="Grow teilen", tl_p="Zeig deinen Grow in deiner Story, in der WhatsApp-Gruppe oder deinem Verein: als Bild oder als Link, unter dem jeder Verlauf, Werte und Stammbaum ansehen kann. Ohne Anmeldung.",
+  tl_notizen="Notizen mitteilen", tl_stamm="Stammbaum mitteilen", tl_link="🔗 Link erstellen", tl_bild="📷 Als Bild teilen", tl_kopieren="Link kopieren", tl_ansehen="Ansehen →",
+  tl_hinweis="Die Daten stecken nur im Link selbst, nichts wird auf einem Server gespeichert. Fotos sind im Link nicht enthalten, nur im Bild. Wer den Link hat, kann den Grow sehen.")
+TX["en"].update(tl_h="Share your grow", tl_p="Show your grow in your story, a group chat or your club: as an image or as a link where anyone can view trends, values and family tree. No sign-up.",
+  tl_notizen="Include notes", tl_stamm="Include family tree", tl_link="🔗 Create link", tl_bild="📷 Share as image", tl_kopieren="Copy link", tl_ansehen="View →",
+  tl_hinweis="The data lives only inside the link, nothing is stored on a server. Photos are not part of the link, only of the image. Anyone with the link can see the grow.")
 for _l in S: S[_l].update(TX[_l])
 S["de"]["faq"].append(("Wie funktioniert der Stammbaum?", "In der Genetik-Bibliothek legst du Sorten, ausgewählte Phenos, Mutterpflanzen und eigene Kreuzungen an und gibst jeweils an, wovon sie abstammen. Bei einer Kreuzung wählst du Mutter und Vater sowie die Generation (F1, F2, S1, BX …). Der Stammbaum zeigt dann alle Vorfahren über mehrere Generationen, dazu die Nachkommen und alle Grows mit dieser Genetik."))
 S["en"]["faq"].append(("How does the family tree work?", "In the strain library you add strains, selected phenos, mother plants and your own crosses, each with what it comes from. For a cross you pick mother, father and generation (F1, F2, S1, BX …). The family tree then shows all ancestors across several generations, plus offspring and every grow with that strain."))
@@ -233,6 +239,25 @@ def seite(s):
       </div>
     </section>
 
+    <section class="card nur-grow ergebnis" id="teilenKarte">
+      <h2>{s["tl_h"]}</h2>
+      <p class="ideal" style="margin-top:0">{s["tl_p"]}</p>
+      <p style="display:flex;gap:1.2rem;flex-wrap:wrap;margin:.4rem 0 .8rem">
+        <label style="font-size:.95rem"><input type="checkbox" id="tlNotizen"> {s["tl_notizen"]}</label>
+        <label style="font-size:.95rem"><input type="checkbox" id="tlStamm" checked> {s["tl_stamm"]}</label>
+      </p>
+      <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.4rem">
+        <button type="button" class="teilen-knopf" id="tlLink">{s["tl_link"]}</button>
+        <button type="button" class="teilen-knopf" id="tlBild">{s["tl_bild"]}</button>
+        <span class="teilen-info" id="tlInfo" aria-live="polite"></span>
+      </p>
+      <div id="tlErgebnis" hidden>
+        <input id="tlUrl" type="text" readonly style="width:100%" aria-label="{s["tl_link"]}">
+        <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:0"><button type="button" class="zuruecksetzen" id="tlKopieren">{s["tl_kopieren"]}</button><a class="zuruecksetzen" id="tlOeffnen" target="_blank" rel="noopener">{s["tl_ansehen"]}</a></p>
+      </div>
+      <p class="ideal" style="font-size:.85rem;margin-bottom:0">{s["tl_hinweis"]}</p>
+    </section>
+
     <section class="card">
       <h2>{s["k_sicher"]}</h2>
       <p class="ideal" style="margin-top:0">{s["sicher_p"]}</p>
@@ -261,7 +286,8 @@ def seite(s):
   </footer>
   <script src="{p}sorten-daten.js?v=1"></script>
   <script src="{p}stammbaum.js?v=1"></script>
-  <script src="{p}tagebuch.js?v=5"></script>
+  <script src="{p}grow-teilen.js?v=1"></script>
+  <script src="{p}tagebuch.js?v=6"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
   <script src="{p}menue.js?v=6"></script>
 </body>

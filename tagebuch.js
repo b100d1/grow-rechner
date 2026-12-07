@@ -566,6 +566,35 @@
     $("genDetail").scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
+
+  // ---------- Grow teilen (grow-teilen.js) ----------
+  const tlInfo = txt => { $("tlInfo").textContent = txt; if (txt) setTimeout(() => { if ($("tlInfo").textContent === txt) $("tlInfo").textContent = ""; }, 3500); };
+  const tlOptionen = () => ({ notizen: $("tlNotizen").checked, stammbaum: $("tlStamm").checked });
+  $("tlLink").addEventListener("click", async () => {
+    const g = grow(); if (!g || !window.GrowTeilen) return;
+    if (!eintraegeVon(g.id).length) { tlInfo(t("Erst ein paar Einträge machen.", "Add a few entries first.")); return; }
+    try {
+      const code = await GrowTeilen.packen(GrowTeilen.ausTagebuch(D, g, tlOptionen()));
+      const url = new URL(EN ? "shared-grow.html" : "grow-ansehen.html", location.href).href + "#g=" + code;
+      $("tlUrl").value = url; $("tlOeffnen").href = url; $("tlErgebnis").hidden = false;
+      if (navigator.share) { try { await navigator.share({ title: g.name, text: t("Mein Grow im Grow-Tagebuch", "My grow in the grow diary"), url }); return; } catch (e) {} }
+      $("tlUrl").select();
+    } catch (e) { tlInfo(t("Link konnte nicht erstellt werden.", "Could not create the link.")); }
+  });
+  $("tlKopieren").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("tlUrl").value); tlInfo(t("✓ Kopiert", "✓ Copied")); } catch (e) { $("tlUrl").select(); document.execCommand("copy"); tlInfo(t("✓ Kopiert", "✓ Copied")); }
+  });
+  $("tlBild").addEventListener("click", async () => {
+    const g = grow(); if (!g || !window.GrowTeilen) return;
+    tlInfo(t("Bild wird erstellt …", "Creating image …"));
+    let foto = null;
+    const mitFoto = eintraegeVon(g.id).filter(e => e.foto).pop();
+    if (mitFoto) { try { foto = await fotoLaden(mitFoto.foto); } catch (e) {} }
+    const blob = await GrowTeilen.bild(GrowTeilen.ausTagebuch(D, g, { notizen: false, stammbaum: true }), foto);
+    const r = await GrowTeilen.teilenOderLaden(blob, `grow-${g.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "tagebuch"}.png`);
+    tlInfo(r === "geladen" ? t("✓ Bild gespeichert", "✓ Image saved") : r === "geteilt" ? t("✓ Geteilt", "✓ Shared") : "");
+  });
+
   // ---------- Start ----------
   laden();
   try { aktiv = localStorage.getItem(AKTIV); } catch (e) {}

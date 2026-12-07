@@ -154,6 +154,25 @@
       </div>
     </section>
 
+    <section class="card nur-grow ergebnis" id="teilenKarte">
+      <h2>Grow teilen</h2>
+      <p class="ideal" style="margin-top:0">Zeig deinen Grow in deiner Story, in der WhatsApp-Gruppe oder deinem Verein: als Bild oder als Link, unter dem jeder Verlauf, Werte und Stammbaum ansehen kann. Ohne Anmeldung.</p>
+      <p style="display:flex;gap:1.2rem;flex-wrap:wrap;margin:.4rem 0 .8rem">
+        <label style="font-size:.95rem"><input type="checkbox" id="tlNotizen"> Notizen mitteilen</label>
+        <label style="font-size:.95rem"><input type="checkbox" id="tlStamm" checked> Stammbaum mitteilen</label>
+      </p>
+      <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.4rem">
+        <button type="button" class="teilen-knopf" id="tlLink">🔗 Link erstellen</button>
+        <button type="button" class="teilen-knopf" id="tlBild">📷 Als Bild teilen</button>
+        <span class="teilen-info" id="tlInfo" aria-live="polite"></span>
+      </p>
+      <div id="tlErgebnis" hidden>
+        <input id="tlUrl" type="text" readonly style="width:100%" aria-label="🔗 Link erstellen">
+        <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:0"><button type="button" class="zuruecksetzen" id="tlKopieren">Link kopieren</button><a class="zuruecksetzen" id="tlOeffnen" target="_blank" rel="noopener">Ansehen →</a></p>
+      </div>
+      <p class="ideal" style="font-size:.85rem;margin-bottom:0">Die Daten stecken nur im Link selbst, nichts wird auf einem Server gespeichert. Fotos sind im Link nicht enthalten, nur im Bild. Wer den Link hat, kann den Grow sehen.</p>
+    </section>
+
     <section class="card">
       <h2>Sichern & übertragen</h2>
       <p class="ideal" style="margin-top:0">Deine Daten liegen nur in diesem Browser. Mach ab und zu eine Sicherung, vor allem vor einem Handywechsel oder wenn du den Browserverlauf löschst.</p>
@@ -227,7 +246,8 @@
   </footer>
   <script src="sorten-daten.js?v=1"></script>
   <script src="stammbaum.js?v=1"></script>
-  <script src="tagebuch.js?v=5"></script>
+  <script src="grow-teilen.js?v=1"></script>
+  <script src="tagebuch.js?v=6"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
   <script src="menue.js?v=6"></script>
 </body>
