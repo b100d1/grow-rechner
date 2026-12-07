@@ -21,6 +21,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-06 | Reel | Was kostet dein erster Grow? | druck/reel-grow-kosten.mp4 | erinnert |
 | 2026-12-07 | Story | Teaser vormittags: „Heute Abend: Woher kommt eigentlich Gelato?“ + Umfrage-Sticker „Weißt du's? Ja / Keine Ahnung“ (unten in die freie Fläche) | instagram/story-genetik-gelato.jpg | erinnert |
 | 2026-12-07 | Beitrag | Genetik-Serie 1: Woher kommt eigentlich Gelato? | instagram/13-genetik-gelato | erinnert |
+| 2026-12-08 | Story | NEU: Grow-Plan per Mail. Link-Sticker → grow-rechner.com/newsletter.html (Text: „Jetzt anmelden“) unten auf „hier anmelden“ | instagram/story-newsletter.jpg | geplant |
 | 2026-12-08 | Beitrag | 4 Gründe für gelbe Blätter (→ Mangel-Diagnose) | instagram/16-gelbe-blaetter | geplant |
 | 2026-12-09 | Beitrag | Schimmel in der Blüte vermeiden (Luftfeuchte) | instagram/17-luftfeuchte-bluete | geplant |
 | 2026-12-10 | Beitrag | Welcher Lüfter passt? | instagram/06-abluft | geplant |

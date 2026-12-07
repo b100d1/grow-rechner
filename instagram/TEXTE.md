@@ -392,3 +392,7 @@ In welcher Reihenfolge mischst du? 👇
 
 #dünger #growtips #homegrow #growbox #hydroponik #indoorgarden #growrechner
 ```
+
+### Story · Grow-Plan per Mail (`story-newsletter.jpg`, Di 08.12., vormittags)
+Link-Sticker: `https://grow-rechner.com/newsletter.html` · Sticker-Text: „Jetzt anmelden“ · Sticker unten auf „hier anmelden“ setzen.
+Optional als 2. Story-Bild: Umfrage-Sticker „Würdest du sowas nutzen? Ja / Brauch ich nicht“.
