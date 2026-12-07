@@ -28,7 +28,7 @@ for s in S.values():
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{s["titel"]}</title>
   <meta name="robots" content="noindex, follow">
-  <link rel="stylesheet" href="{p}style.css?v=16">
+  <link rel="stylesheet" href="{p}style.css?v=17">
   <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
   <link rel="icon" href="{p}favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
@@ -81,7 +81,7 @@ for s in S.values():
   <script src="{p}grow-teilen.js?v=1"></script>
   <script src="{p}grow-ansehen.js?v=1"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="{p}menue.js?v=8"></script>
+  <script src="{p}menue.js?v=9"></script>
 </body>
 </html>
 '''

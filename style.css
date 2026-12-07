@@ -846,3 +846,28 @@ span.sb-knoten { cursor: default; }
 .hm-preis a { display: block; font-weight: 600; font-size: .9rem; }
 .hm-details summary { cursor: pointer; font-weight: 600; color: var(--accent); margin: .3rem 0; }
 .hm-kasten h2 { margin: 0; }
+
+/* ---------- Outdoor-Kalender ---------- */
+.ol-bewertung { font-weight: 700; border-radius: 10px; padding: .7rem .9rem; text-align: left; }
+.ol-ok { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.ol-mittel { background: rgba(226, 185, 59, .22); }
+.ol-schlecht { background: rgba(217, 119, 106, .22); }
+.ol-balken { margin: 1rem 0 .4rem; }
+.ol-monate { display: grid; grid-template-columns: repeat(9, 1fr); font-size: .75rem; color: var(--muted); margin-bottom: .25rem; }
+.ol-monate span { border-left: 1px solid var(--border); padding-left: 3px; }
+.ol-spur { position: relative; height: 34px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; }
+.ol-seg { position: absolute; top: 4px; bottom: 4px; border-radius: 6px; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: .7rem; font-weight: 700; color: #fff; white-space: nowrap; }
+.ol-vor { background: #9fc7a8; } .ol-wachs { background: #3f8a5f; } .ol-bluete { background: #c49a1c; }
+.ol-frost { position: absolute; top: -2px; transform: translateX(-50%); font-size: 1.1rem; }
+.ol-heute { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--text); }
+.ol-zeitplan { text-align: left; padding-left: 1.2rem; }
+.ol-zeitplan li { margin: .55rem 0; } .ol-zeitplan b { display: block; } .ol-zeitplan span { color: var(--muted); font-size: .92rem; }
+.ol-ergebnis-links #regionTipp { text-align: left; }
+/* Startseite: Neu-Kasten */
+.neu-box { margin: 0 0 1.5rem; }
+.neu-box h2 { margin-top: 0; }
+.neu-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.neu-liste a { display: block; padding: .7rem .8rem; border: 1px solid var(--border); border-radius: 10px; text-decoration: none; color: inherit; height: 100%; box-sizing: border-box; }
+.neu-liste a:hover { border-color: var(--accent); }
+.neu-liste b { display: block; color: var(--accent); margin-bottom: .2rem; }
+.neu-liste span { display: block; color: var(--muted); font-size: .9rem; }

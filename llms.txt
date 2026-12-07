@@ -17,6 +17,7 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [EC-Rechner](https://grow-rechner.com/ec-rechner.html): Leitungs- und Osmosewasser auf den Ziel-EC mischen, mit ppm-Umrechnung.
 - [Ertrags-Rechner](https://grow-rechner.com/ertrags-rechner.html): Wie viel Ertrag bringt mein Growzelt? Schätzung in Gramm aus Zeltgröße, echter LED-Leistung, Medium und Erfahrung, mit Gramm pro Watt und pro m².
 - [Erntezeit-Rechner](https://grow-rechner.com/erntezeit-rechner.html): Wann ist die Pflanze erntereif? Zeitplan vom Keimen bis zur Ernte.
+- [Outdoor-Kalender](https://grow-rechner.com/outdoor-kalender.html): Outdoor-Saison in Deutschland planen: Keimen, Rausstellen, Blüte und Ernte je Region mit Frost-Check.
 - [Trocknungs-Rechner](https://grow-rechner.com/trocknungs-rechner.html): Trockengewicht, Trocknungsklima, Netz oder DryFerm-Beutel.
 - [Stromkosten-Rechner](https://grow-rechner.com/stromkosten-rechner.html): Was kostet der Strom für Growbox und Lampe?
 - [Grow-Kosten-Rechner](https://grow-rechner.com/kosten-rechner.html): Gesamtkosten eines Grows pro Gramm.
