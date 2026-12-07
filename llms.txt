@@ -23,6 +23,7 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [Setup-Planer](https://grow-rechner.com/setup-planer.html): Komplette Einkaufsliste und Kosten für den ersten Grow, passend zur Zeltgröße.
 - [Vereins-Planer](https://grow-rechner.com/verein.html): Für Anbauvereinigungen: Düngeplan für mehrere Zelte (Gießkanne, Tropfbewässerung, Ebbe-Flut, DWC), heutige Düngung je Zelt, Gießpläne zum Ausdrucken, Link für Mitglieder und Widget für die Vereins-Website.
 - [Grow-Tagebuch](https://grow-rechner.com/tagebuch.html): Mehrere Grows, eigene Zielwerte pro Genetik, Temperatur/Luftfeuchte/VPD/EC/pH/PPFD als Verlauf, Runs vergleichen, Fotos. Daten bleiben lokal im Browser. Mit Mutterpflanzen, Steckling-Protokoll und Stammbaum eigener Kreuzungen.
+- [Mängel & Probleme](https://grow-rechner.com/diagnose.html#alleMaengel): 16 Seiten zu Nährstoffmängeln (Stickstoff, Magnesium, Calcium, Kalium, Eisen, Phosphor, pH-Blockade, Überdüngung), Staunässe, Licht- und Hitzestress, Spinnmilben, Trauermücken, Mehltau und Grauschimmel: erkennen, Ursachen, Lösung.
 - [Sorten-Lexikon](https://grow-rechner.com/sorten.html): Über 100 Sorten und Landrassen mit Abstammung, Stammbaum, Züchter und Blütezeit; jede Angabe als gesichert, laut Züchter oder umstritten gekennzeichnet.
 - [Mangel-Diagnose](https://grow-rechner.com/diagnose.html): Gelbe Blätter, braune Spitzen, Flecken – Symptome anklicken oder Foto per KI prüfen lassen.
 
@@ -56,6 +57,7 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [Deficiency diagnosis](https://grow-rechner.com/en/diagnosis.html)
 - [My Grow](https://grow-rechner.com/en/my-grow.html): grow schedule.
 - [Grow diary](https://grow-rechner.com/en/diary.html): several grows, targets per strain, trend charts, run comparison, photos; data stays in the browser; mother plants, clone log and family tree of your own crosses.
+- [Deficiencies & problems](https://grow-rechner.com/en/diagnosis.html#alleMaengel): 16 pages on nutrient deficiencies, nutrient burn, pH lockout, overwatering, light and heat stress, spider mites, fungus gnats, powdery mildew and bud rot.
 - [Strain library](https://grow-rechner.com/en/strains.html): 100+ strains and landraces with lineage, family tree, breeder and flowering time, each marked as accepted, breeder-stated or disputed.
 
 ## Guides (English)

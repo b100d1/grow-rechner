@@ -158,6 +158,13 @@
         <a class="kachel" href="vpd-calculator.html"><div class="symbol"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9 14.5a3 3 0 0 0 3 3"/></svg></div><h3>VPD Calculator</h3><p>Are your temperature and humidity right?</p></a>
       </div>
     </section>
+    <!-- MANGEL-UEBERSICHT (erzeugt mit werkzeuge/mangel_seiten.py) -->
+    <section class="card" id="alleMaengel">
+      <h2>All deficiencies and problems in detail</h2>
+      <p class="ideal" style="margin-top:0">How to spot it, causes, a step-by-step fix and what it's easily confused with.</p>
+      <h3>Nutrients</h3><div class="gen-chips"><a class="tb-chip" href="diagnosis-nitrogen-deficiency.html">Nitrogen deficiency</a><a class="tb-chip" href="diagnosis-nitrogen-toxicity.html">Nitrogen toxicity</a><a class="tb-chip" href="diagnosis-nutrient-burn.html">Nutrient burn</a><a class="tb-chip" href="diagnosis-magnesium-deficiency.html">Magnesium deficiency</a><a class="tb-chip" href="diagnosis-calcium-deficiency.html">Calcium deficiency</a><a class="tb-chip" href="diagnosis-potassium-deficiency.html">Potassium deficiency</a><a class="tb-chip" href="diagnosis-iron-deficiency.html">Iron deficiency</a><a class="tb-chip" href="diagnosis-phosphorus-deficiency.html">Phosphorus deficiency</a><a class="tb-chip" href="diagnosis-ph-lockout.html">Wrong pH</a></div><h3>Watering, light &amp; climate</h3><div class="gen-chips"><a class="tb-chip" href="diagnosis-overwatering.html">Overwatering</a><a class="tb-chip" href="diagnosis-light-burn.html">Light burn</a><a class="tb-chip" href="diagnosis-heat-stress.html">Heat stress</a></div><h3>Pests &amp; mould</h3><div class="gen-chips"><a class="tb-chip" href="diagnosis-spider-mites.html">Spider mites</a><a class="tb-chip" href="diagnosis-fungus-gnats.html">Fungus gnats</a><a class="tb-chip" href="diagnosis-powdery-mildew.html">Powdery mildew</a><a class="tb-chip" href="diagnosis-bud-rot.html">Bud rot</a></div>
+    </section>
+    <!-- /MANGEL-UEBERSICHT -->
   </main>
 
   <footer>
@@ -279,6 +286,8 @@
         '<p class="ideal" style="font-size:.85rem">A guide without guarantee. Several causes can occur at the same time.</p>';
     }
     for (const el of document.querySelectorAll("main input, main select")) el.addEventListener("input", berechne);
+    // Symptome per Link vorauswählen, z. B. diagnose.html?s=s_gelb_unten,s_langsam (von den Mangel-Seiten)
+    (new URLSearchParams(location.search).get("s") || "").split(",").forEach(id => { const cb = /^s_[a-z_]+$/.test(id) && document.getElementById(id); if (cb && cb.type === "checkbox") cb.checked = true; });
     berechne();
   </script>
   <script src="../teilen.js"></script>

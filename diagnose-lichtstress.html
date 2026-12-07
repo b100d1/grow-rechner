@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<!-- GROW-RECHNER – Mangel-/Problemseite (erzeugt mit werkzeuge/mangel_seiten.py aus mangel_inhalt.py – dort ändern) -->
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lichtstress erkennen: ausgebleichte Blätter unter der Lampe | Grow-Rechner</title>
+  <meta name="description" content="Lichtstress erkennen und beheben: oberste Blätter direkt unter der Lampe bleichen aus oder werden gelb-weiß. Mit PPFD-Richtwerten und Lampenabstand.">
+  <link rel="canonical" href="https://grow-rechner.com/diagnose-lichtstress.html">
+  <link rel="alternate" hreflang="de" href="https://grow-rechner.com/diagnose-lichtstress.html">
+  <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/diagnosis-light-burn.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Grow-Rechner">
+  <meta property="og:title" content="Lichtstress erkennen: ausgebleichte Blätter unter der Lampe">
+  <meta property="og:description" content="Lichtstress erkennen und beheben: oberste Blätter direkt unter der Lampe bleichen aus oder werden gelb-weiß. Mit PPFD-Richtwerten und Lampenabstand.">
+  <meta property="og:url" content="https://grow-rechner.com/diagnose-lichtstress.html">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/diagnose.jpg?v=3">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2f5e3b">
+</head>
+
+<body>
+  <nav class="kopfleiste" aria-label="Hauptmenü">
+    <a class="marke" href="./"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span>Grow-Rechner</span></a>
+    <div class="nav-links sprache"><a href="diagnose.html">Diagnose</a><a class="sprache-link" href="en/diagnosis-light-burn.html" hreflang="en" lang="en">English</a></div>
+  </nav>
+  <header>
+    <p class="ideal" style="margin:0 0 .3rem"><a href="diagnose.html">Mangel-Diagnose</a> › Gießen, Licht &amp; Klima</p>
+    <h1>Lichtstress: Blätter bleichen aus</h1>
+    <p>Zu viel Licht verbrennt die obersten Blätter. Moderne LEDs sind stark, und gerade wenn die Pflanze in der Blüte nach oben wächst, kommt sie der Lampe schnell zu nah.</p>
+  </header>
+
+  <main>
+    <section class="card mg-erkennen">
+      <div class="mg-bilder"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="1" width="26" height="3" rx="1.5" fill="#f3d36b"/><path d="M20 38 L20 9" stroke="#4f7a3a" stroke-width="2.2" stroke-linecap="round"/><g transform="translate(20 12) rotate(-160)"><path d="M0 0 C2.75 -3.74 7.699999999999999 -3.3 11 0 C7.699999999999999 3.3 2.75 3.74 0 0Z" fill="#f3f3ee" stroke="rgba(0,0,0,.18)" stroke-width=".6"/><path d="M0 0 L10.120000000000001 0" stroke="rgba(0,0,0,.25)" stroke-width=".8"/></g><g transform="translate(20 12) rotate(-20)"><path d="M0 0 C2.75 -3.74 7.699999999999999 -3.3 11 0 C7.699999999999999 3.3 2.75 3.74 0 0Z" fill="#f3f3ee" stroke="rgba(0,0,0,.18)" stroke-width=".6"/><path d="M0 0 L10.120000000000001 0" stroke="rgba(0,0,0,.25)" stroke-width=".8"/></g><g transform="translate(20 21) rotate(-160)"><path d="M0 0 C3.5 -4.760000000000001 9.799999999999999 -4.2 14 0 C9.799999999999999 4.2 3.5 4.760000000000001 0 0Z" fill="#6aa84f" stroke="rgba(0,0,0,.18)" stroke-width=".6"/><path d="M0 0 L12.88 0" stroke="rgba(0,0,0,.25)" stroke-width=".8"/></g><g transform="translate(20 21) rotate(-20)"><path d="M0 0 C3.5 -4.760000000000001 9.799999999999999 -4.2 14 0 C9.799999999999999 4.2 3.5 4.760000000000001 0 0Z" fill="#6aa84f" stroke="rgba(0,0,0,.18)" stroke-width=".6"/><path d="M0 0 L12.88 0" stroke="rgba(0,0,0,.25)" stroke-width=".8"/></g><g transform="translate(20 30) rotate(-160)"><path d="M0 0 C4 -5.44 11.2 -4.8 16 0 C11.2 4.8 4 5.44 0 0Z" fill="#6aa84f" stroke="rgba(0,0,0,.18)" stroke-width=".6"/><path d="M0 0 L14.72 0" stroke="rgba(0,0,0,.25)" stroke-width=".8"/></g><g transform="translate(20 30) rotate(-20)"><path d="M0 0 C4 -5.44 11.2 -4.8 16 0 C11.2 4.8 4 5.44 0 0Z" fill="#6aa84f" stroke="rgba(0,0,0,.18)" stroke-width=".6"/><path d="M0 0 L14.72 0" stroke="rgba(0,0,0,.25)" stroke-width=".8"/></g><g transform="translate(20 10) rotate(-90)"><path d="M0 0 C2.25 -3.06 6.3 -2.6999999999999997 9 0 C6.3 2.6999999999999997 2.25 3.06 0 0Z" fill="#f3f3ee" stroke="rgba(0,0,0,.18)" stroke-width=".6"/><path d="M0 0 L8.280000000000001 0" stroke="rgba(0,0,0,.25)" stroke-width=".8"/></g></svg></div>
+      <h2>So erkennst du es</h2>
+      <ul class="liste-check"><li>Die <b>obersten Blätter direkt unter der Lampe</b> bleichen aus, gelb bis fast weiß</li><li>Tiefere Blätter bleiben grün</li><li>Blüten ganz oben können ebenfalls ausbleichen</li><li>Oft zusammen mit nach oben gerollten Blättern</li></ul>
+    </section>
+
+    <section class="card">
+      <h2>Häufige Ursachen</h2>
+      <ul><li>Lampe hängt zu tief oder läuft auf 100 %</li><li>Die Pflanze ist in der Blüte gestreckt und näher an die Lampe gewachsen</li><li>Zu viel Licht für die Phase (Sämlinge brauchen deutlich weniger)</li><li>Zusätzlich hohe Temperatur unter der Lampe</li></ul>
+    </section>
+
+    <section class="card ergebnis mg-loesung">
+      <h2>So behebst du es</h2>
+      <ol class="mg-schritte"><li>Lampe höher hängen oder dimmen</li><li>Mit dem Licht-Rechner prüfen, ob die PPFD zur Phase passt: Sämling 100–300, Wachstum 300–600, Blüte 600–900 µmol/m²/s</li><li>Herstellerangaben zum Mindestabstand beachten</li><li>Ausgebleichte Blätter erholen sich nicht, neue Blätter sollten normal grün wachsen</li></ol>
+      <p style="margin-bottom:0" class="gen-chips"><a class="tb-chip" href="licht-rechner.html">Licht-Rechner</a></p>
+    </section>
+
+    <section class="card">
+      <h2>Verwechslungsgefahr</h2>
+      <ul><li>Bei <b>Eisenmangel</b> werden ebenfalls neue Blätter hell, aber unabhängig von der Lampe und oft mit grünen Adern <a href="diagnose-eisenmangel.html">Mehr dazu →</a></li><li>Bei <b>Hitzestress</b> rollen sich die Blätter zuerst nach oben <a href="diagnose-hitzestress.html">Mehr dazu →</a></li></ul>
+      <h2>Vorbeugen</h2>
+      <ul style="margin-bottom:0"><li>Lichtstärke langsam steigern statt sofort 100 %</li><li>In der Streckphase der Blüte täglich den Abstand prüfen</li><li>Die Lampe nach der Pflanzenspitze ausrichten, nicht nach dem Topf</li></ul>
+    </section>
+
+    <section class="card nl-hinweis">
+      <h2 style="margin-top:0">Unsicher, was es ist?</h2>
+      <p>Die Mangel-Diagnose fragt die Symptome ab, die du siehst, und nennt die wahrscheinlichsten Ursachen. Auf Wunsch auch per Foto mit KI.</p>
+      <p style="margin-bottom:0"><a class="teilen-knopf" style="display:inline-block;text-decoration:none" href="diagnose.html?s=s_gebleicht">Zur Mangel-Diagnose →</a></p>
+    </section>
+
+    <section class="card faq">
+      <h2>Häufige Fragen</h2>
+      <details><summary>Wie nah darf die LED an die Pflanze?</summary><p>Das hängt von der Lampe ab. Als Richtwert 30–50 cm bei voller Leistung. Entscheidend ist die PPFD an der Pflanzenspitze, die der Licht-Rechner schätzt.</p></details>
+      <details><summary>Hilft Dimmen besser als Hochhängen?</summary><p>Beides funktioniert. Hochhängen verteilt das Licht gleichmäßiger, Dimmen spart Strom. Bei niedrigen Zelten bleibt oft nur Dimmen.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Wie nah darf die LED an die Pflanze?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Das hängt von der Lampe ab. Als Richtwert 30–50 cm bei voller Leistung. Entscheidend ist die PPFD an der Pflanzenspitze, die der Licht-Rechner schätzt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hilft Dimmen besser als Hochhängen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Beides funktioniert. Hochhängen verteilt das Licht gleichmäßiger, Dimmen spart Strom. Bei niedrigen Zelten bleibt oft nur Dimmen."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Lichtstress: Blätter bleichen aus – so behebst du es",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "text": "Lampe höher hängen oder dimmen"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Mit dem Licht-Rechner prüfen, ob die PPFD zur Phase passt: Sämling 100–300, Wachstum 300–600, Blüte 600–900 µmol/m²/s"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Herstellerangaben zum Mindestabstand beachten"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Ausgebleichte Blätter erholen sich nicht, neue Blätter sollten normal grün wachsen"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Grow-Rechner",
+          "item": "https://grow-rechner.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Mangel-Diagnose",
+          "item": "https://grow-rechner.com/diagnose.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Lichtstress",
+          "item": "https://grow-rechner.com/diagnose-lichtstress.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <section class="card">
+      <h2>Weitere Mängel und Probleme</h2>
+      <div class="gen-chips"><a class="tb-chip" href="diagnose-staunaesse.html">Staunässe</a><a class="tb-chip" href="diagnose-hitzestress.html">Hitzestress</a><a class="tb-chip" href="diagnose-stickstoffmangel.html">Stickstoffmangel</a><a class="tb-chip" href="diagnose-stickstoff-ueberschuss.html">Zu viel Stickstoff</a><a class="tb-chip" href="diagnose-ueberduengung.html">Überdüngung</a><a class="tb-chip" href="diagnose-magnesiummangel.html">Magnesiummangel</a><a class="tb-chip" href="diagnose-calciummangel.html">Calciummangel</a><a class="tb-chip" href="diagnose-kaliummangel.html">Kaliummangel</a><a class="tb-chip" href="diagnose-eisenmangel.html">Eisenmangel</a><a class="tb-chip" href="diagnose-phosphormangel.html">Phosphormangel</a></div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="./">← Alle Rechner</a> · <a href="diagnose.html">Mangel-Diagnose</a><br><br>Grow-Rechner – Informationen für den legalen Eigenanbau gemäß Konsumcannabisgesetz (KCanG), ab 18 Jahren.<br>Alle Angaben ohne Gewähr.<br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="ueber-mich.html">Über mich</a>
+  </footer>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
+  <script src="menue.js?v=7"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

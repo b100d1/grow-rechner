@@ -180,6 +180,13 @@
         <a class="kachel" href="vpd-rechner.html"><div class="symbol"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9 14.5a3 3 0 0 0 3 3"/></svg></div><h3>VPD-Rechner</h3><p>Passen Temperatur und Luftfeuchte?</p></a>
       </div>
     </section>
+    <!-- MANGEL-UEBERSICHT (erzeugt mit werkzeuge/mangel_seiten.py) -->
+    <section class="card" id="alleMaengel">
+      <h2>Alle Mängel und Probleme im Detail</h2>
+      <p class="ideal" style="margin-top:0">Erkennen, Ursachen, Lösung Schritt für Schritt und Verwechslungsgefahr.</p>
+      <h3>Nährstoffe</h3><div class="gen-chips"><a class="tb-chip" href="diagnose-stickstoffmangel.html">Stickstoffmangel</a><a class="tb-chip" href="diagnose-stickstoff-ueberschuss.html">Zu viel Stickstoff</a><a class="tb-chip" href="diagnose-ueberduengung.html">Überdüngung</a><a class="tb-chip" href="diagnose-magnesiummangel.html">Magnesiummangel</a><a class="tb-chip" href="diagnose-calciummangel.html">Calciummangel</a><a class="tb-chip" href="diagnose-kaliummangel.html">Kaliummangel</a><a class="tb-chip" href="diagnose-eisenmangel.html">Eisenmangel</a><a class="tb-chip" href="diagnose-phosphormangel.html">Phosphormangel</a><a class="tb-chip" href="diagnose-ph-wert-falsch.html">Falscher pH-Wert</a></div><h3>Gießen, Licht &amp; Klima</h3><div class="gen-chips"><a class="tb-chip" href="diagnose-staunaesse.html">Staunässe</a><a class="tb-chip" href="diagnose-lichtstress.html">Lichtstress</a><a class="tb-chip" href="diagnose-hitzestress.html">Hitzestress</a></div><h3>Schädlinge &amp; Pilze</h3><div class="gen-chips"><a class="tb-chip" href="diagnose-spinnmilben.html">Spinnmilben</a><a class="tb-chip" href="diagnose-trauermuecken.html">Trauermücken</a><a class="tb-chip" href="diagnose-echter-mehltau.html">Echter Mehltau</a><a class="tb-chip" href="diagnose-grauschimmel.html">Grauschimmel</a></div>
+    </section>
+    <!-- /MANGEL-UEBERSICHT -->
   </main>
 
   <footer>
@@ -314,6 +321,8 @@
         '<p class="ideal" style="font-size:.85rem">Orientierungshilfe ohne Gewähr. Mehrere Ursachen können gleichzeitig auftreten.</p>';
     }
     for (const el of document.querySelectorAll("main input, main select")) el.addEventListener("input", berechne);
+    // Symptome per Link vorauswählen, z. B. diagnose.html?s=s_gelb_unten,s_langsam (von den Mangel-Seiten)
+    (new URLSearchParams(location.search).get("s") || "").split(",").forEach(id => { const cb = /^s_[a-z_]+$/.test(id) && document.getElementById(id); if (cb && cb.type === "checkbox") cb.checked = true; });
     berechne();
   </script>
   <script src="teilen.js"></script>

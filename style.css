@@ -825,3 +825,15 @@ span.sb-knoten { cursor: default; }
 .sbv svg, svg.sbv { max-width: none; }
 .einkauf-vorschlag { display: block; color: var(--accent); font-weight: 600; }
 .nl-hinweis { border-left: 6px solid var(--accent); }
+
+/* ---------- Mangel- und Problemseiten ---------- */
+.mg-erkennen { position: relative; }
+.mg-bilder { display: flex; gap: .5rem; float: right; margin: 0 0 .5rem .8rem; }
+.mg-bilder svg { width: 76px; height: 76px; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 6px; }
+.liste-check { list-style: none; padding: 0; margin: 0; clear: none; }
+.liste-check li { position: relative; padding: .35rem 0 .35rem 1.7rem; }
+.liste-check li::before { content: "✓"; position: absolute; left: 0; top: .35rem; color: var(--accent); font-weight: 700; }
+.mg-schritte li { margin: .45rem 0; }
+#alleMaengel h3 { margin: 1rem 0 .4rem; font-size: 1rem; }
+@media (max-width: 480px) { .mg-bilder { float: none; margin: 0 0 .6rem; } }
+.mg-loesung, .mg-loesung h2 { text-align: left; }
