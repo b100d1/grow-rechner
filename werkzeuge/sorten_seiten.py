@@ -97,7 +97,7 @@ def fuss(en, p, extra=""):
     {f}
   </footer>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-{extra}  <script src="{p}menue.js?v=6"></script>
+{extra}  <script src="{p}menue.js?v=7"></script>
   <script src="{p}ui.js"></script>
 </body>
 </html>
