@@ -27,7 +27,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-10 | Beitrag | Welcher Lüfter passt? | instagram/06-abluft | geplant |
 | 2026-12-11 | Beitrag | Die Wiege-Methode beim Gießen | instagram/08-giessen | geplant |
 | 2026-12-12 | Beitrag | ANZEIGE: Trocknen – Netz oder Beutel? (DryFerm, Code GROWRECHNER) | instagram/11-trocknen-netz-oder-beutel | geplant |
-| 2026-12-13 | Beitrag | VPD-Tabelle zum Speichern (statt Reel) | instagram/18-vpd-tabelle | geplant |
+| 2026-12-13 | Reel | Werbe-Reel: Dein Grow. Alles berechnet. (Diagnose, Dünger, Setup, Stammbaum, Tagebuch) | druck/reel-werbung.mp4 | geplant |
 | 2026-12-14 | Story | Was brauchst du alles? Link-Sticker → grow-rechner.com/setup-planer.html (Partnerlinks grow-shop24 dort) | instagram/story-setup-planer.jpg | geplant |
 | 2026-12-14 | Beitrag | Genetik-Serie 2: Woher kommt eigentlich Wedding Cake? | instagram/14-genetik-wedding-cake | geplant |
 | 2026-12-15 | Beitrag | So viel Strom frisst ein Zelt (→ Stromkosten-Rechner) | instagram/19-strom | geplant |
@@ -38,6 +38,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-20 | Beitrag | Der Sonntags-Check fürs Zelt (→ Grow-Tagebuch) | instagram/23-wochencheck | geplant |
 | 2026-12-21 | Beitrag | Genetik-Serie 3: Woher kommt eigentlich OG Kush? | instagram/15-genetik-og-kush | geplant |
 | 2026-12-22 | Beitrag | Dünger mischen: die richtige Reihenfolge | instagram/20-duenger-mischen | geplant |
+| 2026-12-23 | Beitrag | VPD-Tabelle zum Speichern (vom 13.12. verschoben) | instagram/18-vpd-tabelle | geplant |
 
 Wissens-Karussells: node werkzeuge/insta-wissen.js <ordner> (Inhalte im Skript, Themenfarben). Genetik-Serie: jeden Montag eine Sorte. Folien neu: node werkzeuge/insta-stammbaum.js <sorte-id> (Liste SERIE im Skript ergänzen). Farbe lila #5b3f73.
 Texte zu den Beiträgen: instagram/TEXTE.md. Neue Themen-Ideen: Trocknen & Fermentieren (DryFerm, Anzeige),

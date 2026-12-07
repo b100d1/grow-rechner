@@ -396,3 +396,21 @@ In welcher Reihenfolge mischst du? 👇
 ### Story · Grow-Plan per Mail (`story-newsletter.jpg`, Di 08.12., vormittags)
 Link-Sticker: `https://grow-rechner.com/newsletter.html` · Sticker-Text: „Jetzt anmelden“ · Sticker unten auf „hier anmelden“ setzen.
 Optional als 2. Story-Bild: Umfrage-Sticker „Würdest du sowas nutzen? Ja / Brauch ich nicht“.
+
+### Reel · Werbe-Reel (`druck/reel-werbung.mp4`, So 13.12.)
+Bauskript: werkzeuge/reel/werbung.html (Screenshots in werkzeuge/reel/bilder-werbung/, Musik musik_reel.py)
+```
+Dein Grow. Alles berechnet. 🌱
+
+🔍 Gelbe Blätter? Ursache in Sekunden
+🧪 Dünger in ml für deine Kanne
+🛒 Erstes Setup mit Einkaufsliste und Preisen
+🌳 Stammbaum jeder Sorte
+📓 Grow-Tagebuch mit Werten, Fotos und Verlauf
+
+Alles kostenlos, ohne Anmeldung, direkt am Handy. Und jeden Montag dein Grow-Plan per Mail.
+
+Link in der Bio 👆 Welches Tool nutzt du am meisten? 👇
+
+#growtips #homegrow #growbox #growzelt #indoorgarden #anbauverein #growrechner #grow
+```

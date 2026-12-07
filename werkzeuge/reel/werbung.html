@@ -1,0 +1,103 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:F;src:url(file:///home/user/grow-rechner/fonts/fraunces-latin-wght-normal.woff2);font-weight:300 900}
+@font-face{font-family:S;src:url(file:///home/user/grow-rechner/fonts/source-sans-3-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:S;src:url(file:///home/user/grow-rechner/fonts/source-sans-3-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box}body{margin:0;background:#000}
+#b{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:S;background:#f4efe4}
+.szene{position:absolute;inset:0;display:none}
+.gruen{background:#2f5e3b;color:#f4efe4}.creme{background:#f4efe4;color:#1e2620}
+.marke{position:absolute;top:90px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:16px;font-family:F;font-weight:700;font-size:44px}
+.gruen .marke{color:#f4efe4}.creme .marke{color:#2f5e3b}
+.chip{white-space:nowrap;position:absolute;top:210px;left:50%;transform:translateX(-50%);font-weight:700;font-size:34px;letter-spacing:.12em;text-transform:uppercase;color:#b4542d;background:rgba(180,84,45,.12);padding:10px 26px;border-radius:10px}
+.gruen .chip{color:#f1c3a8;background:rgba(241,195,168,.14)}
+.titel{position:absolute;top:300px;left:60px;right:60px;text-align:center;font-family:F;font-weight:680;font-size:112px;line-height:1.02;letter-spacing:-.015em}
+.handy{position:absolute;left:120px;top:640px;width:840px;height:1240px;border-radius:70px;background:#121512;padding:22px;box-shadow:0 40px 80px rgba(0,0,0,.35)}
+.schirm{width:796px;height:1196px;border-radius:50px;overflow:hidden;position:relative;background:#f4efe4}
+.schirm img{position:absolute;left:0;top:0;width:796px}
+.schirm img.quer{width:auto;height:760px;top:218px}
+.gross{position:absolute;left:60px;right:60px;text-align:center;font-family:F;font-weight:700;letter-spacing:-.02em}
+.klein{position:absolute;left:60px;right:60px;text-align:center;font-weight:700}
+.pill{display:inline-block;background:#b4542d;color:#fff;border-radius:22px;padding:26px 46px}
+#wisch{position:absolute;top:0;bottom:0;width:1300px;left:-2200px;background:#b4542d;z-index:9;transform:skewX(-12deg)}
+</style>
+<div id="b">
+  <div class="szene gruen" id="s0">
+    <div class="gross" id="s0a" style="top:430px;font-size:150px;line-height:1">Dein Grow.</div>
+    <div class="gross" id="s0b" style="top:640px;font-size:150px;line-height:1;color:#e9cf7a">Alles berechnet.</div>
+    <div class="klein" id="s0c" style="top:1050px;font-size:64px"><span class="pill">Kostenlos</span></div>
+    <div class="klein" id="s0d" style="top:1250px;font-size:52px;opacity:.85">Ohne Anmeldung · direkt am Handy</div>
+  </div>
+  <div class="szene creme" id="s1"><div class="marke">LOGO<span>Grow-Rechner</span></div><div class="chip">Gelbe Blätter?</div><div class="titel">Ursache in Sekunden</div><div class="handy"><div class="schirm"><img src="bilder-werbung/diag.png"></div></div></div>
+  <div class="szene gruen" id="s2"><div class="marke">LOGO<span>Grow-Rechner</span></div><div class="chip">Dünger</div><div class="titel">ml für deine Kanne</div><div class="handy"><div class="schirm"><img src="bilder-werbung/duenger.png"></div></div></div>
+  <div class="szene creme" id="s3"><div class="marke">LOGO<span>Grow-Rechner</span></div><div class="chip">Erstes Setup?</div><div class="titel">Einkaufsliste mit Preisen</div><div class="handy"><div class="schirm"><img src="bilder-werbung/setup.png"></div></div></div>
+  <div class="szene gruen" id="s4"><div class="marke">LOGO<span>Grow-Rechner</span></div><div class="chip">Genetik</div><div class="titel">Stammbaum jeder Sorte</div><div class="handy"><div class="schirm" style="background:#f4efe4"><img class="quer" src="bilder-werbung/baum.png"></div></div></div>
+  <div class="szene creme" id="s5"><div class="marke">LOGO<span>Grow-Rechner</span></div><div class="chip">Grow-Tagebuch</div><div class="titel">Werte, Fotos, Verlauf</div><div class="handy"><div class="schirm"><img src="bilder-werbung/tagebuch.png"></div></div></div>
+  <div class="szene creme" id="s6">
+    <div class="gross" id="s5logo" style="top:380px;color:#2f5e3b">LOGOGROSS</div>
+    <div class="gross" id="s5a" style="top:760px;font-size:88px;white-space:nowrap"><span class="pill">grow-rechner.com</span></div>
+    <div class="klein" id="s5b" style="top:1000px;font-size:56px;color:#1e2620">Kostenlos · ohne Anmeldung</div>
+    <div class="klein" id="s5c" style="top:1080px;font-size:52px;color:#5d6559">+ Grow-Plan jeden Montag per Mail</div>
+    <div class="klein" id="s5d" style="top:1400px;font-size:60px;color:#2f5e3b">@dergrowrechner</div>
+  </div>
+  <div id="wisch"></div>
+</div>
+<script>
+const LOGO = s => `<svg viewBox="0 0 32 32" width="${s}" height="${s}"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>`;
+document.querySelectorAll(".marke").forEach(m => m.innerHTML = m.innerHTML.replace("LOGO", LOGO(58)));
+document.getElementById("s5logo").innerHTML = LOGO(300);
+
+const BEAT = 0.625, BAR = 2.5;
+const BEREICH = window.BEREICH || {"1": [4774, 6080], "2": [3008, 3866], "3": [5160, 6772], "5": [639, 2572]};   // Scroll-Bereiche (CSS-px der Seite), von außen gesetzt
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const easeBack = x => { x = clamp(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const easeIO = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const pop = (el, t, t0, von = 0.4) => {        // Einblenden mit Überschwinger ab t0
+  const k = (t - t0) / 0.32;
+  el.style.opacity = k <= 0 ? 0 : 1;
+  el.style.transform = `scale(${von + (1 - von) * easeBack(k)}) translateY(${(1 - easeOut(k)) * 40}px)`;
+};
+const puls = t => 1 + 0.035 * Math.exp(-((t % BEAT) / BEAT) * 6);
+
+window.zeichne = function (t) {
+  const nr = Math.min(6, Math.floor(t / BAR));
+  document.querySelectorAll(".szene").forEach((s, i) => s.style.display = i === nr ? "block" : "none");
+  const lt = t - nr * BAR;                 // Zeit innerhalb der Szene
+  if (nr === 0) {
+    pop(s0a, t, 0.02); pop(s0b, t, BEAT); pop(s0c, t, BEAT * 2, .8);
+    pop(s0d, t, BEAT * 3, .5);
+    if (t > 0.5) s0c.style.transform = `scale(${puls(t)})`;
+  } else if (nr <= 5) {
+    const s = document.getElementById("s" + nr);
+    const titel = s.querySelector(".titel"), chip = s.querySelector(".chip"), handy = s.querySelector(".handy"), img = s.querySelector("img");
+    pop(chip, lt, 0.0, .6); chip.style.transform = "translateX(-50%) " + chip.style.transform;
+    pop(titel, lt, 0.06, .5);
+    if (lt > 0.4) titel.style.transform = `scale(${puls(t)})`;
+    const k = easeBack((lt - 0.1) / 0.45);
+    handy.style.transform = `translateY(${(1 - k) * 900}px) rotate(${(1 - k) * 6}deg)`;
+    if (img.classList.contains("quer")) {
+      const breite = img.naturalWidth * (760 / img.naturalHeight), xx = (breite - 796) * easeIO((lt - 0.5) / 1.8);
+      img.style.transform = `translateX(${-Math.max(0, xx)}px)`;
+    } else {
+    const r = BEREICH[nr];
+    const max = img.naturalHeight * (796 / img.naturalWidth) - 1196;
+    const yy = Math.min(max, r[0] + (r[1] - r[0]) * easeIO((lt - 0.55) / 1.75));
+    img.style.transform = `translateY(${-Math.max(0, yy)}px)`;
+    }
+  } else {
+    pop(s5logo, lt, 0.0, .3); s5logo.style.transform += ` rotate(${Math.sin(lt * 4) * 3}deg)`;
+    pop(s5a, lt, 0.12, .3);
+    if (lt > 0.5) s5a.style.transform = `scale(${puls(t)})`;
+    pop(s5b, lt, BEAT, .8); pop(s5c, lt, BEAT * 1.5, .8); pop(s5d, lt, BEAT * 2, .6);
+  }
+  // Wisch-Übergang um jeden Taktwechsel
+  const w = document.getElementById("wisch");
+  const naechste = Math.round(t / BAR) * BAR, d = t - naechste;
+  if (naechste > 0 && naechste < 15.5 && Math.abs(d) < 0.14) {
+    const x = (d + 0.14) / 0.28;            // 0..1
+    w.style.left = (-2000 + x * 3600) + "px";
+  } else w.style.left = "-2200px";
+};
+</script>
