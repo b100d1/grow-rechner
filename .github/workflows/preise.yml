@@ -1,0 +1,22 @@
+# Täglich die Düngerpreise aus dem grow-shop24-Feed holen und preise-shop.json aktualisieren
+name: Shop-Preise aktualisieren
+on:
+  schedule:
+    - cron: "17 4 * * *"   # jeden Morgen ca. 5:17 Uhr deutscher Zeit
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  preise:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 werkzeuge/preise_feed.py
+      - name: Änderungen speichern
+        run: |
+          if git diff --quiet preise-shop.json; then echo "keine Änderung"; exit 0; fi
+          git config user.name "grow-rechner-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add preise-shop.json
+          git commit -m "Shop-Preise aktualisiert"
+          git push

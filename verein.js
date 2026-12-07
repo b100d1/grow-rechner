@@ -95,18 +95,25 @@
     "Advanced Nutrients pH Perfect Grow|ml": 10, "Advanced Nutrients pH Perfect Micro|ml": 10, "Advanced Nutrients pH Perfect Bloom|ml": 10,
     "Plagron Terra Grow|ml": 6, "Plagron Terra Bloom|ml": 8, "Plagron Cocos A|ml": 4.5, "Plagron Cocos B|ml": 4.5, "Plagron Alga Bloom|ml": 12
   };
+  // Aktuelle Shop-Preise (täglich aus dem grow-shop24-Feed, werkzeuge/preise_feed.py) haben Vorrang vor den Richtpreisen
+  let SHOP = null;
+  fetch("preise-shop.json?t=" + new Date().toISOString().slice(0, 10)).then(r => r.ok ? r.json() : null)
+    .then(d => { if (d && d.preise) { SHOP = d; einkauf(); } }).catch(() => {});
   const zahlDe = (n, s = 0) => n.toLocaleString("de-DE", { minimumFractionDigits: s, maximumFractionDigits: s });
   function einkauf() {
     const liste = VEREIN.bedarf(daten);
     if (!liste.length) { $("einkauf").innerHTML = `<p class="ideal">Kein Dünger nötig.</p>`; return; }
-    let summe = 0, alleMitPreis = true, mitRichtpreis = false;
+    let summe = 0, alleMitPreis = true, mitRichtpreis = false, mitShop = false;
     const zeilen = liste.map(p => {
       const gross = p.einheit === "g" ? "kg" : "l", basis = p.menge / 1000;
-      const key = `${p.marke} ${p.name}`, eigen = daten.preise[key], richt = RICHTPREISE[`${key}|${p.einheit}`];
+      const key = `${p.marke} ${p.name}`, eigen = daten.preise[key], sp = SHOP && SHOP.preise[`${key}|${p.einheit}`];
+      const richt = sp ? sp.pro : RICHTPREISE[`${key}|${p.einheit}`];
+      if (sp && !eigen) mitShop = true;
       const preis = eigen || richt, geschaetzt = !eigen && !!richt;
       const kosten = preis ? basis * preis : null;
       if (kosten) { summe += kosten; if (geschaetzt) mitRichtpreis = true; } else alleMitPreis = false;
-      const link = typeof shop === "function" ? ` <a class="ek-shop" href="${shop(p.marke + " " + p.name)}" target="_blank" rel="sponsored nofollow noopener">Shop*</a>` : "";
+      const ziel = sp ? sp.link : typeof shop === "function" ? shop(p.marke + " " + p.name) : null;
+      const link = ziel ? ` <a class="ek-shop" href="${sicher(ziel)}" target="_blank" rel="sponsored nofollow noopener">${sp ? "kaufen" : "Shop"}*</a>` : "";
       return `<tr><td>${sicher(p.marke)} <b>${sicher(p.name)}</b>${link}</td><td>${zahlDe(Math.ceil(basis * 10) / 10, 1)} ${gross}</td>
         <td><input type="number" class="ek-preis" data-key="${sicher(key)}" value="${eigen ?? ""}" min="0" step="0.5" placeholder="${richt ? "ca. " + zahlDe(richt, richt % 1 ? 2 : 0) : "€"}" aria-label="Preis pro ${gross} für ${sicher(key)}"></td>
         <td>${kosten ? (geschaetzt ? "ca. " : "") + zahlDe(kosten, 2) + " €" : "–"}</td></tr>`;
@@ -115,7 +122,7 @@
     $("einkauf").innerHTML = `<div class="tabelle-wrapper"><table class="info-tabelle ek">
       <tr><th>Dünger</th><th>Bedarf bis Ernte</th><th>Preis pro l/kg</th><th>Kosten</th></tr>${zeilen}
       <tr><td colspan="3"><b>Summe${alleMitPreis ? "" : " (nur Posten mit Preis)"}</b></td><td><b>${mitRichtpreis ? "ca. " : ""}${zahlDe(summe, 2)} €</b></td></tr></table></div>
-      ${mitRichtpreis ? `<p class="ideal" style="font-size:.85rem">„ca.“ = Richtpreis: Durchschnitt aus Online-Angeboten (${RICHTPREIS_STAND}, meist 5-Liter-Flaschen), ohne Gewähr. Tragt eure echten Einkaufspreise ein, dann rechnet der Planer genau.</p>` : ""}
+      ${mitRichtpreis ? `<p class="ideal" style="font-size:.85rem">„ca.“ = ${mitShop ? `aktueller Preis bei grow-shop24 (Stand ${new Date(SHOP.stand).toLocaleDateString("de-DE")}), umgerechnet vom 5-Liter-Gebinde auf 1 Liter` : `Richtpreis: Durchschnitt aus Online-Angeboten (${RICHTPREIS_STAND}, meist 5-Liter-Flaschen)`}, ohne Gewähr. Tragt eure echten Einkaufspreise ein, dann rechnet der Planer genau.</p>` : ""}
       <p class="werbehinweis">* Anzeige: Partnerlink zu grow-shop24. Wenn du darüber kaufst, erhalten wir eine kleine Provision, für dich ändert sich am Preis nichts.</p>`;
     if (offen) { const el = $("einkauf").querySelector(`.ek-preis[data-key="${CSS.escape(offen)}"]`); if (el) { el.focus(); el.setSelectionRange && el.type === "text" && el.setSelectionRange(99, 99); } }
   }

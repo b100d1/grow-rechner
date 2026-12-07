@@ -1,0 +1,279 @@
+{
+ "quelle": "grow-shop24",
+ "stand": "2026-12-07",
+ "preise": {
+  "Advanced Nutrients pH Perfect Bloom|ml": {
+   "pro": 14.38,
+   "preis": 71.9,
+   "gebinde": "Advanced Nutrients pH Perfect Bloom 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/Advanced-Nutrients-pH-Perfect-Bloom-5L?ref=growrechner"
+  },
+  "Advanced Nutrients pH Perfect Grow|ml": {
+   "pro": 14.38,
+   "preis": 71.9,
+   "gebinde": "Advanced Nutrients pH Perfect Grow 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/Advanced-Nutrients-pH-Perfect-Grow-5L?ref=growrechner"
+  },
+  "Advanced Nutrients pH Perfect Micro|ml": {
+   "pro": 14.38,
+   "preis": 71.9,
+   "gebinde": "Advanced Nutrients pH Perfect Micro 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/Advanced-Nutrients-pH-Perfect-Micro-5L?ref=growrechner"
+  },
+  "Athena Fade|ml": {
+   "pro": 10.53,
+   "preis": 39.9,
+   "gebinde": "Athena Pro Fade, 3,79L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/Athena-Pro-Fade-379L?ref=growrechner"
+  },
+  "Athena Pro Bloom|g": {
+   "pro": 20.9,
+   "preis": 94.9,
+   "gebinde": "Athena Pro Bloom, 4,54kg",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/Athena-Pro-Bloom-454kg?ref=growrechner"
+  },
+  "Athena Pro Bloom|ml": {
+   "pro": 4.72,
+   "preis": 94.9,
+   "gebinde": "Athena Pro Bloom, 4,54kg",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/Athena-Pro-Bloom-454kg?ref=growrechner"
+  },
+  "Athena Pro Core|g": {
+   "pro": 15.86,
+   "preis": 179.9,
+   "gebinde": "Athena Pro Core, 11,34kg",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/Athena-Pro-Core-1134kg?ref=growrechner"
+  },
+  "Athena Pro Core|ml": {
+   "pro": 3.58,
+   "preis": 179.9,
+   "gebinde": "Athena Pro Core, 11,34kg",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/Athena-Pro-Core-1134kg?ref=growrechner"
+  },
+  "Athena Pro Grow|g": {
+   "pro": 20.9,
+   "preis": 94.9,
+   "gebinde": "Athena Pro Grow, 4,54kg",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/Athena-Pro-Grow-454kg?ref=growrechner"
+  },
+  "Athena Pro Grow|ml": {
+   "pro": 4.72,
+   "preis": 94.9,
+   "gebinde": "Athena Pro Grow, 4,54kg",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/Athena-Pro-Grow-454kg?ref=growrechner"
+  },
+  "BioBizz Bio-Bloom|ml": {
+   "pro": 8.98,
+   "preis": 44.9,
+   "gebinde": "Biobizz Bio Bloom, 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/Biobizz-Bio-Bloom-5L?ref=growrechner"
+  },
+  "BioBizz Bio-Grow|ml": {
+   "pro": 7.98,
+   "preis": 39.9,
+   "gebinde": "Biobizz Bio Grow, 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/Biobizz-Bio-Grow-5L?ref=growrechner"
+  },
+  "BioBizz Root-Juice|ml": {
+   "pro": 33.98,
+   "preis": 169.9,
+   "gebinde": "Biobizz Root Juice, 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/Biobizz-Root-Juice-5L?ref=growrechner"
+  },
+  "BioBizz Top-Max|ml": {
+   "pro": 21.98,
+   "preis": 109.9,
+   "gebinde": "Biobizz Top Max, Blütestimulator, 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/Biobizz-Top-Max-Bluetestimulator-5L?ref=growrechner"
+  },
+  "CANNA Aqua Flores A|ml": {
+   "pro": 5.49,
+   "preis": 54.9,
+   "gebinde": "Canna Aqua Flores A und B, je 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/Canna-Aqua-Flores-A-und-B-je-5L?ref=growrechner"
+  },
+  "CANNA Aqua Flores B|ml": {
+   "pro": 5.49,
+   "preis": 54.9,
+   "gebinde": "Canna Aqua Flores A und B, je 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/Canna-Aqua-Flores-A-und-B-je-5L?ref=growrechner"
+  },
+  "CANNA Aqua Vega A|ml": {
+   "pro": 5.49,
+   "preis": 54.9,
+   "gebinde": "Canna Aqua Vega A und B, 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/Canna-Aqua-Vega-A-und-B-5L?ref=growrechner"
+  },
+  "CANNA Aqua Vega B|ml": {
+   "pro": 5.49,
+   "preis": 54.9,
+   "gebinde": "Canna Aqua Vega A und B, 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/Canna-Aqua-Vega-A-und-B-5L?ref=growrechner"
+  },
+  "CANNA Cannazym|ml": {
+   "pro": 15.98,
+   "preis": 79.9,
+   "gebinde": "CANNAZYM, 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/CANNAZYM-5L?ref=growrechner"
+  },
+  "CANNA Coco A|ml": {
+   "pro": 4.69,
+   "preis": 46.9,
+   "gebinde": "CANNA Coco A und B, je 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/CANNA-Coco-A-und-B-je-5L?ref=growrechner"
+  },
+  "CANNA Coco B|ml": {
+   "pro": 4.69,
+   "preis": 46.9,
+   "gebinde": "CANNA Coco A und B, je 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/CANNA-Coco-A-und-B-je-5L?ref=growrechner"
+  },
+  "CANNA Hydro Flores A|ml": {
+   "pro": 4.99,
+   "preis": 49.9,
+   "gebinde": "Canna Hydro Flores A und B, je 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/Canna-Hydro-Flores-A-und-B-je-5L?ref=growrechner"
+  },
+  "CANNA Hydro Flores B|ml": {
+   "pro": 4.99,
+   "preis": 49.9,
+   "gebinde": "Canna Hydro Flores A und B, je 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/Canna-Hydro-Flores-A-und-B-je-5L?ref=growrechner"
+  },
+  "CANNA Hydro Vega A|ml": {
+   "pro": 4.99,
+   "preis": 49.9,
+   "gebinde": "Canna Hydro Vega A und B, je 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/Canna-Hydro-Vega-A-und-B-je-5L?ref=growrechner"
+  },
+  "CANNA Hydro Vega B|ml": {
+   "pro": 4.99,
+   "preis": 49.9,
+   "gebinde": "Canna Hydro Vega A und B, je 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/Canna-Hydro-Vega-A-und-B-je-5L?ref=growrechner"
+  },
+  "CANNA PK 13/14|ml": {
+   "pro": 10.98,
+   "preis": 54.9,
+   "gebinde": "Canna PK 13/14, 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/Canna-PK-13-14-5L?ref=growrechner"
+  },
+  "CANNA Rhizotonic|ml": {
+   "pro": 17.98,
+   "preis": 89.9,
+   "gebinde": "CANNA Rhizotonic Wurzelwachstumsdünger 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/CANNA-Rhizotonic-Wurzelwachstumsduenger-5L?ref=growrechner"
+  },
+  "CANNA Terra Flores|ml": {
+   "pro": 8.98,
+   "preis": 44.9,
+   "gebinde": "CANNA Terra Flores, 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/CANNA-Terra-Flores-5L?ref=growrechner"
+  },
+  "CANNA Terra Vega|ml": {
+   "pro": 8.98,
+   "preis": 44.9,
+   "gebinde": "Canna Terra Vega, 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/Canna-Terra-Vega-5L?ref=growrechner"
+  },
+  "Hesi Blüh Complex|ml": {
+   "pro": 6.78,
+   "preis": 33.9,
+   "gebinde": "HESI Blüh Complex 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/HESI-Blueh-Complex-5L?ref=growrechner"
+  },
+  "Hesi TNT Complex|ml": {
+   "pro": 6.78,
+   "preis": 33.9,
+   "gebinde": "HESI TNT Complex 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/HESI-TNT-Complex-5L?ref=growrechner"
+  },
+  "Plagron Alga Bloom|ml": {
+   "pro": 12.98,
+   "preis": 64.9,
+   "gebinde": "Plagron Alga Bloom 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/Plagron-Alga-Bloom-5L?ref=growrechner"
+  },
+  "Plagron Cocos A|ml": {
+   "pro": 5.49,
+   "preis": 54.9,
+   "gebinde": "Plagron Cocos A&B je 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/Plagron-Cocos-AB-je-5L?ref=growrechner"
+  },
+  "Plagron Cocos B|ml": {
+   "pro": 5.49,
+   "preis": 54.9,
+   "gebinde": "Plagron Cocos A&B je 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/Plagron-Cocos-AB-je-5L?ref=growrechner"
+  },
+  "Plagron Terra Bloom|ml": {
+   "pro": 7.78,
+   "preis": 38.9,
+   "gebinde": "Plagron Terra Bloom 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/Plagron-Terra-Bloom-5L?ref=growrechner"
+  },
+  "Plagron Terra Grow|ml": {
+   "pro": 7.98,
+   "preis": 39.9,
+   "gebinde": "Plagron Terra Grow 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/Plagron-Terra-Grow-5L?ref=growrechner"
+  },
+  "Terra Aquatica TriPart Bloom|ml": {
+   "pro": 7.98,
+   "preis": 39.9,
+   "gebinde": "T.A. Terra Aquatica TriPart Bloom, 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/TA-Terra-Aquatica-TriPart-Bloom-5L?ref=growrechner"
+  },
+  "Terra Aquatica TriPart Grow|ml": {
+   "pro": 7.98,
+   "preis": 39.9,
+   "gebinde": "T.A. Terra Aquatica TriPart Grow, 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/TA-Terra-Aquatica-TriPart-Grow-5L?ref=growrechner"
+  },
+  "Terra Aquatica TriPart Micro|ml": {
+   "pro": 9.98,
+   "preis": 49.9,
+   "gebinde": "T.A. Terra Aquatica TriPart Micro, hartes Wasser, 5L",
+   "verfuegbar": true,
+   "link": "https://www.grow-shop24.de/TA-Terra-Aquatica-TriPart-Micro-hartes-Wasser-5L?ref=growrechner"
+  }
+ }
+}
