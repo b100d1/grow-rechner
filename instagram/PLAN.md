@@ -39,6 +39,9 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-21 | Beitrag | Genetik-Serie 3: Woher kommt eigentlich OG Kush? | instagram/15-genetik-og-kush | geplant |
 | 2026-12-22 | Beitrag | Dünger mischen: die richtige Reihenfolge | instagram/20-duenger-mischen | geplant |
 | 2026-12-23 | Beitrag | VPD-Tabelle zum Speichern (vom 13.12. verschoben) | instagram/18-vpd-tabelle | geplant |
+| 2027-01-26 | Story | Umfrage „Growst du dieses Jahr draußen? Ja / Nur drinnen“ + Teaser „Morgen: dein Outdoor-Kalender“ | instagram/story-outdoor.jpg (noch erstellen) | geplant |
+| 2027-01-27 | Beitrag | Outdoor-Saison 2027 planen: Wann keimen, rausstellen, ernten? Regionen, Frost-Check, Live-Wetterwarnung (→ outdoor-kalender.html) | instagram/25-outdoor-kalender (noch erstellen, Farbe senf #c9a227) | geplant |
+| 2027-01-28 | Story | Link-Sticker → grow-rechner.com/outdoor-kalender.html (Text: „Dein Outdoor-Plan“), Screenshot vom Zeitplan-Balken | instagram/story-outdoor-link.jpg (noch erstellen) | geplant |
 
 Wissens-Karussells: node werkzeuge/insta-wissen.js <ordner> (Inhalte im Skript, Themenfarben). Genetik-Serie: jeden Montag eine Sorte. Folien neu: node werkzeuge/insta-stammbaum.js <sorte-id> (Liste SERIE im Skript ergänzen). Farbe lila #5b3f73.
 Texte zu den Beiträgen: instagram/TEXTE.md. Neue Themen-Ideen: Trocknen & Fermentieren (DryFerm, Anzeige),
