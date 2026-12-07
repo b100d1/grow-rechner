@@ -118,6 +118,10 @@ if (arg[0] === "--beispiel") {        // nur Datei schreiben: --beispiel <ordner
   [[10, 3], [26, 8], [45, 8], [75, 6], [86, 1]].forEach(([t, d], i) => { const m = mail(beispiel(t, d)); fs.writeFileSync(`${arg[1]}/beispiel-${i + 1}.html`, m.html || m.fehler); console.log(m.betreff || m.fehler); });
 } else if (arg[0] === "--test") {
   const m = mail(beispiel(45, 8)); console.log(m.betreff); console.log(JSON.stringify(senden(arg[1], m)));
+} else if (arg[0] === "--nur") {       // nur an einen Kontakt der Liste, mit seinen echten Angaben
+  const c = kontakte().find(k => k.email.toLowerCase() === String(arg[1] || "").toLowerCase());
+  if (!c) console.log("Kontakt nicht in der Liste");
+  else { const m = mail(c); console.log(m.betreff || m.fehler); if (!m.fehler) console.log(JSON.stringify(senden(c.email, m))); }
 } else if (arg[0] === "--vorschau" || arg[0] === "--senden") {
   const k = kontakte(); let ok = 0;
   if (arg[0] === "--vorschau") fs.mkdirSync("newsletter-vorschau", { recursive: true });
