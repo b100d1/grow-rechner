@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Grow-Rechner für Anbauvereinigungen – Infoblatt</title>
+<style>
+@font-face{font-family:F;src:url(../fonts/fraunces-latin-wght-normal.woff2);font-weight:300 900}
+@font-face{font-family:S;src:url(../fonts/source-sans-3-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:S;src:url(../fonts/source-sans-3-latin-700-normal.woff2);font-weight:700}
+@page{size:A4;margin:0} *{box-sizing:border-box} body{margin:0;font-family:S;color:#1e2620}
+.seite{width:210mm;height:297mm;padding:16mm 16mm 14mm;position:relative;overflow:hidden;page-break-after:always;background:#f4efe4}
+.kopf{display:flex;align-items:center;gap:3mm;font-family:F;font-weight:700;font-size:15pt;color:#2f5e3b} .kopf svg{width:9mm;height:9mm}
+h1{font-family:F;font-weight:680;font-size:32pt;line-height:1.02;margin:9mm 0 4mm;letter-spacing:-.01em} h1 em{font-style:normal;color:#2f5e3b}
+h2{font-family:F;font-weight:650;font-size:16pt;margin:7mm 0 3mm;color:#2f5e3b}
+p{font-size:11pt;line-height:1.45;margin:0 0 3mm}
+.raster{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.p{background:#fffdf8;border-radius:3mm;padding:3.5mm 4mm;border-left:2mm solid #2f5e3b} .p b{display:block;font-size:11.5pt;margin-bottom:1mm} .p span{font-size:10pt;line-height:1.4;color:#3a423a}
+.schritte{counter-reset:s;margin:0;padding:0;list-style:none} .schritte li{counter-increment:s;position:relative;padding:2.2mm 0 2.2mm 11mm;font-size:11pt}
+.schritte li:before{content:counter(s);position:absolute;left:0;top:1.2mm;width:7.5mm;height:7.5mm;border-radius:50%;background:#2f5e3b;color:#fff;font-weight:700;display:grid;place-items:center;font-size:10pt}
+.qr{position:absolute;right:16mm;bottom:16mm;width:42mm;text-align:center;font-size:9pt;color:#3a423a} .qr div{background:#fff;padding:2.5mm;border-radius:3mm} .qr svg{width:100%;display:block}
+.fuss{position:absolute;left:16mm;bottom:14mm;font-size:9pt;color:#5d6559;max-width:120mm;line-height:1.45}
+.band{background:#2f5e3b;color:#f4efe4;border-radius:4mm;padding:5mm 6mm;margin-top:6mm} .band p{color:#f4efe4;margin:0} .band b{color:#fff}
+</style></head><body>
+<div class="seite">
+  <div class="kopf"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>Grow-Rechner</div>
+  <h1>Kostenlose Werkzeuge für <em>Anbauvereinigungen</em></h1>
+  <p>Der Grow-Rechner hilft Vorstand, Anbauverantwortlichen und Mitgliedern im Alltag: vom Düngeplan für alle Zelte bis zur Mangel-Diagnose fürs Handy. Alles läuft im Browser, ohne Anmeldung, ohne Server und ohne Kosten.</p>
+  <h2>Für Vorstand und Anbau: der Vereins-Planer</h2>
+  <div class="raster"><div class="p"><b>Düngeplan für alle Zelte</b><span>Jedes Zelt mit eigenem Dünger, Startdatum und Gießmenge. Der Planer zeigt für heute, was in Kanne oder Tank kommt, für bis zu 12 Zelte.</span></div><div class="p"><b>Ernte-Zeitstrahl</b><span>Wann blüht was, wann wird geerntet und wann sollte das nächste Zelt starten, damit regelmäßig geerntet wird.</span></div><div class="p"><b>Dünger-Einkaufsliste mit aktuellen Preisen</b><span>Wie viel Dünger alle Zelte bis zur Ernte brauchen, mit tagesaktuellen Preisen und Gesamtkosten.</span></div><div class="p"><b>Gießpläne und QR-Aufkleber</b><span>Pro Zelt ein Gießplan zum Aufhängen und ein QR-Aufkleber: Scannen zeigt sofort die Düngung für heute.</span></div><div class="p"><b>Termine im Kalender</b><span>Wochenwechsel, Blütebeginn und Ernte als Kalenderdatei für Google- oder Apple-Kalender.</span></div><div class="p"><b>Widget für eure Website</b><span>Die Düngung aller Zelte oder einzelne Rechner direkt auf eurer Vereinsseite, per Code zum Einfügen.</span></div></div>
+  <div class="band"><p><b>Datenschutz:</b> Nichts wird auf einem Server gespeichert. Der Plan steckt im Link, ohne Namen von Mitgliedern und ohne Erntemengen.</p></div>
+  <div class="fuss">grow-rechner.com/fuer-vereine.html · info@grow-rechner.com · Instagram @dergrowrechner</div>
+  <div class="qr"><div id="qr1"></div>Alles für Vereine</div>
+</div>
+<div class="seite">
+  <div class="kopf"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>Grow-Rechner</div>
+  <h2 style="margin-top:9mm">In 3 Minuten startklar</h2>
+  <ol class="schritte">
+    <li><b>grow-rechner.com/verein.html</b> öffnen und eure Zelte mit Dünger, Startdatum und Gießmenge anlegen</li>
+    <li>Den <b>Link in eurer Vereinsgruppe teilen</b>: Alle sehen die Düngung für heute</li>
+    <li><b>QR-Aufkleber drucken</b> und an die Zelte kleben, Gießpläne aushängen</li>
+  </ol>
+  <h2>Für eure Mitglieder</h2>
+  <div class="raster"><div class="p"><b>Mangel-Diagnose</b><span>Symptome antippen oder Foto hochladen, mögliche Ursachen und Lösung finden.</span></div><div class="p"><b>Setup-Planer</b><span>Für Mitglieder, die zu Hause anfangen: komplette Einkaufsliste mit Kosten.</span></div><div class="p"><b>Grow-Tagebuch</b><span>Werte, Fotos, Mutterpflanzen und Stammbaum, alles auf dem eigenen Handy.</span></div><div class="p"><b>Grow-Plan per Mail</b><span>Jeden Montag die Woche und die Düngermengen für die eigene Kanne.</span></div><div class="p"><b>Sorten-Lexikon</b><span>Über 100 Sorten mit Abstammung und Stammbaum.</span></div><div class="p"><b>Alle Rechner</b><span>VPD, Licht, Abluft, Dünger, Gießen, Strom, Ertrag und mehr.</span></div></div>
+  <h2>Kostenlos dazu</h2>
+  <p>QR-Tischaufsteller für die Ausgabestelle (A4 und A5), Widgets für eure Website und auf Wunsch euer Düngeschema im Rechner. Fragen und Wünsche gern an <b>info@grow-rechner.com</b>. Ich komme auch gern vorbei.</p>
+  <p style="font-size:9.5pt;color:#5d6559">Informationen für den legalen Anbau gemäß Konsumcannabisgesetz (KCanG), ab 18 Jahren. Alle Angaben ohne Gewähr.</p>
+  <div class="fuss">Daniel · grow-rechner.com · info@grow-rechner.com</div>
+  <div class="qr"><div id="qr2"></div>Vereins-Planer öffnen</div>
+</div>
+<script src="../qrcode.js"></script>
+<script>
+  for (const [id, url] of [["qr1", "https://grow-rechner.com/fuer-vereine.html"], ["qr2", "https://grow-rechner.com/verein.html"]]) {
+    const q = qrcode(0, "M"); q.addData(url); q.make();
+    document.getElementById(id).innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  }
+</script>
+</body></html>

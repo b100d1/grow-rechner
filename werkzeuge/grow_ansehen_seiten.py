@@ -81,7 +81,7 @@ for s in S.values():
   <script src="{p}grow-teilen.js?v=1"></script>
   <script src="{p}grow-ansehen.js?v=1"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="{p}menue.js?v=7"></script>
+  <script src="{p}menue.js?v=8"></script>
 </body>
 </html>
 '''

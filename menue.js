@@ -44,7 +44,7 @@
     ["planung", "Planung & Ernte", [["Setup-Planer", de("setup-planer.html")], ["Erntezeit-Rechner", de("erntezeit-rechner.html")], ["Ertrags-Rechner", de("ertrags-rechner.html")], ["Trocknungs-Rechner", de("trocknungs-rechner.html")], ["Mein Grow", de("mein-grow.html")], ["Grow-Tagebuch", de("tagebuch.html")], ["Grow-Plan per Mail", de("newsletter.html")], ["Sorten-Lexikon", de("sorten.html")]]],
     ["kosten", "Kosten", [["Stromkosten-Rechner", de("stromkosten-rechner.html")], ["Grow-Kosten-Rechner", de("kosten-rechner.html")]]],
     ["hilfe", "Hilfe", [["Mangel-Diagnose", de("diagnose.html")], ["Ratgeber", de("ratgeber.html")]]],
-    ["verein", "Für Anbauvereine", [["Vereins-Planer", de("verein.html")], ["Widgets für eure Website", de("einbetten.html")]]]
+    ["verein", "Für Anbauvereine", [["Infos für Vereine", de("fuer-vereine.html")], ["Vereins-Planer", de("verein.html")], ["Widgets für eure Website", de("einbetten.html")]]]
   ];
 
   const hier = location.pathname.split("/").pop() || "index.html";

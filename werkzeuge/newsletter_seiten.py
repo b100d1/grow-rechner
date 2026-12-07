@@ -39,7 +39,7 @@ def seite(datei, titel, h1, intro, inhalt, index=False, desc=""):
     <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
   </footer>
   <script src="newsletter.js?v=2"></script>
-  <script src="menue.js?v=7"></script>
+  <script src="menue.js?v=8"></script>
 </body>
 </html>
 '''
