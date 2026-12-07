@@ -26,5 +26,10 @@
   "22": "plagron-natural-allmix",
   "23": "plagron-coco",
   "24": "plagron-hydro"
- }
+ },
+ "typ": {
+  "1": "photo",
+  "2": "auto"
+ },
+ "formular_url": ""
 }
