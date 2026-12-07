@@ -14,9 +14,9 @@ jobs:
       - run: python3 werkzeuge/preise_feed.py
       - name: Änderungen speichern
         run: |
-          if git diff --quiet preise-shop.json; then echo "keine Änderung"; exit 0; fi
+          if git diff --quiet preise-shop.json produkte-shop.json; then echo "keine Änderung"; exit 0; fi
           git config user.name "grow-rechner-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add preise-shop.json
+          git add preise-shop.json produkte-shop.json
           git commit -m "Shop-Preise aktualisiert"
           git push

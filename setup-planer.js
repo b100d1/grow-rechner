@@ -44,6 +44,30 @@ function shopLink(begriff) {
   return "https://www.grow-shop24.de/?ref=growrechner#fcee/mobile/m=and&q=" + encodeURIComponent(begriff).replace(/%20/g, "+");
 }
 
+// Konkrete Produkte mit aktuellem Preis (täglich aus dem grow-shop24-Feed, werkzeuge/preise_feed.py) – nur deutsche Seite
+let PROD = null;
+if (!EN) fetch("produkte-shop.json?t=" + new Date().toISOString().slice(0, 10)).then(r => r.ok ? r.json() : null)
+  .then(d => { if (d && d.typen) { PROD = d; berechne(); } }).catch(() => {});
+const TYP = { growbox: "zelt", led: "led", "aufhängung": "haenger", "ec rohrlüfter": "luefter", aktivkohlefilter: "filter", abluftschlauch: "schlauch",
+  "clip ventilator": "umluft", stofftopf: "topf", erde: "erde", coco: "erde", "light mix": "erde", "ph messgerät": "ph", "ec messgerät": "ec", hygrometer: "hygro", zeitschaltuhr: "timer" };
+function vorschlag(such, B) {
+  const typ = TYP[such]; if (!PROD || !typ) return null;
+  const L = (PROD.typen[typ] || []).filter(x => x.v), nah = (a, b, d) => Math.abs(a - b) <= d;
+  let x = null, menge = 1;
+  if (typ === "zelt") x = L.find(z => ((nah(z.b, B.b, 10) && nah(z.t, B.t, 10)) || (nah(z.b, B.t, 10) && nah(z.t, B.b, 10))) && nah(z.h, B.h, 25));
+  else if (typ === "led") x = L.find(z => z.w >= B.wMin * 0.85 && z.w <= B.wMax * 1.15);
+  else if (typ === "luefter") x = L.find(z => z.m3h >= B.luft * 0.9 && z.m3h <= B.luft * 3);
+  else if (typ === "filter") x = L.find(z => z.m3h >= B.m3h && z.m3h <= B.m3h * 3 && z.mm === B.mm) || L.find(z => z.m3h >= B.m3h && z.m3h <= B.m3h * 3);
+  else if (typ === "schlauch") x = L.find(z => z.mm === B.mm && z.m >= 3);
+  else if (typ === "umluft") { x = L[0]; menge = B.umluftN; }
+  else if (typ === "topf") { x = L.find(z => z.liter >= B.topfL); menge = B.pflanzen; }
+  else if (typ === "erde") { x = L.find(z => z.art === (B.aio ? "all" : B.coco ? "coco" : "light")); menge = B.saecke; }
+  else if (typ === "haenger") x = L.find(z => z.p >= 5);
+  else x = L[0];
+  return x ? { name: x.n, preis: x.p * menge, einzel: x.p, menge, link: x.l } : null;
+}
+const euro = n => n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+
 // ---------- Hilfen ----------
 const lies = id => parseFloat(document.getElementById(id).value) || 0;
 const wert = id => document.getElementById(id).value;
@@ -134,7 +158,8 @@ function berechne() {
   // Ertrag (vorsichtig, für Einsteiger): 0,4–0,8 g pro Watt
   const ertragMin = runde(wMitte * 0.4, 10), ertragMax = runde(wMitte * 0.8, 10);
 
-  zeichne({ liste, summeMin, summeMax, stromEuro, verbrauchEuro, growEuro, wochen, auto, ertragMin, ertragMax, wMin, wMax, lf, topfL, flaeche, pflanzen });
+  const shopBedarf = { b, t, h, wMin, wMax, m3h: mitReserve, luft: lf.m3h, mm: lf.mm, topfL, pflanzen, umluftN, saecke, aio, coco };
+  zeichne({ bedarf: shopBedarf, liste, summeMin, summeMax, stromEuro, verbrauchEuro, growEuro, wochen, auto, ertragMin, ertragMax, wMin, wMax, lf, topfL, flaeche, pflanzen });
 }
 
 // ---------- Anzeigen ----------
@@ -146,18 +171,22 @@ try { if (speicherAn()) haken = JSON.parse(localStorage.getItem(HAKEN_KEY) || "{
 function zeichne(r) {
   const STUFE = { pflicht: TX.pflicht, sinnvoll: TX.sinnvoll, optional: TX.optional };
   const ul = document.getElementById("liste");
-  let werbung = false;
+  let werbung = false, shopSumme = 0, mitShop = 0;
   ul.innerHTML = r.liste.map(([name, spec, pMin, pMax, stufe, such]) => {
-    const link = shopLink(such);
+    const v = vorschlag(such, r.bedarf);
+    const link = v ? v.link : shopLink(such);
     if (link) werbung = true;
+    shopSumme += v ? v.preis : (pMin + pMax) / 2; if (v) mitShop++;
     const id = "h-" + such.replace(/\W+/g, "-");
     return `<li class="einkauf${haken[id] ? " erledigt" : ""}">
       <label><input type="checkbox" data-haken="${id}"${haken[id] ? " checked" : ""}>
-        <span class="einkauf-text"><b>${sicher(name)}</b>${spec ? `<small>${sicher(spec)}</small>` : ""}<em class="stufe stufe-${stufe}">${STUFE[stufe]}</em></span></label>
-      <span class="einkauf-preis">${TX.cur(zahl(pMin))}–${TX.cur(zahl(pMax))}${link ? `<a href="${link}" target="_blank" rel="sponsored nofollow noopener">${TX.shop}*</a>` : ""}</span>
+        <span class="einkauf-text"><b>${sicher(name)}</b>${spec ? `<small>${sicher(spec)}</small>` : ""}${v ? `<small class="einkauf-vorschlag">Vorschlag: ${sicher(v.name)}${v.menge > 1 ? ` (${v.menge} ×)` : ""}</small>` : ""}<em class="stufe stufe-${stufe}">${STUFE[stufe]}</em></span></label>
+      <span class="einkauf-preis">${v ? euro(v.preis) : `${TX.cur(zahl(pMin))}–${TX.cur(zahl(pMax))}`}${link ? `<a href="${sicher(link)}" target="_blank" rel="sponsored nofollow noopener">${v ? "kaufen" : TX.shop}*</a>` : ""}</span>
     </li>`;
   }).join("");
   document.getElementById("werbehinweis").hidden = !werbung;
+  const ss = document.getElementById("shopSumme");
+  if (ss) { ss.hidden = !mitShop; if (mitShop) ss.innerHTML = `Mit den ${mitShop} Vorschlägen von grow-shop24 (Stand ${new Date(PROD.stand).toLocaleDateString("de-DE")}): <b>ca. ${TX.cur(zahl(runde(shopSumme, 5)))}</b>`; }
   const set = document.getElementById("komplettset");
   if (set) set.hidden = EN;
 

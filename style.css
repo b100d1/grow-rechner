@@ -823,3 +823,5 @@ span.sb-knoten { cursor: default; }
 .sbv-zoom { display: inline-flex; gap: .3rem; margin-left: auto; }
 .sbv-zoom button { margin: 0; width: 2rem; height: 2rem; padding: 0; border-radius: 50%; border: 1px solid var(--border); background: none; color: var(--text); font-size: 1.1rem; font-weight: 700; cursor: pointer; }
 .sbv svg, svg.sbv { max-width: none; }
+.einkauf-vorschlag { display: block; color: var(--accent); font-weight: 600; }
+.nl-hinweis { border-left: 6px solid var(--accent); }
