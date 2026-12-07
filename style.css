@@ -837,3 +837,12 @@ span.sb-knoten { cursor: default; }
 #alleMaengel h3 { margin: 1rem 0 .4rem; font-size: 1rem; }
 @media (max-width: 480px) { .mg-bilder { float: none; margin: 0 0 .6rem; } }
 .mg-loesung, .mg-loesung h2 { text-align: left; }
+/* Hilfsmittel (hilfsmittel.js) */
+.hm-liste { list-style: none; padding: 0; margin: .4rem 0 0; }
+.hm-liste li { display: flex; justify-content: space-between; align-items: center; gap: .8rem; padding: .6rem 0; border-bottom: 1px solid var(--border); }
+.hm-liste li b { display: block; font-size: .95rem; }
+.hm-liste li small { color: var(--muted); font-size: .82rem; }
+.hm-preis { white-space: nowrap; font-weight: 700; text-align: right; }
+.hm-preis a { display: block; font-weight: 600; font-size: .9rem; }
+.hm-details summary { cursor: pointer; font-weight: 600; color: var(--accent); margin: .3rem 0; }
+.hm-kasten h2 { margin: 0; }

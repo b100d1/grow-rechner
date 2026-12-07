@@ -60,7 +60,12 @@ def zahlen(muster, text):
 
 def produkte(zeilen):
     """Kandidaten je Posten mit den Werten, nach denen der Setup-Planer auswählt."""
-    typen = {k: [] for k in ["zelt", "led", "luefter", "filter", "schlauch", "umluft", "topf", "erde", "ph", "ec", "hygro", "timer", "haenger"]}
+    typen = {k: [] for k in ["zelt", "led", "luefter", "filter", "schlauch", "umluft", "topf", "erde", "ph", "ec", "hygro", "timer", "haenger",
+                             "gelbtafel", "calmag", "bittersalz", "phminus", "lupe", "entfeuchter", "perlite", "leafcoat", "kalibrier_ph", "kalibrier_ec"]}
+    # Hilfsmittel für die Mangel-Seiten: Typ → Muster im Produktnamen
+    HILFE = {"gelbtafel": r"gelbtafel|gelbsticker", "calmag": r"^(biobizz|hesi) calmag, ", "bittersalz": r"bittersalz",
+             "phminus": r"ph.?minus|ph min,", "lupe": r"lupe|mini mikroskop|micromini mikroskop", "entfeuchter": r"luftentfeuchter",
+             "perlite": r"^plagron perlite", "leafcoat": r"leaf coat", "kalibrier_ph": r"bluelab ph reinigungs- und kalibrierset", "kalibrier_ec": r"bluelab ec reinigungs- und kalibrierset"}
     for z in zeilen:
         n, kat = z["Name"].strip(), z["Kategorie"]
         if " oder " in n or re.search(r"(?i)verschiedene|ersatz", n): continue
@@ -69,6 +74,8 @@ def produkte(zeilen):
         if preis <= 0: continue
         e = {"n": n, "p": preis, "l": link(z["Link"]), "v": z["Verfuegbarkeit"].strip() == "verfügbar"}
         nl = n.lower()
+        for typ, muster in HILFE.items():
+            if re.search(muster, nl): typen[typ].append(e)
         if kat.startswith("Growboxen") and "komplettset" not in nl and " bis " not in nl:
             m = re.search(r"(\d{2,3})\s?x\s?(\d{2,3})\s?x\s?(\d{2,3})\s?cm", nl)
             if m: typen["zelt"].append({**e, "b": int(m[1]), "t": int(m[2]), "h": int(m[3])})

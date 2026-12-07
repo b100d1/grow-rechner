@@ -196,6 +196,7 @@
     <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
   </footer>
 
+  <script src="hilfsmittel.js?v=1"></script>
   <script>
     // ============================================================
     // JAVASCRIPT
@@ -316,9 +317,11 @@
           <p style="margin:.3rem 0"><strong>Was tun:</strong> ${t.u.tun(medium)}</p>
           <p class="ideal" style="margin:.3rem 0;font-size:.85rem">Passt zu: ${t.passend.map(s => SYMPTOM_TEXT[s]).join(" · ")}</p>
           ${t.u.links.length ? `<p style="margin:.3rem 0">${t.u.links.map(([h, l]) => `<a href="${h}.html">${l} →</a>`).join(" &nbsp; ")}</p>` : ""}
+          <div data-hilfsmittel-ursache="${t.u.name}"></div>
         </div>`).join("") +
         (naehrstoff ? '<p class="tipp" style="margin-left:0">💡 Bei Nährstoff-Symptomen immer zuerst den <strong>pH-Wert</strong> und das <strong>Gießen</strong> prüfen. Das sind die häufigsten Ursachen.</p>' : "") +
         '<p class="ideal" style="font-size:.85rem">Orientierungshilfe ohne Gewähr. Mehrere Ursachen können gleichzeitig auftreten.</p>';
+      if (window.Hilfsmittel) Hilfsmittel.fuellen(el);
     }
     for (const el of document.querySelectorAll("main input, main select")) el.addEventListener("input", berechne);
     // Symptome per Link vorauswählen, z. B. diagnose.html?s=s_gelb_unten,s_langsam (von den Mangel-Seiten)

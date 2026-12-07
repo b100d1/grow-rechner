@@ -113,6 +113,7 @@ def seite(tid, en):
       <p style="margin-bottom:0" class="gen-chips">{rechner}</p>
     </section>
 
+{"" if en else f'    <section class="card hm-kasten" data-hilfsmittel-thema="{tid}" hidden></section>\n'}
     <section class="card">
       <h2>{T("Verwechslungsgefahr", "Easily confused with")}</h2>
       <ul>{verw}</ul>
@@ -144,6 +145,7 @@ def seite(tid, en):
        '<a href="./">← All calculators</a> · <a href="diagnosis.html">Deficiency diagnosis</a><br><br>For adults only. Only grow where home cultivation is legal where you live. All information without guarantee.<br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a> · <a href="about.html">About</a>')}
   </footer>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
+{"" if en else '  <script src="hilfsmittel.js?v=1"></script>'}
   <script src="{p}menue.js?v=7"></script>
   <script src="{p}ui.js"></script>
 </body>
