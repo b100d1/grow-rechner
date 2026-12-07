@@ -145,6 +145,8 @@ const BEITRAEGE = {
   ]],
 };
 
+Object.assign(BEITRAEGE, require("./insta-wissen-2.js")({ punkt, schluss }));
+
 (async () => {
   const wahl = process.argv.slice(2);
   const br = await chromium.launch();

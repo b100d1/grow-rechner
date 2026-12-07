@@ -12,7 +12,7 @@ const S = window.SORTEN;
 const STAMMBAUM_JS = fs.readFileSync(ROOT + "/stammbaum.js", "utf8");
 
 // Reihenfolge der Serie: [ordner, id, teil]
-const SERIE = [["13-genetik-gelato", "gelato"], ["14-genetik-wedding-cake", "wedding-cake"], ["15-genetik-og-kush", "og-kush"]];
+const SERIE = [["13-genetik-gelato", "gelato"], ["14-genetik-wedding-cake", "wedding-cake"], ["15-genetik-og-kush", "og-kush"], ["26-genetik-skunk-1", "skunk-1"], ["27-genetik-northern-lights", "northern-lights"], ["28-genetik-white-widow", "white-widow"], ["29-genetik-blue-dream", "blue-dream"], ["30-genetik-amnesia-haze", "amnesia-haze"]];
 
 const LILA = "#5b3f73", CREME = "#f4efe4", TEXT = "#1e2620", GRUEN = "#2f5e3b";
 const FARBE = { L: "#9a7b45", S: "#3f8a5f", P: "#c49a1c", Z: "#8d9b92" };
@@ -54,7 +54,7 @@ p{font-size:42px;line-height:1.4;margin:0 0 22px;color:#3a423a}.lila p{color:rgb
 .karte:before{content:"";position:absolute;left:12px;top:16px;bottom:16px;width:7px;border-radius:4px;background:var(--f)}
 .karte b{display:block;font-family:F;font-weight:650;font-size:40px;line-height:1.08;color:${TEXT}}
 .karte small{display:block;font-size:25px;color:#6a7267;margin-top:6px}
-.klein .karte{padding:18px 14px 16px 30px}.klein .karte:before{left:10px;width:6px}.klein .karte b{font-size:32px;overflow-wrap:anywhere}.klein .karte small{font-size:22px}
+.klein .karte{padding:18px 14px 16px 30px}.klein .karte:before{left:10px;width:6px}.klein .karte b{font-size:32px;overflow-wrap:normal;hyphens:auto}.klein .karte small{font-size:22px}
 .wurzel .karte{background:${GRUEN};border-color:${GRUEN};max-width:560px;flex:none;min-width:520px;text-align:center;padding:26px 30px}
 .wurzel .karte:before{display:none}.wurzel .karte b{color:${CREME};font-size:54px}.wurzel .karte small{color:rgba(244,239,228,.85);font-size:28px}
 .rolle{position:absolute;top:-24px;left:50%;transform:translateX(-50%);width:48px;height:48px;border-radius:50%;color:#fff;font-weight:700;font-size:28px;display:grid;place-items:center;z-index:3}

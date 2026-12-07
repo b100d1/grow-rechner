@@ -39,6 +39,40 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-21 | Beitrag | Genetik-Serie 3: Woher kommt eigentlich OG Kush? | instagram/15-genetik-og-kush | geplant |
 | 2026-12-22 | Beitrag | Dünger mischen: die richtige Reihenfolge | instagram/20-duenger-mischen | geplant |
 | 2026-12-23 | Beitrag | VPD-Tabelle zum Speichern (vom 13.12. verschoben) | instagram/18-vpd-tabelle | geplant |
+| 2026-12-24 | Beitrag | Zu kalt im Zelt? Wintergrow-Tipps | instagram/31-winter-grow | geplant |
+| 2026-12-25 | Beitrag | Wann ernten? Trichome lesen | instagram/32-trichome-ernte | geplant |
+| 2026-12-26 | Beitrag | Trocknen: die 60/60-Regel | instagram/33-trocknen-60-60 | geplant |
+| 2026-12-27 | Beitrag | Eigenanbau: Was ist erlaubt? | instagram/34-gesetz-eigenanbau | geplant |
+| 2026-12-28 | Beitrag | Genetik-Serie 4: Skunk #1 | instagram/26-genetik-skunk-1 | geplant |
+| 2026-12-29 | Beitrag | Fermentieren im Glas | instagram/35-fermentieren | geplant |
+| 2026-12-30 | Beitrag | Welche Topfgröße? | instagram/36-topfgroesse | geplant |
+| 2026-12-31 | Beitrag | 5 Vorsätze für 2027 | instagram/37-vorsaetze-2027 | geplant |
+| 2027-01-01 | Beitrag | Autoflower oder Photoperiode? | instagram/38-auto-oder-photo | geplant |
+| 2027-01-02 | Beitrag | 18/6 und 12/12 erklärt | instagram/39-lichtzyklus | geplant |
+| 2027-01-03 | Beitrag | Erde, Coco oder Hydro? | instagram/40-erde-coco-hydro | geplant |
+| 2027-01-04 | Beitrag | Genetik-Serie 5: Northern Lights | instagram/27-genetik-northern-lights | geplant |
+| 2027-01-05 | Beitrag | Brauchst du CalMag? | instagram/41-calmag | geplant |
+| 2027-01-06 | Beitrag | pH-Messgerät kalibrieren | instagram/42-ph-kalibrieren | geplant |
+| 2027-01-07 | Beitrag | 3 Methoden zum Keimen | instagram/43-keimen | geplant |
+| 2027-01-08 | Beitrag | 4 Fehler bei Sämlingen | instagram/44-saemling-fehler | geplant |
+| 2027-01-09 | Beitrag | LST: Pflanze runterbinden | instagram/45-lst | geplant |
+| 2027-01-10 | Beitrag | Topping und FIMming | instagram/46-topping | geplant |
+| 2027-01-11 | Beitrag | Genetik-Serie 6: White Widow | instagram/28-genetik-white-widow | geplant |
+| 2027-01-12 | Beitrag | Tag und Nacht im Zelt | instagram/47-tag-nacht-temperatur | geplant |
+| 2027-01-13 | Beitrag | Spinnmilben erkennen | instagram/48-spinnmilben | geplant |
+| 2027-01-14 | Beitrag | Trauermücken loswerden | instagram/49-trauermuecken | geplant |
+| 2027-01-15 | Beitrag | Der Aktivkohlefilter | instagram/50-aktivkohlefilter | geplant |
+| 2027-01-16 | Beitrag | Der Stretch nach dem Umstellen | instagram/51-stretch | geplant |
+| 2027-01-17 | Beitrag | Entlauben: ja oder nein? | instagram/52-entlauben | geplant |
+| 2027-01-18 | Beitrag | Genetik-Serie 7: Blue Dream | instagram/29-genetik-blue-dream | geplant |
+| 2027-01-19 | Beitrag | Der EC-Wert einfach erklärt | instagram/53-ec-wert | geplant |
+| 2027-01-20 | Beitrag | Spülen vor der Ernte: Mythos? | instagram/54-spuelen | geplant |
+| 2027-01-21 | Beitrag | Zwitter erkennen | instagram/55-zwitter | geplant |
+| 2027-01-22 | Beitrag | Ist Leitungswasser okay? | instagram/56-leitungswasser | geplant |
+| 2027-01-23 | Beitrag | Gesunde Wurzeln erkennen | instagram/57-wurzeln | geplant |
+| 2027-01-24 | Beitrag | Ertrag: Was ist realistisch? | instagram/58-ertrag | geplant |
+| 2027-01-25 | Beitrag | Genetik-Serie 8: Amnesia Haze | instagram/30-genetik-amnesia-haze | geplant |
+| 2027-01-26 | Beitrag | Vorziehen für draußen | instagram/59-vorziehen-outdoor | geplant |
 | 2027-01-26 | Story | Umfrage „Growst du dieses Jahr draußen? Ja / Nur drinnen“ + Teaser „Morgen: dein Outdoor-Kalender“ | instagram/story-outdoor.jpg (noch erstellen) | geplant |
 | 2027-01-27 | Beitrag | Outdoor-Saison 2027 planen: Wann keimen, rausstellen, ernten? Regionen, Frost-Check, Live-Wetterwarnung (→ outdoor-kalender.html) | instagram/25-outdoor-kalender (noch erstellen, Farbe senf #c9a227) | geplant |
 | 2027-01-28 | Story | Link-Sticker → grow-rechner.com/outdoor-kalender.html (Text: „Dein Outdoor-Plan“), Screenshot vom Zeitplan-Balken | instagram/story-outdoor-link.jpg (noch erstellen) | geplant |

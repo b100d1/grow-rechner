@@ -414,3 +414,428 @@ Link in der Bio 👆 Welches Tool nutzt du am meisten? 👇
 
 #growtips #homegrow #growbox #growzelt #indoorgarden #anbauverein #growrechner #grow
 ```
+
+
+## Feiertage und Januar 2027
+
+### 31-winter-grow (Do 24.12.)
+```
+Frohe Weihnachten aus dem Zelt 🎄
+
+Im Winter ist das größte Problem im Keller oder auf dem Dachboden die Kälte. Die Abluft saugt kalte Raumluft an, nachts wird es schnell zu kalt.
+
+Der einfachste Trick: Die Licht-an-Phase in die Nacht legen. Dann wärmt die Lampe, wenn es am kältesten ist. 4 weitere Tipps im Karussell.
+
+Wie warm ist es nachts in deinem Zelt? 👇
+
+#wintergrow #growzelt #growtips #homegrow #growbox #indoorgarden #klima #growrechner
+```
+
+### 32-trichome-ernte (Fr 25.12.)
+```
+Wann ist der richtige Zeitpunkt? 🔍
+
+Die Härchen werden oft Wochen zu früh orange. Verlässlich sind nur die Trichome: klar, milchig, bernstein. Eine 60x-Lupe reicht.
+
+Den ungefähren Termin für deine Sorte rechnet der Erntezeit-Rechner aus. Link in der Bio.
+
+Wie prüfst du den Erntezeitpunkt? 👇
+
+#trichome #ernte #growtips #homegrow #growbox #indoorgarden #growrechner
+```
+
+### 33-trocknen-60-60 (Sa 26.12.)
+```
+Trocknen: Langsam ist besser 🌬️
+
+Die 60/60-Regel: etwa 15–18 °C und rund 60 % Luftfeuchte, 7–14 Tage, dunkel. Fertig ist es, wenn kleine Stiele knacken statt sich zu biegen.
+
+Was du bei deinem Raum anpassen musst: Trocknungs-Rechner, Link in der Bio.
+
+Wo trocknest du: Netz, Bügel oder Box? 👇
+
+#trocknen #ernte #growtips #homegrow #growbox #indoorgarden #growrechner
+```
+
+### 34-gesetz-eigenanbau (So 27.12.)
+```
+Eigenanbau in Deutschland: die wichtigsten Regeln 📜
+
+Ab 18, höchstens 3 Pflanzen gleichzeitig pro Person am eigenen Wohnsitz, zu Hause bis 50 g, unterwegs bis 25 g. Pflanzen und Ernte vor Kindern und Dritten schützen.
+
+Stand Dezember 2026, keine Rechtsberatung. Im Zweifel den Gesetzestext lesen.
+
+Welche Regel war dir neu? 👇
+
+#eigenanbau #kcang #anbauverein #homegrow #growtips #growbox #growrechner
+```
+
+### 26-genetik-skunk-1 (Mo 28.12.)
+```
+Woher kommt eigentlich Skunk #1? 🌳
+
+Skunk #1 ist Afghani × (Acapulco Gold × Colombian Gold), Ende der 70er in Kalifornien stabilisiert und ab den 80ern in den Niederlanden verbreitet. Drei Landrassen aus drei Kontinenten.
+
+Kaum eine Sorte steckt in so vielen Stammbäumen: 22 Sorten im Lexikon, darunter Super Skunk, Big Bud, Critical, Cheese und Tangie.
+
+Den ganzen Stammbaum findest du im Sorten-Lexikon auf grow-rechner.com. Link in der Bio.
+
+Welche Sorte soll nächste Woche kommen? 👇
+
+#genetik #pflanzenzucht #stammbaum #growtips #homegrow #growbox #indoorgarden #anbauverein #growrechner
+```
+
+### 35-fermentieren (Di 29.12.)
+```
+Der Schritt, den viele auslassen: Fermentieren 🫙
+
+Gläser zu drei Vierteln füllen, Hygrometer rein, Ziel 58–62 %. In der ersten Woche mehrmals täglich lüften, dann immer seltener. Mindestens 2–4 Wochen.
+
+Riecht es nach Heu, wurde zu schnell getrocknet. Mehr im Karussell.
+
+Wie lange lässt du fermentieren? 👇
+
+#fermentieren #ernte #growtips #homegrow #growbox #indoorgarden #growrechner
+```
+
+### 36-topfgroesse (Mi 30.12.)
+```
+Welche Topfgröße brauchst du? 🪴
+
+Autoflower 8–15 L, photoperiodische Pflanzen 11–30 L, je nachdem wie groß sie werden sollen. Autoflower direkt in den Endtopf, Photos lieber Schritt für Schritt umtopfen.
+
+Wie viel Wasser in welchen Topf: Gieß-Rechner, Link in der Bio.
+
+Welche Topfgröße nutzt du? 👇
+
+#topf #giessen #growtips #homegrow #growbox #indoorgarden #growrechner
+```
+
+### 37-vorsaetze-2027 (Do 31.12.)
+```
+5 Vorsätze fürs Zelt 2027 🎆
+
+Messen statt raten. Nachts aufs Hygrometer schauen. pH-Meter kalibrieren. Tagebuch führen. Weniger gießen, mehr beobachten.
+
+Guten Rutsch und auf ein entspanntes Grow-Jahr!
+
+Was ist dein Grow-Vorsatz für 2027? 👇
+
+#neuesjahr #growtips #homegrow #growbox #indoorgarden #growtagebuch #growrechner
+```
+
+### 38-auto-oder-photo (Fr 01.01.)
+```
+Autoflower oder Photoperiode? 🤔
+
+Autoflower blühen von selbst und sind in 10–12 Wochen fertig. Photoperioden blühen erst, wenn du auf 12/12 umstellst, dafür steuerst du alles selbst und kannst Stecklinge nehmen.
+
+Zeitplan für beide: Erntezeit-Rechner, Link in der Bio.
+
+Auto oder Photo, was growst du? 👇
+
+#autoflower #growtips #homegrow #growbox #indoorgarden #anfänger #growrechner
+```
+
+### 39-lichtzyklus (Sa 02.01.)
+```
+Warum 18/6 und 12/12? 💡
+
+Photoperiodische Pflanzen messen die Dunkelheit. Werden die Nächte 12 Stunden lang, beginnt die Blüte. Schon kleine Lichtlecks können stören.
+
+Autoflower bleiben einfach die ganze Zeit auf 18/6 oder 20/4.
+
+Welchen Lichtzyklus fährst du gerade? 👇
+
+#licht #lichtzyklus #growtips #homegrow #growbox #indoorgarden #growrechner
+```
+
+### 40-erde-coco-hydro (So 03.01.)
+```
+Erde, Coco oder Hydro? 🌱
+
+Erde verzeiht Fehler, Coco wächst schneller und braucht mehr Aufmerksamkeit, Hydro ist am schnellsten, aber am empfindlichsten. Plus die passenden pH-Werte im Karussell.
+
+Dünger in ml für dein Medium: Dünger-Rechner, Link in der Bio.
+
+Worin growst du? 👇
+
+#coco #hydro #erde #growtips #homegrow #growbox #growrechner
+```
+
+### 27-genetik-northern-lights (Mo 04.01.)
+```
+Woher kommt eigentlich Northern Lights? 🌳
+
+Northern Lights ist Afghani × Thai, also eine Kreuzung aus einer kompakten Bergsorte und einer langen Tropensorte. Die genaue Herkunft ist umstritten, bekannt wurde sie über die Niederlande.
+
+Ihre Nachkommen: Shiva Skunk, Silver Haze und die berühmte NL5 × Haze.
+
+Den ganzen Stammbaum findest du im Sorten-Lexikon auf grow-rechner.com. Link in der Bio.
+
+Welche Sorte soll nächste Woche kommen? 👇
+
+#genetik #pflanzenzucht #stammbaum #growtips #homegrow #growbox #indoorgarden #anbauverein #growrechner
+```
+
+### 41-calmag (Di 05.01.)
+```
+Brauchst du CalMag? 🧪
+
+In Coco, mit Osmose- oder sehr weichem Wasser meistens ja. Bei hartem Leitungswasser in Erde oft nicht. Und bevor du nachkippst: erst den pH prüfen, der sieht oft aus wie ein Mangel.
+
+Welcher Mangel es ist: Mangel-Diagnose, Link in der Bio.
+
+Nutzt du CalMag? 👇
+
+#calmag #dünger #growtips #homegrow #growbox #coco #growrechner
+```
+
+### 42-ph-kalibrieren (Mi 06.01.)
+```
+Ein falsches pH-Meter ist schlimmer als keins 📏
+
+Alle 2–4 Wochen kalibrieren: erst pH 7, dann pH 4, dann zur Kontrolle nochmal 7. Elektrode feucht in Aufbewahrungslösung lagern, nie in destilliertem Wasser.
+
+Wann hast du zuletzt kalibriert? 👇
+
+#phwert #growtips #homegrow #growbox #hydroponik #indoorgarden #growrechner
+```
+
+### 43-keimen (Do 07.01.)
+```
+3 Methoden zum Keimen 🌱
+
+Küchenpapier, Glas Wasser oder direkt in die Erde. Für alle gilt: 22–25 °C, feucht, aber nie nass, und Geduld.
+
+Ab dem Keimtag den ganzen Zeitplan: Erntezeit-Rechner, Link in der Bio.
+
+Welche Methode nutzt du? 👇
+
+#keimen #growtips #homegrow #growbox #indoorgarden #anfänger #growrechner
+```
+
+### 44-saemling-fehler (Fr 08.01.)
+```
+4 Fehler bei Sämlingen 🌿
+
+Zu viel Wasser, Lampe zu weit weg, zu früh gedüngt, zu trockene Luft. Hier geht am Anfang am meisten schief. Was du stattdessen machst, steht im Karussell.
+
+Was ging bei deinem ersten Sämling schief? 👇
+
+#sämling #growtips #homegrow #growbox #indoorgarden #anfänger #growrechner
+```
+
+### 45-lst (Sa 09.01.)
+```
+Flach statt Weihnachtsbaum 🪢
+
+Mit LST bindest du den Haupttrieb zur Seite, damit alle Spitzen gleich viel Licht bekommen. Ohne zu schneiden, deshalb auch für Autoflower geeignet.
+
+Bindest du deine Pflanzen runter? 👇
+
+#lst #training #growtips #homegrow #growbox #indoorgarden #growrechner
+```
+
+### 46-topping (So 10.01.)
+```
+Aus einer Spitze werden mehrere ✂️
+
+Topping: über dem 4.–6. Knoten schneiden, 2 neue Haupttriebe. FIMming: nur einen Teil abkneifen, mit Glück 3–4. Nur im Wachstum und besser nicht bei Autoflower.
+
+Toppen oder wachsen lassen? 👇
+
+#topping #training #growtips #homegrow #growbox #indoorgarden #growrechner
+```
+
+### 28-genetik-white-widow (Mo 11.01.)
+```
+Woher kommt eigentlich White Widow? 🌳
+
+Die Herkunft ist umstritten. Am häufigsten genannt: eine brasilianische Sativa × eine südindische Indica, in den 90ern in den Niederlanden bekannt geworden.
+
+Aus ihr entstanden unter anderem White Rhino und Moby Dick.
+
+Den ganzen Stammbaum findest du im Sorten-Lexikon auf grow-rechner.com. Link in der Bio.
+
+Welche Sorte soll nächste Woche kommen? 👇
+
+#genetik #pflanzenzucht #stammbaum #growtips #homegrow #growbox #indoorgarden #anbauverein #growrechner
+```
+
+### 47-tag-nacht-temperatur (Di 12.01.)
+```
+Wie kalt darf es nachts im Zelt werden? 🌡️
+
+Licht an 22–28 °C, Licht aus 18–22 °C. Ideal sind 3–6 °C Unterschied. Wird es nachts viel kälter, steigt die Luftfeuchte und es bildet sich Tau.
+
+Ob du heizen oder kühlen musst: Klima-Rechner, Link in der Bio.
+
+Wie groß ist dein Unterschied? 👇
+
+#klima #growzelt #growtips #homegrow #growbox #indoorgarden #growrechner
+```
+
+### 48-spinnmilben (Mi 13.01.)
+```
+Spinnmilben: winzig, aber schnell 🕷️
+
+Helle Pünktchen auf den Blättern, feine Gespinste, Punkte auf der Unterseite. Trockene Heizungsluft im Winter macht es ihnen leicht. Einmal pro Woche mit der Lupe prüfen.
+
+Hattest du schon mal Spinnmilben? 👇
+
+#spinnmilben #schädlinge #growtips #homegrow #growbox #indoorgarden #growrechner
+```
+
+### 49-trauermuecken (Do 14.01.)
+```
+Kleine schwarze Fliegen über der Erde? 🪰
+
+Das sind Trauermücken, und sie sagen dir fast immer: Es ist zu nass. Erde abtrocknen lassen, Gelbtafeln gegen die Mücken, Nematoden gegen die Larven.
+
+Hattest du schon mal Trauermücken? 👇
+
+#trauermücken #schädlinge #growtips #homegrow #growbox #indoorgarden #growrechner
+```
+
+### 50-aktivkohlefilter (Fr 15.01.)
+```
+So riecht draußen wirklich nichts 👃
+
+Filter vor den Lüfter, Filter mindestens so stark wie der Lüfter und leichter Unterdruck im Zelt. Wechseln, wenn es trotzdem riecht, meist nach 1–2 Jahren.
+
+Wie alt ist dein Filter? 👇
+
+#aktivkohlefilter #abluft #growtips #homegrow #growbox #growzelt #growrechner
+```
+
+### 51-stretch (Sa 16.01.)
+```
+Plötzlich stößt die Pflanze an die Lampe? 📏
+
+Nach dem Umstellen auf 12/12 wachsen photoperiodische Pflanzen oft auf die doppelte Größe. Deshalb vorher rechnen, wie viel Platz bleibt, und rechtzeitig umstellen.
+
+Wie stark hat deine Pflanze gestretcht? 👇
+
+#stretch #blüte #growtips #homegrow #growbox #growzelt #growrechner
+```
+
+### 52-entlauben (So 17.01.)
+```
+Entlauben: ja oder nein? 🍃
+
+Große Blätter, die Blütenansätze verdecken, und kleine Triebe unten dürfen raus. Aber nie mehr als 20–30 % auf einmal, Blätter sind die Solarmodule der Pflanze.
+
+Entlaubst du oder lässt du alles dran? 👇
+
+#entlauben #growtips #homegrow #growbox #indoorgarden #growzelt #growrechner
+```
+
+### 29-genetik-blue-dream (Mo 18.01.)
+```
+Woher kommt eigentlich Blue Dream? 🌳
+
+Blue Dream ist Blueberry × Haze aus Kalifornien. Spannend: Beide Eltern haben Thai im Stammbaum, Blueberry über Afghani × Thai und Haze über Colombian × Thai.
+
+Den ganzen Stammbaum findest du im Sorten-Lexikon auf grow-rechner.com. Link in der Bio.
+
+Welche Sorte soll nächste Woche kommen? 👇
+
+#genetik #pflanzenzucht #stammbaum #growtips #homegrow #growbox #indoorgarden #anbauverein #growrechner
+```
+
+### 53-ec-wert (Di 19.01.)
+```
+Wie viel Dünger steckt im Wasser? ⚡
+
+Der EC-Wert misst die Leitfähigkeit. Je mehr Dünger, desto höher. Braune Spitzen: zu viel. Helle untere Blätter: eher zu wenig.
+
+Deinen Ziel-EC mischen: EC-Rechner, Link in der Bio.
+
+Welchen EC fährst du gerade? 👇
+
+#ecwert #dünger #growtips #homegrow #hydroponik #growbox #growrechner
+```
+
+### 54-spuelen (Mi 20.01.)
+```
+Spülen vor der Ernte: nötig oder Mythos? 💧
+
+Studien fanden kaum Unterschiede. Viel wichtiger sind richtiges Trocknen und Fermentieren. Wer aber bis zum Ende zu viel düngt, hat ein Problem. Unser Tipp im Karussell.
+
+Spülst du vor der Ernte? 👇
+
+#spülen #ernte #dünger #growtips #homegrow #growbox #growrechner
+```
+
+### 55-zwitter (Do 21.01.)
+```
+Wenn deine Pflanze plötzlich Pollen bildet ⚠️
+
+Kleine Kugeln an den Knoten oder gelbe „Bananen“ zwischen den Blüten. Häufigster Auslöser: Licht in der Dunkelphase. Was du dann tust, steht im Karussell.
+
+Hattest du schon mal einen Zwitter? 👇
+
+#zwitter #blüte #growtips #homegrow #growbox #indoorgarden #growrechner
+```
+
+### 56-leitungswasser (Fr 22.01.)
+```
+Ist Leitungswasser okay? 🚰
+
+Meist ja, wenn du drei Dinge prüfst: Härte, pH-Wert und Temperatur. Die Härte steht auf der Seite deines Wasserversorgers.
+
+Gießt du mit Leitungswasser? 👇
+
+#wasser #giessen #growtips #homegrow #growbox #indoorgarden #growrechner
+```
+
+### 57-wurzeln (Sa 23.01.)
+```
+Was unten passiert, siehst du oben 🌱
+
+Gesunde Wurzeln sind weiß bis cremig und fest. Braun, schleimig und muffig heißt Wurzelfäule, meist durch Staunässe oder zu warmes Wasser in Hydro.
+
+Wann hast du zuletzt Wurzeln gesehen? 👇
+
+#wurzeln #hydroponik #growtips #homegrow #growbox #indoorgarden #growrechner
+```
+
+### 58-ertrag (So 24.01.)
+```
+Was ist ein realistischer Ertrag? ⚖️
+
+Beim ersten Grow sind 0,3–0,6 g pro Watt LED völlig normal. Mit Erfahrung werden es 0,6–1,0. Und denk dran: Zu Hause sind höchstens 50 g erlaubt.
+
+Was bei deinem Setup drin ist: Ertrags-Rechner, Link in der Bio.
+
+Was war dein erster Ertrag? 👇
+
+#ertrag #growtips #homegrow #growbox #growzelt #indoorgarden #growrechner
+```
+
+### 30-genetik-amnesia-haze (Mo 25.01.)
+```
+Woher kommt eigentlich Amnesia Haze? 🌳
+
+Die Herkunft ist umstritten. Meist genannt werden eine jamaikanische Sativa und Afghani, bekannt wurde sie in den Niederlanden. Mit 10–12 Wochen Blüte braucht sie Geduld.
+
+Den ganzen Stammbaum findest du im Sorten-Lexikon auf grow-rechner.com. Link in der Bio.
+
+Welche Sorte soll als Nächstes kommen? 👇
+
+#genetik #pflanzenzucht #stammbaum #growtips #homegrow #growbox #indoorgarden #anbauverein #growrechner
+```
+
+### 59-vorziehen-outdoor (Di 26.01.)
+```
+Outdoor 2027: jetzt schon planen ☀️
+
+Mitte April drinnen keimen, Anfang Mai abhärten, nach den Eisheiligen raus. Und ein Platz mit 6–8 Stunden Sonne, der vor Regen geschützt ist.
+
+Den Zeitplan für deine Region gibt's morgen. Wer kann es kaum erwarten?
+
+Growst du dieses Jahr draußen? 👇
+
+#outdoorgrow #growtips #homegrow #garten #pflanzen #growrechner
+```
