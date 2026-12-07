@@ -80,8 +80,8 @@ function mail(kontakt) {
   <p style="margin:0;font-size:15px;line-height:1.5">${tippDerWoche(s, z)}</p>
  </div>
  <p style="font-size:12px;color:#5d6559;line-height:1.5;margin:18px 4px 0">Berechnet ${typ === "photo" ? "mit 4 Wochen Wachstum bis zur Umstellung auf 12/12" : "für eine Autoflower"} nach dem Schema des Herstellers. Alle Angaben ohne Gewähr. Du bekommst diese Mail, weil du dich auf grow-rechner.com für den Grow-Plan angemeldet hast.<br>
- <a href="{{ unsubscribe }}" style="color:#5d6559">Abmelden</a> · <a href="mailto:info@grow-rechner.com?subject=Grow-Plan%20abmelden" style="color:#5d6559">per Mail abmelden</a> · <a href="https://grow-rechner.com/datenschutz.html#newsletter" style="color:#5d6559">Datenschutz</a><br>
- Grow-Rechner · Daniel Düring · Langerhornsweg 13 · 31241 Ilsede</p>
+ <a href="{{ unsubscribe }}" style="color:#5d6559">Abmelden</a> · <a href="mailto:info@grow-rechner.com?subject=Grow-Plan%20abmelden" style="color:#5d6559">per Mail abmelden</a> · <a href="https://grow-rechner.com/datenschutz.html#newsletter" style="color:#5d6559">Datenschutz</a> · <a href="https://grow-rechner.com/impressum.html" style="color:#5d6559">Impressum</a><br>
+ Grow-Rechner · grow-rechner.com</p>
 </div></body></html>`;
   return { betreff, html, s };
 }
