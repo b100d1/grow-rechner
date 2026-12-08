@@ -21,7 +21,8 @@ FOOT = '''  <footer>
 EN_GEGEN = {"ratgeber.html": "en/guides.html", "ratgeber-led-watt-growzelt.html": "en/guide-led-watts-grow-tent.html",
             "ratgeber-ph-wert.html": "en/guide-ph.html", "ratgeber-gelbe-blaetter.html": "en/guide-yellow-leaves.html",
             "ratgeber-luftfeuchtigkeit.html": "en/guide-humidity.html",
-            "ratgeber-wann-ernten.html": "en/guide-when-to-harvest.html"}
+            "ratgeber-wann-ernten.html": "en/guide-when-to-harvest.html",
+            "ratgeber-bluetezeit.html": "en/guide-flowering-time.html"}
 
 def kopf(datei, titel, beschreibung, bild):
     url = f"https://grow-rechner.com/{datei}"
@@ -257,6 +258,46 @@ SEITEN = [
          ("Kann ich nach den Härchen gehen?", "Nur grob. Die Härchen werden oft schon Wochen vor der Reife orange. Verlässlicher sind die <strong>Trichome</strong>."),
          ("Wie lange dauert die Blüte?", "Autoflower blühen etwa 6–8 Wochen, Indica-lastige Sorten 7–9 Wochen, Sativa- und Haze-Sorten 10–14 Wochen. Die Angabe des Züchters ist ein Richtwert."),
          ("Was mache ich direkt nach der Ernte?", "Langsam trocknen: etwa 7–14 Tage bei 15–18 °C und 55–62 % Luftfeuchte, dunkel und mit leichter Luftbewegung. Danach im Glas fermentieren.")]),
+  dict(datei="ratgeber-bluetezeit.html", bild="erntezeit-rechner", seite="ernte",
+    titel="Wie lange dauert die Blüte? Wochen für Autoflower und Photoperiode",
+    h1="Wie lange dauert die Blüte?",
+    intro="Wie viele Wochen du für die Blüte einplanen solltest, was in welcher Woche passiert und warum die Angabe auf der Packung nur ein Richtwert ist.",
+    beschreibung="Wie lange dauert die Blüte? Richtwerte für Autoflower, Indica- und Sativa-lastige Sorten, die Blüte Woche für Woche erklärt und was die Dauer verlängert.",
+    inhalt='''
+    <section class="card">
+      <h2>Die Richtwerte</h2>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Pflanze</th><th>Blüte</th><th>Keimen bis Ernte</th></tr>
+        <tr><td>Autoflower</td><td>ca. 6–8 Wochen</td><td><strong>ca. 10–12 Wochen</strong></td></tr>
+        <tr><td>Photoperiode, Indica-lastig</td><td><strong>ca. 7–9 Wochen</strong></td><td>Blüte plus deine Wachstumsphase</td></tr>
+        <tr><td>Photoperiode, Sativa / Haze</td><td><strong>ca. 10–14 Wochen</strong></td><td>Blüte plus deine Wachstumsphase</td></tr>
+      </table></div>
+      <p class="ideal">Bei photoperiodischen Sorten bestimmst du selbst, wann die Blüte startet: mit der Umstellung des Lichts auf 12 Stunden pro Tag (12/12). Autoflower beginnen nach etwa 3–5 Wochen von selbst zu blühen.</p>
+      <h2>Ab wann zählt die Blüte?</h2>
+      <p>Viele Züchter zählen ab der Umstellung auf 12/12, manche erst ab den ersten sichtbaren Blütenansätzen. Dazwischen liegen oft ein bis zwei Wochen. Rechne deshalb lieber mit dem oberen Ende der Angabe. Die Blütezeit von über 100 Sorten findest du im <a href="sorten.html">Sorten-Lexikon</a>.</p>
+      <h2>Die Blüte Woche für Woche</h2>
+      <p>Am Beispiel einer photoperiodischen Sorte mit etwa 9 Wochen Blüte. Bei kürzeren oder längeren Sorten verschieben sich die Abschnitte entsprechend.</p>
+      <ol class="fehler-liste">
+        <li><div><b>Woche 1–3: Übergang und Stretch</b><span>Die Pflanze wächst noch kräftig in die Höhe, oft um die Hälfte bis das Doppelte. Die ersten weißen Härchen erscheinen an den Triebspitzen. Jetzt auf Blütedünger umstellen und Abstand zur Lampe im Blick behalten.</span></div></li>
+        <li><div><b>Woche 4–6: Die Blüten bilden sich</b><span>Das Höhenwachstum hört auf, die Blüten werden größer und der Geruch nimmt deutlich zu. Die Luftfeuchte sollte jetzt runter, etwa auf 45–55 %.</span></div></li>
+        <li><div><b>Woche 7–9: Reife</b><span>Die Blüten werden dichter, viele Härchen verfärben sich orange und ziehen sich ein. Untere Blätter dürfen gelb werden. Ab jetzt regelmäßig die Trichome mit der Lupe prüfen.</span></div></li>
+      </ol>
+      <h2>Was die Blüte verlängert</h2>
+      <ul>
+        <li><strong>Genetik:</strong> Sativa- und Haze-lastige Sorten brauchen deutlich länger als Indica-lastige.</li>
+        <li><strong>Kälte:</strong> Dauerhaft kühle Nächte unter etwa 17 °C bremsen die Reife.</li>
+        <li><strong>Zu wenig Licht:</strong> Weniger Licht bedeutet langsamere Entwicklung und lockerere Blüten.</li>
+        <li><strong>Licht in der Dunkelphase:</strong> Schon schwache Lichtlecks können die Blüte stören und verzögern.</li>
+        <li><strong>Stress:</strong> Spätes Umtopfen, Schneiden oder starke Mängel kosten Zeit.</li>
+      </ul>
+      <p>Wann genau du erntest, entscheiden am Ende die Trichome und nicht der Kalender. Mehr dazu im Ratgeber <a href="ratgeber-wann-ernten.html">Wann ist der richtige Erntezeitpunkt?</a></p>
+    </section>''',
+    links=[("erntezeit-rechner.html", "Erntezeit-Rechner", "Ungefähres Erntedatum ab Keimtag oder Blütebeginn, mit Zeitplan."),
+           ("duenger-rechner.html", "Dünger-Rechner", "Blütedünger in ml für deine Kanne, Woche für Woche."),
+           ("vpd-rechner.html", "VPD-Rechner", "Passen Temperatur und Luftfeuchte zur Blüte?")],
+    faq=[("Wie lange dauert die Blüte bei Autoflower?", "Meist etwa <strong>6–8 Wochen</strong>. Vom Keimen bis zur Ernte sind es insgesamt oft <strong>10–12 Wochen</strong>."),
+         ("Wie lange dauert die Blüte bei photoperiodischen Sorten?", "Indica-lastige Sorten brauchen etwa <strong>7–9 Wochen</strong>, Sativa- und Haze-lastige oft <strong>10–14 Wochen</strong>, gezählt ab der Umstellung auf 12/12."),
+         ("Warum dauert meine Blüte länger als angegeben?", "Die Züchterangabe ist ein Richtwert und eher knapp. Kühle Nächte, zu wenig Licht, Lichtlecks oder Stress verlängern die Blüte oft um ein bis zwei Wochen.")]),
   dict(datei="ratgeber-growzelt-keller-winter.html", bild="klima-rechner", seite="klima",
     titel="Growzelt im Keller: Temperatur im Winter richtig halten",
     h1="Growzelt im Keller: So bleibt es im Winter warm genug",

@@ -36,6 +36,7 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [Gelbe Blätter: Ursachen und Lösungen](https://grow-rechner.com/ratgeber-gelbe-blaetter.html)
 - [Ideale Luftfeuchtigkeit im Growzelt](https://grow-rechner.com/ratgeber-luftfeuchtigkeit.html)
 - [Wann ernten?](https://grow-rechner.com/ratgeber-wann-ernten.html): Den richtigen Erntezeitpunkt an den Trichomen erkennen, Blütezeiten und typische Fehler.
+- [Wie lange dauert die Blüte?](https://grow-rechner.com/ratgeber-bluetezeit.html): Blütedauer für Autoflower und photoperiodische Sorten, die Blüte Woche für Woche.
 - [Growzelt im Keller: Temperatur im Winter](https://grow-rechner.com/ratgeber-growzelt-keller-winter.html)
 - [Welcher Rohrlüfter für welches Growzelt?](https://grow-rechner.com/ratgeber-rohrluefter-growzelt.html): Tabelle mit m³/h und Anschluss in mm für 60×60 bis 240×120.
 - [Luftentfeuchter fürs Growzelt: welche Größe?](https://grow-rechner.com/ratgeber-luftentfeuchter-growzelt.html)
@@ -70,6 +71,7 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [Yellow leaves: causes and fixes](https://grow-rechner.com/en/guide-yellow-leaves.html)
 - [Ideal humidity in a grow tent](https://grow-rechner.com/en/guide-humidity.html)
 - [When to harvest?](https://grow-rechner.com/en/guide-when-to-harvest.html): Reading trichomes for the right harvest time, flowering times and common mistakes.
+- [How long does flowering take?](https://grow-rechner.com/en/guide-flowering-time.html): Flowering time for autoflowers and photoperiod strains, week by week.
 
 ## Über die Seite
 

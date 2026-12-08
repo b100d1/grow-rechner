@@ -255,6 +255,48 @@ EN_GUIDES.append(dict(
        ("How long does flowering take?", "Autoflowers flower about 6–8 weeks, indica-dominant strains 7–9 weeks, sativa and haze strains 10–14 weeks. The breeder's number is a guideline."),
        ("What do I do right after harvest?", "Dry slowly: about 7–14 days at 15–18 °C (60–65 °F) and 55–62 % humidity, dark and with gentle air movement. Then cure in jars.")]))
 
+EN_GUIDES.append(dict(
+  datei="en/guide-flowering-time.html", lang="en", gegenstueck="ratgeber-bluetezeit.html", bild="en-harvest-calculator",
+  titel="How Long Does Flowering Take? Weeks for Autoflowers and Photoperiods",
+  beschreibung="How long does flowering take? Guidelines for autoflowers, indica- and sativa-dominant strains, flowering explained week by week, and what makes it take longer.",
+  h1="How long does flowering take?",
+  intro="How many weeks to plan for flower, what happens in which week, and why the number on the pack is only a guideline.",
+  inhalt='''
+    <section class="card">
+      <h2>The guidelines</h2>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Plant</th><th>Flower</th><th>Seed to harvest</th></tr>
+        <tr><td>Autoflower</td><td>approx. 6–8 weeks</td><td><strong>approx. 10–12 weeks</strong></td></tr>
+        <tr><td>Photoperiod, indica-dominant</td><td><strong>approx. 7–9 weeks</strong></td><td>flower plus your veg time</td></tr>
+        <tr><td>Photoperiod, sativa / haze</td><td><strong>approx. 10–14 weeks</strong></td><td>flower plus your veg time</td></tr>
+      </table></div>
+      <p class="ideal">With photoperiod strains you decide when flowering starts: by switching the light to 12 hours a day (12/12). Autoflowers start flowering on their own after about 3–5 weeks.</p>
+      <h2>When does flowering start counting?</h2>
+      <p>Many breeders count from the switch to 12/12, some only from the first visible bud sites. That's often one to two weeks apart, so plan with the upper end of the range. You'll find the flowering time of 100+ strains in the <a href="strains.html">strain library</a>.</p>
+      <h2>Flowering week by week</h2>
+      <p>Example: a photoperiod strain with about 9 weeks of flower. For shorter or longer strains the stages shift accordingly.</p>
+      <ol class="fehler-liste">
+        <li><div><b>Week 1–3: transition and stretch</b><span>The plant still grows a lot in height, often by half or even double. The first white pistils appear at the tips. Switch to bloom nutrients and keep an eye on the distance to the lamp.</span></div></li>
+        <li><div><b>Week 4–6: buds form</b><span>Vertical growth stops, buds get bigger and the smell gets much stronger. Bring humidity down now, to about 45–55 %.</span></div></li>
+        <li><div><b>Week 7–9: ripening</b><span>Buds get denser, many pistils turn orange and curl in. Lower leaves may turn yellow. From now on, check the trichomes with a loupe regularly.</span></div></li>
+      </ol>
+      <h2>What makes flowering take longer</h2>
+      <ul>
+        <li><strong>Genetics:</strong> sativa- and haze-dominant strains take much longer than indica-dominant ones.</li>
+        <li><strong>Cold:</strong> constantly cool nights below about 17 °C (63 °F) slow down ripening.</li>
+        <li><strong>Too little light:</strong> less light means slower development and looser buds.</li>
+        <li><strong>Light during the dark period:</strong> even small light leaks can disturb and delay flowering.</li>
+        <li><strong>Stress:</strong> late transplanting, pruning or strong deficiencies cost time.</li>
+      </ul>
+      <p>In the end, the trichomes decide when to harvest, not the calendar. More in the guide <a href="guide-when-to-harvest.html">When is the right time to harvest?</a></p>
+    </section>''',
+  links=[("harvest-calculator.html", "Harvest calculator", "Rough harvest date from germination or start of flower, with a schedule."),
+         ("nutrient-calculator.html", "Nutrient calculator", "Bloom nutrients in ml for your watering can, week by week."),
+         ("vpd-calculator.html", "VPD calculator", "Do temperature and humidity fit flowering?")],
+  faq=[("How long do autoflowers flower?", "Usually about <strong>6–8 weeks</strong>. From seed to harvest it's often <strong>10–12 weeks</strong> in total."),
+       ("How long do photoperiod strains flower?", "Indica-dominant strains take about <strong>7–9 weeks</strong>, sativa- and haze-dominant ones often <strong>10–14 weeks</strong>, counted from the switch to 12/12."),
+       ("Why is my flowering taking longer than stated?", "The breeder's number is a guideline and on the short side. Cool nights, too little light, light leaks or stress often add one to two weeks.")]))
+
 # Übersicht der englischen Ratgeber
 _liste = "".join(f'''
       <a class="kachel" href="{g["datei"].split("/")[-1]}"><h2>{g["h1"]}</h2><p>{g["intro"]}</p></a>''' for g in EN_GUIDES)
