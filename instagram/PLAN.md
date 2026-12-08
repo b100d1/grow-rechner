@@ -23,7 +23,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-07 | Beitrag | Genetik-Serie 1: Woher kommt eigentlich Gelato? | instagram/13-genetik-gelato | erinnert |
 | 2026-12-08 | Story | NEU: Grow-Plan per Mail. Link-Sticker → grow-rechner.com/newsletter.html (Text: „Jetzt anmelden“) unten auf „hier anmelden“ | instagram/story-newsletter.jpg | gepostet (+ Umfrage story-newsletter-umfrage.jpg) |
 | 2026-12-08 | Story | Umfrage „Wie lange blüht deine aktuelle Pflanze?“ + Link-Sticker → ratgeber-bluetezeit.html | instagram/story-bluete-umfrage.jpg, story-bluete-link.jpg | gepostet |
-| 2026-12-08 | Beitrag | 4 Gründe für gelbe Blätter (→ Mangel-Diagnose) | instagram/16-gelbe-blaetter | geplant |
+| 2026-12-08 | Beitrag | 4 Gründe für gelbe Blätter (→ Mangel-Diagnose) | instagram/16-gelbe-blaetter | erinnert |
 | 2026-12-09 | Beitrag | Schimmel in der Blüte vermeiden (Luftfeuchte) | instagram/17-luftfeuchte-bluete | geplant |
 | 2026-12-10 | Beitrag | Welcher Lüfter passt? | instagram/06-abluft | geplant |
 | 2026-12-11 | Beitrag | Die Wiege-Methode beim Gießen | instagram/08-giessen | geplant |
