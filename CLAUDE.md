@@ -1,0 +1,9 @@
+# grow-rechner.com – Regeln für die Arbeit an der Seite
+
+- **Immer zweisprachig:** Jede neue Seite, jeder Ratgeber und jede neue Funktion entsteht gleichzeitig auf Deutsch und Englisch (en/…), mit hreflang-Verweisen in beide Richtungen, Eintrag in sitemap.xml und llms.txt und Verlinkung auf beiden Startseiten bzw. Übersichten. Ausnahmen nur, wo es inhaltlich nur für Deutschland gilt (z. B. Vereine/KCanG, Newsletter, Partnerlinks).
+- Partnerlinks und Hilfsmittel (hilfsmittel.js) nur auf deutschen Seiten, immer als „Anzeige“ gekennzeichnet.
+- Keine Werbung für Samen, Stecklinge oder Konsum.
+- Seiten werden mit den Python-Skripten in werkzeuge/ erzeugt (z. B. ratgeber.py für DE-Ratgeber, infoseiten.py für EN-Guides und Über-mich). Änderungen im Skript machen, nicht nur im HTML.
+- Bei CSS-Änderungen die Version `style.css?v=` überall erhöhen, bei jeder Veröffentlichung `CACHE` in sw.js hochzählen.
+- Vor dem Commit: alle Seiten mit Playwright prüfen (lokaler Server auf Port 8765), danach IndexNow: `python3 werkzeuge/indexnow.py <seiten>`.
+- Texte für Nutzer: Deutsch, einfache Sprache, keine Gedankenstriche als Satzzeichen.

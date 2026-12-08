@@ -20,7 +20,8 @@ FOOT = '''  <footer>
 
 EN_GEGEN = {"ratgeber.html": "en/guides.html", "ratgeber-led-watt-growzelt.html": "en/guide-led-watts-grow-tent.html",
             "ratgeber-ph-wert.html": "en/guide-ph.html", "ratgeber-gelbe-blaetter.html": "en/guide-yellow-leaves.html",
-            "ratgeber-luftfeuchtigkeit.html": "en/guide-humidity.html"}
+            "ratgeber-luftfeuchtigkeit.html": "en/guide-humidity.html",
+            "ratgeber-wann-ernten.html": "en/guide-when-to-harvest.html"}
 
 def kopf(datei, titel, beschreibung, bild):
     url = f"https://grow-rechner.com/{datei}"

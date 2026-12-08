@@ -205,6 +205,56 @@ EN_GUIDES.append(dict(
        ("What humidity in veg?", "About <strong>55–65 %</strong> at 22–26 °C."),
        ("What is VPD?", "The <strong>vapor pressure deficit</strong>: one number from temperature and humidity that shows how well the plant can transpire and take up nutrients.")]))
 
+EN_GUIDES.append(dict(
+  datei="en/guide-when-to-harvest.html", lang="en", gegenstueck="ratgeber-wann-ernten.html", bild="en-harvest-calculator",
+  titel="When to Harvest? Read the Trichomes for the Right Harvest Time",
+  beschreibung="When to harvest: clear, cloudy or amber trichomes, why the pistils fool you, typical flowering times for autoflowers and photoperiods, and the most common mistakes right before harvest.",
+  h1="When is the right time to harvest?",
+  intro="Pistils, trichomes, flowering weeks: how to really tell your plant is ripe, and the mistakes that happen right before the finish line.",
+  inhalt='''
+    <section class="card">
+      <h2>The trichomes decide</h2>
+      <p>Trichomes are the tiny resin glands on buds and leaves. With the naked eye you only see sparkle; with a <strong>loupe of 30–60x magnification</strong> you can see their color. It changes in the last weeks of flower and is the most reliable sign of ripeness.</p>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Trichomes</th><th>Look</th><th>Means</th></tr>
+        <tr><td><strong>Clear</strong></td><td>see-through like glass</td><td>not ripe yet, wait</td></tr>
+        <tr><td><strong>Cloudy</strong></td><td>milky, whitish</td><td>ripe, the usual harvest time</td></tr>
+        <tr><td><strong>Amber</strong></td><td>yellowish to brownish</td><td>overripe, compounds start to degrade</td></tr>
+      </table></div>
+      <p class="ideal">Most growers harvest when almost all trichomes are cloudy and the first ones turn amber. A few days earlier or later is no drama.</p>
+      <h2>Why the pistils fool you</h2>
+      <p>The pistils (hairs) change from white to orange or brown. But that often happens weeks before the plant is ripe, for example after heat, dryness or touching. As a rough guide they're fine: lots of white, sticking-out hairs mean it's too early. For the exact moment, go by the trichomes.</p>
+      <h2>How to check properly</h2>
+      <ol class="fehler-liste">
+        <li><div><b>Look at the buds, not the sugar leaves</b><span>The small leaves between the buds ripen earlier and often show amber while the bud itself is still clear.</span></div></li>
+        <li><div><b>Check several spots</b><span>Buds at the top under the lamp usually ripen earlier than lower ones. If the difference is big, harvest in two rounds: top first, bottom a week later.</span></div></li>
+        <li><div><b>From week 6 of flower, every 2–3 days</b><span>Enough for strains with 8–9 weeks of flower. For long haze strains, start at week 8.</span></div></li>
+        <li><div><b>Good light</b><span>Under the grow light colors look off. Check in daylight or with an LED loupe.</span></div></li>
+      </ol>
+      <h2>Typical flowering times</h2>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Plant</th><th>Flower</th><th>Seed to harvest</th></tr>
+        <tr><td>Autoflower</td><td>approx. 6–8 weeks</td><td><strong>approx. 10–12 weeks</strong></td></tr>
+        <tr><td>Photoperiod, indica-dominant</td><td>approx. 7–9 weeks</td><td>depends on veg time</td></tr>
+        <tr><td>Photoperiod, sativa / haze</td><td>approx. 10–14 weeks</td><td>depends on veg time</td></tr>
+      </table></div>
+      <p>The breeder's number is a guideline and often on the short side. You'll find the flowering time of 100+ strains in the <a href="strains.html">strain library</a>, and the rough date for your grow in the <a href="harvest-calculator.html">harvest calculator</a>.</p>
+      <h2>Common mistakes right before harvest</h2>
+      <ul>
+        <li><strong>Harvesting too early</strong> because the pistils are orange. Let the loupe decide.</li>
+        <li><strong>Missing mold:</strong> in the dense buds of the last weeks, bud rot can grow from the inside. Keep humidity below 50 % and gently bend the fattest buds apart. More in <a href="diagnosis-bud-rot.html">spotting bud rot</a>.</li>
+        <li><strong>Treating yellow leaves as a problem:</strong> in the last 2–3 weeks yellowing is normal, the plant uses up its reserves.</li>
+        <li><strong>Drying too fast:</strong> what grew for weeks needs 7–14 days at about 15–18 °C (60–65 °F) and 55–62 % humidity.</li>
+      </ul>
+    </section>''',
+  links=[("harvest-calculator.html", "Harvest calculator", "Rough harvest date from germination or start of flower."),
+         ("strains.html", "Strain library", "Flowering time and family tree of 100+ strains."),
+         ("drying-calculator.html", "Drying calculator", "After harvest: dry properly for your climate.")],
+  faq=[("When is the best time to harvest?", "When most trichomes are <strong>cloudy</strong> and the first ones turn <strong>amber</strong>. Check with a loupe of about 30–60x, directly on the buds."),
+       ("Can I go by the pistils?", "Only roughly. The pistils often turn orange weeks before the plant is ripe. The <strong>trichomes</strong> are more reliable."),
+       ("How long does flowering take?", "Autoflowers flower about 6–8 weeks, indica-dominant strains 7–9 weeks, sativa and haze strains 10–14 weeks. The breeder's number is a guideline."),
+       ("What do I do right after harvest?", "Dry slowly: about 7–14 days at 15–18 °C (60–65 °F) and 55–62 % humidity, dark and with gentle air movement. Then cure in jars.")]))
+
 # Übersicht der englischen Ratgeber
 _liste = "".join(f'''
       <a class="kachel" href="{g["datei"].split("/")[-1]}"><h2>{g["h1"]}</h2><p>{g["intro"]}</p></a>''' for g in EN_GUIDES)
