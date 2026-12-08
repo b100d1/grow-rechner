@@ -889,3 +889,7 @@ span.sb-knoten { cursor: default; }
 .wt-datum { font-weight: 700; }
 .wt-werte { color: var(--muted); font-size: .9rem; }
 .wt-tipp { grid-column: 1 / -1; font-size: .92rem; }
+/* Link-Chips (z. B. englische Startseite) */
+.chip-liste { display: flex; flex-wrap: wrap; gap: .45rem; }
+.chip-liste a { display: inline-block; padding: .4rem .75rem; border: 1px solid var(--border); border-radius: 999px; text-decoration: none; font-size: .92rem; color: inherit; }
+.chip-liste a:hover { border-color: var(--accent); color: var(--accent); }

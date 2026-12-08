@@ -44,7 +44,7 @@ def kopf(datei, titel, beschreibung, bild):
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="https://grow-rechner.com/vorschau/{bild}.jpg?v=3">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=19">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -206,6 +206,56 @@ SEITEN = [
     faq=[("Welche Luftfeuchtigkeit in der Blüte?", "Etwa <strong>45–55 %</strong>, in den letzten Wochen eher <strong>40–50 %</strong>, damit die dichten Blüten nicht schimmeln."),
          ("Welche Luftfeuchtigkeit im Wachstum?", "Etwa <strong>55–65 %</strong> bei 22–26 °C."),
          ("Was ist VPD?", "Das <strong>Dampfdruckdefizit</strong>: ein Wert aus Temperatur und Luftfeuchte, der zeigt, wie gut die Pflanze Wasser verdunsten und Nährstoffe aufnehmen kann.")]),
+  dict(datei="ratgeber-wann-ernten.html", bild="erntezeit-rechner", seite="ernte",
+    titel="Wann ernten? Den richtigen Erntezeitpunkt an den Trichomen erkennen",
+    h1="Wann ist der richtige Erntezeitpunkt?",
+    intro="Härchen, Trichome, Blütewochen: woran du wirklich erkennst, dass deine Pflanze reif ist, und welche Fehler kurz vor der Ziellinie passieren.",
+    beschreibung="Wann ernten? Trichome klar, milchig oder bernstein, warum die Härchen täuschen, typische Blütezeiten für Autoflower und Photoperiode und die häufigsten Fehler kurz vor der Ernte.",
+    inhalt='''
+    <section class="card">
+      <h2>Die Trichome entscheiden</h2>
+      <p>Trichome sind die winzigen Harzdrüsen auf Blüten und Blättern. Mit bloßem Auge sieht man nur Glitzer, mit einer <strong>Lupe ab 30–60-facher Vergrößerung</strong> erkennst du ihre Farbe. Sie verändert sich in den letzten Wochen der Blüte und ist der verlässlichste Hinweis auf die Reife.</p>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Trichome</th><th>Aussehen</th><th>Bedeutet</th></tr>
+        <tr><td><strong>Klar</strong></td><td>durchsichtig wie Glas</td><td>noch nicht reif, warten</td></tr>
+        <tr><td><strong>Milchig</strong></td><td>trüb, weißlich</td><td>reif, der übliche Erntezeitpunkt</td></tr>
+        <tr><td><strong>Bernstein</strong></td><td>gelblich bis bräunlich</td><td>überreif, Inhaltsstoffe bauen sich ab</td></tr>
+      </table></div>
+      <p class="ideal">Die meisten Grower ernten, wenn fast alle Trichome milchig sind und die ersten bernsteinfarben werden. Ein paar Tage früher oder später sind kein Drama.</p>
+      <h2>Warum die Härchen täuschen</h2>
+      <p>Die Blütenhärchen (Stempel) färben sich von weiß zu orange oder braun. Das passiert aber oft schon Wochen vor der Reife, zum Beispiel nach Hitze, Trockenheit oder Berührung. Als grobe Orientierung taugen sie: Sind noch viele weiße, abstehende Härchen da, ist es zu früh. Für den genauen Zeitpunkt zählen die Trichome.</p>
+      <h2>So prüfst du richtig</h2>
+      <ol class="fehler-liste">
+        <li><div><b>Auf den Blüten schauen, nicht auf den kleinen Blättern</b><span>Die Blättchen zwischen den Blüten reifen früher und zeigen oft schon Bernstein, wenn die Blüte selbst noch klar ist.</span></div></li>
+        <li><div><b>An mehreren Stellen prüfen</b><span>Oben unter der Lampe reifen die Blüten meist früher als unten. Wenn der Unterschied groß ist, kannst du in zwei Durchgängen ernten: erst oben, eine Woche später unten.</span></div></li>
+        <li><div><b>Ab Woche 6 der Blüte alle 2–3 Tage</b><span>Bei Sorten mit 8–9 Wochen Blüte reicht das. Bei langen Haze-Sorten erst ab Woche 8.</span></div></li>
+        <li><div><b>Gutes Licht</b><span>Unter der Grow-Lampe sehen Farben verfälscht aus. Am besten bei Tageslicht oder mit der LED-Lupe prüfen.</span></div></li>
+      </ol>
+      <section data-hilfsmittel="lupe" hidden></section>
+      <h2>Typische Blütezeiten</h2>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Pflanze</th><th>Blüte</th><th>Keimen bis Ernte</th></tr>
+        <tr><td>Autoflower</td><td>ca. 6–8 Wochen</td><td><strong>ca. 10–12 Wochen</strong></td></tr>
+        <tr><td>Photoperiode, Indica-lastig</td><td>ca. 7–9 Wochen</td><td>je nach Wachstumsphase</td></tr>
+        <tr><td>Photoperiode, Sativa / Haze</td><td>ca. 10–14 Wochen</td><td>je nach Wachstumsphase</td></tr>
+      </table></div>
+      <p>Die Angabe des Züchters ist ein Richtwert, oft eher am unteren Ende. Die Blütezeit von über 100 Sorten findest du im <a href="sorten.html">Sorten-Lexikon</a>, das ungefähre Datum für deinen Grow im <a href="erntezeit-rechner.html">Erntezeit-Rechner</a>.</p>
+      <h2>Häufige Fehler kurz vor der Ernte</h2>
+      <ul>
+        <li><strong>Zu früh ernten</strong>, weil die Härchen orange sind. Lieber die Lupe entscheiden lassen.</li>
+        <li><strong>Schimmel übersehen:</strong> In den dichten Blüten der letzten Wochen kann Grauschimmel von innen wachsen. Luftfeuchte unter 50 % halten und die dicksten Blüten vorsichtig auseinanderbiegen. Mehr dazu unter <a href="diagnose-grauschimmel.html">Grauschimmel erkennen</a>.</li>
+        <li><strong>Gelbe Blätter als Problem sehen:</strong> In den letzten 2–3 Wochen ist Vergilben normal, die Pflanze zieht ihre Reserven ab.</li>
+        <li><strong>Nach der Ernte zu schnell trocknen:</strong> Was in Wochen gewachsen ist, braucht danach 7–14 Tage bei etwa 15–18 °C und 55–62 % Luftfeuchte.</li>
+      </ul>
+    </section>
+    <script src="hilfsmittel.js?v=1"></script>''',
+    links=[("erntezeit-rechner.html", "Erntezeit-Rechner", "Ungefähres Erntedatum ab Keimtag oder Blütebeginn."),
+           ("sorten.html", "Sorten-Lexikon", "Blütezeit und Stammbaum von über 100 Sorten."),
+           ("trocknungs-rechner.html", "Trocknungs-Rechner", "Nach der Ernte: richtig trocknen für dein Klima.")],
+    faq=[("Wann ist die beste Zeit zum Ernten?", "Wenn die meisten Trichome <strong>milchig</strong> sind und die ersten <strong>bernsteinfarben</strong> werden. Prüfen mit einer Lupe ab etwa 30–60-facher Vergrößerung, direkt auf den Blüten."),
+         ("Kann ich nach den Härchen gehen?", "Nur grob. Die Härchen werden oft schon Wochen vor der Reife orange. Verlässlicher sind die <strong>Trichome</strong>."),
+         ("Wie lange dauert die Blüte?", "Autoflower blühen etwa 6–8 Wochen, Indica-lastige Sorten 7–9 Wochen, Sativa- und Haze-Sorten 10–14 Wochen. Die Angabe des Züchters ist ein Richtwert."),
+         ("Was mache ich direkt nach der Ernte?", "Langsam trocknen: etwa 7–14 Tage bei 15–18 °C und 55–62 % Luftfeuchte, dunkel und mit leichter Luftbewegung. Danach im Glas fermentieren.")]),
   dict(datei="ratgeber-growzelt-keller-winter.html", bild="klima-rechner", seite="klima",
     titel="Growzelt im Keller: Temperatur im Winter richtig halten",
     h1="Growzelt im Keller: So bleibt es im Winter warm genug",

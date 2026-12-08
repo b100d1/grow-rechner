@@ -15,7 +15,7 @@ def seite(datei, titel, h1, intro, inhalt, index=False, desc=""):
   <title>{titel} | Grow-Rechner</title>
   {'<meta name="description" content="' + desc + '">' if index else '<meta name="robots" content="noindex, follow">'}
   <link rel="canonical" href="https://grow-rechner.com/{datei}">
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=19">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">

@@ -28,7 +28,7 @@ for s in S.values():
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{s["titel"]}</title>
   <meta name="robots" content="noindex, follow">
-  <link rel="stylesheet" href="{p}style.css?v=18">
+  <link rel="stylesheet" href="{p}style.css?v=19">
   <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
   <link rel="icon" href="{p}favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
