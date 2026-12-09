@@ -8,3 +8,5 @@ Kurz-Reels (12,5 s) automatisch:
 - bash werkzeuge/reel/mach-reel.sh werkzeuge/reel/kurz/<name>.json druck/reel-kurz-<name>.mp4 [seed] [transponieren]
 - Vorher einzelne Bilder prüfen: node werkzeuge/reel/render-kurz.js <json> <ordner> 2.2,4,9.8,12.3
 Wochenbericht: python3 werkzeuge/wochenbericht.py (Cloudflare Web Analytics, Zugang über Netzwerk-Secret)
+Zeltgrößen-Seiten (growzelt-*.html, en/grow-tent-*.html): Werte kommen aus dem Setup-Planer.
+Nach Änderungen an setup-planer.js: node werkzeuge/zelt_daten.js && python3 werkzeuge/zelt_seiten.py

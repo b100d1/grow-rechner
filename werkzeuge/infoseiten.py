@@ -108,12 +108,13 @@ def seite(s):
     {FOOT[lang]}
   </footer>{empf_js}
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="{p}menue.js?v=9"></script>
+  <script src="{p}menue.js?v=10"></script>
   <script src="{p}ui.js"></script>
 </body>
 </html>
 '''
 
-for s in SEITEN:
-    (ROOT / s["datei"]).write_text(seite(s), encoding="utf-8")
-    print("geschrieben:", s["datei"])
+if __name__ == "__main__":
+    for s in SEITEN:
+        (ROOT / s["datei"]).write_text(seite(s), encoding="utf-8")
+        print("geschrieben:", s["datei"])

@@ -146,7 +146,7 @@ def seite(tid, en):
   </footer>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
 {"" if en else '  <script src="hilfsmittel.js?v=1"></script>'}
-  <script src="{p}menue.js?v=9"></script>
+  <script src="{p}menue.js?v=10"></script>
   <script src="{p}ui.js"></script>
 </body>
 </html>

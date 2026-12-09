@@ -241,4 +241,15 @@ for (const id of ["breite", "tiefe", "hoehe"]) document.getElementById(id).addEv
   document.getElementById("zelt").value = "eigene"; berechne();
 });
 for (const id of ["pflanzen", "sorte", "medium", "filter", "strompreis"]) document.getElementById(id).addEventListener("input", berechne);
+// Direktlink mit Zeltgröße, z. B. setup-planer.html?zelt=80x80x160&pflanzen=2 (von den Zeltgrößen-Seiten)
+(() => {
+  const P = new URLSearchParams(location.search), z = P.get("zelt");
+  if (z && /^\d{2,3}x\d{2,3}x\d{2,3}$/.test(z)) {
+    const [b, t, h] = z.split("x"), sel = document.getElementById("zelt");
+    document.getElementById("breite").value = b; document.getElementById("tiefe").value = t; document.getElementById("hoehe").value = h;
+    sel.value = [...sel.options].some(o => o.value === z) ? z : "eigene";
+  }
+  const pf = P.get("pflanzen"); if (pf && /^[123]$/.test(pf)) document.getElementById("pflanzen").value = pf;
+  const so = P.get("sorte"); if (so === "auto" || so === "photo") document.getElementById("sorte").value = so;
+})();
 berechne();

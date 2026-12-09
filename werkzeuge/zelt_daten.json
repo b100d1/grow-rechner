@@ -1,0 +1,1752 @@
+{
+ "60x60x160": {
+  "auto": {
+   "flaeche": 0.36,
+   "pflanzen": 1,
+   "wMin": 100,
+   "wMax": 150,
+   "m3h": 56.16,
+   "luefterM3h": 250,
+   "mm": 100,
+   "topfL": 15,
+   "saecke": 1,
+   "umluftN": 1,
+   "summeMin": 389,
+   "summeMax": 795,
+   "strom": 77.009625,
+   "verbrauch": 41,
+   "wochen": 11,
+   "liste": [
+    [
+     "Growzelt",
+     "60 × 60 × 160 cm",
+     60,
+     100,
+     "pflicht"
+    ],
+    [
+     "LED-Growlampe",
+     "100–150 W (echte Leistung)",
+     90,
+     190,
+     "pflicht"
+    ],
+    [
+     "Lampenaufhängung (Rollen)",
+     "",
+     8,
+     15,
+     "pflicht"
+    ],
+    [
+     "Rohrlüfter (EC, mit Drehzahlregler)",
+     "100 mm · ca. 250 m³/h",
+     50,
+     90,
+     "pflicht"
+    ],
+    [
+     "Aktivkohlefilter",
+     "mind. 50 m³/h · 100 mm",
+     35,
+     75,
+     "pflicht"
+    ],
+    [
+     "Abluftschlauch + Schellen",
+     "100 mm",
+     15,
+     30,
+     "pflicht"
+    ],
+    [
+     "Clip-Ventilator",
+     "1 ×",
+     15,
+     30,
+     "pflicht"
+    ],
+    [
+     "Stofftöpfe",
+     "1 × 15 Liter",
+     4,
+     8,
+     "pflicht"
+    ],
+    [
+     "Erde (Light-Mix)",
+     "ca. 20 Liter",
+     12,
+     22,
+     "pflicht"
+    ],
+    [
+     "Dünger (Wachstum + Blüte)",
+     "",
+     30,
+     70,
+     "pflicht"
+    ],
+    [
+     "pH-Messgerät + pH-Minus",
+     "",
+     25,
+     60,
+     "pflicht"
+    ],
+    [
+     "EC-Messgerät",
+     "",
+     20,
+     50,
+     "sinnvoll"
+    ],
+    [
+     "Thermo-Hygrometer",
+     "",
+     10,
+     25,
+     "pflicht"
+    ],
+    [
+     "Zeitschaltuhr",
+     "",
+     10,
+     20,
+     "pflicht"
+    ],
+    [
+     "Dosierspritzen / Messbecher",
+     "",
+     5,
+     10,
+     "sinnvoll"
+    ]
+   ]
+  },
+  "photo": {
+   "flaeche": 0.36,
+   "pflanzen": 1,
+   "wMin": 100,
+   "wMax": 150,
+   "m3h": 56.16,
+   "luefterM3h": 250,
+   "mm": 100,
+   "topfL": 15,
+   "saecke": 1,
+   "umluftN": 1,
+   "summeMin": 389,
+   "summeMax": 795,
+   "strom": 84.065625,
+   "verbrauch": 41,
+   "wochen": 15,
+   "liste": [
+    [
+     "Growzelt",
+     "60 × 60 × 160 cm",
+     60,
+     100,
+     "pflicht"
+    ],
+    [
+     "LED-Growlampe",
+     "100–150 W (echte Leistung)",
+     90,
+     190,
+     "pflicht"
+    ],
+    [
+     "Lampenaufhängung (Rollen)",
+     "",
+     8,
+     15,
+     "pflicht"
+    ],
+    [
+     "Rohrlüfter (EC, mit Drehzahlregler)",
+     "100 mm · ca. 250 m³/h",
+     50,
+     90,
+     "pflicht"
+    ],
+    [
+     "Aktivkohlefilter",
+     "mind. 50 m³/h · 100 mm",
+     35,
+     75,
+     "pflicht"
+    ],
+    [
+     "Abluftschlauch + Schellen",
+     "100 mm",
+     15,
+     30,
+     "pflicht"
+    ],
+    [
+     "Clip-Ventilator",
+     "1 ×",
+     15,
+     30,
+     "pflicht"
+    ],
+    [
+     "Stofftöpfe",
+     "1 × 15 Liter",
+     4,
+     8,
+     "pflicht"
+    ],
+    [
+     "Erde (Light-Mix)",
+     "ca. 20 Liter",
+     12,
+     22,
+     "pflicht"
+    ],
+    [
+     "Dünger (Wachstum + Blüte)",
+     "",
+     30,
+     70,
+     "pflicht"
+    ],
+    [
+     "pH-Messgerät + pH-Minus",
+     "",
+     25,
+     60,
+     "pflicht"
+    ],
+    [
+     "EC-Messgerät",
+     "",
+     20,
+     50,
+     "sinnvoll"
+    ],
+    [
+     "Thermo-Hygrometer",
+     "",
+     10,
+     25,
+     "pflicht"
+    ],
+    [
+     "Zeitschaltuhr",
+     "",
+     10,
+     20,
+     "pflicht"
+    ],
+    [
+     "Dosierspritzen / Messbecher",
+     "",
+     5,
+     10,
+     "sinnvoll"
+    ]
+   ]
+  }
+ },
+ "80x80x160": {
+  "auto": {
+   "flaeche": 0.64,
+   "pflanzen": 2,
+   "wMin": 180,
+   "wMax": 270,
+   "m3h": 99.84,
+   "luefterM3h": 250,
+   "mm": 100,
+   "topfL": 15,
+   "saecke": 1,
+   "umluftN": 1,
+   "summeMin": 483,
+   "summeMax": 983,
+   "strom": 123.09412499999999,
+   "verbrauch": 41,
+   "wochen": 11,
+   "liste": [
+    [
+     "Growzelt",
+     "80 × 80 × 160 cm",
+     80,
+     130,
+     "pflicht"
+    ],
+    [
+     "LED-Growlampe",
+     "180–270 W (echte Leistung)",
+     160,
+     340,
+     "pflicht"
+    ],
+    [
+     "Lampenaufhängung (Rollen)",
+     "",
+     8,
+     15,
+     "pflicht"
+    ],
+    [
+     "Rohrlüfter (EC, mit Drehzahlregler)",
+     "100 mm · ca. 250 m³/h",
+     50,
+     90,
+     "pflicht"
+    ],
+    [
+     "Aktivkohlefilter",
+     "mind. 100 m³/h · 100 mm",
+     35,
+     75,
+     "pflicht"
+    ],
+    [
+     "Abluftschlauch + Schellen",
+     "100 mm",
+     15,
+     30,
+     "pflicht"
+    ],
+    [
+     "Clip-Ventilator",
+     "1 ×",
+     15,
+     30,
+     "pflicht"
+    ],
+    [
+     "Stofftöpfe",
+     "2 × 15 Liter",
+     8,
+     16,
+     "pflicht"
+    ],
+    [
+     "Erde (Light-Mix)",
+     "ca. 40 Liter",
+     12,
+     22,
+     "pflicht"
+    ],
+    [
+     "Dünger (Wachstum + Blüte)",
+     "",
+     30,
+     70,
+     "pflicht"
+    ],
+    [
+     "pH-Messgerät + pH-Minus",
+     "",
+     25,
+     60,
+     "pflicht"
+    ],
+    [
+     "EC-Messgerät",
+     "",
+     20,
+     50,
+     "sinnvoll"
+    ],
+    [
+     "Thermo-Hygrometer",
+     "",
+     10,
+     25,
+     "pflicht"
+    ],
+    [
+     "Zeitschaltuhr",
+     "",
+     10,
+     20,
+     "pflicht"
+    ],
+    [
+     "Dosierspritzen / Messbecher",
+     "",
+     5,
+     10,
+     "sinnvoll"
+    ]
+   ]
+  },
+  "photo": {
+   "flaeche": 0.64,
+   "pflanzen": 2,
+   "wMin": 180,
+   "wMax": 270,
+   "m3h": 99.84,
+   "luefterM3h": 250,
+   "mm": 100,
+   "topfL": 15,
+   "saecke": 1,
+   "umluftN": 1,
+   "summeMin": 483,
+   "summeMax": 983,
+   "strom": 130.15012499999997,
+   "verbrauch": 41,
+   "wochen": 15,
+   "liste": [
+    [
+     "Growzelt",
+     "80 × 80 × 160 cm",
+     80,
+     130,
+     "pflicht"
+    ],
+    [
+     "LED-Growlampe",
+     "180–270 W (echte Leistung)",
+     160,
+     340,
+     "pflicht"
+    ],
+    [
+     "Lampenaufhängung (Rollen)",
+     "",
+     8,
+     15,
+     "pflicht"
+    ],
+    [
+     "Rohrlüfter (EC, mit Drehzahlregler)",
+     "100 mm · ca. 250 m³/h",
+     50,
+     90,
+     "pflicht"
+    ],
+    [
+     "Aktivkohlefilter",
+     "mind. 100 m³/h · 100 mm",
+     35,
+     75,
+     "pflicht"
+    ],
+    [
+     "Abluftschlauch + Schellen",
+     "100 mm",
+     15,
+     30,
+     "pflicht"
+    ],
+    [
+     "Clip-Ventilator",
+     "1 ×",
+     15,
+     30,
+     "pflicht"
+    ],
+    [
+     "Stofftöpfe",
+     "2 × 15 Liter",
+     8,
+     16,
+     "pflicht"
+    ],
+    [
+     "Erde (Light-Mix)",
+     "ca. 40 Liter",
+     12,
+     22,
+     "pflicht"
+    ],
+    [
+     "Dünger (Wachstum + Blüte)",
+     "",
+     30,
+     70,
+     "pflicht"
+    ],
+    [
+     "pH-Messgerät + pH-Minus",
+     "",
+     25,
+     60,
+     "pflicht"
+    ],
+    [
+     "EC-Messgerät",
+     "",
+     20,
+     50,
+     "sinnvoll"
+    ],
+    [
+     "Thermo-Hygrometer",
+     "",
+     10,
+     25,
+     "pflicht"
+    ],
+    [
+     "Zeitschaltuhr",
+     "",
+     10,
+     20,
+     "pflicht"
+    ],
+    [
+     "Dosierspritzen / Messbecher",
+     "",
+     5,
+     10,
+     "sinnvoll"
+    ]
+   ]
+  }
+ },
+ "100x100x200": {
+  "auto": {
+   "flaeche": 1,
+   "pflanzen": 2,
+   "wMin": 280,
+   "wMax": 420,
+   "m3h": 195,
+   "luefterM3h": 250,
+   "mm": 100,
+   "topfL": 20,
+   "saecke": 1,
+   "umluftN": 2,
+   "summeMin": 598,
+   "summeMax": 1243,
+   "strom": 190.40175,
+   "verbrauch": 41,
+   "wochen": 11,
+   "liste": [
+    [
+     "Growzelt",
+     "100 × 100 × 200 cm",
+     100,
+     170,
+     "pflicht"
+    ],
+    [
+     "LED-Growlampe",
+     "280–420 W (echte Leistung)",
+     240,
+     530,
+     "pflicht"
+    ],
+    [
+     "Lampenaufhängung (Rollen)",
+     "",
+     8,
+     15,
+     "pflicht"
+    ],
+    [
+     "Rohrlüfter (EC, mit Drehzahlregler)",
+     "100 mm · ca. 250 m³/h",
+     50,
+     90,
+     "pflicht"
+    ],
+    [
+     "Aktivkohlefilter",
+     "mind. 200 m³/h · 100 mm",
+     35,
+     75,
+     "pflicht"
+    ],
+    [
+     "Abluftschlauch + Schellen",
+     "100 mm",
+     15,
+     30,
+     "pflicht"
+    ],
+    [
+     "Clip-Ventilator",
+     "2 ×",
+     30,
+     60,
+     "pflicht"
+    ],
+    [
+     "Stofftöpfe",
+     "2 × 20 Liter",
+     8,
+     16,
+     "pflicht"
+    ],
+    [
+     "Erde (Light-Mix)",
+     "ca. 50 Liter",
+     12,
+     22,
+     "pflicht"
+    ],
+    [
+     "Dünger (Wachstum + Blüte)",
+     "",
+     30,
+     70,
+     "pflicht"
+    ],
+    [
+     "pH-Messgerät + pH-Minus",
+     "",
+     25,
+     60,
+     "pflicht"
+    ],
+    [
+     "EC-Messgerät",
+     "",
+     20,
+     50,
+     "sinnvoll"
+    ],
+    [
+     "Thermo-Hygrometer",
+     "",
+     10,
+     25,
+     "pflicht"
+    ],
+    [
+     "Zeitschaltuhr",
+     "",
+     10,
+     20,
+     "pflicht"
+    ],
+    [
+     "Dosierspritzen / Messbecher",
+     "",
+     5,
+     10,
+     "sinnvoll"
+    ]
+   ]
+  },
+  "photo": {
+   "flaeche": 1,
+   "pflanzen": 2,
+   "wMin": 280,
+   "wMax": 420,
+   "m3h": 195,
+   "luefterM3h": 250,
+   "mm": 100,
+   "topfL": 20,
+   "saecke": 1,
+   "umluftN": 2,
+   "summeMin": 598,
+   "summeMax": 1243,
+   "strom": 200.98575,
+   "verbrauch": 41,
+   "wochen": 15,
+   "liste": [
+    [
+     "Growzelt",
+     "100 × 100 × 200 cm",
+     100,
+     170,
+     "pflicht"
+    ],
+    [
+     "LED-Growlampe",
+     "280–420 W (echte Leistung)",
+     240,
+     530,
+     "pflicht"
+    ],
+    [
+     "Lampenaufhängung (Rollen)",
+     "",
+     8,
+     15,
+     "pflicht"
+    ],
+    [
+     "Rohrlüfter (EC, mit Drehzahlregler)",
+     "100 mm · ca. 250 m³/h",
+     50,
+     90,
+     "pflicht"
+    ],
+    [
+     "Aktivkohlefilter",
+     "mind. 200 m³/h · 100 mm",
+     35,
+     75,
+     "pflicht"
+    ],
+    [
+     "Abluftschlauch + Schellen",
+     "100 mm",
+     15,
+     30,
+     "pflicht"
+    ],
+    [
+     "Clip-Ventilator",
+     "2 ×",
+     30,
+     60,
+     "pflicht"
+    ],
+    [
+     "Stofftöpfe",
+     "2 × 20 Liter",
+     8,
+     16,
+     "pflicht"
+    ],
+    [
+     "Erde (Light-Mix)",
+     "ca. 50 Liter",
+     12,
+     22,
+     "pflicht"
+    ],
+    [
+     "Dünger (Wachstum + Blüte)",
+     "",
+     30,
+     70,
+     "pflicht"
+    ],
+    [
+     "pH-Messgerät + pH-Minus",
+     "",
+     25,
+     60,
+     "pflicht"
+    ],
+    [
+     "EC-Messgerät",
+     "",
+     20,
+     50,
+     "sinnvoll"
+    ],
+    [
+     "Thermo-Hygrometer",
+     "",
+     10,
+     25,
+     "pflicht"
+    ],
+    [
+     "Zeitschaltuhr",
+     "",
+     10,
+     20,
+     "pflicht"
+    ],
+    [
+     "Dosierspritzen / Messbecher",
+     "",
+     5,
+     10,
+     "sinnvoll"
+    ]
+   ]
+  }
+ },
+ "120x60x180": {
+  "auto": {
+   "flaeche": 0.72,
+   "pflanzen": 2,
+   "wMin": 200,
+   "wMax": 300,
+   "m3h": 126.36000000000001,
+   "luefterM3h": 250,
+   "mm": 100,
+   "topfL": 15,
+   "saecke": 1,
+   "umluftN": 2,
+   "summeMin": 523,
+   "summeMax": 1063,
+   "strom": 144.31725,
+   "verbrauch": 41,
+   "wochen": 11,
+   "liste": [
+    [
+     "Growzelt",
+     "120 × 60 × 180 cm",
+     85,
+     140,
+     "pflicht"
+    ],
+    [
+     "LED-Growlampe",
+     "200–300 W (echte Leistung)",
+     180,
+     380,
+     "pflicht"
+    ],
+    [
+     "Lampenaufhängung (Rollen)",
+     "",
+     8,
+     15,
+     "pflicht"
+    ],
+    [
+     "Rohrlüfter (EC, mit Drehzahlregler)",
+     "100 mm · ca. 250 m³/h",
+     50,
+     90,
+     "pflicht"
+    ],
+    [
+     "Aktivkohlefilter",
+     "mind. 150 m³/h · 100 mm",
+     35,
+     75,
+     "pflicht"
+    ],
+    [
+     "Abluftschlauch + Schellen",
+     "100 mm",
+     15,
+     30,
+     "pflicht"
+    ],
+    [
+     "Clip-Ventilator",
+     "2 ×",
+     30,
+     60,
+     "pflicht"
+    ],
+    [
+     "Stofftöpfe",
+     "2 × 15 Liter",
+     8,
+     16,
+     "pflicht"
+    ],
+    [
+     "Erde (Light-Mix)",
+     "ca. 40 Liter",
+     12,
+     22,
+     "pflicht"
+    ],
+    [
+     "Dünger (Wachstum + Blüte)",
+     "",
+     30,
+     70,
+     "pflicht"
+    ],
+    [
+     "pH-Messgerät + pH-Minus",
+     "",
+     25,
+     60,
+     "pflicht"
+    ],
+    [
+     "EC-Messgerät",
+     "",
+     20,
+     50,
+     "sinnvoll"
+    ],
+    [
+     "Thermo-Hygrometer",
+     "",
+     10,
+     25,
+     "pflicht"
+    ],
+    [
+     "Zeitschaltuhr",
+     "",
+     10,
+     20,
+     "pflicht"
+    ],
+    [
+     "Dosierspritzen / Messbecher",
+     "",
+     5,
+     10,
+     "sinnvoll"
+    ]
+   ]
+  },
+  "photo": {
+   "flaeche": 0.72,
+   "pflanzen": 2,
+   "wMin": 200,
+   "wMax": 300,
+   "m3h": 126.36000000000001,
+   "luefterM3h": 250,
+   "mm": 100,
+   "topfL": 15,
+   "saecke": 1,
+   "umluftN": 2,
+   "summeMin": 523,
+   "summeMax": 1063,
+   "strom": 154.90125,
+   "verbrauch": 41,
+   "wochen": 15,
+   "liste": [
+    [
+     "Growzelt",
+     "120 × 60 × 180 cm",
+     85,
+     140,
+     "pflicht"
+    ],
+    [
+     "LED-Growlampe",
+     "200–300 W (echte Leistung)",
+     180,
+     380,
+     "pflicht"
+    ],
+    [
+     "Lampenaufhängung (Rollen)",
+     "",
+     8,
+     15,
+     "pflicht"
+    ],
+    [
+     "Rohrlüfter (EC, mit Drehzahlregler)",
+     "100 mm · ca. 250 m³/h",
+     50,
+     90,
+     "pflicht"
+    ],
+    [
+     "Aktivkohlefilter",
+     "mind. 150 m³/h · 100 mm",
+     35,
+     75,
+     "pflicht"
+    ],
+    [
+     "Abluftschlauch + Schellen",
+     "100 mm",
+     15,
+     30,
+     "pflicht"
+    ],
+    [
+     "Clip-Ventilator",
+     "2 ×",
+     30,
+     60,
+     "pflicht"
+    ],
+    [
+     "Stofftöpfe",
+     "2 × 15 Liter",
+     8,
+     16,
+     "pflicht"
+    ],
+    [
+     "Erde (Light-Mix)",
+     "ca. 40 Liter",
+     12,
+     22,
+     "pflicht"
+    ],
+    [
+     "Dünger (Wachstum + Blüte)",
+     "",
+     30,
+     70,
+     "pflicht"
+    ],
+    [
+     "pH-Messgerät + pH-Minus",
+     "",
+     25,
+     60,
+     "pflicht"
+    ],
+    [
+     "EC-Messgerät",
+     "",
+     20,
+     50,
+     "sinnvoll"
+    ],
+    [
+     "Thermo-Hygrometer",
+     "",
+     10,
+     25,
+     "pflicht"
+    ],
+    [
+     "Zeitschaltuhr",
+     "",
+     10,
+     20,
+     "pflicht"
+    ],
+    [
+     "Dosierspritzen / Messbecher",
+     "",
+     5,
+     10,
+     "sinnvoll"
+    ]
+   ]
+  }
+ },
+ "120x120x200": {
+  "auto": {
+   "flaeche": 1.44,
+   "pflanzen": 3,
+   "wMin": 410,
+   "wMax": 610,
+   "m3h": 280.79999999999995,
+   "luefterM3h": 400,
+   "mm": 125,
+   "topfL": 20,
+   "saecke": 2,
+   "umluftN": 2,
+   "summeMin": 779,
+   "summeMax": 1593,
+   "strom": 266.07734999999997,
+   "verbrauch": 57,
+   "wochen": 11,
+   "liste": [
+    [
+     "Growzelt",
+     "120 × 120 × 200 cm",
+     130,
+     220,
+     "pflicht"
+    ],
+    [
+     "LED-Growlampe",
+     "410–610 W (echte Leistung)",
+     360,
+     770,
+     "pflicht"
+    ],
+    [
+     "Lampenaufhängung (Rollen)",
+     "",
+     8,
+     15,
+     "pflicht"
+    ],
+    [
+     "Rohrlüfter (EC, mit Drehzahlregler)",
+     "125 mm · ca. 400 m³/h",
+     60,
+     110,
+     "pflicht"
+    ],
+    [
+     "Aktivkohlefilter",
+     "mind. 300 m³/h · 125 mm",
+     40,
+     85,
+     "pflicht"
+    ],
+    [
+     "Abluftschlauch + Schellen",
+     "125 mm",
+     15,
+     30,
+     "pflicht"
+    ],
+    [
+     "Clip-Ventilator",
+     "2 ×",
+     30,
+     60,
+     "pflicht"
+    ],
+    [
+     "Stofftöpfe",
+     "3 × 20 Liter",
+     12,
+     24,
+     "pflicht"
+    ],
+    [
+     "Erde (Light-Mix)",
+     "ca. 70 Liter",
+     24,
+     44,
+     "pflicht"
+    ],
+    [
+     "Dünger (Wachstum + Blüte)",
+     "",
+     30,
+     70,
+     "pflicht"
+    ],
+    [
+     "pH-Messgerät + pH-Minus",
+     "",
+     25,
+     60,
+     "pflicht"
+    ],
+    [
+     "EC-Messgerät",
+     "",
+     20,
+     50,
+     "sinnvoll"
+    ],
+    [
+     "Thermo-Hygrometer",
+     "",
+     10,
+     25,
+     "pflicht"
+    ],
+    [
+     "Zeitschaltuhr",
+     "",
+     10,
+     20,
+     "pflicht"
+    ],
+    [
+     "Dosierspritzen / Messbecher",
+     "",
+     5,
+     10,
+     "sinnvoll"
+    ]
+   ]
+  },
+  "photo": {
+   "flaeche": 1.44,
+   "pflanzen": 3,
+   "wMin": 410,
+   "wMax": 610,
+   "m3h": 280.79999999999995,
+   "luefterM3h": 400,
+   "mm": 125,
+   "topfL": 20,
+   "saecke": 2,
+   "umluftN": 2,
+   "summeMin": 779,
+   "summeMax": 1593,
+   "strom": 277.36695000000003,
+   "verbrauch": 57,
+   "wochen": 15,
+   "liste": [
+    [
+     "Growzelt",
+     "120 × 120 × 200 cm",
+     130,
+     220,
+     "pflicht"
+    ],
+    [
+     "LED-Growlampe",
+     "410–610 W (echte Leistung)",
+     360,
+     770,
+     "pflicht"
+    ],
+    [
+     "Lampenaufhängung (Rollen)",
+     "",
+     8,
+     15,
+     "pflicht"
+    ],
+    [
+     "Rohrlüfter (EC, mit Drehzahlregler)",
+     "125 mm · ca. 400 m³/h",
+     60,
+     110,
+     "pflicht"
+    ],
+    [
+     "Aktivkohlefilter",
+     "mind. 300 m³/h · 125 mm",
+     40,
+     85,
+     "pflicht"
+    ],
+    [
+     "Abluftschlauch + Schellen",
+     "125 mm",
+     15,
+     30,
+     "pflicht"
+    ],
+    [
+     "Clip-Ventilator",
+     "2 ×",
+     30,
+     60,
+     "pflicht"
+    ],
+    [
+     "Stofftöpfe",
+     "3 × 20 Liter",
+     12,
+     24,
+     "pflicht"
+    ],
+    [
+     "Erde (Light-Mix)",
+     "ca. 70 Liter",
+     24,
+     44,
+     "pflicht"
+    ],
+    [
+     "Dünger (Wachstum + Blüte)",
+     "",
+     30,
+     70,
+     "pflicht"
+    ],
+    [
+     "pH-Messgerät + pH-Minus",
+     "",
+     25,
+     60,
+     "pflicht"
+    ],
+    [
+     "EC-Messgerät",
+     "",
+     20,
+     50,
+     "sinnvoll"
+    ],
+    [
+     "Thermo-Hygrometer",
+     "",
+     10,
+     25,
+     "pflicht"
+    ],
+    [
+     "Zeitschaltuhr",
+     "",
+     10,
+     20,
+     "pflicht"
+    ],
+    [
+     "Dosierspritzen / Messbecher",
+     "",
+     5,
+     10,
+     "sinnvoll"
+    ]
+   ]
+  }
+ },
+ "150x150x200": {
+  "auto": {
+   "flaeche": 2.25,
+   "pflanzen": 3,
+   "wMin": 640,
+   "wMax": 950,
+   "m3h": 438.75,
+   "luefterM3h": 600,
+   "mm": 150,
+   "topfL": 30,
+   "saecke": 3,
+   "umluftN": 3,
+   "summeMin": 1081,
+   "summeMax": 2190,
+   "strom": 412.941375,
+   "verbrauch": 73,
+   "wochen": 11,
+   "liste": [
+    [
+     "Growzelt",
+     "150 × 150 × 200 cm",
+     180,
+     300,
+     "pflicht"
+    ],
+    [
+     "LED-Growlampe",
+     "640–950 W (echte Leistung)",
+     560,
+     1190,
+     "pflicht"
+    ],
+    [
+     "Lampenaufhängung (Rollen)",
+     "",
+     8,
+     15,
+     "pflicht"
+    ],
+    [
+     "Rohrlüfter (EC, mit Drehzahlregler)",
+     "150 mm · ca. 600 m³/h",
+     80,
+     150,
+     "pflicht"
+    ],
+    [
+     "Aktivkohlefilter",
+     "mind. 450 m³/h · 150 mm",
+     45,
+     90,
+     "pflicht"
+    ],
+    [
+     "Abluftschlauch + Schellen",
+     "150 mm",
+     15,
+     30,
+     "pflicht"
+    ],
+    [
+     "Clip-Ventilator",
+     "3 ×",
+     45,
+     90,
+     "pflicht"
+    ],
+    [
+     "Stofftöpfe",
+     "3 × 30 Liter",
+     12,
+     24,
+     "pflicht"
+    ],
+    [
+     "Erde (Light-Mix)",
+     "ca. 110 Liter",
+     36,
+     66,
+     "pflicht"
+    ],
+    [
+     "Dünger (Wachstum + Blüte)",
+     "",
+     30,
+     70,
+     "pflicht"
+    ],
+    [
+     "pH-Messgerät + pH-Minus",
+     "",
+     25,
+     60,
+     "pflicht"
+    ],
+    [
+     "EC-Messgerät",
+     "",
+     20,
+     50,
+     "sinnvoll"
+    ],
+    [
+     "Thermo-Hygrometer",
+     "",
+     10,
+     25,
+     "pflicht"
+    ],
+    [
+     "Zeitschaltuhr",
+     "",
+     10,
+     20,
+     "pflicht"
+    ],
+    [
+     "Dosierspritzen / Messbecher",
+     "",
+     5,
+     10,
+     "sinnvoll"
+    ]
+   ]
+  },
+  "photo": {
+   "flaeche": 2.25,
+   "pflanzen": 3,
+   "wMin": 640,
+   "wMax": 950,
+   "m3h": 438.75,
+   "luefterM3h": 600,
+   "mm": 150,
+   "topfL": 30,
+   "saecke": 3,
+   "umluftN": 3,
+   "summeMin": 1081,
+   "summeMax": 2190,
+   "strom": 429.875775,
+   "verbrauch": 73,
+   "wochen": 15,
+   "liste": [
+    [
+     "Growzelt",
+     "150 × 150 × 200 cm",
+     180,
+     300,
+     "pflicht"
+    ],
+    [
+     "LED-Growlampe",
+     "640–950 W (echte Leistung)",
+     560,
+     1190,
+     "pflicht"
+    ],
+    [
+     "Lampenaufhängung (Rollen)",
+     "",
+     8,
+     15,
+     "pflicht"
+    ],
+    [
+     "Rohrlüfter (EC, mit Drehzahlregler)",
+     "150 mm · ca. 600 m³/h",
+     80,
+     150,
+     "pflicht"
+    ],
+    [
+     "Aktivkohlefilter",
+     "mind. 450 m³/h · 150 mm",
+     45,
+     90,
+     "pflicht"
+    ],
+    [
+     "Abluftschlauch + Schellen",
+     "150 mm",
+     15,
+     30,
+     "pflicht"
+    ],
+    [
+     "Clip-Ventilator",
+     "3 ×",
+     45,
+     90,
+     "pflicht"
+    ],
+    [
+     "Stofftöpfe",
+     "3 × 30 Liter",
+     12,
+     24,
+     "pflicht"
+    ],
+    [
+     "Erde (Light-Mix)",
+     "ca. 110 Liter",
+     36,
+     66,
+     "pflicht"
+    ],
+    [
+     "Dünger (Wachstum + Blüte)",
+     "",
+     30,
+     70,
+     "pflicht"
+    ],
+    [
+     "pH-Messgerät + pH-Minus",
+     "",
+     25,
+     60,
+     "pflicht"
+    ],
+    [
+     "EC-Messgerät",
+     "",
+     20,
+     50,
+     "sinnvoll"
+    ],
+    [
+     "Thermo-Hygrometer",
+     "",
+     10,
+     25,
+     "pflicht"
+    ],
+    [
+     "Zeitschaltuhr",
+     "",
+     10,
+     20,
+     "pflicht"
+    ],
+    [
+     "Dosierspritzen / Messbecher",
+     "",
+     5,
+     10,
+     "sinnvoll"
+    ]
+   ]
+  }
+ },
+ "240x120x200": {
+  "auto": {
+   "flaeche": 2.88,
+   "pflanzen": 3,
+   "wMin": 810,
+   "wMax": 1220,
+   "m3h": 561.5999999999999,
+   "luefterM3h": 600,
+   "mm": 150,
+   "topfL": 40,
+   "saecke": 3,
+   "umluftN": 3,
+   "summeMin": 1231,
+   "summeMax": 2520,
+   "strom": 514.327275,
+   "verbrauch": 73,
+   "wochen": 11,
+   "liste": [
+    [
+     "Growzelt",
+     "240 × 120 × 200 cm",
+     180,
+     300,
+     "pflicht"
+    ],
+    [
+     "LED-Growlampe",
+     "810–1.220 W (echte Leistung)",
+     710,
+     1520,
+     "pflicht"
+    ],
+    [
+     "Lampenaufhängung (Rollen)",
+     "",
+     8,
+     15,
+     "pflicht"
+    ],
+    [
+     "Rohrlüfter (EC, mit Drehzahlregler)",
+     "150 mm · ca. 600 m³/h",
+     80,
+     150,
+     "pflicht"
+    ],
+    [
+     "Aktivkohlefilter",
+     "mind. 550 m³/h · 150 mm",
+     45,
+     90,
+     "pflicht"
+    ],
+    [
+     "Abluftschlauch + Schellen",
+     "150 mm",
+     15,
+     30,
+     "pflicht"
+    ],
+    [
+     "Clip-Ventilator",
+     "3 ×",
+     45,
+     90,
+     "pflicht"
+    ],
+    [
+     "Stofftöpfe",
+     "3 × 40 Liter",
+     12,
+     24,
+     "pflicht"
+    ],
+    [
+     "Erde (Light-Mix)",
+     "ca. 140 Liter",
+     36,
+     66,
+     "pflicht"
+    ],
+    [
+     "Dünger (Wachstum + Blüte)",
+     "",
+     30,
+     70,
+     "pflicht"
+    ],
+    [
+     "pH-Messgerät + pH-Minus",
+     "",
+     25,
+     60,
+     "pflicht"
+    ],
+    [
+     "EC-Messgerät",
+     "",
+     20,
+     50,
+     "sinnvoll"
+    ],
+    [
+     "Thermo-Hygrometer",
+     "",
+     10,
+     25,
+     "pflicht"
+    ],
+    [
+     "Zeitschaltuhr",
+     "",
+     10,
+     20,
+     "pflicht"
+    ],
+    [
+     "Dosierspritzen / Messbecher",
+     "",
+     5,
+     10,
+     "sinnvoll"
+    ]
+   ]
+  },
+  "photo": {
+   "flaeche": 2.88,
+   "pflanzen": 3,
+   "wMin": 810,
+   "wMax": 1220,
+   "m3h": 561.5999999999999,
+   "luefterM3h": 600,
+   "mm": 150,
+   "topfL": 40,
+   "saecke": 3,
+   "umluftN": 3,
+   "summeMin": 1231,
+   "summeMax": 2520,
+   "strom": 531.261675,
+   "verbrauch": 73,
+   "wochen": 15,
+   "liste": [
+    [
+     "Growzelt",
+     "240 × 120 × 200 cm",
+     180,
+     300,
+     "pflicht"
+    ],
+    [
+     "LED-Growlampe",
+     "810–1.220 W (echte Leistung)",
+     710,
+     1520,
+     "pflicht"
+    ],
+    [
+     "Lampenaufhängung (Rollen)",
+     "",
+     8,
+     15,
+     "pflicht"
+    ],
+    [
+     "Rohrlüfter (EC, mit Drehzahlregler)",
+     "150 mm · ca. 600 m³/h",
+     80,
+     150,
+     "pflicht"
+    ],
+    [
+     "Aktivkohlefilter",
+     "mind. 550 m³/h · 150 mm",
+     45,
+     90,
+     "pflicht"
+    ],
+    [
+     "Abluftschlauch + Schellen",
+     "150 mm",
+     15,
+     30,
+     "pflicht"
+    ],
+    [
+     "Clip-Ventilator",
+     "3 ×",
+     45,
+     90,
+     "pflicht"
+    ],
+    [
+     "Stofftöpfe",
+     "3 × 40 Liter",
+     12,
+     24,
+     "pflicht"
+    ],
+    [
+     "Erde (Light-Mix)",
+     "ca. 140 Liter",
+     36,
+     66,
+     "pflicht"
+    ],
+    [
+     "Dünger (Wachstum + Blüte)",
+     "",
+     30,
+     70,
+     "pflicht"
+    ],
+    [
+     "pH-Messgerät + pH-Minus",
+     "",
+     25,
+     60,
+     "pflicht"
+    ],
+    [
+     "EC-Messgerät",
+     "",
+     20,
+     50,
+     "sinnvoll"
+    ],
+    [
+     "Thermo-Hygrometer",
+     "",
+     10,
+     25,
+     "pflicht"
+    ],
+    [
+     "Zeitschaltuhr",
+     "",
+     10,
+     20,
+     "pflicht"
+    ],
+    [
+     "Dosierspritzen / Messbecher",
+     "",
+     5,
+     10,
+     "sinnvoll"
+    ]
+   ]
+  }
+ }
+}
