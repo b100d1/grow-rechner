@@ -1,0 +1,142 @@
+<!doctype html>
+<!-- Kurze Wissens-Reels (12,5 s, 5 Takte à 2,5 s). Aufruf: reel-kurz.html?typ=gelb | ?typ=vpd
+     Render: node render-kurz.js <typ> <frames-ordner> -->
+<meta charset="utf-8">
+<style>
+@font-face{font-family:F;src:url(../../fonts/fraunces-latin-wght-normal.woff2);font-weight:300 900}
+@font-face{font-family:S;src:url(../../fonts/source-sans-3-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:S;src:url(../../fonts/source-sans-3-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:S;src:url(../../fonts/source-sans-3-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box}body{margin:0;background:#000}
+#b{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:S}
+#cam{position:absolute;inset:0}
+.szene{position:absolute;inset:0;display:none;overflow:hidden}
+.creme{background:#f4efe4;color:#1e2620}.terra{background:#b4542d;color:#fff8ef}.dunkel{background:#17281c;color:#f4efe4}.teal{background:#2d6a6a;color:#f4efe4}.gruen{background:#2f5e3b;color:#f4efe4}
+.marke{position:absolute;top:84px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px;font-family:F;font-weight:700;font-size:42px;opacity:.9}
+.w{position:absolute;left:50px;right:50px;text-align:center;line-height:1.02}
+.f{font-family:F;font-weight:800;letter-spacing:-.02em}
+.s{font-family:S;font-weight:700}
+.pill{display:inline-block;background:#b4542d;color:#fff;border-radius:24px;padding:22px 46px}
+.nr{font-family:F;font-weight:800;font-size:330px;line-height:.9}
+.karte{position:absolute;background:#fffdf8;color:#1e2620;border-radius:40px;box-shadow:0 30px 70px rgba(0,0,0,.25)}
+.balken{position:absolute;left:0;bottom:0;height:16px;background:#e8c96a}
+table.vpd{border-collapse:separate;border-spacing:9px;font-size:44px;text-align:center;font-weight:700}
+.vpd th{font-weight:700;opacity:.8;padding:8px 2px;font-size:34px}.vpd td{border-radius:14px;padding:32px 4px;min-width:124px}
+#wisch{position:absolute;top:-200px;bottom:-200px;width:1500px;left:-2400px;z-index:9;transform:skewX(-14deg);display:flex}
+#wisch div{flex:1}
+</style>
+<div id="b"><div id="cam"></div>
+<div id="wisch"><div style="background:#e8c96a"></div><div style="background:#b4542d"></div><div style="background:#2f5e3b"></div></div></div>
+<script>
+const LOGO = s => `<svg viewBox="0 0 32 32" width="${s}" height="${s}" style="vertical-align:middle"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>`;
+const MARKE = `<div class="marke">${LOGO(54)} Grow-Rechner</div>`;
+const BEAT = 0.625, BAR = 2.5;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const easeBack = x => { x = clamp(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const elastic = x => { x = clamp(x); return x === 0 || x === 1 ? x : Math.pow(2, -10 * x) * Math.sin((x * 10 - .75) * (2 * Math.PI / 3)) + 1; };
+const pop = (el, t, t0, von = 0.4, extra = "") => { if (!el) return; const k = (t - t0) / 0.3; el.style.opacity = k <= 0 ? 0 : 1; el.style.transform = `${extra} scale(${von + (1 - von) * easeBack(k)}) translateY(${(1 - easeOut(k)) * 50}px)`; };
+const slam = (el, t, t0, rot = -6) => { const k = (t - t0) / 0.22; el.style.opacity = k <= 0 ? 0 : 1; el.style.transform = `scale(${2.3 - 1.3 * easeOut(k)}) rotate(${(1 - easeOut(k)) * rot}deg)`; };
+const puls = t => 1 + 0.04 * Math.exp(-((t % BEAT) / BEAT) * 6);
+const $ = id => document.getElementById(id);
+const typ = new URLSearchParams(location.search).get("typ") || "gelb";
+const SZ = [];   // Szenen: [startzeit, ende, html, klasse, animation(lt, t)]
+const szene = (von, bis, klasse, html, anim) => SZ.push({ von, bis, klasse, html, anim });
+
+// ---------------- Reel 1: Gelbe Blätter ----------------
+if (typ === "gelb") {
+  szene(0, 2.5, "dunkel", `
+    <div class="w f" id="h1" style="top:430px;font-size:140px">Gelbe Blätter?</div>
+    <div class="w f" id="h2" style="top:760px;font-size:96px;color:#e8c96a">Das sind die</div>
+    <div class="w nr" id="h3" style="top:880px;color:#e8c96a">4</div>
+    <div class="w f" id="h4" style="top:1200px;font-size:96px;color:#e8c96a">häufigsten Gründe</div>
+    <div class="w s" id="h5" style="top:1520px;font-size:50px;opacity:.8">Speichern 📌 für den Notfall</div>`,
+    (lt) => { slam($("h1"), lt, 0); pop($("h2"), lt, BEAT); const k = (lt - BEAT * 1.6) / 0.4; $("h3").style.opacity = k <= 0 ? 0 : 1; $("h3").style.transform = `scale(${0.2 + 0.8 * elastic(k)}) rotate(${(1 - easeOut(k)) * 30}deg)`; pop($("h4"), lt, BEAT * 2.2); pop($("h5"), lt, BEAT * 3, .7); });
+  const G = [
+    ["1", "Stickstoffmangel", "Fängt <b>unten</b> an: alte Blätter werden gleichmäßig hellgelb.", "In der späten Blüte normal.", "#b4542d"],
+    ["2", "Falscher pH-Wert", "Gelb und Flecken an verschiedenen Stellen. Dünger ist da, kommt aber nicht an.", "Erst pH messen, dann düngen.", "#2d6a6a"],
+    ["3", "Zu viel gegossen", "Blätter hängen <b>prall</b>, Erde tagelang nass.", "Erst gießen, wenn der Topf leicht ist.", "#3b7dd8"],
+    ["4", "Zu viel Licht", "Gelb oder bleich nur <b>ganz oben</b> unter der Lampe.", "Lampe höher oder dimmen.", "#c9a227"]];
+  G.forEach(([n, t1, t2, tipp, farbe], i) => {
+    const von = 2.5 + i * 1.875;
+    szene(von, von + 1.875, "creme", `${MARKE}
+      <div class="w nr" id="n${i}" style="top:300px;font-size:400px;color:${farbe}">${n}</div>
+      <div class="w f" id="t${i}" style="top:720px;font-size:120px">${t1}</div>
+      <div class="w s" id="d${i}" style="top:1000px;font-size:62px;font-weight:600;line-height:1.35;color:#3a423a">${t2}</div>
+      <div class="karte" id="k${i}" style="left:90px;right:90px;top:1380px;padding:46px 50px;font-size:56px;font-weight:700;border-left:16px solid ${farbe}">💡 ${tipp}</div>
+      <div class="balken" id="b${i}"></div>`,
+      (lt) => { const nr = $("n" + i); const k = lt / 0.35; nr.style.opacity = k <= 0 ? 0 : 1; nr.style.transform = `scale(${0.3 + 0.7 * elastic(k)}) rotate(${(1 - easeOut(k)) * -20}deg)`;
+        pop($("t" + i), lt, 0.12, .5); pop($("d" + i), lt, 0.4, .8); pop($("k" + i), lt, 0.85, .6); $("b" + i).style.width = (clamp(lt / 1.875) * 1080) + "px"; });
+  });
+  szene(10, 12.5, "gruen", `${MARKE}
+    <div class="w f" id="c1" style="top:330px;font-size:110px">Unsicher?</div>
+    <div class="w s" id="c2" style="top:520px;font-size:64px;line-height:1.3">Foto hochladen oder Symptome antippen</div>
+    <div class="w" id="c3" style="top:820px;font-size:200px">📸</div>
+    <div class="w f" id="c4" style="top:1130px;font-size:80px;white-space:nowrap"><span class="pill">grow-rechner.com</span></div>
+    <div class="w s" id="c5" style="top:1360px;font-size:56px">kostenlose Mangel-Diagnose</div>
+    <div class="w s" id="c6" style="top:1500px;font-size:50px;color:#e8c96a">Link in der Bio ↑</div>`,
+    (lt, t) => { slam($("c1"), lt, 0.02, 6); pop($("c2"), lt, 0.35, .8); pop($("c3"), lt, 0.6, .2); if (lt > 0.9) $("c3").style.transform = `rotate(${Math.sin(lt * 6) * 8}deg) scale(${puls(t)})`; pop($("c4"), lt, 0.9, .3); if (lt > 1.3) $("c4").style.transform = `scale(${puls(t)})`; pop($("c5"), lt, 1.15, .8); pop($("c6"), lt, 1.35, .6); });
+}
+
+// ---------------- Reel 2: VPD-Tabelle ----------------
+if (typ === "vpd") {
+  const svp = T => 0.6108 * Math.exp(17.27 * T / (T + 237.3));
+  const vpd = (T, r) => Math.max(0, svp(T - 2) - svp(T) * r / 100);
+  const farbe = v => v < 0.4 ? ["#cfe0fa", "#1e2620"] : v < 0.8 ? ["#d8ecd2", "#1e2620"] : v < 1.2 ? ["#5f9e6e", "#fff"] : v < 1.6 ? ["#e2b93b", "#1e2620"] : ["#d9776a", "#fff"];
+  const TEMPS = [20, 22, 24, 26, 28, 30], RFS = [40, 50, 55, 60, 70, 80];
+  const z = v => v.toFixed(1).replace(".", ",");
+  let tab = `<table class="vpd" id="tab"><tr><th>°C / RF</th>${RFS.map(r => `<th>${r} %</th>`).join("")}</tr>`;
+  TEMPS.forEach((T, i) => { tab += `<tr><th>${T} °C</th>${RFS.map((r, j) => { const v = vpd(T, r), [bg, c] = farbe(v); return `<td class="zelle" data-i="${i}" data-j="${j}" style="position:relative;background:${bg};color:${c}">${z(v)}${i === 2 && j === 2 ? '<div id="ring" style="position:absolute;inset:-14px;border:8px solid #1e2620;border-radius:20px;opacity:0"></div>' : ''}</td>`; }).join("")}</tr>`; });
+  tab += `</table>`;
+  szene(0, 2.5, "teal", `
+    <div class="w f" id="h1" style="top:400px;font-size:130px">Zu feucht?</div>
+    <div class="w f" id="h2" style="top:600px;font-size:130px;color:#9fd8cf">Zu trocken?</div>
+    <div class="w s" id="h3" style="top:900px;font-size:64px;line-height:1.3">Eine Tabelle sagt dir,<br>ob dein Klima passt.</div>
+    <div class="w f" id="h4" style="top:1260px;font-size:150px;color:#e8c96a">VPD</div>
+    <div class="w s" id="h5" style="top:1500px;font-size:50px;opacity:.85">Speichern 📌</div>`,
+    (lt) => { slam($("h1"), lt, 0, -6); slam($("h2"), lt, BEAT * 0.8, 6); pop($("h3"), lt, BEAT * 1.6, .8); const k = (lt - BEAT * 2.4) / 0.4; $("h4").style.opacity = k <= 0 ? 0 : 1; $("h4").style.transform = `scale(${0.2 + 0.8 * elastic(k)})`; pop($("h5"), lt, BEAT * 3.2, .7); });
+  szene(2.5, 7.5, "creme", `${MARKE}
+    <div class="w f" id="v1" style="top:200px;font-size:96px">VPD in kPa</div>
+    <div class="w s" id="v2" style="top:320px;font-size:42px;color:#5d6559">Blatt 2 °C kühler als die Luft</div>
+    <div style="position:absolute;left:20px;right:20px;top:430px;display:flex;justify-content:center">${tab}</div>
+    
+    <div class="karte" id="v3" style="left:90px;right:90px;top:1460px;padding:40px 48px;font-size:56px;font-weight:700;line-height:1.35">24 °C + 55 % = <span style="color:#2f5e3b">1,0 kPa</span><br>✓ perfekt fürs Wachstum</div>`,
+    (lt) => { pop($("v1"), lt, 0.05, .5); pop($("v2"), lt, 0.25, .8);
+      document.querySelectorAll(".zelle").forEach(c => { const i = +c.dataset.i, j = +c.dataset.j, t0 = 0.4 + (i + j) * 0.08, k = (lt - t0) / 0.25; c.style.opacity = k <= 0 ? 0 : 1; c.style.transform = `scale(${0.3 + 0.7 * easeBack(k)})`; });
+      document.querySelectorAll("#tab th").forEach(h => h.style.opacity = clamp((lt - 0.3) / 0.3));
+      const ring = $("ring"), k = (lt - 2.0) / 0.35; ring.style.opacity = k <= 0 ? 0 : 1;
+      ring.style.transform = `scale(${1 + 1.5 * (1 - easeOut(k)) + (k > 1 ? 0.06 * Math.sin(lt * 12) : 0)})`;
+      pop($("v3"), lt, 2.4, .6); });
+  szene(7.5, 10, "creme", `${MARKE}
+    <div class="w f" id="l0" style="top:230px;font-size:100px">Die Zielwerte</div>
+    <div class="karte z" style="left:90px;right:90px;top:480px;padding:36px 44px;display:flex;justify-content:space-between;font-size:54px;font-weight:700;border-left:18px solid #d8ecd2"><span>🌱 Steckling</span><span>0,4–0,8</span></div>
+    <div class="karte z" style="left:90px;right:90px;top:690px;padding:36px 44px;display:flex;justify-content:space-between;font-size:54px;font-weight:700;border-left:18px solid #5f9e6e"><span>🌿 Wachstum</span><span>0,8–1,2</span></div>
+    <div class="karte z" style="left:90px;right:90px;top:900px;padding:36px 44px;display:flex;justify-content:space-between;font-size:54px;font-weight:700;border-left:18px solid #e2b93b"><span>🌸 Blüte</span><span>1,2–1,6</span></div>
+    <div class="w s" id="l4" style="top:1200px;font-size:52px;line-height:1.4;color:#3a423a">Zu hoch: Luftfeuchte rauf oder Temperatur runter.<br>Zu niedrig: umgekehrt.</div>`,
+    (lt) => { pop($("l0"), lt, 0.05, .5); document.querySelectorAll(".z").forEach((c, i) => { const k = (lt - 0.3 - i * 0.25) / 0.35; c.style.opacity = k <= 0 ? 0 : 1; c.style.transform = `translateX(${(1 - easeBack(k)) * (i % 2 ? 900 : -900)}px)`; }); pop($("l4"), lt, 1.25, .8); });
+  szene(10, 12.5, "gruen", `${MARKE}
+    <div class="w f" id="c1" style="top:380px;font-size:110px">Genauer rechnen?</div>
+    <div class="w s" id="c2" style="top:640px;font-size:62px;line-height:1.3">VPD-Rechner mit deiner Blatt-Temperatur, für jede Phase</div>
+    <div class="w" id="c3" style="top:900px;font-size:200px">🌡️</div>
+    <div class="w f" id="c4" style="top:1160px;font-size:80px;white-space:nowrap"><span class="pill">grow-rechner.com</span></div>
+    <div class="w s" id="c5" style="top:1390px;font-size:56px">kostenlos · ohne Anmeldung</div>
+    <div class="w s" id="c6" style="top:1530px;font-size:50px;color:#e8c96a">Link in der Bio ↑</div>`,
+    (lt, t) => { slam($("c1"), lt, 0.02, 6); pop($("c2"), lt, 0.35, .8); pop($("c3"), lt, 0.6, .2); if (lt > 0.9) $("c3").style.transform = `rotate(${Math.sin(lt * 6) * 8}deg) scale(${puls(t)})`; pop($("c4"), lt, 0.9, .3); if (lt > 1.3) $("c4").style.transform = `scale(${puls(t)})`; pop($("c5"), lt, 1.15, .8); pop($("c6"), lt, 1.35, .6); });
+}
+
+const cam = $("cam");
+cam.innerHTML = SZ.map((s, i) => `<div class="szene ${s.klasse}" id="sz${i}">${s.html}</div>`).join("");
+window.TOTAL = 12.5;
+window.zeichne = function (t) {
+  let akt = 0;
+  SZ.forEach((s, i) => { const an = t >= s.von && (t < s.bis || i === SZ.length - 1); $("sz" + i).style.display = an ? "block" : "none"; if (an) akt = i; });
+  const s = SZ[akt], lt = t - s.von;
+  s.anim(lt, t);
+  const st = Math.exp(-lt * 9);
+  cam.style.transform = `scale(${1 + 0.03 * st}) rotate(${Math.sin(lt * 40) * st * 0.6}deg)`;
+  // Wisch nur an den Szenengrenzen
+  let w = -2400;
+  SZ.forEach((x, i) => { if (i === 0) return; const d = t - x.von; if (Math.abs(d) < 0.16) w = -2300 + ((d + 0.16) / 0.32) * 4200; });
+  $("wisch").style.left = w + "px";
+};
+</script>
