@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Kurze Wissens-Reels (12,5 s, 5 Takte à 2,5 s). Aufruf: reel-kurz.html?typ=gelb | ?typ=vpd
+<!-- Kurze Wissens-Reels (12,5 s, 5 Takte à 2,5 s). Aufruf: reel-kurz.html?typ=gelb | ?typ=vpd | ?typ=liste (Daten aus JSON, siehe kurz/)
      Render: node render-kurz.js <typ> <frames-ordner> -->
 <meta charset="utf-8">
 <style>
@@ -120,6 +120,41 @@ if (typ === "vpd") {
     <div class="w" id="c3" style="top:900px;font-size:200px">🌡️</div>
     <div class="w f" id="c4" style="top:1160px;font-size:80px;white-space:nowrap"><span class="pill">grow-rechner.com</span></div>
     <div class="w s" id="c5" style="top:1390px;font-size:56px">kostenlos · ohne Anmeldung</div>
+    <div class="w s" id="c6" style="top:1530px;font-size:50px;color:#e8c96a">Link in der Bio ↑</div>`,
+    (lt, t) => { slam($("c1"), lt, 0.02, 6); pop($("c2"), lt, 0.35, .8); pop($("c3"), lt, 0.6, .2); if (lt > 0.9) $("c3").style.transform = `rotate(${Math.sin(lt * 6) * 8}deg) scale(${puls(t)})`; pop($("c4"), lt, 0.9, .3); if (lt > 1.3) $("c4").style.transform = `scale(${puls(t)})`; pop($("c5"), lt, 1.15, .8); pop($("c6"), lt, 1.35, .6); });
+}
+
+// ---------------- Allgemeine Liste aus JSON (window.DATEN, von render-kurz.js gesetzt) ----------------
+// Felder: hook, vor, zahl, nach, hinweis, hookFarbe ("dunkel"|"teal"|"lila"), punkte: [[titel, text, tipp, farbe], ...] (3 oder 4),
+//         cta: {titel, text, icon, zeile, link}
+if (typ === "liste") {
+  const D = window.DATEN;
+  szene(0, 2.5, D.hookFarbe || "dunkel", `
+    <div class="w f" id="h1" style="top:430px;font-size:${D.hook.length > 16 ? 112 : 140}px">${D.hook}</div>
+    <div class="w f" id="h2" style="top:760px;font-size:96px;color:#e8c96a">${D.vor || ""}</div>
+    <div class="w nr" id="h3" style="top:880px;color:#e8c96a">${D.zahl || D.punkte.length}</div>
+    <div class="w f" id="h4" style="top:1200px;font-size:96px;color:#e8c96a">${D.nach || ""}</div>
+    <div class="w s" id="h5" style="top:1520px;font-size:50px;opacity:.8">${D.hinweis || "Speichern 📌"}</div>`,
+    (lt) => { slam($("h1"), lt, 0); pop($("h2"), lt, BEAT); const k = (lt - BEAT * 1.6) / 0.4; $("h3").style.opacity = k <= 0 ? 0 : 1; $("h3").style.transform = `scale(${0.2 + 0.8 * elastic(k)}) rotate(${(1 - easeOut(k)) * 30}deg)`; pop($("h4"), lt, BEAT * 2.2); pop($("h5"), lt, BEAT * 3, .7); });
+  const FARBEN = ["#b4542d", "#2d6a6a", "#3b7dd8", "#c9a227"], n = D.punkte.length, dauer = 7.5 / n;
+  D.punkte.forEach(([t1, t2, tipp, farbe], i) => {
+    const von = 2.5 + i * dauer, f = farbe || FARBEN[i % 4];
+    szene(von, von + dauer, "creme", `${MARKE}
+      <div class="w nr" id="n${i}" style="top:300px;font-size:400px;color:${f}">${i + 1}</div>
+      <div class="w f" id="t${i}" style="top:720px;font-size:${t1.length > 18 ? 100 : 120}px">${t1}</div>
+      <div class="w s" id="d${i}" style="top:1000px;font-size:62px;font-weight:600;line-height:1.35;color:#3a423a">${t2}</div>
+      ${tipp ? `<div class="karte" id="k${i}" style="left:90px;right:90px;top:1380px;padding:46px 50px;font-size:56px;font-weight:700;border-left:16px solid ${f}">💡 ${tipp}</div>` : ""}
+      <div class="balken" id="b${i}"></div>`,
+      (lt) => { const nr = $("n" + i); const k = lt / 0.35; nr.style.opacity = k <= 0 ? 0 : 1; nr.style.transform = `scale(${0.3 + 0.7 * elastic(k)}) rotate(${(1 - easeOut(k)) * -20}deg)`;
+        pop($("t" + i), lt, 0.12, .5); pop($("d" + i), lt, 0.4, .8); pop($("k" + i), lt, dauer * 0.45, .6); $("b" + i).style.width = (clamp(lt / dauer) * 1080) + "px"; });
+  });
+  const C = D.cta;
+  szene(10, 12.5, "gruen", `${MARKE}
+    <div class="w f" id="c1" style="top:330px;font-size:110px">${C.titel}</div>
+    <div class="w s" id="c2" style="top:560px;font-size:64px;line-height:1.3">${C.text}</div>
+    <div class="w" id="c3" style="top:860px;font-size:200px">${C.icon || "🌱"}</div>
+    <div class="w f" id="c4" style="top:1160px;font-size:80px;white-space:nowrap"><span class="pill">grow-rechner.com</span></div>
+    <div class="w s" id="c5" style="top:1390px;font-size:56px">${C.zeile || "kostenlos · ohne Anmeldung"}</div>
     <div class="w s" id="c6" style="top:1530px;font-size:50px;color:#e8c96a">Link in der Bio ↑</div>`,
     (lt, t) => { slam($("c1"), lt, 0.02, 6); pop($("c2"), lt, 0.35, .8); pop($("c3"), lt, 0.6, .2); if (lt > 0.9) $("c3").style.transform = `rotate(${Math.sin(lt * 6) * 8}deg) scale(${puls(t)})`; pop($("c4"), lt, 0.9, .3); if (lt > 1.3) $("c4").style.transform = `scale(${puls(t)})`; pop($("c5"), lt, 1.15, .8); pop($("c6"), lt, 1.35, .6); });
 }
