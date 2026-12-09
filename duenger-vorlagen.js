@@ -222,6 +222,29 @@ const FF_HINWEISE = [
   T("Fox Farm rechnet mit 4 Litern pro Gallone, deshalb sind die Werte hier durch 4 geteilt. pH immer einstellen.", "Fox Farm counts 4 liters per gallon, so the values here are divided by 4. Always adjust the pH.")
 ];
 
+// Atami (offizielle Grow Guides von atami.com, Werte pro 1 Liter). Spalten: Wachstum 1–2, Blüte 1–7, letzte Woche nur Wasser
+const WOCHEN_ATAMI = [
+  ...[1, 2].map(n => ({ ...T(`Wachstum – Woche ${n}`, `Veg – week ${n}`), typ: "veg" })),
+  ...[["frühe Blüte", "early bloom"], ["frühe Blüte", "early bloom"], ["Blüte", "bloom"], ["Blüte", "bloom"], ["frühe Reife", "early ripening"], ["frühe Reife", "early ripening"], ["Reife", "ripening"]]
+    .map(([de, en], i) => ({ ...T(`Blüte – Woche ${i + 1} (${de})`, `Flower – week ${i + 1} (${en})`), typ: "bluete" })),
+  { ...T("Reife – nur Wasser", "Ripening – plain water"), typ: "spuelen" }
+];
+const BCUZZ_AB = [[1, 2], [1.5, 2.5], [2, 3], [2.4, 3.4], [2.3, 3.3], [2.2, 3.2], [2.1, 3.1], [2, 3], [2, 3], _];
+const bcuzzZusatz = (booster, stimulator) => [
+  { name: "Bloombastic",  ml: [_, _, [0.6, 1.2], [0.6, 1.2], [0.6, 1.2], [0.3, 0.6], _, _, _, _] },
+  { name: "Rokzbastic",   ml: [_, _, _, _, _, [0.3, 0.6], [0.6, 1.2], [0.6, 1.2], [0.6, 1.2], _] },
+  { name: booster,        ml: [_, 0.5, _, _, _, _, _, _, _, _] },
+  { name: stimulator,     ml: [_, _, [0.5, 1], [0.5, 1], [0.5, 1], [0.5, 1], [0.5, 1], [0.5, 1], [0.5, 1], _] },
+  { name: "Rootbastic",   ml: [0.1, [0.1, 0.3], _, _, _, _, _, _, _, _] },
+  { name: "B'cuzz Silic Boost", ml: [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, _, _, _, _] },
+  { name: "Atazyme",      ml: [_, 1, 1, 1, 1, 1, 1, 1, 1, _] }
+];
+const ATAMI_HINWEISE = [
+  T("Bei jedem Gießen düngen. Reihenfolge: zuerst die Basis (A und B nacheinander gut einrühren), danach Booster und Stimulatoren.", "Feed with every watering. Order: base nutrients first (stir in A and B one after the other), then boosters and stimulators."),
+  T("Die Werte sind Richtwerte von Atami. Den EC-Wert immer im Blick behalten und danach dosieren.", "The values are guide values from Atami. Always keep an eye on the EC and dose by it.")
+];
+const QUELLE_ATAMI = T("offizieller Atami Grow Guide (atami.com, ml pro Liter)", "official Atami grow guide (atami.com, ml per liter)");
+
 // Hesi (Werte pro 10 l → pro Liter). Spalten: Steckling, Wachstum 1–2, Blüte 1–7, Woche 8 Spülen
 // Mills (offizielle Mischanleitung, Werte pro 1 Liter; Leitungswasser EC 0,7 = "hart", Osmosewasser EC 0,0 = "weich")
 const WOCHEN_MILLS = [
@@ -559,6 +582,55 @@ const VORLAGEN = {
     marke: "House & Garden", titel: T("Soil A+B – Erde", "Soil A+B – soil"), medium: T("Erde", "soil"),
     wochen: WOCHEN_HG, start: 3, ph: "5,8 – 6,3",
     produkte: [...hgBasis("Soil", [2.5, 8, 9.5, 11.5, 13.5, 15, 18, 17, 11.5, 11.5, 11.5, _]), ...HG_ZUSATZ], hinweise: HG_HINWEISE, quelle: T("offizielle House-&-Garden-8-Wochen-Tabelle (house-garden.us, pro US-Gallone Osmosewasser, umgerechnet)", "official House & Garden 8-week feed chart (house-garden.us, per US gallon of RO water, converted)")
+  },
+
+  // ---------- Atami ----------
+  "atami-bcuzz-hydro": {
+    marke: "Atami", titel: T("B'cuzz Hydro A+B (Bastics) – Hydro", "B'cuzz Hydro A+B (Bastics) – hydro"), medium: T("Hydro", "hydro"),
+    wochen: WOCHEN_ATAMI, start: 2, ph: "5,5 – 5,8",
+    produkte: [
+      { name: "B'cuzz Hydro A", ml: BCUZZ_AB }, { name: "B'cuzz Hydro B", ml: BCUZZ_AB },
+      { name: "ATA CalMag", ml: [[0.2, 0.4], [0.2, 0.4], [0.2, 0.4], [0.2, 0.4], [0.2, 0.3], [0.2, 0.3], [0.2, 0.3], [0.2, 0.3], [0.2, 0.3], _] },
+      ...bcuzzZusatz("B'cuzz Hydro Booster Uni", "B'cuzz Bloom Stimulator"),
+      { name: "ATA Clean", ml: [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, _], optional: true, notiz: T("hält Pumpen, Tropfer und Schläuche sauber", "keeps pumps, drippers and hoses clean") }
+    ],
+    hinweise: [T("EC laut Atami zwischen 1,2 und 2,8, langsam steigern.", "EC according to Atami between 1.2 and 2.8, increase slowly."), ...ATAMI_HINWEISE], quelle: QUELLE_ATAMI
+  },
+  "atami-bcuzz-coco": {
+    marke: "Atami", titel: T("B'cuzz Coco A+B (Bastics) – Coco", "B'cuzz Coco A+B (Bastics) – coco"), medium: T("Kokos", "coco"),
+    wochen: WOCHEN_ATAMI, start: 2, ph: "5,5 – 6,0",
+    produkte: [
+      { name: "B'cuzz Coco A", ml: BCUZZ_AB }, { name: "B'cuzz Coco B", ml: BCUZZ_AB },
+      { name: "ATA CalMag", ml: [[0.3, 0.6], [0.3, 0.6], [0.2, 0.4], [0.2, 0.4], [0.1, 0.3], [0.1, 0.3], [0.1, 0.2], [0.1, 0.2], [0.1, 0.2], _] },
+      ...bcuzzZusatz("B'cuzz Coco Booster Uni", "B'cuzz Coco Bloom Stimulator")
+    ],
+    hinweise: [T("EC laut Atami zwischen 1,2 und 2,8, langsam steigern.", "EC according to Atami between 1.2 and 2.8, increase slowly."), ...ATAMI_HINWEISE], quelle: QUELLE_ATAMI
+  },
+  "atami-ata-nrg-erde": {
+    marke: "Atami", titel: T("ATA NRG – Erde", "ATA NRG – soil"), medium: T("Erde", "soil"),
+    wochen: WOCHEN_ATAMI, start: 2, ph: "5,8 – 6,5",
+    produkte: [
+      { name: "ATA NRG Growth-C", ml: [[1, 3], [3, 5], [3, 5], [3, 5], [3, 5], [3, 5], [3, 5], [3, 5], [3, 5], _] },
+      { name: "ATA NRG Bloom-C",  ml: [_, _, [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], _] },
+      { name: "ATA NRG Flavor",   ml: [_, _, _, _, _, _, [0.5, 1], [0.5, 1], [0.5, 1], _] },
+      { name: "ATA NRG Root-C",   ml: [[1, 5], _, _, _, _, _, _, _, _, _] },
+      { name: "ATA NRG Flower-C", ml: [_, [1, 5], [1, 5], [1, 5], [1, 5], [1, 5], [1, 5], [1, 5], [1, 5], _] },
+      { name: "ATA NRG Alga-C",   ml: [_, [1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2], _] }
+    ],
+    hinweise: ATAMI_HINWEISE, quelle: QUELLE_ATAMI
+  },
+  "atami-vgn-bio": {
+    marke: "Atami", titel: T("VGN vegan – Erde (bio)", "VGN vegan – soil (organic)"), medium: T("Erde", "soil"),
+    wochen: WOCHEN_ATAMI, start: 2, ph: "5,0 – 6,0",
+    produkte: [
+      { name: "VGN 5-2-2", ml: [[3, 4], [3, 5], [2, 4], [2, 4], [2, 3], [2, 3], [1, 2], [1, 2], [1, 2], _] },
+      { name: "VGN 2-2-4", ml: [[1, 3], [2, 4], [3, 5], [3, 5], [3, 5], [3, 5], [3, 5], [3, 5], [3, 5], _] },
+      { name: "VGN 1-4-4", ml: [[0, 1], [0, 1], [1, 2], [1, 2], [2, 4], [2, 4], [3, 5], [3, 5], [3, 5], _] },
+      { name: "VGN CalMag", ml: [[1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2], _] }
+    ],
+    hinweise: [T("Leitungs- oder Regenwasser nehmen: Gießkanne halb füllen, Dünger dazugeben, dann auffüllen.", "Use tap or rain water: fill the watering can halfway, add the nutrients, then top up."),
+               T("Laut Atami weniger geeignet für Bewässerungssysteme, weil Gerüche und Biofilm entstehen können.", "According to Atami less suitable for irrigation systems, as odors and biofilm can form.")],
+    quelle: QUELLE_ATAMI
   },
 
   // ---------- Fox Farm ----------

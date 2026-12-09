@@ -42,6 +42,14 @@ duengeschema-house-garden-cocos.html
 en/feeding-chart-house-garden-cocos.html
 duengeschema-house-garden-soil.html
 en/feeding-chart-house-garden-soil.html
+duengeschema-atami-bcuzz-hydro.html
+en/feeding-chart-atami-bcuzz-hydro.html
+duengeschema-atami-bcuzz-coco.html
+en/feeding-chart-atami-bcuzz-coco.html
+duengeschema-atami-ata-nrg-erde.html
+en/feeding-chart-atami-ata-nrg-erde.html
+duengeschema-atami-vgn-bio.html
+en/feeding-chart-atami-vgn-bio.html
 duengeschema-foxfarm-cultivation-nation-erde.html
 en/feeding-chart-foxfarm-cultivation-nation-erde.html
 duengeschema-foxfarm-cultivation-nation-hydro.html
