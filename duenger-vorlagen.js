@@ -14,7 +14,8 @@
 //   DutchPro Düngetabellen V6.1 ohne extra CO2 · BioBizz Düngerschema DE 2020 ·
 //   CANNA Terra / Coco / Hydro / Aqua / BIOCANNA (canna-de.com, Stand 12/2026) · Terra Aquatica TriPart · Athena Pro Program with Fade (metrisch) · Plagron Zuchtschema PL-23-083/04/DE ·
 //   Hesi Zuchtschema Erde/Coco/Hydro · Advanced Nutrients Top Shelf pH Perfect Recipe (Global) ·
-//   Mills Mischanleitung Leitungswasser/Osmosewasser und Mills Organisch (mills-nutrients.com, 12/2026)
+//   Mills Mischanleitung Leitungswasser/Osmosewasser und Mills Organisch (mills-nutrients.com, 12/2026) ·
+//   House & Garden 8 Week Feed Chart (house-garden.us, pro US-Gallone, umgerechnet)
 // ============================================================
 
 const _ = null;
@@ -196,6 +197,31 @@ const PL_TERRA_ZUSATZ = [PL.powerRoots, PL.pureZym, PL.greenSens, PL.sugarRoyal,
 const PL_NATURAL_ZUSATZ = [PL.powerRoots, PL.pureZym, PL.greenSens, PL.sugarRoyal, PL.vitaRace];
 
 
+// Fox Farm Cultivation Nation 3-Part (offizielle Tabelle, Werte pro 4 Liter → pro Liter). Spülen mit SledgeHammer nach Woche 4, 7 und 10
+const FF_SPUELEN = { ...T("Spülen mit SledgeHammer", "Flush with SledgeHammer"), typ: "spuelen" };
+const WOCHEN_FF = [
+  { ...T("Sämlinge / Stecklinge", "Seedlings / cuttings"), typ: "veg" },
+  ...[1, 2, 3, 4].map(n => ({ ...T(`Wachstum – Woche ${n}`, `Veg – week ${n}`), typ: "veg" })),
+  FF_SPUELEN,
+  ...[1, 2, 3].map(n => ({ ...T(`Blüte – Woche ${n}`, `Flower – week ${n}`), typ: "bluete" })),
+  FF_SPUELEN,
+  ...[4, 5, 6].map(n => ({ ...T(`Blüte – Woche ${n}`, `Flower – week ${n}`), typ: "bluete" })),
+  FF_SPUELEN,
+  ...[7, 8].map(n => ({ ...T(`Blüte – Woche ${n}`, `Flower – week ${n}`), typ: "bluete" }))
+];
+const ff = liste => liste.map(x => x === _ ? _ : Math.round(x / 4 * 100) / 100);
+const FF_EC = ["0,31 – 0,41", "0,5 – 0,6", "1,8 – 2,0", "2,1 – 2,2", "2,4 – 2,6", "–", "2,0 – 2,2", "2,0 – 2,2", "2,0 – 2,2", "–", "2,0 – 2,2", "1,8 – 1,9", "1,8 – 1,9", "–", "1,2 – 1,4", "0,7 – 0,9"];
+const ffProdukte = sledge => [
+  { name: "Cultivation Nation Grow",  ml: ff([2.5, 5, 10, 15, 15, _, 10, 5, 5, _, 5, _, _, _, _, _]) },
+  { name: "Cultivation Nation Micro", ml: ff([_, _, 7.5, 7.5, 7.5, _, 5, 5, 5, _, 5, 5, 5, _, _, _]) },
+  { name: "Cultivation Nation Bloom", ml: ff([_, _, _, _, 7.5, _, 10, 15, 15, _, 15, 15, 15, _, 15, 10]) },
+  { name: "SledgeHammer", ml: ff([_, _, _, _, _, sledge, _, _, _, sledge, _, _, _, sledge, _, _]), notiz: T("nur zum Spülen, mit klarem Wasser", "for flushing only, with plain water") }
+];
+const FF_HINWEISE = [
+  T("Die Tabelle gilt für Erde und Hydro gleich. Wer länger wachsen lassen will, wiederholt Woche 4. Wer länger blühen lassen will, wiederholt Blüte Woche 8 (Woche 12 im Original).", "The chart is the same for soil and hydro. For a longer veg phase repeat week 4. For a longer flowering phase repeat flower week 8 (week 12 in the original)."),
+  T("Fox Farm rechnet mit 4 Litern pro Gallone, deshalb sind die Werte hier durch 4 geteilt. pH immer einstellen.", "Fox Farm counts 4 liters per gallon, so the values here are divided by 4. Always adjust the pH.")
+];
+
 // Hesi (Werte pro 10 l → pro Liter). Spalten: Steckling, Wachstum 1–2, Blüte 1–7, Woche 8 Spülen
 // Mills (offizielle Mischanleitung, Werte pro 1 Liter; Leitungswasser EC 0,7 = "hart", Osmosewasser EC 0,0 = "weich")
 const WOCHEN_MILLS = [
@@ -214,6 +240,36 @@ const MILLS_HINWEISE = [
   T("pH der Nährlösung auf 5,5 – 6,5 einstellen. Nährstoffe nie vormischen, immer einzeln ins Wasser geben.", "Adjust the pH of the solution to 5.5 – 6.5. Never premix nutrients, always add them to the water one by one."),
   T("„Hartes Wasser“ nutzt die Mills-Tabelle für Leitungswasser (EC 0,7), „weiches Wasser / Osmose“ die Tabelle für Osmosewasser (EC 0,0).", "\"Hard water\" uses the Mills chart for tap water (EC 0.7), \"soft water / RO\" the chart for RO water (EC 0.0).")
 ];
+
+// House & Garden (offizielle 8-Wochen-Tabelle, Werte pro US-Gallone Osmosewasser → hier in ml bzw. g pro Liter umgerechnet)
+const WOCHEN_HG = [
+  { ...T("Stecklinge / Sämlinge", "Cuttings / seedlings"), typ: "veg" },
+  { ...T("Wachstum – Woche 1", "Veg – week 1"), typ: "veg" }, { ...T("Wachstum – Woche 2", "Veg – week 2"), typ: "veg" },
+  ...[1, 2, 3, 4, 5, 6, 7, 8].map(n => ({ ...T(`Blüte – Woche ${n}`, `Flower – week ${n}`), typ: "bluete" })),
+  { ...T("Spülen (3–5 Tage)", "Flush (3–5 days)"), typ: "spuelen" }
+];
+const gal = x => x === _ ? _ : Array.isArray(x) ? x.map(y => Math.round(y / 3.785 * 100) / 100) : typeof x === "object" && "spray" in x ? { spray: x.spray } : Math.round(x / 3.785 * 100) / 100;
+const hg = liste => liste.map(gal);
+const HG_ZUSATZ = [
+  { name: "Roots Excelurator", ml: hg([1, 1, 1, 1, 1, 1, _, _, _, _, _, _]) },
+  { name: "Amino Treatment",   ml: hg([_, 0.8, 1.5, 2.5, 2.5, 2.5, _, _, _, _, _, _]) },
+  { name: "Multi Zen",         ml: hg([_, 3.8, 3.8, 3.8, 3.8, 3.8, _, _, _, _, _, _]) },
+  { name: "Bud-XL",            ml: hg([_, _, _, _, _, _, 3.8, 3.8, 3.8, 3.8, 3.8, _]) },
+  { name: "Top Booster",       ml: hg([_, _, _, _, _, _, _, [4, 5.5], _, _, _, _]) },
+  { name: "Top Shooter",       ml: hg([_, _, _, _, _, _, _, _, 2.8, 5.7, 5.7, _]), notiz: T("oder Shooting Powder, nur eins von beiden", "or Shooting Powder, only one of the two") },
+  { name: "Shooting Powder",   ml: hg([_, _, _, _, _, _, _, _, 2.6, 5.2, 5.2, _]), einheit: "g", optional: true, notiz: T("statt Top Shooter", "instead of Top Shooter") },
+  { name: "Drip Clean",        ml: hg([0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, _]), optional: true },
+  { name: "Algen Extract",     ml: hg([_, 1, 1, 1, 1, 1, _, _, _, _, _, _]), optional: true },
+  { name: "Nitrogen Boost",    ml: hg([_, [0.5, 1], 1, [1, 2], [1, 2], [1, 2], _, _, _, _, _, _]), optional: true },
+  { name: "Magic Green",       ml: [_, _, "spray", _, "spray", _, _, _, _, _, _, _], optional: true,
+    notiz: T("nur als Blattspray: 10–20 ml pro Gallone, also ca. 2,6–5,3 ml pro Liter Sprühwasser", "foliar spray only: 10–20 ml per gallon, about 2.6–5.3 ml per liter of spray water") }
+];
+const HG_HINWEISE = [
+  T("Die Herstellertabelle ist in US-Gallonen (Osmosewasser) angegeben. Hier ist alles auf ml bzw. g pro Liter umgerechnet und gerundet.", "The manufacturer's chart is per US gallon (RO water). Everything here is converted to ml or g per liter and rounded."),
+  T("Basis A und B immer in gleicher Menge, einzeln ins Wasser geben und dazwischen umrühren.", "Always equal amounts of A and B, add them to the water one by one and stir in between."),
+  T("Am Ende 3–5 Tage nur mit Wasser spülen.", "Flush with plain water for 3–5 days at the end.")
+];
+const hgBasis = (name, werte) => [{ name: name + " A", ml: hg(werte), notiz: T("immer gleiche Menge wie B", "always the same amount as B") }, { name: name + " B", ml: hg(werte) }];
 
 const WOCHEN_HESI = [
   { ...T("Steckling / Keimling (18 h Licht)", "Clone / seedling (18 h light)"), typ: "veg" },
@@ -488,6 +544,39 @@ const VORLAGEN = {
     quelle: T("offizielles Mills-Organisch-Schema (mills-nutrients.com, Werte pro 1 Liter)", "official Mills Organic chart (mills-nutrients.com, values per 1 liter)")
   },
 
+  // ---------- House & Garden ----------
+  "house-garden-aqua": {
+    marke: "House & Garden", titel: T("Aqua Flakes A+B – Hydro", "Aqua Flakes A+B – hydro"), medium: T("Hydro", "hydro"),
+    wochen: WOCHEN_HG, start: 3, ph: "5,7 – 5,9",
+    produkte: [...hgBasis("Aqua Flakes", [2.5, 5.5, 6, 6.5, 7.5, 8.5, 9.5, 9, 7.5, 7.5, 7.5, _]), ...HG_ZUSATZ], hinweise: HG_HINWEISE, quelle: T("offizielle House-&-Garden-8-Wochen-Tabelle (house-garden.us, pro US-Gallone Osmosewasser, umgerechnet)", "official House & Garden 8-week feed chart (house-garden.us, per US gallon of RO water, converted)")
+  },
+  "house-garden-cocos": {
+    marke: "House & Garden", titel: T("Cocos A+B – Coco", "Cocos A+B – coco"), medium: T("Coco", "coco"),
+    wochen: WOCHEN_HG, start: 3, ph: "5,8 – 6,3",
+    produkte: [...hgBasis("Cocos", [2.5, 5.5, 6, 6.5, 7.5, 8.5, 9.5, 9, 7.5, 7.5, 7.5, _]), ...HG_ZUSATZ], hinweise: HG_HINWEISE, quelle: T("offizielle House-&-Garden-8-Wochen-Tabelle (house-garden.us, pro US-Gallone Osmosewasser, umgerechnet)", "official House & Garden 8-week feed chart (house-garden.us, per US gallon of RO water, converted)")
+  },
+  "house-garden-soil": {
+    marke: "House & Garden", titel: T("Soil A+B – Erde", "Soil A+B – soil"), medium: T("Erde", "soil"),
+    wochen: WOCHEN_HG, start: 3, ph: "5,8 – 6,3",
+    produkte: [...hgBasis("Soil", [2.5, 8, 9.5, 11.5, 13.5, 15, 18, 17, 11.5, 11.5, 11.5, _]), ...HG_ZUSATZ], hinweise: HG_HINWEISE, quelle: T("offizielle House-&-Garden-8-Wochen-Tabelle (house-garden.us, pro US-Gallone Osmosewasser, umgerechnet)", "official House & Garden 8-week feed chart (house-garden.us, per US gallon of RO water, converted)")
+  },
+
+  // ---------- Fox Farm ----------
+  "foxfarm-cultivation-nation-erde": {
+    marke: "Fox Farm", titel: T("Cultivation Nation 3-Part – Erde", "Cultivation Nation 3-Part – soil"), medium: T("Erde", "soil"),
+    wochen: WOCHEN_FF, start: 1, ec: FF_EC,
+    produkte: ffProdukte(10),
+    hinweise: [T("Bis zu zweimal pro Woche düngen, dazwischen mit klarem Wasser gießen.", "Feed up to twice a week, water with plain water in between."), ...FF_HINWEISE],
+    quelle: T("offizielle Fox-Farm-Tabelle Cultivation Nation Fertilizer Program 3 Part (foxfarm.com, ml pro 4 Liter, umgerechnet)", "official Fox Farm Cultivation Nation Fertilizer Program 3 Part chart (foxfarm.com, ml per 4 liters, converted)")
+  },
+  "foxfarm-cultivation-nation-hydro": {
+    marke: "Fox Farm", titel: T("Cultivation Nation 3-Part – Hydro", "Cultivation Nation 3-Part – hydro"), medium: T("Hydro", "hydro"),
+    wochen: WOCHEN_FF, start: 1, ec: FF_EC,
+    produkte: ffProdukte(2.5),
+    hinweise: [T("Nach EC düngen: Wenn der EC-Wert schon passt, weniger nehmen.", "Feed by EC: if the EC is already right, use less."), ...FF_HINWEISE],
+    quelle: T("offizielle Fox-Farm-Tabelle Cultivation Nation Fertilizer Program 3 Part (foxfarm.com, ml pro 4 Liter, umgerechnet)", "official Fox Farm Cultivation Nation Fertilizer Program 3 Part chart (foxfarm.com, ml per 4 liters, converted)")
+  },
+
   // ---------- Advanced Nutrients ----------
   "advanced-ph-perfect": {
     marke: "Advanced Nutrients", titel: T("Advanced Nutrients – pH Perfect Grow/Micro/Bloom", "Advanced Nutrients – pH Perfect Grow/Micro/Bloom"),
@@ -654,7 +743,7 @@ function vorlageBerechnen(key, o) {
   let html;
   if (woche.typ === "spuelen") {
     html = `<p><strong>${en ? "Plain water only." : "Nur klares Wasser."}</strong> ` +
-           (en ? `${v.marke} recommends no nutrients in this week` : `In dieser Woche gibt es laut ${v.marke} keinen Dünger mehr`) +
+           (en ? `${v.marke} recommends no nutrients in this week` : `In dieser Woche gibt es laut ${v.marke} keinen Dünger` + (w < v.wochen.length - 1 ? "" : " mehr")) +
            (zeilen.length ? (en ? ", only:" : ", nur noch:") : ".") + "</p>" + zeilen.join("");
   } else {
     html = zeilen.length ? zeilen.join("") :
