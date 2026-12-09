@@ -27,6 +27,18 @@ s("jamaikanisch", "Jamaican", "L", st="u", z="Jamaika", de="Sativa-Landrasse aus
 s("chocolate-thai", "Chocolate Thai", "L", st="u", z="Thailand", b="12–14", de="Thailändische Sativa aus den 1960er/70er Jahren.", en="Thai sativa from the 1960s/70s.")
 s("mendo-purps", "Mendocino Purps", "L", st="u", z="Mendocino County, Kalifornien", b="8–9", de="Lila färbende Linie aus Nordkalifornien, genaue Herkunft unbekannt.", en="Purple line from Northern California, exact origin unknown.")
 
+s("ruderalis", "Ruderalis", "L", st="g", z="Russland / Zentralasien", de="Wilde, kleine Unterart aus kalten Regionen. Sie blüht unabhängig von der Tageslänge und ist die Grundlage aller Autoflower-Sorten.", en="Small wild subspecies from cold regions. It flowers regardless of day length and is the basis of every autoflower strain.")
+s("panama-red", "Panama Red", "L", st="g", z="Panama", de="Sativa-Landrasse aus Panama, in den 1960er und 70er Jahren bekannt geworden.", en="Sativa landrace from Panama, became known in the 1960s and 70s.")
+s("malawi", "Malawi Gold", "L", st="g", z="Malawi", de="Afrikanische Sativa-Landrasse mit langer Blüte.", en="African sativa landrace with a long flowering time.")
+s("swazi", "Swazi Gold", "L", st="g", z="Eswatini (Swasiland)", de="Sativa-Landrasse aus dem südlichen Afrika.", en="Sativa landrace from southern Africa.")
+s("kongo", "Congolese", "L", st="g", z="Kongo", de="Zentralafrikanische Sativa-Landrasse.", en="Central African sativa landrace.")
+s("nepal", "Nepalese", "L", st="g", z="Nepal", de="Landrasse aus dem Himalaya, traditionell für Charas angebaut.", en="Landrace from the Himalayas, traditionally grown for charas.")
+s("libanon", "Lebanese", "L", st="g", z="Libanon (Bekaa-Ebene)", de="Landrasse aus der Bekaa-Ebene, traditionell für Haschisch angebaut.", en="Landrace from the Bekaa Valley, traditionally grown for hashish.")
+s("marokko", "Moroccan", "L", st="g", z="Marokko (Rif-Gebirge)", de="Landrasse aus dem Rif-Gebirge, traditionell für Haschisch angebaut.", en="Landrace from the Rif mountains, traditionally grown for hashish.")
+s("chitral-kush", "Chitral Kush", "L", st="g", z="Chitral (Pakistan)", de="Kush-Landrasse aus dem Norden Pakistans, auch in lila Varianten bekannt.", en="Kush landrace from northern Pakistan, also known in purple variants.")
+s("maui-wowie", "Maui Wowie", "P", "hawaiian", st="u", z="Maui (Hawaii)", de="Bekannte Auswahl aus hawaiianischen Sativa-Linien, genaue Herkunft unklar.", en="Well-known selection from Hawaiian sativa lines, exact origin unclear.")
+s("lambs-bread", "Lamb's Bread", "P", "jamaikanisch", st="u", z="Jamaika", de="Bekannte jamaikanische Sativa-Auswahl, genaue Herkunft unklar.", en="Well-known Jamaican sativa selection, exact origin unclear.")
+
 # ---------- Klassiker ----------
 s("acapulco-colombian", "Acapulco Gold × Colombian Gold", "Z", "acapulco-gold", "kolumbianisch", "g")
 s("skunk-1", "Skunk #1", "S", "afghani", "acapulco-colombian", "g", "Sam the Skunkman / Sacred Seeds, Kalifornien", "1970er", "8–9",
@@ -138,3 +150,16 @@ s("gary-payton", "Gary Payton", "S", None, None, "z", "Cookies & Powerzzzup", "2
 s("permanent-marker", "Permanent Marker", "S", "biscotti", "jealousy", "z", "Seed Junky Genetics", "2020er", "8–9", "(Biscotti × Jealousy) × Sherb Bx.", "(Biscotti × Jealousy) × Sherb Bx.")
 s("strawberry-banana", "Strawberry Banana", "S", "banana-kush", "bubble-gum", "z", "Crockett Family Farms", "2000er", "8–9", "Banana Kush × Bubble Gum.", "Banana Kush × Bubble Gum.")
 s("bubble-gum", "Bubble Gum", "S", None, None, "u", "Indiana, später Serious Seeds", "1970er", "8–9")
+
+# ---------- Ergänzungen (Dezember 2026) ----------
+s("super-lemon-haze", "Super Lemon Haze", "S", "lemon-skunk", "super-silver-haze", "z", "Green House Seeds", "2000er", "9–10")
+s("white-russian", "White Russian", "S", "ak-47", "white-widow", "z", "Serious Seeds", "1990er", "8–9")
+s("critical-kush", "Critical Kush", "S", "critical-mass", "og-kush", "z", "Barney's Farm", "2010er", "7–8")
+s("nyc-diesel", "NYC Diesel", "S", "mexikanisch", "afghani", "z", "Soma Seeds", "2000er", "10–11", "Laut Züchter eine mexikanische Sativa mit Afghani, dazu ein kleiner Hawaii-Anteil.", "According to the breeder a Mexican sativa with Afghani, plus a small Hawaiian share.")
+s("gushers", "Gushers", "S", "gelato-41", "triangle-kush", "z", "Cookies / Connected", "2010er", "8–9")
+s("forbidden-fruit", "Forbidden Fruit", "S", "cherry-pie", "tangie", "z", "Kalifornien", "2010er", "8–9")
+s("kush-mints", "Kush Mints", "S", "animal-mints", "bubba-kush", "z", "Seed Junky Genetics", "2010er", "9–10")
+s("wedding-crasher", "Wedding Crasher", "S", "wedding-cake", "purple-punch", "z", "Symbiotic Genetics", "2010er", "8–9")
+s("slurricane", "Slurricane", "S", "do-si-dos", "purple-punch", "z", "In House Genetics", "2010er", "8–9")
+s("pink-runtz", "Pink Runtz", "P", "runtz", st="u", z="Kalifornien", j="2020er", b="8–9", de="Wird meist als Pheno bzw. Auswahl aus Runtz beschrieben, die Herkunft ist nicht eindeutig.", en="Usually described as a pheno or selection of Runtz, the origin is not clear.")
+s("white-runtz", "White Runtz", "P", "runtz", st="u", z="Kalifornien", j="2020er", b="8–9", de="Wird meist als Pheno bzw. Auswahl aus Runtz beschrieben, die Herkunft ist nicht eindeutig.", en="Usually described as a pheno or selection of Runtz, the origin is not clear.")
