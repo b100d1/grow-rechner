@@ -5,5 +5,6 @@
 - Keine Werbung für Samen, Stecklinge oder Konsum.
 - Seiten werden mit den Python-Skripten in werkzeuge/ erzeugt (z. B. ratgeber.py für DE-Ratgeber, infoseiten.py für EN-Guides und Über-mich). Änderungen im Skript machen, nicht nur im HTML.
 - Bei CSS-Änderungen die Version `style.css?v=` überall erhöhen, bei jeder Veröffentlichung `CACHE` in sw.js hochzählen.
+- **Nach jedem Generator-Lauf** (neue oder neu erzeugte Seiten): `python3 werkzeuge/nachbearbeiten.py` ausführen. Das setzt die „Passt dazu“-Links und die eigenen Vorschaubilder (vorschau/s/), sonst gehen sie beim Neuerzeugen verloren. Neue Seiten vorher in sitemap.xml eintragen.
 - Vor dem Commit: alle Seiten mit Playwright prüfen (lokaler Server auf Port 8765), danach IndexNow: `python3 werkzeuge/indexnow.py <seiten>`.
 - Texte für Nutzer: Deutsch, einfache Sprache, keine Gedankenstriche als Satzzeichen.

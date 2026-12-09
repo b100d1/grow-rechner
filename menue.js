@@ -116,3 +116,12 @@
   document.addEventListener("click", e => { if (!panel.hidden && !panel.contains(e.target)) oeffnen(false); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) { oeffnen(false); knopf.focus(); } });
 })();
+
+// Teilen per WhatsApp & Co. auf jeder Seite nachladen (teilen-extra.js liegt neben menue.js)
+(function () {
+  const ich = [...document.scripts].find(s => /menue\.js/.test(s.src));
+  if (!ich || document.querySelector('script[src*="teilen-extra.js"]')) return;
+  const s = document.createElement("script");
+  s.src = ich.src.replace(/menue\.js(\?.*)?$/, "teilen-extra.js?v=1"); s.defer = true;
+  document.body.appendChild(s);
+})();

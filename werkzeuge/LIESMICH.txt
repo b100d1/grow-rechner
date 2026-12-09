@@ -10,3 +10,4 @@ Kurz-Reels (12,5 s) automatisch:
 Wochenbericht: python3 werkzeuge/wochenbericht.py (Cloudflare Web Analytics, Zugang über Netzwerk-Secret)
 Zeltgrößen-Seiten (growzelt-*.html, en/grow-tent-*.html): Werte kommen aus dem Setup-Planer.
 Nach Änderungen an setup-planer.js: node werkzeuge/zelt_daten.js && python3 werkzeuge/zelt_seiten.py
+Nach jedem Generator-Lauf: python3 werkzeuge/nachbearbeiten.py (Passt-dazu-Links + Vorschaubilder für alle Seiten aus sitemap.xml)
