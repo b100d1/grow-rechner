@@ -1,6 +1,7 @@
 # Redaktionsplan @dergrowrechner
 
 Rhythmus: ab 07.12. jeden Tag ein Beitrag (Wunsch von Daniel), Reels wenn vorhanden am Sonntag. Posten zwischen 18 und 21 Uhr.
+Storys (Teaser, Umfragen, Link-Sticker) um 15 Uhr posten, nicht mehr vormittags (Instagram-Statistik 09.12.: zweite Aktivitätsspitze ab 15 Uhr, Hauptspitze 18–21 Uhr).
 Sonntags: Zahlen abfragen (Cloudflare Referer/Pfade, Instagram-Statistik) und Themen anpassen.
 Titelbilder ab Dezember: Themenfarbe statt immer Grün (Skript: werkzeuge/insta-titelbild.js, Muster "ph").
   Klima/Abluft #2d6a6a · Licht/Reels senf #c9a227 · Dünger/pH terrakotta #b4542d · Gießen creme + blau #3b7dd8 · Ernte/Trocknen aubergine #5a3a5e · Wissen waldgrün #2f5e3b.
