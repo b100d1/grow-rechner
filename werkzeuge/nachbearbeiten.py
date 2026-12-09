@@ -147,7 +147,7 @@ def main():
         t = s["text"]
         # 1. Passt dazu
         if not re.match(AUSLASSEN, s["name"]) and "</main>" in t:
-            t = re.sub(re.escape(MARK_A) + r".*?" + re.escape(MARK_E) + r"\n?", "", t, flags=re.S)
+            t = re.sub(r"[ \t]*" + re.escape(MARK_A) + r".*?" + re.escape(MARK_E) + r"\n?", "", t, flags=re.S)
             t = t.replace("  </main>", "    " + block(s, passt_dazu(s, alle)) + "  </main>", 1) if "  </main>" in t else t.replace("</main>", block(s, passt_dazu(s, alle)) + "</main>", 1)
         # 2. Vorschaubild
         if not eigenes_bild(s) and re.match(r"^(index|en/index)$", s["name"]) is None:

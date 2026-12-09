@@ -97,7 +97,7 @@ def fuss(en, p, extra=""):
     {f}
   </footer>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-{extra}  <script src="{p}menue.js?v=11"></script>
+{extra}  <script src="{p}menue.js?v=12"></script>
   <script src="{p}ui.js"></script>
 </body>
 </html>
@@ -114,6 +114,49 @@ def nav(en, p, gegen):
 def chips(ids, en):
     ids = [i for i in ids if seite_da(i)]
     return "".join(f'<a class="tb-chip" href="{link(i, en)}">{E(S[i]["n"])}</a>' for i in ids)
+
+
+# Anbau-Planung: Indoor-Blütezeit und Outdoor-Ernte je Region (Daten wie outdoor.js, Saison 2027)
+import datetime as _dt
+REGIONEN = [("nord", "Norddeutschland / Küste", "Northern Germany / coast", (8, 5), (10, 25)),
+            ("mitte", "Mitte / Flachland", "Central Germany / lowlands", (7, 31), (10, 20)),
+            ("sued", "Süden / Weinbaugebiete", "Southern Germany / wine regions", (7, 27), (10, 25)),
+            ("hoch", "Mittelgebirge / Alpenvorland", "Low mountains / alpine foothills", (7, 31), (10, 1))]
+MONAT_EN = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+MONAT_DE = ["", "Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."]
+
+
+def wochen_max(b):
+    try:
+        return int(str(b).replace("-", "–").split("–")[-1])
+    except ValueError:
+        return None
+
+
+def planung(i, en):
+    v = S[i]; n = v["n"]; w = wochen_max(v["b"])
+    if not w:
+        return ""
+    zeilen = ""
+    for _, de_n, en_n, (bm, bt), (fm, ft) in REGIONEN:
+        ernte = _dt.date(2027, bm, bt) + _dt.timedelta(weeks=w)
+        puffer = (_dt.date(2027, fm, ft) - ernte).days
+        datum = f"{ernte.day}. {MONAT_DE[ernte.month]}" if not en else f"{MONAT_EN[ernte.month]} {ernte.day}"
+        urteil = (T(en, "✅ passt", "✅ fine") if puffer >= 14 else T(en, "⚠️ knapp", "⚠️ tight") if puffer >= 0 else T(en, "❌ zu spät", "❌ too late"))
+        zeilen += f"<tr><td>{T(en, de_n, en_n)}</td><td><strong>{T(en, 'ca. ', 'approx. ')}{datum}</strong></td><td>{urteil}</td></tr>"
+    p = "../" if en else ""
+    rechner = T(en, "erntezeit-rechner.html", "harvest-calculator.html") + f"?typ=photo&amp;bluete={w}"
+    outdoor_link = T(en, f' Deinen eigenen Zeitplan mit Region und Live-Wetterwarnungen erstellt der <a href="outdoor-kalender.html">Outdoor-Kalender</a>.', "")
+    return f"""
+    <section class="card">
+      <h2>{T(en, f"Wann ist {E(n)} fertig?", f"When is {E(n)} ready?")}</h2>
+      <p>{T(en, f"<strong>Indoor</strong> blüht {E(n)} etwa {v['b']} Wochen ab der Umstellung auf 12/12.", f"<strong>Indoors</strong>, {E(n)} flowers for about {v['b']} weeks from the switch to 12/12.")}
+      <a href="{rechner}">{T(en, "Im Erntezeit-Rechner mit dieser Blütezeit planen →", "Plan it in the harvest calculator →")}</a></p>
+      <h3>{T(en, "Outdoor in Deutschland (Saison 2027)", "Outdoors in Germany (2027 season)")}</h3>
+      <div class="tabelle-wrapper"><table class="info-tabelle"><tr><th>{T(en, "Region", "Region")}</th><th>{T(en, "Ernte", "Harvest")}</th><th>{T(en, "vor dem ersten Frost?", "before first frost?")}</th></tr>{zeilen}</table></div>
+      <p class="ideal" style="margin-bottom:0">{T(en, f"Grobe Richtwerte: Blütebeginn durch die Tageslänge, plus {w} Wochen Blüte. Wetter und Standort verschieben das um 1–2 Wochen.", f"Rough guide: flowering starts with day length, plus {w} weeks of flower. Weather and location shift it by 1–2 weeks.")}{outdoor_link}</p>
+    </section>
+"""
 
 def seite(i, en):
     v = S[i]; p = "../" if en else ""; n = v["n"]
@@ -182,6 +225,7 @@ def seite(i, en):
       {f"<p>{E(zusatz)}</p>" if zusatz else ""}
     </section>
 
+{planung(i, en)}
     <section class="card ergebnis">
       <h2>{T(en, "Eigene Pflanzen dokumentieren", "Track your own plants")}</h2>
       <p>{T(en, f"Übernimm den Stammbaum von {E(n)} in dein Grow-Tagebuch. Dort hängst du deine eigenen Phenos, Mutterpflanzen und Kreuzungen direkt daran und siehst später, woher jede Pflanze kommt.", f"Copy the {E(n)} family tree into your grow diary. Attach your own phenos, mother plants and crosses to it and always see where each plant comes from.")}</p>
