@@ -839,3 +839,21 @@ Growst du dieses Jahr draußen? 👇
 
 #outdoorgrow #growtips #homegrow #garten #pflanzen #growrechner
 ```
+
+### Reel · VPD-Tabelle (`druck/reel-kurz-vpd.mp4`, Mi 09.12.)
+```
+Zu feucht oder zu trocken? Die VPD-Tabelle sagt's dir 🌡️ Speichern 📌
+
+Genauer mit deiner Blatt-Temperatur: VPD-Rechner auf grow-rechner.com, Link in der Bio 👆
+
+#vpd #growtips #homegrow #growzelt #indoorgarden #growrechner
+```
+
+### Reel · 4 Gründe für gelbe Blätter (`druck/reel-kurz-gelb.mp4`, Sa 12.12.)
+```
+Gelbe Blätter? Das sind die 4 häufigsten Gründe 🍂 Speichern für den Notfall 📌
+
+Unsicher? Mangel-Diagnose mit Foto, kostenlos auf grow-rechner.com. Link in der Bio 👆
+
+#growtips #homegrow #growbox #pflanzenpflege #indoorgarden #growrechner
+```

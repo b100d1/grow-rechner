@@ -26,9 +26,11 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-08 | Beitrag | 4 Gründe für gelbe Blätter (→ Mangel-Diagnose) | instagram/16-gelbe-blaetter | erinnert |
 | 2026-12-09 | Reel | Werbe-Reel 2: komplett animiert (Hook, Diagnose, Dünger, VPD, Stammbaum, Tagebuch, 15 Tools) | druck/reel-werbung-2.mp4 | gepostet |
 | 2026-12-09 | Beitrag | Schimmel in der Blüte vermeiden (Luftfeuchte) | instagram/17-luftfeuchte-bluete | geplant |
+| 2026-12-09 | Reel | Kurz-Reel: VPD-Tabelle (passt zum Luftfeuchte-Post) | druck/reel-kurz-vpd.mp4 | geplant |
 | 2026-12-10 | Beitrag | Welcher Lüfter passt? | instagram/06-abluft | geplant |
 | 2026-12-11 | Beitrag | Die Wiege-Methode beim Gießen | instagram/08-giessen | geplant |
 | 2026-12-12 | Beitrag | ANZEIGE: Trocknen – Netz oder Beutel? (DryFerm, Code GROWRECHNER) | instagram/11-trocknen-netz-oder-beutel | geplant |
+| 2026-12-12 | Reel | Kurz-Reel: 4 Gründe für gelbe Blätter | druck/reel-kurz-gelb.mp4 | geplant |
 | 2026-12-13 | Reel | Werbe-Reel: Dein Grow. Alles berechnet. (Diagnose, Dünger, Setup, Stammbaum, Tagebuch) | druck/reel-werbung.mp4 | geplant |
 | 2026-12-14 | Story | Was brauchst du alles? Link-Sticker → grow-rechner.com/setup-planer.html (Partnerlinks grow-shop24 dort) | instagram/story-setup-planer.jpg | geplant |
 | 2026-12-14 | Beitrag | Genetik-Serie 2: Woher kommt eigentlich Wedding Cake? | instagram/14-genetik-wedding-cake | geplant |
