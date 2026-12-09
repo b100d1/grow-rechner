@@ -27,6 +27,7 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [Für Anbauvereinigungen](https://grow-rechner.com/fuer-vereine.html): Überblick aller kostenlosen Werkzeuge für CSCs (Vereins-Planer, Gießpläne, QR-Aufkleber, Widgets, Druckvorlagen) mit Infoblatt als PDF.
 - [Mängel & Probleme](https://grow-rechner.com/diagnose.html#alleMaengel): 16 Seiten zu Nährstoffmängeln (Stickstoff, Magnesium, Calcium, Kalium, Eisen, Phosphor, pH-Blockade, Überdüngung), Staunässe, Licht- und Hitzestress, Spinnmilben, Trauermücken, Mehltau und Grauschimmel: erkennen, Ursachen, Lösung.
 - [Sorten-Lexikon](https://grow-rechner.com/sorten.html): Über 100 Sorten und Landrassen mit Abstammung, Stammbaum, Züchter und Blütezeit; jede Angabe als gesichert, laut Züchter oder umstritten gekennzeichnet.
+- [Kreuzungs-Planer](https://grow-rechner.com/kreuzung.html): Zwei Sorten kreuzen: Stammbaum der Kreuzung, Landrassen-Anteile, Blütezeit, F1/F2/Rückkreuzung und Pheno-Suche. Bewusst ohne THC-Prognose.
 - [Mangel-Diagnose](https://grow-rechner.com/diagnose.html): Gelbe Blätter, braune Spitzen, Flecken – Symptome anklicken oder Foto per KI prüfen lassen.
 
 ## Ratgeber
@@ -65,6 +66,7 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [Grow diary](https://grow-rechner.com/en/diary.html): several grows, targets per strain, trend charts, run comparison, photos; data stays in the browser; mother plants, clone log and family tree of your own crosses.
 - [Deficiencies & problems](https://grow-rechner.com/en/diagnosis.html#alleMaengel): 16 pages on nutrient deficiencies, nutrient burn, pH lockout, overwatering, light and heat stress, spider mites, fungus gnats, powdery mildew and bud rot.
 - [Strain library](https://grow-rechner.com/en/strains.html): 100+ strains and landraces with lineage, family tree, breeder and flowering time, each marked as accepted, breeder-stated or disputed.
+- [Cross planner](https://grow-rechner.com/en/cross-planner.html): Cross two strains: family tree, landrace shares, flowering time, F1/F2/backcross and pheno hunting. Deliberately no THC forecast.
 
 ## Guides (English)
 

@@ -601,6 +601,23 @@
   if (!D.grows.some(g => g.id === aktiv)) aktiv = D.grows.length ? D.grows[D.grows.length - 1].id : null;
   $("ersterGrow").addEventListener("click", () => { const n = neuerGrow(t("Mein erster Grow", "My first grow")); D.grows.push(n); aktiv = n.id; speichern(); merkeAktiv(); alles(); $("gName").focus(); $("gName").select(); });
   alles();
+  // Aus dem Kreuzungs-Planer: #kreuzung=<mutter>,<vater>,<f1|f2|bx>
+  if (/^#kreuzung=/.test(location.hash)) {
+    const [km, kv, kg] = decodeURIComponent(location.hash.slice(10)).split(",");
+    if (LEX[km] && LEX[kv]) {
+      const kname = `${LEX[km][0]} × ${LEX[kv][0]}`, gen = kg === "f2" ? "F2" : kg === "bx" ? "BX1" : "F1";
+      const da = D.genetiken.find(g => g.art === "kreuzung" && g.name === kname && g.generation === gen);
+      if (da) gewaehlt = da.id;
+      else if (confirm(t(`Kreuzung „${kname}“ (${gen}) im Tagebuch anlegen?`, `Add the cross "${kname}" (${gen}) to your diary?`))) {
+        const mi = lexImport(km), vi = lexImport(kv);
+        const x = { id: id(), name: kname, art: "kreuzung", mutter: mi, vater: vi, generation: gen, herkunft: t("Eigene Kreuzung", "Own cross"), datum: heuteISO(),
+          notiz: t("Aus dem Kreuzungs-Planer übernommen.", "Added from the cross planner."), stecklinge: [] };
+        D.genetiken.push(x); gewaehlt = x.id; speichern();
+      }
+      alles();
+      setTimeout(() => { const el = $("genDetail") && !$("genDetail").hidden ? $("genDetail") : $("genetikKarte"); if (el) el.scrollIntoView({ block: "start" }); }, 50);
+    }
+  }
   if (/^#sorte=/.test(location.hash)) {
     const lid = decodeURIComponent(location.hash.slice(7));
     if (LEX[lid]) { $("lexSuche").value = LEX[lid][0]; lexZeigen(lid); setTimeout(() => $("genetikKarte").scrollIntoView({ block: "start" }), 50); }

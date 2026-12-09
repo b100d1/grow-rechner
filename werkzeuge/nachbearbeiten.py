@@ -20,13 +20,13 @@ THEMEN = [
     ("giessen", r"^(en/)?(giess-rechner|dwc-rechner|diagnose-(staunaesse|trauermuecken)|watering-calculator|dwc-calculator|diagnosis-(overwatering|fungus-gnats))$"),
     ("ernte", r"^(en/)?(erntezeit-rechner|trocknungs-rechner|ratgeber-wann-ernten|ratgeber-bluetezeit|ertrags-rechner|harvest-calculator|drying-calculator|guide-when-to-harvest|guide-flowering-time|yield-calculator)$"),
     ("setup", r"^(en/)?(setup-planer|growzelt-.*|kosten-rechner|stromkosten-rechner|zelt-rechner|ratgeber-led-watt-growzelt|setup-planner|grow-tent-.*|grow-cost-calculator|mein-grow|my-grow)$"),
-    ("genetik", r"^(en/)?(sorten|sorte-.*|tagebuch|strains|strain-.*|diary)$"),
+    ("genetik", r"^(en/)?(sorten|sorte-.*|tagebuch|strains|strain-.*|diary|kreuzung|cross-planner)$"),
     ("outdoor", r"^(en/)?(outdoor-kalender|ratgeber-bluetezeit|guide-flowering-time|sorten|strains|erntezeit-rechner|harvest-calculator)$"),
     ("verein", r"^(verein|fuer-vereine)$"),
     ("schaedlinge", r"^(en/)?(diagnose-(spinnmilben|trauermuecken|echter-mehltau|grauschimmel)|diagnosis-(spider-mites|fungus-gnats|powdery-mildew|bud-rot))$"),
 ]
 FAMILIE = [r"^(en/)?(sorte|strain)-", r"^(en/)?(duengeschema|feeding-chart)-", r"^(en/)?(diagnose|diagnosis)-", r"^(en/)?(growzelt|grow-tent)-\d"]
-RECHNER = r"^(en/)?(.*-rechner|setup-planer|diagnose|.*-calculator|setup-planner|diagnosis|tagebuch|diary|mein-grow|my-grow|outdoor-kalender|sorten|strains|verein)$"
+RECHNER = r"^(en/)?(.*-rechner|kreuzung|cross-planner|setup-planer|diagnose|.*-calculator|setup-planner|diagnosis|tagebuch|diary|mein-grow|my-grow|outdoor-kalender|sorten|strains|verein)$"
 RATGEBER = r"^(en/)?(ratgeber-.*|guide-.*|growzelt-groessen|grow-tent-sizes)$"
 AUSLASSEN = r"^(en/)?(index|impressum|datenschutz|privacy|404|newsletter-bestaetigen|newsletter-danke|grow-ansehen|shared-grow|beispiel-verein|einbetten|googled.*|about|ueber-mich)$"
 

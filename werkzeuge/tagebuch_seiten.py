@@ -100,7 +100,7 @@ def seite(s):
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="https://grow-rechner.com/vorschau/{"en-index" if en else "index"}.jpg?v=3">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="{p}style.css?v=19">
+  <link rel="stylesheet" href="{p}style.css?v=21">
   <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
   <link rel="icon" href="{p}favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
@@ -191,6 +191,7 @@ def seite(s):
           <p style="display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-bottom:0"><button type="button" class="teilen-knopf" id="lexUebernehmen">{s["lex_k"]}</button> <a id="lexLink" href="#">{s["lex_link"]}</a></p>
         </div>
         <p class="ideal" style="font-size:.85rem;margin-top:.3rem">{s["lex_hinweis"]}</p>
+        <p style="font-size:.95rem;margin:.2rem 0 0">🧬 <a href="{"kreuzung.html" if s is TX["de"] else "cross-planner.html"}">{"Eigene Kreuzung planen: Kreuzungs-Planer →" if s is TX["de"] else "Plan your own cross: cross planner →"}</a></p>
       </div>
       <h3 style="margin-bottom:.4rem">{s["lex_meine"]}</h3>
       <div id="genListe" class="gen-liste"></div>
@@ -287,9 +288,9 @@ def seite(s):
   <script src="{p}sorten-daten.js?v=1"></script>
   <script src="{p}stammbaum.js?v=1"></script>
   <script src="{p}grow-teilen.js?v=1"></script>
-  <script src="{p}tagebuch.js?v=6"></script>
+  <script src="{p}tagebuch.js?v=7"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="{p}menue.js?v=12"></script>
+  <script src="{p}menue.js?v=13"></script>
 </body>
 </html>
 '''
