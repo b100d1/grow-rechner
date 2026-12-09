@@ -1,0 +1,290 @@
+<!doctype html>
+<!-- Werbe-Reel 2: komplett animiert (keine Screenshots). Render: node render-werbung2.js <frames-ordner> -->
+<meta charset="utf-8">
+<style>
+@font-face{font-family:F;src:url(../../fonts/fraunces-latin-wght-normal.woff2);font-weight:300 900}
+@font-face{font-family:S;src:url(../../fonts/source-sans-3-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:S;src:url(../../fonts/source-sans-3-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:S;src:url(../../fonts/source-sans-3-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box}body{margin:0;background:#000}
+#b{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:S}
+#cam{position:absolute;inset:0}
+.szene{position:absolute;inset:0;display:none;overflow:hidden}
+.gruen{background:#2f5e3b;color:#f4efe4}.creme{background:#f4efe4;color:#1e2620}.dunkel{background:#17281c;color:#f4efe4}.lila{background:#5a3a5e;color:#f8f3ea}
+.chip{position:absolute;top:200px;left:50%;white-space:nowrap;font-weight:700;font-size:34px;letter-spacing:.12em;text-transform:uppercase;padding:12px 28px;border-radius:12px}
+.creme .chip{color:#b4542d;background:rgba(180,84,45,.12)}.gruen .chip,.dunkel .chip{color:#f1c3a8;background:rgba(241,195,168,.14)}.lila .chip{color:#e4c9ea;background:rgba(228,201,234,.16)}
+.titel{position:absolute;top:290px;left:50px;right:50px;text-align:center;font-family:F;font-weight:700;font-size:112px;line-height:1.02;letter-spacing:-.015em}
+.titel em{font-style:normal;color:#e8c96a}.creme .titel em{color:#b4542d}
+.marke{position:absolute;top:84px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px;font-family:F;font-weight:700;font-size:42px;opacity:.9}
+.karte{position:absolute;background:#fffdf8;color:#1e2620;border-radius:40px;box-shadow:0 30px 70px rgba(0,0,0,.25)}
+.wort{position:absolute;left:0;right:0;text-align:center;font-family:F;font-weight:800;letter-spacing:-.02em;line-height:1}
+.pill{display:inline-block;background:#b4542d;color:#fff;border-radius:24px;padding:24px 48px}
+.zeile{display:flex;justify-content:space-between;align-items:center;font-size:52px;padding:26px 0;border-bottom:3px solid #eee3cf}
+.zeile b{font-family:F;font-size:70px;color:#2f5e3b}
+.kachel{position:absolute;width:210px;height:210px;border-radius:34px;background:#fffdf8;color:#1e2620;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:30px;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.kachel i{font-style:normal;font-size:78px;line-height:1}
+.blatt{position:absolute;font-size:70px;pointer-events:none}
+#wisch{position:absolute;top:-200px;bottom:-200px;width:1500px;left:-2400px;z-index:9;transform:skewX(-14deg);display:flex}
+#wisch div{flex:1}
+</style>
+<div id="b"><div id="cam">
+
+  <!-- 0: Hook -->
+  <div class="szene dunkel" id="s0">
+    <div class="wort" id="w1" style="top:420px;font-size:120px">Gelbe Blätter?</div>
+    <div class="wort" id="w2" style="top:640px;font-size:120px;color:#e8c96a">Wie viel Dünger?</div>
+    <div class="wort" id="w3" style="top:860px;font-size:120px">Zu feucht?</div>
+    <div class="wort" id="w4" style="top:1180px;font-size:150px"><span class="pill" style="padding:30px 56px">Schluss mit Raten.</span></div>
+  </div>
+
+  <!-- 1: Diagnose -->
+  <div class="szene creme" id="s1">
+    <div class="marke" style="color:#2f5e3b">LOGO Grow-Rechner</div>
+    <div class="chip">Mangel-Diagnose</div>
+    <div class="titel">Ursache in <em>Sekunden</em></div>
+    <svg id="blattsvg" viewBox="0 0 600 700" style="position:absolute;left:240px;top:560px;width:600px;height:700px">
+      <defs><clipPath id="bc"><path id="bform" d="M300 30 C 470 140 540 330 470 520 C 420 640 340 680 300 690 C 260 680 180 640 130 520 C 60 330 130 140 300 30 Z"/></clipPath></defs>
+      <path d="M300 30 C 470 140 540 330 470 520 C 420 640 340 680 300 690 C 260 680 180 640 130 520 C 60 330 130 140 300 30 Z" fill="#6aa86a"/>
+      <g clip-path="url(#bc)" id="flecken">
+        <ellipse cx="210" cy="300" rx="60" ry="38" fill="#e2cf5a" transform="rotate(-35 210 300)"/>
+        <ellipse cx="390" cy="300" rx="60" ry="38" fill="#e2cf5a" transform="rotate(35 390 300)"/>
+        <ellipse cx="200" cy="450" rx="64" ry="40" fill="#e2cf5a" transform="rotate(-30 200 450)"/>
+        <ellipse cx="400" cy="450" rx="64" ry="40" fill="#e2cf5a" transform="rotate(30 400 450)"/>
+        <ellipse cx="240" cy="570" rx="50" ry="30" fill="#e2cf5a" transform="rotate(-25 240 570)"/>
+        <ellipse cx="360" cy="570" rx="50" ry="30" fill="#e2cf5a" transform="rotate(25 360 570)"/>
+      </g>
+      <g stroke="#3d7a45" stroke-width="9" fill="none" stroke-linecap="round">
+        <path d="M300 60 L300 690"/><path d="M300 220 L170 150"/><path d="M300 220 L430 150"/><path d="M300 360 L140 290"/><path d="M300 360 L460 290"/><path d="M300 500 L160 450"/><path d="M300 500 L440 450"/><path d="M300 620 L210 600"/><path d="M300 620 L390 600"/>
+      </g>
+      <rect id="scan" x="0" y="0" width="600" height="14" fill="#b4542d" opacity=".85"/>
+      <rect id="scanglow" x="0" y="-120" width="600" height="120" fill="url(#g1)"/>
+      <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b4542d" stop-opacity="0"/><stop offset="1" stop-color="#b4542d" stop-opacity=".28"/></linearGradient></defs>
+    </svg>
+    <div class="karte" id="diagkarte" style="left:90px;right:90px;top:1280px;padding:44px 54px">
+      <div style="font-size:34px;font-weight:700;letter-spacing:.1em;color:#b4542d">WAHRSCHEINLICH</div>
+      <div style="font-family:F;font-weight:700;font-size:84px;margin:6px 0 18px">Magnesiummangel</div>
+      <div style="font-size:44px;line-height:1.5;color:#3a423a">✓ gelb zwischen grünen Adern<br>✓ erst pH prüfen, dann CalMag</div>
+    </div>
+  </div>
+
+  <!-- 2: Dünger -->
+  <div class="szene gruen" id="s2">
+    <div class="marke">LOGO Grow-Rechner</div>
+    <div class="chip">Dünger-Rechner</div>
+    <div class="titel">ml für <em>deine Kanne</em></div>
+    <svg viewBox="0 0 300 300" style="position:absolute;left:390px;top:560px;width:300px;height:300px">
+      <defs><clipPath id="kc"><path d="M70 90 H230 V260 Q230 280 210 280 H90 Q70 280 70 260 Z"/></clipPath></defs>
+      <path d="M70 90 H230 V260 Q230 280 210 280 H90 Q70 280 70 260 Z" fill="rgba(255,255,255,.12)" stroke="#f4efe4" stroke-width="10"/>
+      <g clip-path="url(#kc)"><path id="wasser" d="" fill="#7fb6e8"/></g>
+      <path d="M230 130 L290 60" stroke="#f4efe4" stroke-width="14" stroke-linecap="round"/>
+      <path d="M100 90 Q150 20 200 90" fill="none" stroke="#f4efe4" stroke-width="10"/>
+    </svg>
+    <div class="karte" style="left:90px;right:90px;top:920px;padding:20px 56px 30px">
+      <div style="font-size:34px;color:#5d6559;font-weight:700;padding-top:20px">Blüte Woche 3 · 10 Liter</div>
+      <div class="zeile"><span>Dünger A</span><b id="z1">0 ml</b></div>
+      <div class="zeile"><span>Dünger B</span><b id="z2">0 ml</b></div>
+      <div class="zeile"><span>Enzyme</span><b id="z3">0 ml</b></div>
+      <div class="zeile" style="border:0"><span>Ziel-pH</span><b id="z4">–</b></div>
+    </div>
+    <div style="position:absolute;bottom:150px;left:0;right:0;text-align:center;font-size:44px;font-weight:700;opacity:.85" id="s2fuss">24 Düngeschemata · alle großen Marken</div>
+  </div>
+
+  <!-- 3: VPD -->
+  <div class="szene creme" id="s3">
+    <div class="marke" style="color:#2f5e3b">LOGO Grow-Rechner</div>
+    <div class="chip">Klima</div>
+    <div class="titel">VPD auf <em>einen Blick</em></div>
+    <svg viewBox="0 0 800 460" style="position:absolute;left:140px;top:620px;width:800px;height:460px">
+      <g fill="none" stroke-width="70">
+        <path d="M80 400 A320 320 0 0 1 150 200" stroke="#9fc7e8"/>
+        <path d="M150 200 A320 320 0 0 1 400 80" stroke="#9fd0a6"/>
+        <path d="M400 80 A320 320 0 0 1 650 200" stroke="#5f9e6e"/>
+        <path d="M650 200 A320 320 0 0 1 720 400" stroke="#d9776a"/>
+      </g>
+      <g id="nadel" transform="rotate(-90 400 400)"><path d="M392 400 L400 110 L408 400 Z" fill="#1e2620"/><circle cx="400" cy="400" r="30" fill="#1e2620"/></g>
+    </svg>
+    <div class="wort" style="top:1110px;font-size:150px;color:#2f5e3b" id="vpdwert">0,0 kPa</div>
+    <div class="wort" style="top:1290px;font-size:56px;font-family:S;font-weight:700" id="vpdtxt">✓ perfekt für die Blüte</div>
+    <div style="position:absolute;top:1420px;left:0;right:0;display:flex;justify-content:center;gap:40px">
+      <div class="karte" style="position:relative;padding:28px 46px;font-size:46px;font-weight:700" id="vt">🌡 <span id="temp">0</span> °C</div>
+      <div class="karte" style="position:relative;padding:28px 46px;font-size:46px;font-weight:700" id="vf">💧 <span id="rf">0</span> %</div>
+    </div>
+  </div>
+
+  <!-- 4: Stammbaum -->
+  <div class="szene lila" id="s4">
+    <div class="marke">LOGO Grow-Rechner</div>
+    <div class="chip">Sorten-Lexikon</div>
+    <div class="titel">Stammbaum <em>jeder Sorte</em></div>
+    <svg viewBox="0 0 1080 1100" style="position:absolute;left:0;top:600px;width:1080px;height:1100px" id="baum">
+      <g stroke="#e4c9ea" stroke-width="8" fill="none" stroke-linecap="round">
+        <path class="kante" d="M300 210 C 300 300, 720 260, 720 400"/>
+        <path class="kante" d="M780 210 C 780 300, 720 300, 720 400"/>
+        <path class="kante" d="M330 540 C 330 660, 540 620, 540 760"/>
+        <path class="kante" d="M720 540 C 720 660, 540 620, 540 760"/>
+      </g>
+    </svg>
+    <div class="karte knoten" style="left:130px;top:740px;width:340px;padding:24px 30px;font-family:F;font-weight:700;font-size:46px;border-left:16px solid #9a7b45">OG Kush<div style="font-family:S;font-size:28px;color:#5d6559">Sorte</div></div>
+    <div class="karte knoten" style="left:610px;top:740px;width:340px;padding:24px 30px;font-family:F;font-weight:700;font-size:46px;border-left:16px solid #9a7b45">Durban Poison<div style="font-family:S;font-size:28px;color:#5d6559">Landrasse · Südafrika</div></div>
+    <div class="karte knoten" style="left:130px;top:1020px;width:400px;padding:24px 30px;font-family:F;font-weight:700;font-size:46px;border-left:16px solid #cf5f93">Sunset Sherbet<div style="font-family:S;font-size:28px;color:#5d6559">Mutter ♀</div></div>
+    <div class="karte knoten" style="left:560px;top:1020px;width:400px;padding:24px 30px;font-family:F;font-weight:700;font-size:46px;border-left:16px solid #3f7fc4">Thin Mint GSC<div style="font-family:S;font-size:28px;color:#5d6559">Vater ♂</div></div>
+    <div class="karte knoten" style="left:290px;top:1370px;width:500px;padding:30px;text-align:center;font-family:F;font-weight:800;font-size:76px;background:#2f5e3b;color:#fff">Gelato</div>
+    <div style="position:absolute;bottom:120px;left:0;right:0;text-align:center;font-size:44px;font-weight:700;opacity:.9" id="s4fuss">über 100 Sorten bis zu den Landrassen</div>
+  </div>
+
+  <!-- 5: Tagebuch -->
+  <div class="szene creme" id="s5">
+    <div class="marke" style="color:#2f5e3b">LOGO Grow-Rechner</div>
+    <div class="chip">Grow-Tagebuch</div>
+    <div class="titel">Dein Grow <em>im Verlauf</em></div>
+    <div class="karte" style="left:80px;right:80px;top:600px;height:860px;padding:40px">
+      <div style="font-size:36px;font-weight:700;color:#5d6559">Höhe in cm · Woche 1–8</div>
+      <svg viewBox="0 0 840 600" style="width:840px;height:600px;margin-top:20px">
+        <g stroke="#eee3cf" stroke-width="3"><path d="M40 100 H820"/><path d="M40 250 H820"/><path d="M40 400 H820"/><path d="M40 550 H820"/></g>
+        <path id="kurve" d="M60 540 C 150 530, 200 510, 260 470 S 380 380, 440 300 S 560 160, 640 130 S 760 110, 800 105" fill="none" stroke="#2f5e3b" stroke-width="12" stroke-linecap="round"/>
+        <circle id="punkt" r="18" fill="#b4542d"/>
+      </svg>
+      <div style="display:flex;gap:18px;justify-content:center;margin-top:10px" id="werte">
+        <span class="wchip" style="background:#e8f1e6;border-radius:30px;padding:14px 28px;font-size:38px;font-weight:700">pH 6,2</span>
+        <span class="wchip" style="background:#e8f1e6;border-radius:30px;padding:14px 28px;font-size:38px;font-weight:700">EC 1,4</span>
+        <span class="wchip" style="background:#e8f1e6;border-radius:30px;padding:14px 28px;font-size:38px;font-weight:700">24 °C</span>
+      </div>
+    </div>
+    <div class="wort" style="top:1530px;font-size:52px;font-family:S;font-weight:700;color:#2f5e3b" id="s5fuss">📸 Fotos · Notizen · als Bild teilen</div>
+  </div>
+
+  <!-- 6: Alles drin -->
+  <div class="szene gruen" id="s6">
+    <div class="chip" style="top:150px">Alles an einem Ort</div>
+    <div class="titel" style="top:240px">Über <em id="zahl15">0</em> Tools</div>
+    <div id="raster"></div>
+  </div>
+
+  <!-- 7: Outro -->
+  <div class="szene creme" id="s7">
+    <div class="wort" id="ologo" style="top:330px;color:#2f5e3b">LOGOGROSS</div>
+    <div class="wort" id="oa" style="top:760px;font-size:96px;white-space:nowrap"><span class="pill">grow-rechner.com</span></div>
+    <div class="wort" id="ob" style="top:1000px;font-size:60px;font-family:S;font-weight:700">Kostenlos · ohne Anmeldung</div>
+    <div class="wort" id="oc" style="top:1090px;font-size:50px;font-family:S;font-weight:600;color:#5d6559">Deine Daten bleiben auf deinem Handy</div>
+    <div class="wort" id="od" style="top:1400px;font-size:66px;font-family:S;font-weight:700;color:#2f5e3b">@dergrowrechner</div>
+    <div class="wort" id="oe" style="top:1500px;font-size:46px;font-family:S;font-weight:700;color:#b4542d">Link in der Bio ↑</div>
+  </div>
+
+  <div id="blaetter"></div>
+</div>
+<div id="wisch"><div style="background:#e8c96a"></div><div style="background:#b4542d"></div><div style="background:#2f5e3b"></div></div>
+</div>
+<script>
+const LOGO = s => `<svg viewBox="0 0 32 32" width="${s}" height="${s}" style="vertical-align:middle"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>`;
+document.querySelectorAll(".marke").forEach(m => m.innerHTML = m.innerHTML.replace("LOGO", LOGO(54)));
+ologo.innerHTML = LOGO(320);
+
+// Kacheln für Szene 6
+const TOOLS = [["🛒","Setup"],["🧪","Dünger"],["🍂","Diagnose"],["🌡️","VPD"],["💡","Licht"],["🚿","Gießen"],["⚗️","EC"],["🫧","DWC"],["🌀","Abluft"],["🔥","Klima"],["⚡","Strom"],["⚖️","Ertrag"],["✂️","Ernte"],["🌬️","Trocknen"],["☀️","Outdoor"],["📓","Tagebuch"]];
+raster.innerHTML = TOOLS.map(([i, n], k) => `<div class="kachel" style="left:${75 + (k % 4) * 240}px;top:${520 + Math.floor(k / 4) * 245}px"><i>${i}</i>${n}</div>`).join("");
+// Blätter-Partikel
+const BL = [];
+for (let i = 0; i < 14; i++) { const d = document.createElement("div"); d.className = "blatt"; d.textContent = "🌱"; blaetter.appendChild(d); BL.push({ d, x: (i * 137) % 1080, s: 0.6 + (i * 0.37) % 0.8, v: 60 + (i * 53) % 90, p: i * 0.7 }); }
+
+const BEAT = 0.625, BAR = 2.5, TOTAL = 20;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const easeBack = x => { x = clamp(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const easeIO = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const elastic = x => { x = clamp(x); return x === 0 || x === 1 ? x : Math.pow(2, -10 * x) * Math.sin((x * 10 - .75) * (2 * Math.PI / 3)) + 1; };
+const pop = (el, t, t0, von = 0.4, extra = "") => {
+  const k = (t - t0) / 0.3;
+  el.style.opacity = k <= 0 ? 0 : 1;
+  el.style.transform = `${extra} scale(${von + (1 - von) * easeBack(k)}) translateY(${(1 - easeOut(k)) * 50}px)`;
+};
+const puls = t => 1 + 0.04 * Math.exp(-((t % BEAT) / BEAT) * 6);
+const zahl = (x, d = 0) => x.toFixed(d).replace(".", ",");
+
+window.zeichne = function (t) {
+  const nr = Math.min(7, Math.floor(t / BAR)), lt = t - nr * BAR;
+  document.querySelectorAll(".szene").forEach((s, i) => s.style.display = i === nr ? "block" : "none");
+  // Kamera: kleiner Stoß auf jede Taktgrenze
+  const st = Math.exp(-lt * 9);
+  cam.style.transform = `scale(${1 + 0.03 * st}) rotate(${Math.sin(lt * 40) * st * 0.6}deg)`;
+  const s = document.getElementById("s" + nr);
+  const chip = s.querySelector(".chip"), titel = s.querySelector(".titel");
+  if (chip) pop(chip, lt, 0.05, .6, "translateX(-50%)");
+  if (titel) { pop(titel, lt, 0.12, .5); if (lt > 0.5) titel.style.transform = `scale(${puls(t)})`; }
+  const marke = s.querySelector(".marke"); if (marke) marke.style.opacity = clamp(lt / 0.3) * .9;
+
+  if (nr === 0) {
+    [w1, w2, w3].forEach((w, i) => {
+      const k = (t - i * BEAT * 0.9) / 0.22;
+      w.style.opacity = k <= 0 ? 0 : 1;
+      w.style.transform = `scale(${2.4 - 1.4 * easeOut(k)}) rotate(${(1 - easeOut(k)) * (i % 2 ? 6 : -6)}deg)`;
+      if (t > BEAT * 3) w.style.opacity = 1 - clamp((t - BEAT * 3) / 0.25) * 0.7;
+    });
+    const k = (t - BEAT * 2.9) / 0.35;
+    w4.style.opacity = k <= 0 ? 0 : 1;
+    w4.style.transform = `scale(${0.3 + 0.7 * elastic(k)}) rotate(${(1 - easeOut(k)) * -8}deg)`;
+  }
+  if (nr === 1) {
+    const svg = document.getElementById("blattsvg");
+    const kb = easeBack((lt - 0.15) / 0.4); svg.style.transform = `scale(${0.5 + 0.5 * kb}) rotate(${(1 - kb) * -12}deg)`; svg.style.opacity = lt > 0.15 ? 1 : 0;
+    const sy = -20 + 720 * easeIO((lt - 0.45) / 1.0);
+    scan.setAttribute("y", sy); scanglow.setAttribute("y", sy - 120);
+    const aktiv = lt > 0.45 && lt < 1.5; scan.style.opacity = aktiv ? .85 : 0; scanglow.style.opacity = aktiv ? 1 : 0;
+    document.getElementById("flecken").style.opacity = 0.35 + 0.65 * clamp((lt - 0.6) / 0.8);
+    const kk = (lt - 1.45) / 0.35; diagkarte.style.opacity = kk <= 0 ? 0 : 1;
+    diagkarte.style.transform = `translateY(${(1 - easeBack(kk)) * 500}px) rotate(${(1 - easeOut(kk)) * 4}deg)`;
+  }
+  if (nr === 2) {
+    const f = easeIO((lt - 0.3) / 1.6), h = 280 - f * 170, w = Math.sin(lt * 9) * 10;
+    wasser.setAttribute("d", `M60 ${h} Q110 ${h - w} 150 ${h} T240 ${h} V300 H60 Z`);
+    const ziel = [29, 29, 25];
+    [z1, z2, z3].forEach((z, i) => { const k = clamp((lt - 0.4 - i * BEAT * 0.6) / 0.7); z.textContent = Math.round(ziel[i] * easeOut(k)) + " ml"; z.style.transform = `scale(${k > 0 && k < 1 ? 1.08 : 1})`; });
+    const k4 = clamp((lt - 1.6) / 0.4); z4.textContent = k4 > 0 ? zahl(4 + 1.8 * easeOut(k4), 1) : "–";
+    s2fuss.style.opacity = clamp((lt - 1.7) / 0.3) * .85;
+  }
+  if (nr === 3) {
+    const k = clamp((lt - 0.35) / 1.2);
+    const wert = 1.3 * elastic(k);
+    nadel.setAttribute("transform", `rotate(${-90 + (wert / 2.0) * 180} 400 400)`);
+    vpdwert.textContent = zahl(Math.max(0, wert), 1) + " kPa";
+    temp.textContent = Math.round(26 * easeOut(clamp((lt - 0.3) / 0.8)));
+    rf.textContent = Math.round(50 * easeOut(clamp((lt - 0.4) / 0.8)));
+    pop(vt, lt, 0.25, .5); pop(vf, lt, 0.35, .5);
+    pop(vpdtxt, lt, 1.4, .6); pop(vpdwert, lt, 0.3, .7);
+  }
+  if (nr === 4) {
+    const kn = s.querySelectorAll(".knoten"), ka = s.querySelectorAll(".kante");
+    const zeiten = [0.25, 0.4, 0.75, 0.9, 1.45];
+    kn.forEach((k, i) => pop(k, lt, zeiten[i], .3));
+    ka.forEach((p, i) => { const L = p.getTotalLength(); p.style.strokeDasharray = L; const k = easeIO((lt - (i < 2 ? 0.55 : 1.05)) / 0.45); p.style.strokeDashoffset = L * (1 - k); });
+    s4fuss.style.opacity = clamp((lt - 1.7) / 0.3) * .9;
+  }
+  if (nr === 5) {
+    const L = kurve.getTotalLength(), k = easeIO((lt - 0.4) / 1.3);
+    kurve.style.strokeDasharray = L; kurve.style.strokeDashoffset = L * (1 - k);
+    const pt = kurve.getPointAtLength(L * k); punkt.setAttribute("cx", pt.x); punkt.setAttribute("cy", pt.y); punkt.style.opacity = k > 0 ? 1 : 0;
+    s.querySelectorAll(".wchip").forEach((c, i) => pop(c, lt, 1.2 + i * 0.15, .4));
+    pop(s5fuss, lt, 1.75, .7);
+  }
+  if (nr === 6) {
+    s.querySelectorAll(".kachel").forEach((c, i) => { const t0 = 0.3 + i * 0.07; const k = (lt - t0) / 0.3; c.style.opacity = k <= 0 ? 0 : 1; c.style.transform = `scale(${0.2 + 0.8 * easeBack(k)}) rotate(${(1 - easeOut(k)) * (i % 2 ? 25 : -25)}deg)`; if (lt > 1.6) c.style.transform = `scale(${puls(t + i * 0.02)})`; });
+    zahl15.textContent = Math.round(15 * easeOut(clamp((lt - 0.3) / 1.2)));
+  }
+  if (nr === 7) {
+    const k = (lt - 0.02) / 0.45; ologo.style.opacity = k <= 0 ? 0 : 1;
+    ologo.style.transform = `scale(${0.2 + 0.8 * elastic(k)}) rotate(${(1 - easeOut(k)) * 200 + Math.sin(lt * 3) * 3}deg)`;
+    pop(oa, lt, 0.2, .3); if (lt > 0.6) oa.style.transform = `scale(${puls(t)})`;
+    pop(ob, lt, 0.45, .8); pop(oc, lt, 0.6, .8); pop(od, lt, 0.85, .6); pop(oe, lt, 1.0, .6);
+  }
+  // Blätter schweben im Hook, in Szene 6 und im Outro
+  const zeige = nr === 0 || nr >= 6;
+  BL.forEach(b => {
+    const y = 2000 - ((t * b.v + b.p * 300) % 2300);
+    b.d.style.display = zeige ? "block" : "none";
+    b.d.style.transform = `translate(${b.x + Math.sin(t * 1.3 + b.p) * 40}px, ${y}px) rotate(${t * 40 + b.p * 50}deg) scale(${b.s})`;
+    b.d.style.opacity = nr === 7 ? 0.35 : 0.25;
+  });
+  // Wisch-Übergang an jeder Taktgrenze
+  const naechste = Math.round(t / BAR) * BAR, d = t - naechste;
+  wisch.style.left = (naechste > 0 && naechste < TOTAL - 0.1 && Math.abs(d) < 0.16) ? (-2300 + ((d + 0.16) / 0.32) * 4200) + "px" : "-2400px";
+};
+</script>
