@@ -32,6 +32,10 @@ duengeschema-hesi-coco.html
 en/feeding-chart-hesi-coco.html
 duengeschema-hesi-hydro.html
 en/feeding-chart-hesi-hydro.html
+duengeschema-mills-basis.html
+en/feeding-chart-mills-basis.html
+duengeschema-mills-organisch.html
+en/feeding-chart-mills-organisch.html
 duengeschema-advanced-ph-perfect.html
 en/feeding-chart-advanced-ph-perfect.html
 duengeschema-plagron-terra-lightmix.html

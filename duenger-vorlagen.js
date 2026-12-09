@@ -13,7 +13,8 @@
 // Quellen (offizielle Herstellertabellen, abgelesen von den Bildern):
 //   DutchPro Düngetabellen V6.1 ohne extra CO2 · BioBizz Düngerschema DE 2020 ·
 //   CANNA Terra / Coco / Hydro / Aqua / BIOCANNA (canna-de.com, Stand 12/2026) · Terra Aquatica TriPart · Athena Pro Program with Fade (metrisch) · Plagron Zuchtschema PL-23-083/04/DE ·
-//   Hesi Zuchtschema Erde/Coco/Hydro · Advanced Nutrients Top Shelf pH Perfect Recipe (Global)
+//   Hesi Zuchtschema Erde/Coco/Hydro · Advanced Nutrients Top Shelf pH Perfect Recipe (Global) ·
+//   Mills Mischanleitung Leitungswasser/Osmosewasser und Mills Organisch (mills-nutrients.com, 12/2026)
 // ============================================================
 
 const _ = null;
@@ -196,6 +197,24 @@ const PL_NATURAL_ZUSATZ = [PL.powerRoots, PL.pureZym, PL.greenSens, PL.sugarRoya
 
 
 // Hesi (Werte pro 10 l → pro Liter). Spalten: Steckling, Wachstum 1–2, Blüte 1–7, Woche 8 Spülen
+// Mills (offizielle Mischanleitung, Werte pro 1 Liter; Leitungswasser EC 0,7 = "hart", Osmosewasser EC 0,0 = "weich")
+const WOCHEN_MILLS = [
+  { ...T("Wachstum – Woche 1", "Veg – week 1"), typ: "veg" }, { ...T("Wachstum – Woche 2", "Veg – week 2"), typ: "veg" },
+  ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => ({ ...T(`Blüte – Woche ${n}`, `Flower – week ${n}`), typ: "bluete" }))
+];
+const mw = (hart, weich) => hart.map((h, i) => (h === _ && weich[i] === _ ? _ : { hart: h, weich: weich[i] }));
+const MILLS_EC = ["1,3 – 1,5", "1,7 – 1,9", "1,9 – 2,1", "2,1 – 2,3", "2,3 – 2,5", "2,5 – 2,7", "2,6 – 2,8", "2,6 – 2,8", "2,4 – 2,6", "2,4 – 2,6", "1,8 – 2,0"];
+const MILLS_BASIS = mw([1, 1, 2, 2.5, 3.5, 4, 3.5, 3.5, 3, 3, 2], [2.5, 2.5, 4, 4, 5, 5.5, 5, 5, 4.5, 4.5, 3.5]);
+const WOCHEN_MILLS_BIO = [
+  ...[1, 2, 3].map(n => ({ ...T(`Wachstum – Woche ${n}`, `Veg – week ${n}`), typ: "veg" })),
+  ...[1, 2, 3, 4, 5, 6, 7, 8].map(n => ({ ...T(`Blüte – Woche ${n}`, `Flower – week ${n}`), typ: "bluete" }))
+];
+const MILLS_HINWEISE = [
+  T("Reihenfolge: Wasser einfüllen, zuerst Vitalize, dann Basis A, dann Basis B (immer gleiche Menge A und B), dann Start-R, C4 oder Ultimate PK. Gründlich mischen.", "Order: fill the water, first Vitalize, then Basis A, then Basis B (always equal amounts of A and B), then Start-R, C4 or Ultimate PK. Mix thoroughly."),
+  T("pH der Nährlösung auf 5,5 – 6,5 einstellen. Nährstoffe nie vormischen, immer einzeln ins Wasser geben.", "Adjust the pH of the solution to 5.5 – 6.5. Never premix nutrients, always add them to the water one by one."),
+  T("„Hartes Wasser“ nutzt die Mills-Tabelle für Leitungswasser (EC 0,7), „weiches Wasser / Osmose“ die Tabelle für Osmosewasser (EC 0,0).", "\"Hard water\" uses the Mills chart for tap water (EC 0.7), \"soft water / RO\" the chart for RO water (EC 0.0).")
+];
+
 const WOCHEN_HESI = [
   { ...T("Steckling / Keimling (18 h Licht)", "Clone / seedling (18 h light)"), typ: "veg" },
   { ...T("Wachstum – Woche 1", "Veg – week 1"), typ: "veg" }, { ...T("Wachstum – Woche 2", "Veg – week 2"), typ: "veg" },
@@ -441,6 +460,32 @@ const VORLAGEN = {
       HESI_PK, ...HESI_BOOSTER
     ],
     hinweise: HESI_HINWEISE, quelle: T("offizielles Hesi-Zuchtschema Hydro", "official Hesi hydro grow schedule")
+  },
+
+  // ---------- Mills ----------
+  "mills-basis": {
+    marke: "Mills", titel: T("Mills Basis A+B – Erde, Coco, Hydro", "Mills Basis A+B – soil, coco, hydro"), medium: T("Erde, Coco, Hydro", "soil, coco, hydro"),
+    wochen: WOCHEN_MILLS, start: 2, wasser: true, ph: "5,5 – 6,5", ec: MILLS_EC,
+    produkte: [
+      { name: "Vitalize",    ml: [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.1, 0.1, _, _, _], notiz: T("1× pro Woche über das Gießwasser", "once a week via the water") },
+      { name: "Basis A",     ml: MILLS_BASIS, notiz: T("immer gleiche Menge wie Basis B", "always the same amount as Basis B") },
+      { name: "Basis B",     ml: MILLS_BASIS },
+      { name: "Start-R",     ml: mw([1, 2, 1, 1, _, _, _, _, _, _, _], [1, 2, 1.5, 1.5, _, _, _, _, _, _, _]) },
+      { name: "C4",          ml: mw([_, _, _, 0.5, 1, 1.5, 1.5, 1.5, _, _, _], [_, _, _, 1, 2, 2, 2, 2, _, _, _]) },
+      { name: "Ultimate PK", ml: mw([_, _, _, _, _, _, 2, 2, 2.5, 2.5, 2], [_, _, _, _, _, _, 2, 2, 3.5, 3.5, 2]) }
+    ],
+    hinweise: MILLS_HINWEISE, quelle: T("offizielle Mills-Mischanleitung (mills-nutrients.com, Leitungswasser EC 0,7 und Osmosewasser EC 0,0, Werte pro 1 Liter)", "official Mills mixing chart (mills-nutrients.com, tap water EC 0.7 and RO water EC 0.0, values per 1 liter)")
+  },
+  "mills-organisch": {
+    marke: "Mills", titel: T("Mills Organisch", "Mills Organic"), medium: T("organisch", "organic"),
+    wochen: WOCHEN_MILLS_BIO, start: 3,
+    produkte: [
+      { name: "Wachstum", ml: [2, 2, _, _, _, _, _, _, _, _, _] },
+      { name: "Basis",    ml: [0.5, 1, 3.5, 3.5, 4, 4, 6, 8, 8, 5, 5] },
+      { name: "Cal",      ml: [0.5, 0.5, 1.3, 1.3, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5] },
+      { name: "Blüte",    ml: [_, _, 2, 2, 2, 2, 2, 2, 2, 2, 2] }
+    ],
+    quelle: T("offizielles Mills-Organisch-Schema (mills-nutrients.com, Werte pro 1 Liter)", "official Mills Organic chart (mills-nutrients.com, values per 1 liter)")
   },
 
   // ---------- Advanced Nutrients ----------
