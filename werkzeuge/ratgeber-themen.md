@@ -5,6 +5,7 @@ Reihenfolge darf angepasst werden (Saison, Zahlen aus Cloudflare/Instagram, Wün
 
 - [x] Growzelt im Keller: Temperatur im Winter richtig halten → klima-rechner, vpd-rechner (ratgeber-growzelt-keller-winter.html, 05.12.)
 - [x] Wie lange dauert die Blüte? Wochen für Autoflower und photoperiodische Sorten → erntezeit-rechner (ratgeber-bluetezeit.html + en/guide-flowering-time.html, 08.12.)
+- [ ] Growzelt Komplettset: Was muss drin sein und worauf achten? (Bing: "growzelt komplettset" stabil gesucht, kaufnah) → setup-planer, zelt-rechner, Partnerlinks DE
 - [ ] Autoflower oder photoperiodisch: Was passt zu dir? → erntezeit-rechner, ertrags-rechner
 - [x] Wann ernten? Trichome richtig erkennen → erntezeit-rechner, trocknungs-rechner (ratgeber-wann-ernten.html + en/guide-when-to-harvest.html, 08.12., auf Wunsch von Daniel)
 - [ ] Wie oft gießen in Coco? → giess-rechner, duenger-rechner
