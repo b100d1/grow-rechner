@@ -857,3 +857,12 @@ Unsicher? Mangel-Diagnose mit Foto, kostenlos auf grow-rechner.com. Link in der 
 
 #growtips #homegrow #growbox #pflanzenpflege #indoorgarden #growrechner
 ```
+
+### Reel · 3 PPFD-Stufen (`druck/reel-kurz-licht.mp4`, Mi 16.12.)
+```
+Zu viel oder zu wenig Licht? Merk dir die 3 PPFD-Stufen 💡 Speichern 📌
+
+Was schafft deine Lampe? Licht-Rechner auf grow-rechner.com, Link in der Bio 👆
+
+#growlicht #ledgrow #growtips #homegrow #growzelt #indoorgarden #growrechner
+```

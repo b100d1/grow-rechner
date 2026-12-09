@@ -1,0 +1,14 @@
+{
+  "hook": "Zu viel oder zu wenig Licht?",
+  "vor": "Merk dir die",
+  "zahl": "3",
+  "nach": "PPFD-Stufen",
+  "hinweis": "Speichern 📌",
+  "hookFarbe": "dunkel",
+  "punkte": [
+    ["Steckling & Sämling", "<b>100–300</b> µmol/m²/s. Sanft anfangen.", "Mit dem Dimmer langsam steigern."],
+    ["Wachstum", "<b>300–600</b> µmol/m²/s bei 18 Std. Licht.", "Am Rand kommt oft nur die Hälfte an."],
+    ["Blüte", "<b>600–900</b> µmol/m²/s bei 12 Std., ohne CO₂.", "Helle, gelbe Spitzen oben = zu nah."]
+  ],
+  "cta": {"titel": "Wie viel schafft deine Lampe?", "text": "Der Licht-Rechner zeigt PPFD und DLI für deine Lampe und dein Zelt", "icon": "💡", "zeile": "kostenlos · ohne Anmeldung"}
+}
