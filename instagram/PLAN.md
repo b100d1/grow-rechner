@@ -29,6 +29,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-09 | Reel | Werbe-Reel 2: komplett animiert (Hook, Diagnose, Dünger, VPD, Stammbaum, Tagebuch, 15 Tools) | druck/reel-werbung-2.mp4 | gepostet |
 | 2026-12-09 | Beitrag | Schimmel in der Blüte vermeiden (Luftfeuchte) | instagram/17-luftfeuchte-bluete | erinnert |
 | 2026-12-09 | Reel | Kurz-Reel: VPD-Tabelle (passt zum Luftfeuchte-Post) | druck/reel-kurz-vpd.mp4 | erinnert |
+| 2026-12-10 | Story | 15 Uhr: Teaser „Was kostet dein Zelt im Monat an Strom?“ + Umfrage „Unter 30 € / Über 30 € / Keine Ahnung“ (freie Fläche Mitte unten) | instagram/story-strom.jpg | erinnert |
 | 2026-12-10 | Beitrag | So viel Strom frisst ein Zelt (→ Stromkosten-Rechner) (getauscht mit 15.12., passt besser zur Zielgruppe) | instagram/19-strom | erinnert |
 | 2026-12-11 | Beitrag | Die Wiege-Methode beim Gießen | instagram/08-giessen | geplant |
 | 2026-12-12 | Beitrag | ANZEIGE: Trocknen – Netz oder Beutel? (DryFerm, Code GROWRECHNER) | instagram/11-trocknen-netz-oder-beutel | geplant |
