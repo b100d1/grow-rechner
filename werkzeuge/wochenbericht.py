@@ -14,13 +14,17 @@ def holen(url, daten=None):
 
 
 def abfrage(konto, von, bis):
-    q = """query($a:String!,$von:Date!,$bis:Date!){viewer{accounts(filter:{accountTag:$a}){
-      gesamt: rumPageloadEventsAdaptiveGroups(limit:1, filter:{date_geq:$von, date_leq:$bis}){count sum{visits}}
-      pfade: rumPageloadEventsAdaptiveGroups(limit:15, filter:{date_geq:$von, date_leq:$bis}, orderBy:[count_DESC]){count dimensions{requestPath}}
-      herkunft: rumPageloadEventsAdaptiveGroups(limit:12, filter:{date_geq:$von, date_leq:$bis}, orderBy:[sum_visits_DESC]){count sum{visits} dimensions{refererHost}}
-      laender: rumPageloadEventsAdaptiveGroups(limit:6, filter:{date_geq:$von, date_leq:$bis}, orderBy:[sum_visits_DESC]){sum{visits} dimensions{countryName}}
-      geraete: rumPageloadEventsAdaptiveGroups(limit:4, filter:{date_geq:$von, date_leq:$bis}, orderBy:[sum_visits_DESC]){sum{visits} dimensions{deviceType}}
-    }}}"""
+    # Bots (z. B. Crawler aus China am 10.12.2026) melden Browser "Unknown" und werden herausgerechnet
+    f = '{date_geq:$von, date_leq:$bis, userAgentBrowser_neq:"Unknown"}'
+    fbot = '{date_geq:$von, date_leq:$bis, userAgentBrowser:"Unknown"}'
+    q = f"""query($a:String!,$von:Date!,$bis:Date!){{viewer{{accounts(filter:{{accountTag:$a}}){{
+      gesamt: rumPageloadEventsAdaptiveGroups(limit:1, filter:{f}){{count sum{{visits}}}}
+      bots: rumPageloadEventsAdaptiveGroups(limit:1, filter:{fbot}){{count sum{{visits}}}}
+      pfade: rumPageloadEventsAdaptiveGroups(limit:15, filter:{f}, orderBy:[count_DESC]){{count dimensions{{requestPath}}}}
+      herkunft: rumPageloadEventsAdaptiveGroups(limit:12, filter:{f}, orderBy:[sum_visits_DESC]){{count sum{{visits}} dimensions{{refererHost}}}}
+      laender: rumPageloadEventsAdaptiveGroups(limit:6, filter:{f}, orderBy:[sum_visits_DESC]){{sum{{visits}} dimensions{{countryName}}}}
+      geraete: rumPageloadEventsAdaptiveGroups(limit:4, filter:{f}, orderBy:[sum_visits_DESC]){{sum{{visits}} dimensions{{deviceType}}}}
+    }}}}}}"""
     d = holen(API + "/graphql", {"query": q, "variables": {"a": konto, "von": von, "bis": bis}})
     if d.get("errors"):
         raise SystemExit("Cloudflare-Fehler: " + json.dumps(d["errors"])[:500])
@@ -43,6 +47,9 @@ def main():
     print(f"Zeitraum {von.strftime('%d.%m.')}–{bis.strftime('%d.%m.%Y')} (Vorwoche {vvon.strftime('%d.%m.')}–{vbis.strftime('%d.%m.')})")
     print(f"Besuche: {b} ({pct(b, vb)}, Vorwoche {vb})")
     print(f"Seitenaufrufe: {a} ({pct(a, va)}, Vorwoche {va})")
+    bot = jetzt["bots"][0]["sum"]["visits"] if jetzt["bots"] else 0
+    if bot:
+        print(f"(ohne {bot} Bot-Besuche, Browser „Unknown“, schon herausgerechnet)")
     print("\nTop-Seiten (Aufrufe):")
     for x in jetzt["pfade"]:
         print(f"  {x['count']:>5}  {x['dimensions']['requestPath']}")
