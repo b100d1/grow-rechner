@@ -24,7 +24,9 @@
     fertig: n => `✅ Calendar file with ${n} feeding days created. Open it and choose “Add” or “Import”.`,
     terminDuengen: "Feeding", terminSpuelen: "Flush with plain water", wasserNur: "Plain water only.", fuer: (l, u) => `For ${l} ${u} of water`,
     hinweisStaerke: p => p === 100 ? "" : ` (${p} % of the chart)`, quelle: "Source", ohneGewaehr: "Guide values from the manufacturer, no guarantee.",
-    datei: "feeding-calendar"
+    datei: "feeding-calendar",
+    link: "Change strength or see current amounts:",
+    aendern: "💡 Strength is set above in the calculator. Want it stronger later, e.g. from flower week 3? Change the % above: the link in each calendar entry opens the calculator with your current strength. Or add the calendar again: Apple Calendar and Outlook replace the old entries."
   } : {
     titel: "📅 Dünge-Kalender fürs Handy",
     text: "Lass dich an jedem Düngetag erinnern, mit den genauen Mengen für deine Kanne, von der gewählten Woche bis zum Ende des Schemas. Klappt mit Google Kalender, Apple Kalender und Outlook.",
@@ -34,7 +36,9 @@
     fertig: n => `✅ Kalenderdatei mit ${n} Düngetagen erstellt. Öffnen und „Hinzufügen“ oder „Importieren“ wählen.`,
     terminDuengen: "Düngen", terminSpuelen: "Spülen mit klarem Wasser", wasserNur: "Nur klares Wasser.", fuer: (l, u) => `Für ${l} ${u} Wasser`,
     hinweisStaerke: p => p === 100 ? "" : ` (${p} % vom Schema)`, quelle: "Quelle", ohneGewaehr: "Richtwerte des Herstellers, ohne Gewähr.",
-    datei: "duenge-kalender"
+    datei: "duenge-kalender",
+    link: "Stärke ändern oder aktuelle Mengen ansehen:",
+    aendern: "💡 Die Stärke stellst du oben im Rechner ein. Später schärfer düngen, zum Beispiel ab Blüte Woche 3? Einfach oben die % ändern: Der Link in jedem Kalendertermin öffnet den Rechner mit deiner aktuellen Stärke. Oder den Kalender neu eintragen: Apple Kalender und Outlook ersetzen dann die alten Termine."
   };
 
   const heute = new Date(), iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -45,16 +49,22 @@
   box.innerHTML = `<h2>${T.titel}</h2><p class="ideal" style="margin-top:0">${T.text}</p>
     <div class="eingaben">
       <div><label for="dkStart">${T.start}</label><input id="dkStart" type="date" value="${iso(heute)}"></div>
-      <div><label for="dkStaerke">${T.staerke}</label><input id="dkStaerke" type="number" value="100" min="25" max="150" step="5"></div>
       <div><label for="dkRhythmus">${T.rhythmus}</label><select id="dkRhythmus">${[1, 2, 3, 4, 5, 7].map(n => `<option value="${n}"${n === 3 ? " selected" : ""}>${T.tage(n)}</option>`).join("")}</select></div>
       <div><label for="dkUhr">${T.uhrzeit}</label><input id="dkUhr" type="time" value="18:00"></div>
     </div>
+    <p class="ideal" style="margin:.8rem 0 0;font-size:.88rem">${T.aendern}</p>
     <p id="dkInfo" class="ideal" style="margin:.8rem 0 0"></p>
     <p style="margin-bottom:0"><button type="button" id="dkKnopf">${T.knopf}</button></p>`;
   karte.after(box);
 
   const zahl = (n, s = 1) => EN ? n.toFixed(s) : n.toLocaleString("de-DE", { minimumFractionDigits: s, maximumFractionDigits: s });
   const ics = t => String(t).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+  const linkFuer = (key, w) => {
+    const q = new URLSearchParams({ vorlage: key, woche: String(w), liter: $("liter").value });
+    if ($("wasser") && VORLAGEN[key].wasser) q.set("wasser", $("wasser").value);
+    if ($("units")) q.set("units", $("units").value);
+    return "https://grow-rechner.com/" + (EN ? "en/nutrient-calculator.html" : "duenger-rechner.html") + "?" + q.toString();
+  };
   const imperial = () => $("units") && $("units").value === "imperial";
   const literEcht = () => (parseFloat($("liter").value) || 0) * (imperial() ? 3.785 : 1);
 
@@ -96,7 +106,7 @@
     const { key, v } = z;
     const w0 = parseInt($("woche").value) || 0;
     const liter = literEcht();
-    const prozent = Math.min(150, Math.max(25, parseInt($("dkStaerke").value) || 100));
+    const prozent = $("vstaerke") ? Math.min(150, Math.max(25, parseInt($("vstaerke").value) || 100)) : 100;
     const faktor = prozent / 100;
     const rhythmus = parseInt($("dkRhythmus").value) || 3;
     const [hh, mm] = ($("dkUhr").value || "18:00").split(":").map(Number);
@@ -122,11 +132,13 @@
       const titel = `${spuelen ? T.terminSpuelen : T.terminDuengen}: ${name}`;
       const beschreibung = [
         `${titelSchema} · ${T.fuer(literText, einheitText)}${spuelen ? "" : T.hinweisStaerke(prozent)}`,
-        "", ...(liste.length ? liste : [T.wasserNur]), "", T.ohneGewaehr, "grow-rechner.com"
+        "", ...(liste.length ? liste : [T.wasserNur]), "", T.link, linkFuer(key, w), "", T.ohneGewaehr
       ].join("\n");
       const d = new Date(start); d.setDate(d.getDate() + tag); d.setHours(hh, mm, 0, 0);
       const ende = new Date(d.getTime() + 15 * 60000);
-      zeilen.push("BEGIN:VEVENT", `UID:${key}-${w}-${tag}-${stempel}@grow-rechner.com`, "DTSTAMP:" + stempel,
+      // feste UID pro Schema und Tag + steigende SEQUENCE: beim erneuten Eintragen ersetzen Apple Kalender und Outlook die alten Termine
+      zeilen.push("BEGIN:VEVENT", `UID:${key}-${iso(d)}@grow-rechner.com`, "SEQUENCE:" + Math.floor(Date.now() / 60000) % 2000000000, "DTSTAMP:" + stempel,
+        "URL:" + linkFuer(key, w),
         "DTSTART:" + lokal(d), "DTEND:" + lokal(ende), "SUMMARY:" + ics("🌱 " + titel), "DESCRIPTION:" + ics(beschreibung),
         "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + ics(titel), "TRIGGER:PT0M", "END:VALARM", "END:VEVENT");
       anzahl++;

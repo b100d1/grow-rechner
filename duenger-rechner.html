@@ -93,6 +93,10 @@
           <label for="woche" id="wocheLabel">Woche</label>
           <select id="woche"></select>
         </div>
+        <div class="nur-vorlage" hidden>
+          <label for="vstaerke">Stärke <small>(% vom Schema)</small></label>
+          <input id="vstaerke" type="number" value="100" min="25" max="150" step="5">
+        </div>
         <div class="nur-vorlage" id="wasserFeld" hidden>
           <label for="wasser">Dein Wasser</label>
           <select id="wasser">
@@ -370,12 +374,12 @@
       document.getElementById("wasserFeld").hidden = !VORLAGEN[key].wasser;
       const liter = lies("liter");
       const r = vorlageBerechnen(key, {
-        liter, lang: "de",
+        liter: VORLAGEN[key].ohneDuenger ? liter : liter * staerkeFaktor(), lang: "de",
         woche: parseInt(document.getElementById("woche").value),
         wasser: document.getElementById("wasser").value,
         optional: document.getElementById("optional").checked
       });
-      document.getElementById("ergebnisTitel").textContent = `${VORLAGEN[key].titel.de}: ${r.titelWoche} · ${literText(liter)} Liter`;
+      document.getElementById("ergebnisTitel").textContent = `${VORLAGEN[key].titel.de}: ${r.titelWoche} · ${literText(liter)} Liter${staerkeText()}`;
       document.getElementById("ergebnis").innerHTML = r.html;
       document.getElementById("hinweis").innerHTML = r.hinweis;
       planAnzeigen(key);
@@ -415,6 +419,18 @@
       else berechneVorlage(vorlage);
     }
 
+    // Eigene Stärke für Hersteller-Schemata (z. B. 80 % oder 110 %), wird auf dem Gerät gemerkt
+    const STAERKE_KEY = "grow-rechner:duenger-staerke";
+    function staerkeProzent() { return Math.min(150, Math.max(25, parseFloat(document.getElementById("vstaerke").value) || 100)); }
+    function staerkeFaktor() { return staerkeProzent() / 100; }
+    function staerkeText() { const p = staerkeProzent(); return p === 100 ? "" : ` · ${p} %`; }
+    if (!new URLSearchParams(location.search).has("vstaerke")) {
+      try { const g = localStorage.getItem(STAERKE_KEY); if (g) document.getElementById("vstaerke").value = g; } catch (e) {}
+    }
+    document.getElementById("vstaerke").addEventListener("change", () => {
+      try { localStorage.setItem(STAERKE_KEY, String(staerkeProzent())); } catch (e) {}
+    });
+
     // Hersteller-Vorlagen in die Auswahl einfügen
     document.getElementById("vorlage").insertAdjacentHTML("beforeend", vorlageOptionen("de"));
 
@@ -453,7 +469,7 @@
       berechne();
     });
 
-    for (const id of ["vorlage", "liter", "staerke", "medium", "woche", "wasser", "optional"]) {
+    for (const id of ["vorlage", "liter", "staerke", "vstaerke", "medium", "woche", "wasser", "optional"]) {
       document.getElementById(id).addEventListener("input", berechne);
     }
 
@@ -461,7 +477,7 @@
     berechne();
   </script>
   <script src="duenger-auswahl.js?v=1"></script>
-  <script src="duenger-kalender.js?v=1"></script>
+  <script src="duenger-kalender.js?v=2"></script>
   <script src="teilen.js"></script>
   <script src="teilen-bild.js?v=1"></script>
   <script src="empfehlungen.js?v=11"></script>

@@ -74,6 +74,10 @@
           <label for="woche" id="wocheLabel">Week</label>
           <select id="woche"></select>
         </div>
+        <div class="nur-vorlage" hidden>
+          <label for="vstaerke">Strength <small>(% of chart)</small></label>
+          <input id="vstaerke" type="number" value="100" min="25" max="150" step="5">
+        </div>
         <div class="nur-vorlage" id="wasserFeld" hidden>
           <label for="wasser">Your water</label>
           <select id="wasser"><option value="hart">Hard water (tap)</option><option value="weich">Soft water / RO</option></select>
@@ -256,12 +260,12 @@
       document.getElementById("wasserFeld").hidden = !VORLAGEN[key].wasser;
       const menge = read("liter"), liter = imperial() ? menge * GAL : menge;
       const r = vorlageBerechnen(key, {
-        liter, lang: "en",
+        liter: VORLAGEN[key].ohneDuenger ? liter : liter * staerkeFaktor(), lang: "en",
         woche: parseInt(document.getElementById("woche").value),
         wasser: document.getElementById("wasser").value,
         optional: document.getElementById("optional").checked
       });
-      document.getElementById("ergebnisTitel").textContent = `${VORLAGEN[key].titel.en}: ${r.titelWoche} · ${menge} ${volName()}`;
+      document.getElementById("ergebnisTitel").textContent = `${VORLAGEN[key].titel.en}: ${r.titelWoche} · ${menge} ${volName()}${staerkeText()}`;
       document.getElementById("ergebnis").innerHTML = r.html;
       document.getElementById("hinweis").innerHTML = r.hinweis;
       planAnzeigen(key);
@@ -298,6 +302,17 @@
       v === "eigene" ? berechneEigene() : berechneVorlage(v);
     }
 
+    // Own strength for manufacturer charts (e.g. 80 % or 110 %), remembered on this device
+    const STAERKE_KEY = "grow-rechner:duenger-staerke";
+    function staerkeProzent() { return Math.min(150, Math.max(25, parseFloat(document.getElementById("vstaerke").value) || 100)); }
+    function staerkeFaktor() { return staerkeProzent() / 100; }
+    function staerkeText() { const p = staerkeProzent(); return p === 100 ? "" : ` · ${p} %`; }
+    if (!new URLSearchParams(location.search).has("vstaerke")) {
+      try { const g = localStorage.getItem(STAERKE_KEY); if (g) document.getElementById("vstaerke").value = g; } catch (e) {}
+    }
+    document.getElementById("vstaerke").addEventListener("change", () => {
+      try { localStorage.setItem(STAERKE_KEY, String(staerkeProzent())); } catch (e) {}
+    });
     document.getElementById("vorlage").insertAdjacentHTML("beforeend", vorlageOptionen("en"));
     const fromLink = new URLSearchParams(location.search).get("vorlage");
     if (fromLink && VORLAGEN[fromLink]) vorlageVorbereiten(fromLink);
@@ -325,12 +340,12 @@
       duenger.forEach(d => d.mlProLiter = +(d.mlProLiter / f).toFixed(1));
       zeichneDuenger(); berechne();
     });
-    for (const id of ["vorlage", "liter", "staerke", "medium", "woche", "wasser", "optional"])
+    for (const id of ["vorlage", "liter", "staerke", "vstaerke", "medium", "woche", "wasser", "optional"])
       document.getElementById(id).addEventListener("input", berechne);
     zeichneDuenger(); berechne();
   </script>
   <script src="../duenger-auswahl.js?v=1"></script>
-  <script src="../duenger-kalender.js?v=1"></script>
+  <script src="../duenger-kalender.js?v=2"></script>
   <script src="../teilen.js"></script>
   <script src="../teilen-bild.js?v=1"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
