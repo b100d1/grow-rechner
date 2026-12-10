@@ -20,6 +20,7 @@ const CSS = (t) => `
 @font-face{font-family:S;src:url(file://${ROOT}/fonts/source-sans-3-latin-700-normal.woff2);font-weight:700}
 *{box-sizing:border-box}body{margin:0}
 .s{width:1080px;height:1350px;padding:90px 88px 80px;display:flex;flex-direction:column;font-family:S;background:#f4efe4;color:#1e2620;position:relative;overflow:hidden}
+.s.t{padding-left:180px;padding-right:180px}/* Titelbild: Instagram schneidet im Profilraster links und rechts ab, Text bleibt in der Mitte */
 .s.t{background:${THEMA[t][0]};color:${t === "licht" ? "#1e2620" : "#f8f3ea"}}
 .s.g{background:#2f5e3b;color:#f4efe4}
 .kopf{display:flex;justify-content:space-between;align-items:center;font-family:F;font-weight:700;font-size:34px;color:#2f5e3b}
@@ -29,7 +30,7 @@ const CSS = (t) => `
 .inhalt{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
 .dach{font-weight:700;font-size:30px;letter-spacing:.08em;text-transform:uppercase;color:${THEMA[t][2]};margin-bottom:22px}
 .t .dach{color:${THEMA[t][1]}}.g .dach{color:#cde3c9}
-.big{font-family:F;font-weight:800;font-size:230px;line-height:.92;letter-spacing:-.03em;margin-bottom:10px;color:${THEMA[t][1]}}
+.big{font-family:F;font-weight:800;font-size:230px;line-height:.92;letter-spacing:-.03em;margin-bottom:24px;color:${THEMA[t][1]}}
 h1{font-family:F;font-weight:660;font-size:104px;line-height:1.02;margin:0 0 30px;letter-spacing:-.015em}
 h2{font-family:F;font-weight:640;font-size:68px;line-height:1.08;margin:0 0 28px;letter-spacing:-.01em}
 p{font-size:42px;line-height:1.42;margin:0 0 22px;color:#3a423a}.t p,.g p{color:inherit;opacity:.9}
@@ -158,6 +159,14 @@ Object.assign(BEITRAEGE, require("./insta-wissen-2.js")({ punkt, schluss }));
       fs.writeFileSync(TMP + "/f.html", folie(t, folien[i][1], { ...folien[i][0], nr: i + 1, gesamt: folien.length }));
       await p.goto("file://" + TMP + "/f.html", { waitUntil: "load" });
       await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(150);
+      // Titelbild: zu breite Wörter (Profilraster schneidet ab) durch kleinere Schrift einpassen
+      await p.evaluate(() => {
+        for (const el of document.querySelectorAll(".s.t h1, .s.t .big")) {
+          el.style.overflowWrap = "normal"; el.style.wordBreak = "keep-all"; el.style.hyphens = "manual";
+          let fs = parseFloat(getComputedStyle(el).fontSize), n = 0;
+          while (el.scrollWidth > el.clientWidth + 1 && n++ < 40) { fs *= 0.95; el.style.fontSize = fs + "px"; }
+        }
+      });
       const ueber = await p.evaluate(() => { const i = document.querySelector(".inhalt"); return i.scrollHeight > i.clientHeight + 2; });
       if (ueber) console.log("  ⚠ zu viel Inhalt:", ordner, i + 1);
       await p.screenshot({ path: `${dir}/${String(i + 1).padStart(2, "0")}.jpg`, type: "jpeg", quality: 90 });

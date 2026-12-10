@@ -31,7 +31,7 @@ const CSS = `
 :root{--card:#fffdf8;--text:${TEXT};--muted:#5d6559;--border:#e0d6c2;--accent:${GRUEN};--bg:${CREME}}
 *{box-sizing:border-box}body{margin:0}
 .s{width:1080px;height:1350px;padding:90px 88px 80px;display:flex;flex-direction:column;font-family:S;background:${CREME};color:${TEXT};position:relative;overflow:hidden}
-.s.lila{background:${LILA};color:${CREME}}
+.s.lila{background:${LILA};color:${CREME};padding-left:180px;padding-right:180px}/* Titelbild: sicherer Rand fürs Profilraster */
 .kopf{display:flex;justify-content:space-between;align-items:center;font-family:F;font-weight:700;font-size:34px;color:${GRUEN}}
 .lila .kopf{color:${CREME}}
 .kopf .n{font-family:S;font-weight:600;font-size:26px;color:#8a8f80}.lila .kopf .n{color:rgba(244,239,228,.7)}
@@ -173,6 +173,7 @@ const DE = {};
       await p.goto("file://" + TMP + "/folie.html", { waitUntil: "load" });
       await p.evaluate(() => document.fonts.ready);
       await p.waitForTimeout(200);
+      await p.evaluate(() => { for (const el of document.querySelectorAll(".s.lila h1")) { el.style.overflowWrap = "normal"; el.style.wordBreak = "keep-all"; let fs = parseFloat(getComputedStyle(el).fontSize), n = 0; while (el.scrollWidth > el.clientWidth + 1 && n++ < 40) { fs *= 0.95; el.style.fontSize = fs + "px"; } } });
       await p.screenshot({ path: `${dir}/${String(i + 1).padStart(2, "0")}.jpg`, type: "jpeg", quality: 90 });
     }
     // alte, überzählige Folien entfernen

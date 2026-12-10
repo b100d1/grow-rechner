@@ -51,7 +51,7 @@ function folie(html, { gruen = false, nr, gesamt, foto } = {}) {
   const kopf = `<div class="kopf"><div class="marke">${logo(46)}Grow-Rechner</div>${gesamt ? `<span class="n">${nr}/${gesamt}</span>` : ""}</div>`;
   const fuss = `<div class="fuss"><span>grow-rechner.com</span>${gesamt && nr < gesamt ? '<span class="wisch">Wischen →</span>' : ""}</div>`;
   if (foto) return `<div class="s"><div class="foto" style="background-image:url(file://${foto})"></div><div class="dunkel"></div><div class="ueberfoto">${kopf}<div class="inhalt" style="justify-content:flex-end">${html}</div>${fuss.replace('class="fuss"', 'class="fuss" style="color:rgba(244,239,228,.85);border-color:rgba(244,239,228,.3)"')}</div></div>`;
-  return `<div class="s${gruen ? " gruen" : ""}">${kopf}<div class="inhalt">${html}</div>${fuss}</div>`;
+  return `<div class="s${gruen ? " gruen" : ""}"${nr === 1 ? ' style="padding-left:180px;padding-right:180px"' : ""}>${kopf}<div class="inhalt">${html}</div>${fuss}</div>`;
 }
 
 const B = ROOT + "/bilder/";

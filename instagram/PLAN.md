@@ -7,6 +7,7 @@ Titelbilder ab Dezember: Themenfarbe statt immer Grün (Skript: werkzeuge/insta-
   Klima/Abluft #2d6a6a · Licht/Reels senf #c9a227 · Dünger/pH terrakotta #b4542d · Gießen creme + blau #3b7dd8 · Ernte/Trocknen aubergine #5a3a5e · Wissen waldgrün #2f5e3b.
   Große Zahl als Blickfang. Fotos nur Technik oder Zelt von außen, KEINE Blüten-Nahaufnahmen als Titelbild.
   Vor dem Erinnern: Titelbild (01.jpg) des geplanten Beitrags im neuen Stil neu rendern, falls noch grün.
+Profilraster: Instagram zeigt vom Titelbild nur die Mitte (ca. 810 × 1080 px, je 135 px Rand weg). Titeltexte deshalb mit 180 px Rand links/rechts, Skripte verkleinern zu breite Wörter automatisch. Vor dem Erinnern prüfen.
 Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cannabis, „Anzeige“ bei Partnerlinks.
 
 | Datum | Typ | Inhalt | Dateien | Status |
