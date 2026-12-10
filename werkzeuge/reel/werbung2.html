@@ -86,7 +86,7 @@
       <div class="zeile"><span>Enzyme</span><b id="z3">0 ml</b></div>
       <div class="zeile" style="border:0"><span>Ziel-pH</span><b id="z4">–</b></div>
     </div>
-    <div style="position:absolute;bottom:150px;left:0;right:0;text-align:center;font-size:44px;font-weight:700;opacity:.85" id="s2fuss">24 Düngeschemata · alle großen Marken</div>
+    <div style="position:absolute;bottom:150px;left:0;right:0;text-align:center;font-size:44px;font-weight:700;opacity:.85" id="s2fuss">35 Düngeschemata · alle großen Marken</div>
   </div>
 
   <!-- 3: VPD -->
@@ -129,7 +129,7 @@
     <div class="karte knoten" style="left:130px;top:1020px;width:400px;padding:24px 30px;font-family:F;font-weight:700;font-size:46px;border-left:16px solid #cf5f93">Sunset Sherbet<div style="font-family:S;font-size:28px;color:#5d6559">Mutter ♀</div></div>
     <div class="karte knoten" style="left:560px;top:1020px;width:400px;padding:24px 30px;font-family:F;font-weight:700;font-size:46px;border-left:16px solid #3f7fc4">Thin Mint GSC<div style="font-family:S;font-size:28px;color:#5d6559">Vater ♂</div></div>
     <div class="karte knoten" style="left:290px;top:1370px;width:500px;padding:30px;text-align:center;font-family:F;font-weight:800;font-size:76px;background:#2f5e3b;color:#fff">Gelato</div>
-    <div style="position:absolute;bottom:120px;left:0;right:0;text-align:center;font-size:44px;font-weight:700;opacity:.9" id="s4fuss">über 100 Sorten bis zu den Landrassen</div>
+    <div style="position:absolute;bottom:120px;left:0;right:0;text-align:center;font-size:44px;font-weight:700;opacity:.9" id="s4fuss">über 130 Sorten bis zu den Landrassen</div>
   </div>
 
   <!-- 5: Tagebuch -->
@@ -180,7 +180,7 @@ document.querySelectorAll(".marke").forEach(m => m.innerHTML = m.innerHTML.repla
 ologo.innerHTML = LOGO(320);
 
 // Kacheln für Szene 6
-const TOOLS = [["🛒","Setup"],["🧪","Dünger"],["🍂","Diagnose"],["🌡️","VPD"],["💡","Licht"],["🚿","Gießen"],["⚗️","EC"],["🫧","DWC"],["🌀","Abluft"],["🔥","Klima"],["⚡","Strom"],["⚖️","Ertrag"],["✂️","Ernte"],["🌬️","Trocknen"],["☀️","Outdoor"],["📓","Tagebuch"]];
+const TOOLS = [["🛒","Setup"],["🧪","Dünger"],["🍂","Diagnose"],["🌡️","VPD"],["💡","Licht"],["🚿","Gießen"],["⚗️","EC"],["🫧","DWC"],["🌀","Abluft"],["🔥","Klima"],["⚡","Strom"],["🧬","Kreuzung"],["✂️","Ernte"],["🌬️","Trocknen"],["☀️","Outdoor"],["📓","Tagebuch"]];
 raster.innerHTML = TOOLS.map(([i, n], k) => `<div class="kachel" style="left:${75 + (k % 4) * 240}px;top:${520 + Math.floor(k / 4) * 245}px"><i>${i}</i>${n}</div>`).join("");
 // Blätter-Partikel
 const BL = [];
