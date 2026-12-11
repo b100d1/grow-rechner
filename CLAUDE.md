@@ -3,6 +3,7 @@
 - **Immer zweisprachig:** Jede neue Seite, jeder Ratgeber und jede neue Funktion entsteht gleichzeitig auf Deutsch und Englisch (en/…), mit hreflang-Verweisen in beide Richtungen, Eintrag in sitemap.xml und llms.txt und Verlinkung auf beiden Startseiten bzw. Übersichten. Ausnahmen nur, wo es inhaltlich nur für Deutschland gilt (z. B. Vereine/KCanG, Newsletter, Partnerlinks).
 - Partnerlinks und Hilfsmittel (hilfsmittel.js) nur auf deutschen Seiten, immer als „Anzeige“ gekennzeichnet.
 - Keine Werbung für Samen, Stecklinge oder Konsum.
+- Startseiten (index.html, en/index.html) erzeugt werkzeuge/startseite_neu.py; Texte für Setup, Anfängerfehler und „Wer steckt dahinter“ stehen in werkzeuge/startseite_quelle_de.html bzw. _en.html.
 - Seiten werden mit den Python-Skripten in werkzeuge/ erzeugt (z. B. ratgeber.py für DE-Ratgeber, infoseiten.py für EN-Guides und Über-mich). Änderungen im Skript machen, nicht nur im HTML.
 - Bei CSS-Änderungen die Version `style.css?v=` überall erhöhen, bei jeder Veröffentlichung `CACHE` in sw.js hochzählen.
 - **Nach jedem Generator-Lauf** (neue oder neu erzeugte Seiten): `python3 werkzeuge/nachbearbeiten.py` ausführen. Das setzt die „Passt dazu“-Links und die eigenen Vorschaubilder (vorschau/s/), sonst gehen sie beim Neuerzeugen verloren. Neue Seiten vorher in sitemap.xml eintragen.

@@ -126,7 +126,7 @@ def seite(key, v, lang):
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="https://grow-rechner.com/vorschau/{"en-nutrient-calculator" if en else "duenger-rechner"}.jpg?v=3">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="{p}style.css?v=22">
+  <link rel="stylesheet" href="{p}style.css?v=23">
   <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
   <link rel="icon" href="{p}favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
@@ -234,7 +234,7 @@ def uebersicht(lang):
   <meta property="og:description" content="{E(desc)}">
   <meta property="og:url" content="https://grow-rechner.com/{datei}">
   <meta property="og:image" content="https://grow-rechner.com/vorschau/{"en-nutrient-calculator" if en else "duenger-rechner"}.jpg?v=3">
-  <link rel="stylesheet" href="{p}style.css?v=22">
+  <link rel="stylesheet" href="{p}style.css?v=23">
   <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="{p}manifest.webmanifest">
   <meta name="theme-color" content="#2f5e3b">

@@ -937,5 +937,5 @@ span.sb-knoten { cursor: default; }
 :root:not([data-theme="light"]) .kachel { background: linear-gradient(160deg, var(--card2), var(--card)); }
 :root:not([data-theme="light"]) .kachel:hover { border-color: var(--accent); }
 :root:not([data-theme="light"]) h1 { color: var(--text); }
-:root:not([data-theme="light"]) input, :root:not([data-theme="light"]) select, :root:not([data-theme="light"]) textarea { background: #0f1912; color: var(--text); border-color: #2c4434; }
+:root:not([data-theme="light"]) input, :root:not([data-theme="light"]) select, :root:not([data-theme="light"]) textarea { background-color: #0f1912; color: var(--text); border-color: #2c4434; }
 :root:not([data-theme="light"]) input:focus, :root:not([data-theme="light"]) select:focus, :root:not([data-theme="light"]) textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(155, 225, 93, .15); }

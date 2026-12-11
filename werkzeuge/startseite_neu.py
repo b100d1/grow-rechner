@@ -1,133 +1,198 @@
-# Neue Startseite im dunklen Grow-Room-Look als TESTSEITE: start-test.html (noindex, nirgends verlinkt).
-# Übernimmt Navigation, Symbole der Rechner, Setup, Ratgeber, Anfängerfehler, "Wer steckt dahinter" und Fußzeile
-# aus index.html und ordnet die Rechner nach Grow-Phasen in wischbaren Reihen. Stil: start-neu.css
-# Aufruf: python3 werkzeuge/startseite_neu.py
+# Startseiten im dunklen Grow-Room-Look: index.html (DE) und en/index.html (EN).
+# Quelle für Kopf (Meta, JSON-LD), Navigation, Symbole, Setup, Anfängerfehler, "Wer steckt dahinter" und Fußzeile:
+# werkzeuge/startseite_quelle_de.html und werkzeuge/startseite_quelle_en.html (dort Texte dieser Abschnitte ändern).
+# Die Rechner werden nach Grow-Phasen in wischbaren Reihen geordnet. Stil: start-neu.css, Suche: start-neu.js
+# Aufruf: python3 werkzeuge/startseite_neu.py   (danach python3 werkzeuge/nachbearbeiten.py)
 import re, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-idx = (ROOT / "index.html").read_text(encoding="utf-8")
 
-kopf = idx[:idx.index("</head>")]
-kopf = kopf.replace('<link rel="canonical" href="https://grow-rechner.com/">', '<meta name="robots" content="noindex, nofollow">\n  <link rel="canonical" href="https://grow-rechner.com/">')
-nav = re.search(r'  <nav class="kopfleiste".*?</nav>\n', idx, re.S).group(0)
-fuss = re.search(r'  <footer>.*?</footer>\n', idx, re.S).group(0)
-skripte = idx[idx.index("  <!-- Cloudflare Web Analytics"):idx.index("</body>")]
-skripte = skripte.replace('<script src="startseite.js?v=8"></script>\n', "")
+KREUZ_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="M6 7.5c0 5 6 4 6 9M18 7.5c0 5-6 4-6 9"/></svg>'
 
-def abschnitt(titel):
-    m = re.search(r'    <section class="card"[^>]*>\s*<h2>' + re.escape(titel) + r'.*?</section>\n', idx, re.S)
-    return m.group(0)
+DE = dict(
+    quelle="startseite_quelle_de.html", ziel="index.html", pre="",
+    dach="Kostenlos · ohne Anmeldung · direkt am Handy", h1a="Dein Grow.", h1b="Alles berechnet.",
+    unter="Rechner, Pläne und Wissen für den legalen Eigenanbau. Vom ersten Zelt bis zur Ernte.",
+    suche="Was willst du berechnen? z. B. Dünger, Lüfter, VPD", suche_label="Rechner suchen",
+    schnell=[("setup-planer.html", "🛒", "Erster Grow"), ("diagnose.html", "🔍", "Pflanze krank?"), ("duenger-rechner.html", "🧪", "Dünger in ml")],
+    neu_wort="Neu", neu=[("#growGuide", "Grow-Guide für jeden Tag"), ("tagebuch.html", "Controller-Daten importieren"), ("duenger-rechner.html", "Dünge-Kalender fürs Handy"), ("ratgeber-growzelt-komplettset.html", "Ratgeber Komplettset")],
+    bereiche="Bereiche",
+    gruppen=[
+        ("planen", "🛒", "Planen", "Bevor die erste Pflanze steht", [
+            ("setup-planer.html", "Setup-Planer", "Komplette Einkaufsliste fürs Zelt"),
+            ("growzelt-groessen.html", "Zeltgrößen", "60×60 bis 240×120 im Überblick"),
+            ("stromkosten-rechner.html", "Stromkosten", "Was kostet dein Zelt im Monat?"),
+            ("kosten-rechner.html", "Grow-Kosten", "Kosten pro Grow und pro Gramm"),
+            ("outdoor-kalender.html", "Outdoor-Kalender", "Zeitplan für draußen, mit Wetter")]),
+        ("duengen", "🧪", "Düngen & Gießen", "Genau die richtige Menge", [
+            ("duenger-rechner.html", "Dünger-Rechner", "35 Schemata, ml pro Kanne"),
+            ("giess-rechner.html", "Gieß-Rechner", "Wie viel und wann gießen?"),
+            ("ec-rechner.html", "EC-Mischrechner", "Leitungs- und Osmosewasser mischen"),
+            ("dwc-rechner.html", "DWC-Rechner", "Nährlösung für Hydro"),
+            ("duengeschemata.html", "Alle Düngeschemata", "Tabellen aller Hersteller")]),
+        ("klima", "🌡️", "Klima & Licht", "Das richtige Klima im Zelt", [
+            ("vpd-rechner.html", "VPD-Rechner", "Passen Temperatur und Luftfeuchte?"),
+            ("vpd-tabelle.html", "VPD-Tabelle", "Zum Ablesen für jede Phase"),
+            ("licht-rechner.html", "Licht-Rechner", "PPFD und DLI für deine Lampe"),
+            ("zelt-rechner.html", "Abluft-Rechner", "Lüfter und Filter fürs Zelt"),
+            ("klima-rechner.html", "Heizung & Kühlung", "Zu kalt im Winter, zu heiß im Sommer?")]),
+        ("probleme", "🔍", "Probleme lösen", "Wenn die Pflanze Hilfe braucht", []),
+        ("ernte", "✂️", "Ernte", "Zum richtigen Zeitpunkt fertig", [
+            ("erntezeit-rechner.html", "Erntezeit-Rechner", "Wann ist deine Pflanze fertig?"),
+            ("ertrags-rechner.html", "Ertrags-Rechner", "Was ist realistisch?"),
+            ("trocknungs-rechner.html", "Trocknungs-Rechner", "Trocknen und Fermentieren")]),
+        ("begleiten", "🌱", "Dein Grow & Genetik", "Begleiten, festhalten, verstehen", [
+            ("mein-grow.html", "Mein Grow", "Dein Grow auf einen Blick"),
+            ("tagebuch.html", "Grow-Tagebuch", "Werte, Fotos, Controller-Daten"),
+            ("sorten.html", "Sorten-Lexikon", "Über 130 Sorten mit Stammbaum"),
+            ("kreuzung.html", "Kreuzungs-Planer", "Was steckt in einer Kreuzung?"),
+            ("verein.html", "Vereins-Planer", "Für Anbauvereine")]),
+    ],
+    diagnose=("diagnose.html", "Foto hochladen, Ursache finden", "Gelbe Blätter, braune Spitzen, Flecken, Schimmel? Die Diagnose zeigt mögliche Ursachen mit Lösung.", "Zur Diagnose →",
+              [("diagnose-magnesiummangel.html", "Magnesiummangel"), ("diagnose-stickstoffmangel.html", "Stickstoffmangel"), ("diagnose-ph-wert-falsch.html", "pH falsch"), ("diagnose-ueberduengung.html", "Überdüngung"), ("diagnose-spinnmilben.html", "Spinnmilben"), ("diagnose-grauschimmel.html", "Grauschimmel")]),
+    ratgeber=("Ratgeber", "Kurz erklärt, mit dem passenden Rechner", [
+        ("ratgeber-growzelt-komplettset.html", "Neu", "Growzelt Komplettset: Was muss drin sein?"),
+        ("ratgeber-led-watt-growzelt.html", "Licht", "Wie viel Watt LED braucht mein Zelt?"),
+        ("ratgeber-gelbe-blaetter.html", "Probleme", "Gelbe Blätter: Was steckt dahinter?"),
+        ("ratgeber-ph-wert.html", "Düngen", "Der richtige pH-Wert beim Gießen"),
+        ("ratgeber-wann-ernten.html", "Ernte", "Wann ist der richtige Zeitpunkt zum Ernten?")], ("ratgeber.html", "Alle Ratgeber →")),
+    nl='''    <section class="n-nl" data-newsletter hidden><span class="n-emoji">📬</span><div><b>Grow-Plan per Mail</b><p>Jeden Montag die Düngermengen der Woche, auf Wunsch jeden Morgen der Grow-Guide.</p></div><a href="newsletter.html">Anmelden →</a></section>''',
+    klappen=[("🧑‍🌾 Mein Setup: damit grow ich selbst", "Mein Setup"), ("⚠️ Die 5 häufigsten Anfängerfehler", "Die 5 häufigsten Anfängerfehler"), ("👋 Wer steckt dahinter?", "Wer steckt dahinter?")],
+    extra_symbole={"growzelt-groessen.html": "zelt-rechner.html", "vpd-tabelle.html": "vpd-rechner.html", "duengeschemata.html": "duenger-rechner.html"},
+)
 
-# Symbole der Rechner aus den Kacheln
-symbol = {m.group(1): m.group(2) for m in re.finditer(r'<a class="kachel[^"]*" href="([^"]+)">\s*<div class="symbol">(.*?)</div>', idx, re.S)}
-symbol["kreuzung.html"] = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="M6 7.5c0 5 6 4 6 9M18 7.5c0 5-6 4-6 9"/></svg>'
-symbol["growzelt-groessen.html"] = symbol["zelt-rechner.html"]
-symbol["vpd-tabelle.html"] = symbol["vpd-rechner.html"]
-symbol["duengeschemata.html"] = symbol["duenger-rechner.html"]
+EN = dict(
+    quelle="startseite_quelle_en.html", ziel="en/index.html", pre="../",
+    dach="Free · no sign-up · right on your phone", h1a="Your grow.", h1b="Fully calculated.",
+    unter="Calculators, plans and know-how for growing at home. From your first tent to harvest.",
+    suche="What do you want to calculate? e.g. nutrients, fan, VPD", suche_label="Search calculators",
+    schnell=[("setup-planner.html", "🛒", "First grow"), ("diagnosis.html", "🔍", "Plant problem?"), ("nutrient-calculator.html", "🧪", "Nutrients in ml")],
+    neu_wort="New", neu=[("#growGuide", "Daily Grow Guide"), ("diary.html", "Import controller data"), ("nutrient-calculator.html", "Feeding calendar for your phone"), ("guide-grow-tent-kit.html", "Guide: grow tent kit")],
+    bereiche="Sections",
+    gruppen=[
+        ("planen", "🛒", "Plan", "Before the first plant goes in", [
+            ("setup-planner.html", "Setup Planner", "Complete shopping list for your tent"),
+            ("grow-tent-sizes.html", "Tent sizes", "2×2 to 8×4 ft at a glance"),
+            ("electricity-cost-calculator.html", "Electricity cost", "What does your tent cost per month?"),
+            ("grow-cost-calculator.html", "Grow cost", "Cost per grow and per gram")]),
+        ("duengen", "🧪", "Feeding & watering", "Exactly the right amount", [
+            ("nutrient-calculator.html", "Nutrient Calculator", "35 charts, ml per gallon or liter"),
+            ("watering-calculator.html", "Watering Calculator", "How much and when to water?"),
+            ("ec-calculator.html", "EC Mixing", "Mix tap and RO water"),
+            ("dwc-calculator.html", "DWC Calculator", "Nutrient solution for hydro"),
+            ("feeding-charts.html", "All feeding charts", "Tables for every brand")]),
+        ("klima", "🌡️", "Climate & light", "The right climate in your tent", [
+            ("vpd-calculator.html", "VPD Calculator", "Are temperature and humidity right?"),
+            ("vpd-chart.html", "VPD chart", "Read it off for every stage"),
+            ("light-calculator.html", "Light Calculator", "PPFD and DLI for your light"),
+            ("grow-tent-calculator.html", "Exhaust Calculator", "Fan and filter for your tent"),
+            ("heating-cooling-calculator.html", "Heating & cooling", "Too cold in winter, too hot in summer?")]),
+        ("probleme", "🔍", "Fix problems", "When your plant needs help", []),
+        ("ernte", "✂️", "Harvest", "Ready at the right time", [
+            ("harvest-calculator.html", "Harvest Calculator", "When will your plant be ready?"),
+            ("yield-calculator.html", "Yield Calculator", "What's realistic?"),
+            ("drying-calculator.html", "Drying Calculator", "Drying and curing")]),
+        ("begleiten", "🌱", "Your grow & genetics", "Track, log, understand", [
+            ("my-grow.html", "My Grow", "Your grow at a glance"),
+            ("diary.html", "Grow Diary", "Values, photos, controller data"),
+            ("strains.html", "Strain Library", "130+ strains with family trees"),
+            ("cross-planner.html", "Cross Planner", "What's in a cross?")]),
+    ],
+    diagnose=("diagnosis.html", "Upload a photo, find the cause", "Yellow leaves, brown tips, spots, mold? The diagnosis shows possible causes with a fix.", "Open the diagnosis →",
+              [("diagnosis-magnesium-deficiency.html", "Magnesium deficiency"), ("diagnosis-nitrogen-deficiency.html", "Nitrogen deficiency"), ("diagnosis-ph-lockout.html", "pH lockout"), ("diagnosis-nutrient-burn.html", "Nutrient burn"), ("diagnosis-spider-mites.html", "Spider mites"), ("diagnosis-bud-rot.html", "Bud rot")]),
+    ratgeber=("Guides", "Short and clear, with the right calculator", [
+        ("guide-grow-tent-kit.html", "New", "Grow tent kit: what should be included?"),
+        ("guide-led-watts-grow-tent.html", "Light", "How many LED watts does my tent need?"),
+        ("guide-yellow-leaves.html", "Problems", "Yellow leaves: what's behind them?"),
+        ("guide-ph.html", "Feeding", "The right pH for watering"),
+        ("guide-when-to-harvest.html", "Harvest", "When is the right time to harvest?")], ("guides.html", "All guides →")),
+    nl="",
+    klappen=[("⚠️ The 5 most common beginner mistakes", "The 5 most common beginner mistakes"), ("👋 Who's behind this?", "Who's behind this?")],
+    extra_symbole={"grow-tent-sizes.html": "grow-tent-calculator.html", "vpd-chart.html": "vpd-calculator.html", "feeding-charts.html": "nutrient-calculator.html"},
+)
 
-GRUPPEN = [
-    ("planen", "🛒", "Planen", "Bevor die erste Pflanze steht", [
-        ("setup-planer.html", "Setup-Planer", "Komplette Einkaufsliste fürs Zelt"),
-        ("growzelt-groessen.html", "Zeltgrößen", "60×60 bis 240×120 im Überblick"),
-        ("stromkosten-rechner.html", "Stromkosten", "Was kostet dein Zelt im Monat?"),
-        ("kosten-rechner.html", "Grow-Kosten", "Kosten pro Grow und pro Gramm"),
-        ("outdoor-kalender.html", "Outdoor-Kalender", "Zeitplan für draußen, mit Wetter"),
-    ]),
-    ("duengen", "🧪", "Düngen & Gießen", "Genau die richtige Menge", [
-        ("duenger-rechner.html", "Dünger-Rechner", "35 Schemata, ml pro Kanne"),
-        ("giess-rechner.html", "Gieß-Rechner", "Wie viel und wann gießen?"),
-        ("ec-rechner.html", "EC-Mischrechner", "Leitungs- und Osmosewasser mischen"),
-        ("dwc-rechner.html", "DWC-Rechner", "Nährlösung für Hydro"),
-        ("duengeschemata.html", "Alle Düngeschemata", "Tabellen aller Hersteller"),
-    ]),
-    ("klima", "🌡️", "Klima & Licht", "Das richtige Klima im Zelt", [
-        ("vpd-rechner.html", "VPD-Rechner", "Passen Temperatur und Luftfeuchte?"),
-        ("vpd-tabelle.html", "VPD-Tabelle", "Zum Ablesen für jede Phase"),
-        ("licht-rechner.html", "Licht-Rechner", "PPFD und DLI für deine Lampe"),
-        ("zelt-rechner.html", "Abluft-Rechner", "Lüfter und Filter fürs Zelt"),
-        ("klima-rechner.html", "Heizung & Kühlung", "Zu kalt im Winter, zu heiß im Sommer?"),
-    ]),
-    ("probleme", "🔍", "Probleme lösen", "Wenn die Pflanze Hilfe braucht", [
-        ("diagnose.html", "Mangel-Diagnose", "Foto oder Symptome, Ursache finden"),
-    ]),
-    ("ernte", "✂️", "Ernte", "Zum richtigen Zeitpunkt fertig", [
-        ("erntezeit-rechner.html", "Erntezeit-Rechner", "Wann ist deine Pflanze fertig?"),
-        ("ertrags-rechner.html", "Ertrags-Rechner", "Was ist realistisch?"),
-        ("trocknungs-rechner.html", "Trocknungs-Rechner", "Trocknen und Fermentieren"),
-    ]),
-    ("begleiten", "🌱", "Dein Grow & Genetik", "Begleiten, festhalten, verstehen", [
-        ("mein-grow.html", "Mein Grow", "Dein Grow auf einen Blick"),
-        ("tagebuch.html", "Grow-Tagebuch", "Werte, Fotos, Controller-Daten"),
-        ("sorten.html", "Sorten-Lexikon", "Über 130 Sorten mit Stammbaum"),
-        ("kreuzung.html", "Kreuzungs-Planer", "Was steckt in einer Kreuzung?"),
-        ("verein.html", "Vereins-Planer", "Für Anbauvereine"),
-    ]),
-]
 
-def kachel(href, name, text):
-    return f'''<a class="n-kachel" href="{href}"><span class="n-symbol">{symbol.get(href, "")}</span><b>{name}</b><span class="n-text">{text}</span></a>'''
+def bauen(L):
+    src = (ROOT / "werkzeuge" / L["quelle"]).read_text(encoding="utf-8")
+    kopf = src[:src.index("</head>")]
+    kopf = re.sub(r'\s*<link rel="stylesheet" href="(\.\./)?start-neu\.css[^"]*">', "", kopf)
+    nav = re.search(r'  <nav class="kopfleiste".*?</nav>\n', src, re.S).group(0)
+    fuss = re.search(r'  <footer>.*?</footer>\n', src, re.S).group(0)
+    ende_fuss = src.index("</footer>") + len("</footer>\n")
+    skripte = src[ende_fuss:src.index("</body>")]
+    skripte = re.sub(r'\s*<script src="(\.\./)?start-neu\.js[^"]*"></script>', "", skripte)
 
-gruppen = "\n".join(f'''    <section class="n-gruppe" id="g-{k}" data-gruppe="{k}">
+    symbol = {m.group(1): m.group(2) for m in re.finditer(r'<a class="kachel[^"]*" href="([^"]+)">\s*<div class="symbol">(.*?)</div>', src, re.S)}
+    for neu, alt in L["extra_symbole"].items():
+        symbol[neu] = symbol.get(alt, "")
+    symbol["kreuzung.html"] = symbol["cross-planner.html"] = KREUZ_SVG
+
+    def abschnitt(titel):
+        m = re.search(r'    <section class="card"[^>]*>\s*<h2>' + re.escape(titel) + r'.*?</section>\n', src, re.S)
+        inhalt = re.sub(r'^\s*<section class="card"[^>]*>\s*<h2>.*?</h2>', "", m.group(0), flags=re.S).replace("</section>", "").strip()
+        return inhalt
+
+    kachel = lambda href, name, text: f'<a class="n-kachel" href="{href}"><span class="n-symbol">{symbol.get(href, "")}</span><b>{name}</b><span class="n-text">{text}</span></a>'
+    d = L["diagnose"]
+    diagnose = f'''<div class="n-diagnose"><a class="n-diagnose-link" href="{d[0]}"><span class="n-emoji">📸</span><span><b>{d[1]}</b><span>{d[2]}</span></span><em>{d[3]}</em></a>
+        <div class="n-chips">{"".join(f'<a href="{h}">{t}</a>' for h, t in d[4])}</div></div>'''
+    # versteckte Kachel, damit die Suche die Diagnose findet
+    diagnose += f'<div class="n-reihe" hidden>{kachel(d[0], "Mangel-Diagnose" if L is DE else "Deficiency Diagnosis", d[1])}</div>'
+
+    gruppen = "\n".join(f'''    <section class="n-gruppe" id="g-{k}">
       <div class="n-gruppe-kopf"><h2><span aria-hidden="true">{emo}</span> {titel}</h2><p>{unter}</p></div>
-      <div class="n-reihe">{"".join(kachel(*x) for x in liste)}</div>
-    </section>''' for k, emo, titel, unter, liste in GRUPPEN)
+      {diagnose if k == "probleme" else f'<div class="n-reihe">{"".join(kachel(*x) for x in liste)}</div>'}
+    </section>''' for k, emo, titel, unter, liste in L["gruppen"])
 
-probleme_extra = '''<div class="n-diagnose"><a class="n-diagnose-link" href="diagnose.html"><span class="n-emoji">📸</span><span><b>Foto hochladen, Ursache finden</b><span>Gelbe Blätter, braune Spitzen, Flecken, Schimmel? Die Diagnose zeigt mögliche Ursachen mit Lösung.</span></span><em>Zur Diagnose →</em></a>
-        <div class="n-chips"><a href="diagnose-magnesiummangel.html">Magnesiummangel</a><a href="diagnose-stickstoffmangel.html">Stickstoffmangel</a><a href="diagnose-ph-wert-falsch.html">pH falsch</a><a href="diagnose-ueberduengung.html">Überdüngung</a><a href="diagnose-spinnmilben.html">Spinnmilben</a><a href="diagnose-grauschimmel.html">Grauschimmel</a></div></div>'''
-gruppen = gruppen.replace('''<div class="n-reihe"><a class="n-kachel" href="diagnose.html">''', probleme_extra + '''<div class="n-reihe" hidden><a class="n-kachel" href="diagnose.html">''', 1)
-
-def klappe(titel, html):
-    inhalt = re.sub(r'^\s*<section class="card"[^>]*>\s*<h2>.*?</h2>', "", html, flags=re.S).replace("</section>", "").strip()
-    return f'''    <details class="n-klappe"><summary>{titel}</summary>
-      <div class="n-klappe-inhalt">{inhalt}</div>
-    </details>'''
-
-ratgeber = '''    <section class="n-gruppe" id="g-ratgeber">
-      <div class="n-gruppe-kopf"><h2><span aria-hidden="true">📚</span> Ratgeber</h2><p>Kurz erklärt, mit dem passenden Rechner</p></div>
-      <div class="n-reihe n-ratgeber">
-        <a class="n-artikel" href="ratgeber-growzelt-komplettset.html"><small>Neu</small><b>Growzelt Komplettset: Was muss drin sein?</b></a>
-        <a class="n-artikel" href="ratgeber-led-watt-growzelt.html"><small>Licht</small><b>Wie viel Watt LED braucht mein Zelt?</b></a>
-        <a class="n-artikel" href="ratgeber-gelbe-blaetter.html"><small>Probleme</small><b>Gelbe Blätter: Was steckt dahinter?</b></a>
-        <a class="n-artikel" href="ratgeber-ph-wert.html"><small>Düngen</small><b>Der richtige pH-Wert beim Gießen</b></a>
-        <a class="n-artikel" href="ratgeber-wann-ernten.html"><small>Ernte</small><b>Wann ist der richtige Zeitpunkt zum Ernten?</b></a>
-        <a class="n-artikel n-alle" href="ratgeber.html"><b>Alle Ratgeber →</b></a>
-      </div>
+    rt, ru, artikel, (alle_href, alle_text) = L["ratgeber"]
+    ratgeber = f'''    <section class="n-gruppe" id="g-ratgeber">
+      <div class="n-gruppe-kopf"><h2><span aria-hidden="true">📚</span> {rt}</h2><p>{ru}</p></div>
+      <div class="n-reihe n-ratgeber">{"".join(f'<a class="n-artikel" href="{h}"><small>{k}</small><b>{t}</b></a>' for h, k, t in artikel)}<a class="n-artikel n-alle" href="{alle_href}"><b>{alle_text}</b></a></div>
     </section>'''
 
-seite = kopf + '''  <link rel="stylesheet" href="start-neu.css?v=1">
+    klappen = "\n".join(f'''    <details class="n-klappe"><summary>{t}</summary>
+      <div class="n-klappe-inhalt">{abschnitt(q)}</div>
+    </details>''' for t, q in L["klappen"])
+
+    sprung = "".join(f'<a href="#g-{k}">{emo} {t}</a>' for k, emo, t, _, _ in L["gruppen"])
+    p = L["pre"]
+    seite = kopf + f'''  <link rel="stylesheet" href="{p}start-neu.css?v=2">
 </head>
 <body class="neu-start">
-''' + nav + '''
+''' + nav + f'''
   <header class="n-held">
     <div class="n-glow" aria-hidden="true"></div>
-    <p class="n-dach">Kostenlos · ohne Anmeldung · direkt am Handy</p>
-    <h1>Dein Grow.<br><span>Alles berechnet.</span></h1>
-    <p class="n-unter">Rechner, Pläne und Wissen für den legalen Eigenanbau. Vom ersten Zelt bis zur Ernte.</p>
-    <div class="n-suche"><input type="search" id="nSuche" placeholder="Was willst du berechnen? z. B. Dünger, Lüfter, VPD" aria-label="Rechner suchen" autocomplete="off"><div class="n-treffer" id="nTreffer" hidden></div></div>
-    <div class="n-schnell">
-      <a href="setup-planer.html"><span>🛒</span>Erster Grow</a>
-      <a href="diagnose.html"><span>🔍</span>Pflanze krank?</a>
-      <a href="duenger-rechner.html"><span>🧪</span>Dünger in ml</a>
-    </div>
+    <p class="n-dach">{L["dach"]}</p>
+    <h1>{L["h1a"]}<br><span>{L["h1b"]}</span></h1>
+    <p class="n-unter">{L["unter"]}</p>
+    <div class="n-suche"><input type="search" id="nSuche" placeholder="{L["suche"]}" aria-label="{L["suche_label"]}" autocomplete="off"><div class="n-treffer" id="nTreffer" hidden></div></div>
+    <div class="n-schnell">{"".join(f'<a href="{h}"><span>{e}</span>{t}</a>' for h, e, t in L["schnell"])}</div>
   </header>
 
   <main class="n-main">
-    <nav class="n-neu" aria-label="Neu"><b>Neu</b><a href="#growGuide">Grow-Guide für jeden Tag</a><a href="tagebuch.html">Controller-Daten importieren</a><a href="duenger-rechner.html">Dünge-Kalender fürs Handy</a><a href="ratgeber-growzelt-komplettset.html">Ratgeber Komplettset</a></nav>
+    <nav class="n-neu" aria-label="{L["neu_wort"]}"><b>{L["neu_wort"]}</b>{"".join(f'<a href="{h}">{t}</a>' for h, t in L["neu"])}</nav>
 
+    <div id="willkommen"></div>
     <div id="ggPlatz"></div>
 
-    <nav class="n-sprung" aria-label="Bereiche">''' + "".join(f'<a href="#g-{k}">{emo} {t}</a>' for k, emo, t, _, _ in GRUPPEN) + '''</nav>
+    <nav class="n-sprung" aria-label="{L["bereiche"]}">{sprung}</nav>
 
-''' + gruppen + "\n\n" + ratgeber + '''
+{gruppen}
 
-    <section class="n-nl" data-newsletter hidden><span class="n-emoji">📬</span><div><b>Grow-Plan per Mail</b><p>Jeden Montag die Düngermengen der Woche, auf Wunsch jeden Morgen der Grow-Guide.</p></div><a href="newsletter.html">Anmelden →</a></section>
+{ratgeber}
 
-''' + klappe("🧑‍🌾 Mein Setup: damit grow ich selbst", abschnitt("Mein Setup")) + "\n" + klappe("⚠️ Die 5 häufigsten Anfängerfehler", abschnitt("Die 5 häufigsten Anfängerfehler")) + "\n" + klappe("👋 Wer steckt dahinter?", abschnitt("Wer steckt dahinter?")) + '''
+{L["nl"]}
+
+{klappen}
   </main>
 
-''' + fuss + skripte.replace('<script src="grow-guide.js?v=1"></script>', '<script src="grow-guide.js?v=3"></script>') + '''  <script src="start-neu.js?v=1"></script>
+''' + fuss + skripte + f'''  <script src="{p}start-neu.js?v=2"></script>
 </body>
 </html>
 '''
-(ROOT / "start-test.html").write_text(seite, encoding="utf-8")
-print("geschrieben: start-test.html")
+    (ROOT / L["ziel"]).write_text(seite, encoding="utf-8")
+    print("geschrieben:", L["ziel"])
+
+
+for sprache in (DE, EN):
+    bauen(sprache)

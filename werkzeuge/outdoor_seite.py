@@ -38,7 +38,7 @@ html = f'''<!DOCTYPE html>
   <meta property="og:url" content="https://grow-rechner.com/outdoor-kalender.html">
   <meta property="og:image" content="https://grow-rechner.com/vorschau/erntezeit-rechner.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="stylesheet" href="style.css?v=23">
   <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2f5e3b">
 </head>

@@ -6,7 +6,8 @@
   "use strict";
   const feld = document.getElementById("nSuche"), box = document.getElementById("nTreffer");
   if (!feld || !box) return;
-  const EXTRA = { "duenger-rechner.html": "ml kanne düngen nährstoffe canna biobizz plagron schema", "zelt-rechner.html": "lüfter abluft filter aktivkohle rohrlüfter", "vpd-rechner.html": "luftfeuchte luftfeuchtigkeit temperatur klima", "licht-rechner.html": "lampe led watt ppfd dli", "diagnose.html": "gelb blätter mangel schimmel flecken krank", "giess-rechner.html": "wasser gießen topf", "erntezeit-rechner.html": "ernte wann fertig blüte", "klima-rechner.html": "heizung kalt warm winter sommer keller", "ec-rechner.html": "ec osmose wasser ppm", "stromkosten-rechner.html": "strom kosten kwh", "tagebuch.html": "notizen fotos csv controller vivosun" };
+  const EN = document.documentElement.lang === "en";
+  const EXTRA = EN ? { "nutrient-calculator.html": "ml gallon feeding fertilizer canna biobizz schedule", "grow-tent-calculator.html": "fan exhaust filter carbon inline cfm", "vpd-calculator.html": "humidity temperature climate rh", "light-calculator.html": "lamp led watt ppfd dli", "diagnosis.html": "yellow leaves deficiency mold spots sick", "watering-calculator.html": "water pot", "harvest-calculator.html": "harvest when ready flower", "heating-cooling-calculator.html": "heater cold warm winter summer", "ec-calculator.html": "ec ro water ppm", "electricity-cost-calculator.html": "power cost kwh", "diary.html": "notes photos csv controller vivosun" } : { "duenger-rechner.html": "ml kanne düngen nährstoffe canna biobizz plagron schema", "zelt-rechner.html": "lüfter abluft filter aktivkohle rohrlüfter", "vpd-rechner.html": "luftfeuchte luftfeuchtigkeit temperatur klima", "licht-rechner.html": "lampe led watt ppfd dli", "diagnose.html": "gelb blätter mangel schimmel flecken krank", "giess-rechner.html": "wasser gießen topf", "erntezeit-rechner.html": "ernte wann fertig blüte", "klima-rechner.html": "heizung kalt warm winter sommer keller", "ec-rechner.html": "ec osmose wasser ppm", "stromkosten-rechner.html": "strom kosten kwh", "tagebuch.html": "notizen fotos csv controller vivosun" };
   const alle = [...new Map([...document.querySelectorAll(".n-kachel")].map(a => [a.getAttribute("href"), a])).values()].map(a => ({
     href: a.getAttribute("href"), name: a.querySelector("b").textContent, text: a.querySelector(".n-text").textContent,
     such: (a.textContent + " " + (EXTRA[a.getAttribute("href")] || "")).toLowerCase()
@@ -19,7 +20,7 @@
     treffer = alle.filter(x => q.split(/\s+/).every(w => x.such.includes(w))).slice(0, 6);
     wahl = 0;
     box.innerHTML = treffer.length ? treffer.map((x, i) => `<a href="${x.href}"${i === 0 ? ' class="aktiv"' : ""}><span><b>${sicher(x.name)}</b><small>${sicher(x.text)}</small></span></a>`).join("")
-      : `<p class="leer">Nichts gefunden. Probier „Dünger“, „Lüfter“ oder „Luftfeuchte“.</p>`;
+      : (EN ? `<p class="leer">Nothing found. Try "nutrients", "fan" or "humidity".</p>` : `<p class="leer">Nichts gefunden. Probier „Dünger“, „Lüfter“ oder „Luftfeuchte“.</p>`);
     box.hidden = false;
   }
   feld.addEventListener("input", zeigen);

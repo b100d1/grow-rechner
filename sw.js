@@ -5,7 +5,7 @@
 // offline wird die zuletzt gespeicherte Version angezeigt.
 // Wird nur registriert, wenn die Seite als App installiert ist (siehe ui.js).
 // ============================================================
-const CACHE = "grow-rechner-v69";
+const CACHE = "grow-rechner-v70";
 const DATEIEN = [
   "./", "index.html", "style.css", "fonts/fraunces-latin-wght-normal.woff2", "fonts/source-sans-3-latin-400-normal.woff2", "fonts/source-sans-3-latin-600-normal.woff2", "fonts/source-sans-3-latin-700-normal.woff2", "teilen.js", "ui.js", "empfehlungen.js", "duenger-vorlagen.js", "duenger-auswahl.js", "duenger-kalender.js",
   "vpd-rechner.html", "stromkosten-rechner.html", "duenger-rechner.html", "erntezeit-rechner.html",
