@@ -49,7 +49,7 @@ seite = f'''<!DOCTYPE html>
   <meta property="og:title" content="Grow-Rechner für Anbauvereinigungen">
   <meta property="og:description" content="Düngeplan für alle Zelte, Ernte-Zeitstrahl, Einkaufsliste mit Preisen, Gießpläne mit QR-Aufklebern. Kostenlos für CSCs.">
   <meta property="og:url" content="https://grow-rechner.com/fuer-vereine.html">
-  <meta property="og:image" content="https://grow-rechner.com/vorschau/verein.jpg">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/verein.jpg?v=4">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css?v=24">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">

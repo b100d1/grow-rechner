@@ -78,7 +78,7 @@ def kopf(en, titel, desc, url, gegen_url, p):
   <meta property="og:title" content="{E(titel)}">
   <meta property="og:description" content="{E(desc)}">
   <meta property="og:url" content="{url}">
-  <meta property="og:image" content="https://grow-rechner.com/vorschau/index.jpg?v=3">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/index.jpg?v=4">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="{p}style.css?v=24">
   <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">

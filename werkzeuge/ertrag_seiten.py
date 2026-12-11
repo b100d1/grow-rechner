@@ -17,7 +17,7 @@ ZELTE = [("60x60", "60 × 60"), ("80x80", "80 × 80"), ("100x100", "100 × 100")
 S = {
  "de": dict(
   datei="ertrags-rechner.html", pre="", lang="de", locale="de_DE",
-  url="https://grow-rechner.com/ertrags-rechner.html", bild="https://grow-rechner.com/vorschau/ertrags-rechner.jpg",
+  url="https://grow-rechner.com/ertrags-rechner.html", bild="https://grow-rechner.com/vorschau/ertrags-rechner.jpg?v=4",
   titel="Ertrags-Rechner: Wie viel Ertrag bringt mein Growzelt? | Grow-Rechner",
   desc="Kostenloser Ertrags-Rechner: Schätze den Ertrag deines Growzelts in Gramm aus Zeltgröße, LED-Watt, Medium und Erfahrung. Mit Gramm pro Watt, pro m² und Tipps für mehr Ertrag.",
   nav='<a href="setup-planer.html">Setup-Planer</a><a href="mein-grow.html">Mein Grow</a><a href="diagnose.html">Diagnose</a><a href="ratgeber.html">Ratgeber</a><a class="sprache-link" href="en/yield-calculator.html" hreflang="en" lang="en">English</a>',
@@ -58,7 +58,7 @@ S = {
  ),
  "en": dict(
   datei="en/yield-calculator.html", pre="../", lang="en", locale="en_US",
-  url="https://grow-rechner.com/en/yield-calculator.html", bild="https://grow-rechner.com/vorschau/en-yield-calculator.jpg",
+  url="https://grow-rechner.com/en/yield-calculator.html", bild="https://grow-rechner.com/vorschau/en-yield-calculator.jpg?v=4",
   titel="Yield Calculator: How Much Will My Grow Tent Yield? | Grow Calculator",
   desc="Free grow yield calculator: estimate your grow tent's dry yield in grams from tent size, real LED watts, medium and experience. With grams per watt, per m² and tips for a bigger harvest.",
   nav='<a href="setup-planner.html">Setup Planner</a><a href="my-grow.html">My Grow</a><a href="diagnosis.html">Diagnosis</a><a class="sprache-link" href="../ertrags-rechner.html" hreflang="de" lang="de">Deutsch</a>',

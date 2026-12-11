@@ -155,12 +155,12 @@ def main():
             dach = {"de": "Grow-Rechner", "en": "Grow Calculator"}[s["lang"]]
             text = s["h1"] or s["titel"]
             zeile = kurz(s["beschr"], 120)
-            schluessel = hashlib.sha1(f"{text}|{zeile}|{s['lang']}|v1".encode()).hexdigest()
+            schluessel = hashlib.sha1(f"{text}|{zeile}|{s['lang']}|v2".encode()).hexdigest()
             if not OHNE_BILDER and (cache.get(bn) != schluessel or not (ROOT / "vorschau" / bn).exists()):
                 auftraege.append(dict(datei=bn, h1=text, zeile=zeile, dach=dach, lang=s["lang"], thema=sorted(s["themen"])[0] if s["themen"] else ""))
                 cache[bn] = schluessel
             if (ROOT / "vorschau" / bn).exists() or not OHNE_BILDER:
-                t = re.sub(r'(<meta property="og:image" content=")https://grow-rechner\.com/vorschau/[^"?]+(\?v=\d+)?(")', rf'\1https://grow-rechner.com/vorschau/{bn}?v=1\3', t)
+                t = re.sub(r'(<meta property="og:image" content=")https://grow-rechner\.com/vorschau/[^"?]+(\?v=\d+)?(")', rf'\1https://grow-rechner.com/vorschau/{bn}?v=2\3', t)
         # 3. Zu lange Titel: Google schneidet nach etwa 60–65 Zeichen ab, den Markennamen zeigt es ohnehin an
         def titel_kuerzen(m):
             tt = m.group(1)

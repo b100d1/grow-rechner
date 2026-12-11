@@ -28,7 +28,7 @@ FOOT_EN = '''<a href="./">← All calculators</a><br><br>
 S = {
  "de": dict(
   datei="klima-rechner.html", pre="", lang="de", locale="de_DE",
-  url="https://grow-rechner.com/klima-rechner.html", bild="https://grow-rechner.com/vorschau/klima-rechner.jpg",
+  url="https://grow-rechner.com/klima-rechner.html", bild="https://grow-rechner.com/vorschau/klima-rechner.jpg?v=4",
   titel="Heizung &amp; Kühlung fürs Growzelt: Klima-Rechner | Grow-Rechner",
   desc="Wird dein Growzelt zu kalt oder zu heiß? Temperatur bei Licht an und aus, passende Heizung in Watt, nötige Abluft und Kühlleistung fürs Klimagerät.",
   nav='<a href="setup-planer.html">Setup-Planer</a><a href="mein-grow.html">Mein Grow</a><a href="diagnose.html">Diagnose</a><a href="ratgeber.html">Ratgeber</a><a class="sprache-link" href="en/heating-cooling-calculator.html" hreflang="en" lang="en">English</a>',
@@ -64,7 +64,7 @@ S = {
  ),
  "en": dict(
   datei="en/heating-cooling-calculator.html", pre="../", lang="en", locale="en_US",
-  url="https://grow-rechner.com/en/heating-cooling-calculator.html", bild="https://grow-rechner.com/vorschau/en-heating-cooling-calculator.jpg",
+  url="https://grow-rechner.com/en/heating-cooling-calculator.html", bild="https://grow-rechner.com/vorschau/en-heating-cooling-calculator.jpg?v=4",
   titel="Grow Tent Heating &amp; Cooling Calculator | Grow Calculator",
   desc="Will your grow tent get too cold or too hot? Temperature with lights on and off, heater size in watts, exhaust needed and AC cooling power in W and BTU.",
   nav='<a href="setup-planner.html">Setup Planner</a><a href="my-grow.html">My Grow</a><a href="diagnosis.html">Diagnosis</a><a class="sprache-link" href="../klima-rechner.html" hreflang="de" lang="de">Deutsch</a>',
