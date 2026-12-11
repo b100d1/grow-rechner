@@ -1,0 +1,116 @@
+/* ============================================================
+   GROW-RECHNER – Neue Startseite (TEST) im dunklen Grow-Room-Look
+   Nur für start-test.html. Farben gelten nur innerhalb von body.neu-start.
+   ============================================================ */
+body.neu-start {
+  --bg: #0b120d;
+  --card: #131d16;
+  --card2: #18261c;
+  --text: #e9f2ea;
+  --muted: #9fb5a5;
+  --border: #22342a;
+  --accent: #9be15d;      /* LED-Grün */
+  --accent-dunkel: #0b120d;
+  --violett: #b197fc;     /* Vollspektrum-Schimmer */
+  --terra: #e07a4f;
+  background: var(--bg);
+  color: var(--text);
+}
+body.neu-start a { color: var(--accent); }
+body.neu-start .kopfleiste { background: var(--bg); border-bottom: 1px solid var(--border); }
+body.neu-start .kopfleiste .marke { color: var(--text); }
+body.neu-start footer { color: var(--muted); }
+
+/* ---------- Kopfbereich ---------- */
+.n-held { position: relative; overflow: hidden; padding: 2.6rem max(1.2rem, calc((100% - 1180px) / 2 + 1.2rem)) 2rem; }
+.n-glow { position: absolute; inset: 0; height: 100%; pointer-events: none;
+  background: radial-gradient(40% 45% at 22% 18%, rgba(155, 225, 93, .22), transparent 70%),
+              radial-gradient(38% 40% at 82% 8%, rgba(177, 151, 252, .20), transparent 70%); }
+.n-held > *:not(.n-glow) { position: relative; }
+.n-dach { margin: 0 0 .8rem; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.n-held h1 { font-size: clamp(2.3rem, 8vw, 4.4rem); line-height: 1.02; margin: 0 0 .9rem; letter-spacing: -.02em; color: var(--text); }
+.n-held h1 span { background: linear-gradient(90deg, var(--accent), #d7f5a8 55%, var(--violett)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.n-unter { margin: 0 0 1.4rem; font-size: 1.08rem; color: var(--muted); max-width: 36rem; }
+
+.n-suche { position: relative; max-width: 40rem; }
+.n-suche input { width: 100%; font-size: 1.05rem; padding: 1rem 1.1rem 1rem 3rem; border-radius: 16px; border: 1px solid #2f4a37; background: rgba(19, 29, 22, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%239be15d' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") no-repeat 1.05rem center; color: var(--text); box-shadow: 0 0 0 4px rgba(155, 225, 93, .06); }
+.n-suche input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(155, 225, 93, .18); }
+.n-treffer { position: absolute; left: 0; right: 0; top: calc(100% + 6px); background: var(--card2); border: 1px solid var(--border); border-radius: 14px; padding: .35rem; z-index: 30; box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+.n-treffer a { display: flex; gap: .7rem; align-items: center; padding: .65rem .75rem; border-radius: 10px; color: var(--text); text-decoration: none; }
+.n-treffer a:hover, .n-treffer a.aktiv { background: rgba(155, 225, 93, .1); }
+.n-treffer small { color: var(--muted); display: block; }
+.n-treffer .leer { padding: .7rem .8rem; color: var(--muted); margin: 0; }
+
+.n-schnell { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.1rem; }
+.n-schnell a { display: inline-flex; align-items: center; gap: .45rem; padding: .62rem 1rem; border-radius: 999px; background: rgba(255,255,255,.05); border: 1px solid var(--border); color: var(--text); text-decoration: none; font-weight: 600; font-size: .95rem; }
+.n-schnell a:first-child { background: var(--accent); color: var(--accent-dunkel); border-color: var(--accent); }
+.n-schnell a:hover { border-color: var(--accent); }
+
+/* ---------- Hauptbereich ---------- */
+.n-main { max-width: 1180px; margin: 0 auto; padding: 0 1.2rem 2rem; }
+.n-neu { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; padding: .2rem 0 1.2rem; align-items: center; }
+.n-neu::-webkit-scrollbar { display: none; }
+.n-neu b { flex: none; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; background: var(--terra); color: #1b0f09; padding: .3rem .6rem; border-radius: 999px; }
+.n-neu a { flex: none; font-size: .9rem; color: var(--text); text-decoration: none; padding: .35rem .75rem; border: 1px solid var(--border); border-radius: 999px; background: var(--card); }
+
+.n-sprung { display: flex; gap: .45rem; overflow-x: auto; scrollbar-width: none; position: sticky; top: 0; z-index: 10; padding: .6rem 0; margin: .4rem 0 .6rem; background: linear-gradient(var(--bg) 70%, transparent); }
+.n-sprung::-webkit-scrollbar { display: none; }
+.n-sprung a { flex: none; padding: .45rem .85rem; border-radius: 999px; font-size: .88rem; font-weight: 600; background: var(--card); border: 1px solid var(--border); color: var(--text); text-decoration: none; }
+.n-sprung a:hover { border-color: var(--accent); }
+
+.n-gruppe { margin: 1.6rem 0 2rem; scroll-margin-top: 3.6rem; }
+.n-gruppe-kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: .8rem; }
+.n-gruppe h2 { margin: 0; font-size: 1.45rem; color: var(--text); }
+.n-gruppe-kopf p { margin: 0; color: var(--muted); font-size: .92rem; }
+
+/* Wischbare Reihe auf dem Handy, Raster am PC */
+.n-reihe { display: grid; grid-auto-flow: column; grid-auto-columns: 74%; gap: .8rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; scrollbar-width: none; }
+.n-reihe::-webkit-scrollbar { display: none; }
+@media (min-width: 560px) { .n-reihe { grid-auto-columns: 44%; } }
+@media (min-width: 900px) { .n-reihe { grid-auto-flow: row; grid-template-columns: repeat(5, 1fr); overflow: visible; } .n-ratgeber { grid-template-columns: repeat(3, 1fr); } }
+
+.n-kachel { scroll-snap-align: start; display: flex; flex-direction: column; gap: .35rem; padding: 1.1rem 1.1rem 1.2rem; border-radius: 18px; background: linear-gradient(160deg, var(--card2), var(--card)); border: 1px solid var(--border); color: var(--text) !important; text-decoration: none; transition: border-color .15s, transform .15s; }
+.n-kachel:hover { border-color: var(--accent); transform: translateY(-2px); }
+.n-symbol { width: 2.6rem; height: 2.6rem; border-radius: 12px; display: grid; place-items: center; background: rgba(155, 225, 93, .1); color: var(--accent); margin-bottom: .35rem; }
+.n-symbol svg { width: 1.4rem; height: 1.4rem; }
+.n-kachel b { font-size: 1.05rem; }
+.n-text { font-size: .88rem; color: var(--muted); line-height: 1.4; }
+
+/* Gruppe Probleme: große Diagnose-Karte statt einer einzelnen Kachel */
+.n-diagnose-link { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1rem; align-items: center; padding: 1.3rem; border-radius: 20px; text-decoration: none; color: var(--text) !important;
+  background: radial-gradient(120% 140% at 0% 0%, rgba(224, 122, 79, .28), transparent 55%), var(--card2); border: 1px solid #4a3326; }
+.n-diagnose-link .n-emoji { font-size: 2rem; grid-row: span 2; }
+.n-diagnose-link b { font-size: 1.15rem; display: block; }
+.n-diagnose-link span span { color: var(--muted); font-size: .92rem; }
+.n-diagnose-link em { grid-column: 2; font-style: normal; font-weight: 700; color: var(--terra); }
+.n-chips { display: flex; gap: .45rem; flex-wrap: wrap; margin-top: .8rem; }
+.n-chips a { font-size: .85rem; padding: .35rem .75rem; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); text-decoration: none; background: var(--card); }
+
+/* Ratgeber */
+.n-artikel { scroll-snap-align: start; display: flex; flex-direction: column; justify-content: space-between; gap: .8rem; min-height: 7.5rem; padding: 1.1rem; border-radius: 18px; background: var(--card); border: 1px solid var(--border); color: var(--text) !important; text-decoration: none; }
+.n-artikel small { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--violett); font-weight: 700; }
+.n-artikel b { font-size: 1rem; line-height: 1.3; }
+.n-alle { justify-content: center; align-items: center; border-style: dashed; color: var(--accent) !important; }
+
+/* Newsletter-Streifen */
+.n-nl { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.2rem; border-radius: 18px; margin: 1rem 0 1.6rem; background: linear-gradient(90deg, rgba(155, 225, 93, .14), rgba(177, 151, 252, .12)); border: 1px solid #2f4a37; }
+.n-nl .n-emoji { font-size: 1.8rem; }
+.n-nl div { flex: 1; }
+.n-nl p { margin: .15rem 0 0; color: var(--muted); font-size: .9rem; }
+.n-nl a { flex: none; font-weight: 700; padding: .55rem .9rem; border-radius: 999px; background: var(--accent); color: var(--accent-dunkel) !important; text-decoration: none; }
+
+/* Aufklappbare Abschnitte */
+.n-klappe { background: var(--card); border: 1px solid var(--border); border-radius: 18px; margin: .7rem 0; }
+.n-klappe summary { cursor: pointer; padding: 1.05rem 1.2rem; font-weight: 700; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; }
+.n-klappe summary::after { content: "+"; color: var(--accent); font-size: 1.3rem; line-height: 1; }
+.n-klappe[open] summary::after { content: "–"; }
+.n-klappe summary::-webkit-details-marker { display: none; }
+.n-klappe-inhalt { padding: 0 1.2rem 1.2rem; }
+
+/* Grow-Guide-Karte im dunklen Look */
+body.neu-start .gg { background: var(--card); border-color: var(--border); }
+body.neu-start .gg-kopf { background: linear-gradient(135deg, #1f4a2b, #173a22); }
+body.neu-start .gg-mail { background: var(--card2); }
+body.neu-start .gg-liste .gg-skizze { background: #e9f2ea; }
+.n-reihe[hidden] { display: none; }
+body.neu-start header.n-held { max-width: none; margin: 0; text-align: left; background: none; border: 0; border-radius: 0; }

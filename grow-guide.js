@@ -11,7 +11,8 @@
   if (typeof GROWGUIDE === "undefined") return;
   const EN = document.documentElement.lang === "en";
   const KEY = "grow-rechner:guide";
-  const ziel = document.querySelector("main .filter-leiste") || document.querySelector("main .kacheln");
+  const platz = document.getElementById("ggPlatz");
+  const ziel = platz || document.querySelector("main .filter-leiste") || document.querySelector("main .kacheln");
   if (!ziel) return;
 
   const T = EN ? {
@@ -91,7 +92,7 @@
   const karte = document.createElement("section");
   karte.className = "gg";
   karte.id = "growGuide";
-  ziel.before(karte);
+  if (platz) platz.appendChild(karte); else ziel.before(karte);
 
   const FARBEN = { keimen: "#cde3c9", keimling: "#9fc7a8", wachstum: "#5f9e6e", stretch: "#c9a227", bluete: "#b4542d", reife: "#5a3a5e", trocknen: "#8a8f80" };
 

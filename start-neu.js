@@ -1,0 +1,33 @@
+// ============================================================
+// GROW-RECHNER – Suche auf der neuen Startseite (TEST)
+// Durchsucht alle Rechner-Kacheln der Seite und zeigt Treffer unter dem Suchfeld.
+// ============================================================
+(function () {
+  "use strict";
+  const feld = document.getElementById("nSuche"), box = document.getElementById("nTreffer");
+  if (!feld || !box) return;
+  const EXTRA = { "duenger-rechner.html": "ml kanne düngen nährstoffe canna biobizz plagron schema", "zelt-rechner.html": "lüfter abluft filter aktivkohle rohrlüfter", "vpd-rechner.html": "luftfeuchte luftfeuchtigkeit temperatur klima", "licht-rechner.html": "lampe led watt ppfd dli", "diagnose.html": "gelb blätter mangel schimmel flecken krank", "giess-rechner.html": "wasser gießen topf", "erntezeit-rechner.html": "ernte wann fertig blüte", "klima-rechner.html": "heizung kalt warm winter sommer keller", "ec-rechner.html": "ec osmose wasser ppm", "stromkosten-rechner.html": "strom kosten kwh", "tagebuch.html": "notizen fotos csv controller vivosun" };
+  const alle = [...new Map([...document.querySelectorAll(".n-kachel")].map(a => [a.getAttribute("href"), a])).values()].map(a => ({
+    href: a.getAttribute("href"), name: a.querySelector("b").textContent, text: a.querySelector(".n-text").textContent,
+    such: (a.textContent + " " + (EXTRA[a.getAttribute("href")] || "")).toLowerCase()
+  }));
+  const sicher = s => String(s).replace(/[&<>"']/g, z => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[z]));
+  let wahl = 0, treffer = [];
+  function zeigen() {
+    const q = feld.value.trim().toLowerCase();
+    if (!q) { box.hidden = true; return; }
+    treffer = alle.filter(x => q.split(/\s+/).every(w => x.such.includes(w))).slice(0, 6);
+    wahl = 0;
+    box.innerHTML = treffer.length ? treffer.map((x, i) => `<a href="${x.href}"${i === 0 ? ' class="aktiv"' : ""}><span><b>${sicher(x.name)}</b><small>${sicher(x.text)}</small></span></a>`).join("")
+      : `<p class="leer">Nichts gefunden. Probier „Dünger“, „Lüfter“ oder „Luftfeuchte“.</p>`;
+    box.hidden = false;
+  }
+  feld.addEventListener("input", zeigen);
+  feld.addEventListener("keydown", e => {
+    if (box.hidden || !treffer.length) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); wahl = (wahl + (e.key === "ArrowDown" ? 1 : treffer.length - 1)) % treffer.length; [...box.querySelectorAll("a")].forEach((a, i) => a.classList.toggle("aktiv", i === wahl)); }
+    if (e.key === "Enter") { e.preventDefault(); location.href = treffer[wahl].href; }
+    if (e.key === "Escape") box.hidden = true;
+  });
+  document.addEventListener("click", e => { if (!e.target.closest(".n-suche")) box.hidden = true; });
+})();
