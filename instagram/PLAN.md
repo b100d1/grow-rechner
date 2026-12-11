@@ -32,6 +32,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-10 | Story | 15 Uhr: Teaser „Was kostet dein Zelt im Monat an Strom?“ + Umfrage „Unter 30 € / Über 30 € / Keine Ahnung“ (freie Fläche Mitte unten) | instagram/story-strom.jpg | erinnert |
 | 2026-12-10 | Beitrag | So viel Strom frisst ein Zelt (→ Stromkosten-Rechner) (getauscht mit 15.12., passt besser zur Zielgruppe) | instagram/19-strom | erinnert |
 | 2026-12-11 | Beitrag | 3 Teile, die in fast jedem Komplettset fehlen (→ Setup-Planer, passt zum neuen Ratgeber; auf Wunsch von Daniel) | instagram/60-komplettset | erinnert |
+| 2026-12-11 | Story | Neu: Grow-Guide für jeden Tag, Link-Sticker → grow-rechner.com/#growGuide | instagram/story-grow-guide.jpg | erinnert |
 | 2026-12-12 | Beitrag | ANZEIGE: Trocknen – Netz oder Beutel? (DryFerm, Code GROWRECHNER) | instagram/11-trocknen-netz-oder-beutel | geplant |
 | 2026-12-12 | Reel | Kurz-Reel: 4 Gründe für gelbe Blätter | druck/reel-kurz-gelb.mp4 | geplant |
 | 2026-12-13 | Reel | Werbe-Reel: Dein Grow. Alles berechnet. (Diagnose, Dünger, Setup, Stammbaum, Tagebuch) | druck/reel-werbung.mp4 | geplant |
