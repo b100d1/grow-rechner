@@ -297,6 +297,51 @@ EN_GUIDES.append(dict(
        ("How long do photoperiod strains flower?", "Indica-dominant strains take about <strong>7–9 weeks</strong>, sativa- and haze-dominant ones often <strong>10–14 weeks</strong>, counted from the switch to 12/12."),
        ("Why is my flowering taking longer than stated?", "The breeder's number is a guideline and on the short side. Cool nights, too little light, light leaks or stress often add one to two weeks.")]))
 
+EN_GUIDES.append(dict(
+  datei="en/guide-grow-tent-kit.html", lang="en", gegenstueck="ratgeber-growzelt-komplettset.html", bild="en-setup-planner",
+  titel="Grow Tent Kit: What Should Be Included? Checklist with Sizes and Costs",
+  beschreibung="Grow tent kit checklist: every part you need, the right LED wattage and fan size for 2×2 to 4×4 ft tents, rough costs, and how to spot a bad kit.",
+  h1="Grow tent kit: what should be included?",
+  intro="Which parts a complete kit really needs, which sizes fit which tent, and how to spot a bad kit.",
+  inhalt='''
+    <section class="card">
+      <h2>What every kit needs</h2>
+      <ol class="fehler-liste">
+        <li><div><b>Grow tent</b><span>Tight seams, a sturdy frame, light-proof zippers and ports for exhaust and cables.</span></div></li>
+        <li><div><b>LED grow light</b><span>What counts is the real power draw in watts, not a claim like "replaces 1000 W".</span></div></li>
+        <li><div><b>Inline fan with carbon filter</b><span>Removes heat and humidity and keeps the smell inside. Ideally an EC fan with a speed controller.</span></div></li>
+        <li><div><b>Ducting and clamps</b><span>Same diameter as the fan and filter.</span></div></li>
+        <li><div><b>Clip fan</b><span>Moves the air between the plants and helps prevent mold.</span></div></li>
+        <li><div><b>Timer and light hangers</b><span>For fixed light hours and the right distance to the plants.</span></div></li>
+        <li><div><b>Pots, soil and nutrients</b><span>Fabric pots with 15 to 20 liters (4 to 5 gallons) are a good start.</span></div></li>
+        <li><div><b>Thermo-hygrometer and pH meter</b><span>Missing from many kits but essential: without readings you are growing blind.</span></div></li>
+      </ol>
+      <h2>Which sizes fit which tent</h2>
+      <p>The values come from our <a href="setup-planner.html">setup planner</a> and assume LED in a room at normal temperature. LED = real power draw, cost = everything you need to start.</p>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Tent</th><th>Plants</th><th>LED</th><th>Fan</th><th>Cost</th></tr>
+        <tr><td><a href="grow-tent-60x60.html" style="white-space:nowrap">2×2 ft</a></td><td>1</td><td>100–150 W</td><td>4"</td><td>approx. 390–800 €</td></tr>
+        <tr><td><a href="grow-tent-80x80.html" style="white-space:nowrap">2.6×2.6 ft</a></td><td>2</td><td>180–270 W</td><td>4"</td><td>approx. 480–980 €</td></tr>
+        <tr><td><a href="grow-tent-100x100.html" style="white-space:nowrap">3.3×3.3 ft</a></td><td>2</td><td>280–420 W</td><td>4"</td><td>approx. 600–1,240 €</td></tr>
+        <tr><td><a href="grow-tent-120x120.html" style="white-space:nowrap">4×4 ft</a></td><td>3</td><td>410–610 W</td><td>5"</td><td>approx. 780–1,590 €</td></tr>
+      </table></div>
+      <p class="ideal">Rough prices in euros, without seeds, for everything you need to start. Only grow where it is legal for you. All sizes: <a href="grow-tent-sizes.html">grow tent sizes</a>.</p>
+      <h2>How to spot a bad kit</h2>
+      <ul>
+        <li><strong>Light too weak:</strong> if only an "equivalent" wattage is given and no real power draw, better skip it.</li>
+        <li><strong>No carbon filter</strong>, or a filter that moves less air than the fan.</li>
+        <li><strong>Fan without a controller:</strong> it always runs at full speed and is loud.</li>
+        <li><strong>Tent too small for the light:</strong> it gets too hot at the top.</li>
+      </ul>
+      <p>A kit is convenient but not always cheaper. Buying tent, light and exhaust separately often works out better. The <a href="setup-planner.html">setup planner</a> builds the right shopping list for your tent size.</p>
+    </section>''',
+  links=[("setup-planner.html", "Setup planner", "Complete shopping list with the right light, exhaust and costs for your tent."),
+         ("grow-tent-calculator.html", "Exhaust calculator", "Fan and filter sized exactly for your tent."),
+         ("light-calculator.html", "Light calculator", "Is the kit light strong enough for your tent?")],
+  faq=[("Is a grow tent kit worth it?", "For beginners often yes, because everything matches. But check the <strong>real wattage</strong> of the light and whether a <strong>carbon filter</strong> is included. Buying separately is sometimes better and not more expensive."),
+       ("Which kit for beginners?", "An <strong>80 × 80 cm (2.6×2.6 ft)</strong> kit with an LED of about <strong>180–270 W</strong> real power and a 4-inch fan with filter is a good start for up to 2 plants."),
+       ("What is often missing from kits?", "Usually a <strong>pH meter</strong>, a <strong>thermo-hygrometer</strong> and a <strong>timer</strong>. Without these three, the first grow gets hard.")]))
+
 # Übersicht der englischen Ratgeber
 _liste = "".join(f'''
       <a class="kachel" href="{g["datei"].split("/")[-1]}"><h2>{g["h1"]}</h2><p>{g["intro"]}</p></a>''' for g in EN_GUIDES)

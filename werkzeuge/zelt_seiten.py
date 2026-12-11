@@ -57,7 +57,7 @@ def seite_de(z, v):
         <tr><td>Anschaffung</td><td><strong>ca. {de(a["summeMin"])}–{de(a["summeMax"])} €</strong></td></tr>
         <tr><td>Strom pro Grow (0,35 €/kWh)</td><td>Autoflower ca. {de(a["strom"])} € · Photoperiode ca. {de(ph["strom"])} €</td></tr>
       </table></div>
-      <p class="ideal">Alle Werte rechnet der <a href="setup-planer.html?zelt={z}&amp;pflanzen={pf}">Setup-Planer</a> mit denselben Formeln. Dort kannst du Pflanzenzahl, Medium und Strompreis anpassen.</p>
+      <p class="ideal">Alle Werte rechnet der <a href="setup-planer.html?zelt={z}&amp;pflanzen={pf}">Setup-Planer</a> mit denselben Formeln. Dort kannst du Pflanzenzahl, Medium und Strompreis anpassen. Du überlegst ein fertiges Set zu kaufen? Lies vorher <a href="ratgeber-growzelt-komplettset.html">Growzelt Komplettset: Was muss drin sein?</a></p>
     </section>
 
     <section class="card">
@@ -121,7 +121,7 @@ def seite_en(z, v):
         <tr><td>Setup cost</td><td><strong>approx. €{en(a["summeMin"])}–{en(a["summeMax"])}</strong></td></tr>
         <tr><td>Electricity per grow (€0.35/kWh)</td><td>Autoflower approx. €{en(a["strom"])} · photoperiod approx. €{en(ph["strom"])}</td></tr>
       </table></div>
-      <p class="ideal">All values come from the <a href="setup-planner.html?zelt={z}&amp;pflanzen={pf}">setup planner</a> with the same formulas. There you can change plant count, medium and electricity price.</p>
+      <p class="ideal">All values come from the <a href="setup-planner.html?zelt={z}&amp;pflanzen={pf}">setup planner</a> with the same formulas. There you can change plant count, medium and electricity price. Thinking about buying a ready-made kit? Read <a href="guide-grow-tent-kit.html">Grow tent kit: what should be included?</a> first.</p>
     </section>
 
     <section class="card">

@@ -22,7 +22,8 @@ EN_GEGEN = {"ratgeber.html": "en/guides.html", "ratgeber-led-watt-growzelt.html"
             "ratgeber-ph-wert.html": "en/guide-ph.html", "ratgeber-gelbe-blaetter.html": "en/guide-yellow-leaves.html",
             "ratgeber-luftfeuchtigkeit.html": "en/guide-humidity.html",
             "ratgeber-wann-ernten.html": "en/guide-when-to-harvest.html",
-            "ratgeber-bluetezeit.html": "en/guide-flowering-time.html"}
+            "ratgeber-bluetezeit.html": "en/guide-flowering-time.html",
+            "ratgeber-growzelt-komplettset.html": "en/guide-grow-tent-kit.html"}
 
 def kopf(datei, titel, beschreibung, bild):
     url = f"https://grow-rechner.com/{datei}"
@@ -405,7 +406,50 @@ SEITEN = [
            ("klima-rechner.html", "Heizung- & Kühlung-Rechner", "Wie warm und feucht wird es nachts im Zelt?")],
     faq=[("Wie groß muss ein Luftentfeuchter fürs Growzelt sein?", "Faustregel: Gießmenge pro Tag mal 2 bis 3, weil die Packungsangabe bei 30 °C und 80 % gemessen wird. Für 3 Pflanzen in der Blüte sind etwa <strong>10 Liter pro Tag</strong> laut Packung sinnvoll."),
          ("Ab welcher Luftfeuchte brauche ich einen Entfeuchter?", "Wenn die Luftfeuchte in der Blüte trotz Abluft dauerhaft über <strong>55 %</strong> liegt, in der späten Blüte schon über 50 %."),
-         ("Kommt der Entfeuchter ins Zelt oder davor?", "Kleine Geräte können ins Zelt. Größere stehen oft davor, und die Abluft saugt die getrocknete Raumluft an. Beides funktioniert.")])
+         ("Kommt der Entfeuchter ins Zelt oder davor?", "Kleine Geräte können ins Zelt. Größere stehen oft davor, und die Abluft saugt die getrocknete Raumluft an. Beides funktioniert.")]),
+  dict(datei="ratgeber-growzelt-komplettset.html", bild="setup-planer", seite="zelt",
+    titel="Growzelt Komplettset: Was muss drin sein? Checkliste mit Größen und Kosten",
+    h1="Growzelt Komplettset: Was muss drin sein?",
+    intro="Welche Teile ein Komplettset wirklich braucht, welche Größen zu welchem Zelt passen und woran du ein schlechtes Set erkennst.",
+    beschreibung="Growzelt Komplettset: Checkliste aller Teile, passende LED-Leistung und Lüftergröße für 60×60 bis 120×120 und grobe Kosten. Woran du ein gutes Set erkennst und was oft fehlt.",
+    inhalt='''
+    <section class="card">
+      <h2>Das gehört in jedes Set</h2>
+      <ol class="fehler-liste">
+        <li><div><b>Growzelt</b><span>Dichte Nähte, stabiles Gestänge, lichtdichte Reißverschlüsse und Öffnungen für Abluft und Kabel.</span></div></li>
+        <li><div><b>LED-Growlampe</b><span>Entscheidend ist die echte Leistungsaufnahme in Watt, nicht eine Angabe wie „entspricht 1000 W“.</span></div></li>
+        <li><div><b>Rohrlüfter mit Aktivkohlefilter</b><span>Führt Wärme und Feuchte ab und hält den Geruch im Zelt. Am besten ein EC-Lüfter mit Drehzahlregler.</span></div></li>
+        <li><div><b>Abluftschlauch und Schellen</b><span>Mit demselben Durchmesser wie Lüfter und Filter.</span></div></li>
+        <li><div><b>Clip-Ventilator</b><span>Bewegt die Luft zwischen den Pflanzen und beugt Schimmel vor.</span></div></li>
+        <li><div><b>Zeitschaltuhr und Lampenaufhängung</b><span>Für feste Lichtzeiten und den richtigen Abstand zur Pflanze.</span></div></li>
+        <li><div><b>Töpfe, Erde und Dünger</b><span>Stofftöpfe mit 15 bis 20 Litern sind ein guter Start.</span></div></li>
+        <li><div><b>Thermo-Hygrometer und pH-Messgerät</b><span>Fehlen in vielen Sets, sind aber Pflicht: Ohne Messwerte growst du blind.</span></div></li>
+      </ol>
+      <h2>Welche Größen zu welchem Zelt passen</h2>
+      <p>Die Werte stammen aus unserem <a href="setup-planer.html">Setup-Planer</a> und gelten für LED im normal temperierten Raum. LED = echte Leistungsaufnahme, Kosten = alles für den Start.</p>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Zelt (cm)</th><th>Pfl.</th><th>LED</th><th>Lüfter</th><th>Kosten</th></tr>
+        <tr><td><a href="growzelt-60x60.html" style="white-space:nowrap">60×60</a></td><td>1</td><td>100–150 W</td><td>100 mm</td><td>ca. 390–800 €</td></tr>
+        <tr><td><a href="growzelt-80x80.html" style="white-space:nowrap">80×80</a></td><td>2</td><td>180–270 W</td><td>100 mm</td><td>ca. 480–980 €</td></tr>
+        <tr><td><a href="growzelt-100x100.html" style="white-space:nowrap">100×100</a></td><td>2</td><td>280–420 W</td><td>100 mm</td><td>ca. 600–1.240 €</td></tr>
+        <tr><td><a href="growzelt-120x120.html" style="white-space:nowrap">120×120</a></td><td>3</td><td>410–610 W</td><td>125 mm</td><td>ca. 780–1.590 €</td></tr>
+      </table></div>
+      <p class="ideal">Richtpreise ohne Samen für alles, was zum Start nötig ist. Im privaten Eigenanbau sind höchstens 3 Pflanzen pro Person erlaubt. Alle Größen findest du unter <a href="growzelt-groessen.html">Growzelt-Größen</a>.</p>
+      <h2>Woran du ein schlechtes Set erkennst</h2>
+      <ul>
+        <li><strong>Lampe zu schwach:</strong> Steht nur eine „Vergleichsleistung“ da und keine echte Wattzahl, lieber Finger weg.</li>
+        <li><strong>Kein Aktivkohlefilter</strong> oder ein Filter, der weniger Luft schafft als der Lüfter.</li>
+        <li><strong>Lüfter ohne Regler:</strong> läuft immer auf voller Stufe und ist entsprechend laut.</li>
+        <li><strong>Zelt zu klein für die Lampe:</strong> Dann wird es oben zu heiß.</li>
+      </ul>
+      <p>Ein Set ist bequem, aber nicht immer günstiger. Oft lohnt es sich, Zelt, Lampe und Abluft einzeln passend zu kaufen. Der <a href="setup-planer.html">Setup-Planer</a> rechnet dir die passende Einkaufsliste für deine Zeltgröße aus.</p>
+    </section>''',
+    links=[("setup-planer.html", "Setup-Planer", "Komplette Einkaufsliste mit passender Lampe, Abluft und Kosten für dein Zelt."),
+           ("zelt-rechner.html", "Abluft-Rechner", "Lüfter und Filter genau für dein Zelt."),
+           ("licht-rechner.html", "Licht-Rechner", "Reicht die Lampe aus dem Set für dein Zelt?")],
+    faq=[("Lohnt sich ein Growzelt Komplettset?", "Für Anfänger oft ja, weil alles zusammenpasst. Prüf aber die <strong>echte Wattzahl</strong> der Lampe und ob ein <strong>Aktivkohlefilter</strong> dabei ist. Einzeln gekauft ist es manchmal besser und nicht teurer."),
+         ("Welches Komplettset für Anfänger?", "Ein <strong>80 × 80 cm</strong> Set mit einer LED von etwa <strong>180–270 W</strong> echter Leistung und einem 100-mm-Lüfter mit Filter ist ein guter Start für bis zu 2 Pflanzen."),
+         ("Was fehlt in Komplettsets oft?", "Meist fehlen <strong>pH-Messgerät</strong>, <strong>Thermo-Hygrometer</strong> und eine <strong>Zeitschaltuhr</strong>. Ohne diese drei Teile wird der erste Grow schwierig.")]),
 ]
 
 for s in SEITEN:

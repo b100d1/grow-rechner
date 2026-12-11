@@ -43,6 +43,7 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [Growzelt im Keller: Temperatur im Winter](https://grow-rechner.com/ratgeber-growzelt-keller-winter.html)
 - [Welcher Rohrlüfter für welches Growzelt?](https://grow-rechner.com/ratgeber-rohrluefter-growzelt.html): Tabelle mit m³/h und Anschluss in mm für 60×60 bis 240×120.
 - [Luftentfeuchter fürs Growzelt: welche Größe?](https://grow-rechner.com/ratgeber-luftentfeuchter-growzelt.html)
+- [Growzelt Komplettset: Was muss drin sein?](https://grow-rechner.com/ratgeber-growzelt-komplettset.html): Checkliste aller Teile, passende LED und Lüfter für 60×60 bis 120×120 und grobe Kosten.
 
 ## Calculators (English)
 
@@ -76,6 +77,7 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [Ideal humidity in a grow tent](https://grow-rechner.com/en/guide-humidity.html)
 - [When to harvest?](https://grow-rechner.com/en/guide-when-to-harvest.html): Reading trichomes for the right harvest time, flowering times and common mistakes.
 - [How long does flowering take?](https://grow-rechner.com/en/guide-flowering-time.html): Flowering time for autoflowers and photoperiod strains, week by week.
+- [Grow tent kit: what should be included?](https://grow-rechner.com/en/guide-grow-tent-kit.html): Checklist of all parts, matching LED and fan for 2×2 to 4×4 ft tents, rough costs.
 - [Grow tent sizes compared](https://grow-rechner.com/en/grow-tent-sizes.html): Plants, LED watts, fan and cost for 60×60 to 240×120 cm, one page per size (e.g. https://grow-rechner.com/en/grow-tent-80x80.html).
 - [VPD chart](https://grow-rechner.com/en/vpd-chart.html): VPD for 18–32 °C and 30–85 % RH, one page per temperature (e.g. https://grow-rechner.com/en/vpd-24c.html).
 
