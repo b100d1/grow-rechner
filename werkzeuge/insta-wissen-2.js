@@ -265,9 +265,9 @@ module.exports = ({ punkt, schluss }) => ({
   ]],
   "61-trocknen-echte-daten": ["ernte", [
     [{ art: "t" }, `<div class="dach">Echte Daten aus meinem Zelt</div><div class="big">15 °C</div><h1>So lief mein Trocknen wirklich</h1><p>Die Messwerte von meinem Controller, Tag für Tag.</p>`],
-    [{}, `<div class="dach">Temperatur im Zelt (°C)</div>${trockenKurve(2, 5, 25, [15, 20], "°C", "#b4542d")}<p style="margin-top:18px">Bis zur Ernte etwa 20 °C, danach zum Trocknen runtergeregelt auf meist <b>15–16 °C</b>. Blau markiert: der 5. und 6.12. mit nur 7–10 °C.</p>`],
+    [{}, `<div class="dach">Temperatur im Zelt (°C)</div>${trockenKurve(2, 5, 25, [15, 20], "°C", "#b4542d")}<p style="margin-top:18px">Bis zur Ernte etwa 20 °C, danach zum Trocknen runtergeregelt auf meist <b>15–16 °C</b>. Blau markiert: Am 5. und 6.12. war die <b>Heizung ausgefallen</b>, nur 7–10 °C.</p>`],
     [{}, `<div class="dach">Luftfeuchte im Zelt (%)</div>${trockenKurve(3, 40, 80, [55, 62], "%", "#3b7dd8")}<p style="margin-top:18px">Beim Trocknen meist <b>52–60 %</b>. Am 7. und 8.12. ging es kurz runter auf 45–51 %.</p>`],
-    [{}, `<div class="dach">Was ich daraus lerne</div><ul class="liste check"><li>Die meisten Tage lagen <b>im Zielbereich</b>: kühl und langsam.</li><li>Zu kalt (7–10 °C) bremst das Trocknen. Bei Kälte steigt die Luftfeuchte schnell.</li><li>Unter 55 % trocknet es zu schnell: dann Abluft runter.</li><li>Fertig, wenn die Stiele knacken statt sich zu biegen.</li></ul>`],
+    [{}, `<div class="dach">Was ich daraus lerne</div><ul class="liste check"><li>Die meisten Tage lagen <b>im Zielbereich</b>: kühl und langsam.</li><li>Heizung ausgefallen: 7–10 °C bremsen das Trocknen. Ohne Aufzeichnung hätte ich das nie gemerkt.</li><li>Unter 55 % trocknet es zu schnell: dann Abluft runter.</li><li>Fertig, wenn die Stiele knacken statt sich zu biegen.</li></ul>`],
     [{}, punkt("📥", "Neu im Grow-Tagebuch", "Deine Controller-Daten als CSV-Datei hochladen, zum Beispiel vom VIVOSUN GrowHub. Daraus werden Tageswerte mit Minimum und Maximum und eine Kurve über den ganzen Grow.", "Die Datei bleibt auf deinem Handy, es gibt kein Konto und keinen Server.")],
     schluss("Probier's aus", "Grow-Tagebuch", "Messdaten importieren, Kurven ansehen, mit dem letzten Grow vergleichen. Kostenlos.", "Wie trocknest du: Zelt, Schrank oder Keller? 👇"),
   ]],

@@ -884,7 +884,7 @@ Was hat in deinem Set gefehlt? 👇
 ```
 So lief mein Trocknen wirklich 📈
 
-Das sind die echten Messwerte von meinem Controller, der Fühler hing im Zelt. Nach der Ernte runter auf 15–16 °C und 52–60 % Luftfeuchte, fast genau im Zielbereich. Zwei Tage waren mit 7–10 °C zu kalt, das bremst das Trocknen.
+Das sind die echten Messwerte von meinem Controller, der Fühler hing im Zelt. Nach der Ernte runter auf 15–16 °C und 52–60 % Luftfeuchte, fast genau im Zielbereich. Und dann ist mir zwei Tage die Heizung ausgefallen: nur 7–10 °C. Ohne die Aufzeichnung hätte ich das nie gemerkt.
 
 Neu: Deine Controller-Daten (CSV, z. B. VIVOSUN GrowHub) kannst du jetzt direkt ins Grow-Tagebuch laden. Link in der Bio.
 
