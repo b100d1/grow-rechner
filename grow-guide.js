@@ -1,0 +1,174 @@
+// ============================================================
+// GROW-RECHNER – Grow-Guide auf der Startseite (DE + EN)
+// ============================================================
+// Freiwillig einschalten: Keimdatum, Autoflower/Photo und Medium angeben,
+// dann zeigt die Startseite jeden Tag, was heute im Grow ansteht, mit
+// Zeitstrahl, Aufgaben zum Abhaken und einfachen Skizzen.
+// Alles bleibt auf dem Gerät (localStorage). Logik: grow-guide-kern.js
+// ============================================================
+(function () {
+  "use strict";
+  if (typeof GROWGUIDE === "undefined") return;
+  const EN = document.documentElement.lang === "en";
+  const KEY = "grow-rechner:guide";
+  const ziel = document.querySelector("main .filter-leiste") || document.querySelector("main .kacheln");
+  if (!ziel) return;
+
+  const T = EN ? {
+    teaserTitel: "🌱 New: your daily Grow Guide",
+    teaserText: "Enter your germination date and see every day what's due: topping, training, defoliating, checking trichomes. With a timeline of your whole grow.",
+    start: "Germination date", typ: "Type", photo: "Photoperiod", auto: "Autoflower", medium: "Medium", erde: "Soil", coco: "Coco", hydro: "Hydro",
+    los: "Start Grow Guide", heute: "Today in your grow", fertig: "done", alleFertig: "✅ All done for today. See you tomorrow!",
+    umgestellt: "🌙 Switched to 12/12 today", einst: "⚙️ Settings", aus: "Hide guide", speichern: "Save", bluete: "Flower start (12/12)",
+    mail: "", mailLink: "", zurRechner: "open", taeglich: "every day",
+    hinweis: "Guide values for beginners. Every plant is different, so always look at your plant first.", geplant: "planned",
+    wieder: "Show Grow Guide again", einrichten: "Set up my Grow Guide"
+  } : {
+    teaserTitel: "🌱 Neu: Dein täglicher Grow-Guide",
+    teaserText: "Keimdatum eintragen und jeden Tag sehen, was ansteht: toppen, herunterbinden, entlauben, Trichome prüfen. Mit Zeitstrahl über deinen ganzen Grow.",
+    start: "Keimdatum", typ: "Art", photo: "Photoperiodisch", auto: "Autoflower", medium: "Medium", erde: "Erde", coco: "Coco", hydro: "Hydro",
+    los: "Grow-Guide starten", heute: "Heute in deinem Grow", fertig: "erledigt", alleFertig: "✅ Alles erledigt für heute. Bis morgen!",
+    umgestellt: "🌙 Heute auf 12/12 umgestellt", einst: "⚙️ Einstellungen", aus: "Guide ausblenden", speichern: "Speichern", bluete: "Blütestart (12/12)",
+    mail: "📬 Lieber jeden Morgen per Mail? Täglicher Grow-Guide per Mail", mailLink: "newsletter.html", zurRechner: "öffnen", taeglich: "täglich",
+    hinweis: "Richtwerte für Einsteiger. Jede Pflanze ist anders, schau immer zuerst auf deine Pflanze.", geplant: "geplant",
+    wieder: "Grow-Guide wieder anzeigen", einrichten: "Grow-Guide einrichten"
+  };
+
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const heute = iso(new Date());
+  const tageZwischen = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 86400000);
+  const sicher = s => String(s).replace(/[&<>"']/g, z => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[z]));
+  const lesen = () => { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { return null; } };
+  const schreiben = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
+
+  // Vorschlag aus dem Grow-Tagebuch (aktiver Grow) übernehmen
+  function ausTagebuch() {
+    try {
+      const D = JSON.parse(localStorage.getItem("grow-rechner:tagebuch2"));
+      if (!D || !D.grows || !D.grows.length) return null;
+      const aktiv = localStorage.getItem("grow-rechner:tagebuch2-aktiv");
+      const g = D.grows.find(x => x.id === aktiv) || D.grows.slice().sort((a, b) => (b.start || "").localeCompare(a.start || ""))[0];
+      if (!g || !g.start) return null;
+      const d = new Date(g.start + "T12:00:00");
+      if (Number.isFinite(g.bluete)) d.setDate(d.getDate() + g.bluete);
+      return { start: g.start, medium: g.medium || "erde", bluete: Number.isFinite(g.bluete) ? iso(d) : null };
+    } catch (e) { return null; }
+  }
+
+  // ---------- Stil (nur für diese Karte) ----------
+  const css = document.createElement("style");
+  css.textContent = `
+  .gg{background:var(--card,#fffdf8);border:1px solid var(--border,#e0d6c2);border-radius:18px;overflow:hidden;margin:0 0 1.4rem}
+  .gg-kopf{background:#2f5e3b;color:#f4efe4;padding:1.1rem 1.2rem .9rem}
+  .gg-kopf small{display:block;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem;color:#cde3c9}
+  .gg-kopf h2{margin:.2rem 0 .1rem;font-size:1.35rem;color:#f4efe4}
+  .gg-kopf p{margin:0;font-size:.9rem;opacity:.9}
+  .gg-zeit{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:.9rem 0 .35rem;position:relative;background:rgba(255,255,255,.15)}
+  .gg-zeit span{display:block;height:100%}
+  .gg-pin{position:absolute;top:-5px;width:4px;height:22px;background:#fff;border-radius:2px;box-shadow:0 0 0 2px #2f5e3b}
+  .gg-leg{display:flex;justify-content:space-between;font-size:.68rem;color:#cde3c9;gap:.2rem}
+  .gg-leg b{color:#fff}
+  .gg-liste{list-style:none;margin:0;padding:.4rem 1.2rem}
+  .gg-liste li{display:grid;grid-template-columns:auto 1fr;gap:.7rem;padding:.85rem 0;border-bottom:1px solid var(--border,#e0d6c2)}
+  .gg-liste li:last-child{border-bottom:0}
+  .gg-liste input{width:1.35rem;height:1.35rem;margin-top:.15rem;accent-color:#2f5e3b}
+  .gg-liste b{font-size:1.02rem}
+  .gg-liste p{margin:.2rem 0 0;font-size:.92rem;color:var(--muted,#5d6559);line-height:1.45}
+  .gg-liste .gg-tag{font-size:.7rem;font-weight:700;color:#3b7dd8;margin-left:.4rem;text-transform:uppercase;letter-spacing:.04em}
+  .gg-liste .gg-skizze{margin-top:.5rem;background:#f4efe4;border-radius:12px;display:inline-block;padding:.3rem .6rem}
+  .gg-liste li.gg-ok b,.gg-liste li.gg-ok p{opacity:.45;text-decoration:line-through}
+  .gg-fuss{padding:.2rem 1.2rem 1.1rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+  .gg-fuss button{font-size:.85rem;padding:.45rem .8rem}
+  .gg-fuss .gg-klein{background:none;border:0;color:var(--muted,#5d6559);text-decoration:underline;padding:.2rem;cursor:pointer}
+  .gg-mail{display:block;margin:0 1.2rem 1rem;padding:.7rem .9rem;border-radius:12px;background:#f4efe4;font-weight:600;font-size:.92rem;text-decoration:none}
+  .gg-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;padding:1rem 1.2rem .4rem}
+  .gg-form label{font-size:.85rem;font-weight:700;display:block;margin-bottom:.25rem}
+  .gg-hinweis{font-size:.78rem;color:var(--muted,#5d6559);padding:0 1.2rem 1rem;margin:0}
+  .gg-alle{padding:.6rem 1.2rem;margin:0;font-weight:600;color:#2f5e3b}
+  `;
+  document.head.appendChild(css);
+
+  const karte = document.createElement("section");
+  karte.className = "gg";
+  karte.id = "growGuide";
+  ziel.before(karte);
+
+  const FARBEN = { keimen: "#cde3c9", keimling: "#9fc7a8", wachstum: "#5f9e6e", stretch: "#c9a227", bluete: "#b4542d", reife: "#5a3a5e", trocknen: "#8a8f80" };
+
+  function formular(s) {
+    const v = s || ausTagebuch() || {};
+    return `<div class="gg-form">
+      <div><label for="ggStart">${T.start}</label><input id="ggStart" type="date" value="${v.start || heute}" max="${heute}"></div>
+      <div><label for="ggTyp">${T.typ}</label><select id="ggTyp"><option value="photo"${v.auto ? "" : " selected"}>${T.photo}</option><option value="auto"${v.auto ? " selected" : ""}>${T.auto}</option></select></div>
+      <div><label for="ggMedium">${T.medium}</label><select id="ggMedium">${["erde", "coco", "hydro"].map(m => `<option value="${m}"${(v.medium || "erde") === m ? " selected" : ""}>${T[m]}</option>`).join("")}</select></div>
+      <div id="ggBluetefeld"${v.auto ? " hidden" : ""}><label for="ggBluete">${T.bluete} <small>${EN ? "(if switched)" : "(falls umgestellt)"}</small></label><input id="ggBluete" type="date" value="${v.bluete || ""}" max="${heute}"></div>
+    </div>`;
+  }
+  function formWerte(alt) {
+    const auto = document.getElementById("ggTyp").value === "auto";
+    return { ...(alt || {}), an: true, start: document.getElementById("ggStart").value || heute, auto, medium: document.getElementById("ggMedium").value,
+      bluete: auto ? null : (document.getElementById("ggBluete").value || null), erledigt: (alt && alt.erledigt) || {} };
+  }
+
+  function zeichne() {
+    const s = lesen();
+    if (s && s.an === false) {
+      karte.className = "";
+      karte.innerHTML = `<p style="margin:0 0 1rem;text-align:right"><button type="button" class="zuruecksetzen" data-gg="wieder">${T.wieder}</button></p>`;
+      return;
+    }
+    karte.className = "gg";
+    if (!s || !s.start) {
+      karte.innerHTML = `<div class="gg-kopf"><small>Grow-Guide</small><h2>${T.teaserTitel}</h2><p>${T.teaserText}</p></div>
+        <div id="ggEinrichten" hidden>${formular(null)}<div class="gg-fuss"><button type="button" data-gg="los">${T.los}</button></div></div>
+        <div class="gg-fuss" id="ggTeaserFuss"><button type="button" data-gg="oeffnen">${T.einrichten}</button></div>
+        ${T.mailLink ? `<a class="gg-mail" href="${T.mailLink}">${T.mail} →</a>` : ""}`;
+      return;
+    }
+    const tage = tageZwischen(s.start, heute);
+    const bluete = s.bluete ? tageZwischen(s.start, s.bluete) : null;
+    const r = GROWGUIDE.tag({ tage, auto: s.auto, bluete, medium: s.medium, lang: EN ? "en" : "de" });
+    const ende = r.phasen[r.phasen.length - 1].bis;
+    const balken = r.phasen.map(p => `<span title="${sicher(p.name)}" style="width:${(p.bis - p.von) / ende * 100}%;background:${FARBEN[p.k]}"></span>`).join("");
+    const pin = Math.min(100, r.tage / ende * 100);
+    const leg = [r.phasen[0], r.phasen[2], r.phasen[4], r.phasen[6]].map(p => p.k === r.phase.k ? `<b>${p.name}</b>` : p.name).join("<span>·</span>");
+    const erledigt = s.erledigt || {};
+    const aufgaben = r.aufgaben.filter(a => !(a.einmal && erledigt[a.id] && erledigt[a.id] !== heute));
+    const ok = a => erledigt[a.id] === heute || (a.einmal && erledigt[a.id]);
+    const liste = aufgaben.map(a => `<li class="${ok(a) ? "gg-ok" : ""}"><input type="checkbox" data-id="${a.id}"${ok(a) ? " checked" : ""} aria-label="${sicher(a.titel)} ${T.fertig}">
+      <div><b>${sicher(a.titel)}</b>${a.taeglich ? `<span class="gg-tag">${T.taeglich}</span>` : ""}<p>${sicher(a.text)}${a.link ? ` <a href="${a.link}">${T.zurRechner} →</a>` : ""}</p>
+      ${a.skizze ? `<div class="gg-skizze">${GROWGUIDE.skizze(a.skizze, EN ? "en" : "de")}</div>` : ""}</div></li>`).join("");
+    const alleFertig = aufgaben.length && aufgaben.every(ok);
+    karte.innerHTML = `<div class="gg-kopf"><small>${T.heute}</small><h2>${sicher(r.tagText)}</h2><p>${sicher(r.ernteText)}${s.bluete || s.auto ? "" : ` (${T.geplant})`}</p>
+        <div class="gg-zeit">${balken}<i class="gg-pin" style="left:calc(${pin}% - 2px)"></i></div>
+        <div class="gg-leg">${leg}</div></div>
+      ${alleFertig ? `<p class="gg-alle">${T.alleFertig}</p>` : ""}
+      <ul class="gg-liste">${liste}</ul>
+      <div class="gg-fuss">${!s.auto && !s.bluete && r.tage >= 21 ? `<button type="button" data-gg="umgestellt">${T.umgestellt}</button>` : ""}
+        <button type="button" class="gg-klein" data-gg="einst">${T.einst}</button><button type="button" class="gg-klein" data-gg="aus">${T.aus}</button></div>
+      <div id="ggEinst" hidden>${formular(s)}<div class="gg-fuss"><button type="button" data-gg="speichern">${T.speichern}</button></div></div>
+      ${T.mailLink ? `<a class="gg-mail" href="${T.mailLink}">${T.mail} →</a>` : ""}
+      <p class="gg-hinweis">${T.hinweis}</p>`;
+  }
+
+  karte.addEventListener("change", e => {
+    if (e.target.id === "ggTyp") { const f = document.getElementById("ggBluetefeld"); if (f) f.hidden = e.target.value === "auto"; return; }
+    if (!e.target.dataset.id) return;
+    const s = lesen(); if (!s) return;
+    s.erledigt = s.erledigt || {};
+    if (e.target.checked) s.erledigt[e.target.dataset.id] = heute; else delete s.erledigt[e.target.dataset.id];
+    schreiben(s); zeichne();
+  });
+  karte.addEventListener("click", e => {
+    const k = e.target.dataset && e.target.dataset.gg;
+    if (!k) return;
+    const s = lesen();
+    if (k === "los" || k === "speichern") { schreiben(formWerte(s)); zeichne(); }
+    else if (k === "umgestellt" && s) { s.bluete = heute; schreiben(s); zeichne(); }
+    else if (k === "oeffnen") { document.getElementById("ggEinrichten").hidden = false; document.getElementById("ggTeaserFuss").hidden = true; }
+    else if (k === "einst") { const el = document.getElementById("ggEinst"); el.hidden = !el.hidden; }
+    else if (k === "aus") { schreiben({ ...(s || {}), an: false }); zeichne(); }
+    else if (k === "wieder") { schreiben({ ...(s || {}), an: true }); zeichne(); }
+  });
+  zeichne();
+})();

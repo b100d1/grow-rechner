@@ -85,6 +85,12 @@ SEITEN.append(("newsletter.html", "Grow-Plan per Mail: deine Düngung jeden Mont
         <li>Einen <strong>Tipp der Woche</strong> passend zu deiner Phase.</li>
       </ul>
     </section>
+    <section class="card">
+      <h2>Neu: Täglicher Grow-Guide 🌱</h2>
+      <p>Wer mag, bekommt zusätzlich <strong>jeden Morgen</strong> eine kurze Mail mit dem, was heute im Grow ansteht: toppen, herunterbinden, entlauben, Schimmel-Check, Trichome prüfen. Oben siehst du auf einem <strong>Zeitstrahl</strong>, wo dein Grow gerade steht, unten die Düngermengen der Woche.</p>
+      <p>Einfach bei der Anmeldung das Häkchen <strong>„Täglicher Grow-Guide“</strong> setzen. Das Gleiche gibt es auch ohne Mail direkt auf der <a href="./#growGuide">Startseite</a>.</p>
+      <p style="margin-bottom:0"><img src="bilder/grow-guide-mail.jpg" alt="Beispiel einer täglichen Grow-Guide-Mail mit Zeitstrahl und Aufgaben" width="420" height="560" loading="lazy" style="max-width:100%;height:auto;border-radius:14px;border:1px solid var(--border)"></p>
+    </section>
     <section class="card ergebnis">
       <h2>Jetzt anmelden</h2>
       <p class="ideal" data-newsletter-aus>Die Anmeldung wird gerade eingerichtet und ist in Kürze hier verfügbar.</p>
