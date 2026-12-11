@@ -126,7 +126,7 @@ def seite(key, v, lang):
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="https://grow-rechner.com/vorschau/{"en-nutrient-calculator" if en else "duenger-rechner"}.jpg?v=3">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="{p}style.css?v=23">
+  <link rel="stylesheet" href="{p}style.css?v=24">
   <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
   <link rel="icon" href="{p}favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
@@ -200,7 +200,7 @@ def seite(key, v, lang):
     }})();
   </script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="{p}menue.js?v=14"></script>
+  <script src="{p}menue.js?v=15"></script>
   <script src="{p}ui.js"></script>
 </body>
 </html>
@@ -234,7 +234,7 @@ def uebersicht(lang):
   <meta property="og:description" content="{E(desc)}">
   <meta property="og:url" content="https://grow-rechner.com/{datei}">
   <meta property="og:image" content="https://grow-rechner.com/vorschau/{"en-nutrient-calculator" if en else "duenger-rechner"}.jpg?v=3">
-  <link rel="stylesheet" href="{p}style.css?v=23">
+  <link rel="stylesheet" href="{p}style.css?v=24">
   <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="{p}manifest.webmanifest">
   <meta name="theme-color" content="#2f5e3b">
@@ -254,7 +254,7 @@ def uebersicht(lang):
     {'<a href="./">← All calculators</a><br><br>For adults only. All information without guarantee.<br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a>' if en else '<a href="./">← Alle Rechner</a><br><br>Grow-Rechner – Informationen für den legalen Eigenanbau gemäß KCanG, ab 18 Jahren. Alle Angaben ohne Gewähr.<br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a>'}
   </footer>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="{p}menue.js?v=14"></script>
+  <script src="{p}menue.js?v=15"></script>
   <script src="{p}ui.js"></script>
 </body>
 </html>

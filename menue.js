@@ -124,4 +124,8 @@
   const s = document.createElement("script");
   s.src = ich.src.replace(/menue\.js(\?.*)?$/, "teilen-extra.js?v=1"); s.defer = true;
   document.body.appendChild(s);
+  // Rechner-Layout: zweispaltig am PC, Ergebnis-Leiste auf dem Handy
+  const r = document.createElement("script");
+  r.src = ich.src.replace(/menue\.js(\?.*)?$/, "rechner-layout.js?v=1"); r.defer = true;
+  document.body.appendChild(r);
 })();

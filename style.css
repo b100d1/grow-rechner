@@ -939,3 +939,16 @@ span.sb-knoten { cursor: default; }
 :root:not([data-theme="light"]) h1 { color: var(--text); }
 :root:not([data-theme="light"]) input, :root:not([data-theme="light"]) select, :root:not([data-theme="light"]) textarea { background-color: #0f1912; color: var(--text); border-color: #2c4434; }
 :root:not([data-theme="light"]) input:focus, :root:not([data-theme="light"]) select:focus, :root:not([data-theme="light"]) textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(155, 225, 93, .15); }
+
+/* ---------- Rechner: zweispaltig am PC, Ergebnis-Leiste auf dem Handy (rechner-layout.js) ---------- */
+body.rl-breit main, body.rl-breit header, body.rl-breit .kopfleiste, body.rl-breit footer { max-width: 1180px; }
+.rl-raster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+.rl-raster > div > .card:first-child { margin-top: 0; }
+.rl-rechts { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; scrollbar-width: thin; border-radius: 16px; }
+.rl-rechts > .card { margin-top: 0; }
+.rl-leiste { position: fixed; left: .75rem; right: .75rem; bottom: calc(.75rem + env(safe-area-inset-bottom)); z-index: 40; display: flex; align-items: center; gap: .6rem; padding: .7rem .9rem; border-radius: 14px; border: 1px solid var(--accent); background: var(--card); color: var(--text); box-shadow: 0 10px 30px rgba(0, 0, 0, .35); font: inherit; text-align: left; cursor: pointer; margin: 0; }
+.rl-leiste[hidden] { display: none; }
+.rl-l-titel { flex: none; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.rl-l-text { flex: 1; font-weight: 700; font-size: .95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rl-l-pfeil { flex: none; color: var(--accent); font-weight: 700; }
+@media (min-width: 1100px) { .rl-leiste { display: none !important; } }
