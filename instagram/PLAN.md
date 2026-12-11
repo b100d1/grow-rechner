@@ -39,7 +39,8 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-13 | Beitrag | Die Wiege-Methode beim Gießen (vom 11.12. verschoben, Reel am frühen Abend, Beitrag später) | instagram/08-giessen | geplant |
 | 2026-12-14 | Story | Was brauchst du alles? Link-Sticker → grow-rechner.com/setup-planer.html (Partnerlinks grow-shop24 dort) | instagram/story-setup-planer.jpg | geplant |
 | 2026-12-14 | Beitrag | Genetik-Serie 2: Woher kommt eigentlich Wedding Cake? | instagram/14-genetik-wedding-cake | geplant |
-| 2026-12-15 | Beitrag | Welcher Lüfter passt? | instagram/06-abluft | geplant |
+| 2026-12-15 | Beitrag | So lief mein Trocknen wirklich: echte Controller-Daten (→ Grow-Tagebuch, CSV-Import) | instagram/61-trocknen-echte-daten | geplant |
+| Reserve | Beitrag | Welcher Lüfter passt? (alter Stil, bei Bedarf neu rendern) | instagram/06-abluft | Reserve |
 | 2026-12-16 | Beitrag | Wie viel Licht braucht deine Pflanze? PPFD & DLI | instagram/21-ppfd | geplant |
 | 2026-12-16 | Reel | Kurz-Reel: 3 PPFD-Stufen (passt zum Licht-Post) | druck/reel-kurz-licht.mp4 | geplant |
 | 2026-12-17 | Beitrag | Was kostet eine Growbox? (vom 15.12. verschoben) | instagram/09-was-kostet-growbox | geplant |

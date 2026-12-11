@@ -879,3 +879,16 @@ Was hat in deinem Set gefehlt? 👇
 
 #growzelt #growbox #homegrow #growtips #indoorgarden #growrechner
 ```
+
+### 61-trocknen-echte-daten (Di 15.12.)
+```
+So lief mein Trocknen wirklich 📈
+
+Das sind die echten Messwerte von meinem Controller, der Fühler hing im Zelt. Nach der Ernte runter auf 15–16 °C und 52–60 % Luftfeuchte, fast genau im Zielbereich. Zwei Tage waren mit 7–10 °C zu kalt, das bremst das Trocknen.
+
+Neu: Deine Controller-Daten (CSV, z. B. VIVOSUN GrowHub) kannst du jetzt direkt ins Grow-Tagebuch laden. Link in der Bio.
+
+Wie trocknest du: Zelt, Schrank oder Keller? 👇
+
+#trocknen #ernte #homegrow #growzelt #growtips #indoorgarden #growrechner
+```

@@ -1,4 +1,27 @@
 // Wissens-Karussells 31–59 (Feiertage und Januar 2027). Eingebunden von insta-wissen.js.
+
+// Echte Messdaten von Daniels Controller (VIVOSUN GrowHub, Fühler im Zelt, alle 8 Stunden), 26.11.–11.12.2026
+const TROCKNEN_DATEN = [["11-26",1,20.2,46],["11-26",9,19.7,48],["11-26",17,20.6,45],["11-27",1,20.4,47],["11-27",9,20.0,49],["11-27",17,20.3,48],["11-28",1,21.4,47],["11-28",9,20.9,48],["11-28",17,20.7,48],["11-29",1,20.6,48],["11-29",9,20.1,49],["11-29",17,20.1,49],["11-30",1,20.7,49],["11-30",9,20.3,56],["11-30",17,20.9,54],["12-01",1,21.0,53],["12-01",9,21.8,53],["12-01",17,21.2,53],["12-02",1,20.9,51],["12-02",9,21.4,53],["12-02",17,20.8,55],["12-03",1,12.0,73],["12-03",9,16.4,59],["12-03",17,16.5,57],["12-04",1,16.3,59],["12-04",9,16.0,57],["12-04",17,15.7,56],["12-05",1,15.8,52],["12-05",9,10.2,57],["12-05",17,9.1,60],["12-06",1,8.2,62],["12-06",9,8.7,58],["12-06",17,7.3,63],["12-07",1,15.1,45],["12-07",9,15.2,46],["12-07",17,15.1,48],["12-08",1,15.6,48],["12-08",9,16.2,51],["12-08",17,15.8,54],["12-09",1,15.2,54],["12-09",9,15.4,53],["12-09",17,15.7,56],["12-10",9,15.9,58],["12-10",17,16.1,60],["12-11",1,15.5,57],["12-11",9,16.3,48],["12-11",17,15.1,52]];
+function trockenKurve(idx, min, max, band, einheit, farbe) {
+  const W = 900, H = 520, L = 70, R = 20, O = 30, U = 60, n = TROCKNEN_DATEN.length;
+  const x = i => L + i / (n - 1) * (W - L - R), y = v => O + (1 - (v - min) / (max - min)) * (H - O - U);
+  const start = TROCKNEN_DATEN.findIndex(d => d[0] >= "12-03");
+  const kalt = TROCKNEN_DATEN.map((d, i) => [d, i]).filter(([d]) => d[0] === "12-05" || d[0] === "12-06").map(([, i]) => i);
+  const linie = TROCKNEN_DATEN.map((d, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(d[idx]).toFixed(1)}`).join(" ");
+  const raster = [0, 1, 2, 3, 4].map(k => { const v = min + (max - min) * k / 4; return `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#e0d6c2" stroke-width="2"/><text x="${L - 12}" y="${y(v) + 9}" font-size="26" text-anchor="end" fill="#5d6559">${Math.round(v)}</text>`; }).join("");
+  const tage = ["11-26", "12-01", "12-06", "12-11"].map(t => { const i = TROCKNEN_DATEN.findIndex(d => d[0] === t); return `<text x="${x(i)}" y="${H - 18}" font-size="26" text-anchor="middle" fill="#5d6559">${t.slice(3)}.${t.slice(0, 2)}.</text>`; }).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" font-family="S">
+    <rect x="${x(start)}" y="${O}" width="${W - R - x(start)}" height="${H - O - U}" fill="#e4c9ea" opacity=".35"/>
+    <rect x="${L}" y="${y(band[1])}" width="${W - L - R}" height="${y(band[0]) - y(band[1])}" fill="#5f9e6e" opacity=".22"/>
+    ${raster}
+    <rect x="${x(kalt[0]) - 8}" y="${O}" width="${x(kalt[kalt.length - 1]) - x(kalt[0]) + 16}" height="${H - O - U}" fill="#3b7dd8" opacity=".14"/>
+    <path d="${linie}" fill="none" stroke="${farbe}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="${x(start)}" x2="${x(start)}" y1="${O}" y2="${H - U}" stroke="#5a3a5e" stroke-width="3" stroke-dasharray="8 6"/>
+    <text x="${x(start) + 10}" y="${O + 30}" font-size="26" font-weight="700" fill="#5a3a5e">Trocknen ab 03.12.</text>
+    <text x="${L + 8}" y="${y(band[0]) - 10}" font-size="24" font-weight="700" fill="#2f5e3b">Ziel ${band[0]}–${band[1]} ${einheit}</text>
+    ${tage}</svg>`;
+}
+
 module.exports = ({ punkt, schluss }) => ({
   "31-winter-grow": ["klima", [
     [{ art: "t" }, `<div class="dach">Wintergrow</div><div class="big">16 °C</div><h1>Zu kalt im Zelt?</h1><p>So bleibt dein Zelt im Keller oder auf dem Dachboden warm.</p>`],
@@ -239,5 +262,13 @@ module.exports = ({ punkt, schluss }) => ({
     [{}, punkt("3", "Zeitschaltuhr", "Die Pflanze braucht feste Lichtzeiten, im Wachstum meist 18/6, in der Blüte 12/12. Von Hand ein- und ausschalten klappt auf Dauer nicht.", "Eine mechanische Uhr reicht völlig, wenn sie die Wattzahl der Lampe schafft.")],
     [{}, `<div class="dach">Und prüfen</div><ul class="liste check"><li>Echte Wattzahl der LED, keine „Vergleichsleistung“</li><li>Aktivkohlefilter dabei und passend zum Lüfter</li><li>Lüfter mit Drehzahlregler</li></ul>`],
     schluss("Passend zu deinem Zelt", "Setup-Planer", "Die komplette Einkaufsliste mit passender Lampe, Abluft und Kosten für deine Zeltgröße.", "Was hat in deinem Set gefehlt? 👇"),
+  ]],
+  "61-trocknen-echte-daten": ["ernte", [
+    [{ art: "t" }, `<div class="dach">Echte Daten aus meinem Zelt</div><div class="big">15 °C</div><h1>So lief mein Trocknen wirklich</h1><p>Die Messwerte von meinem Controller, Tag für Tag.</p>`],
+    [{}, `<div class="dach">Temperatur im Zelt (°C)</div>${trockenKurve(2, 5, 25, [15, 20], "°C", "#b4542d")}<p style="margin-top:18px">Bis zur Ernte etwa 20 °C, danach zum Trocknen runtergeregelt auf meist <b>15–16 °C</b>. Blau markiert: der 5. und 6.12. mit nur 7–10 °C.</p>`],
+    [{}, `<div class="dach">Luftfeuchte im Zelt (%)</div>${trockenKurve(3, 40, 80, [55, 62], "%", "#3b7dd8")}<p style="margin-top:18px">Beim Trocknen meist <b>52–60 %</b>. Am 7. und 8.12. ging es kurz runter auf 45–51 %.</p>`],
+    [{}, `<div class="dach">Was ich daraus lerne</div><ul class="liste check"><li>Die meisten Tage lagen <b>im Zielbereich</b>: kühl und langsam.</li><li>Zu kalt (7–10 °C) bremst das Trocknen. Bei Kälte steigt die Luftfeuchte schnell.</li><li>Unter 55 % trocknet es zu schnell: dann Abluft runter.</li><li>Fertig, wenn die Stiele knacken statt sich zu biegen.</li></ul>`],
+    [{}, punkt("📥", "Neu im Grow-Tagebuch", "Deine Controller-Daten als CSV-Datei hochladen, zum Beispiel vom VIVOSUN GrowHub. Daraus werden Tageswerte mit Minimum und Maximum und eine Kurve über den ganzen Grow.", "Die Datei bleibt auf deinem Handy, es gibt kein Konto und keinen Server.")],
+    schluss("Probier's aus", "Grow-Tagebuch", "Messdaten importieren, Kurven ansehen, mit dem letzten Grow vergleichen. Kostenlos.", "Wie trocknest du: Zelt, Schrank oder Keller? 👇"),
   ]],
 });
