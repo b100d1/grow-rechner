@@ -866,3 +866,16 @@ Was schafft deine Lampe? Licht-Rechner auf grow-rechner.com, Link in der Bio �
 
 #growlicht #ledgrow #growtips #homegrow #growzelt #indoorgarden #growrechner
 ```
+
+### 60-komplettset (Do 11.12.)
+```
+3 Teile, die in fast jedem Growzelt-Komplettset fehlen 📦
+
+pH-Messgerät, Thermo-Hygrometer und Zeitschaltuhr. Ohne die drei growst du blind. Dazu: woran du ein gutes Set erkennst.
+
+Passende Einkaufsliste für dein Zelt: Setup-Planer, Link in der Bio.
+
+Was hat in deinem Set gefehlt? 👇
+
+#growzelt #growbox #homegrow #growtips #indoorgarden #growrechner
+```

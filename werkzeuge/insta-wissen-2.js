@@ -232,4 +232,12 @@ module.exports = ({ punkt, schluss }) => ({
     [{}, `<div class="dach">Der richtige Platz</div><ul class="liste check"><li>Mindestens 6–8 Stunden direkte Sonne</li><li>Windgeschützt, aber luftig</li><li>Vor Regen geschützt, vor allem in der Blüte</li><li>Nicht für Kinder und Dritte zugänglich</li></ul>`],
     schluss("Deine Region", "Outdoor-Kalender", "Zeitplan für deine Region in Deutschland, mit Frost-Check und Live-Wetterwarnungen.", "Growst du dieses Jahr draußen? 👇"),
   ]],
+  "60-komplettset": ["wissen", [
+    [{ art: "t" }, `<div class="dach">Growzelt Komplettset</div><div class="big">3</div><h1>Teile, die in fast jedem Set fehlen</h1><p>Ohne sie growst du blind.</p>`],
+    [{}, punkt("1", "pH-Messgerät", "Stimmt der pH-Wert nicht, kann die Pflanze die Nährstoffe nicht aufnehmen, auch wenn genug Dünger im Wasser ist. Viele „Mängel“ sind in Wahrheit ein falscher pH.", "Nach dem Düngen messen, nicht vorher. Dazu pH-Minus bereitstellen.")],
+    [{}, punkt("2", "Thermo-Hygrometer", "Temperatur und Luftfeuchte entscheiden über Wachstum und Schimmel. Ohne Messgerät merkst du Probleme erst, wenn es zu spät ist.", "Eins mit Min/Max-Speicher nehmen: Nachts wird es oft feuchter als gedacht.")],
+    [{}, punkt("3", "Zeitschaltuhr", "Die Pflanze braucht feste Lichtzeiten, im Wachstum meist 18/6, in der Blüte 12/12. Von Hand ein- und ausschalten klappt auf Dauer nicht.", "Eine mechanische Uhr reicht völlig, wenn sie die Wattzahl der Lampe schafft.")],
+    [{}, `<div class="dach">Und prüfen</div><ul class="liste check"><li>Echte Wattzahl der LED, keine „Vergleichsleistung“</li><li>Aktivkohlefilter dabei und passend zum Lüfter</li><li>Lüfter mit Drehzahlregler</li></ul>`],
+    schluss("Passend zu deinem Zelt", "Setup-Planer", "Die komplette Einkaufsliste mit passender Lampe, Abluft und Kosten für deine Zeltgröße.", "Was hat in deinem Set gefehlt? 👇"),
+  ]],
 });
