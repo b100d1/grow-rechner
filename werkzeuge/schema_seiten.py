@@ -83,7 +83,9 @@ def seite(key, v, lang):
     datei = f"en/feeding-chart-{key}.html" if en else f"duengeschema-{key}.html"
     gegen = f"duengeschema-{key}.html" if en else f"en/feeding-chart-{key}.html"
     url = f"https://grow-rechner.com/{datei}"
-    t_seite = (f"{titel} Düngeschema: Tabelle in ml pro Liter" if not en else f"{titel} Feeding Chart: ml per Liter")
+    t_seite = (f"{titel} Düngeschema in ml pro Liter" if not en else f"{titel} Feeding Chart (ml per Liter)")
+    if len(t_seite) > 65:
+        t_seite = f"{titel} Düngeschema" if not en else f"{titel} Feeding Chart"
     desc = (f"Komplettes {titel} Düngeschema als Tabelle: alle Wochen mit ml pro Liter{', EC' if v['ec'] else ''}{' und pH' if v['ph'] else ''}. Mit Umrechner für deine Gießkanne oder deinen Tank."
             if not en else f"Complete {titel} feeding chart: every week in ml per liter{', EC' if v['ec'] else ''}{' and pH' if v['ph'] else ''}, with a converter for your watering can or reservoir.")
     wasserwahl = ""

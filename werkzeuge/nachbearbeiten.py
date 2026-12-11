@@ -161,6 +161,13 @@ def main():
                 cache[bn] = schluessel
             if (ROOT / "vorschau" / bn).exists() or not OHNE_BILDER:
                 t = re.sub(r'(<meta property="og:image" content=")https://grow-rechner\.com/vorschau/[^"?]+(\?v=\d+)?(")', rf'\1https://grow-rechner.com/vorschau/{bn}?v=1\3', t)
+        # 3. Zu lange Titel: Google schneidet nach etwa 60–65 Zeichen ab, den Markennamen zeigt es ohnehin an
+        def titel_kuerzen(m):
+            tt = m.group(1)
+            if len(tt) > 65:
+                tt = re.sub(r"\s*[|–-]\s*(Grow-Rechner|Grow Calculator)\s*$", "", tt)
+            return f"<title>{tt}</title>"
+        t = re.sub(r"<title>(.*?)</title>", titel_kuerzen, t, count=1, flags=re.S)
         if t != s["text"]:
             (ROOT / s["datei"]).write_text(t, encoding="utf-8")
             geaendert += 1

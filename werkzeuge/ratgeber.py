@@ -408,7 +408,7 @@ SEITEN = [
          ("Ab welcher Luftfeuchte brauche ich einen Entfeuchter?", "Wenn die Luftfeuchte in der Blüte trotz Abluft dauerhaft über <strong>55 %</strong> liegt, in der späten Blüte schon über 50 %."),
          ("Kommt der Entfeuchter ins Zelt oder davor?", "Kleine Geräte können ins Zelt. Größere stehen oft davor, und die Abluft saugt die getrocknete Raumluft an. Beides funktioniert.")]),
   dict(datei="ratgeber-growzelt-komplettset.html", bild="setup-planer", seite="zelt",
-    titel="Growzelt Komplettset: Was muss drin sein? Checkliste mit Größen und Kosten",
+    titel="Growzelt Komplettset: Was muss drin sein? Checkliste & Kosten",
     h1="Growzelt Komplettset: Was muss drin sein?",
     intro="Welche Teile ein Komplettset wirklich braucht, welche Größen zu welchem Zelt passen und woran du ein schlechtes Set erkennst.",
     beschreibung="Growzelt Komplettset: Checkliste aller Teile, passende LED-Leistung und Lüftergröße für 60×60 bis 120×120 und grobe Kosten. Woran du ein gutes Set erkennst und was oft fehlt.",

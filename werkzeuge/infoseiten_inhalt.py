@@ -299,7 +299,7 @@ EN_GUIDES.append(dict(
 
 EN_GUIDES.append(dict(
   datei="en/guide-grow-tent-kit.html", lang="en", gegenstueck="ratgeber-growzelt-komplettset.html", bild="en-setup-planner",
-  titel="Grow Tent Kit: What Should Be Included? Checklist with Sizes and Costs",
+  titel="Grow Tent Kit: What Should Be Included? Checklist & Costs",
   beschreibung="Grow tent kit checklist: every part you need, the right LED wattage and fan size for 2×2 to 4×4 ft tents, rough costs, and how to spot a bad kit.",
   h1="Grow tent kit: what should be included?",
   intro="Which parts a complete kit really needs, which sizes fit which tent, and how to spot a bad kit.",

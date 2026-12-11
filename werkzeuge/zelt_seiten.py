@@ -148,7 +148,7 @@ def seite_en(z, v):
       <div class="chip-liste">{andere} <a href="grow-tent-sizes.html">Compare all sizes</a></div>
     </section>'''
     return dict(datei=f"en/grow-tent-{kurz(z)}.html", lang="en", gegenstueck=f"growzelt-{kurz(z)}.html", bild="en-setup-planner",
-                titel=f"{name(z)} cm ({ft} ft) Grow Tent Setup: LED, Fan, Cost & Shopping List",
+                titel=f"{name(z)} cm ({ft} ft) Grow Tent: LED, Fan, Cost & Shopping List",
                 beschreibung=f"{name(z)} cm grow tent ({h} cm tall, about {ft} ft): how many watts of LED ({en(a['wMin'])}–{en(a['wMax'])} W), which fan ({a['mm']} mm), how many plants, setup cost and electricity per grow.",
                 h1=f"Setting up a {name(z)} grow tent",
                 intro=f"Everything for a {name(z)} cm tent ({ft} ft, {h} cm tall): matching LED, exhaust, pots, shopping list with typical prices and electricity cost per grow.",
