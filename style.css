@@ -969,7 +969,8 @@ body.rl-breit main, body.rl-breit header, body.rl-breit .kopfleiste, body.rl-bre
   .app-leiste.weg { transform: translateY(110%); }
   .app-leiste a, .app-leiste button { display: flex; flex-direction: column; align-items: center; gap: .15rem; padding: .35rem 0; margin: 0;
     background: none; border: 0; border-radius: 10px; color: var(--muted); font: inherit; font-size: .7rem; font-weight: 600; text-decoration: none; cursor: pointer; min-height: 48px; justify-content: center; }
-  .app-leiste [aria-current="page"] { color: var(--accent); }
+  body .app-leiste a, body .app-leiste button { color: var(--muted); }
+  body .app-leiste [aria-current="page"] { color: var(--accent); }
   .app-leiste [aria-current="page"] svg { filter: drop-shadow(0 0 6px var(--accent)); }
   body.mit-app-leiste { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
   body.mit-app-leiste .rl-leiste { bottom: calc(70px + env(safe-area-inset-bottom)); }
@@ -984,3 +985,65 @@ body:not(.neu-start) > header::before { content: ""; position: absolute; top: .9
 :root:not([data-theme="light"]) body:not(.neu-start) > header::after { content: ""; position: absolute; inset: 0 0 auto; height: 220px; z-index: -1; pointer-events: none;
   background: radial-gradient(38% 70% at 28% 0%, rgba(155, 225, 93, .16), transparent 70%), radial-gradient(30% 55% at 72% 0%, rgba(177, 151, 252, .12), transparent 70%); }
 :root[data-theme="light"] body:not(.neu-start) > header::before { box-shadow: 0 0 10px rgba(110, 170, 60, .35); }
+
+/* ---------- Animationen (nur ohne „Bewegung reduzieren“, Klasse .ani setzt animationen.js) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* LED-Leiste im Kopf schaltet sich ein */
+  body:not(.neu-start) > header::before { animation: ledAn 1.1s ease-out both, ledLauf 6s linear 1.1s infinite; }
+  @keyframes ledAn { 0% { opacity: 0; clip-path: inset(0 100% 0 0); } 18% { opacity: 1; } 24% { opacity: .3; } 32% { opacity: 1; } 100% { opacity: 1; clip-path: inset(0 0 0 0); } }
+  @keyframes ledLauf { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.25) saturate(1.1); } }
+  body:not(.neu-start) > header h1 { animation: kopfRein .7s cubic-bezier(.2, .7, .2, 1) .15s both; }
+  body:not(.neu-start) > header p { animation: kopfRein .7s cubic-bezier(.2, .7, .2, 1) .28s both; }
+  @keyframes kopfRein { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* Startseite: Glow atmet, Schrift schimmert */
+  .n-glow { animation: atmen 9s ease-in-out infinite alternate; }
+  @keyframes atmen { from { opacity: .7; } to { opacity: 1; } }
+  .n-held h1 span { background-size: 220% 100%; animation: schimmer 7s ease-in-out infinite alternate; }
+  @keyframes schimmer { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+  .n-held > .n-dach, .n-held > h1, .n-held > .n-unter, .n-held > .n-suche, .n-held > .n-schnell { animation: kopfRein .8s cubic-bezier(.2, .7, .2, 1) both; }
+  .n-held > h1 { animation-delay: .08s; } .n-held > .n-unter { animation-delay: .18s; } .n-held > .n-suche { animation-delay: .28s; } .n-held > .n-schnell { animation-delay: .38s; }
+
+  /* Kacheln: Symbol wackelt beim Drüberfahren, Glow am Rand */
+  .n-kachel, main .kachel { transition: border-color .2s, transform .2s, box-shadow .2s; }
+  .n-kachel:hover, main .kachel:hover { box-shadow: 0 10px 30px -12px rgba(155, 225, 93, .45); }
+  .n-kachel:hover .n-symbol { animation: wackeln .5s ease; }
+  @keyframes wackeln { 30% { transform: rotate(-9deg) scale(1.08); } 60% { transform: rotate(6deg) scale(1.08); } 100% { transform: none; } }
+
+  /* Hereingleiten beim Scrollen */
+  .ani .ani-warte { opacity: 0; transform: translateY(18px); }
+  .ani .ani-warte.ani-da { opacity: 1; transform: none; transition: opacity .6s ease var(--ani-v, 0s), transform .6s cubic-bezier(.2, .7, .2, 1) var(--ani-v, 0s); }
+
+  /* Ergebnis leuchtet kurz auf */
+  .ani-puls { animation: aniPuls .7s ease-out; }
+  @keyframes aniPuls { 0% { box-shadow: 0 0 0 0 rgba(155, 225, 93, .55); } 100% { box-shadow: 0 0 0 14px rgba(155, 225, 93, 0); } }
+
+  /* App-Leiste: Antippen federt */
+  .app-leiste a:active svg, .app-leiste button:active svg { transform: scale(.85); }
+  .app-leiste svg { transition: transform .15s; }
+}
+
+/* Lichtstaub und Pflanze im Kopf der Startseite */
+.n-held > canvas.n-staub { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.n-held > .n-pflanze { display: none; }
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .n-held > div.n-pflanze { display: block; position: absolute; right: max(1.5rem, calc((100% - 1180px) / 2 + 1.5rem)); bottom: 0; width: 210px; height: 270px; pointer-events: none; opacity: .9;
+    filter: drop-shadow(0 0 18px rgba(155, 225, 93, .35)); }
+  .n-pflanze svg { width: 100%; height: 100%; overflow: visible; }
+  .n-pflanze .pf-erde, .n-pflanze .pf-stiel { stroke-dasharray: 260; stroke-dashoffset: 260; animation: zeichnen 1.6s ease-out .3s forwards; }
+  .n-pflanze .pf-erde { animation-duration: .8s; animation-delay: .1s; }
+  .n-pflanze .pf-blatt { transform-box: fill-box; transform: scale(0); animation: blatt .7s cubic-bezier(.3, 1.5, .5, 1) forwards, wiegen 5s ease-in-out infinite alternate; }
+  .n-pflanze .pf-b1 { transform-origin: 100% 100%; animation-delay: 1s, 2s; }
+  .n-pflanze .pf-b2 { transform-origin: 0% 100%; animation-delay: 1.2s, 2.4s; }
+  .n-pflanze .pf-b3 { transform-origin: 100% 100%; animation-delay: 1.4s, 2.2s; }
+  .n-pflanze .pf-b4 { transform-origin: 0% 100%; animation-delay: 1.6s, 2.6s; }
+  .n-pflanze .pf-b5 { transform-origin: 50% 100%; animation-delay: 1.8s, 2.8s; }
+  .n-pflanze .pf-knospe { opacity: 0; animation: knospe 1s ease 2.3s forwards, leuchten 3s ease-in-out 3.3s infinite alternate; }
+  @keyframes zeichnen { to { stroke-dashoffset: 0; } }
+  @keyframes blatt { to { transform: scale(1); } }
+  @keyframes wiegen { from { rotate: -3deg; } to { rotate: 3deg; } }
+  @keyframes knospe { to { opacity: 1; } }
+  @keyframes leuchten { from { filter: drop-shadow(0 0 2px #b197fc); } to { filter: drop-shadow(0 0 10px #b197fc); } }
+  .n-held > h1, .n-held > .n-unter, .n-held > .n-suche { max-width: calc(100% - 240px); }
+}
+@media print { canvas.n-staub, .n-pflanze { display: none !important; } }
