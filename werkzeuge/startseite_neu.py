@@ -125,7 +125,7 @@ seite = kopf + '''  <link rel="stylesheet" href="start-neu.css?v=1">
 ''' + klappe("🧑‍🌾 Mein Setup: damit grow ich selbst", abschnitt("Mein Setup")) + "\n" + klappe("⚠️ Die 5 häufigsten Anfängerfehler", abschnitt("Die 5 häufigsten Anfängerfehler")) + "\n" + klappe("👋 Wer steckt dahinter?", abschnitt("Wer steckt dahinter?")) + '''
   </main>
 
-''' + fuss + skripte.replace('<script src="grow-guide.js?v=1"></script>', '<script src="grow-guide.js?v=2"></script>') + '''  <script src="start-neu.js?v=1"></script>
+''' + fuss + skripte.replace('<script src="grow-guide.js?v=1"></script>', '<script src="grow-guide.js?v=3"></script>') + '''  <script src="start-neu.js?v=1"></script>
 </body>
 </html>
 '''

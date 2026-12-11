@@ -51,8 +51,8 @@ def senkrecht(t, lang):
 
 def legende(lang):
     if lang == "de":
-        return '<p class="ideal">Farben: <span style="background:#d8ecd2;padding:0 .4em">0,4–0,8 Steckling</span> · <span style="background:#5f9e6e;color:#fff;padding:0 .4em">0,8–1,2 Wachstum</span> · <span style="background:#e2b93b;padding:0 .4em">1,2–1,6 Blüte</span> · <span style="background:#cfe0fa;padding:0 .4em">zu feucht</span> · <span style="background:#d9776a;color:#fff;padding:0 .4em">zu trocken</span>. Werte in kPa, Blatt 2 °C kühler als die Luft.</p>'
-    return '<p class="ideal">Colors: <span style="background:#d8ecd2;padding:0 .4em">0.4–0.8 seedling</span> · <span style="background:#5f9e6e;color:#fff;padding:0 .4em">0.8–1.2 veg</span> · <span style="background:#e2b93b;padding:0 .4em">1.2–1.6 flower</span> · <span style="background:#cfe0fa;padding:0 .4em">too humid</span> · <span style="background:#d9776a;color:#fff;padding:0 .4em">too dry</span>. Values in kPa, leaf 2 °C cooler than the air.</p>'
+        return '<p class="ideal">Farben: <span style="background:#d8ecd2;color:#1e2620;padding:0 .4em">0,4–0,8 Steckling</span> · <span style="background:#5f9e6e;color:#fff;padding:0 .4em">0,8–1,2 Wachstum</span> · <span style="background:#e2b93b;color:#1e2620;padding:0 .4em">1,2–1,6 Blüte</span> · <span style="background:#cfe0fa;color:#1e2620;padding:0 .4em">zu feucht</span> · <span style="background:#d9776a;color:#fff;padding:0 .4em">zu trocken</span>. Werte in kPa, Blatt 2 °C kühler als die Luft.</p>'
+    return '<p class="ideal">Colors: <span style="background:#d8ecd2;color:#1e2620;padding:0 .4em">0.4–0.8 seedling</span> · <span style="background:#5f9e6e;color:#fff;padding:0 .4em">0.8–1.2 veg</span> · <span style="background:#e2b93b;color:#1e2620;padding:0 .4em">1.2–1.6 flower</span> · <span style="background:#cfe0fa;color:#1e2620;padding:0 .4em">too humid</span> · <span style="background:#d9776a;color:#fff;padding:0 .4em">too dry</span>. Values in kPa, leaf 2 °C cooler than the air.</p>'
 
 
 def bewertung(t, lang):

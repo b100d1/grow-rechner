@@ -81,7 +81,7 @@
   .gg-fuss{padding:.2rem 1.2rem 1.1rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
   .gg-fuss button{font-size:.85rem;padding:.45rem .8rem}
   .gg-fuss .gg-klein{background:none;border:0;color:var(--muted,#5d6559);text-decoration:underline;padding:.2rem;cursor:pointer}
-  .gg-mail{display:block;margin:0 1.2rem 1rem;padding:.7rem .9rem;border-radius:12px;background:#f4efe4;font-weight:600;font-size:.92rem;text-decoration:none}
+  .gg-mail{display:block;margin:0 1.2rem 1rem;padding:.7rem .9rem;border-radius:12px;background:var(--card2,#f4efe4);font-weight:600;font-size:.92rem;text-decoration:none}
   .gg-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;padding:1rem 1.2rem .4rem}
   .gg-form label{font-size:.85rem;font-weight:700;display:block;margin-bottom:.25rem}
   .gg-hinweis{font-size:.78rem;color:var(--muted,#5d6559);padding:0 1.2rem 1rem;margin:0}

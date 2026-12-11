@@ -857,7 +857,7 @@ span.sb-knoten { cursor: default; }
 .ol-monate span { border-left: 1px solid var(--border); padding-left: 3px; }
 .ol-spur { position: relative; height: 34px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; }
 .ol-seg { position: absolute; top: 4px; bottom: 4px; border-radius: 6px; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: .7rem; font-weight: 700; color: #fff; white-space: nowrap; }
-.ol-vor { background: #9fc7a8; } .ol-wachs { background: #3f8a5f; } .ol-bluete { background: #c49a1c; }
+.ol-vor { background: #9fc7a8; } .ol-wachs { background: #3f8a5f; } .ol-bluete { background: #c49a1c; color: #1e2620; }
 .ol-frost { position: absolute; top: -2px; transform: translateX(-50%); font-size: 1.1rem; }
 .ol-heute { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--text); }
 .ol-zeitplan { text-align: left; padding-left: 1.2rem; }
@@ -899,3 +899,43 @@ span.sb-knoten { cursor: default; }
 .kz-anteil span, .kz-anteil b { position: relative; z-index: 1; }
 .kz-anteil b { white-space: nowrap; }
 .kz-anteil small { color: var(--muted); }
+
+/* ============================================================
+   GROW-ROOM-LOOK (Standard seit 12/2026): dunkel wie ein Growzelt mit LED-Licht.
+   Gilt immer, außer jemand wählt über den Schalter „hell“ (data-theme="light").
+   Steht am Ende, damit es die älteren Dunkel-Regeln oben überschreibt.
+   ============================================================ */
+:root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --bg: #0b120d;
+  --card: #131d16;
+  --card2: #18261c;
+  --text: #e9f2ea;
+  --muted: #9fb5a5;
+  --accent: #9be15d;
+  --erde: #e07a4f;
+  --border: #22342a;
+  --violett: #b197fc;
+  --band1: #1f4a2b; --band2: #143a20;
+  --ok-hell: #16301d; --low-hell: #152434; --high-hell: #33221a;
+  --schatten: 0 1px 2px rgba(0, 0, 0, .35), 0 10px 28px rgba(0, 0, 0, .3);
+}
+:root:not([data-theme="light"]) body {
+  background: radial-gradient(60rem 30rem at 15% -8rem, rgba(155, 225, 93, .09), transparent 70%),
+              radial-gradient(50rem 26rem at 90% -10rem, rgba(177, 151, 252, .08), transparent 70%), var(--bg);
+  background-attachment: fixed;
+}
+/* Text auf LED-Grün immer dunkel, sonst ist er nicht lesbar */
+:root:not([data-theme="light"]) button.primaer,
+:root:not([data-theme="light"]) .teilen-knopf,
+:root:not([data-theme="light"]) .filter-chips button.aktiv,
+:root:not([data-theme="light"]) .einstieg a:first-child,
+:root:not([data-theme="light"]) .einstieg a:first-child b { color: #0b120d; }
+:root:not([data-theme="light"]) .einstieg a:first-child span,
+:root:not([data-theme="light"]) .einstieg a:first-child em { color: rgba(11, 18, 13, .8); }
+:root:not([data-theme="light"]) .card,
+:root:not([data-theme="light"]) .kachel { background: linear-gradient(160deg, var(--card2), var(--card)); }
+:root:not([data-theme="light"]) .kachel:hover { border-color: var(--accent); }
+:root:not([data-theme="light"]) h1 { color: var(--text); }
+:root:not([data-theme="light"]) input, :root:not([data-theme="light"]) select, :root:not([data-theme="light"]) textarea { background: #0f1912; color: var(--text); border-color: #2c4434; }
+:root:not([data-theme="light"]) input:focus, :root:not([data-theme="light"]) select:focus, :root:not([data-theme="light"]) textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(155, 225, 93, .15); }
