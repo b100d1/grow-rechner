@@ -348,6 +348,115 @@
 
 
   // ============================================================
+  // Messdaten vom Controller importieren (CSV, z. B. VIVOSUN GrowHub)
+  // Erkennt Zeit-, Temperatur-, Luftfeuchte- und VPD-Spalten selbst, auch mehrere Sensoren
+  // (z. B. "Built-in" und "Probe"). Daraus werden Tageswerte (Mittel, Min, Max) im aktiven Grow.
+  // Erneuter Import ersetzt nur die importierten Tageswerte, eigene Einträge bleiben unverändert.
+  // ============================================================
+  let ctrl = null;
+  function csvZeilen(text) {
+    const zeilen = text.replace(/^\uFEFF/, "").split(/\r?\n/).filter(z => z.trim());
+    const kopf = zeilen[0] || "";
+    const sep = [";", "\t", ","].map(x => [x, kopf.split(x).length]).sort((a, b) => b[1] - a[1])[0][0];
+    const teile = z => z.split(sep).map(x => x.trim().replace(/^"|"$/g, ""));
+    return { kopf: teile(kopf), daten: zeilen.slice(1).map(teile) };
+  }
+  function ctrlDatum(roh) {
+    const m = String(roh).match(/(\d{1,4})[.\/-](\d{1,2})[.\/-](\d{1,4})/);
+    if (!m) return null;
+    let [, a, b, c] = m.map(Number), j, mo, d;
+    if (String(m[1]).length === 4) { j = a; mo = b; d = c; }              // 2026/10/06
+    else if (String(m[0]).includes(".") || a > 12) { d = a; mo = b; j = c; } // 06.10.2026
+    else { mo = a; d = b; j = c; }                                          // 10/06/2026
+    if (j < 100) j += 2000;
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    return `${j}-${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+  }
+  function ctrlLesen(text) {
+    const { kopf, daten } = csvZeilen(text);
+    const k = kopf.map(x => x.toLowerCase());
+    const zeit = k.findIndex(x => /time|zeit|date|datum/.test(x));
+    if (zeit < 0) return null;
+    const praefix = (x, wort) => x.replace(wort, "").replace(/\(.*?\)/g, "").replace(/[^a-zäöü0-9]+/g, " ").trim();
+    const sensoren = [];
+    k.forEach((x, i) => {
+      if (!/temp/.test(x)) return;
+      const p = praefix(x, /temperature|temperatur|temp/);
+      const rf = k.findIndex(y => /humid|feucht|\brh\b|\brf\b/.test(y) && praefix(y, /humidity|luftfeuchte|feuchte|humid|rh|rf/) === p);
+      const vpd = k.findIndex(y => /vpd/.test(y) && praefix(y, /vpd/) === p);
+      sensoren.push({ name: p || t("Sensor", "Sensor"), temp: i, rf, vpd, fahrenheit: /℉|°f|\(f\)/i.test(kopf[i]) });
+    });
+    if (!sensoren.length) return null;
+    return { sensoren, daten, zeit };
+  }
+  function ctrlTage(sensor) {
+    const tage = {};
+    for (const z of ctrl.daten) {
+      const tag = ctrlDatum(z[ctrl.zeit]); if (!tag) continue;
+      let temp = num(z[sensor.temp]); const rf = sensor.rf >= 0 ? num(z[sensor.rf]) : null; const vpd = sensor.vpd >= 0 ? num(z[sensor.vpd]) : null;
+      if (temp == null && rf == null) continue;
+      if (temp != null && sensor.fahrenheit) temp = (temp - 32) * 5 / 9;
+      const x = tage[tag] = tage[tag] || { temp: [], rf: [], vpd: [] };
+      if (temp != null) x.temp.push(temp); if (rf != null) x.rf.push(rf); if (vpd != null) x.vpd.push(vpd);
+    }
+    return tage;
+  }
+  const mittel = l => l.length ? l.reduce((a, b) => a + b, 0) / l.length : null;
+  const runden = (w, s) => w == null ? null : Math.round(w * 10 ** s) / 10 ** s;
+  function ctrlVorschau() {
+    const g = grow(); if (!ctrl || !g) return;
+    const sensor = ctrl.sensoren[$("ctrlSensor").value] || ctrl.sensoren[0];
+    const tage = Object.keys(ctrlTage(sensor)).sort();
+    const passend = tage.filter(d => d >= g.start && d <= heuteISO());
+    $("ctrlInfo").textContent = tage.length
+      ? t(`${ctrl.daten.length} Messwerte an ${tage.length} Tagen (${kurz(tage[0])} bis ${kurz(tage[tage.length - 1])}). Ab dem Start von „${g.name}“ (${kurz(g.start)}) werden ${passend.length} Tage übernommen.`,
+          `${ctrl.daten.length} readings on ${tage.length} days (${kurz(tage[0])} to ${kurz(tage[tage.length - 1])}). From the start of "${g.name}" (${kurz(g.start)}) ${passend.length} days will be imported.`)
+      : t("In dieser Datei wurden keine Messwerte gefunden.", "No readings found in this file.");
+    $("ctrlOk").disabled = !passend.length;
+  }
+  $("ctrlDatei").addEventListener("change", async () => {
+    const datei = $("ctrlDatei").files[0]; if (!datei) return;
+    ctrl = ctrlLesen(await datei.text());
+    $("ctrlStatus").textContent = "";
+    if (!ctrl) { $("ctrlVorschau").hidden = true; alert(t("In dieser Datei wurden keine Spalten für Zeit und Temperatur gefunden.", "No time and temperature columns were found in this file.")); return; }
+    // Fühler im Zelt vorschlagen: "probe", "sensor", "zelt", "tent" vor dem eingebauten Sensor
+    const vor = ctrl.sensoren.findIndex(x => /probe|zelt|tent|external|extern/.test(x.name));
+    $("ctrlSensor").innerHTML = ctrl.sensoren.map((x, i) => `<option value="${i}"${i === (vor >= 0 ? vor : 0) ? " selected" : ""}>${sicher(x.name.replace(/\b\w/g, c => c.toUpperCase()))}</option>`).join("");
+    $("ctrlSensorFeld").hidden = ctrl.sensoren.length < 2;
+    $("ctrlVorschau").hidden = false;
+    ctrlVorschau();
+  });
+  $("ctrlSensor").addEventListener("change", ctrlVorschau);
+  $("ctrlOk").addEventListener("click", () => {
+    const g = grow(); if (!ctrl || !g) return;
+    const sensor = ctrl.sensoren[$("ctrlSensor").value] || ctrl.sensoren[0];
+    const tage = ctrlTage(sensor);
+    let neu = 0, aktualisiert = 0, ergaenzt = 0;
+    for (const [tag, w] of Object.entries(tage)) {
+      if (tag < g.start || tag > heuteISO()) continue;
+      const temp = runden(mittel(w.temp), 1), rf = runden(mittel(w.rf), 0);
+      const vpd = w.vpd.length ? runden(mittel(w.vpd), 2) : vpdBerechnen(temp, rf, 2);
+      const spanne = (l, s, e) => l.length ? `${zahl(Math.min(...l), s)}–${zahl(Math.max(...l), s)} ${e}` : "";
+      const notiz = "📥 " + t("Controller", "Controller") + ": " + [spanne(w.temp, 1, "°C"), spanne(w.rf, 0, "%")].filter(Boolean).join(", ");
+      const alt = D.eintraege.find(e => e.grow === g.id && e.datum === tag && e.quelle === "controller");
+      if (alt) { Object.assign(alt, { temp, rf, vpd, notiz }); aktualisiert++; continue; }
+      // eigener Eintrag, der schon einmal ergänzt wurde: Werte und Controller-Zeile ersetzen
+      const ergaenztAlt = D.eintraege.find(e => e.grow === g.id && e.datum === tag && e.ctrlErgaenzt);
+      if (ergaenztAlt) { Object.assign(ergaenztAlt, { temp, rf, vpd }); ergaenztAlt.notiz = String(ergaenztAlt.notiz || "").split("\n").filter(z => !z.startsWith("📥 ")).concat(notiz).join("\n"); aktualisiert++; continue; }
+      const eigen = D.eintraege.find(e => e.grow === g.id && e.datum === tag && e.temp == null && e.rf == null);
+      if (eigen) { Object.assign(eigen, { temp, rf, vpd, ctrlErgaenzt: true }); eigen.notiz = [eigen.notiz, notiz].filter(Boolean).join("\n"); ergaenzt++; continue; }
+      // eigener Eintrag mit eigenen Messwerten: nicht anfassen
+      if (D.eintraege.some(e => e.grow === g.id && e.datum === tag && (e.temp != null || e.rf != null))) continue;
+      D.eintraege.push({ id: id(), grow: g.id, datum: tag, temp, rf, vpd, versatz: 2, ec: null, ph: null, ppfd: null, wasser: null, notiz, quelle: "controller" });
+      neu++;
+    }
+    if (!speichern()) return;
+    $("ctrlStatus").textContent = t(`✓ ${neu} Tage neu, ${aktualisiert} aktualisiert, ${ergaenzt} eigene Einträge ergänzt`, `✓ ${neu} new days, ${aktualisiert} updated, ${ergaenzt} own entries completed`);
+    $("ctrlDatei").value = "";
+    alles();
+  });
+
+  // ============================================================
   // Genetik-Bibliothek & Stammbaum
   // Knoten: { id, name, art: sorte|pheno|mutter|kreuzung, mutter, vater, generation, herkunft, datum, notiz, stecklinge: [{datum, anzahl}] }
   // ============================================================

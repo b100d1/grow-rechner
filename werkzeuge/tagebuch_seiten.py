@@ -22,6 +22,8 @@ S = {
    k_liste="Einträge", k_sicher="Sichern & übertragen",
    sicher_p="Deine Daten liegen nur in diesem Browser. Mach ab und zu eine Sicherung, vor allem vor einem Handywechsel oder wenn du den Browserverlauf löschst.",
    export="⬇ Sicherung herunterladen", export_fotos="mit Fotos (größere Datei)", import_="⬆ Sicherung laden", csv="⬇ Als Tabelle (CSV) exportieren",
+   k_ctrl="📥 Messdaten vom Controller", ctrl_p="Du hast einen Controller mit App, z. B. VIVOSUN GrowHub? Exportier die Messdaten als CSV-Datei und lad sie hier hoch. Daraus werden Tageswerte für Temperatur, Luftfeuchte und VPD in deinem Grow, mit Minimum und Maximum. Die Datei bleibt auf deinem Gerät.",
+   ctrl_knopf="📥 CSV-Datei wählen", ctrl_sensor="Welcher Sensor hängt im Zelt?", ctrl_ok="Übernehmen",
    erkl="""
       <h2>Warum ein eigenes Tagebuch?</h2>
       <p>Herstellerschemata und Richtwerte sind ein guter Start, aber jede Genetik und jeder Pheno reagiert anders. Wer festhält, bei welchen Werten die Pflanzen gut liefen, hat beim nächsten Run seine eigenen, erprobten Zielwerte. Genau dafür ist dieses Tagebuch gedacht.</p>
@@ -46,6 +48,8 @@ S = {
    k_liste="Entries", k_sicher="Back up & transfer",
    sicher_p="Your data lives only in this browser. Make a backup now and then, especially before switching phones or clearing your browser data.",
    export="⬇ Download backup", export_fotos="include photos (larger file)", import_="⬆ Load backup", csv="⬇ Export as table (CSV)",
+   k_ctrl="📥 Sensor data from your controller", ctrl_p="Got a controller with an app, e.g. VIVOSUN GrowHub? Export the sensor data as a CSV file and upload it here. It becomes daily values for temperature, humidity and VPD in your grow, with minimum and maximum. The file stays on your device.",
+   ctrl_knopf="📥 Choose CSV file", ctrl_sensor="Which sensor is inside the tent?", ctrl_ok="Import",
    erkl="""
       <h2>Why your own diary?</h2>
       <p>Feeding charts and guidelines are a good start, but every strain and pheno reacts differently. If you record which values worked, your next run starts from your own proven targets. That's what this diary is for.</p>
@@ -164,6 +168,17 @@ def seite(s):
         <label class="zuruecksetzen tb-fotoknopf">{s["l_foto"]}<input id="eFoto" type="file" accept="image/*" hidden></label><span class="ideal" id="eFotoName" style="margin:0"></span>
         <button type="button" class="teilen-knopf" id="eSpeichern">{s["speichern"]}</button> <span class="teilen-info" id="eInfo" aria-live="polite"></span>
       </p>
+    </section>
+
+    <section class="card nur-grow" id="ctrlKarte">
+      <h2>{s["k_ctrl"]}</h2>
+      <p class="ideal" style="margin-top:0">{s["ctrl_p"]}</p>
+      <p style="margin:0"><label class="zuruecksetzen tb-fotoknopf">{s["ctrl_knopf"]}<input id="ctrlDatei" type="file" accept=".csv,text/csv,text/plain" hidden></label></p>
+      <div id="ctrlVorschau" hidden style="margin-top:.9rem">
+        <div id="ctrlSensorFeld"><label for="ctrlSensor">{s["ctrl_sensor"]}</label><select id="ctrlSensor" class="kein-segment"></select></div>
+        <p class="ideal" id="ctrlInfo" style="margin:.7rem 0"></p>
+        <p style="margin:0"><button type="button" class="teilen-knopf" id="ctrlOk">{s["ctrl_ok"]}</button> <span class="teilen-info" id="ctrlStatus" aria-live="polite"></span></p>
+      </div>
     </section>
 
     <section class="card nur-grow">
@@ -288,7 +303,7 @@ def seite(s):
   <script src="{p}sorten-daten.js?v=1"></script>
   <script src="{p}stammbaum.js?v=1"></script>
   <script src="{p}grow-teilen.js?v=1"></script>
-  <script src="{p}tagebuch.js?v=7"></script>
+  <script src="{p}tagebuch.js?v=8"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
   <script src="{p}menue.js?v=13"></script>
 </body>

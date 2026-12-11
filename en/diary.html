@@ -81,6 +81,17 @@
       </p>
     </section>
 
+    <section class="card nur-grow" id="ctrlKarte">
+      <h2>📥 Sensor data from your controller</h2>
+      <p class="ideal" style="margin-top:0">Got a controller with an app, e.g. VIVOSUN GrowHub? Export the sensor data as a CSV file and upload it here. It becomes daily values for temperature, humidity and VPD in your grow, with minimum and maximum. The file stays on your device.</p>
+      <p style="margin:0"><label class="zuruecksetzen tb-fotoknopf">📥 Choose CSV file<input id="ctrlDatei" type="file" accept=".csv,text/csv,text/plain" hidden></label></p>
+      <div id="ctrlVorschau" hidden style="margin-top:.9rem">
+        <div id="ctrlSensorFeld"><label for="ctrlSensor">Which sensor is inside the tent?</label><select id="ctrlSensor" class="kein-segment"></select></div>
+        <p class="ideal" id="ctrlInfo" style="margin:.7rem 0"></p>
+        <p style="margin:0"><button type="button" class="teilen-knopf" id="ctrlOk">Import</button> <span class="teilen-info" id="ctrlStatus" aria-live="polite"></span></p>
+      </div>
+    </section>
+
     <section class="card nur-grow">
       <h2>Trend</h2>
       <div class="segment" id="messTabs" role="group"></div>
@@ -254,7 +265,7 @@
   <script src="../sorten-daten.js?v=1"></script>
   <script src="../stammbaum.js?v=1"></script>
   <script src="../grow-teilen.js?v=1"></script>
-  <script src="../tagebuch.js?v=7"></script>
+  <script src="../tagebuch.js?v=8"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
   <script src="../menue.js?v=13"></script>
 </body>
