@@ -133,7 +133,7 @@ def seite(s):
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="{p}style.css?v=24">
+  <link rel="stylesheet" href="{p}style.css?v=25">
   <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
   <link rel="icon" href="{p}favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
@@ -239,7 +239,7 @@ def seite(s):
   <script src="{p}teilen.js"></script>
   <script src="{p}teilen-bild.js?v=1"></script>{empf_js}
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="{p}menue.js?v=15"></script>
+  <script src="{p}menue.js?v=16"></script>
   <script src="{p}ui.js"></script>
 </body>
 </html>

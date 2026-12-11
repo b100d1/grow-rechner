@@ -15,7 +15,7 @@ def seite(datei, titel, h1, intro, inhalt, index=False, desc=""):
   <title>{titel} | Grow-Rechner</title>
   {'<meta name="description" content="' + desc + '">' if index else '<meta name="robots" content="noindex, follow">'}
   <link rel="canonical" href="https://grow-rechner.com/{datei}">
-  <link rel="stylesheet" href="style.css?v=24">
+  <link rel="stylesheet" href="style.css?v=25">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -39,7 +39,7 @@ def seite(datei, titel, h1, intro, inhalt, index=False, desc=""):
     <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
   </footer>
   <script src="newsletter.js?v=2"></script>
-  <script src="menue.js?v=15"></script>
+  <script src="menue.js?v=16"></script>
 </body>
 </html>
 '''
