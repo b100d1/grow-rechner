@@ -637,7 +637,7 @@ input, select, textarea, button { font-family: inherit; }
 @media (max-width: 520px) { .zs-skala { left: 5.5rem; } }
 
 /* ---------- Hauptmenü mit Rechner-Übersicht (menue.js) ---------- */
-.kopfleiste { position: relative; }
+.kopfleiste { position: relative; z-index: 46; }   /* über dem Inhalt, damit das Rechner-Menü nicht verdeckt wird */
 .menue-knopf { display: inline-flex; align-items: center; gap: .25rem; background: var(--accent); color: var(--bg, #fff); border: none; border-radius: 8px; padding: .35rem .7rem; font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer; margin: 0; white-space: nowrap; }
 .menue-knopf svg { transition: transform .15s; }
 .menue-offen .menue-knopf svg { transform: rotate(180deg); }
@@ -974,6 +974,7 @@ body.rl-breit main, body.rl-breit header, body.rl-breit .kopfleiste, body.rl-bre
   .app-leiste [aria-current="page"] svg { filter: drop-shadow(0 0 6px var(--accent)); }
   body.mit-app-leiste { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
   body.mit-app-leiste .rl-leiste { bottom: calc(70px + env(safe-area-inset-bottom)); }
+  body.mit-app-leiste .menue-panel { max-height: calc(100vh - 7rem - 64px - env(safe-area-inset-bottom)); }
 }
 @media print { .app-leiste, .ww { display: none !important; } }
 

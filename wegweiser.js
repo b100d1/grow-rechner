@@ -75,8 +75,8 @@
     e.stopPropagation();
     const knopf = document.querySelector(".menue-knopf");
     if (!knopf) { location.href = u(""); return; }
-    window.scrollTo(0, 0);
-    if (knopf.getAttribute("aria-expanded") !== "true") knopf.click();
+    if (knopf.getAttribute("aria-expanded") !== "true") window.scrollTo(0, 0);
+    knopf.click();   // zweiter Tipp schließt das Menü wieder
   });
 
   // Beim Tippen (Tastatur offen) ausblenden, damit nichts verdeckt wird
