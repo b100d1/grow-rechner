@@ -83,9 +83,21 @@
   const zeigen = () => { const d = istDunkel(); thema.innerHTML = d ? SONNE : MOND; thema.setAttribute("aria-label", d ? (EN ? "Light mode" : "Heller Modus") : (EN ? "Dark mode" : "Dunkler Modus")); thema.title = thema.getAttribute("aria-label"); };
   thema.addEventListener("click", () => {
     const neu = istDunkel() ? "light" : "dark";
-    document.documentElement.dataset.theme = neu;
-    try { localStorage.setItem("grow-rechner:thema", neu); } catch (e) {}
-    zeigen();
+    const wechseln = () => {
+      document.documentElement.dataset.theme = neu;
+      try { localStorage.setItem("grow-rechner:thema", neu); } catch (e) {}
+      zeigen();
+    };
+    // Neues Design breitet sich als Kreis vom Knopf aus (nur wo der Browser es kann und Bewegung erwünscht ist)
+    const ruhig = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || ruhig) { wechseln(); return; }
+    const r = thema.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.documentElement.classList.add("thema-wechsel");
+    const vt = document.startViewTransition(wechseln);
+    vt.ready.then(() => document.documentElement.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+      { duration: 550, easing: "cubic-bezier(.4, 0, .2, 1)", pseudoElement: "::view-transition-new(root)" })).catch(() => {});
+    vt.finished.finally(() => document.documentElement.classList.remove("thema-wechsel"));
   });
   zeigen();
   nav.appendChild(thema);
@@ -130,6 +142,6 @@
   const w = document.createElement("script");
   w.src = ich.src.replace(/menue\.js(\?.*)?$/, "wegweiser.js?v=3"); w.defer = true; document.head.appendChild(w);
   const a = document.createElement("script");
-  a.src = ich.src.replace(/menue\.js(\?.*)?$/, "animationen.js?v=1"); a.defer = true; document.head.appendChild(a);
+  a.src = ich.src.replace(/menue\.js(\?.*)?$/, "animationen.js?v=2"); a.defer = true; document.head.appendChild(a);
   document.body.appendChild(r);
 })();
