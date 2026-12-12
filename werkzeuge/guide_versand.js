@@ -54,7 +54,8 @@ function mail(kontakt, heute = new Date()) {
   const tage = Math.round((new Date(heute.getFullYear(), heute.getMonth(), heute.getDate(), 12) - start) / 864e5);
   if (tage < 0) return { fehler: "noch nicht gestartet" };
   const medium = key ? mediumVon(key) : "erde";
-  const r = GG.tag({ tage, auto: typ === "auto", bluete: typ === "auto" ? null : VEG_WOCHEN * 7, medium, lang: "de" });
+  const auto = /^auto/.test(typ), outdoor = /Out$/.test(typ);
+  const r = GG.tag({ tage, auto, outdoor, startDatum: String(a.STARTDATUM).slice(0, 10), bluete: auto || outdoor ? null : VEG_WOCHEN * 7, medium, lang: "de" });
   if (r.tage > r.phasen[r.phasen.length - 1].bis) return { fehler: "Grow vorbei" };
   const sorte = a.SORTE ? String(a.SORTE).slice(0, 40) : "";
 
@@ -83,7 +84,7 @@ function mail(kontakt, heute = new Date()) {
  <div style="background:#2f5e3b;color:#f4efe4;border-radius:14px 14px 0 0;padding:20px 22px 16px">
   <p style="margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#cde3c9;font-weight:bold">Heute in deinem Grow${sorte ? " · " + esc(sorte) : ""}</p>
   <h1 style="margin:4px 0 2px;font-size:25px;line-height:1.2;color:#f4efe4">${esc(r.tagText)}</h1>
-  <p style="margin:0;font-size:14px;color:#cde3c9">${esc(r.ernteText)} · ${typ === "auto" ? "Autoflower" : "Photoperiodisch"}</p>
+  <p style="margin:0;font-size:14px;color:#cde3c9">${esc(r.ernteText)} · ${auto ? "Autoflower" : "Photoperiodisch"}${outdoor ? " Outdoor" : ""}</p>
  </div>
  <div style="background:#fffdf8;padding:14px 22px 6px">${zeitstrahl(r)}</div>
  <div style="background:#fffdf8;border-radius:0 0 14px 14px;padding:6px 22px 18px">
@@ -92,7 +93,7 @@ function mail(kontakt, heute = new Date()) {
   <p style="margin:16px 0 0"><a href="https://grow-rechner.com/" style="display:inline-block;background:#2f5e3b;color:#fff;text-decoration:none;font-weight:bold;padding:11px 16px;border-radius:10px">Mit Skizzen auf der Seite ansehen</a></p>
  </div>
  ${duenger ? `<div style="background:#fffdf8;border-radius:14px;padding:18px 22px;margin-top:12px">${duenger}</div>` : ""}
- <p style="font-size:12px;color:#5d6559;line-height:1.5;margin:16px 4px 0">Richtwerte für Einsteiger, ${typ === "photo" ? "gerechnet mit 4 Wochen Wachstum bis zur Umstellung auf 12/12" : "gerechnet für eine Autoflower"}. Jede Pflanze ist anders, schau immer zuerst auf deine Pflanze. Alle Angaben ohne Gewähr.<br>
+ <p style="font-size:12px;color:#5d6559;line-height:1.5;margin:16px 4px 0">Richtwerte für Einsteiger, ${outdoor ? "gerechnet für draußen in der Mitte Deutschlands (Rausstellen ab Mitte Mai, Blüte ab Ende Juli)" : typ === "photo" ? "gerechnet mit 4 Wochen Wachstum bis zur Umstellung auf 12/12" : "gerechnet für eine Autoflower"}. Jede Pflanze ist anders, schau immer zuerst auf deine Pflanze. Alle Angaben ohne Gewähr.<br>
  Du bekommst diese Mail, weil du auf grow-rechner.com den täglichen Grow-Guide angemeldet hast. Nur noch die Mail am Montag? Antworte einfach mit „nur wöchentlich“.<br>
  <a href="{{ unsubscribe }}" style="color:#5d6559">Abmelden</a> · <a href="https://grow-rechner.com/datenschutz.html#newsletter" style="color:#5d6559">Datenschutz</a> · <a href="https://grow-rechner.com/impressum.html" style="color:#5d6559">Impressum</a></p>
 </div></body></html>`;

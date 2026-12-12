@@ -23,7 +23,7 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [Grow-Kosten-Rechner](https://grow-rechner.com/kosten-rechner.html): Gesamtkosten eines Grows pro Gramm.
 - [Setup-Planer](https://grow-rechner.com/setup-planer.html): Komplette Einkaufsliste und Kosten für den ersten Grow, passend zur Zeltgröße.
 - [Vereins-Planer](https://grow-rechner.com/verein.html): Für Anbauvereinigungen: Düngeplan für mehrere Zelte (Gießkanne, Tropfbewässerung, Ebbe-Flut, DWC), heutige Düngung je Zelt, Gießpläne zum Ausdrucken, Link für Mitglieder und Widget für die Vereins-Website.
-- [Grow-Guide heute](https://grow-rechner.com/heute.html): Aufgaben für jeden Tag des Grows mit Zeitstrahl und Skizzen, auf Wunsch als tägliche Push-Nachricht ohne E-Mail. Daten bleiben auf dem Gerät.
+- [Grow-Guide heute](https://grow-rechner.com/heute.html): Aufgaben für jeden Tag des Grows (indoor und outdoor, photoperiodisch und Autoflower) mit Zeitstrahl und Skizzen, auf Wunsch als tägliche Push-Nachricht ohne E-Mail. Daten bleiben auf dem Gerät.
 - [Grow-Tagebuch](https://grow-rechner.com/tagebuch.html): Mehrere Grows, eigene Zielwerte pro Genetik, Temperatur/Luftfeuchte/VPD/EC/pH/PPFD als Verlauf, Runs vergleichen, Fotos. Daten bleiben lokal im Browser. Mit Mutterpflanzen, Steckling-Protokoll und Stammbaum eigener Kreuzungen.
 - [Für Anbauvereinigungen](https://grow-rechner.com/fuer-vereine.html): Überblick aller kostenlosen Werkzeuge für CSCs (Vereins-Planer, Gießpläne, QR-Aufkleber, Widgets, Druckvorlagen) mit Infoblatt als PDF.
 - [Mängel & Probleme](https://grow-rechner.com/diagnose.html#alleMaengel): 16 Seiten zu Nährstoffmängeln (Stickstoff, Magnesium, Calcium, Kalium, Eisen, Phosphor, pH-Blockade, Überdüngung), Staunässe, Licht- und Hitzestress, Spinnmilben, Trauermücken, Mehltau und Grauschimmel: erkennen, Ursachen, Lösung.
@@ -65,7 +65,7 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [Setup planner](https://grow-rechner.com/en/setup-planner.html)
 - [Deficiency diagnosis](https://grow-rechner.com/en/diagnosis.html)
 - [My Grow](https://grow-rechner.com/en/my-grow.html): grow schedule.
-- [Grow Guide today](https://grow-rechner.com/en/today.html): daily tasks for your grow with a timeline and sketches, optional daily push notification without email.
+- [Grow Guide today](https://grow-rechner.com/en/today.html): daily tasks for your grow (indoor and outdoor, photoperiod and autoflower) with a timeline and sketches, optional daily push notification without email.
 - [Grow diary](https://grow-rechner.com/en/diary.html): several grows, targets per strain, trend charts, run comparison, photos; data stays in the browser; mother plants, clone log and family tree of your own crosses.
 - [Deficiencies & problems](https://grow-rechner.com/en/diagnosis.html#alleMaengel): 16 pages on nutrient deficiencies, nutrient burn, pH lockout, overwatering, light and heat stress, spider mites, fungus gnats, powdery mildew and bud rot.
 - [Strain library](https://grow-rechner.com/en/strains.html): 100+ strains and landraces with lineage, family tree, breeder and flowering time, each marked as accepted, breeder-stated or disputed.

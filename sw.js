@@ -6,9 +6,9 @@
 // Wird registriert, wenn die Seite als App installiert ist (siehe ui.js)
 // oder die Grow-Guide-Push-Nachricht eingeschaltet wird (guide-push.js).
 // ============================================================
-importScripts("grow-guide-kern.js?v=1");
+importScripts("grow-guide-kern.js?v=2");
 const GUIDE_CACHE = "grow-rechner-guide";
-const CACHE = "grow-rechner-v78";
+const CACHE = "grow-rechner-v79";
 const DATEIEN = [
   "./", "index.html", "style.css", "fonts/fraunces-latin-wght-normal.woff2", "fonts/source-sans-3-latin-400-normal.woff2", "fonts/source-sans-3-latin-600-normal.woff2", "fonts/source-sans-3-latin-700-normal.woff2", "teilen.js", "ui.js", "empfehlungen.js", "duenger-vorlagen.js", "duenger-auswahl.js", "duenger-kalender.js",
   "vpd-rechner.html", "stromkosten-rechner.html", "duenger-rechner.html", "erntezeit-rechner.html",
@@ -57,7 +57,7 @@ async function guideMeldung() {
   const s = daten && daten.s;
   if (s && s.start && s.an !== false && self.GROWGUIDE) {
     const heute = iso(new Date());
-    const r = GROWGUIDE.tag({ tage: tageZwischen(s.start, heute), auto: s.auto, bluete: s.bluete ? tageZwischen(s.start, s.bluete) : null, medium: s.medium, lang: en ? "en" : "de" });
+    const r = GROWGUIDE.tag({ tage: tageZwischen(s.start, heute), auto: s.auto, outdoor: !!s.outdoor, startDatum: s.start, bluete: s.bluete ? tageZwischen(s.start, s.bluete) : null, medium: s.medium, lang: en ? "en" : "de" });
     const erl = s.erledigt || {};
     const aufgaben = r.aufgaben.filter(a => !(a.einmal && erl[a.id]) && erl[a.id] !== heute);
     offen = aufgaben.length;

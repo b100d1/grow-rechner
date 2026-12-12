@@ -18,7 +18,7 @@
   const T = EN ? {
     teaserTitel: "🌱 New: your daily Grow Guide",
     teaserText: "Enter your germination date and see every day what's due: topping, training, defoliating, checking trichomes. With a timeline of your whole grow.",
-    start: "Germination date", typ: "Type", photo: "Photoperiod", auto: "Autoflower", medium: "Medium", erde: "Soil", coco: "Coco", hydro: "Hydro",
+    start: "Germination date", typ: "Type", photo: "Photoperiod (indoor)", auto: "Autoflower (indoor)", photoOut: "Photoperiod outdoor", autoOut: "Autoflower outdoor", medium: "Medium", erde: "Soil", coco: "Coco", hydro: "Hydro",
     los: "Start Grow Guide", heute: "Today in your grow", fertig: "done", alleFertig: "✅ All done for today. See you tomorrow!",
     umgestellt: "🌙 Switched to 12/12 today", einst: "⚙️ Settings", aus: "Hide guide", speichern: "Save", bluete: "Flower start (12/12)",
     mail: "", mailLink: "", zurRechner: "open", taeglich: "every day",
@@ -28,7 +28,7 @@
   } : {
     teaserTitel: "🌱 Neu: Dein täglicher Grow-Guide",
     teaserText: "Keimdatum eintragen und jeden Tag sehen, was ansteht: toppen, herunterbinden, entlauben, Trichome prüfen. Mit Zeitstrahl über deinen ganzen Grow.",
-    start: "Keimdatum", typ: "Art", photo: "Photoperiodisch", auto: "Autoflower", medium: "Medium", erde: "Erde", coco: "Coco", hydro: "Hydro",
+    start: "Keimdatum", typ: "Art", photo: "Photoperiodisch (Indoor)", auto: "Autoflower (Indoor)", photoOut: "Photoperiodisch Outdoor", autoOut: "Autoflower Outdoor", medium: "Medium", erde: "Erde", coco: "Coco", hydro: "Hydro",
     los: "Grow-Guide starten", heute: "Heute in deinem Grow", fertig: "erledigt", alleFertig: "✅ Alles erledigt für heute. Bis morgen!",
     umgestellt: "🌙 Heute auf 12/12 umgestellt", einst: "⚙️ Einstellungen", aus: "Guide ausblenden", speichern: "Speichern", bluete: "Blütestart (12/12)",
     mail: "📬 Lieber jeden Morgen per Mail? Täglicher Grow-Guide per Mail", mailLink: "newsletter.html", zurRechner: "öffnen", taeglich: "täglich",
@@ -109,19 +109,20 @@
 
   const FARBEN = { keimen: "#cde3c9", keimling: "#9fc7a8", wachstum: "#5f9e6e", stretch: "#c9a227", bluete: "#b4542d", reife: "#5a3a5e", trocknen: "#8a8f80" };
 
+  const typVon = v => (v.auto ? "auto" : "photo") + (v.outdoor ? "Out" : "");
   function formular(s) {
     const v = s || ausTagebuch() || {};
     return `<div class="gg-form">
       <div><label for="ggStart">${T.start}</label><input id="ggStart" type="date" value="${v.start || heute}" max="${heute}"></div>
-      <div><label for="ggTyp">${T.typ}</label><select id="ggTyp"><option value="photo"${v.auto ? "" : " selected"}>${T.photo}</option><option value="auto"${v.auto ? " selected" : ""}>${T.auto}</option></select></div>
+      <div><label for="ggTyp">${T.typ}</label><select id="ggTyp">${[["photo", T.photo], ["auto", T.auto], ["photoOut", T.photoOut], ["autoOut", T.autoOut]].map(([k, n]) => `<option value="${k}"${typVon(v) === k ? " selected" : ""}>${n}</option>`).join("")}</select></div>
       <div><label for="ggMedium">${T.medium}</label><select id="ggMedium">${["erde", "coco", "hydro"].map(m => `<option value="${m}"${(v.medium || "erde") === m ? " selected" : ""}>${T[m]}</option>`).join("")}</select></div>
-      <div id="ggBluetefeld"${v.auto ? " hidden" : ""}><label for="ggBluete">${T.bluete} <small>${EN ? "(if switched)" : "(falls umgestellt)"}</small></label><input id="ggBluete" type="date" value="${v.bluete || ""}" max="${heute}"></div>
+      <div id="ggBluetefeld"${v.auto || v.outdoor ? " hidden" : ""}><label for="ggBluete">${T.bluete} <small>${EN ? "(if switched)" : "(falls umgestellt)"}</small></label><input id="ggBluete" type="date" value="${v.bluete || ""}" max="${heute}"></div>
     </div>`;
   }
   function formWerte(alt) {
-    const auto = document.getElementById("ggTyp").value === "auto";
-    return { ...(alt || {}), an: true, start: document.getElementById("ggStart").value || heute, auto, medium: document.getElementById("ggMedium").value,
-      bluete: auto ? null : (document.getElementById("ggBluete").value || null), erledigt: (alt && alt.erledigt) || {} };
+    const typ = document.getElementById("ggTyp").value, auto = /^auto/.test(typ), outdoor = /Out$/.test(typ);
+    return { ...(alt || {}), an: true, start: document.getElementById("ggStart").value || heute, auto, outdoor, medium: document.getElementById("ggMedium").value,
+      bluete: auto || outdoor ? null : (document.getElementById("ggBluete").value || null), erledigt: (alt && alt.erledigt) || {} };
   }
 
   function zeichne() {
@@ -142,7 +143,7 @@
     }
     const tage = tageZwischen(s.start, heute);
     const bluete = s.bluete ? tageZwischen(s.start, s.bluete) : null;
-    const r = GROWGUIDE.tag({ tage, auto: s.auto, bluete, medium: s.medium, lang: EN ? "en" : "de" });
+    const r = GROWGUIDE.tag({ tage, auto: s.auto, outdoor: !!s.outdoor, startDatum: s.start, bluete, medium: s.medium, lang: EN ? "en" : "de" });
     const ende = r.phasen[r.phasen.length - 1].bis;
     const balken = r.phasen.map(p => `<span title="${sicher(p.name)}" style="width:${(p.bis - p.von) / ende * 100}%;background:${FARBEN[p.k]}"></span>`).join("");
     const pin = Math.min(100, r.tage / ende * 100);
@@ -155,12 +156,12 @@
       ${a.skizze ? `<div class="gg-skizze">${GROWGUIDE.skizze(a.skizze, EN ? "en" : "de")}</div>` : ""}</div></li>`).join("");
     const alleFertig = aufgaben.length && aufgaben.every(ok);
     spiegeln(s, aufgaben.filter(a => !ok(a)).length);
-    karte.innerHTML = `<div class="gg-kopf"><small>${T.heute}</small><h2>${sicher(r.tagText)}</h2><p>${sicher(r.ernteText)}${s.bluete || s.auto ? "" : ` (${T.geplant})`}</p>
+    karte.innerHTML = `<div class="gg-kopf"><small>${T.heute}</small><h2>${sicher(r.tagText)}</h2><p>${sicher(r.ernteText)}${s.bluete || s.auto || s.outdoor ? "" : ` (${T.geplant})`}${s.outdoor ? " · 🌤 Outdoor" : ""}</p>
         <div class="gg-zeit">${balken}<i class="gg-pin" style="left:calc(${pin}% - 2px)"></i></div>
         <div class="gg-leg">${leg}</div></div>
       ${alleFertig ? `<p class="gg-alle">${T.alleFertig}</p>` : ""}
       <ul class="gg-liste">${liste}</ul>
-      <div class="gg-fuss">${!s.auto && !s.bluete && r.tage >= 21 ? `<button type="button" data-gg="umgestellt">${T.umgestellt}</button>` : ""}
+      <div class="gg-fuss">${!s.auto && !s.outdoor && !s.bluete && r.tage >= 21 ? `<button type="button" data-gg="umgestellt">${T.umgestellt}</button>` : ""}
         <button type="button" class="gg-klein" data-gg="einst">${T.einst}</button><button type="button" class="gg-klein" data-gg="aus">${T.aus}</button></div>
       <div id="ggEinst" hidden>${formular(s)}<div class="gg-fuss"><button type="button" data-gg="speichern">${T.speichern}</button></div></div>
       ${pushHtml()}${T.mailLink ? `<a class="gg-mail" href="${T.mailLink}">${T.mail} →</a>` : ""}
@@ -168,7 +169,7 @@
   }
 
   karte.addEventListener("change", e => {
-    if (e.target.id === "ggTyp") { const f = document.getElementById("ggBluetefeld"); if (f) f.hidden = e.target.value === "auto"; return; }
+    if (e.target.id === "ggTyp") { const f = document.getElementById("ggBluetefeld"); if (f) f.hidden = e.target.value !== "photo"; return; }
     if (!e.target.dataset.id) return;
     const s = lesen(); if (!s) return;
     s.erledigt = s.erledigt || {};

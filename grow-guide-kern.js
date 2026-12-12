@@ -10,6 +10,9 @@
 //     bluete = Tag, an dem auf 12/12 umgestellt wurde (nur photo, sonst null → Plan-Annahme)
 //     medium = "erde" | "coco" | "hydro"
 //     vegPlan = optional: geplante Tage bis 12/12 (Standard 35)
+//     outdoor = draußen (true): Blüte photoperiodischer Pflanzen nach dem Kalender (Mitte DE: Ende Juli),
+//               eigene Aufgaben (Abhärten, Rausstellen, Wetter, Raupen, Regen, Frost)
+//     startDatum = Keimdatum als "JJJJ-MM-TT" (für outdoor nötig)
 //   → { phase, phasen (Zeitstrahl), tagText, aufgaben: [{ id, titel, text, skizze, link, einmal }] }
 //
 // Alle Werte sind gängige Richtwerte für Einsteiger, keine Garantie.
@@ -19,9 +22,21 @@
   const VEG_PLAN = 35;          // photo: geplante Wachstumsphase in Tagen, wenn noch nicht umgestellt
   const BLUETE_PHOTO = 63;      // photo: Blüte ca. 9 Wochen
   const AUTO_VEG = 28, AUTO_ERNTE = 77;
+  // Outdoor (Mitte Deutschland, wie im Outdoor-Kalender): rausstellen ab 15.5., Blüte ab ca. 31.7., erster Frost ca. 20.10.
+  const RAUS = [4, 15], BLUETE_OUT = [6, 31], FROST = [9, 20];
+
+  const datum = s => { const d = new Date(String(s).slice(0, 10) + "T12:00:00"); return isNaN(d) ? null : d; };
+  const plusTage = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const tageBis = (a, b) => Math.round((b - a) / 86400000);
+  const imJahr = (d, md) => new Date(d.getFullYear(), md[0], md[1], 12);
 
   function eckdaten(o) {
     if (o.auto) return { veg: AUTO_VEG, ernte: AUTO_ERNTE, geplant: false };
+    if (o.outdoor) {
+      const s = datum(o.startDatum);
+      const veg = s ? Math.max(21, tageBis(s, imJahr(s, BLUETE_OUT))) : 90;   // zu spät gekeimt: blüht nach ca. 3 Wochen
+      return { veg, ernte: veg + BLUETE_PHOTO, geplant: false };
+    }
     const umgestellt = Number.isFinite(o.bluete) && o.bluete >= 14;
     const veg = umgestellt ? o.bluete : Math.max(o.vegPlan || VEG_PLAN, o.tage + 1);
     return { veg, ernte: veg + BLUETE_PHOTO, geplant: !umgestellt };
@@ -46,26 +61,56 @@
     const ph = phasen({ ...o, tage: t });
     const phase = ph.find(p => t >= p.von && t < p.bis) || ph[ph.length - 1];
     const bt = t - veg;                 // Tage seit Blütebeginn (negativ = noch Wachstum)
+    const out = !!o.outdoor, s0 = datum(o.startDatum);
+    const heuteD = s0 ? plusTage(s0, t) : null;
+    // Rausstellen: nach den Eisheiligen, aber frühestens 2 Wochen nach dem Keimen
+    const raus = s0 ? new Date(Math.max(imJahr(s0, RAUS), plusTage(s0, 14))) : null, frost = s0 ? imJahr(s0, FROST) : null;
+    const bisRaus = out && heuteD ? tageBis(heuteD, raus) : -999;   // > 0: noch drinnen
+    const monat = heuteD ? heuteD.getMonth() : -1;
+    const winter = out && heuteD && (heuteD > frost || monat < 3);   // Ende Oktober bis März: keine Outdoor-Saison
+    const drinnen = !out || bisRaus > 0 || winter;
     const L = en
-      ? { vpd: "vpd-calculator.html", licht: "light-calculator.html", giess: "watering-calculator.html", duenger: "nutrient-calculator.html", diag: "diagnosis.html", trock: "drying-calculator.html", tagebuch: "diary.html", ernte: "harvest-calculator.html" }
-      : { vpd: "vpd-rechner.html", licht: "licht-rechner.html", giess: "giess-rechner.html", duenger: "duenger-rechner.html", diag: "diagnose.html", trock: "trocknungs-rechner.html", tagebuch: "tagebuch.html", ernte: "erntezeit-rechner.html" };
+      ? { vpd: "vpd-calculator.html", licht: "light-calculator.html", giess: "watering-calculator.html", duenger: "nutrient-calculator.html", diag: "diagnosis.html", trock: "drying-calculator.html", tagebuch: "diary.html", ernte: "harvest-calculator.html", outdoor: "harvest-calculator.html" }
+      : { vpd: "vpd-rechner.html", licht: "licht-rechner.html", giess: "giess-rechner.html", duenger: "duenger-rechner.html", diag: "diagnose.html", trock: "trocknungs-rechner.html", tagebuch: "tagebuch.html", ernte: "erntezeit-rechner.html", outdoor: "outdoor-kalender.html" };
     const A = [];
     const add = (id, de, enT, deText, enText, extra = {}) => A.push({ id, titel: en ? enT : de, text: en ? enText : deText, ...extra });
 
     // ---------- Phasen-Aufgaben (wichtigste zuerst) ----------
+    if (winter && phase.k !== "trocknen") add("winter", "Draußen ist gerade keine Saison", "It's not outdoor season right now",
+      "Von Ende Oktober bis März ist es draußen zu kalt und zu dunkel. Die Angaben hier sind nur grob. Für einen Grow im Winter stell im Guide unter ⚙️ Einstellungen auf Indoor um.",
+      "From late October to March it's too cold and dark outside. The details here are only rough. For a winter grow, switch to indoor under ⚙️ Settings.", { link: L.outdoor });
+    if (out && s0 && plusTage(s0, ernte) > frost && t <= 21) add("zu-spaet", "Achtung: Ernte nach dem ersten Frost", "Heads-up: harvest after the first frost",
+      o.auto ? "So spät im Jahr wird es knapp. Ein geschützter, sonniger Platz hilft, notfalls die Pflanze bei Frost reinholen."
+        : "Bei diesem Startdatum fällt die Ernte voraussichtlich in den Frost. Eine Autoflower oder eine Sorte mit kurzer Blüte wäre sicherer.",
+      o.auto ? "This late in the year it gets tight. A sheltered, sunny spot helps; bring the plant in if frost comes."
+        : "With this start date the harvest will probably run into frost. An autoflower or a strain with a short flowering time would be safer.", { link: L.outdoor, einmal: true });
     if (phase.k === "keimen") {
       add("keim-pruefen", "Keimling kontrollieren", "Check germination",
         "Ist die Keimwurzel 0,5 bis 1 cm lang? Dann mit der Wurzel nach unten etwa 1 cm tief in leicht feuchte Erde setzen. Nicht mit den Fingern an die Wurzel fassen.",
         "Is the taproot 0.5 to 1 cm long? Then plant it root down about 1 cm deep in lightly moist soil. Don't touch the root with your fingers.", { skizze: "keimen" });
     }
+    if (phase.k === "keimling" && out) {
+      if (drinnen) add("keimling-fenster", "Hell vorziehen", "Start it somewhere bright",
+        "Bis zum Rausstellen drinnen an das hellste Fenster stellen, am besten nach Süden. Wird der Keimling lang und dünn, fehlt Licht: dann eine kleine Pflanzenlampe dazu.",
+        "Until it goes outside, keep it at your brightest window, ideally facing south. If the seedling gets long and thin it lacks light: add a small grow light.", { skizze: "keimling" });
+      else add("keimling-schutz", "Keimling schützen", "Protect the seedling",
+        "Junge Pflanzen draußen sind Leckerbissen für Schnecken und Vögel. Ein Schneckenkragen oder eine umgedrehte, oben offene Plastikflasche hilft.",
+        "Young plants outside are a treat for slugs and birds. A slug collar or an upside-down plastic bottle with the top cut off helps.");
+    }
     if (phase.k === "keimling") {
-      add("keimling-licht", "Lichtabstand prüfen", "Check light distance",
+      if (!out) add("keimling-licht", "Lichtabstand prüfen", "Check light distance",
         "Wird der Keimling lang und dünn, bekommt er zu wenig Licht. Lampe tiefer hängen oder heller dimmen, etwa 200 bis 300 µmol/m²/s.",
         "If the seedling gets long and thin, it lacks light. Lower the lamp or dim it up, about 200 to 300 µmol/m²/s.", { link: L.licht, skizze: "keimling" });
       add("keimling-giessen", "Sparsam gießen", "Water sparingly",
         "Nur einen kleinen Kreis um den Stängel gießen. Zu viel Wasser ist in dieser Phase der häufigste Fehler.",
         "Only water a small circle around the stem. Overwatering is the most common mistake at this stage.");
     }
+    if (out && !winter && bisRaus >= 1 && bisRaus <= 7 && t >= 7) add("abhaerten", "Abhärten", "Harden off",
+      `In ${bisRaus} ${bisRaus === 1 ? "Tag" : "Tagen"} geht es raus. Stell die Pflanze tagsüber schon ein paar Stunden nach draußen, erst in den Schatten, dann jeden Tag länger in die Sonne. Nachts wieder rein.`,
+      `In ${bisRaus} ${bisRaus === 1 ? "day" : "days"} it goes outside. Put the plant outside for a few hours during the day, first in the shade, then a bit longer in the sun each day. Bring it back in at night.`);
+    if (out && !winter && bisRaus <= 0 && bisRaus > -3 && phase.k !== "keimen") add("rausstellen", "Raus in den Garten", "Move it outside",
+      "Jetzt ist es nachts frostfrei. Sonniger Platz mit mindestens 6 bis 8 Stunden direkter Sonne, windgeschützt. Im Kübel mindestens 20 Liter, besser 40.",
+      "Nights are frost-free now. A sunny spot with at least 6 to 8 hours of direct sun, sheltered from wind. In a container at least 20 liters, better 40.", { link: L.outdoor, einmal: true });
     if (phase.k === "wachstum") {
       if (t >= 14 && t <= 21) add("erste-duengung", "Erste Düngung?", "First feeding?",
         "Hat die Pflanze 4 bis 5 Blattpaare und die Erde ist nicht vorgedüngt? Dann mit schwacher Dosis anfangen, etwa 50 % vom Schema.",
@@ -79,18 +124,29 @@
       if (t >= 24 && t % 3 === 0) add("lst-nach", "Triebe nachjustieren", "Adjust the training",
         "Neue Spitzen wieder nach außen binden, damit alle etwa gleich hoch sind. So verteilt sich das Licht gleichmäßig.",
         "Tie new tips outward again so they are all about the same height. That spreads the light evenly.", { skizze: "lst" });
-      if (!o.auto && geplant && t >= 28) add("umstellen", "Bald auf 12/12 umstellen?", "Switch to 12/12 soon?",
+      if (out && !o.auto && veg - t >= 1 && veg - t <= 10) add("bluete-kommt", "Die Blüte beginnt bald von selbst", "Flowering starts on its own soon",
+        "Die Nächte werden länger, Ende Juli stellt die Pflanze von selbst auf Blüte um. Training jetzt abschließen und einen Stab oder ein Rankgitter vorbereiten.",
+        "Nights are getting longer, around late July the plant switches to flowering by itself. Finish training now and get a stake or trellis ready.", { einmal: true });
+      if (!o.auto && !out && geplant && t >= 28) add("umstellen", "Bald auf 12/12 umstellen?", "Switch to 12/12 soon?",
         "In der Blüte streckt sich die Pflanze oft auf das Doppelte. Hat sie etwa die halbe Höhe, die im Zelt Platz hat, ist es Zeit. Vorher Training abschließen und das Zelt lichtdicht machen. Danach hier im Guide den Blütestart eintragen.",
         "In flower, plants often double in height. Once it's about half the height your tent allows, it's time. Finish training first and make the tent light-proof. Then enter the flower start here in the guide.", { link: L.ernte });
     }
-    if (!o.auto && !geplant && veg - t >= 1 && veg - t <= 3) add("umstellen-bald", `In ${veg - t} ${veg - t === 1 ? "Tag" : "Tagen"} auf 12/12`, `Switch to 12/12 in ${veg - t} ${veg - t === 1 ? "day" : "days"}`,
+    if (!o.auto && !out && !geplant && veg - t >= 1 && veg - t <= 3) add("umstellen-bald", `In ${veg - t} ${veg - t === 1 ? "Tag" : "Tagen"} auf 12/12`, `Switch to 12/12 in ${veg - t} ${veg - t === 1 ? "day" : "days"}`,
       "Laut Plan steht bald die Umstellung an. Training jetzt abschließen, ein letztes Mal entlauben und das Zelt auf Lichtlecks prüfen.",
       "According to the plan the switch is coming up. Finish training now, defoliate one last time and check the tent for light leaks.");
+    if (phase.k === "stretch" && out) {
+      add("stuetzen", "Stützen anbringen", "Add support",
+        "Die Pflanze legt jetzt kräftig zu und die Blüten werden schwer. Mit Stäben oder einem Netz stützen, bevor Wind oder Regen Triebe abknicken.",
+        "The plant grows a lot now and the buds get heavy. Support it with stakes or a net before wind or rain snaps branches.", { einmal: true });
+      if (bt <= 5 && !o.auto) add("nachtlicht", "Kein Licht in der Nacht", "No light at night",
+        "Straßenlaterne, Bewegungsmelder oder Gartenlampe? Licht in der Nacht kann die Blüte stören. Steht der Kübel so, dass nachts kein Licht drauf fällt?",
+        "Street light, motion sensor or garden lamp? Light at night can disturb flowering. Make sure no light hits the plant at night.", { einmal: true });
+    }
     if (phase.k === "stretch") {
-      add("stretch-lampe", "Lampenabstand im Blick", "Watch the light distance",
+      if (!out) add("stretch-lampe", "Lampenabstand im Blick", "Watch the light distance",
         "Die Pflanze schießt jetzt in die Höhe. Kommen die Spitzen der Lampe zu nah, Lampe höher hängen, sonst bleichen sie aus.",
         "The plant shoots up now. If the tips get too close to the lamp, raise it, or they will bleach.", { link: L.licht });
-      if (bt <= 3 && !o.auto) add("lichtlecks", "Auf Lichtlecks prüfen", "Check for light leaks",
+      if (bt <= 3 && !o.auto && !out) add("lichtlecks", "Auf Lichtlecks prüfen", "Check for light leaks",
         "Die 12 Stunden Dunkelheit müssen wirklich dunkel sein. Im dunklen Raum das Zelt von außen nach Lichtpunkten absuchen.",
         "The 12 hours of darkness must be truly dark. Check the tent from outside for light spots in a dark room.");
       if (bt <= 7) add("bluete-duenger", "Auf Blütedünger umstellen", "Switch to bloom nutrients",
@@ -100,17 +156,31 @@
         "Untere Triebe, die kaum Licht bekommen, und große Blätter, die Blüten verdecken, entfernen. Nie mehr als etwa 20 % der Blätter auf einmal.",
         "Remove lower shoots that get little light and big fan leaves covering buds. Never more than about 20 % of the leaves at once.", { skizze: "entlauben", einmal: true });
     }
+    if (phase.k === "bluete" && out) {
+      if (t % 2 === 0) add("schimmel-out", "Schimmel-Check nach Regen", "Mold check after rain",
+        "Nach Regen oder Tau die Blüten vorsichtig ausschütteln und von innen ansehen. Graue, weiche oder braune Stellen sofort großzügig wegschneiden.",
+        "After rain or dew, gently shake the buds and look inside. Cut away grey, soft or brown spots generously right away.", { link: L.diag });
+      if (t % 2 === 1) add("raupen", "Raupen suchen", "Look for caterpillars",
+        "Kleine schwarze Krümel auf den Blättern sind Raupenkot. Raupen fressen sich in die Blüten und bringen Schimmel mit. Absammeln oder mit Bacillus thuringiensis (Bio-Mittel) behandeln.",
+        "Small black crumbs on the leaves are caterpillar droppings. Caterpillars eat into buds and bring mold. Pick them off or treat with Bacillus thuringiensis (organic).", { link: L.diag });
+      if (monat >= 8) add("regenschutz", "Regenschutz bereit?", "Rain cover ready?",
+        "Im September regnet es oft tagelang. Ein Dach aus Folie über der Pflanze (seitlich offen, damit Luft durchkommt) schützt die Blüten vor Schimmel.",
+        "September often brings days of rain. A plastic roof over the plant (open at the sides so air flows) protects the buds from mold.", { einmal: true });
+    }
     if (phase.k === "bluete") {
-      if (t % 3 === 0) add("schimmel", "Schimmel-Check", "Mold check",
+      if (t % 3 === 0 && !out) add("schimmel", "Schimmel-Check", "Mold check",
         "Dichte Blüten vorsichtig von innen ansehen. Graue, weiche oder braune Stellen sofort großzügig wegschneiden. Luftfeuchte nachts nicht über 55 %.",
         "Look inside dense buds carefully. Cut away grey, soft or brown spots generously right away. Night humidity no higher than 55 %.", { link: L.vpd });
-      if (t % 3 === 1) add("bluete-klima", "Klima für die Blüte", "Climate for flower",
+      if (t % 3 === 1 && !out) add("bluete-klima", "Klima für die Blüte", "Climate for flower",
         "Luftfeuchte 45 bis 50 %, VPD etwa 1,2 bis 1,5 kPa. Ein Ventilator zwischen den Pflanzen hält die Luft in Bewegung.",
         "Humidity 45 to 50 %, VPD about 1.2 to 1.5 kPa. A fan between the plants keeps the air moving.", { link: L.vpd });
       if (t % 3 === 2) add("blaetter", "Blätter ansehen", "Look at the leaves",
         "Etwas Vergilben der unteren, alten Blätter ist jetzt normal. Werden junge Blätter oben gelb oder fleckig, lieber genauer hinschauen.",
         "Some yellowing of old lower leaves is normal now. If young leaves at the top turn yellow or spotty, take a closer look.", { link: L.diag });
     }
+    if (out && heuteD && (phase.k === "reife" || phase.k === "bluete") && tageBis(heuteD, frost) <= 14 && tageBis(heuteD, frost) >= -30) add("frost", "Frost im Blick", "Watch for frost",
+      "Die ersten Nachtfröste können kommen. Wird Frost gemeldet und die Trichome sind überwiegend milchig, lieber vorher ernten.",
+      "The first night frosts may come. If frost is forecast and the trichomes are mostly milky, harvest before it.");
     if (phase.k === "reife") {
       if (t % 2 === 0) add("trichome", "Trichome prüfen", "Check trichomes",
         "Mit Lupe oder Handykamera mit Zoom auf die Blüten schauen. Klar = noch warten. Überwiegend milchig mit ersten bernsteinfarbenen = Erntezeit.",
@@ -134,26 +204,32 @@
 
     // ---------- Jeden Tag ----------
     if (phase.k !== "keimen" && phase.k !== "trocknen") {
-      add("klima", "Klima ablesen", "Read the climate",
+      if (out && !drinnen) add("wetter", "Wetter checken", "Check the weather",
+        "Hitze über 30 °C: früh morgens oder abends gießen. Sturm oder Starkregen gemeldet: Triebe anbinden. Nachtfrost: Pflanze abdecken oder reinholen.",
+        "Heat above 30 °C (86 °F): water early morning or evening. Storm or heavy rain forecast: tie the branches. Night frost: cover the plant or bring it in.", { link: L.outdoor, taeglich: true });
+      else add("klima", "Klima ablesen", "Read the climate",
         "Temperatur und Luftfeuchte notieren, am besten mit Min/Max vom Hygrometer.",
         "Note temperature and humidity, ideally min/max from the hygrometer.", { link: L.vpd, taeglich: true });
       add("giessen", medium === "erde" ? "Topf anheben" : medium === "coco" ? "Coco feucht halten" : "Tank prüfen",
         medium === "erde" ? "Lift the pot" : medium === "coco" ? "Keep coco moist" : "Check the reservoir",
-        medium === "erde" ? "Ist der Topf deutlich leichter als nach dem Gießen? Dann gießen, bis unten etwas herausläuft. Sonst noch warten."
+        medium === "erde" ? (out && !drinnen ? "Finger 2 bis 3 cm tief in die Erde stecken. Ist sie dort trocken, kräftig gießen. Im Kübel an heißen Tagen oft täglich, im Beet seltener." : "Ist der Topf deutlich leichter als nach dem Gießen? Dann gießen, bis unten etwas herausläuft. Sonst noch warten.")
           : medium === "coco" ? "Coco nie austrocknen lassen. Lieber öfter und kleinere Mengen mit Dünger gießen, mit etwas Ablauf."
           : "Wasserstand, pH und EC im Tank prüfen, Wassertemperatur möglichst unter 22 °C.",
-        medium === "erde" ? "Is the pot much lighter than after watering? Then water until a little runs off. Otherwise wait."
+        medium === "erde" ? (out && !drinnen ? "Push a finger 2 to 3 cm into the soil. If it's dry there, water thoroughly. In containers often daily on hot days, in the ground less often." : "Is the pot much lighter than after watering? Then water until a little runs off. Otherwise wait.")
           : medium === "coco" ? "Never let coco dry out. Water more often in smaller amounts with nutrients, with some runoff."
           : "Check water level, pH and EC in the reservoir, water temperature ideally below 22 °C.", { link: L.giess, taeglich: true });
     }
     if (t > 0 && t % 7 === 0 && phase.k !== "trocknen") add("wochencheck", "Wochen-Check", "Weekly check",
-      "pH und EC messen, Blattunterseiten auf Schädlinge prüfen und ein Foto im gleichen Winkel wie letzte Woche machen.",
-      "Measure pH and EC, check leaf undersides for pests and take a photo from the same angle as last week.", { link: L.tagebuch });
+      out && !drinnen ? "Blattunterseiten auf Blattläuse und Spinnmilben prüfen, nach Schnecken und Raupen schauen und ein Foto im gleichen Winkel wie letzte Woche machen."
+        : "pH und EC messen, Blattunterseiten auf Schädlinge prüfen und ein Foto im gleichen Winkel wie letzte Woche machen.",
+      out && !drinnen ? "Check leaf undersides for aphids and spider mites, look for slugs and caterpillars and take a photo from the same angle as last week."
+        : "Measure pH and EC, check leaf undersides for pests and take a photo from the same angle as last week.", { link: L.tagebuch });
 
     const woche = Math.floor(t / 7) + 1;
     const tagText = en ? `Day ${t} · week ${woche} · ${phase.name}` : `Tag ${t} · Woche ${woche} · ${phase.name}`;
     const rest = ernte - t;
-    const ernteText = rest > 0 ? (en ? `harvest in approx. ${rest} days` : `Ernte in ca. ${rest} Tagen`) : (en ? "harvest reached" : "Ernte erreicht");
+    let ernteText = rest > 0 ? (en ? `harvest in approx. ${rest} days` : `Ernte in ca. ${rest} Tagen`) : (en ? "harvest reached" : "Ernte erreicht");
+    if (s0 && rest > 0) ernteText += " (" + plusTage(s0, ernte).toLocaleDateString(en ? "en-GB" : "de-DE", { day: "numeric", month: "short" }) + ")";
     return { phase, phasen: ph, tage: t, woche, tagText, ernteText, veg, ernte, aufgaben: A };
   }
 

@@ -28,8 +28,8 @@ def inhalt(en):
       </ul>
       <p class="ideal" style="text-align:left;margin-bottom:0">{t("Tipp: Hältst du das Symbol lange gedrückt, kommst du über „Grow-Guide heute“ direkt hierher.", "Tip: long-press the icon and pick “Grow Guide today” to jump straight here.")}</p>
     </section>
-    <script src="{p}grow-guide-kern.js?v=1"></script>
-    <script src="{p}grow-guide.js?v=4"></script>
+    <script src="{p}grow-guide-kern.js?v=2"></script>
+    <script src="{p}grow-guide.js?v=5"></script>
     <script src="{p}guide-push.js?v=2"></script>'''
 
 
@@ -37,7 +37,7 @@ SEITEN = [
     dict(datei="heute.html", lang="de", gegenstueck="en/today.html", bild="index", og_typ="website",
          titel="Grow-Guide heute: Deine Aufgaben für jeden Tag",
          beschreibung="Was steht heute in deinem Grow an? Keimdatum eintragen und jeden Tag die passenden Aufgaben sehen, mit Zeitstrahl. Auf Wunsch jeden Morgen als Push-Nachricht aufs Handy, ohne E-Mail.",
-         h1="Grow-Guide heute", intro="Was heute in deinem Grow ansteht, mit Zeitstrahl und Skizzen. Auf Wunsch meldet sich dein Handy jeden Morgen von selbst.",
+         h1="Grow-Guide heute", intro="Was heute in deinem Grow ansteht, indoor oder outdoor, photoperiodisch oder Autoflower. Mit Zeitstrahl und Skizzen. Auf Wunsch meldet sich dein Handy jeden Morgen von selbst.",
          inhalt=inhalt(False),
          links=[("mein-grow.html", "Mein Grow", "Dein Grow auf einen Blick."), ("tagebuch.html", "Grow-Tagebuch", "Werte und Fotos festhalten."), ("duenger-rechner.html", "Dünger-Rechner", "Die Düngermenge für diese Woche.")],
          faq=[("Kostet die Push-Nachricht etwas?", "Nein. Sie ist kostenlos und braucht keine Anmeldung und keine E-Mail-Adresse."),
@@ -46,7 +46,7 @@ SEITEN = [
     dict(datei="en/today.html", lang="en", gegenstueck="heute.html", bild="en-index", og_typ="website",
          titel="Grow Guide Today: Your Tasks for Every Day",
          beschreibung="What's due in your grow today? Enter your germination date and see the right tasks every day, with a timeline. Optional daily push notification on your phone, no email needed.",
-         h1="Grow Guide today", intro="What's due in your grow today, with a timeline and sketches. If you like, your phone reminds you every morning.",
+         h1="Grow Guide today", intro="What's due in your grow today, indoor or outdoor, photoperiod or autoflower. With a timeline and sketches. If you like, your phone reminds you every morning.",
          inhalt=inhalt(True),
          links=[("my-grow.html", "My Grow", "Your grow at a glance."), ("diary.html", "Grow diary", "Track readings and photos."), ("nutrient-calculator.html", "Nutrient calculator", "This week's nutrient amounts.")],
          faq=[("Does the push notification cost anything?", "No. It's free, with no sign-up and no email address."),
