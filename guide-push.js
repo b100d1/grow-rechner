@@ -17,12 +17,18 @@
     an: "Turn on push notification", aus: "Turn off", test: "Send test notification", zeit: "Time", aktiv: "✅ Push notification is on. Every morning at",
     uhr: "", kein: "Your browser doesn't support push notifications.", ios: "On iPhone: first add this page to your home screen (share button □↑ → “Add to Home Screen”), open it from the icon and turn the notification on there.",
     abgelehnt: "Notifications are blocked. Allow them in your browser or phone settings for grow-rechner.com.", fehler: "That didn't work. Please try again later.", testOk: "Test sent. It should arrive in a few seconds.",
-    ohneGuide: "Set up your Grow Guide above first, so the notification knows your grow.", warte: "One moment …", gespeichert: "Saved."
+    ohneGuide: "Set up your Grow Guide above first, so the notification knows your grow.", warte: "One moment …", gespeichert: "Saved.",
+    s1: "Step 1 of 3: please allow notifications. Tap “Allow” at the top. If you only see a small bell 🔔 in the address bar, tap it and choose “Allow”.",
+    s2: "Step 2 of 3: connecting to your phone …", s3: "Step 3 of 3: saving …",
+    f2: "Step 2 got stuck: the phone's background service won't start. Please reload the page and try again.", f3: "Step 2 got stuck: your browser's push service isn't responding. Is Chrome allowed to send notifications in your phone settings?", f4: "Step 3 failed: our server can't be reached right now. Please try again later."
   } : {
     an: "Push-Nachricht einschalten", aus: "Ausschalten", test: "Test-Nachricht senden", zeit: "Uhrzeit", aktiv: "✅ Push-Nachricht ist an. Jeden Morgen um",
     uhr: " Uhr", kein: "Dein Browser kann keine Push-Nachrichten.", ios: "Auf dem iPhone: Leg die Seite zuerst auf den Home-Bildschirm (Teilen-Knopf □↑ → „Zum Home-Bildschirm“), öffne sie über das Symbol und schalte die Nachricht dort ein.",
     abgelehnt: "Mitteilungen sind blockiert. Erlaube sie in den Einstellungen von Browser oder Handy für grow-rechner.com.", fehler: "Das hat nicht geklappt. Bitte später noch einmal versuchen.", testOk: "Test verschickt. Er sollte in ein paar Sekunden ankommen.",
-    ohneGuide: "Richte oben zuerst deinen Grow-Guide ein, damit die Nachricht deinen Grow kennt.", warte: "Einen Moment …", gespeichert: "Gespeichert."
+    ohneGuide: "Richte oben zuerst deinen Grow-Guide ein, damit die Nachricht deinen Grow kennt.", warte: "Einen Moment …", gespeichert: "Gespeichert.",
+    s1: "Schritt 1 von 3: Bitte Mitteilungen erlauben. Tippe oben auf „Zulassen“. Siehst du nur eine kleine Glocke 🔔 in der Adressleiste, tippe darauf und wähle „Zulassen“.",
+    s2: "Schritt 2 von 3: Verbinde mit deinem Handy …", s3: "Schritt 3 von 3: Speichern …",
+    f2: "Schritt 2 hängt: Der Hintergrunddienst auf dem Handy startet nicht. Bitte Seite neu laden und noch einmal versuchen.", f3: "Schritt 2 hängt: Der Push-Dienst deines Browsers antwortet nicht. Darf Chrome in den Handy-Einstellungen Mitteilungen senden?", f4: "Schritt 3 hat nicht geklappt: Unser Server ist gerade nicht erreichbar. Bitte später noch einmal versuchen."
   };
   const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const alsApp = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
@@ -38,7 +44,17 @@
   box.appendChild(ui);
   const meldung = (txt, gut) => { const m = ui.querySelector(".gp-meldung"); if (m) { m.textContent = txt; m.style.color = gut ? "var(--accent)" : ""; } };
 
+  const frist = (versprechen, ms, fehler) => Promise.race([versprechen, new Promise((_, nein) => setTimeout(() => nein(new Error(fehler)), ms))]);
   async function reg() { return (await navigator.serviceWorker.getRegistration(swUrl)) || navigator.serviceWorker.register(swUrl); }
+  // Warten, bis der Service Worker aktiv ist (ohne serviceWorker.ready, das bei fremdem Scope ewig wartet)
+  function aktiv(r) {
+    if (r.active) return Promise.resolve(r);
+    const sw = r.installing || r.waiting;
+    return new Promise((ja, nein) => {
+      if (!sw) return nein(new Error("f2"));
+      sw.addEventListener("statechange", () => { if (sw.state === "activated") ja(r); else if (sw.state === "redundant") nein(new Error("f2")); });
+    });
+  }
   async function abo() { const r = await navigator.serviceWorker.getRegistration(swUrl); return r && r.pushManager.getSubscription(); }
   async function post(pfad, daten) {
     const r = await fetch(WORKER + pfad, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(daten) });
@@ -60,16 +76,24 @@
   }
 
   async function einschalten() {
-    meldung(T.warte);
-    const erlaubt = await Notification.requestPermission();
-    if (erlaubt !== "granted") { meldung(T.abgelehnt); return; }
-    const r = await reg();
-    await navigator.serviceWorker.ready;
-    const sub = (await r.pushManager.getSubscription()) || await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(VAPID) });
     const h = Number(document.getElementById("gpZeit").value);
-    const a = await post("/abo", { sub: sub.toJSON(), stunde: utcStunde(h) });
-    if (!a.ok) { meldung(T.fehler); return; }
-    merken(String(h)); zeichne(sub); meldung(T.gespeichert, true);
+    if (Notification.permission !== "granted") {
+      meldung(T.s1);
+      const erlaubt = await Notification.requestPermission();
+      if (erlaubt !== "granted") { meldung(T.abgelehnt); return; }
+    }
+    try {
+      meldung(T.s2);
+      const r = await frist(reg().then(aktiv), 20000, "f2");
+      const sub = (await r.pushManager.getSubscription()) || await frist(r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(VAPID) }), 20000, "f3");
+      meldung(T.s3);
+      const a = await frist(post("/abo", { sub: sub.toJSON(), stunde: utcStunde(h) }), 15000, "f4").catch(() => ({ ok: false }));
+      if (!a.ok) { meldung(T.f4); return; }
+      merken(String(h)); zeichne(sub); meldung(T.gespeichert, true);
+    } catch (x) {
+      const k = /^f[234]$/.test(x.message) ? x.message : (x.name === "NotAllowedError" ? "abgelehnt" : "f3");
+      meldung(T[k] + (k === "f3" && x.message && x.message !== "f3" ? " (" + x.message + ")" : ""));
+    }
   }
 
   ui.addEventListener("click", async e => {

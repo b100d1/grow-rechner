@@ -8,7 +8,7 @@
 // ============================================================
 importScripts("grow-guide-kern.js?v=1");
 const GUIDE_CACHE = "grow-rechner-guide";
-const CACHE = "grow-rechner-v77";
+const CACHE = "grow-rechner-v78";
 const DATEIEN = [
   "./", "index.html", "style.css", "fonts/fraunces-latin-wght-normal.woff2", "fonts/source-sans-3-latin-400-normal.woff2", "fonts/source-sans-3-latin-600-normal.woff2", "fonts/source-sans-3-latin-700-normal.woff2", "teilen.js", "ui.js", "empfehlungen.js", "duenger-vorlagen.js", "duenger-auswahl.js", "duenger-kalender.js",
   "vpd-rechner.html", "stromkosten-rechner.html", "duenger-rechner.html", "erntezeit-rechner.html",
@@ -19,7 +19,8 @@ const DATEIEN = [
 ];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(DATEIEN)).then(() => self.skipWaiting()));
+  // Einzeln speichern: fehlt eine Datei, darf die Installation trotzdem nicht scheitern
+  e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(DATEIEN.map(f => c.add(f)))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", e => {

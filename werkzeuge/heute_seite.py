@@ -30,7 +30,7 @@ def inhalt(en):
     </section>
     <script src="{p}grow-guide-kern.js?v=1"></script>
     <script src="{p}grow-guide.js?v=4"></script>
-    <script src="{p}guide-push.js?v=1"></script>'''
+    <script src="{p}guide-push.js?v=2"></script>'''
 
 
 SEITEN = [
