@@ -33,8 +33,8 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-10 | Beitrag | So viel Strom frisst ein Zelt (→ Stromkosten-Rechner) (getauscht mit 15.12., passt besser zur Zielgruppe) | instagram/19-strom | erinnert |
 | 2026-12-11 | Beitrag | 3 Teile, die in fast jedem Komplettset fehlen (→ Setup-Planer, passt zum neuen Ratgeber; auf Wunsch von Daniel) | instagram/60-komplettset | erinnert |
 | 2026-12-11 | Story | Neu: Grow-Guide für jeden Tag, Link-Sticker → grow-rechner.com/#growGuide | instagram/story-grow-guide.jpg | erinnert |
-| 2026-12-12 | Beitrag | ANZEIGE: Trocknen – Netz oder Beutel? (DryFerm, Code GROWRECHNER) | instagram/11-trocknen-netz-oder-beutel | geplant |
-| 2026-12-12 | Reel | Kurz-Reel: 4 Gründe für gelbe Blätter | druck/reel-kurz-gelb.mp4 | geplant |
+| 2026-12-12 | Beitrag | ANZEIGE: Trocknen – Netz oder Beutel? (DryFerm, Code GROWRECHNER) | instagram/11-trocknen-netz-oder-beutel | erinnert |
+| 2026-12-12 | Reel | Kurz-Reel: 4 Gründe für gelbe Blätter | druck/reel-kurz-gelb.mp4 | erinnert |
 | 2026-12-13 | Reel | Werbe-Reel: Dein Grow. Alles berechnet. (Diagnose, Dünger, Setup, Stammbaum, Tagebuch) | druck/reel-werbung.mp4 | geplant |
 | 2026-12-13 | Beitrag | Die Wiege-Methode beim Gießen (vom 11.12. verschoben, Reel am frühen Abend, Beitrag später) | instagram/08-giessen | geplant |
 | 2026-12-13 | Reel | Die neue Startseite: dunkler Look, Lichtstaub, wachsende Pflanze, Handy-Ansicht (eigener Beat) | druck/reel-neue-startseite.mp4 | geplant |
@@ -48,6 +48,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-17 | Beitrag | Was kostet eine Growbox? (vom 15.12. verschoben) | instagram/09-was-kostet-growbox | geplant |
 | 2026-12-18 | Beitrag | 5 Zeichen, dass du zu viel gießt | instagram/22-zu-viel-giessen | geplant |
 | 2026-12-19 | Beitrag | 5 Schritte zum eigenen Steckling (→ Tagebuch: Mutterpflanzen) | instagram/24-stecklinge | geplant |
+| 2026-12-19 | Reel | Kurz-Reel: Zu viel gegossen? 4 Warnzeichen (passt zum Gieß-Post vom 18.12.) | druck/reel-kurz-giessen.mp4 | geplant |
 | 2026-12-20 | Beitrag | Der Sonntags-Check fürs Zelt (→ Grow-Tagebuch) | instagram/23-wochencheck | geplant |
 | 2026-12-21 | Beitrag | Genetik-Serie 3: Woher kommt eigentlich OG Kush? | instagram/15-genetik-og-kush | geplant |
 | 2026-12-22 | Beitrag | Dünger mischen: die richtige Reihenfolge | instagram/20-duenger-mischen | geplant |

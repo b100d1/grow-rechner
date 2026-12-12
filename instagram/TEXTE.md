@@ -905,3 +905,12 @@ Was soll ich als Nächstes bauen? Schreib es in die Kommentare 👇
 
 #homegrow #growzelt #growbox #growtips #indoorgarden #growrechner
 ```
+
+### Reel · Zu viel gegossen? 4 Warnzeichen (`druck/reel-kurz-giessen.mp4`, Sa 19.12.)
+```
+Zu viel gegossen? An diesen 4 Zeichen erkennst du's 💧 Speichern 📌
+
+Wie viel Wasser dein Topf wirklich braucht: Gieß-Rechner auf grow-rechner.com, Link in der Bio 👆
+
+#giessen #growtips #homegrow #growbox #pflanzenpflege #indoorgarden #growrechner
+```

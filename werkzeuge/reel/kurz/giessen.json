@@ -1,0 +1,15 @@
+{
+  "hook": "Zu viel gegossen?",
+  "vor": "Daran erkennst du's:",
+  "zahl": "4",
+  "nach": "Warnzeichen",
+  "hinweis": "Speichern 📌",
+  "hookFarbe": "dunkel",
+  "punkte": [
+    ["Pralle Blätter", "Sie hängen <b>prall</b> nach unten. Bei Durst hängen sie schlaff.", "Topf anheben statt raten."],
+    ["Nasse Erde", "Nach 3 Tagen ist die Erde noch nass.", "Erst gießen, wenn der Topf leicht ist."],
+    ["Kleine Fliegen", "Trauermücken lieben nasse Erde.", "Gelbtafeln aufhängen."],
+    ["Gelbe Blätter unten", "Das Wachstum stockt, unten wird es gelb.", "Stofftöpfe verzeihen mehr."]
+  ],
+  "cta": {"titel": "Wie viel Wasser?", "text": "Der Gieß-Rechner sagt's dir passend zu Topf und Phase", "icon": "🚿", "zeile": "kostenlos · ohne Anmeldung"}
+}
