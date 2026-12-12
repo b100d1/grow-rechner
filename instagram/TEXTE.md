@@ -892,3 +892,16 @@ Wie trocknest du: Zelt, Schrank oder Keller? 👇
 
 #trocknen #ernte #homegrow #growzelt #growtips #indoorgarden #growrechner
 ```
+
+### reel-neue-startseite (So 13.12.)
+```
+Meine Grow-Seite ist komplett neu 🌱
+
+Dunkel wie im Growzelt, mit Lichtstaub wie unter der LED und einer kleinen Pflanze, die beim Öffnen mitwächst. Und am Handy hast du jetzt unten eine eigene Leiste: Start, Rechner, Mein Grow, Diagnose.
+
+Über 30 Rechner, Grow-Guide und Grow-Tagebuch. Kostenlos und ohne Anmeldung. Link in der Bio.
+
+Was soll ich als Nächstes bauen? Schreib es in die Kommentare 👇
+
+#homegrow #growzelt #growbox #growtips #indoorgarden #growrechner
+```

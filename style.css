@@ -969,8 +969,8 @@ body.rl-breit main, body.rl-breit header, body.rl-breit .kopfleiste, body.rl-bre
   .app-leiste.weg { transform: translateY(110%); }
   .app-leiste a, .app-leiste button { display: flex; flex-direction: column; align-items: center; gap: .15rem; padding: .35rem 0; margin: 0;
     background: none; border: 0; border-radius: 10px; color: var(--muted); font: inherit; font-size: .7rem; font-weight: 600; text-decoration: none; cursor: pointer; min-height: 48px; justify-content: center; }
-  body .app-leiste a, body .app-leiste button { color: var(--muted); }
-  body .app-leiste [aria-current="page"] { color: var(--accent); }
+  body nav.app-leiste a, body nav.app-leiste button { color: var(--muted); }
+  body nav.app-leiste [aria-current="page"] { color: var(--accent); }
   .app-leiste [aria-current="page"] svg { filter: drop-shadow(0 0 6px var(--accent)); }
   body.mit-app-leiste { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
   body.mit-app-leiste .rl-leiste { bottom: calc(70px + env(safe-area-inset-bottom)); }
