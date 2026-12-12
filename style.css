@@ -1047,3 +1047,6 @@ body:not(.neu-start) > header::before { content: ""; position: absolute; top: .9
   .n-held > h1, .n-held > .n-unter, .n-held > .n-suche { max-width: calc(100% - 240px); }
 }
 @media print { canvas.n-staub, .n-pflanze { display: none !important; } }
+
+.ww-recht { margin: 1.2rem 0 0; font-size: .78rem; color: var(--muted); }
+.ww-recht a { color: var(--muted); }

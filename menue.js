@@ -128,7 +128,7 @@
   const r = document.createElement("script");
   r.src = ich.src.replace(/menue\.js(\?.*)?$/, "rechner-layout.js?v=1"); r.defer = true;
   const w = document.createElement("script");
-  w.src = ich.src.replace(/menue\.js(\?.*)?$/, "wegweiser.js?v=2"); w.defer = true; document.head.appendChild(w);
+  w.src = ich.src.replace(/menue\.js(\?.*)?$/, "wegweiser.js?v=3"); w.defer = true; document.head.appendChild(w);
   const a = document.createElement("script");
   a.src = ich.src.replace(/menue\.js(\?.*)?$/, "animationen.js?v=1"); a.defer = true; document.head.appendChild(a);
   document.body.appendChild(r);

@@ -8,7 +8,7 @@
 // ============================================================
 importScripts("grow-guide-kern.js?v=2");
 const GUIDE_CACHE = "grow-rechner-guide";
-const CACHE = "grow-rechner-v79";
+const CACHE = "grow-rechner-v80";
 const DATEIEN = [
   "./", "index.html", "style.css", "fonts/fraunces-latin-wght-normal.woff2", "fonts/source-sans-3-latin-400-normal.woff2", "fonts/source-sans-3-latin-600-normal.woff2", "fonts/source-sans-3-latin-700-normal.woff2", "teilen.js", "ui.js", "empfehlungen.js", "duenger-vorlagen.js", "duenger-auswahl.js", "duenger-kalender.js",
   "vpd-rechner.html", "stromkosten-rechner.html", "duenger-rechner.html", "erntezeit-rechner.html",

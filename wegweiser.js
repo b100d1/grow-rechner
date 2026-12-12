@@ -32,6 +32,11 @@
       return `<a href="${extern ? h : u(h)}"${extern ? ' target="_blank" rel="noopener"' : ""}>${n}</a>`;
     }).join("")}</div>`).join("");
     fuss.insertBefore(nav, fuss.firstChild);
+    // Urheberrechts-Hinweis am Ende der Fußzeile
+    const recht = document.createElement("p");
+    recht.className = "ww-recht";
+    recht.innerHTML = `© ${Math.max(2026, new Date().getFullYear())} Grow-Rechner · ${EN ? "All rights reserved" : "Alle Rechte vorbehalten"} · <a href="${ROOT}impressum.html#urheberrecht">${EN ? "Copyright (German)" : "Urheberrecht"}</a>`;
+    fuss.appendChild(recht);
     // alter „← Alle Rechner“-Link wird durch den Wegweiser ersetzt
     const alt = [...fuss.querySelectorAll(":scope > a")].find(a => /^←\s*(Alle Rechner|All calculators)/.test(a.textContent.trim()));
     if (alt) {

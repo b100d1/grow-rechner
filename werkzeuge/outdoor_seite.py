@@ -38,7 +38,7 @@ html = f'''<!DOCTYPE html>
   <meta property="og:url" content="https://grow-rechner.com/outdoor-kalender.html">
   <meta property="og:image" content="https://grow-rechner.com/vorschau/erntezeit-rechner.jpg?v=4">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css?v=27">
+  <link rel="stylesheet" href="style.css?v=28">
   <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2f5e3b">
 </head>
@@ -119,7 +119,7 @@ html = f'''<!DOCTYPE html>
   <script src="wetter.js?v=1"></script>
   <script src="newsletter.js?v=2"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="menue.js?v=18"></script>
+  <script src="menue.js?v=19"></script>
   <script src="ui.js"></script>
 </body>
 </html>
