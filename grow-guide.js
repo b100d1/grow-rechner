@@ -114,7 +114,7 @@
     const v = s || ausTagebuch() || {};
     return `<div class="gg-form">
       <div><label for="ggStart">${T.start}</label><input id="ggStart" type="date" value="${v.start || heute}" max="${heute}"></div>
-      <div><label for="ggTyp">${T.typ}</label><select id="ggTyp">${[["photo", T.photo], ["auto", T.auto], ["photoOut", T.photoOut], ["autoOut", T.autoOut]].map(([k, n]) => `<option value="${k}"${typVon(v) === k ? " selected" : ""}>${n}</option>`).join("")}</select></div>
+      <div style="grid-column:1/-1"><label for="ggTyp">${T.typ}</label><select id="ggTyp">${[["photo", T.photo], ["auto", T.auto], ["photoOut", T.photoOut], ["autoOut", T.autoOut]].map(([k, n]) => `<option value="${k}"${typVon(v) === k ? " selected" : ""}>${n}</option>`).join("")}</select></div>
       <div><label for="ggMedium">${T.medium}</label><select id="ggMedium">${["erde", "coco", "hydro"].map(m => `<option value="${m}"${(v.medium || "erde") === m ? " selected" : ""}>${T[m]}</option>`).join("")}</select></div>
       <div id="ggBluetefeld"${v.auto || v.outdoor ? " hidden" : ""}><label for="ggBluete">${T.bluete} <small>${EN ? "(if switched)" : "(falls umgestellt)"}</small></label><input id="ggBluete" type="date" value="${v.bluete || ""}" max="${heute}"></div>
     </div>`;

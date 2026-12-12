@@ -206,7 +206,7 @@ def seite(s):
           <p style="display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-bottom:0"><button type="button" class="teilen-knopf" id="lexUebernehmen">{s["lex_k"]}</button> <a id="lexLink" href="#">{s["lex_link"]}</a></p>
         </div>
         <p class="ideal" style="font-size:.85rem;margin-top:.3rem">{s["lex_hinweis"]}</p>
-        <p style="font-size:.95rem;margin:.2rem 0 0">🧬 <a href="{"kreuzung.html" if s is TX["de"] else "cross-planner.html"}">{"Eigene Kreuzung planen: Kreuzungs-Planer →" if s is TX["de"] else "Plan your own cross: cross planner →"}</a></p>
+        <p style="font-size:.95rem;margin:.2rem 0 0">🧬 <a href="{"kreuzung.html" if not en else "cross-planner.html"}">{"Eigene Kreuzung planen: Kreuzungs-Planer →" if not en else "Plan your own cross: cross planner →"}</a></p>
       </div>
       <h3 style="margin-bottom:.4rem">{s["lex_meine"]}</h3>
       <div id="genListe" class="gen-liste"></div>
@@ -303,7 +303,7 @@ def seite(s):
   <script src="{p}sorten-daten.js?v=1"></script>
   <script src="{p}stammbaum.js?v=1"></script>
   <script src="{p}grow-teilen.js?v=1"></script>
-  <script src="{p}tagebuch.js?v=8"></script>
+  <script src="{p}tagebuch.js?v=9"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
   <script src="{p}menue.js?v=21"></script>
 </body>

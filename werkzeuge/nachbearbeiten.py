@@ -168,6 +168,13 @@ def main():
                 tt = re.sub(r"\s*[|–-]\s*(Grow-Rechner|Grow Calculator)\s*$", "", tt)
             return f"<title>{tt}</title>"
         t = re.sub(r"<title>(.*?)</title>", titel_kuerzen, t, count=1, flags=re.S)
+        # 4. Schriften früh laden (weniger Springen der Überschriften beim Öffnen)
+        m = re.search(r'<link rel="stylesheet" href="([^"]*)style\.css', t)
+        if m and 'rel="preload"' not in t:
+            pre = m.group(1)
+            vorlad = "".join(f'<link rel="preload" href="{pre}fonts/{f}" as="font" type="font/woff2" crossorigin>\n  '
+                             for f in ("fraunces-latin-wght-normal.woff2", "source-sans-3-latin-400-normal.woff2"))
+            t = t.replace(m.group(0), vorlad + m.group(0), 1)
         if t != s["text"]:
             (ROOT / s["datei"]).write_text(t, encoding="utf-8")
             geaendert += 1

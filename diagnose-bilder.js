@@ -25,7 +25,7 @@
 
   // Einzelnes großes Blatt mit Adern
   const grossBlatt = (fuell, { adern = "rgba(0,0,0,.18)", aderBreite = 1, rand = null, spitze = null, punkte = "", oben = "" } = {}) => {
-    let s = `<path id="b" d="M20 38 C8 28 8 12 20 2 C32 12 32 28 20 38Z" fill="${fuell}"${rand ? ` stroke="${rand}" stroke-width="3.2"` : ""}/>`;
+    let s = `<path d="M20 38 C8 28 8 12 20 2 C32 12 32 28 20 38Z" fill="${fuell}"${rand ? ` stroke="${rand}" stroke-width="3.2"` : ""}/>`;
     if (spitze) s += `<path d="M20 2 C24.5 5.5 26.5 8.5 27.6 11 L12.4 11 C13.5 8.5 15.5 5.5 20 2Z" fill="${spitze}"/>`;
     s += `<path d="M20 37 L20 4 M20 30 L13 24 M20 30 L27 24 M20 22 L13.5 16 M20 22 L26.5 16 M20 14 L16 10 M20 14 L24 10" stroke="${adern}" stroke-width="${aderBreite}" fill="none" stroke-linecap="round"/>`;
     return s + punkte + oben;

@@ -181,6 +181,7 @@
   }
   function kurveZeichnen() {
     const g = grow(), m = MESS.find(x => x.k === messgroesse);
+    if (!g) return;   // noch kein Grow angelegt
     document.querySelectorAll("#messTabs button").forEach(b => b.classList.toggle("aktiv", b.dataset.k === messgroesse));
     const v = D.grows.find(x => x.id === $("vergleich").value);
     const p1 = punkte(g, m.k), p2 = v ? punkte(v, m.k) : [];
