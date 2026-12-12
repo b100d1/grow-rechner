@@ -23,7 +23,8 @@
     umgestellt: "🌙 Switched to 12/12 today", einst: "⚙️ Settings", aus: "Hide guide", speichern: "Save", bluete: "Flower start (12/12)",
     mail: "", mailLink: "", zurRechner: "open", taeglich: "every day",
     hinweis: "Guide values for beginners. Every plant is different, so always look at your plant first.", geplant: "planned",
-    wieder: "Show Grow Guide again", einrichten: "Set up my Grow Guide"
+    wieder: "Show Grow Guide again", einrichten: "Set up my Grow Guide",
+    push: "📲 Every morning as a push notification on your phone", pushLink: "today.html#ggPush"
   } : {
     teaserTitel: "🌱 Neu: Dein täglicher Grow-Guide",
     teaserText: "Keimdatum eintragen und jeden Tag sehen, was ansteht: toppen, herunterbinden, entlauben, Trichome prüfen. Mit Zeitstrahl über deinen ganzen Grow.",
@@ -32,7 +33,8 @@
     umgestellt: "🌙 Heute auf 12/12 umgestellt", einst: "⚙️ Einstellungen", aus: "Guide ausblenden", speichern: "Speichern", bluete: "Blütestart (12/12)",
     mail: "📬 Lieber jeden Morgen per Mail? Täglicher Grow-Guide per Mail", mailLink: "newsletter.html", zurRechner: "öffnen", taeglich: "täglich",
     hinweis: "Richtwerte für Einsteiger. Jede Pflanze ist anders, schau immer zuerst auf deine Pflanze.", geplant: "geplant",
-    wieder: "Grow-Guide wieder anzeigen", einrichten: "Grow-Guide einrichten"
+    wieder: "Grow-Guide wieder anzeigen", einrichten: "Grow-Guide einrichten",
+    push: "📲 Jeden Morgen als Push-Nachricht aufs Handy, ohne E-Mail", pushLink: "heute.html#ggPush"
   };
 
   const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -41,6 +43,17 @@
   const sicher = s => String(s).replace(/[&<>"']/g, z => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[z]));
   const lesen = () => { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { return null; } };
   const schreiben = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
+  const offen = !!(platz && platz.dataset.offen);            // Tagesansicht (heute.html): Formular gleich zeigen
+  const mitPush = !!document.getElementById("ggPush");
+  // Kopie für den Service Worker (Push-Nachricht baut daraus den Text) und Zahl am App-Symbol
+  function spiegeln(s, offeneAufgaben) {
+    try {
+      if ("caches" in window) caches.open("grow-rechner-guide").then(c => c.put(location.origin + "/guide-daten.json",
+        new Response(JSON.stringify({ s, lang: EN ? "en" : "de" }), { headers: { "content-type": "application/json" } }))).catch(() => {});
+      if ("setAppBadge" in navigator) (offeneAufgaben ? navigator.setAppBadge(offeneAufgaben) : navigator.clearAppBadge()).catch(() => {});
+    } catch (e) {}
+  }
+  const pushHtml = () => mitPush ? "" : `<a class="gg-mail" href="${T.pushLink}">${T.push} →</a>`;
 
   // Vorschlag aus dem Grow-Tagebuch (aktiver Grow) übernehmen
   function ausTagebuch() {
@@ -114,6 +127,7 @@
   function zeichne() {
     const s = lesen();
     if (s && s.an === false) {
+      spiegeln(null, 0);
       karte.className = "";
       karte.innerHTML = `<p style="margin:0 0 1rem;text-align:right"><button type="button" class="zuruecksetzen" data-gg="wieder">${T.wieder}</button></p>`;
       return;
@@ -121,9 +135,9 @@
     karte.className = "gg";
     if (!s || !s.start) {
       karte.innerHTML = `<div class="gg-kopf"><small>Grow-Guide</small><h2>${T.teaserTitel}</h2><p>${T.teaserText}</p></div>
-        <div id="ggEinrichten" hidden>${formular(null)}<div class="gg-fuss"><button type="button" data-gg="los">${T.los}</button></div></div>
-        <div class="gg-fuss" id="ggTeaserFuss"><button type="button" data-gg="oeffnen">${T.einrichten}</button></div>
-        ${T.mailLink ? `<a class="gg-mail" href="${T.mailLink}">${T.mail} →</a>` : ""}`;
+        <div id="ggEinrichten"${offen ? "" : " hidden"}>${formular(null)}<div class="gg-fuss"><button type="button" data-gg="los">${T.los}</button></div></div>
+        <div class="gg-fuss" id="ggTeaserFuss"${offen ? " hidden" : ""}><button type="button" data-gg="oeffnen">${T.einrichten}</button></div>
+        ${pushHtml()}${T.mailLink ? `<a class="gg-mail" href="${T.mailLink}">${T.mail} →</a>` : ""}`;
       return;
     }
     const tage = tageZwischen(s.start, heute);
@@ -140,6 +154,7 @@
       <div><b>${sicher(a.titel)}</b>${a.taeglich ? `<span class="gg-tag">${T.taeglich}</span>` : ""}<p>${sicher(a.text)}${a.link ? ` <a href="${a.link}">${T.zurRechner} →</a>` : ""}</p>
       ${a.skizze ? `<div class="gg-skizze">${GROWGUIDE.skizze(a.skizze, EN ? "en" : "de")}</div>` : ""}</div></li>`).join("");
     const alleFertig = aufgaben.length && aufgaben.every(ok);
+    spiegeln(s, aufgaben.filter(a => !ok(a)).length);
     karte.innerHTML = `<div class="gg-kopf"><small>${T.heute}</small><h2>${sicher(r.tagText)}</h2><p>${sicher(r.ernteText)}${s.bluete || s.auto ? "" : ` (${T.geplant})`}</p>
         <div class="gg-zeit">${balken}<i class="gg-pin" style="left:calc(${pin}% - 2px)"></i></div>
         <div class="gg-leg">${leg}</div></div>
@@ -148,7 +163,7 @@
       <div class="gg-fuss">${!s.auto && !s.bluete && r.tage >= 21 ? `<button type="button" data-gg="umgestellt">${T.umgestellt}</button>` : ""}
         <button type="button" class="gg-klein" data-gg="einst">${T.einst}</button><button type="button" class="gg-klein" data-gg="aus">${T.aus}</button></div>
       <div id="ggEinst" hidden>${formular(s)}<div class="gg-fuss"><button type="button" data-gg="speichern">${T.speichern}</button></div></div>
-      ${T.mailLink ? `<a class="gg-mail" href="${T.mailLink}">${T.mail} →</a>` : ""}
+      ${pushHtml()}${T.mailLink ? `<a class="gg-mail" href="${T.mailLink}">${T.mail} →</a>` : ""}
       <p class="gg-hinweis">${T.hinweis}</p>`;
   }
 

@@ -3,16 +3,19 @@
 // ============================================================
 // Strategie "Netz zuerst": Online gibt es immer die neueste Version,
 // offline wird die zuletzt gespeicherte Version angezeigt.
-// Wird nur registriert, wenn die Seite als App installiert ist (siehe ui.js).
+// Wird registriert, wenn die Seite als App installiert ist (siehe ui.js)
+// oder die Grow-Guide-Push-Nachricht eingeschaltet wird (guide-push.js).
 // ============================================================
-const CACHE = "grow-rechner-v76";
+importScripts("grow-guide-kern.js?v=1");
+const GUIDE_CACHE = "grow-rechner-guide";
+const CACHE = "grow-rechner-v77";
 const DATEIEN = [
   "./", "index.html", "style.css", "fonts/fraunces-latin-wght-normal.woff2", "fonts/source-sans-3-latin-400-normal.woff2", "fonts/source-sans-3-latin-600-normal.woff2", "fonts/source-sans-3-latin-700-normal.woff2", "teilen.js", "ui.js", "empfehlungen.js", "duenger-vorlagen.js", "duenger-auswahl.js", "duenger-kalender.js",
   "vpd-rechner.html", "stromkosten-rechner.html", "duenger-rechner.html", "erntezeit-rechner.html",
   "licht-rechner.html", "zelt-rechner.html", "giess-rechner.html", "ec-rechner.html", "dwc-rechner.html", "dwc.js", "ertrags-rechner.html", "ertrag.js", "klima-rechner.html", "klima.js", "verein.html", "tagebuch.html", "tagebuch.js", "sorten-daten.js", "stammbaum.js", "grow-teilen.js", "grow-ansehen.js", "grow-ansehen.html", "sorten.html", "kreuzung.html", "kreuzung.js", "en/diary.html", "verein.js", "verein-kern.js", "qrcode.js", "kosten-rechner.html", "trocknungs-rechner.html", "kalender.js", "mein-grow.html", "diagnose.html", "en/my-grow.html", "en/diagnosis.html", "startseite.js", "grow-guide-kern.js", "grow-guide.js", "menue.js", "teilen-extra.js", "rechner-layout.js", "wegweiser.js", "animationen.js", "teilen-bild.js", "ueber-mich.html", "en/about.html", "en/guides.html", "wochenaufgaben.js", "grow-karte.js", "diagnose-bilder.js", "ratgeber.html", "ratgeber-growzelt-keller-winter.html", "ratgeber-wann-ernten.html", "ratgeber-bluetezeit.html", "ratgeber-growzelt-komplettset.html", "ki-foto.js", "setup-planer.html", "setup-planer.js", "en/setup-planner.html", "impressum.html", "datenschutz.html",
   "en/", "en/index.html", "en/vpd-calculator.html", "en/electricity-cost-calculator.html", "en/nutrient-calculator.html",
   "en/harvest-calculator.html", "en/light-calculator.html", "en/grow-tent-calculator.html", "en/privacy.html", "en/watering-calculator.html", "en/ec-calculator.html", "en/dwc-calculator.html", "en/grow-cost-calculator.html", "en/drying-calculator.html", "en/yield-calculator.html", "en/heating-cooling-calculator.html",
-  "favicon.svg", "favicon-32.png", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "manifest.webmanifest"
+  "heute.html", "en/today.html", "guide-push.js", "favicon.svg", "favicon-32.png", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "manifest.webmanifest"
 ];
 
 self.addEventListener("install", e => {
@@ -21,7 +24,7 @@ self.addEventListener("install", e => {
 
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== GUIDE_CACHE).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
@@ -37,4 +40,41 @@ self.addEventListener("fetch", e => {
       })
       .catch(() => caches.match(e.request, { ignoreSearch: true }))
   );
+});
+
+// ---------- Grow-Guide als tägliche Push-Nachricht ----------
+// Der Server schickt eine leere Nachricht, der Text entsteht hier aus den lokal gespeicherten Guide-Daten.
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const tageZwischen = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 86400000);
+
+async function guideMeldung() {
+  let daten = null;
+  try { const r = await caches.match(location.origin + "/guide-daten.json", { cacheName: GUIDE_CACHE }); daten = r && await r.json(); } catch (e) {}
+  const en = daten ? daten.lang === "en" : /^en/.test((self.navigator && navigator.language) || "");
+  const url = en ? "en/today.html" : "heute.html";
+  let titel = en ? "🌱 Your Grow Guide for today" : "🌱 Dein Grow-Guide für heute", text = en ? "Tap to see what's due in your grow today." : "Tippen und sehen, was heute in deinem Grow ansteht.", offen = 0;
+  const s = daten && daten.s;
+  if (s && s.start && s.an !== false && self.GROWGUIDE) {
+    const heute = iso(new Date());
+    const r = GROWGUIDE.tag({ tage: tageZwischen(s.start, heute), auto: s.auto, bluete: s.bluete ? tageZwischen(s.start, s.bluete) : null, medium: s.medium, lang: en ? "en" : "de" });
+    const erl = s.erledigt || {};
+    const aufgaben = r.aufgaben.filter(a => !(a.einmal && erl[a.id]) && erl[a.id] !== heute);
+    offen = aufgaben.length;
+    titel = "🌱 " + r.tagText;
+    const wichtig = aufgaben.filter(a => !a.taeglich).concat(aufgaben.filter(a => a.taeglich));
+    text = wichtig.slice(0, 3).map(a => a.titel).join(" · ") || (en ? "Nothing special today. Enjoy your plants!" : "Heute nichts Besonderes. Genieß deine Pflanzen!");
+  }
+  try { if (self.navigator && navigator.setAppBadge) offen ? await navigator.setAppBadge(offen) : await navigator.clearAppBadge(); } catch (e) {}
+  return self.registration.showNotification(titel, { body: text, icon: "icon-192.png", badge: "favicon-32.png", tag: "grow-guide", renotify: true, data: { url } });
+}
+
+self.addEventListener("push", e => e.waitUntil(guideMeldung()));
+
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  const ziel = new URL((e.notification.data && e.notification.data.url) || "heute.html", self.registration.scope).href;
+  e.waitUntil(clients.matchAll({ type: "window", includeUncontrolled: true }).then(liste => {
+    const offen = liste.find(c => c.url.split("#")[0] === ziel);
+    return offen ? offen.focus() : clients.openWindow(ziel);
+  }));
 });

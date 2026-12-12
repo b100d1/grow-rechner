@@ -1,0 +1,17 @@
+# Cloudflare Worker für die tägliche Grow-Guide-Push-Nachricht
+name = "grow-rechner-push"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# Jede Stunde zur Minute 5: alle Abos dieser UTC-Stunde anstoßen
+[triggers]
+crons = ["5 * * * *"]
+
+[[kv_namespaces]]
+binding = "PUSH"
+id = "5385c3eaf6894d2589e36bb0d0c27eba"
+
+# Secrets (NICHT hier eintragen, mit wrangler secret put):
+#   VAPID_PRIVATE – privater Schlüssel als JWK (JSON)
+#   VAPID_PUBLIC  – öffentlicher Schlüssel, base64url (steht auch in guide-push.js)

@@ -15,7 +15,7 @@ DE = dict(
     unter="Rechner, Pläne und Wissen für den legalen Eigenanbau. Vom ersten Zelt bis zur Ernte.",
     suche="Was willst du berechnen? z. B. Dünger, Lüfter, VPD", suche_label="Rechner suchen",
     schnell=[("setup-planer.html", "🛒", "Erster Grow"), ("diagnose.html", "🔍", "Pflanze krank?"), ("duenger-rechner.html", "🧪", "Dünger in ml")],
-    neu_wort="Neu", neu=[("#growGuide", "Grow-Guide für jeden Tag"), ("tagebuch.html", "Controller-Daten importieren"), ("duenger-rechner.html", "Dünge-Kalender fürs Handy"), ("ratgeber-growzelt-komplettset.html", "Ratgeber Komplettset")],
+    neu_wort="Neu", neu=[("#growGuide", "Grow-Guide für jeden Tag"), ("tagebuch.html", "Controller-Daten importieren"), ("duenger-rechner.html", "Dünge-Kalender fürs Handy"), ("heute.html", "Grow-Guide als Push aufs Handy")],
     bereiche="Bereiche",
     gruppen=[
         ("planen", "🛒", "Planen", "Bevor die erste Pflanze steht", [
@@ -67,7 +67,7 @@ EN = dict(
     unter="Calculators, plans and know-how for growing at home. From your first tent to harvest.",
     suche="What do you want to calculate? e.g. nutrients, fan, VPD", suche_label="Search calculators",
     schnell=[("setup-planner.html", "🛒", "First grow"), ("diagnosis.html", "🔍", "Plant problem?"), ("nutrient-calculator.html", "🧪", "Nutrients in ml")],
-    neu_wort="New", neu=[("#growGuide", "Daily Grow Guide"), ("diary.html", "Import controller data"), ("nutrient-calculator.html", "Feeding calendar for your phone"), ("guide-grow-tent-kit.html", "Guide: grow tent kit")],
+    neu_wort="New", neu=[("#growGuide", "Daily Grow Guide"), ("diary.html", "Import controller data"), ("nutrient-calculator.html", "Feeding calendar for your phone"), ("today.html", "Grow Guide as phone push")],
     bereiche="Sections",
     gruppen=[
         ("planen", "🛒", "Plan", "Before the first plant goes in", [

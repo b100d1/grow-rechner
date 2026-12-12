@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!-- GROW-RECHNER – Info-Seite (erzeugt mit werkzeuge/infoseiten.py – dort ändern) -->
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grow-Guide heute: Deine Aufgaben für jeden Tag | Grow-Rechner</title>
+  <meta name="description" content="Was steht heute in deinem Grow an? Keimdatum eintragen und jeden Tag die passenden Aufgaben sehen, mit Zeitstrahl. Auf Wunsch jeden Morgen als Push-Nachricht aufs Handy, ohne E-Mail.">
+  <link rel="canonical" href="https://grow-rechner.com/heute.html">
+  <link rel="alternate" hreflang="de" href="https://grow-rechner.com/heute.html">
+  <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/today.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Grow-Rechner">
+  <meta property="og:title" content="Grow-Guide heute: Deine Aufgaben für jeden Tag">
+  <meta property="og:description" content="Was steht heute in deinem Grow an? Keimdatum eintragen und jeden Tag die passenden Aufgaben sehen, mit Zeitstrahl. Auf Wunsch jeden Morgen als Push-Nachricht aufs Handy, ohne E-Mail.">
+  <meta property="og:url" content="https://grow-rechner.com/heute.html">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/s/heute.jpg?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css?v=27">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2f5e3b">
+</head>
+
+<body>
+  <nav class="kopfleiste" aria-label="Hauptmenü">
+    <a class="marke" href="./"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span>Grow-Rechner</span></a>
+    <div class="nav-links sprache"><a href="setup-planer.html">Setup-Planer</a><a href="mein-grow.html">Mein Grow</a><a href="diagnose.html">Diagnose</a><a href="ratgeber.html">Ratgeber</a><a class="sprache-link" href="en/today.html" hreflang="en" lang="en">English</a></div>
+  </nav>
+  <header>
+    <h1>Grow-Guide heute</h1>
+    <p>Was heute in deinem Grow ansteht, mit Zeitstrahl und Skizzen. Auf Wunsch meldet sich dein Handy jeden Morgen von selbst.</p>
+  </header>
+
+  <main>
+    <div id="ggPlatz" data-offen="1"></div>
+
+    <section class="card" id="ggPush">
+      <h2>📲 Jeden Morgen als Push-Nachricht</h2>
+      <p style="margin-top:0">Ohne E-Mail und ohne Anmeldung: Dein Handy meldet sich jeden Morgen mit den Aufgaben für heute. <a href="datenschutz.html#push">Datenschutz</a></p>
+      <noscript><p>Dafür braucht es JavaScript.</p></noscript>
+    </section>
+
+    <section class="card" id="ggSymbol">
+      <h2>🌱 Als App-Symbol auf den Startbildschirm</h2>
+      <p style="margin-top:0">Dann öffnet ein Tipp direkt diese Seite, und am Symbol steht, wie viele Aufgaben heute noch offen sind.</p>
+      <ul>
+        <li><strong>iPhone (Safari):</strong> Teilen-Knopf □↑ antippen → „Zum Home-Bildschirm“ → Hinzufügen.</li>
+        <li><strong>Android (Chrome):</strong> Menü ⋮ antippen → „Zum Startbildschirm hinzufügen“ oder „App installieren“.</li>
+      </ul>
+      <p class="ideal" style="text-align:left;margin-bottom:0">Tipp: Hältst du das Symbol lange gedrückt, kommst du über „Grow-Guide heute“ direkt hierher.</p>
+    </section>
+    <script src="grow-guide-kern.js?v=1"></script>
+    <script src="grow-guide.js?v=4"></script>
+    <script src="guide-push.js?v=1"></script>
+
+    <section class="card passende">
+      <h2>Direkt ausrechnen</h2>
+      <ol class="fehler-liste"><li><div><b><a href="mein-grow.html">Mein Grow</a></b><span>Dein Grow auf einen Blick.</span></div></li><li><div><b><a href="tagebuch.html">Grow-Tagebuch</a></b><span>Werte und Fotos festhalten.</span></div></li><li><div><b><a href="duenger-rechner.html">Dünger-Rechner</a></b><span>Die Düngermenge für diese Woche.</span></div></li></ol>
+    </section>
+
+    <section class="card faq">
+      <h2>Häufige Fragen</h2>
+      <details><summary>Kostet die Push-Nachricht etwas?</summary><p>Nein. Sie ist kostenlos und braucht keine Anmeldung und keine E-Mail-Adresse.</p></details>
+      <details><summary>Welche Daten werden gespeichert?</summary><p>Dein Grow bleibt auf deinem Handy. Unser Server kennt nur die anonyme Push-Adresse deines Browsers und die Uhrzeit. Die Nachricht selbst baut dein Handy aus deinen Grow-Daten zusammen.</p></details>
+      <details><summary>Warum kommt auf dem iPhone keine Nachricht?</summary><p>Auf dem iPhone gehen Push-Nachrichten nur, wenn die Seite als Symbol auf dem Home-Bildschirm liegt (ab iOS 16.4). Erst das Symbol anlegen, dann die Seite über das Symbol öffnen und die Nachricht einschalten.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Kostet die Push-Nachricht etwas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Sie ist kostenlos und braucht keine Anmeldung und keine E-Mail-Adresse."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welche Daten werden gespeichert?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dein Grow bleibt auf deinem Handy. Unser Server kennt nur die anonyme Push-Adresse deines Browsers und die Uhrzeit. Die Nachricht selbst baut dein Handy aus deinen Grow-Daten zusammen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Warum kommt auf dem iPhone keine Nachricht?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Auf dem iPhone gehen Push-Nachrichten nur, wenn die Seite als Symbol auf dem Home-Bildschirm liegt (ab iOS 16.4). Erst das Symbol anlegen, dann die Seite über das Symbol öffnen und die Nachricht einschalten."
+      }
+    }
+  ]
+}
+    </script>
+
+    <!-- PASST-DAZU -->
+    <section class="card passende passt-dazu">
+      <h2>Passt dazu</h2>
+      <ol class="fehler-liste"><li><div><b><a href="diagnose.html">Mangel-Diagnose</a></b><span>Kostenlose Mangel-Diagnose: Symptome wie gelbe Blätter, braune Spitzen, Flecken oder hängende Blätter …</span></div></li><li><div><b><a href="duenger-rechner.html">Dünger-Rechner</a></b><span>Wie viel ml Dünger in die Gießkanne? Herstellerschemata von CANNA, BioBizz, Plagron, Athena, Hesi &amp; Co. für …</span></div></li><li><div><b><a href="dwc-rechner.html">DWC-Rechner</a></b><span>DWC-Rechner: Dünger für deinen Tank, pH-Korrektur, Nachfüllen nach EC und Wassertemperatur-Check. Mit …</span></div></li><li><div><b><a href="ec-rechner.html">Wasser- &amp; EC-Mischrechner</a></b><span>Kostenloser EC-Mischrechner für den Eigenanbau: Wie viel Leitungs- und Osmosewasser für deinen Ziel-EC? Mit …</span></div></li></ol>
+    </section>
+    <!-- /PASST-DAZU -->
+  </main>
+
+  <footer>
+    <a href="./">← Alle Rechner</a> · <a href="ratgeber.html">Alle Ratgeber</a> · <a href="ueber-mich.html">Über mich</a><br><br>
+    Grow-Rechner – Informationen für den legalen Eigenanbau gemäß Konsumcannabisgesetz (KCanG), ab 18 Jahren.<br>
+    Alle Angaben ohne Gewähr.
+    <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
+  </footer>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
+  <script src="menue.js?v=18"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
