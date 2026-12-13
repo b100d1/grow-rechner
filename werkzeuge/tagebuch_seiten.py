@@ -274,6 +274,26 @@ def seite(s):
       <p class="ideal" style="font-size:.85rem;margin-bottom:0">{s["tl_hinweis"]}</p>
     </section>
 
+    <section class="card nur-grow" id="growJahrKarte" style="background:linear-gradient(160deg,rgba(155,225,93,.12),rgba(177,151,252,.10)),var(--card)">
+      <h2>🎁 {"Your grow year" if en else "Dein Grow-Jahr"} <span id="gjJahr"></span></h2>
+      <p class="ideal" style="margin-top:0">{"Your year in the grow diary as story images and a short video: grows, days tracked, favourite strain, climate and your busiest month. Ready to share." if en else "Dein Jahr im Grow-Tagebuch als Story-Bilder und kurzes Video: Grows, dokumentierte Tage, Lieblingssorte, Klima und dein aktivster Monat. Fertig zum Teilen."}</p>
+      <p style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:.4rem">
+        <button type="button" class="zuruecksetzen" id="gjVorher" aria-label="{"Previous year" if en else "Jahr zurück"}">‹</button>
+        <button type="button" class="teilen-knopf" id="gjStart">{"Create my grow year" if en else "Mein Grow-Jahr erstellen"}</button>
+        <button type="button" class="zuruecksetzen" id="gjNachher" aria-label="{"Next year" if en else "Jahr vor"}">›</button>
+      </p>
+      <p class="ideal" id="gjInfo" aria-live="polite" style="text-align:left;margin:.2rem 0 0"></p>
+      <div id="gjErgebnis" hidden style="margin-top:.8rem">
+        <video id="gjVideo" controls playsinline loop muted hidden style="width:100%;max-width:300px;border-radius:14px;display:block;background:#000"></video>
+        <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0">
+          <button type="button" class="teilen-knopf" id="gjTeilen" hidden>{"Share" if en else "Teilen"}</button>
+          <a class="zuruecksetzen" id="gjSpeichern" hidden>{"Save video" if en else "Video speichern"}</a>
+        </p>
+        <div id="gjBilder" style="display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem"></div>
+      </div>
+      <style>#gjBilder img{{width:100%;border-radius:10px;display:block}}</style>
+    </section>
+
     <section class="card nur-grow" id="zeitrafferKarte">
       <h2>🎬 {"Time-lapse of your grow" if en else "Zeitraffer von deinem Grow"}</h2>
       <p class="ideal" style="margin-top:0">{"All photos of this grow become a short video in story format, with day and week in the picture. Created right on your phone, nothing is uploaded." if en else "Aus allen Fotos dieses Grows wird ein kurzes Video im Story-Format, mit Tag und Woche im Bild. Entsteht direkt auf deinem Handy, nichts wird hochgeladen."}</p>
@@ -321,8 +341,9 @@ def seite(s):
   <script src="{p}sorten-daten.js?v=1"></script>
   <script src="{p}stammbaum.js?v=1"></script>
   <script src="{p}grow-teilen.js?v=1"></script>
-  <script src="{p}tagebuch.js?v=10"></script>
+  <script src="{p}tagebuch.js?v=11"></script>
   <script src="{p}zeitraffer.js?v=1"></script>
+  <script src="{p}grow-jahr.js?v=1"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
   <script src="{p}menue.js?v=23"></script>
 </body>

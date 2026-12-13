@@ -730,7 +730,7 @@
     }
   }
   // Schnittstelle für zeitraffer.js (nur lesen)
-  window.TAGEBUCH = { grow, eintraegeVon, fotoLaden, tageSeit };
+  window.TAGEBUCH = { grow, eintraegeVon, fotoLaden, tageSeit, daten: () => D };
   if (/^#sorte=/.test(location.hash)) {
     const lid = decodeURIComponent(location.hash.slice(7));
     if (LEX[lid]) { $("lexSuche").value = LEX[lid][0]; lexZeigen(lid); setTimeout(() => $("genetikKarte").scrollIntoView({ block: "start" }), 50); }

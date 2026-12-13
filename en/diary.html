@@ -187,6 +187,26 @@
       <p class="ideal" style="font-size:.85rem;margin-bottom:0">The data lives only inside the link, nothing is stored on a server. Photos are not part of the link, only of the image. Anyone with the link can see the grow.</p>
     </section>
 
+    <section class="card nur-grow" id="growJahrKarte" style="background:linear-gradient(160deg,rgba(155,225,93,.12),rgba(177,151,252,.10)),var(--card)">
+      <h2>🎁 Your grow year <span id="gjJahr"></span></h2>
+      <p class="ideal" style="margin-top:0">Your year in the grow diary as story images and a short video: grows, days tracked, favourite strain, climate and your busiest month. Ready to share.</p>
+      <p style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:.4rem">
+        <button type="button" class="zuruecksetzen" id="gjVorher" aria-label="Previous year">‹</button>
+        <button type="button" class="teilen-knopf" id="gjStart">Create my grow year</button>
+        <button type="button" class="zuruecksetzen" id="gjNachher" aria-label="Next year">›</button>
+      </p>
+      <p class="ideal" id="gjInfo" aria-live="polite" style="text-align:left;margin:.2rem 0 0"></p>
+      <div id="gjErgebnis" hidden style="margin-top:.8rem">
+        <video id="gjVideo" controls playsinline loop muted hidden style="width:100%;max-width:300px;border-radius:14px;display:block;background:#000"></video>
+        <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0">
+          <button type="button" class="teilen-knopf" id="gjTeilen" hidden>Share</button>
+          <a class="zuruecksetzen" id="gjSpeichern" hidden>Save video</a>
+        </p>
+        <div id="gjBilder" style="display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem"></div>
+      </div>
+      <style>#gjBilder img{width:100%;border-radius:10px;display:block}</style>
+    </section>
+
     <section class="card nur-grow" id="zeitrafferKarte">
       <h2>🎬 Time-lapse of your grow</h2>
       <p class="ideal" style="margin-top:0">All photos of this grow become a short video in story format, with day and week in the picture. Created right on your phone, nothing is uploaded.</p>
@@ -285,8 +305,9 @@
   <script src="../sorten-daten.js?v=1"></script>
   <script src="../stammbaum.js?v=1"></script>
   <script src="../grow-teilen.js?v=1"></script>
-  <script src="../tagebuch.js?v=10"></script>
+  <script src="../tagebuch.js?v=11"></script>
   <script src="../zeitraffer.js?v=1"></script>
+  <script src="../grow-jahr.js?v=1"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
   <script src="../menue.js?v=23"></script>
 </body>
