@@ -8,6 +8,9 @@ Titelbilder ab Dezember: Themenfarbe statt immer Grün (Skript: werkzeuge/insta-
   Große Zahl als Blickfang. Fotos nur Technik oder Zelt von außen, KEINE Blüten-Nahaufnahmen als Titelbild.
   Vor dem Erinnern: Titelbild (01.jpg) des geplanten Beitrags im neuen Stil neu rendern, falls noch grün.
 Profilraster: Instagram zeigt vom Titelbild nur die Mitte (ca. 810 × 1080 px, je 135 px Rand weg). Titeltexte deshalb mit 180 px Rand links/rechts, Skripte verkleinern zu breite Wörter automatisch. Vor dem Erinnern prüfen.
+Statistik 12.11.–12.12. (150 Follower): 5 Reels, 393 Aufrufe (~80 pro Reel), 138 Likes, 0 Kommentare, 7 Mal geteilt, 2 Mal gespeichert. Reels erreichen fast nur Follower.
+  Daraus seit 13.12.: Jede Bildunterschrift endet mit einer Frage, die man mit einem Wort beantworten kann (z. B. „Erde, Coco oder Hydro? 👇“), oder mit einem Kommentar-Wort („Schreib LICHT und ich schick dir den Link“) und Daniel beantwortet die Kommentare per DM.
+  Reels: In der ersten Sekunde eine Frage oder Zahl im Bild, Länge unter 15 s, Wissens-Karussells mit „Zum Speichern 📌“. Für Reichweite: Collab-Beiträge mit anderen Accounts (z. B. Eric/ericedengrow, wenn er zusagt).
 Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cannabis, „Anzeige“ bei Partnerlinks.
 
 | Datum | Typ | Inhalt | Dateien | Status |
