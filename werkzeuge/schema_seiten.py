@@ -149,9 +149,9 @@ def seite(key, v, lang):
   </nav>
   <header>
     <p class="ideal" style="margin:0 0 .3rem"><a href="{T("duengeschemata.html", "feeding-charts.html")}">{T("Düngeschemata", "Feeding charts")}</a> › {E(marke)}</p>
-    <h1>{E(titel)}: {T("Düngeschema", "feeding chart")}</h1>
+    <h1>{E(titel)}: {T("Düngeschema", "feed chart & feeding schedule")}</h1>
     <p>{T(f"Alle Wochen auf einen Blick, in ml pro Liter{', mit EC' if v['ec'] else ''}. Für {E(medium)}. Trag deine Wassermenge ein, dann rechnet die Tabelle auf deine Kanne oder deinen Tank um.",
-          f"Every week at a glance, in ml per liter{', with EC' if v['ec'] else ''}. For {E(medium)}. Enter your water amount and the table converts it for your can or reservoir.")}</p>
+          f"Every week at a glance, in ml per liter{', with EC' if v['ec'] else ''}. For {E(medium)}. Enter your water amount in liters (1 gallon = 3.79 liters) and the table converts it for your can or reservoir. Each week also has its own page with amounts per gallon.")}</p>
   </header>
 
   <main>
@@ -172,7 +172,7 @@ def seite(key, v, lang):
       <ul>{hinweise}<li>{T("Jeden Dünger einzeln ins Wasser geben und umrühren, A und B nie unverdünnt zusammenkippen. pH erst ganz zum Schluss einstellen.", "Add each nutrient separately and stir. Never mix A and B undiluted. Adjust pH last.")}</li></ul>
       {f'<p class="ideal">{T("Quelle", "Source")}: {E(quelle)}. {T("Alle Angaben ohne Gewähr.", "No guarantee.")}</p>' if quelle else ""}
     </section>
-    <section class="card"><h2>{T("Woche für Woche", "Week by week")}</h2><p class="ideal" style="text-align:left;margin-top:0">{T("Jede Woche einzeln, mit Mengen für 5, 10 und 20 Liter und Tipps zur Phase.", "Each week on its own, with amounts for 5, 10 and 20 liters and tips for the stage.")}</p><div class="chip-links">{wochen_html}</div></section>
+    <section class="card"><h2>{T("Woche für Woche", "Week by week")}</h2><p class="ideal" style="text-align:left;margin-top:0">{T("Jede Woche einzeln, mit Mengen für 5, 10 und 20 Liter und Tipps zur Phase.", "Each week on its own, in ml per liter and per gallon (1 and 5 gal), with tips for the stage.")}</p><div class="chip-links">{wochen_html}</div></section>
 {shop}
     {f'<section class="card"><h2>{T(f"Weitere Schemata von {E(marke)}", f"More {E(marke)} charts")}</h2><ul>{gleiche_html}</ul><p style="margin-bottom:0"><a href="{T("duengeschemata.html", "feeding-charts.html")}">{T("Alle Düngeschemata →", "All feeding charts →")}</a></p></section>' if gleiche else f'<p><a href="{T("duengeschemata.html", "feeding-charts.html")}">{T("Alle Düngeschemata →", "All feeding charts →")}</a></p>'}
 
@@ -209,7 +209,7 @@ def seite(key, v, lang):
     }})();
   </script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="{p}menue.js?v=24"></script>
+  <script src="{p}menue.js?v=25"></script>
   <script src="{p}ui.js"></script>
 </body>
 </html>
@@ -263,7 +263,7 @@ def uebersicht(lang):
     {'<a href="./">← All calculators</a><br><br>For adults only. All information without guarantee.<br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a>' if en else '<a href="./">← Alle Rechner</a><br><br>Grow-Rechner – Informationen für den legalen Eigenanbau gemäß KCanG, ab 18 Jahren. Alle Angaben ohne Gewähr.<br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a>'}
   </footer>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="{p}menue.js?v=24"></script>
+  <script src="{p}menue.js?v=25"></script>
   <script src="{p}ui.js"></script>
 </body>
 </html>

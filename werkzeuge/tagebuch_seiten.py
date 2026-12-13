@@ -345,7 +345,7 @@ def seite(s):
   <script src="{p}zeitraffer.js?v=1"></script>
   <script src="{p}grow-jahr.js?v=1"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="{p}menue.js?v=24"></script>
+  <script src="{p}menue.js?v=25"></script>
 </body>
 </html>
 '''

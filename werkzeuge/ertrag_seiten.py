@@ -59,11 +59,11 @@ S = {
  "en": dict(
   datei="en/yield-calculator.html", pre="../", lang="en", locale="en_US",
   url="https://grow-rechner.com/en/yield-calculator.html", bild="https://grow-rechner.com/vorschau/en-yield-calculator.jpg?v=4",
-  titel="Yield Calculator: How Much Will My Grow Tent Yield? | Grow Calculator",
-  desc="Free grow yield calculator: estimate your grow tent's dry yield in grams from tent size, real LED watts, medium and experience. With grams per watt, per m² and tips for a bigger harvest.",
+  titel="Cannabis Yield Calculator: Grams per Watt and per Tent",
+  desc="Free cannabis yield calculator: estimate your grow tent's dry yield in grams from tent size, real LED watts, medium and experience. With grams per watt, per m² and tips for a bigger harvest.",
   nav='<a href="setup-planner.html">Setup Planner</a><a href="my-grow.html">My Grow</a><a href="diagnosis.html">Diagnosis</a><a class="sprache-link" href="../ertrags-rechner.html" hreflang="de" lang="de">Deutsch</a>',
   navlabel="Main", marke="Grow Calculator",
-  h1="Yield Calculator", sub="How much will your tent yield? Enter its size, your light and setup to estimate the harvest.",
+  h1="Cannabis Yield Calculator", sub="How much will your tent yield? Enter its size, your light and setup to estimate the harvest.",
   k_setup="Your setup", l_zeltwahl="Tent size", o_zelt="Quick pick …", l_breite='Width <small>(cm)</small>', l_tiefe='Depth <small>(cm)</small>',
   l_watt='LED power <small>(real watts)</small>', l_typ="Strain type", o_photo="Photoperiod", o_auto="Autoflower",
   l_medium="Medium", o_erde="Soil", o_coco="Coco", o_hydro="Hydro / DWC",
@@ -239,7 +239,7 @@ def seite(s):
   <script src="{p}teilen.js"></script>
   <script src="{p}teilen-bild.js?v=1"></script>{empf_js}
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="{p}menue.js?v=24"></script>
+  <script src="{p}menue.js?v=25"></script>
   <script src="{p}ui.js"></script>
 </body>
 </html>
