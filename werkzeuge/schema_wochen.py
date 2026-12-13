@@ -11,6 +11,8 @@ from infoseiten import seite, ROOT
 
 E = html.escape
 LITER = (1, 5, 10, 20)
+# EN: Liter und US-Gallonen (viele Besucher aus den USA), Faktor = Liter
+SPALTEN = {"de": [(n, f"{n} L") for n in LITER], "en": [(1, "1 L"), (10, "10 L"), (3.785, "1 gal"), (18.927, "5 gal")]}
 
 
 def hat_duenger(v, i):
@@ -33,14 +35,14 @@ def menge(x, faktor, lang):
 
 def tabelle(v, i, lang, wasser):
     en = lang == "en"
-    kopf = "".join(f"<th>{n} {'l' if en else 'L'}</th>" for n in LITER)
+    kopf = "".join(f"<th>{name}</th>" for _, name in SPALTEN[lang])
     zeilen = []
     for p in v["produkte"]:
         x = wert(p["ml"][i], wasser)
         if x is None: continue
         einheit = E(L(p["einheit"], lang))
         opt = f' <small>({"optional"})</small>' if p["optional"] else ""
-        zellen = "".join(f"<td>{menge(x, n, lang)}</td>" for n in LITER)
+        zellen = "".join(f"<td>{menge(x, n, lang)}</td>" for n, _ in SPALTEN[lang])
         zeilen.append(f"<tr><td><strong>{E(p['name'])}</strong>{opt}<br><small>{einheit}</small></td>{zellen}</tr>")
     return (f'<div class="tabelle-wrapper"><table class="info-tabelle"><tr><th>{"Product" if en else "Dünger"}</th>{kopf}</tr>'
             + "".join(zeilen) + "</table></div>")
@@ -69,7 +71,7 @@ def seite_woche(key, v, i, wochen, lang):
     label = L(v["wochen"][i], lang).replace(" – ", " · ")
     n = wochen.index(i) + 1
     typ = v["wochen"][i].get("typ", "bluete")
-    seite_titel = T(f"{titel} {label}: Dünger in ml", f"{titel} {label}: nutrients in ml")
+    seite_titel = T(f"{titel} {label}: Dünger in ml", f"{titel} {label}: Feed Chart in ml/L & gal")
     if len(seite_titel) > 65: seite_titel = T(f"{titel} {label}", f"{titel} {label}")
     tab = tabelle(v, i, lang, "hart")
     if v["wasser"]:
@@ -132,10 +134,10 @@ def seite_woche(key, v, i, wochen, lang):
     s = dict(datei=datei(key, n, en), lang=lang, gegenstueck=datei(key, n, not en), bild="en-nutrient-calculator" if en else "duenger-rechner",
              titel=seite_titel,
              beschreibung=T(f"{titel}, {label}: wie viel ml Dünger pro Liter und für 5, 10 und 20 Liter{', mit EC' if werte else ''}. Mit Tipps für diese Phase und Link zum Dünger-Rechner.",
-                            f"{titel}, {label}: how many ml of nutrients per liter and for 5, 10 and 20 liters{', with EC' if werte else ''}. With tips for this stage and a link to the nutrient calculator."),
+                            f"{titel} feed chart, {label}: how many ml of nutrients per liter and per gallon (1 and 5 gal){', with EC' if werte else ''}. With tips for this stage and a link to the nutrient calculator."),
              h1=f"{E(titel)}: {E(label)}",
              intro=T(f"So viel Dünger gibst du laut {E(marke)}-Schema in dieser Woche, pro Liter und fertig umgerechnet für typische Kannen.",
-                     f"This is how much {E(marke)} nutrient the chart gives for this week, per liter and converted for common cans."),
+                     f"This is how much {E(marke)} nutrient the feeding schedule gives for this week, per liter and per gallon."),
              inhalt=inhalt, links=None, faq=faq)
     return s
 

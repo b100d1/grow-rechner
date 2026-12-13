@@ -83,11 +83,14 @@ def seite(key, v, lang):
     datei = f"en/feeding-chart-{key}.html" if en else f"duengeschema-{key}.html"
     gegen = f"duengeschema-{key}.html" if en else f"en/feeding-chart-{key}.html"
     url = f"https://grow-rechner.com/{datei}"
-    t_seite = (f"{titel} Düngeschema in ml pro Liter" if not en else f"{titel} Feeding Chart (ml per Liter)")
+    # EN: Google-Suchen lauten meist „feed chart“ oder „feeding schedule“, viele Besucher aus den USA rechnen in Gallonen
+    t_seite = (f"{titel} Düngeschema in ml pro Liter" if not en else f"{titel} Feed Chart & Schedule (ml/L + gal)")
     if len(t_seite) > 65:
-        t_seite = f"{titel} Düngeschema" if not en else f"{titel} Feeding Chart"
+        t_seite = f"{titel} Düngeschema" if not en else f"{titel} Feed Chart & Schedule"
+    if len(t_seite) > 65 and en:
+        t_seite = f"{titel} Feed Chart"
     desc = (f"Komplettes {titel} Düngeschema als Tabelle: alle Wochen mit ml pro Liter{', EC' if v['ec'] else ''}{' und pH' if v['ph'] else ''}. Mit Umrechner für deine Gießkanne oder deinen Tank."
-            if not en else f"Complete {titel} feeding chart: every week in ml per liter{', EC' if v['ec'] else ''}{' and pH' if v['ph'] else ''}, with a converter for your watering can or reservoir.")
+            if not en else f"{titel} feed chart and feeding schedule: every week in ml per liter and per gallon{', EC' if v['ec'] else ''}{' and pH' if v['ph'] else ''}, with a converter for your watering can or reservoir.")
     wasserwahl = ""
     if v["wasser"]:
         wasserwahl = (f'<div><label for="wasser">{"Wasser" if not en else "Water"}</label><select id="wasser"><option value="hart">{"Leitungswasser (hart)" if not en else "Tap water (hard)"}</option><option value="weich">{"Weich / Osmose" if not en else "Soft / RO"}</option></select></div>')

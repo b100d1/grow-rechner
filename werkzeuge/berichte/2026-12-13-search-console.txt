@@ -1,0 +1,10 @@
+Google Search Console, letzte 3 Monate (Export 13.12.2026)
+Impressionen pro Tag: 01.12.: 5 · 05.12.: 72 · 08.12.: 174 · 10.12.: 290 (steigt stark)
+Klicks gesamt: 8, durchschnittliche Position ~30 (Seite 3–4)
+Länder (Impressionen): USA 418, DE 232, UK 152 → englische Seiten tragen die Sichtbarkeit
+Geräte: mobil 738 (8 Klicks), Computer 545 (0 Klicks)
+Nah an Seite 1: canna soil feed chart (5,8), plagron coco feed chart (6,5), canna vega feed chart (11,7),
+  en/nutrient-calculator (12,2), en/watering-calculator (11,1), en/feeding-chart-dutchpro-erde (8,6)
+Suchwörter: Englisch fast immer „feed chart“ / „feeding schedule“, nicht „feeding chart“.
+Umgesetzt 13.12.: EN-Schema-Titel „… Feed Chart & Schedule (ml/L + gal)“, Beschreibung mit „per gallon“,
+  EN-Wochen-Seiten mit Spalten 1 L, 10 L, 1 gal, 5 gal.
