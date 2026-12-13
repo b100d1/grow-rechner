@@ -914,3 +914,7 @@ Wie viel Wasser dein Topf wirklich braucht: Gieß-Rechner auf grow-rechner.com, 
 
 #giessen #growtips #homegrow #growbox #pflanzenpflege #indoorgarden #growrechner
 ```
+
+### Story · Licht messen (`story-licht-messen.jpg`, So 13.12., 15 Uhr)
+Link-Sticker: `https://grow-rechner.com/licht-messen.html` · Sticker-Text: „Licht messen“
+Umfrage-Sticker (zweite Story oder rechts oben): „Wie misst du dein Licht?“ · Messgerät / Handy-App / Gar nicht
