@@ -7,6 +7,7 @@ LOGO = '<svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0
 
 # Was Vereine bekommen: (Titel, Text, Link)
 VORSTAND = [
+ ("Abgabebuch nach KCanG (neu)", "Abgaben an Mitglieder erfassen, Tages- und Monatsgrenzen automatisch prüfen, Chargen mit THC-Gehalt und CSV-Export für die Jahresmeldung. Daten bleiben im Browser.", "verein-abgabebuch.html"),
  ("Düngeplan für alle Zelte", "Jedes Zelt mit eigenem Dünger, Startdatum und Gießmenge. Der Planer zeigt für heute, was in Kanne oder Tank kommt, für bis zu 12 Zelte.", "verein.html"),
  ("Ernte-Zeitstrahl", "Wann blüht was, wann wird geerntet und wann sollte das nächste Zelt starten, damit regelmäßig geerntet wird.", "verein.html"),
  ("Dünger-Einkaufsliste mit aktuellen Preisen", "Wie viel Dünger alle Zelte bis zur Ernte brauchen, mit tagesaktuellen Preisen und Gesamtkosten.", "verein.html"),
@@ -125,7 +126,7 @@ seite = f'''<!DOCTYPE html>
     <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
   </footer>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="menue.js?v=22"></script>
+  <script src="menue.js?v=23"></script>
   <script src="ui.js"></script>
 </body>
 </html>

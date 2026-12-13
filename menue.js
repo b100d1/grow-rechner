@@ -44,7 +44,7 @@
     ["planung", "Planung & Ernte", [["Setup-Planer", de("setup-planer.html")], ["Zeltgrößen", de("growzelt-groessen.html")], ["Erntezeit-Rechner", de("erntezeit-rechner.html")], ["Outdoor-Kalender", de("outdoor-kalender.html")], ["Ertrags-Rechner", de("ertrags-rechner.html")], ["Trocknungs-Rechner", de("trocknungs-rechner.html")], ["Mein Grow", de("mein-grow.html")], ["Grow-Guide heute", de("heute.html")], ["Grow-Tagebuch", de("tagebuch.html")], ["Grow-Plan per Mail", de("newsletter.html")], ["Sorten-Lexikon", de("sorten.html")], ["Kreuzungs-Planer", de("kreuzung.html")]]],
     ["kosten", "Kosten", [["Stromkosten-Rechner", de("stromkosten-rechner.html")], ["Grow-Kosten-Rechner", de("kosten-rechner.html")]]],
     ["hilfe", "Hilfe", [["Frag den Grow-Rechner (KI)", de("frage.html")], ["Mangel-Diagnose", de("diagnose.html")], ["Ratgeber", de("ratgeber.html")]]],
-    ["verein", "Für Anbauvereine", [["Infos für Vereine", de("fuer-vereine.html")], ["Vereins-Planer", de("verein.html")], ["Widgets für eure Website", de("einbetten.html")]]]
+    ["verein", "Für Anbauvereine", [["Infos für Vereine", de("fuer-vereine.html")], ["Vereins-Planer", de("verein.html")], ["Abgabebuch (KCanG)", de("verein-abgabebuch.html")], ["Widgets für eure Website", de("einbetten.html")]]]
   ];
 
   const hier = location.pathname.split("/").pop() || "index.html";
