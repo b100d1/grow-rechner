@@ -20,11 +20,15 @@
     treffer = alle.filter(x => q.split(/\s+/).every(w => x.such.includes(w))).slice(0, 6);
     wahl = 0;
     box.innerHTML = treffer.length ? treffer.map((x, i) => `<a href="${x.href}"${i === 0 ? ' class="aktiv"' : ""}><span><b>${sicher(x.name)}</b><small>${sicher(x.text)}</small></span></a>`).join("")
-      : (EN ? `<p class="leer">Nothing found. Try "nutrients", "fan" or "humidity".</p>` : `<p class="leer">Nichts gefunden. Probier „Dünger“, „Lüfter“ oder „Luftfeuchte“.</p>`);
+      : (EN ? `<p class="leer">No calculator found. Try "nutrients", "fan" or "humidity", or ask the AI:</p>` : `<p class="leer">Kein Rechner gefunden. Probier „Dünger“, „Lüfter“ oder „Luftfeuchte“, oder frag die KI:</p>`);
+    // Immer als letzter Eintrag: die Frage direkt an „Frag den Grow-Rechner“ weitergeben
+    const roh = feld.value.trim();
+    box.innerHTML += `<a class="n-frag" href="${EN ? "ask.html" : "frage.html"}?q=${encodeURIComponent(roh)}"><span><b>🤖 ${EN ? "Ask the Grow Calculator" : "Frag den Grow-Rechner"}</b><small>„${sicher(roh.slice(0, 60))}“</small></span></a>`;
     box.hidden = false;
   }
   feld.addEventListener("input", zeigen);
   feld.addEventListener("keydown", e => {
+    if (!box.hidden && !treffer.length && e.key === "Enter") { e.preventDefault(); const f = box.querySelector(".n-frag"); if (f) location.href = f.href; return; }
     if (box.hidden || !treffer.length) return;
     if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); wahl = (wahl + (e.key === "ArrowDown" ? 1 : treffer.length - 1)) % treffer.length; [...box.querySelectorAll("a")].forEach((a, i) => a.classList.toggle("aktiv", i === wahl)); }
     if (e.key === "Enter") { e.preventDefault(); location.href = treffer[wahl].href; }

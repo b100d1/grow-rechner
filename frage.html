@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!-- GROW-RECHNER – Info-Seite (erzeugt mit werkzeuge/infoseiten.py – dort ändern) -->
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frag den Grow-Rechner: KI beantwortet deine Grow-Frage</title>
+  <meta name="description" content="Stell deine Frage zum Eigenanbau: Licht, Klima, Gießen, Dünger, Mängel, Ernte. Die KI antwortet kurz mit Richtwerten und zeigt dir den passenden Rechner. Kostenlos, ohne Anmeldung.">
+  <link rel="canonical" href="https://grow-rechner.com/frage.html">
+  <link rel="alternate" hreflang="de" href="https://grow-rechner.com/frage.html">
+  <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/ask.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Grow-Rechner">
+  <meta property="og:title" content="Frag den Grow-Rechner: KI beantwortet deine Grow-Frage">
+  <meta property="og:description" content="Stell deine Frage zum Eigenanbau: Licht, Klima, Gießen, Dünger, Mängel, Ernte. Die KI antwortet kurz mit Richtwerten und zeigt dir den passenden Rechner. Kostenlos, ohne Anmeldung.">
+  <meta property="og:url" content="https://grow-rechner.com/frage.html">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/s/frage.jpg?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=31">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2f5e3b">
+</head>
+
+<body>
+  <nav class="kopfleiste" aria-label="Hauptmenü">
+    <a class="marke" href="./"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span>Grow-Rechner</span></a>
+    <div class="nav-links sprache"><a href="setup-planer.html">Setup-Planer</a><a href="mein-grow.html">Mein Grow</a><a href="diagnose.html">Diagnose</a><a href="ratgeber.html">Ratgeber</a><a class="sprache-link" href="en/ask.html" hreflang="en" lang="en">English</a></div>
+  </nav>
+  <header>
+    <h1>Frag den Grow-Rechner</h1>
+    <p>Deine Frage zum Grow, kurz beantwortet, mit Richtwerten und dem passenden Rechner. Bis zu 10 Fragen am Tag, kostenlos und ohne Anmeldung.</p>
+  </header>
+
+  <main>
+    <style>
+      #frageBox{padding-bottom:1rem}
+      .fr-verlauf{display:flex;flex-direction:column;gap:.7rem;margin:.4rem 0 1rem;min-height:2rem}
+      .fr-blase{max-width:88%;padding:.75rem 1rem;border-radius:16px;line-height:1.5;font-size:1rem}
+      .fr-blase p{margin:0 0 .6rem}.fr-blase p:last-child{margin:0}
+      .fr-frage{align-self:flex-end;background:var(--accent);color:#0b120d;border-bottom-right-radius:4px;font-weight:600}
+      .fr-antwort{align-self:flex-start;background:var(--card2,#18261c);border:1px solid var(--border);border-bottom-left-radius:4px}
+      .fr-fehler{border-color:#e07a4f}
+      .fr-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}
+      .fr-chip{display:inline-block;padding:.35rem .7rem;border-radius:999px;border:1px solid var(--accent);font-size:.88rem;font-weight:700;text-decoration:none}
+      .fr-form{display:flex;gap:.5rem;align-items:flex-end}
+      .fr-form textarea{flex:1;min-height:3rem;max-height:9rem;resize:vertical;font:inherit}
+      .fr-form button{flex:none}
+      .fr-beispiele{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .9rem}
+      .fr-beispiele button{font-size:.85rem;padding:.4rem .7rem;border-radius:999px;background:none;border:1px solid var(--border);color:var(--text);cursor:pointer}
+      .fr-punkte{display:inline-flex;gap:3px;vertical-align:middle}
+      .fr-punkte i{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:frPunkt 1s infinite ease-in-out}
+      .fr-punkte i:nth-child(2){animation-delay:.15s}.fr-punkte i:nth-child(3){animation-delay:.3s}
+      @keyframes frPunkt{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+    </style>
+    <section class="card" id="frageBox">
+      <div class="fr-beispiele" aria-label="Beispielfragen"><button type="button" data-beispiel>Welche Luftfeuchte brauche ich in der Blüte?</button><button type="button" data-beispiel>Wie oft soll ich in Woche 3 gießen?</button><button type="button" data-beispiel>Meine unteren Blätter werden gelb. Was tun?</button><button type="button" data-beispiel>Welche Lampe für ein 80×80 Zelt?</button></div>
+      <div class="fr-verlauf" id="frageVerlauf" aria-live="polite"></div>
+      <form class="fr-form" id="frageForm">
+        <textarea id="frageFeld" maxlength="600" rows="2" placeholder="Deine Grow-Frage …" aria-label="Deine Frage"></textarea>
+        <button type="submit" id="frageSenden">Fragen</button>
+      </form>
+      <p class="ideal" id="frageInfo" aria-live="polite" style="text-align:left;margin:.5rem 0 0"></p>
+      <p class="ideal" style="text-align:left;font-size:.82rem;margin:.6rem 0 0">Antworten kommen von einer KI und sind Richtwerte, keine Garantie. Deine Frage wird zur Beantwortung an Anthropic übertragen und nicht gespeichert. Bitte keine persönlichen Daten eingeben. <a href="datenschutz.html#ki-frage">Datenschutz</a></p>
+    </section>
+    <script src="frage.js?v=1"></script>
+
+    <section class="card passende">
+      <h2>Direkt ausrechnen</h2>
+      <ol class="fehler-liste"><li><div><b><a href="diagnose.html">Mangel-Diagnose</a></b><span>Symptome anklicken oder Foto hochladen.</span></div></li><li><div><b><a href="heute.html">Grow-Guide heute</a></b><span>Was heute in deinem Grow ansteht.</span></div></li><li><div><b><a href="ratgeber.html">Ratgeber</a></b><span>Ausführliche Antworten zum Nachlesen.</span></div></li></ol>
+    </section>
+
+    <section class="card faq">
+      <h2>Häufige Fragen</h2>
+      <details><summary>Wer beantwortet die Fragen?</summary><p>Eine KI (Claude von Anthropic). Sie kennt die Inhalte und Rechner dieser Seite und gibt gängige Richtwerte für Einsteiger. Schau trotzdem immer zuerst auf deine Pflanze.</p></details>
+      <details><summary>Werden meine Fragen gespeichert?</summary><p>Nein. Die Frage wird nur zur Beantwortung übertragen. Für das Tageslimit speichern wir höchstens zwei Tage einen Zähler mit einem nicht umkehrbaren Kürzel deiner IP-Adresse.</p></details>
+      <details><summary>Worauf antwortet die KI nicht?</summary><p>Nur Anbau-Themen. Zu Konsum, Dosierung, Wirkung, Medizin oder Bezugsquellen für Samen gibt es keine Antwort.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wer beantwortet die Fragen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Eine KI (Claude von Anthropic). Sie kennt die Inhalte und Rechner dieser Seite und gibt gängige Richtwerte für Einsteiger. Schau trotzdem immer zuerst auf deine Pflanze."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Werden meine Fragen gespeichert?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Die Frage wird nur zur Beantwortung übertragen. Für das Tageslimit speichern wir höchstens zwei Tage einen Zähler mit einem nicht umkehrbaren Kürzel deiner IP-Adresse."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Worauf antwortet die KI nicht?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nur Anbau-Themen. Zu Konsum, Dosierung, Wirkung, Medizin oder Bezugsquellen für Samen gibt es keine Antwort."
+      }
+    }
+  ]
+}
+    </script>
+
+    <!-- PASST-DAZU -->
+    <section class="card passende passt-dazu">
+      <h2>Passt dazu</h2>
+      <ol class="fehler-liste"><li><div><b><a href="diagnose.html">Mangel-Diagnose</a></b><span>Kostenlose Mangel-Diagnose: Symptome wie gelbe Blätter, braune Spitzen, Flecken oder hängende Blätter …</span></div></li><li><div><b><a href="duenger-rechner.html">Dünger-Rechner</a></b><span>Wie viel ml Dünger in die Gießkanne? Herstellerschemata von CANNA, BioBizz, Plagron, Athena, Hesi &amp; Co. für …</span></div></li><li><div><b><a href="dwc-rechner.html">DWC-Rechner</a></b><span>DWC-Rechner: Dünger für deinen Tank, pH-Korrektur, Nachfüllen nach EC und Wassertemperatur-Check. Mit …</span></div></li><li><div><b><a href="ec-rechner.html">Wasser- &amp; EC-Mischrechner</a></b><span>Kostenloser EC-Mischrechner für den Eigenanbau: Wie viel Leitungs- und Osmosewasser für deinen Ziel-EC? Mit …</span></div></li></ol>
+    </section>
+    <!-- /PASST-DAZU -->
+  </main>
+
+  <footer>
+    <a href="./">← Alle Rechner</a> · <a href="ratgeber.html">Alle Ratgeber</a> · <a href="ueber-mich.html">Über mich</a><br><br>
+    Grow-Rechner – Informationen für den legalen Eigenanbau gemäß Konsumcannabisgesetz (KCanG), ab 18 Jahren.<br>
+    Alle Angaben ohne Gewähr.
+    <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
+  </footer>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
+  <script src="menue.js?v=22"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

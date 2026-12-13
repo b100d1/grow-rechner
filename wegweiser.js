@@ -13,12 +13,12 @@
   // ---------- Wegweiser in der Fußzeile ----------
   const SPALTEN = EN ? [
     ["Calculators", [["Nutrient calculator", "nutrient-calculator.html"], ["VPD calculator", "vpd-calculator.html"], ["Light calculator", "light-calculator.html"], ["Setup planner", "setup-planner.html"], ["Harvest calculator", "harvest-calculator.html"]]],
-    ["Knowledge", [["Guides", "guides.html"], ["Feeding charts", "feeding-charts.html"], ["Deficiency diagnosis", "diagnosis.html"], ["Strain library", "strains.html"]]],
+    ["Knowledge", [["Ask the AI", "ask.html"], ["Guides", "guides.html"], ["Feeding charts", "feeding-charts.html"], ["Deficiency diagnosis", "diagnosis.html"], ["Strain library", "strains.html"]]],
     ["My grow", [["My Grow", "my-grow.html"], ["Grow Guide today", "today.html"], ["Grow diary", "diary.html"], ["Cross planner", "cross-planner.html"]]],
     ["Grow-Rechner", [["All calculators", ""], ["About", "about.html"]]]
   ] : [
     ["Rechner", [["Dünger-Rechner", "duenger-rechner.html"], ["VPD-Rechner", "vpd-rechner.html"], ["Licht-Rechner", "licht-rechner.html"], ["Setup-Planer", "setup-planer.html"], ["Erntezeit-Rechner", "erntezeit-rechner.html"]]],
-    ["Wissen", [["Ratgeber", "ratgeber.html"], ["Düngeschemata", "duengeschemata.html"], ["Mangel-Diagnose", "diagnose.html"], ["Sorten-Lexikon", "sorten.html"]]],
+    ["Wissen", [["Frag die KI", "frage.html"], ["Ratgeber", "ratgeber.html"], ["Düngeschemata", "duengeschemata.html"], ["Mangel-Diagnose", "diagnose.html"], ["Sorten-Lexikon", "sorten.html"]]],
     ["Mein Grow", [["Mein Grow", "mein-grow.html"], ["Grow-Guide heute", "heute.html"], ["Grow-Tagebuch", "tagebuch.html"], ["Grow-Plan per Mail", "newsletter.html"], ["Für Anbauvereine", "fuer-vereine.html"]]],
     ["Grow-Rechner", [["Alle Rechner", ""], ["Über mich", "ueber-mich.html"]]]
   ];

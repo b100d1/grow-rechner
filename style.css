@@ -1094,3 +1094,5 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offs
 .lese-balken { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; transform-origin: 0 50%; transform: scaleX(0); pointer-events: none;
   background: linear-gradient(90deg, var(--accent), #d7f5a8 60%, var(--violett, #b197fc)); box-shadow: 0 0 10px rgba(155, 225, 93, .7); }
 @media print { .lese-balken, .blatt-flug { display: none !important; } }
+/* Suchtreffer der Startseite liegen über den Schnell-Knöpfen (die Einblend-Animation erzeugt eigene Ebenen) */
+.n-held > .n-suche { z-index: 6; }

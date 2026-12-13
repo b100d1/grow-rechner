@@ -116,6 +116,7 @@
 
   // ---------- Anzeige ----------
   function alles() {
+    setTimeout(() => document.dispatchEvent(new CustomEvent("tagebuch:neu")), 0);
     genetikZeichnen();
     const g = grow();
     // Grow-Auswahl
@@ -728,6 +729,8 @@
       setTimeout(() => { const el = $("genDetail") && !$("genDetail").hidden ? $("genDetail") : $("genetikKarte"); if (el) el.scrollIntoView({ block: "start" }); }, 50);
     }
   }
+  // Schnittstelle für zeitraffer.js (nur lesen)
+  window.TAGEBUCH = { grow, eintraegeVon, fotoLaden, tageSeit };
   if (/^#sorte=/.test(location.hash)) {
     const lid = decodeURIComponent(location.hash.slice(7));
     if (LEX[lid]) { $("lexSuche").value = LEX[lid][0]; lexZeigen(lid); setTimeout(() => $("genetikKarte").scrollIntoView({ block: "start" }), 50); }

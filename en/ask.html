@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<!-- GROW-RECHNER – Info-Seite (erzeugt mit werkzeuge/infoseiten.py – dort ändern) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ask the Grow Calculator: AI Answers Your Grow Question</title>
+  <meta name="description" content="Ask your home growing question: light, climate, watering, nutrients, deficiencies, harvest. The AI answers briefly with guideline values and shows you the right calculator. Free, no sign-up.">
+  <link rel="canonical" href="https://grow-rechner.com/en/ask.html">
+  <link rel="alternate" hreflang="de" href="https://grow-rechner.com/frage.html">
+  <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/ask.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Grow Calculator">
+  <meta property="og:title" content="Ask the Grow Calculator: AI Answers Your Grow Question">
+  <meta property="og:description" content="Ask your home growing question: light, climate, watering, nutrients, deficiencies, harvest. The AI answers briefly with guideline values and shows you the right calculator. Free, no sign-up.">
+  <meta property="og:url" content="https://grow-rechner.com/en/ask.html">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/s/en-ask.jpg?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=31">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#2f5e3b">
+</head>
+
+<body>
+  <nav class="kopfleiste" aria-label="Main">
+    <a class="marke" href="./"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span>Grow Calculator</span></a>
+    <div class="nav-links sprache"><a href="setup-planner.html">Setup Planner</a><a href="my-grow.html">My Grow</a><a href="diagnosis.html">Diagnosis</a><a class="sprache-link" href="../frage.html" hreflang="de" lang="de">Deutsch</a></div>
+  </nav>
+  <header>
+    <h1>Ask the Grow Calculator</h1>
+    <p>Your grow question, answered briefly, with guideline values and the right calculator. Up to 10 questions a day, free and without sign-up.</p>
+  </header>
+
+  <main>
+    <style>
+      #frageBox{padding-bottom:1rem}
+      .fr-verlauf{display:flex;flex-direction:column;gap:.7rem;margin:.4rem 0 1rem;min-height:2rem}
+      .fr-blase{max-width:88%;padding:.75rem 1rem;border-radius:16px;line-height:1.5;font-size:1rem}
+      .fr-blase p{margin:0 0 .6rem}.fr-blase p:last-child{margin:0}
+      .fr-frage{align-self:flex-end;background:var(--accent);color:#0b120d;border-bottom-right-radius:4px;font-weight:600}
+      .fr-antwort{align-self:flex-start;background:var(--card2,#18261c);border:1px solid var(--border);border-bottom-left-radius:4px}
+      .fr-fehler{border-color:#e07a4f}
+      .fr-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}
+      .fr-chip{display:inline-block;padding:.35rem .7rem;border-radius:999px;border:1px solid var(--accent);font-size:.88rem;font-weight:700;text-decoration:none}
+      .fr-form{display:flex;gap:.5rem;align-items:flex-end}
+      .fr-form textarea{flex:1;min-height:3rem;max-height:9rem;resize:vertical;font:inherit}
+      .fr-form button{flex:none}
+      .fr-beispiele{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .9rem}
+      .fr-beispiele button{font-size:.85rem;padding:.4rem .7rem;border-radius:999px;background:none;border:1px solid var(--border);color:var(--text);cursor:pointer}
+      .fr-punkte{display:inline-flex;gap:3px;vertical-align:middle}
+      .fr-punkte i{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:frPunkt 1s infinite ease-in-out}
+      .fr-punkte i:nth-child(2){animation-delay:.15s}.fr-punkte i:nth-child(3){animation-delay:.3s}
+      @keyframes frPunkt{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+    </style>
+    <section class="card" id="frageBox">
+      <div class="fr-beispiele" aria-label="Example questions"><button type="button" data-beispiel>What humidity do I need in flower?</button><button type="button" data-beispiel>How often should I water in week 3?</button><button type="button" data-beispiel>My lower leaves are turning yellow. What now?</button><button type="button" data-beispiel>Which light for a 2.6×2.6 ft tent?</button></div>
+      <div class="fr-verlauf" id="frageVerlauf" aria-live="polite"></div>
+      <form class="fr-form" id="frageForm">
+        <textarea id="frageFeld" maxlength="600" rows="2" placeholder="Your grow question …" aria-label="Your question"></textarea>
+        <button type="submit" id="frageSenden">Ask</button>
+      </form>
+      <p class="ideal" id="frageInfo" aria-live="polite" style="text-align:left;margin:.5rem 0 0"></p>
+      <p class="ideal" style="text-align:left;font-size:.82rem;margin:.6rem 0 0">Answers come from an AI and are guidelines, not guarantees. Your question is sent to Anthropic to answer it and is not stored. Please don't enter personal data. <a href="privacy.html#ai-question">Privacy</a></p>
+    </section>
+    <script src="../frage.js?v=1"></script>
+
+    <section class="card passende">
+      <h2>Calculate it</h2>
+      <ol class="fehler-liste"><li><div><b><a href="diagnosis.html">Deficiency diagnosis</a></b><span>Click symptoms or upload a photo.</span></div></li><li><div><b><a href="today.html">Grow Guide today</a></b><span>What's due in your grow today.</span></div></li><li><div><b><a href="guides.html">Guides</a></b><span>Detailed answers to read.</span></div></li></ol>
+    </section>
+
+    <section class="card faq">
+      <h2>FAQ</h2>
+      <details><summary>Who answers the questions?</summary><p>An AI (Claude by Anthropic). It knows the content and calculators of this site and gives common beginner guidelines. Always look at your plant first.</p></details>
+      <details><summary>Are my questions stored?</summary><p>No. Your question is only sent to answer it. For the daily limit a counter with a non-reversible hash of your IP address is kept for at most two days.</p></details>
+      <details><summary>What won't the AI answer?</summary><p>Only growing topics. No answers on consumption, dosing, effects, medical use or where to get seeds.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Who answers the questions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An AI (Claude by Anthropic). It knows the content and calculators of this site and gives common beginner guidelines. Always look at your plant first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my questions stored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Your question is only sent to answer it. For the daily limit a counter with a non-reversible hash of your IP address is kept for at most two days."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What won't the AI answer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only growing topics. No answers on consumption, dosing, effects, medical use or where to get seeds."
+      }
+    }
+  ]
+}
+    </script>
+
+    <!-- PASST-DAZU -->
+    <section class="card passende passt-dazu">
+      <h2>Related</h2>
+      <ol class="fehler-liste"><li><div><b><a href="cross-planner.html">Cross planner</a></b><span>Cross two strains and see what comes out: the family tree of the cross, landrace shares, flowering time, F1, …</span></div></li><li><div><b><a href="diagnosis.html">Deficiency Diagnosis</a></b><span>Free deficiency diagnosis tool: tick symptoms like yellow leaves, brown tips, spots or drooping and find the …</span></div></li><li><div><b><a href="diary.html">Grow diary</a></b><span>Free grow diary: track several grows, your own targets per strain, temperature, humidity, VPD, EC, pH and …</span></div></li><li><div><b><a href="drying-calculator.html">Drying Calculator</a></b><span>Free drying calculator for your harvest: expected dry weight, drying progress, ideal climate check …</span></div></li></ol>
+    </section>
+    <!-- /PASST-DAZU -->
+  </main>
+
+  <footer>
+    <a href="./">← All calculators</a> · <a href="guides.html">All guides</a> · <a href="about.html">About</a><br><br>
+    For adults only. Only grow where home cultivation is legal where you live. All information without guarantee.
+    <br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
+  </footer>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
+  <script src="../menue.js?v=22"></script>
+  <script src="../ui.js"></script>
+</body>
+</html>

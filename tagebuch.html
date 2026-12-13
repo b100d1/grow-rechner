@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=30">
+  <link rel="stylesheet" href="style.css?v=31">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -187,6 +187,24 @@
       <p class="ideal" style="font-size:.85rem;margin-bottom:0">Die Daten stecken nur im Link selbst, nichts wird auf einem Server gespeichert. Fotos sind im Link nicht enthalten, nur im Bild. Wer den Link hat, kann den Grow sehen.</p>
     </section>
 
+    <section class="card nur-grow" id="zeitrafferKarte">
+      <h2>🎬 Zeitraffer von deinem Grow</h2>
+      <p class="ideal" style="margin-top:0">Aus allen Fotos dieses Grows wird ein kurzes Video im Story-Format, mit Tag und Woche im Bild. Entsteht direkt auf deinem Handy, nichts wird hochgeladen.</p>
+      <p style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:.4rem">
+        <button type="button" class="teilen-knopf" id="zrStart">Zeitraffer erstellen</button>
+        <span class="teilen-info" id="zrAnzahl"></span>
+      </p>
+      <p class="ideal" id="zrInfo" aria-live="polite" style="text-align:left;margin:.2rem 0 0"></p>
+      <div id="zrErgebnis" hidden style="margin-top:.8rem">
+        <video id="zrVideo" controls playsinline loop muted style="width:100%;max-width:320px;border-radius:14px;display:block;background:#000"></video>
+        <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0 0">
+          <button type="button" class="teilen-knopf" id="zrTeilen" hidden>Teilen</button>
+          <a class="zuruecksetzen" id="zrSpeichern">Video speichern</a>
+        </p>
+        <p class="ideal" id="zrWebm" hidden style="text-align:left;font-size:.85rem">Dein Browser speichert das Video als WebM. Instagram nimmt diese Datei eventuell nicht an. Auf dem iPhone oder in einem aktuellen Chrome kommt MP4 heraus.</p>
+      </div>
+    </section>
+
     <section class="card">
       <h2>Sichern & übertragen</h2>
       <p class="ideal" style="margin-top:0">Deine Daten liegen nur in diesem Browser. Mach ab und zu eine Sicherung, vor allem vor einem Handywechsel oder wenn du den Browserverlauf löschst.</p>
@@ -267,8 +285,9 @@
   <script src="sorten-daten.js?v=1"></script>
   <script src="stammbaum.js?v=1"></script>
   <script src="grow-teilen.js?v=1"></script>
-  <script src="tagebuch.js?v=9"></script>
+  <script src="tagebuch.js?v=10"></script>
+  <script src="zeitraffer.js?v=1"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
-  <script src="menue.js?v=21"></script>
+  <script src="menue.js?v=22"></script>
 </body>
 </html>

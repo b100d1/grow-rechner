@@ -11,6 +11,7 @@
 // ============================================================
 
 import Anthropic from "@anthropic-ai/sdk";
+import { frage } from "./frage";
 
 export interface Env {
   ANTHROPIC_API_KEY: string;   // Secret, im Cloudflare-Dashboard eingetragen
@@ -105,6 +106,7 @@ export default {
       });
     }
     if (req.method !== "POST" || !erlaubt) return antwort({ fehler: "nicht_erlaubt" }, 403, cors);
+    if (new URL(req.url).pathname === "/frage") return frage(req, env, cors, antwort, kuerzel);
 
     let daten: { bild?: unknown; phase?: unknown; sprache?: unknown };
     try { daten = await req.json(); } catch { return antwort({ fehler: "ungueltig" }, 400, cors); }

@@ -104,7 +104,7 @@ def seite(s):
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="https://grow-rechner.com/vorschau/{"en-index" if en else "index"}.jpg?v=3">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="{p}style.css?v=30">
+  <link rel="stylesheet" href="{p}style.css?v=31">
   <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
   <link rel="icon" href="{p}favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
@@ -274,6 +274,24 @@ def seite(s):
       <p class="ideal" style="font-size:.85rem;margin-bottom:0">{s["tl_hinweis"]}</p>
     </section>
 
+    <section class="card nur-grow" id="zeitrafferKarte">
+      <h2>🎬 {"Time-lapse of your grow" if en else "Zeitraffer von deinem Grow"}</h2>
+      <p class="ideal" style="margin-top:0">{"All photos of this grow become a short video in story format, with day and week in the picture. Created right on your phone, nothing is uploaded." if en else "Aus allen Fotos dieses Grows wird ein kurzes Video im Story-Format, mit Tag und Woche im Bild. Entsteht direkt auf deinem Handy, nichts wird hochgeladen."}</p>
+      <p style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:.4rem">
+        <button type="button" class="teilen-knopf" id="zrStart">{"Create time-lapse" if en else "Zeitraffer erstellen"}</button>
+        <span class="teilen-info" id="zrAnzahl"></span>
+      </p>
+      <p class="ideal" id="zrInfo" aria-live="polite" style="text-align:left;margin:.2rem 0 0"></p>
+      <div id="zrErgebnis" hidden style="margin-top:.8rem">
+        <video id="zrVideo" controls playsinline loop muted style="width:100%;max-width:320px;border-radius:14px;display:block;background:#000"></video>
+        <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0 0">
+          <button type="button" class="teilen-knopf" id="zrTeilen" hidden>{"Share" if en else "Teilen"}</button>
+          <a class="zuruecksetzen" id="zrSpeichern">{"Save video" if en else "Video speichern"}</a>
+        </p>
+        <p class="ideal" id="zrWebm" hidden style="text-align:left;font-size:.85rem">{"Your browser saves the video as WebM. Instagram may not accept that file. On iPhone or a current Chrome you get MP4." if en else "Dein Browser speichert das Video als WebM. Instagram nimmt diese Datei eventuell nicht an. Auf dem iPhone oder in einem aktuellen Chrome kommt MP4 heraus."}</p>
+      </div>
+    </section>
+
     <section class="card">
       <h2>{s["k_sicher"]}</h2>
       <p class="ideal" style="margin-top:0">{s["sicher_p"]}</p>
@@ -303,9 +321,10 @@ def seite(s):
   <script src="{p}sorten-daten.js?v=1"></script>
   <script src="{p}stammbaum.js?v=1"></script>
   <script src="{p}grow-teilen.js?v=1"></script>
-  <script src="{p}tagebuch.js?v=9"></script>
+  <script src="{p}tagebuch.js?v=10"></script>
+  <script src="{p}zeitraffer.js?v=1"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="{p}menue.js?v=21"></script>
+  <script src="{p}menue.js?v=22"></script>
 </body>
 </html>
 '''

@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "deploy": "wrangler deploy",
+    "deploy": "cp ../llms.txt src/wissen.txt && wrangler deploy",
     "check": "tsc --noEmit"
   },
   "dependencies": {
