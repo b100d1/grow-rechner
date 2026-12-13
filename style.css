@@ -1096,3 +1096,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offs
 @media print { .lese-balken, .blatt-flug { display: none !important; } }
 /* Suchtreffer der Startseite liegen über den Schnell-Knöpfen (die Einblend-Animation erzeugt eigene Ebenen) */
 .n-held > .n-suche { z-index: 6; }
+/* Link-Chips (z. B. Wochen eines Düngeschemas) */
+.chip-links { display: flex; flex-wrap: wrap; gap: .45rem; }
+.chip-link { display: inline-block; padding: .4rem .75rem; border-radius: 999px; border: 1px solid var(--border); font-size: .88rem; font-weight: 600; text-decoration: none; color: var(--text); background: var(--card2, transparent); }
+.chip-link:hover { border-color: var(--accent); color: var(--accent); }

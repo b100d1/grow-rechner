@@ -96,6 +96,9 @@ def seite(key, v, lang):
     hinweise = "".join(f"<li>{E(L(h, lang))}</li>" for h in v["hinweise"])
     quelle = L(v["quelle"], lang) if v["quelle"] else ""
     gleiche = [(k, x) for k, x in DATEN.items() if k != key and L(x["marke"], lang) == marke and not x["ohneDuenger"]]
+    # Links auf die Wochen-Seiten (werkzeuge/schema_wochen.py), nur Wochen mit Dünger
+    mit = [i for i in range(len(v["wochen"])) if any(pp["ml"][i] is not None for pp in v["produkte"])]
+    wochen_html = "".join(f'<a class="chip-link" href="{("feeding-chart-%s-week-%d" if en else "duengeschema-%s-woche-%d") % (key, n + 1)}.html">{E(L(v["wochen"][i], lang))}</a>' for n, i in enumerate(mit))
     gleiche_html = "".join(f'<li><a href="{("feeding-chart-" if en else "duengeschema-") + k}.html">{E(L(x["titel"], lang))}</a> <small>({E(L(x["medium"], lang))})</small></li>' for k, x in gleiche)
     rechner = f'{p if not en else ""}{"duenger-rechner.html" if not en else "nutrient-calculator.html"}?vorlage={key}'
     faq = beispiel_faq(key, v, lang)
@@ -126,9 +129,9 @@ def seite(key, v, lang):
   <meta property="og:title" content="{E(t_seite)}">
   <meta property="og:description" content="{E(desc)}">
   <meta property="og:url" content="{url}">
-  <meta property="og:image" content="https://grow-rechner.com/vorschau/{"en-nutrient-calculator" if en else "duenger-rechner"}.jpg?v=3">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/{"en-nutrient-calculator" if en else "duenger-rechner"}.jpg?v=4">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="{p}style.css?v=31">
+  <link rel="stylesheet" href="{p}style.css?v=32">
   <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
   <link rel="icon" href="{p}favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
@@ -166,6 +169,7 @@ def seite(key, v, lang):
       <ul>{hinweise}<li>{T("Jeden Dünger einzeln ins Wasser geben und umrühren, A und B nie unverdünnt zusammenkippen. pH erst ganz zum Schluss einstellen.", "Add each nutrient separately and stir. Never mix A and B undiluted. Adjust pH last.")}</li></ul>
       {f'<p class="ideal">{T("Quelle", "Source")}: {E(quelle)}. {T("Alle Angaben ohne Gewähr.", "No guarantee.")}</p>' if quelle else ""}
     </section>
+    <section class="card"><h2>{T("Woche für Woche", "Week by week")}</h2><p class="ideal" style="text-align:left;margin-top:0">{T("Jede Woche einzeln, mit Mengen für 5, 10 und 20 Liter und Tipps zur Phase.", "Each week on its own, with amounts for 5, 10 and 20 liters and tips for the stage.")}</p><div class="chip-links">{wochen_html}</div></section>
 {shop}
     {f'<section class="card"><h2>{T(f"Weitere Schemata von {E(marke)}", f"More {E(marke)} charts")}</h2><ul>{gleiche_html}</ul><p style="margin-bottom:0"><a href="{T("duengeschemata.html", "feeding-charts.html")}">{T("Alle Düngeschemata →", "All feeding charts →")}</a></p></section>' if gleiche else f'<p><a href="{T("duengeschemata.html", "feeding-charts.html")}">{T("Alle Düngeschemata →", "All feeding charts →")}</a></p>'}
 
@@ -235,8 +239,8 @@ def uebersicht(lang):
   <meta property="og:title" content="{E(titel)}">
   <meta property="og:description" content="{E(desc)}">
   <meta property="og:url" content="https://grow-rechner.com/{datei}">
-  <meta property="og:image" content="https://grow-rechner.com/vorschau/{"en-nutrient-calculator" if en else "duenger-rechner"}.jpg?v=3">
-  <link rel="stylesheet" href="{p}style.css?v=31">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/{"en-nutrient-calculator" if en else "duenger-rechner"}.jpg?v=4">
+  <link rel="stylesheet" href="{p}style.css?v=32">
   <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="{p}manifest.webmanifest">
   <meta name="theme-color" content="#2f5e3b">
@@ -262,14 +266,19 @@ def uebersicht(lang):
 </html>
 '''
 
-dateien = []
-for key, v in DATEN.items():
-    if v["ohneDuenger"]: continue
+def main():
+    dateien = []
+    for key, v in DATEN.items():
+        if v["ohneDuenger"]: continue
+        for lang in ("de", "en"):
+            d, inhalt = seite(key, v, lang)
+            (ROOT / d).write_text(inhalt, encoding="utf-8"); dateien.append(d)
     for lang in ("de", "en"):
-        d, inhalt = seite(key, v, lang)
+        d, inhalt = uebersicht(lang)
         (ROOT / d).write_text(inhalt, encoding="utf-8"); dateien.append(d)
-for lang in ("de", "en"):
-    d, inhalt = uebersicht(lang)
-    (ROOT / d).write_text(inhalt, encoding="utf-8"); dateien.append(d)
-(ROOT / "werkzeuge" / "schema_seiten_liste.txt").write_text("\n".join(dateien) + "\n", encoding="utf-8")
-print(len(dateien), "Seiten geschrieben")
+    (ROOT / "werkzeuge" / "schema_seiten_liste.txt").write_text("\n".join(dateien) + "\n", encoding="utf-8")
+    print(len(dateien), "Seiten geschrieben")
+
+
+if __name__ == "__main__":
+    main()

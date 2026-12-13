@@ -120,7 +120,12 @@ def kurz(t, n=110):
     return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + " …"
 
 
+# Wochen-Seiten der Düngeschemata (werkzeuge/schema_wochen.py) nutzen das feste Bild des Dünger-Rechners
+WOCHEN_SEITE = re.compile(r"^(duengeschema-.+-woche-\d+|en/feeding-chart-.+-week-\d+)$")
+
+
 def eigenes_bild(s):
+    if WOCHEN_SEITE.match(s["name"]): return True
     stamm = s["name"].replace("en/", "en-")
     return (ROOT / "vorschau" / f"{stamm}.jpg").exists()
 
