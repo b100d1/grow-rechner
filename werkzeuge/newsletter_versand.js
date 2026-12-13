@@ -30,6 +30,7 @@ const L = x => (x && typeof x === "object" ? x.de : x);
 
 function tippDerWoche(s, z) {
   const rest = s.ernte - s.tage;
+  if (z.outdoor && z.typ === "photo" && !s.inBluete && s.veg - s.tage <= 7) return "Ende Juli werden die Nächte lang genug, dann stellt deine Pflanze draußen von selbst auf Blüte um. Training jetzt abschließen und einen Stab oder ein Netz zum Stützen vorbereiten.";
   if (z.typ === "photo" && !s.inBluete && s.veg - s.tage <= 7) return "Nächste Woche ist laut Plan die Umstellung auf 12/12. Vorher noch einmal entlauben und Triebe gleichmäßig verteilen, in der Blüte streckt sich die Pflanze oft auf das Doppelte.";
   if (rest <= 7 && rest >= 0) return "Die letzte Woche: Trichome mit einer Lupe prüfen. Sind die meisten milchig und die ersten bernsteinfarben, ist Erntezeit. Die Narben allein sind kein verlässliches Zeichen.";
   if (rest <= 14) return "Spülphase: nur noch Wasser mit eingestelltem pH oder das Spülmittel aus deinem Schema. Luftfeuchte jetzt auf 40–50 % senken, damit kein Schimmel entsteht.";
@@ -42,11 +43,16 @@ function tippDerWoche(s, z) {
 function mail(kontakt) {
   const a = kontakt.attributes || {};
   const key = CFG.duenger[String(a.DUENGER)];
-  const typ = CFG.typ[String(a.TYP)] || "photo";
+  const typRoh = CFG.typ[String(a.TYP)] || "photo";
+  const outdoor = /Out$/.test(typRoh), typ = /^auto/.test(typRoh) ? "auto" : "photo";
   const liter = Number(a.LITER) || 10;
   if (!key || !VORLAGEN[key] || !a.STARTDATUM) return { fehler: "unvollständig" };
   const v = VORLAGEN[key];
-  const z = { vorlage: key, typ, start: String(a.STARTDATUM).slice(0, 10), veg: 4, bluete: 9, gesamt: 11, liter, wasser: "hart" };
+  const start = String(a.STARTDATUM).slice(0, 10);
+  // Outdoor-Photo: Blüte beginnt von selbst um den 31.7. (Mitte Deutschland), also Wachstum bis dahin
+  let veg = 4;
+  if (outdoor && typ === "photo") { const st = new Date(start + "T12:00:00"); veg = Math.max(3, Math.round((new Date(st.getFullYear(), 6, 31, 12) - st) / (7 * 864e5))); }
+  const z = { vorlage: key, typ, outdoor, start, veg, bluete: 9, gesamt: veg + 7, liter, wasser: "hart" };
   const s = VEREIN.stand(z);
   if (s.nochNicht) return { fehler: "noch nicht gestartet" };
   if (s.vorbei || s.zeile == null) return { fehler: "Grow vorbei" };
@@ -68,7 +74,7 @@ function mail(kontakt) {
  <div style="background:#fffdf8;border-radius:14px;padding:24px">
   <p style="margin:0 0 4px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#b4542d;font-weight:bold">Dein Plan für diese Woche</p>
   <h1 style="margin:0 0 6px;font-size:26px;line-height:1.2">Tag ${s.tage + 1} · ${phase}</h1>
-  <p style="margin:0 0 18px;color:#5d6559;font-size:15px">${esc(L(v.titel))}${sorte ? " · " + esc(sorte) : ""} · ${typ === "auto" ? "Autoflower" : "Photoperiodisch"}</p>
+  <p style="margin:0 0 18px;color:#5d6559;font-size:15px">${esc(L(v.titel))}${sorte ? " · " + esc(sorte) : ""} · ${typ === "auto" ? "Autoflower" : "Photoperiodisch"}${outdoor ? " Outdoor" : ""}</p>
   <p style="margin:0 0 8px;font-weight:bold">${esc(zeile.de || "")} – für ${liter.toLocaleString("de-DE")} Liter Wasser:</p>
   <table style="width:100%;border-collapse:collapse;font-size:16px">${tabelle}</table>
   ${v.ph ? `<p style="margin:14px 0 0;font-size:15px">Ziel-pH: <b>${esc(v.ph)}</b>. pH immer erst ganz zum Schluss einstellen.</p>` : ""}
@@ -112,10 +118,10 @@ function kontakte() {
 }
 
 const arg = process.argv.slice(2);
-const beispiel = (tage, duenger) => ({ email: "", attributes: { STARTDATUM: new Date(Date.now() - tage * 864e5).toISOString().slice(0, 10), DUENGER: duenger, LITER: 10, SORTE: "Gelato", TYP: 1 } });
+const beispiel = (tage, duenger, typ = 1) => ({ email: "", attributes: { STARTDATUM: new Date(Date.now() - tage * 864e5).toISOString().slice(0, 10), DUENGER: duenger, LITER: 10, SORTE: "Gelato", TYP: typ } });
 if (arg[0] === "--beispiel") {        // nur Datei schreiben: --beispiel <ordner>
   fs.mkdirSync(arg[1], { recursive: true });
-  [[10, 3], [26, 8], [45, 8], [75, 6], [86, 1]].forEach(([t, d], i) => { const m = mail(beispiel(t, d)); fs.writeFileSync(`${arg[1]}/beispiel-${i + 1}.html`, m.html || m.fehler); console.log(m.betreff || m.fehler); });
+  [[10, 3], [26, 8], [45, 8], [75, 6], [86, 1], [40, 35, 3], [30, 30, 4]].forEach(([t, d, ty], i) => { const m = mail(beispiel(t, d, ty)); fs.writeFileSync(`${arg[1]}/beispiel-${i + 1}.html`, m.html || m.fehler); console.log(m.betreff || m.fehler); });
 } else if (arg[0] === "--test") {
   const m = mail(beispiel(45, 8)); console.log(m.betreff); console.log(JSON.stringify(senden(arg[1], m)));
 } else if (arg[0] === "--nur") {       // nur an einen Kontakt der Liste, mit seinen echten Angaben
