@@ -11,6 +11,7 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [DWC-Rechner](https://grow-rechner.com/dwc-rechner.html): Was muss in den DWC-Tank? Dünger für die Tankgröße, pH-Korrektur mit pH-Plus/Minus, Nachfüllen nach EC, Wassertemperatur-Check.
 - [VPD-Rechner](https://grow-rechner.com/vpd-rechner.html): Dampfdruckdefizit aus Temperatur und Luftfeuchte, mit Zielbereichen pro Phase.
 - [Licht-Rechner](https://grow-rechner.com/licht-rechner.html): PPFD und DLI fürs Growzelt – reicht die LED?
+- [Licht messen mit dem Handy](https://grow-rechner.com/licht-messen.html): PPFD mit der Handykamera schätzen (Foto von weißem Papier, Belichtungsdaten), Messpunkte, Gleichmäßigkeit, DLI, Kalibrierung mit Messgerät. Foto bleibt auf dem Gerät.
 - [Abluft- & Zelt-Rechner](https://grow-rechner.com/zelt-rechner.html): Welcher Rohrlüfter und Aktivkohlefilter passt zum Growzelt?
 - [Heizung- & Kühlung-Rechner](https://grow-rechner.com/klima-rechner.html): Wird das Growzelt im Keller zu kalt oder im Sommer zu heiß? Zelttemperatur bei Licht an/aus, Heizung in Watt, nötige Abluft, Kühlleistung in W/BTU.
 - [Gieß-Rechner](https://grow-rechner.com/giess-rechner.html): Wie viel Wasser pro Topf und Gießgang?
@@ -55,6 +56,7 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [DWC calculator](https://grow-rechner.com/en/dwc-calculator.html): nutrients, pH correction and EC-based top-up for your reservoir.
 - [VPD calculator](https://grow-rechner.com/en/vpd-calculator.html): vapor pressure deficit in °C or °F with target ranges.
 - [Light calculator (PPFD/DLI)](https://grow-rechner.com/en/light-calculator.html)
+- [Light meter (phone)](https://grow-rechner.com/en/light-meter.html): estimate PPFD with the phone camera from a photo of white paper, multiple spots, uniformity, DLI, optional calibration. The photo stays on the device.
 - [Yield calculator](https://grow-rechner.com/en/yield-calculator.html): estimated dry yield in grams from tent size, real LED watts and setup.
 - [Heating & cooling calculator](https://grow-rechner.com/en/heating-cooling-calculator.html): tent temperature with lights on/off, heater watts, exhaust and AC size in BTU.
 - [Grow tent & fan calculator](https://grow-rechner.com/en/grow-tent-calculator.html)

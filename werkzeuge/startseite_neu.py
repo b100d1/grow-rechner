@@ -15,7 +15,7 @@ DE = dict(
     unter="Rechner, Pläne und Wissen für den legalen Eigenanbau. Vom ersten Zelt bis zur Ernte.",
     suche="Was willst du berechnen? z. B. Dünger, Lüfter, VPD", suche_label="Rechner suchen",
     schnell=[("setup-planer.html", "🛒", "Erster Grow"), ("diagnose.html", "🔍", "Pflanze krank?"), ("duenger-rechner.html", "🧪", "Dünger in ml")],
-    neu_wort="Neu", neu=[("#growGuide", "Grow-Guide für jeden Tag"), ("frage.html", "Frag die KI"), ("tagebuch.html#growJahrKarte", "Dein Grow-Jahr 2026"), ("heute.html", "Grow-Guide als Push aufs Handy")],
+    neu_wort="Neu", neu=[("#growGuide", "Grow-Guide für jeden Tag"), ("frage.html", "Frag die KI"), ("tagebuch.html#growJahrKarte", "Dein Grow-Jahr 2026"), ("licht-messen.html", "Licht messen mit dem Handy")],
     bereiche="Bereiche",
     gruppen=[
         ("planen", "🛒", "Planen", "Bevor die erste Pflanze steht", [
@@ -67,7 +67,7 @@ EN = dict(
     unter="Calculators, plans and know-how for growing at home. From your first tent to harvest.",
     suche="What do you want to calculate? e.g. nutrients, fan, VPD", suche_label="Search calculators",
     schnell=[("setup-planner.html", "🛒", "First grow"), ("diagnosis.html", "🔍", "Plant problem?"), ("nutrient-calculator.html", "🧪", "Nutrients in ml")],
-    neu_wort="New", neu=[("#growGuide", "Daily Grow Guide"), ("ask.html", "Ask the AI"), ("diary.html#growJahrKarte", "Your grow year 2026"), ("today.html", "Grow Guide as phone push")],
+    neu_wort="New", neu=[("#growGuide", "Daily Grow Guide"), ("ask.html", "Ask the AI"), ("diary.html#growJahrKarte", "Your grow year 2026"), ("light-meter.html", "Measure light with your phone")],
     bereiche="Sections",
     gruppen=[
         ("planen", "🛒", "Plan", "Before the first plant goes in", [
