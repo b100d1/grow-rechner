@@ -38,11 +38,11 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-11 | Story | Neu: Grow-Guide für jeden Tag, Link-Sticker → grow-rechner.com/#growGuide | instagram/story-grow-guide.jpg | erinnert |
 | 2026-12-12 | Beitrag | ANZEIGE: Trocknen – Netz oder Beutel? (DryFerm, Code GROWRECHNER) | instagram/11-trocknen-netz-oder-beutel | erinnert |
 | 2026-12-12 | Reel | Kurz-Reel: 4 Gründe für gelbe Blätter | druck/reel-kurz-gelb.mp4 | erinnert |
-| 2026-12-13 | Reel | Werbe-Reel: Dein Grow. Alles berechnet. (Diagnose, Dünger, Setup, Stammbaum, Tagebuch) | druck/reel-werbung.mp4 | geplant |
-| 2026-12-13 | Beitrag | Die Wiege-Methode beim Gießen (vom 11.12. verschoben, Reel am frühen Abend, Beitrag später) | instagram/08-giessen | geplant |
-| 2026-12-13 | Reel | Die neue Startseite: dunkler Look, Lichtstaub, wachsende Pflanze, Handy-Ansicht (eigener Beat) | druck/reel-neue-startseite.mp4 | geplant |
+| Reserve | Reel | Werbe-Reel: Dein Grow. Alles berechnet. (vom 13.12. verschoben, zu viel an einem Tag) | druck/reel-werbung.mp4 | Reserve |
+| 2026-12-13 | Beitrag | Die Wiege-Methode beim Gießen (vom 11.12. verschoben, Reel am frühen Abend, Beitrag später) | instagram/08-giessen | erinnert |
+| 2026-12-13 | Reel | Die neue Startseite: dunkler Look, Lichtstaub, wachsende Pflanze, Handy-Ansicht (eigener Beat) | druck/reel-neue-startseite.mp4 | erinnert |
 | 2026-12-13 | Story | 15 Uhr: Licht messen ohne Messgerät. Link-Sticker → grow-rechner.com/licht-messen.html in die freie Fläche unten, Umfrage-Sticker „Wie misst du dein Licht? Messgerät / Handy-App / Gar nicht“ | instagram/story-licht-messen.jpg | erinnert |
-| 2026-12-14 | Story | Was brauchst du alles? Link-Sticker → grow-rechner.com/setup-planer.html (Partnerlinks grow-shop24 dort) | instagram/story-setup-planer.jpg | geplant |
+| 2026-12-14 | Story | Was brauchst du alles? Link-Sticker → grow-rechner.com/setup-planer.html (Partnerlinks grow-shop24 dort) | instagram/story-setup-planer.jpg | erinnert |
 | 2026-12-14 | Beitrag | Genetik-Serie 2: Woher kommt eigentlich Wedding Cake? | instagram/14-genetik-wedding-cake | geplant |
 | 2026-12-15 | Story | 15 Uhr: Teaser „7 °C – Mir ist die Heizung ausgefallen“ + Quiz-Sticker „Was passiert bei 7 °C? Trocknet schneller / Trocknet langsamer (richtig)“ in die freie Fläche | instagram/story-heizung.jpg | geplant |
 | 2026-12-15 | Beitrag | So lief mein Trocknen wirklich: echte Controller-Daten (→ Grow-Tagebuch, CSV-Import) | instagram/61-trocknen-echte-daten | geplant |
