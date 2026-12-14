@@ -1,0 +1,15 @@
+{
+ "url": "http://localhost:8765/licht-messen.html",
+ "sekunden": 3.4,
+ "vorbereitung": "document.querySelectorAll('.ani-warte').forEach(e=>e.classList.remove('ani-warte','ani-da'));(()=>{const e=document.getElementById('lichtMesser');scrollTo(0,e.getBoundingClientRect().top+scrollY-20);document.getElementById('lmOrt').value='Mitte';})()",
+ "aktionen": [
+  [
+   0.7,
+   "(async()=>{const b=await (await fetch('werkzeuge/reel/neu/papier.jpg')).blob();const dt=new DataTransfer();dt.items.add(new File([b],'papier.jpg',{type:'image/jpeg'}));const i=document.getElementById('lmFoto');i.files=dt.files;i.dispatchEvent(new Event('change',{bubbles:true}));})()"
+  ],
+  [
+   1.3,
+   "(()=>{const e=document.getElementById('lmErgebnis');scrollTo({top:e.getBoundingClientRect().top+scrollY-120});})()"
+  ]
+ ]
+}

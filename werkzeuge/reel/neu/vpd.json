@@ -1,0 +1,51 @@
+{
+ "url": "http://localhost:8765/vpd-rechner.html",
+ "sekunden": 3.4,
+ "vorbereitung": "document.querySelectorAll('.ani-warte').forEach(e=>e.classList.remove('ani-warte','ani-da'));(()=>{const e=document.getElementById('temp');e.value='25';e.dispatchEvent(new Event('input',{bubbles:true}));const k=e.closest('section');scrollTo(0,k.getBoundingClientRect().top+scrollY-10);})()",
+ "aktionen": [
+  [
+   0.8,
+   "(()=>{const e=document.getElementById('temp');e.value='25';e.dispatchEvent(new Event('input',{bubbles:true}));const r=e.parentElement.parentElement.querySelector('input[type=range]');if(r){r.value='25';}})()"
+  ],
+  [
+   0.9600000000000001,
+   "(()=>{const e=document.getElementById('temp');e.value='25.5';e.dispatchEvent(new Event('input',{bubbles:true}));const r=e.parentElement.parentElement.querySelector('input[type=range]');if(r){r.value='25.5';}})()"
+  ],
+  [
+   1.12,
+   "(()=>{const e=document.getElementById('temp');e.value='26';e.dispatchEvent(new Event('input',{bubbles:true}));const r=e.parentElement.parentElement.querySelector('input[type=range]');if(r){r.value='26';}})()"
+  ],
+  [
+   1.28,
+   "(()=>{const e=document.getElementById('temp');e.value='26.5';e.dispatchEvent(new Event('input',{bubbles:true}));const r=e.parentElement.parentElement.querySelector('input[type=range]');if(r){r.value='26.5';}})()"
+  ],
+  [
+   1.44,
+   "(()=>{const e=document.getElementById('temp');e.value='27';e.dispatchEvent(new Event('input',{bubbles:true}));const r=e.parentElement.parentElement.querySelector('input[type=range]');if(r){r.value='27';}})()"
+  ],
+  [
+   1.6,
+   "(()=>{const e=document.getElementById('temp');e.value='27.5';e.dispatchEvent(new Event('input',{bubbles:true}));const r=e.parentElement.parentElement.querySelector('input[type=range]');if(r){r.value='27.5';}})()"
+  ],
+  [
+   1.76,
+   "(()=>{const e=document.getElementById('temp');e.value='28';e.dispatchEvent(new Event('input',{bubbles:true}));const r=e.parentElement.parentElement.querySelector('input[type=range]');if(r){r.value='28';}})()"
+  ],
+  [
+   1.9200000000000002,
+   "(()=>{const e=document.getElementById('temp');e.value='28.5';e.dispatchEvent(new Event('input',{bubbles:true}));const r=e.parentElement.parentElement.querySelector('input[type=range]');if(r){r.value='28.5';}})()"
+  ],
+  [
+   2.08,
+   "(()=>{const e=document.getElementById('temp');e.value='29';e.dispatchEvent(new Event('input',{bubbles:true}));const r=e.parentElement.parentElement.querySelector('input[type=range]');if(r){r.value='29';}})()"
+  ],
+  [
+   2.24,
+   "(()=>{const e=document.getElementById('temp');e.value='29.5';e.dispatchEvent(new Event('input',{bubbles:true}));const r=e.parentElement.parentElement.querySelector('input[type=range]');if(r){r.value='29.5';}})()"
+  ],
+  [
+   2.4000000000000004,
+   "(()=>{const e=document.getElementById('temp');e.value='30';e.dispatchEvent(new Event('input',{bubbles:true}));const r=e.parentElement.parentElement.querySelector('input[type=range]');if(r){r.value='30';}})()"
+  ]
+ ]
+}

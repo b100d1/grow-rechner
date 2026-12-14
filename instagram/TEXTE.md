@@ -929,3 +929,14 @@ Schreib TROCKNEN und ich schick dir den Trocknungs-Rechner 👇
 
 #trocknen #ernte #homegrow #growtips #growzelt #indoorgarden #growrechner
 ```
+
+### Reel · Werbe-Reel neu (`druck/reel-werbung-neu.mp4`, dunkler Look, Bauskript werkzeuge/reel/neu/mach.sh)
+```
+30+ Rechner. Eine Seite. 🌱
+
+Klima live berechnen, jeden Tag wissen was ansteht, Licht mit dem Handy messen und die KI fragen. Alles kostenlos, ohne Anmeldung, direkt am Handy.
+
+Was probierst du zuerst? Schreib KLIMA, GUIDE, LICHT oder KI 👇
+
+#homegrow #growzelt #growbox #growtips #indoorgarden #growrechner
+```

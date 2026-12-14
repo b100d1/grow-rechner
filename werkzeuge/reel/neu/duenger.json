@@ -1,0 +1,11 @@
+{
+ "url": "http://localhost:8765/duenger-rechner.html?vorlage=biobizz-allmix",
+ "sekunden": 3.4,
+ "vorbereitung": "(()=>{const l=document.getElementById('liter');l.value='10';l.dispatchEvent(new Event('input',{bubbles:true}));})();document.querySelectorAll('.ani-warte').forEach(e=>e.classList.remove('ani-warte','ani-da'));(()=>{const e=document.querySelector('main section.card.ergebnis')||document.getElementById('ergebnis');const y=e.getBoundingClientRect().top+scrollY-40;scrollTo(0,y);})()",
+ "aktionen": [
+  [
+   1.0,
+   "(()=>{const l=document.getElementById('liter');l.value='20';l.dispatchEvent(new Event('input',{bubbles:true}));})()"
+  ]
+ ]
+}

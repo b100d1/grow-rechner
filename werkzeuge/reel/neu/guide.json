@@ -1,0 +1,29 @@
+{
+ "url": "http://localhost:8765/heute.html",
+ "sekunden": 3.4,
+ "speicher": {
+  "grow-rechner:guide": {
+   "an": true,
+   "start": "2026-11-22",
+   "auto": false,
+   "medium": "erde",
+   "bluete": null,
+   "erledigt": {}
+  }
+ },
+ "vorbereitung": "document.querySelectorAll('.ani-warte').forEach(e=>e.classList.remove('ani-warte','ani-da'));(()=>{const e=document.getElementById('growGuide');scrollTo(0,e.getBoundingClientRect().top+scrollY-70);})()",
+ "aktionen": [
+  [
+   0.8,
+   "document.querySelectorAll('#growGuide input[data-id]')[0].click()"
+  ],
+  [
+   1.7,
+   "document.querySelectorAll('#growGuide input[data-id]')[1].click()"
+  ],
+  [
+   2.4,
+   "(()=>{const x=document.querySelectorAll('#growGuide input[data-id]');x[x.length-1].click();})()"
+  ]
+ ]
+}

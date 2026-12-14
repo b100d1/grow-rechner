@@ -1,0 +1,152 @@
+{
+ "url": "http://localhost:8765/frage.html",
+ "sekunden": 3.4,
+ "ki": {
+  "antwort": "In der Blüte sind 45 bis 50 % Luftfeuchte ein guter Richtwert, in den letzten zwei Wochen eher 40 bis 45 %.\n\nWichtig ist immer die Temperatur dazu. Am einfachsten prüfst du beides über den VPD.",
+  "links": [
+   {
+    "pfad": "vpd-rechner.html",
+    "titel": "VPD-Rechner"
+   },
+   {
+    "pfad": "ratgeber-luftfeuchtigkeit.html",
+    "titel": "Ideale Luftfeuchtigkeit im Growzelt"
+   }
+  ]
+ },
+ "vorbereitung": "document.querySelectorAll('.ani-warte').forEach(e=>e.classList.remove('ani-warte','ani-da'));(()=>{const e=document.getElementById('frageBox');scrollTo(0,e.getBoundingClientRect().top+scrollY-20);})()",
+ "aktionen": [
+  [
+   0.28,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"W\";})()"
+  ],
+  [
+   0.31,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"We\";})()"
+  ],
+  [
+   0.33999999999999997,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"Wel\";})()"
+  ],
+  [
+   0.37,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"Welc\";})()"
+  ],
+  [
+   0.4,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"Welch\";})()"
+  ],
+  [
+   0.43,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"Welche\";})()"
+  ],
+  [
+   0.45999999999999996,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"Welche \";})()"
+  ],
+  [
+   0.49,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"Welche L\";})()"
+  ],
+  [
+   0.52,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"Welche Lu\";})()"
+  ],
+  [
+   0.55,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"Welche Luf\";})()"
+  ],
+  [
+   0.58,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"Welche Luft\";})()"
+  ],
+  [
+   0.61,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"Welche Luftf\";})()"
+  ],
+  [
+   0.64,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"Welche Luftfe\";})()"
+  ],
+  [
+   0.6699999999999999,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"Welche Luftfeu\";})()"
+  ],
+  [
+   0.7,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"Welche Luftfeuc\";})()"
+  ],
+  [
+   0.73,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"Welche Luftfeuch\";})()"
+  ],
+  [
+   0.76,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"Welche Luftfeucht\";})()"
+  ],
+  [
+   0.79,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"Welche Luftfeuchte\";})()"
+  ],
+  [
+   0.82,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"Welche Luftfeuchte \";})()"
+  ],
+  [
+   0.85,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"Welche Luftfeuchte i\";})()"
+  ],
+  [
+   0.88,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"Welche Luftfeuchte in\";})()"
+  ],
+  [
+   0.9099999999999999,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"Welche Luftfeuchte in \";})()"
+  ],
+  [
+   0.94,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"Welche Luftfeuchte in d\";})()"
+  ],
+  [
+   0.97,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"Welche Luftfeuchte in de\";})()"
+  ],
+  [
+   1.0,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"Welche Luftfeuchte in der\";})()"
+  ],
+  [
+   1.03,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"Welche Luftfeuchte in der \";})()"
+  ],
+  [
+   1.06,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"Welche Luftfeuchte in der B\";})()"
+  ],
+  [
+   1.0899999999999999,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"Welche Luftfeuchte in der Bl\";})()"
+  ],
+  [
+   1.12,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"Welche Luftfeuchte in der Bl\\u00fc\";})()"
+  ],
+  [
+   1.15,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"Welche Luftfeuchte in der Bl\\u00fct\";})()"
+  ],
+  [
+   1.18,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"Welche Luftfeuchte in der Bl\\u00fcte\";})()"
+  ],
+  [
+   1.21,
+   "(()=>{const f=document.getElementById('frageFeld');f.value=\"Welche Luftfeuchte in der Bl\\u00fcte?\";})()"
+  ],
+  [
+   1.45,
+   "document.getElementById('frageSenden').click()"
+  ]
+ ]
+}
