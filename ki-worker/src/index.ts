@@ -108,7 +108,7 @@ export default {
       });
     }
     const pfad = new URL(req.url).pathname;
-    if (pfad === "/strompreis" && req.method === "GET") return strompreis(req, cors, antwort, ctx);
+    if (pfad === "/strompreis" && req.method === "GET") return strompreis(req, cors, antwort, ctx, env);
     if (req.method !== "POST" || !erlaubt) return antwort({ fehler: "nicht_erlaubt" }, 403, cors);
     if (new URL(req.url).pathname === "/frage") return frage(req, env, cors, antwort, kuerzel);
     if (pfad === "/trichome") return trichome(req, env, cors, antwort, kuerzel);

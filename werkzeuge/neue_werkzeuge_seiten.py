@@ -55,7 +55,7 @@ def strom_inhalt(en):
       </ul>
       <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">{t("Preise: Day-Ahead-Börse, Daten von <a href='https://www.energy-charts.info/' target='_blank' rel='noopener'>Energy-Charts</a> (Fraunhofer ISE, CC BY 4.0). Die Ersparnis ist eine Schätzung mit Mehrwertsteuer, ohne Gewähr.", "Prices: day-ahead market, data from <a href='https://www.energy-charts.info/' target='_blank' rel='noopener'>Energy-Charts</a> (Fraunhofer ISE, CC BY 4.0). Savings are an estimate incl. VAT, no guarantee.")}</p>
     </section>
-    <script src="{p}strompreis.js?v=2"></script>'''
+    <script src="{p}strompreis.js?v=3"></script>'''
 
 
 # ---------------------------------------------------------------- Trichom-Check

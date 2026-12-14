@@ -70,12 +70,13 @@
     try {
       const r = await fetch(URL_PREIS + "?tage=28&zone=" + encodeURIComponent(zone));
       const d = await r.json();
-      if (!r.ok || !d.stunden) throw new Error(d.fehler || r.status);
+      if (!r.ok || !d.stunden) throw new Error((d.fehler || r.status) + (d.info ? ": " + d.info : ""));
       stunden = d.stunden; geladenFuer = zone;
       $("spInfo").textContent = "";
       rechnen();
     } catch (e) {
-      $("spInfo").textContent = t("Die Börsenpreise konnten gerade nicht geladen werden. Versuch es in ein paar Minuten noch einmal.", "Couldn't load market prices right now. Please try again in a few minutes.");
+      $("spInfo").innerHTML = t("Die Börsenpreise konnten gerade nicht geladen werden. Versuch es in ein paar Minuten noch einmal.", "Couldn't load market prices right now. Please try again in a few minutes.") +
+        `<br><small style="opacity:.6">(${String(e && e.message || e).replace(/[<>&]/g, "").slice(0, 160)})</small>`;
     }
   }
 

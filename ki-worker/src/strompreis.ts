@@ -10,7 +10,7 @@ const ZONEN = ["DE-LU", "AT", "NL", "BE", "FR", "CH", "DK1", "DK2", "PL", "CZ", 
 
 type Antwort = (daten: unknown, status: number, herkunft: string) => Response;
 
-export async function strompreis(req: Request, cors: string, antwort: Antwort, ctx?: ExecutionContext): Promise<Response> {
+export async function strompreis(req: Request, cors: string, antwort: Antwort, ctx?: ExecutionContext, env?: { LIMITS: KVNamespace }): Promise<Response> {
   const url = new URL(req.url);
   const zone = ZONEN.includes(url.searchParams.get("zone") || "") ? url.searchParams.get("zone")! : "DE-LU";
 
@@ -25,21 +25,38 @@ export async function strompreis(req: Request, cors: string, antwort: Antwort, c
   const alt = await cache.match(schluessel);
   if (alt) return mitCors(alt, cors);
 
-  let daten: { unix_seconds?: number[]; price?: (number | null)[] };
+  // 1. Energy-Charts, 2. Ersatz für DE/AT: aWATTar. Fehler werden in KV gemerkt (strompreis:fehler).
+  let stunden: { t: number; ct: number }[] = [];
+  let quelle = "Energy-Charts (Fraunhofer ISE), CC BY 4.0";
+  const fehler: string[] = [];
   try {
     const r = await fetch(`https://api.energy-charts.info/price?bzn=${encodeURIComponent(zone)}&start=${start}&end=${ende}`, {
-      headers: { "accept": "application/json", "user-agent": "grow-rechner.com Strompreis-Lichtplan" },
+      headers: { "accept": "application/json", "user-agent": "Mozilla/5.0 (compatible; grow-rechner.com)" },
     });
-    if (!r.ok) return antwort({ fehler: "quelle", status: r.status }, 502, cors);
-    daten = await r.json();
-  } catch {
-    return antwort({ fehler: "quelle" }, 502, cors);
+    if (r.ok) {
+      const daten = await r.json() as { unix_seconds?: number[]; price?: (number | null)[] };
+      stunden = stundenMittel(daten.unix_seconds || [], daten.price || []);
+      if (!stunden.length) fehler.push("ec:leer");
+    } else fehler.push(`ec:${r.status}:${(await r.text()).slice(0, 120)}`);
+  } catch (e) { fehler.push("ec:netz:" + String(e).slice(0, 120)); }
+
+  if (!stunden.length && (zone === "DE-LU" || zone === "AT")) {
+    try {
+      const host = zone === "AT" ? "api.awattar.at" : "api.awattar.de";
+      const r = await fetch(`https://${host}/v1/marketdata?start=${Date.parse(start + "T00:00:00Z")}&end=${Date.parse(ende + "T00:00:00Z")}`, { headers: { "accept": "application/json" } });
+      if (r.ok) {
+        const d = await r.json() as { data?: { start_timestamp: number; marketprice: number }[] };
+        const liste = d.data || [];
+        stunden = stundenMittel(liste.map(x => Math.floor(x.start_timestamp / 1000)), liste.map(x => x.marketprice));
+        quelle = "aWATTar";
+        if (!stunden.length) fehler.push("aw:leer");
+      } else fehler.push(`aw:${r.status}`);
+    } catch (e) { fehler.push("aw:netz:" + String(e).slice(0, 120)); }
   }
+  if (fehler.length && env) await env.LIMITS.put("strompreis:fehler", new Date().toISOString() + " " + zone + " " + fehler.join(" | "), { expirationTtl: 604800 }).catch(() => {});
+  if (!stunden.length) return antwort({ fehler: "quelle", info: fehler.join(" | ").slice(0, 200) }, 502, cors);
 
-  const stunden = stundenMittel(daten.unix_seconds || [], daten.price || []);
-  if (!stunden.length) return antwort({ fehler: "leer" }, 502, cors);
-
-  const res = antwort({ zone, quelle: "Energy-Charts (Fraunhofer ISE), CC BY 4.0", einheit: "ct/kWh netto", stunden }, 200, cors);
+  const res = antwort({ zone, quelle, einheit: "ct/kWh netto", stunden }, 200, cors);
   const speicher = new Response(res.clone().body, res);
   speicher.headers.set("cache-control", "public, max-age=1800");
   const p = cache.put(schluessel, speicher);
