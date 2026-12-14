@@ -1,0 +1,36 @@
+{
+  "hook": "Dünger falsch gemischt?",
+  "vor": "Die richtige Reihenfolge:",
+  "zahl": "4",
+  "nach": "Schritte",
+  "hinweis": "Speichern 📌",
+  "hookFarbe": "dunkel",
+  "punkte": [
+    [
+      "Wasser temperieren",
+      "Auf ca. <b>20 °C</b> bringen.",
+      "Nach jedem Schritt kurz umrühren."
+    ],
+    [
+      "CalMag zuerst",
+      "Bei weichem oder <b>Osmose-Wasser</b>.",
+      "Danach A, dann B."
+    ],
+    [
+      "Erst A, dann B",
+      "Nie unverdünnt zusammenkippen.",
+      "Sonst blockieren sich die Nährstoffe."
+    ],
+    [
+      "pH zum Schluss",
+      "Jeder Dünger verändert den pH-Wert.",
+      "Vorher EC messen."
+    ]
+  ],
+  "cta": {
+    "titel": "Wie viel ml?",
+    "text": "Der Dünger-Rechner rechnet's auf deine Kanne um",
+    "icon": "🧪",
+    "zeile": "kostenlos · ohne Anmeldung"
+  }
+}

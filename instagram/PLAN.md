@@ -41,12 +41,12 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-13 | Reel | Die neue Startseite: dunkler Look, Lichtstaub, wachsende Pflanze, Handy-Ansicht (eigener Beat) | druck/reel-neue-startseite.mp4 | erinnert |
 | 2026-12-13 | Story | 15 Uhr: Licht messen ohne Messgerät. Link-Sticker → grow-rechner.com/licht-messen.html in die freie Fläche unten, Umfrage-Sticker „Wie misst du dein Licht? Messgerät / Handy-App / Gar nicht“ | instagram/story-licht-messen.jpg | erinnert |
 | 2026-12-14 | Story | Was brauchst du alles? Link-Sticker → grow-rechner.com/setup-planer.html (Partnerlinks grow-shop24 dort) | instagram/story-setup-planer.jpg | erinnert |
-| 2026-12-14 | Beitrag | Genetik-Serie 2: Woher kommt eigentlich Wedding Cake? | instagram/14-genetik-wedding-cake | geplant |
+| 2026-12-14 | Beitrag | Genetik-Serie 2: Woher kommt eigentlich Wedding Cake? | instagram/14-genetik-wedding-cake | erinnert |
 | 2026-12-14 | Reel | 12 Uhr: Werbe-Reel NEU im dunklen Look (Klima live, Grow-Guide, Licht messen, KI) | druck/reel-werbung-neu.mp4 | erinnert |
-| 2026-12-15 | Story | 15 Uhr: Teaser „7 °C – Mir ist die Heizung ausgefallen“ + Quiz-Sticker „Was passiert bei 7 °C? Trocknet schneller / Trocknet langsamer (richtig)“ in die freie Fläche | instagram/story-heizung.jpg | geplant |
+| 2026-12-15 | Story | 15 Uhr: Teaser „7 °C – Mir ist die Heizung ausgefallen“ + Quiz-Sticker „Was passiert bei 7 °C? Trocknet schneller / Trocknet langsamer (richtig)“ in die freie Fläche | instagram/story-heizung.jpg | erinnert |
 | 2026-12-15 | Beitrag | So lief mein Trocknen wirklich: echte Controller-Daten (→ Grow-Tagebuch, CSV-Import) | instagram/61-trocknen-echte-daten | geplant |
-| 2026-12-15 | Reel | 12 Uhr: Kurz-Reel Richtig trocknen, 4 Regeln (passt zum Trocknen-Beitrag am Abend) | druck/reel-kurz-trocknen.mp4 | geplant |
-| 2026-12-15 | Story | 19 Uhr: Neu 1/6 Zeltwächter. Link-Sticker → grow-rechner.com/zeltwaechter.html | instagram/story-neu-1-zeltwaechter.jpg | geplant |
+| 2026-12-15 | Reel | 12 Uhr: Kurz-Reel Richtig trocknen, 4 Regeln (passt zum Trocknen-Beitrag am Abend) | druck/reel-kurz-trocknen.mp4 | erinnert |
+| 2026-12-15 | Story | 19 Uhr: Neu 1/6 Zeltwächter. Link-Sticker → grow-rechner.com/zeltwaechter.html | instagram/story-neu-1-zeltwaechter.jpg | erinnert |
 | 2026-12-14 | Beitrag | Mittags: Was fehlt euch? Feedback-Aufruf | instagram/62-feedback | gepostet |
 | Reserve | Reel | Kurz-Reel Zeltwächter, 4 Punkte (heller Stil) | druck/reel-kurz-zeltwaechter.mp4 | Reserve |
 | Reserve | Reel | Werbe-Reel „Dein Grow. Alles berechnet.“ (alter heller Look) | druck/reel-werbung.mp4 | Reserve |
@@ -57,7 +57,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-17 | Reel | 12 Uhr: 12 neue Funktionen (Ernte-Countdown, Trichom-Check, Grow-Vergleich, Sprachsteuerung) | druck/reel-neue-funktionen.mp4 | geplant |
 | 2026-12-17 | Beitrag | Was kostet eine Growbox? (vom 15.12. verschoben) | instagram/09-was-kostet-growbox | geplant |
 | 2026-12-14 | Reel | Zeltwächter im neuen Look (vorgezogen vom 17.12.) | druck/reel-zeltwaechter.mp4 | gepostet |
-| 2026-12-14 | Reel | Zeltwächter Anleitung, 38,5 s (Aufbau-Skizze, 5 Schritte, Fernblick) | druck/reel-zeltwaechter-anleitung.mp4 | bereit |
+| 2026-12-18 | Reel | 12 Uhr: Zeltwächter Anleitung, 38,5 s (Aufbau-Skizze, 5 Schritte, Fernblick) | druck/reel-zeltwaechter-anleitung.mp4 | geplant |
 | 2026-12-14 | Beitrag | Altes Handy als Zeltwächter, Anleitung in 8 Folien | instagram/63-zeltwaechter-anleitung | bereit |
 | 2026-12-14 | Story | Zeltwächter Anleitung mit Skizze. Link-Sticker → grow-rechner.com/zeltwaechter.html | instagram/story-zeltwaechter-anleitung.jpg | bereit |
 | 2026-12-17 | Story | 19 Uhr: Neu 3/6 Gieß-Erinnerung. Link-Sticker → grow-rechner.com/heute.html | instagram/story-neu-3-giess-erinnerung.jpg | geplant |
@@ -68,7 +68,9 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-19 | Story | 19 Uhr: Neu 5/6 Sprachsteuerung. Link-Sticker → grow-rechner.com/sprachsteuerung.html | instagram/story-neu-5-sprachsteuerung.jpg | geplant |
 | 2026-12-20 | Beitrag | Der Sonntags-Check fürs Zelt (→ Grow-Tagebuch) | instagram/23-wochencheck | geplant |
 | 2026-12-20 | Story | 19 Uhr: Neu 6/6 Live-Klima per Bluetooth. Link-Sticker → grow-rechner.com/klima-live.html | instagram/story-neu-6-klima-live.jpg | geplant |
+| 2026-12-20 | Reel | 12 Uhr: Kurz-Reel Sonntags-Check, 4 Dinge (passt zum Wochencheck-Post am Abend) | druck/reel-kurz-wochencheck.mp4 | geplant |
 | 2026-12-21 | Beitrag | Genetik-Serie 3: Woher kommt eigentlich OG Kush? | instagram/15-genetik-og-kush | geplant |
+| 2026-12-21 | Reel | 12 Uhr: Kurz-Reel Dünger mischen, richtige Reihenfolge (Vorgeschmack auf den Post am 22.12.) | druck/reel-kurz-duenger-mischen.mp4 | geplant |
 | 2026-12-22 | Beitrag | Dünger mischen: die richtige Reihenfolge | instagram/20-duenger-mischen | geplant |
 | 2026-12-23 | Beitrag | VPD-Tabelle zum Speichern (vom 13.12. verschoben) | instagram/18-vpd-tabelle | geplant |
 | 2026-12-24 | Beitrag | Zu kalt im Zelt? Wintergrow-Tipps | instagram/31-winter-grow | geplant |

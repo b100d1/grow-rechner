@@ -1,0 +1,15 @@
+{
+  "hook": "5 Minuten pro Woche?",
+  "vor": "Der Sonntags-Check:",
+  "zahl": "4",
+  "nach": "Dinge prüfen",
+  "hinweis": "Speichern 📌",
+  "hookFarbe": "dunkel",
+  "punkte": [
+    ["Min/Max ablesen", "Am Hygrometer Tag <b>und</b> Nacht anschauen.", "Nachts wird es oft feuchter als gedacht."],
+    ["pH und EC", "Das Gießwasser messen.", "pH erst ganz zum Schluss einstellen."],
+    ["Blattunterseiten", "Auf Schädlinge prüfen.", "Feine helle Punkte? An Spinnmilben denken."],
+    ["Ein Foto", "Gleicher Winkel wie letzte Woche.", "Im Vergleich fallen Probleme sofort auf."]
+  ],
+  "cta": {"titel": "Alles an einem Ort", "text": "Werte und Fotos im Grow-Tagebuch, mit Kurven und Vergleich", "icon": "📒", "zeile": "kostenlos · ohne Anmeldung"}
+}

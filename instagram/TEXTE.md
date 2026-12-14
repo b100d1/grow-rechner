@@ -1022,3 +1022,25 @@ Welchen Alarm würdest du zuerst brauchen? Schreib es hier 👇
 
 ### Story · Zeltwächter Anleitung (`instagram/story-zeltwaechter-anleitung.jpg`)
 Link-Sticker → grow-rechner.com/zeltwaechter.html in die freie Fläche unten, dazu Umfrage „Hast du ein altes Handy übrig? Ja / Nein“.
+
+### Reel · Sonntags-Check, 4 Dinge (`druck/reel-kurz-wochencheck.mp4`, So 20.12., 12 Uhr)
+```
+5 Minuten pro Woche, die sich lohnen ✅ Speichern 📌
+
+Min/Max ablesen, pH und EC messen, Blattunterseiten checken, ein Foto im gleichen Winkel. Alles im Grow-Tagebuch auf grow-rechner.com.
+
+Schreib CHECK und ich schick dir die ganze Liste 👇
+
+#homegrow #growzelt #growbox #growtips #growrechner
+```
+
+### Reel · Dünger mischen, richtige Reihenfolge (`druck/reel-kurz-duenger-mischen.mp4`, Mo 21.12., 12 Uhr)
+```
+Erst A, dann B, pH zum Schluss 🧪 Speichern 📌
+
+Die richtige Reihenfolge beim Mischen, damit sich die Nährstoffe nicht blockieren. Die ml für deine Kanne rechnet der Dünger-Rechner.
+
+Schreib DÜNGER und ich schick dir den Rechner 👇
+
+#homegrow #growzelt #growbox #growtips #growrechner
+```
