@@ -263,6 +263,13 @@ module.exports = ({ punkt, schluss }) => ({
     [{}, `<div class="dach">Und prüfen</div><ul class="liste check"><li>Echte Wattzahl der LED, keine „Vergleichsleistung“</li><li>Aktivkohlefilter dabei und passend zum Lüfter</li><li>Lüfter mit Drehzahlregler</li></ul>`],
     schluss("Passend zu deinem Zelt", "Setup-Planer", "Die komplette Einkaufsliste mit passender Lampe, Abluft und Kosten für deine Zeltgröße.", "Was hat in deinem Set gefehlt? 👇"),
   ]],
+  "62-feedback": ["wissen", [
+    [{ art: "t" }, `<div class="dach">Eure Meinung zählt</div><div class="big">?</div><h1>Was fehlt euch?</h1><p>Wir bauen den Grow-Rechner mit euch weiter.</p>`],
+    [{}, `<div class="dach">Das gibt es schon</div><ul class="liste check"><li><b>30+ Rechner</b>: Dünger, Klima, Licht, Strom, Ernte</li><li><b>Grow-Guide</b>: jeden Tag, was ansteht</li><li><b>Grow-Tagebuch</b> mit Fotos und Zeitraffer</li><li><b>Licht messen</b> mit der Handykamera</li><li><b>KI fragen</b> und Pflanzen-Diagnose</li></ul>`],
+    [{}, `<div class="dach">Sagt es uns</div><ul class="liste zahl"><li>Welcher <b>Rechner</b> fehlt dir?</li><li>Welcher <b>Dünger</b> fehlt im Dünger-Rechner?</li><li>Was <b>nervt</b> dich auf der Seite?</li><li>Über welches <b>Thema</b> willst du mehr wissen?</li></ul>`],
+    [{}, punkt("💬", "Wir lesen alles", "Schreib deine Idee in die Kommentare oder per DM. Die besten Wünsche bauen wir in den nächsten Wochen ein.", "Gerade erst passiert: Vorgedüngte Erde wie The Dope Mix ist jetzt im Dünger-Rechner.")],
+    schluss("Dein Wunsch", "Wir bauen es", "Kein Wunsch ist zu klein. Auch Fehler und Kritik helfen uns weiter.", "Was fehlt dir? Schreib es hier 👇"),
+  ]],
   "61-trocknen-echte-daten": ["ernte", [
     [{ art: "t" }, `<div class="dach">Echte Daten aus meinem Zelt</div><div class="big">15 °C</div><h1>So lief mein Trocknen wirklich</h1><p>Die Messwerte von meinem Controller, Tag für Tag.</p>`],
     [{}, `<div class="dach">Temperatur im Zelt (°C)</div>${trockenKurve(2, 5, 25, [15, 20], "°C", "#b4542d")}<p style="margin-top:18px">Bis zur Ernte etwa 20 °C, danach zum Trocknen runtergeregelt auf meist <b>15–16 °C</b>. Blau markiert: Am 5. und 6.12. war die <b>Heizung ausgefallen</b>, nur 7–10 °C.</p>`],

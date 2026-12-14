@@ -940,3 +940,16 @@ Was probierst du zuerst? Schreib KLIMA, GUIDE, LICHT oder KI 👇
 
 #homegrow #growzelt #growbox #growtips #indoorgarden #growrechner
 ```
+
+### 62 · Was fehlt euch? (`instagram/62-feedback`, Feedback-Aufruf)
+```
+Was fehlt euch? 🌱
+
+Wir bauen den Grow-Rechner mit euch weiter. Welcher Rechner fehlt dir, welcher Dünger, was nervt dich auf der Seite? Kein Wunsch ist zu klein, auch Kritik hilft uns.
+
+Die besten Ideen bauen wir in den nächsten Wochen ein. Gerade erst passiert: vorgedüngte Erde wie The Dope Mix ist jetzt im Dünger-Rechner.
+
+Was fehlt dir? Schreib es hier 👇
+
+#homegrow #growzelt #growbox #growtips #indoorgarden #growrechner
+```
