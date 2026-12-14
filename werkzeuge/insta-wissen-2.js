@@ -22,6 +22,8 @@ function trockenKurve(idx, min, max, band, einheit, farbe) {
     ${tage}</svg>`;
 }
 
+const { skizze: zeltSkizze } = require("./zelt-skizze.js");
+
 module.exports = ({ punkt, schluss }) => ({
   "31-winter-grow": ["klima", [
     [{ art: "t" }, `<div class="dach">Wintergrow</div><div class="big">16 °C</div><h1>Zu kalt im Zelt?</h1><p>So bleibt dein Zelt im Keller oder auf dem Dachboden warm.</p>`],
@@ -269,6 +271,16 @@ module.exports = ({ punkt, schluss }) => ({
     [{}, `<div class="dach">Sagt es uns</div><ul class="liste zahl"><li>Welcher <b>Rechner</b> fehlt dir?</li><li>Welcher <b>Dünger</b> fehlt im Dünger-Rechner?</li><li>Was <b>nervt</b> dich auf der Seite?</li><li>Über welches <b>Thema</b> willst du mehr wissen?</li></ul>`],
     [{}, punkt("💬", "Wir lesen alles", "Schreib deine Idee in die Kommentare oder per DM. Die besten Wünsche bauen wir in den nächsten Wochen ein.", "Gerade erst passiert: Vorgedüngte Erde wie The Dope Mix ist jetzt im Dünger-Rechner.")],
     schluss("Dein Wunsch", "Wir bauen es", "Kein Wunsch ist zu klein. Auch Fehler und Kritik helfen uns weiter.", "Was fehlt dir? Schreib es hier 👇"),
+  ]],
+  "63-zeltwaechter-anleitung": ["wissen", [
+    [{ art: "t" }, `<div class="dach">Anleitung</div><div class="big">📱</div><h1>Altes Handy als Zeltwächter</h1><p>Lichtlecks, Klima und Fernblick. In 5 Schritten eingerichtet.</p>`],
+    [{}, `<div class="dach">Das brauchst du</div><ul class="liste check"><li><b>Altes Handy</b> mit Chrome (Android) oder Safari (iPhone)</li><li><b>Ladekabel</b> und eine Steckdose am Zelt</li><li>Handyhalterung oder <b>Kabelbinder</b></li><li><b>WLAN</b> im Raum</li><li>Optional: <b>Xiaomi-Thermometer</b> LYWSD03MMC, etwa 5 €</li></ul>`],
+    [{}, `<div class="dach">Schritt 1 · Aufbau</div><div style="width:690px;margin:0 auto">${zeltSkizze({ schritte: 4, welle: 0.3, schwarz: true, schrift: 1.35 })}</div>`],
+    [{}, `<div class="dach">Schritt 2 und 3</div><h2>Seite öffnen und einstellen</h2><ul class="liste zahl"><li><b>grow-rechner.com/zeltwaechter.html</b> auf dem alten Handy öffnen</li><li>Lichtplan eintragen: Licht an um, Lichtstunden</li><li>Häkchen bei Lichtleck, Lüfter und hängenden Blättern</li><li>Thermometer: <b>„Sensor verbinden“</b> tippen und LYWSD03MMC wählen</li></ul>`],
+    [{}, punkt("🌍", "Schritt 4: Fernblick", "Häkchen bei Fernblick setzen und den QR-Code mit deinem eigenen Handy scannen. Seite auf den Startbildschirm legen. Auf Wunsch kommt jede Stunde ein Foto mit.", "Mit „Frag dein Zelt“ wertet die KI 24 Stunden Werte und das Foto aus.")],
+    [{}, punkt("▶️", "Schritt 5: Start", "Start tippen. Der Bildschirm wird schwarz, damit das Display kein Licht ins Zelt gibt. Helligkeit ganz runter, Handy am Kabel lassen.", "Alarme aufs eigene Handy: kostenlose App ntfy installieren und das Thema im Zeltwächter eintragen.")],
+    [{}, `<div class="dach">Das meldet er dir</div><ul class="liste check"><li>Licht in der <b>Dunkelphase</b></li><li>Zeitschaltuhr spinnt</li><li>Lüfter leiser oder <b>Strom weg</b></li><li>Luftfeuchte oder Temperatur zu hoch (mit Thermometer)</li><li><b>Hängende Blätter</b></li><li>Jeden Morgen der <b>Nachtbericht</b></li></ul>`],
+    schluss("Kostenlos, ohne App", "Zeltwächter", "Altes Handy rein, Seite öffnen, fertig. Speichern 📌 für deinen nächsten Grow.", "Liegt bei dir auch ein altes Handy rum? 👇"),
   ]],
   "61-trocknen-echte-daten": ["ernte", [
     [{ art: "t" }, `<div class="dach">Echte Daten aus meinem Zelt</div><div class="big">15 °C</div><h1>So lief mein Trocknen wirklich</h1><p>Die Messwerte von meinem Controller, Tag für Tag.</p>`],

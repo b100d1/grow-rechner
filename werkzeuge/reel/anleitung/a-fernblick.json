@@ -1,0 +1,35 @@
+{
+ "url": "http://localhost:8765/fernblick.html#abcdefghijklmnop1234",
+ "sekunden": 4.6,
+ "vorbereitung": "document.querySelectorAll('.ani-warte').forEach(e=>e.classList.remove('ani-warte','ani-da'));(()=>{const j=Date.now();const w=[];for(let i=0;i<288;i++){const t=j-864e5+i*300e3;const h=new Date(t).getHours();w.push({t,temp:+(21.5+(h>=6?3.2:0)+Math.sin(i/18)*0.6).toFixed(1),rh:+(62-(h>=6?7:0)+Math.cos(i/22)*2).toFixed(0),licht:h>=6?1:0});}\n     window.__fb={jetzt:j,da:true,werte:w,meldungen:[{t:j-5*3600e3,text:'Dunkelphase vorbei: 6 h 0 min, keine Lichtlecks. 👍'}]};FERNBLICK_TEST.zeigen(window.__fb);})();(()=>{const e=document.querySelector('#fernblick');scrollTo(0,e.getBoundingClientRect().top+scrollY-12);})()",
+ "aktionen": [
+  [
+   0.1,
+   "FERNBLICK_TEST.zeigen(window.__fb)"
+  ],
+  [
+   1.0,
+   "FERNBLICK_TEST.zeigen(window.__fb)"
+  ],
+  [
+   1.4,
+   "(()=>{const e=document.querySelector('.fb-ki');scrollTo({top:e.getBoundingClientRect().top+scrollY-160,behavior:'smooth'});})()"
+  ],
+  [
+   2.2,
+   "document.getElementById('fbFrage').value='Wie geht es meinem Zelt?';"
+  ],
+  [
+   2.8,
+   "document.getElementById('fbAntwort').innerHTML='<div style=\"border-left:4px solid #9be15d;padding:.2rem 0 .2rem .8rem;white-space:pre-line\">🌡️ Temperatur passt, tagsüber 24 bis 25 °C.\\n💧 Nachts 62 %, etwas hoch. Abluft nachts eine Stufe rauf.\\n🌿 Die Pflanze sieht gesund aus.</div>';FERNBLICK_TEST.zeigen(window.__fb);"
+  ],
+  [
+   3.2,
+   "(()=>{const e=document.querySelector('#fbAntwort');scrollTo({top:e.getBoundingClientRect().top+scrollY-300,behavior:'smooth'});})()"
+  ],
+  [
+   4.0,
+   "FERNBLICK_TEST.zeigen(window.__fb)"
+  ]
+ ]
+}

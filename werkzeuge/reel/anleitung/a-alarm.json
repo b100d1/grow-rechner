@@ -1,0 +1,23 @@
+{
+ "url": "http://localhost:8765/zeltwaechter.html",
+ "sekunden": 4.6,
+ "vorbereitung": "document.querySelectorAll('.ani-warte').forEach(e=>e.classList.remove('ani-warte','ani-da'));(()=>{const e=document.querySelector('#zwLog');scrollTo(0,e.getBoundingClientRect().top+scrollY-120);})()",
+ "aktionen": [
+  [
+   0.2,
+   "WAECHTER_TEST.protokoll('aus','Licht aus um 00:00')"
+  ],
+  [
+   0.9,
+   "WAECHTER_TEST.protokoll('leck','Licht mitten in der Dunkelphase (02:14)! Zeitschaltuhr oder offenes Zelt?')"
+  ],
+  [
+   1.8,
+   "WAECHTER_TEST.protokoll('schimmel','Luftfeuchte seit 20 Minuten über 65 % (jetzt 72 %). Schimmelgefahr!')"
+  ],
+  [
+   2.7,
+   "WAECHTER_TEST.protokoll('haengt','Die Blätter scheinen zu hängen. Durst oder zu viel Wasser?')"
+  ]
+ ]
+}

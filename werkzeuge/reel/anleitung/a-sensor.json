@@ -1,0 +1,19 @@
+{
+ "url": "http://localhost:8765/zeltwaechter.html",
+ "sekunden": 4.6,
+ "vorbereitung": "document.querySelectorAll('.ani-warte').forEach(e=>e.classList.remove('ani-warte','ani-da'));(()=>{const e=document.querySelector('#zwRhMax');scrollTo(0,e.getBoundingClientRect().top+scrollY-230);})()",
+ "aktionen": [
+  [
+   0.8,
+   "document.getElementById('zwSensorInfo').textContent='Verbinde mit LYWSD03MMC …';"
+  ],
+  [
+   1.9,
+   "document.getElementById('zwSensorInfo').textContent='🌡️ 24,3 °C · 61 %';document.getElementById('zwSensor').textContent='✕ Sensor trennen';"
+  ],
+  [
+   3.0,
+   "WAECHTER_TEST.sensorWert(24.3,61);document.getElementById('zwSensorInfo').textContent='🌡️ 24,3 °C · 61 %';"
+  ]
+ ]
+}

@@ -1,12 +1,13 @@
 # Eigener Hip-Hop-Beat (komplett synthetisch, keine fremden Samples)
-import numpy as np, wave
+import numpy as np, wave, os
 
 SR = 44100
-DAUER = 17.5
+DAUER = float(os.environ.get("DAUER", "17.5"))   # Länge in Sekunden (Standard: 17,5 s Werbe-Reel)
 BAR = 15.0 / 6           # 5 Takte bis zum Outro (96 BPM)
 BEAT = BAR / 4
 S16 = BEAT / 4
 SWING = S16 * 0.28       # Hip-Hop-Swing auf den ungeraden Sechzehnteln
+TAKTE = max(2, int((DAUER - 2.5) / BAR))   # Takte bis zum Outro (17,5 s → 6)
 N = int(SR * DAUER)
 rng = np.random.default_rng(11)
 t_all = np.arange(N) / SR
@@ -77,7 +78,7 @@ melodie = [[(0, 1, 76), (1, 1, 76), (2, 2, 79), (4, 1, 76), (5, 1, 72), (6, 2, 6
            [(0, 1, 74), (1, 1, 76), (2, 1, 74), (3, 1, 71), (4, 3, 74), (7, 1, 71)]]
 
 keys = np.zeros(N); lead = np.zeros(N); bs = np.zeros(N); drums = np.zeros(N)
-for b in range(6):
+for b in range(TAKTE):
     i = b % 4; t0 = b * BAR
     add(keys, t0, rhodes(akkorde[i], BAR * 0.98))
     for start, laenge, m in melodie[i]:
@@ -98,12 +99,12 @@ for b in range(6):
         else:
             for s in (13, 15):
                 add(drums, pos(b, s), hat(0.45))
-    if b == 5:  # Snare-Wirbel als Aufbau zum Outro
+    if b == TAKTE - 1:  # Snare-Wirbel als Aufbau zum Outro
         for k in range(8):
             add(drums, t0 + 3 * BEAT + k * S16 / 2, snare() * (0.2 + k * 0.07))
 
 # Outro bei grow-rechner.com
-T = 6 * BAR
+T = TAKTE * BAR
 add(drums, T, kick() * 1.3); add(drums, T, becken()); add(drums, T, snare() * 0.8)
 add(bs, T, bass808(36, DAUER - T) * 1.1)
 add(keys, T, rhodes([48, 55, 60, 64, 67, 71], DAUER - T) * 1.2)

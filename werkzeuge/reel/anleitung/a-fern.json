@@ -1,0 +1,23 @@
+{
+ "url": "http://localhost:8765/zeltwaechter.html",
+ "sekunden": 4.6,
+ "vorbereitung": "document.querySelectorAll('.ani-warte').forEach(e=>e.classList.remove('ani-warte','ani-da'));(()=>{const e=document.querySelector('#zwFern');scrollTo(0,e.getBoundingClientRect().top+scrollY-60);})()",
+ "aktionen": [
+  [
+   0.7,
+   "document.getElementById('zwFern').click()"
+  ],
+  [
+   0.75,
+   "(()=>{const l=document.getElementById('zwFernLink');l.value=l.value.replace('http://localhost:8765','https://grow-rechner.com');const q=qrcode(0,'M');q.addData(l.value);q.make();document.getElementById('zwFernQr').innerHTML=q.createSvgTag({cellSize:4,margin:2});})()"
+  ],
+  [
+   1.6,
+   "(()=>{const e=document.querySelector('#zwFernBox');scrollTo({top:e.getBoundingClientRect().top+scrollY-120,behavior:'smooth'});})()"
+  ],
+  [
+   2.6,
+   "document.getElementById('zwFernFoto').click()"
+  ]
+ ]
+}

@@ -989,3 +989,36 @@ Welche probierst du zuerst? Schreib NEU 👇
 
 #homegrow #growzelt #growbox #growtips #indoorgarden #growrechner
 ```
+
+### Reel · Zeltwächter Anleitung (`druck/reel-zeltwaechter-anleitung.mp4`, 38,5 s, Bauskript werkzeuge/reel/anleitung/mach.sh)
+```
+So wird dein altes Handy zum Zeltwächter 📱🌱 (Speichern 📌)
+
+1️⃣ Handy an die Zeltstange, Kamera auf die Pflanzen, Ladekabel dran
+2️⃣ grow-rechner.com/zeltwaechter.html öffnen, Lichtplan eintragen
+3️⃣ Xiaomi-Thermometer (ca. 5 €) per Bluetooth verbinden
+4️⃣ Fernblick einschalten, QR-Code mit deinem Handy scannen
+5️⃣ Start tippen, der Bildschirm wird schwarz
+
+Ab dann meldet er Lichtlecks, Zeitschaltuhr-Probleme, Lüfter- und Stromausfall, zu hohe Luftfeuchte und hängende Blätter. Und du siehst dein Zelt live von überall, mit Foto und KI-Check. Kostenlos, ohne App.
+
+Liegt bei dir auch ein altes Handy rum? Schreib HANDY 👇
+
+#homegrow #growzelt #growbox #growtips #indoorgarden #growrechner
+```
+
+### Beitrag 63 · Altes Handy als Zeltwächter (`instagram/63-zeltwaechter-anleitung`, 8 Folien)
+```
+Altes Handy in der Schublade? Mach einen Zeltwächter draus 📱
+
+Die komplette Anleitung zum Wischen: was du brauchst, wo Handy, Kabel und Thermometer hinkommen und wie du alles in 5 Schritten einrichtest. Speichern 📌, dann hast du sie beim Aufbau parat.
+
+Alles kostenlos auf grow-rechner.com, Link in der Bio.
+
+Welchen Alarm würdest du zuerst brauchen? Schreib es hier 👇
+
+#homegrow #growzelt #growbox #growtips #indoorgarden #growrechner
+```
+
+### Story · Zeltwächter Anleitung (`instagram/story-zeltwaechter-anleitung.jpg`)
+Link-Sticker → grow-rechner.com/zeltwaechter.html in die freie Fläche unten, dazu Umfrage „Hast du ein altes Handy übrig? Ja / Nein“.

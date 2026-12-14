@@ -57,6 +57,9 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-17 | Reel | 12 Uhr: 12 neue Funktionen (Ernte-Countdown, Trichom-Check, Grow-Vergleich, Sprachsteuerung) | druck/reel-neue-funktionen.mp4 | geplant |
 | 2026-12-17 | Beitrag | Was kostet eine Growbox? (vom 15.12. verschoben) | instagram/09-was-kostet-growbox | geplant |
 | 2026-12-14 | Reel | Zeltwächter im neuen Look (vorgezogen vom 17.12.) | druck/reel-zeltwaechter.mp4 | gepostet |
+| 2026-12-14 | Reel | Zeltwächter Anleitung, 38,5 s (Aufbau-Skizze, 5 Schritte, Fernblick) | druck/reel-zeltwaechter-anleitung.mp4 | bereit |
+| 2026-12-14 | Beitrag | Altes Handy als Zeltwächter, Anleitung in 8 Folien | instagram/63-zeltwaechter-anleitung | bereit |
+| 2026-12-14 | Story | Zeltwächter Anleitung mit Skizze. Link-Sticker → grow-rechner.com/zeltwaechter.html | instagram/story-zeltwaechter-anleitung.jpg | bereit |
 | 2026-12-17 | Story | 19 Uhr: Neu 3/6 Gieß-Erinnerung. Link-Sticker → grow-rechner.com/heute.html | instagram/story-neu-3-giess-erinnerung.jpg | geplant |
 | 2026-12-18 | Beitrag | 5 Zeichen, dass du zu viel gießt | instagram/22-zu-viel-giessen | geplant |
 | 2026-12-18 | Story | 19 Uhr: Neu 4/6 Meine Startseite. Link-Sticker → grow-rechner.com | instagram/story-neu-4-meine-startseite.jpg | geplant |

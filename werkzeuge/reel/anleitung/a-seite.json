@@ -1,0 +1,23 @@
+{
+ "url": "http://localhost:8765/zeltwaechter.html",
+ "sekunden": 4.6,
+ "vorbereitung": "document.querySelectorAll('.ani-warte').forEach(e=>e.classList.remove('ani-warte','ani-da'));(()=>{const e=document.querySelector('#zeltWaechter');scrollTo(0,e.getBoundingClientRect().top+scrollY-12);})()",
+ "aktionen": [
+  [
+   0.6,
+   "(()=>{const s=document.getElementById('zwAn');s.value='6';s.dispatchEvent(new Event('change',{bubbles:true}));})()"
+  ],
+  [
+   1.2,
+   "(()=>{const s=document.getElementById('zwIntervall');s.value='30';s.dispatchEvent(new Event('change',{bubbles:true}));})()"
+  ],
+  [
+   2.0,
+   "(()=>{const e=document.querySelector('#zwLeck');scrollTo({top:e.getBoundingClientRect().top+scrollY-160,behavior:'smooth'});})()"
+  ],
+  [
+   2.8,
+   "document.getElementById('zwLuefter').click()"
+  ]
+ ]
+}

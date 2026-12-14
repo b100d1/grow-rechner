@@ -1,0 +1,133 @@
+<!doctype html><meta charset="utf-8">
+<!-- Anleitungs-Reel „Zeltwächter einrichten“ (ca. 38,5 s): animierte Zelt-Skizze + echte Aufnahmen. zeichne(t) setzt den Stand zur Zeit t. -->
+<script src="../../zelt-skizze.js"></script>
+<style>
+@font-face{font-family:F;src:url(../../../fonts/fraunces-latin-wght-normal.woff2);font-weight:300 900}
+@font-face{font-family:S;src:url(../../../fonts/source-sans-3-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:S;src:url(../../../fonts/source-sans-3-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box}body{margin:0;background:#0b120d}
+#b{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:S;color:#e9f2ea;background:#0b120d}
+#staub{position:absolute;inset:0}.glow{position:absolute;pointer-events:none}
+.sz{position:absolute;inset:0;opacity:0}
+.led{position:absolute;height:14px;border-radius:14px;background:radial-gradient(circle,#f4ffe6 0 3.5px,transparent 5px) 0 50%/36px 14px repeat-x,linear-gradient(90deg,#9be15d,#d7f5a8 60%,#b197fc);box-shadow:0 0 30px rgba(155,225,93,.8),0 10px 90px rgba(155,225,93,.45)}
+h1{font-family:F;font-weight:700;letter-spacing:-.02em;line-height:1.04;margin:0}
+.v{background:linear-gradient(90deg,#9be15d,#d7f5a8 55%,#b197fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip{display:inline-block;padding:12px 26px;border-radius:999px;font-size:30px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(241,195,107,.14);border:2px solid rgba(241,195,107,.55);color:#f1c36b}
+.kopf{position:absolute;left:80px;right:80px;top:150px}.kopf h1{font-size:84px;margin-top:20px}
+.handy{position:absolute;left:50%;top:540px;width:600px;margin-left:-300px;padding:16px;border-radius:72px;background:#16211a;border:2px solid #34503f;box-shadow:0 50px 120px rgba(0,0,0,.7),0 0 90px rgba(155,225,93,.22);transform-origin:50% 0}
+.schirm{width:568px;height:1229px;border-radius:58px;overflow:hidden;background:#0b120d;position:relative}
+.schirm img{width:100%;height:100%;display:block;object-fit:cover;object-position:top}
+.kerbe{position:absolute;top:30px;left:50%;width:150px;height:38px;margin-left:-75px;border-radius:20px;background:#050806;z-index:2}
+.skizze{position:absolute;left:90px;width:900px}
+.zahl{position:absolute;right:70px;top:150px;font-family:F;font-size:44px;color:rgba(233,242,234,.35)}
+.unter{font-size:44px;color:#c9dccd;margin-top:26px;line-height:1.3}
+.cta-zeile{position:absolute;left:0;right:0;text-align:center}
+.pill{display:inline-block;margin:10px;padding:16px 30px;border-radius:999px;background:rgba(19,29,22,.9);border:2px solid rgba(155,225,93,.45);font-size:36px;font-weight:700;color:#d7f5a8}
+.knopf{display:inline-block;padding:28px 60px;border-radius:26px;background:#9be15d;color:#0b120d;font-size:50px;font-weight:700;box-shadow:0 0 60px rgba(155,225,93,.6)}
+.liste{position:absolute;left:90px;right:80px;top:1460px;display:flex;flex-direction:column;gap:20px}
+.liste div{font-size:40px;opacity:0}.liste b{color:#f1c36b;margin-right:16px}
+</style>
+<div id="b">
+  <canvas id="staub" width="1080" height="1920"></canvas>
+  <div class="glow" id="g1" style="width:1400px;height:1200px;left:-500px;top:-450px;background:radial-gradient(closest-side,rgba(155,225,93,.24),rgba(155,225,93,0))"></div>
+  <div class="glow" id="g2" style="width:1300px;height:1200px;right:-500px;bottom:-450px;background:radial-gradient(closest-side,rgba(177,151,252,.22),rgba(177,151,252,0))"></div>
+
+  <div class="sz" id="s0">
+    <div class="led" id="led0" style="left:80px;top:500px;width:560px"></div>
+    <div style="position:absolute;left:80px;right:60px;top:580px">
+      <h1 style="font-size:150px" id="h0a">Altes Handy?</h1>
+      <h1 style="font-size:120px;margin-top:24px" id="h0b"><span class="v">Wird dein Zeltwächter.</span></h1>
+      <p class="unter" id="h0c">So richtest du es ein. In 5 Schritten. 👇</p>
+    </div>
+  </div>
+
+  <div class="sz" id="s1"><div class="kopf"><span class="chip">Schritt 1 · Aufbau</span><h1>So kommt alles<br><span class="v">ins Zelt.</span></h1></div><div class="zahl">01</div>
+    <div class="skizze" id="sk1" style="top:520px"></div></div>
+  <div class="sz" id="s2"><div class="kopf"><span class="chip">Schritt 2</span><h1>Seite öffnen,<br><span class="v">Lichtplan eintragen.</span></h1></div><div class="zahl">02</div>
+    <div class="handy" id="h2"><div class="schirm"><img id="i2"></div><div class="kerbe"></div></div></div>
+  <div class="sz" id="s3"><div class="kopf"><span class="chip">Schritt 3</span><h1>Thermometer<br><span class="v">per Bluetooth.</span></h1></div><div class="zahl">03</div>
+    <div class="handy" id="h3"><div class="schirm"><img id="i3"></div><div class="kerbe"></div></div></div>
+  <div class="sz" id="s4"><div class="kopf"><span class="chip">Schritt 4</span><h1>Fernblick an,<br><span class="v">QR-Code scannen.</span></h1></div><div class="zahl">04</div>
+    <div class="handy" id="h4"><div class="schirm"><img id="i4"></div><div class="kerbe"></div></div></div>
+  <div class="sz" id="s5"><div class="kopf"><span class="chip">Schritt 5</span><h1>Start tippen.<br><span class="v">Bildschirm wird schwarz.</span></h1></div><div class="zahl">05</div>
+    <div class="skizze" id="sk5" style="top:560px"></div>
+    <p class="unter" id="t5" style="position:absolute;left:90px;right:80px;top:1640px;opacity:0;background:rgba(11,18,13,.85);padding:18px 26px;border-radius:22px">Kein Licht vom Display im Zelt. Helligkeit ganz runter.</p></div>
+  <div class="sz" id="s6"><div class="kopf"><span class="chip">Von überall</span><h1>Dein Zelt live,<br><span class="v">mit Foto und KI.</span></h1></div>
+    <div class="handy" id="h6"><div class="schirm"><img id="i6"></div><div class="kerbe"></div></div></div>
+  <div class="sz" id="s7"><div class="kopf"><span class="chip">Alarm</span><h1>Lichtleck? Schimmel?<br><span class="v">Du weißt es sofort.</span></h1></div>
+    <div class="handy" id="h7"><div class="schirm"><img id="i7"></div><div class="kerbe"></div></div></div>
+
+  <div class="sz" id="s8">
+    <div class="led" id="led8" style="left:190px;top:470px;width:700px"></div>
+    <div class="cta-zeile" style="top:540px"><h1 style="font-size:104px">Zeltwächter</h1><p style="font-size:46px;color:#c9dccd;margin:18px 0 0">grow-rechner<span class="v" style="font-weight:700">.com</span></p></div>
+    <div class="cta-zeile" style="top:800px" id="pills"><span class="pill">Kostenlos</span><span class="pill">Ohne App</span><br><span class="pill">Altes Handy reicht</span><span class="pill">5-€-Thermometer</span></div>
+    <div class="cta-zeile" style="top:1140px"><span class="knopf" id="knopf">Link in der Bio 👆</span></div>
+    <div class="cta-zeile" style="top:1380px;font-size:40px;color:#d7f5a8">Speichern 📌 für deinen nächsten Grow</div>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const klemm = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ein = (t, a, d) => klemm((t - a) / d);
+const ease = x => 1 - Math.pow(1 - x, 3);
+const federn = x => x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(2, -10 * x) * Math.cos(x * 10.5);
+const T = { s0: [0, 3.0], s1: [2.8, 9.8], s2: [9.6, 14.2], s3: [14.0, 18.6], s4: [18.4, 23.0], s5: [22.8, 26.6], s6: [26.4, 31.0], s7: [30.8, 35.2], s8: [35.0, 38.5] };
+const ORDNER = window.ORDNER || {}, N = window.ANZAHL || {};
+const zz = i => { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); };
+const TEILE = Array.from({ length: 70 }, (_, i) => ({ x: zz(i) * 1080, y: zz(i + 99) * 1920, r: 1.5 + zz(i + 7) * 4, v: 25 + zz(i + 3) * 55, p: zz(i + 5) * 6.28, f: zz(i + 11) < .75 ? "155,225,93" : "177,151,252" }));
+function staub(t) {
+  const c = $("staub").getContext("2d"); c.clearRect(0, 0, 1080, 1920);
+  for (const s of TEILE) {
+    const y = ((s.y - s.v * t) % 1920 + 1920) % 1920, x = s.x + Math.sin(t * .7 + s.p) * 18, a = .25 + .35 * (.5 + .5 * Math.sin(t * 2 + s.p));
+    c.beginPath(); c.arc(x, y, s.r * 3, 0, 7); c.fillStyle = `rgba(${s.f},${a * .12})`; c.fill();
+    c.beginPath(); c.arc(x, y, s.r, 0, 7); c.fillStyle = `rgba(${s.f},${a})`; c.fill();
+  }
+}
+function sicht(id, t) { const [a, b] = T[id]; $(id).style.opacity = Math.min(ein(t, a, .25), 1 - ein(t, b - .25, .25)); return t >= a && t <= b; }
+const laden = [];
+function bild(img, dir, i, n) {
+  const src = "file://" + dir + "/" + String(Math.max(0, Math.min(n - 1, i))).padStart(4, "0") + ".jpg";
+  if (img.dataset.s !== src) { img.dataset.s = src; img.src = src; laden.push(img.decode().catch(() => {})); }
+}
+function kopf(sz, lt) { const k = $(sz).querySelector(".kopf"); if (!k) return; const kk = ease(ein(lt, .1, .5)); k.style.opacity = kk; k.style.transform = `translateX(${(1 - kk) * -60}px)`; }
+async function zeichne(t) {
+  laden.length = 0;
+  staub(t);
+  $("g1").style.transform = `translate(${Math.sin(t * .4) * 60}px,${Math.cos(t * .3) * 40}px)`;
+  $("g2").style.transform = `translate(${Math.cos(t * .35) * 60}px,${Math.sin(t * .45) * 40}px)`;
+  if (sicht("s0", t)) {
+    $("led0").style.clipPath = `inset(0 ${100 - ease(ein(t, .05, .6)) * 100}% 0 0)`;
+    [["h0a", .2], ["h0b", .75], ["h0c", 1.4]].forEach(([id, a]) => { const k = federn(ein(t, a, .6)); $(id).style.opacity = klemm(ein(t, a, .2)); $(id).style.transform = `translateY(${(1 - k) * 60}px)`; });
+  }
+  if (sicht("s1", t)) {
+    const lt = t - T.s1[0]; kopf("s1", lt);
+    const schritte = Math.min(4, Math.floor(ein(lt, .9, 4.8) * 4.999));
+    const e = ease(ein(lt, 0, .7));
+    $("sk1").innerHTML = ZELT_SKIZZE.skizze({ schritte, welle: (lt * .6) % 1, schwarz: true, schrift: 1.3 });
+    $("sk1").style.transform = `translateY(${(1 - e) * 120}px) scale(${.92 + .08 * e})`;
+  }
+  [["s2", "h2", "i2", "seite"], ["s3", "h3", "i3", "sensor"], ["s4", "h4", "i4", "fern"], ["s6", "h6", "i6", "fernblick"], ["s7", "h7", "i7", "alarm"]].forEach(([sz, h, i, k]) => {
+    if (!sicht(sz, t)) return;
+    const lt = t - T[sz][0], e = federn(ein(lt, 0, .8));
+    $(h).style.transform = `perspective(1800px) translateY(${(1 - e) * 260}px) rotateX(${(1 - e) * 18}deg) rotateY(${(1 - e) * -14}deg) scale(${.86 + .14 * e})`;
+    kopf(sz, lt);
+    bild($(i), ORDNER[k], Math.round(lt * 30), N[k] || 1);
+  });
+  if (sicht("s5", t)) {
+    const lt = t - T.s5[0]; kopf("s5", lt);
+    const schwarz = lt > 1.2;
+    $("sk5").innerHTML = ZELT_SKIZZE.skizze({ schritte: 0, welle: (lt * .6) % 1, schwarz, aussen: lt > 2 });
+    const z = ease(ein(lt, .2, 1.0));
+    $("sk5").style.transform = `scale(${1 + z * .15}) translate(${z * 50}px, 0px)`;
+    $("sk5").style.transformOrigin = "15% 35%";
+    $("t5").style.opacity = ease(ein(lt, 1.6, .5));
+  }
+  if (sicht("s8", t)) {
+    const lt = t - T.s8[0];
+    $("led8").style.clipPath = `inset(0 ${100 - ease(ein(lt, .1, .6)) * 100}% 0 0)`;
+    [...$("pills").querySelectorAll(".pill")].forEach((p, i) => { const k = federn(ein(lt, .35 + i * .12, .5)); p.style.opacity = klemm(ein(lt, .35 + i * .12, .15)); p.style.transform = `scale(${.6 + .4 * k})`; });
+    const k = federn(ein(lt, .95, .6)); $("knopf").style.opacity = klemm(ein(lt, .95, .2)); $("knopf").style.transform = `scale(${(.7 + .3 * k) * (lt > 1.6 ? 1 + Math.sin((lt - 1.6) * 7) * .03 : 1)})`;
+  }
+  await Promise.all(laden);
+}
+</script>
