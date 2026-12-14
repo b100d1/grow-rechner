@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Strompreis-Lichtplan: Licht an, wenn Strom billig ist</title>
+  <title>Strompreis-Lichtplan: Licht an, wenn Strom billig ist | Grow-Rechner</title>
   <meta name="description" content="Mit dynamischem Stromtarif Geld sparen: Der Lichtplan holt die Börsenstrompreise für morgen und zeigt die günstigste Licht-an-Zeit für dein Growzelt, mit Ersparnis pro Monat.">
   <link rel="canonical" href="https://grow-rechner.com/strompreis-lichtplan.html">
   <link rel="alternate" hreflang="de" href="https://grow-rechner.com/strompreis-lichtplan.html">
@@ -15,10 +15,8 @@
   <meta property="og:title" content="Strompreis-Lichtplan: Licht an, wenn Strom billig ist">
   <meta property="og:description" content="Mit dynamischem Stromtarif Geld sparen: Der Lichtplan holt die Börsenstrompreise für morgen und zeigt die günstigste Licht-an-Zeit für dein Growzelt, mit Ersparnis pro Monat.">
   <meta property="og:url" content="https://grow-rechner.com/strompreis-lichtplan.html">
-  <meta property="og:image" content="https://grow-rechner.com/vorschau/s/strompreis-lichtplan.jpg?v=2">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/stromkosten-rechner.jpg?v=4">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=32">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -49,12 +47,13 @@
       <p class="ideal" id="spInfo" aria-live="polite" style="text-align:left;margin:.8rem 0 0"></p>
       <div id="spErgebnis" hidden class="ergebnis" style="margin-top:1rem">
         <p style="margin:0;color:var(--muted)" id="spTag"></p>
-        <p style="margin:.3rem 0 .1rem;color:var(--muted)">Günstigste Licht-an-Zeit</p>
+        <p style="margin:.3rem 0 .1rem;color:var(--muted)">Stell deine Zeitschaltuhr einmal auf</p>
         <p style="margin:0 0 .5rem;font-size:2.2rem;font-weight:700;line-height:1.1" id="spBest">–</p>
         <p id="spVergleich" style="margin:.2rem 0"></p>
         <p id="spSpar" style="margin:.2rem 0 .8rem"></p>
         <div id="spGrafik" style="color:var(--text)"></div>
-        <p class="ideal" style="text-align:left;font-size:.82rem;margin:.4rem 0 0">Balken: Börsenpreis pro Stunde in ct/kWh (netto). Grün: günstigste Licht-an-Zeit. Orange Linie: deine jetzige Zeit.</p>
+        <p class="ideal" style="text-align:left;font-size:.82rem;margin:.4rem 0 0">Balken: durchschnittlicher Börsenpreis pro Stunde der letzten Wochen in ct/kWh (netto). Grün: empfohlene Licht-an-Zeit. Orange Linie: deine jetzige Zeit.</p>
+        <p class="ideal" id="spMorgen" style="text-align:left;font-size:.88rem;margin:.6rem 0 0"></p>
         <p style="margin:.8rem 0 0"><button type="button" class="zuruecksetzen" id="spLaden">↻ Preise neu laden</button></p>
       </div>
     </section>
@@ -65,12 +64,14 @@
       <ul>
         <li>Meist ist Strom <strong>nachts und mittags</strong> billig (viel Wind und Sonne) und <strong>morgens und abends</strong> teuer.</li>
         <li>Im Winter hat Licht in der Nacht noch einen Vorteil: Die Lampe heizt, wenn es am kältesten ist.</li>
-        <li>Licht-an-Zeit nur in kleinen Schritten verschieben, etwa 1 bis 2 Stunden pro Tag. In der Blüte die 12 Stunden Dunkelheit nie unterbrechen.</li>
+        <li><strong>Du stellst nur einmal um.</strong> Die Empfehlung ist der Durchschnitt der letzten 4 Wochen. Die Muster wiederholen sich jeden Tag ähnlich, deshalb spart eine feste Zeit fast genauso viel wie tägliches Umstellen.</li>
+        <li>Am besten beim Wechsel in die Blüte umstellen, da stellst du die Uhr sowieso auf 12/12. Etwa alle 1 bis 2 Monate kurz reinschauen, weil sich das Muster mit der Jahreszeit ändert (im Sommer ist es mittags durch Solarstrom oft billig).</li>
+        <li>Musst du die Zeit doch verschieben, dann in kleinen Schritten, etwa 1 bis 2 Stunden pro Tag. In der Blüte die 12 Stunden Dunkelheit nie unterbrechen.</li>
         <li>Auf Lärm achten: Läuft der Lüfter nachts auf Hochtouren, hören es vielleicht die Nachbarn.</li>
       </ul>
       <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">Preise: Day-Ahead-Börse, Daten von <a href='https://www.energy-charts.info/' target='_blank' rel='noopener'>Energy-Charts</a> (Fraunhofer ISE, CC BY 4.0). Die Ersparnis ist eine Schätzung mit Mehrwertsteuer, ohne Gewähr.</p>
     </section>
-    <script src="strompreis.js?v=1"></script>
+    <script src="strompreis.js?v=2"></script>
 
     <section class="card passende">
       <h2>Direkt ausrechnen</h2>
@@ -80,7 +81,7 @@
     <section class="card faq">
       <h2>Häufige Fragen</h2>
       <details><summary>Lohnt sich das ohne dynamischen Tarif?</summary><p>Nein. Mit einem Festpreis-Tarif kostet jede Stunde gleich viel, die Uhrzeit spielt dann keine Rolle. Nur bei Tarifen mit stündlichen Börsenpreisen kannst du so sparen.</p></details>
-      <details><summary>Wann gibt es die Preise für morgen?</summary><p>Die Strombörse veröffentlicht die Preise für den nächsten Tag meist gegen 13 Uhr. Vorher zeigt der Lichtplan die Preise von heute.</p></details>
+      <details><summary>Muss ich die Zeitschaltuhr jeden Tag umstellen?</summary><p>Du brauchst sie nicht. Der Lichtplan empfiehlt eine feste Zeit aus dem Durchschnitt der letzten 4 Wochen, die du einmal einstellst. Die Preise für morgen (ab etwa 13 Uhr) zeigt er nur zur Info.</p></details>
       <details><summary>Darf ich die Licht-an-Zeit einfach umstellen?</summary><p>Ja, aber in kleinen Schritten, etwa 1 bis 2 Stunden pro Tag. In der Blüte darf die Dunkelphase nie durch Licht unterbrochen werden, sonst drohen Zwitter.</p></details>
       <details><summary>Wie viel kann ich sparen?</summary><p>Das hängt von den Preisschwankungen ab. Mit einer 250-Watt-Lampe sind oft 3 bis 10 Euro im Monat drin, an windigen Tagen auch mehr.</p></details>
     </section>
@@ -99,10 +100,10 @@
     },
     {
       "@type": "Question",
-      "name": "Wann gibt es die Preise für morgen?",
+      "name": "Muss ich die Zeitschaltuhr jeden Tag umstellen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Die Strombörse veröffentlicht die Preise für den nächsten Tag meist gegen 13 Uhr. Vorher zeigt der Lichtplan die Preise von heute."
+        "text": "Du brauchst sie nicht. Der Lichtplan empfiehlt eine feste Zeit aus dem Durchschnitt der letzten 4 Wochen, die du einmal einstellst. Die Preise für morgen (ab etwa 13 Uhr) zeigt er nur zur Info."
       }
     },
     {
@@ -125,12 +126,6 @@
 }
     </script>
 
-    <!-- PASST-DAZU -->
-    <section class="card passende passt-dazu">
-      <h2>Passt dazu</h2>
-      <ol class="fehler-liste"><li><div><b><a href="diagnose.html">Mangel-Diagnose</a></b><span>Kostenlose Mangel-Diagnose: Symptome wie gelbe Blätter, braune Spitzen, Flecken oder hängende Blätter …</span></div></li><li><div><b><a href="duenger-rechner.html">Dünger-Rechner</a></b><span>Wie viel ml Dünger in die Gießkanne? Herstellerschemata von CANNA, BioBizz, Plagron, Athena, Hesi &amp; Co. für …</span></div></li><li><div><b><a href="dwc-rechner.html">DWC-Rechner</a></b><span>DWC-Rechner: Dünger für deinen Tank, pH-Korrektur, Nachfüllen nach EC und Wassertemperatur-Check. Mit …</span></div></li><li><div><b><a href="ec-rechner.html">Wasser- &amp; EC-Mischrechner</a></b><span>Kostenloser EC-Mischrechner für den Eigenanbau: Wie viel Leitungs- und Osmosewasser für deinen Ziel-EC? Mit …</span></div></li></ol>
-    </section>
-    <!-- /PASST-DAZU -->
   </main>
 
   <footer>
@@ -140,7 +135,7 @@
     <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
   </footer>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
-  <script src="menue.js?v=26"></script>
+  <script src="menue.js?v=27"></script>
   <script src="ui.js"></script>
 </body>
 </html>

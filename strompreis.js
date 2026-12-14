@@ -68,7 +68,7 @@
     if (geladenFuer === zone && stunden) return rechnen();
     $("spInfo").textContent = t("Lade Börsenpreise …", "Loading market prices …");
     try {
-      const r = await fetch(URL_PREIS + "?zone=" + encodeURIComponent(zone));
+      const r = await fetch(URL_PREIS + "?tage=28&zone=" + encodeURIComponent(zone));
       const d = await r.json();
       if (!r.ok || !d.stunden) throw new Error(d.fehler || r.status);
       stunden = d.stunden; geladenFuer = zone;
@@ -80,36 +80,57 @@
   }
 
   // ---------- Rechnen und anzeigen ----------
+  // Durchschnittsprofil (24 Werte) über mehrere Tage
+  function mittelProfil(tageListe) {
+    const p = new Array(24).fill(0);
+    tageListe.forEach(d => d.preise.forEach((v, h) => { p[h] += v / tageListe.length; }));
+    return p;
+  }
+  window.STROMPREIS_TEST.mittelProfil = mittelProfil;
+
   function rechnen() {
     merken();
     if (!stunden) return;
     const liste = tage(stunden);
     if (!liste.length) return;
     const heute = new Date(); const heuteTag = heute.getFullYear() + "-" + String(heute.getMonth() + 1).padStart(2, "0") + "-" + String(heute.getDate()).padStart(2, "0");
-    const tag = liste.find(x => x.tag > heuteTag) || liste.find(x => x.tag === heuteTag) || liste[liste.length - 1];
-    const istMorgen = tag.tag > heuteTag;
-    const p = tag.preise;
     const dauer = Math.min(24, Math.max(1, parseInt($("spStunden").value) || 18));
     const start = Math.min(23, Math.max(0, parseInt($("spStart").value) || 0));
     const kw = Math.max(0, parseFloat(String($("spWatt").value).replace(",", ".")) || 0) / 1000;
     const mwst = MWST[$("spZone").value] || 1.2;
 
+    // 1. Feste Empfehlung: Durchschnitt der letzten Wochen (einmal einstellen, fertig)
+    const vergangen = liste.filter(x => x.tag <= heuteTag);
+    const basis = vergangen.length >= 3 ? vergangen : liste;
+    const p = mittelProfil(basis);
     const best = bestesFenster(p, dauer);
     const kAkt = fensterKosten(p, start, dauer), kBest = fensterKosten(p, best, dauer);
     const ersparnisTag = (kAkt - kBest) * kw * mwst / 100;          // €
     const mittelAkt = kAkt / dauer, mittelBest = kBest / dauer;
 
     $("spErgebnis").hidden = false;
-    $("spTag").textContent = istMorgen ? t("Preise für morgen", "Prices for tomorrow") : t("Preise für heute (die Preise für morgen kommen meist gegen 13 Uhr)", "Prices for today (tomorrow's prices usually arrive around 1 pm)");
+    $("spTag").textContent = t(`Feste Empfehlung aus den letzten ${basis.length} Tagen`, `Fixed recommendation from the last ${basis.length} days`);
     $("spBest").textContent = uhr(best) + t(" bis ", " to ") + uhr((best + dauer) % 24);
     $("spVergleich").innerHTML = best === start
-      ? t("✅ Deine Licht-an-Zeit ist schon die günstigste.", "✅ Your light-on time is already the cheapest.")
-      : t(`Jetzt: ${uhr(start)} bis ${uhr((start + dauer) % 24)}, im Schnitt <b>${fmt(mittelAkt)} ct/kWh</b>. Günstigste Zeit: im Schnitt <b>${fmt(mittelBest)} ct/kWh</b>.`,
-          `Now: ${uhr(start)} to ${uhr((start + dauer) % 24)}, average <b>${fmt(mittelAkt)} ct/kWh</b>. Cheapest window: average <b>${fmt(mittelBest)} ct/kWh</b>.`);
+      ? t("✅ Deine Licht-an-Zeit ist schon die günstigste. Nichts umstellen.", "✅ Your light-on time is already the cheapest. Nothing to change.")
+      : t(`Zeitschaltuhr <b>einmal</b> umstellen und so lassen. Jetzt: ${uhr(start)} bis ${uhr((start + dauer) % 24)}, im Schnitt <b>${fmt(mittelAkt)} ct/kWh</b>. Empfehlung: im Schnitt <b>${fmt(mittelBest)} ct/kWh</b>.`,
+          `Set your timer <b>once</b> and leave it. Now: ${uhr(start)} to ${uhr((start + dauer) % 24)}, average <b>${fmt(mittelAkt)} ct/kWh</b>. Recommended: average <b>${fmt(mittelBest)} ct/kWh</b>.`);
     $("spSpar").innerHTML = best === start ? "" : t(
-      `Ersparnis mit ${fmt(kw * 1000, 0)} W: etwa <b>${fmt(ersparnisTag, 2)} € pro Tag</b>, rund <b>${fmt(ersparnisTag * 30, 2)} € im Monat</b>.`,
-      `Savings with ${fmt(kw * 1000, 0)} W: about <b>€${fmt(ersparnisTag, 2)} per day</b>, roughly <b>€${fmt(ersparnisTag * 30, 2)} per month</b>.`);
+      `Ersparnis mit ${fmt(kw * 1000, 0)} W: rund <b>${fmt(ersparnisTag * 30, 2)} € im Monat</b>, ohne dass du je wieder etwas umstellen musst.`,
+      `Savings with ${fmt(kw * 1000, 0)} W: about <b>€${fmt(ersparnisTag * 30, 2)} per month</b>, without ever changing it again.`);
     zeichnen(p, best, start, dauer);
+
+    // 2. Nur zur Info: morgen
+    const morgen = liste.find(x => x.tag > heuteTag);
+    if (morgen) {
+      const bm = bestesFenster(morgen.preise, dauer);
+      const kFest = fensterKosten(morgen.preise, best, dauer), kM = fensterKosten(morgen.preise, bm, dauer);
+      const extra = (kFest - kM) * kw * mwst / 100;
+      $("spMorgen").innerHTML = bm === best || extra < 0.02
+        ? t("Morgen passt die feste Zeit auch: kein Grund, etwas zu ändern.", "Tomorrow the fixed time fits too: no reason to change anything.")
+        : t(`Nur zur Info: Morgen wäre ${uhr(bm)} bis ${uhr((bm + dauer) % 24)} am günstigsten, das brächte nur ${fmt(extra, 2)} € mehr. Täglich umstellen lohnt sich nicht und stresst die Pflanzen.`,
+            `Just for info: tomorrow ${uhr(bm)} to ${uhr((bm + dauer) % 24)} would be cheapest, worth only €${fmt(extra, 2)} more. Changing daily isn't worth it and stresses the plants.`);
+    } else $("spMorgen").textContent = "";
   }
 
   function zeichnen(p, best, start, dauer) {
@@ -126,7 +147,7 @@
       if (h % 6 === 0) s += `<text x="${(x + bw / 2).toFixed(1)}" y="${H - 4}" font-size="22" text-anchor="middle" fill="currentColor" opacity=".7">${h}</text>`;
     }
     [min, (min + max) / 2, max].forEach(v => { s += `<text x="${L - 6}" y="${(y(v) + 4).toFixed(1)}" font-size="20" text-anchor="end" fill="currentColor" opacity=".6">${fmt(v, 0)}</text>`; });
-    $("spGrafik").innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t("Strompreis pro Stunde", "Electricity price per hour")}">${s}</svg>`;
+    $("spGrafik").innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t("Durchschnittlicher Strompreis pro Stunde", "Average electricity price per hour")}">${s}</svg>`;
   }
 
   ["spZone", "spWatt", "spStunden", "spStart"].forEach(id => $(id).addEventListener("input", () => (id === "spZone" ? laden() : rechnen())));

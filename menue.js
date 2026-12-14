@@ -55,6 +55,7 @@
   let zuletzt = [];
   try { zuletzt = JSON.parse(localStorage.getItem(SPEICHER)) || []; } catch (e) { zuletzt = []; }
   const aktuell = alleLinks.find(([, h]) => h.split("/").pop() === hier && !/ratgeber|einbetten/.test(h));
+  window.__msName = aktuell ? aktuell[0] : null;
   if (aktuell) {
     const eintrag = { t: aktuell[0], p: (imEn ? "en/" : "") + hier };
     zuletzt = [eintrag, ...zuletzt.filter(z => z.p !== eintrag.p)].slice(0, 4);
@@ -144,4 +145,11 @@
   const a = document.createElement("script");
   a.src = ich.src.replace(/menue\.js(\?.*)?$/, "animationen.js?v=2"); a.defer = true; document.head.appendChild(a);
   document.body.appendChild(r);
+  // Meine Startseite: Kacheln auf der Startseite, Stern auf den Rechner-Seiten
+  if (window.__msName || document.body.classList.contains("neu-start")) {
+    const m = document.createElement("script");
+    m.src = ich.src.replace(/menue\.js(\?.*)?$/, "meine-startseite.js?v=1"); m.defer = true;
+    m.onload = () => { if (window.__msName && window.MEINE_STARTSEITE) window.MEINE_STARTSEITE.stern(window.__msName); };
+    document.head.appendChild(m);
+  }
 })();

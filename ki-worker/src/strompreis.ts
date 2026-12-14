@@ -1,7 +1,8 @@
 // ============================================================
 // Börsenstrompreise (Day-Ahead) für den Strompreis-Lichtplan
 // Quelle: Energy-Charts (Fraunhofer ISE), api.energy-charts.info, frei nutzbar (CC BY 4.0)
-// Liefert Stundenmittel in ct/kWh (netto, ohne Steuern und Netzentgelte) für heute und morgen.
+// Liefert Stundenmittel in ct/kWh (netto, ohne Steuern und Netzentgelte) für heute und morgen,
+// mit ?tage=28 zusätzlich die letzten Wochen (für eine feste Empfehlung).
 // Antworten werden 30 Minuten zwischengespeichert, damit die Quelle geschont wird.
 // ============================================================
 
@@ -15,11 +16,12 @@ export async function strompreis(req: Request, cors: string, antwort: Antwort, c
 
   // Zeitraum: heute 0 Uhr (UTC-1 Tag Puffer) bis übermorgen
   const jetzt = Date.now();
-  const start = new Date(jetzt - 26 * 3600e3).toISOString().slice(0, 10);
+  const tage = Math.min(35, Math.max(1, parseInt(url.searchParams.get("tage") || "1") || 1));   // Rückblick für den Durchschnitt
+  const start = new Date(jetzt - (tage * 24 + 2) * 3600e3).toISOString().slice(0, 10);
   const ende = new Date(jetzt + 48 * 3600e3).toISOString().slice(0, 10);
 
   const cache = (caches as unknown as { default: Cache }).default;
-  const schluessel = new Request(`https://cache.grow-rechner.com/strompreis/${zone}/${start}`);
+  const schluessel = new Request(`https://cache.grow-rechner.com/strompreis/${zone}/${start}/${tage}`);
   const alt = await cache.match(schluessel);
   if (alt) return mitCors(alt, cors);
 

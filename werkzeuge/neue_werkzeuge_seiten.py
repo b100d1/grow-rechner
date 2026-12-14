@@ -31,12 +31,13 @@ def strom_inhalt(en):
       <p class="ideal" id="spInfo" aria-live="polite" style="text-align:left;margin:.8rem 0 0"></p>
       <div id="spErgebnis" hidden class="ergebnis" style="margin-top:1rem">
         <p style="margin:0;color:var(--muted)" id="spTag"></p>
-        <p style="margin:.3rem 0 .1rem;color:var(--muted)">{t("Günstigste Licht-an-Zeit", "Cheapest light-on window")}</p>
+        <p style="margin:.3rem 0 .1rem;color:var(--muted)">{t("Stell deine Zeitschaltuhr einmal auf", "Set your timer once to")}</p>
         <p style="margin:0 0 .5rem;font-size:2.2rem;font-weight:700;line-height:1.1" id="spBest">–</p>
         <p id="spVergleich" style="margin:.2rem 0"></p>
         <p id="spSpar" style="margin:.2rem 0 .8rem"></p>
         <div id="spGrafik" style="color:var(--text)"></div>
-        <p class="ideal" style="text-align:left;font-size:.82rem;margin:.4rem 0 0">{t("Balken: Börsenpreis pro Stunde in ct/kWh (netto). Grün: günstigste Licht-an-Zeit. Orange Linie: deine jetzige Zeit.", "Bars: market price per hour in ct/kWh (net). Green: cheapest light-on window. Orange line: your current window.")}</p>
+        <p class="ideal" style="text-align:left;font-size:.82rem;margin:.4rem 0 0">{t("Balken: durchschnittlicher Börsenpreis pro Stunde der letzten Wochen in ct/kWh (netto). Grün: empfohlene Licht-an-Zeit. Orange Linie: deine jetzige Zeit.", "Bars: average market price per hour over the last weeks in ct/kWh (net). Green: recommended light-on window. Orange line: your current window.")}</p>
+        <p class="ideal" id="spMorgen" style="text-align:left;font-size:.88rem;margin:.6rem 0 0"></p>
         <p style="margin:.8rem 0 0"><button type="button" class="zuruecksetzen" id="spLaden">↻ {t("Preise neu laden", "Reload prices")}</button></p>
       </div>
     </section>
@@ -47,12 +48,14 @@ def strom_inhalt(en):
       <ul>
         <li>{t("Meist ist Strom <strong>nachts und mittags</strong> billig (viel Wind und Sonne) und <strong>morgens und abends</strong> teuer.", "Power is usually cheap <strong>at night and around midday</strong> (lots of wind and sun) and expensive <strong>in the morning and evening</strong>.")}</li>
         <li>{t("Im Winter hat Licht in der Nacht noch einen Vorteil: Die Lampe heizt, wenn es am kältesten ist.", "In winter, lights on at night has another upside: the lamp heats when it's coldest.")}</li>
-        <li>{t("Licht-an-Zeit nur in kleinen Schritten verschieben, etwa 1 bis 2 Stunden pro Tag. In der Blüte die 12 Stunden Dunkelheit nie unterbrechen.", "Shift the light-on time in small steps, about 1 to 2 hours per day. In flower never interrupt the 12 hours of darkness.")}</li>
+        <li>{t("<strong>Du stellst nur einmal um.</strong> Die Empfehlung ist der Durchschnitt der letzten 4 Wochen. Die Muster wiederholen sich jeden Tag ähnlich, deshalb spart eine feste Zeit fast genauso viel wie tägliches Umstellen.", "<strong>You only change it once.</strong> The recommendation is the average of the last 4 weeks. The pattern repeats almost every day, so a fixed time saves nearly as much as changing daily.")}</li>
+        <li>{t("Am besten beim Wechsel in die Blüte umstellen, da stellst du die Uhr sowieso auf 12/12. Etwa alle 1 bis 2 Monate kurz reinschauen, weil sich das Muster mit der Jahreszeit ändert (im Sommer ist es mittags durch Solarstrom oft billig).", "Best time to switch: when you go to 12/12 for flower, since you change the timer anyway. Check back every 1 to 2 months, because the pattern shifts with the seasons (in summer midday is often cheap thanks to solar).")}</li>
+        <li>{t("Musst du die Zeit doch verschieben, dann in kleinen Schritten, etwa 1 bis 2 Stunden pro Tag. In der Blüte die 12 Stunden Dunkelheit nie unterbrechen.", "If you do shift it, do it in small steps, about 1 to 2 hours per day. In flower never interrupt the 12 hours of darkness.")}</li>
         <li>{t("Auf Lärm achten: Läuft der Lüfter nachts auf Hochtouren, hören es vielleicht die Nachbarn.", "Mind the noise: if the fan runs at full speed at night, the neighbours might hear it.")}</li>
       </ul>
       <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">{t("Preise: Day-Ahead-Börse, Daten von <a href='https://www.energy-charts.info/' target='_blank' rel='noopener'>Energy-Charts</a> (Fraunhofer ISE, CC BY 4.0). Die Ersparnis ist eine Schätzung mit Mehrwertsteuer, ohne Gewähr.", "Prices: day-ahead market, data from <a href='https://www.energy-charts.info/' target='_blank' rel='noopener'>Energy-Charts</a> (Fraunhofer ISE, CC BY 4.0). Savings are an estimate incl. VAT, no guarantee.")}</p>
     </section>
-    <script src="{p}strompreis.js?v=1"></script>'''
+    <script src="{p}strompreis.js?v=2"></script>'''
 
 
 # ---------------------------------------------------------------- Trichom-Check
@@ -248,7 +251,7 @@ SEITEN = [
          inhalt=strom_inhalt(False),
          links=[("stromkosten-rechner.html", "Stromkosten-Rechner", "Was dein Zelt im Monat an Strom kostet."), ("ratgeber-growzelt-keller-winter.html", "Growzelt im Winter", "Licht nachts an hält das Zelt warm."), ("klima-rechner.html", "Heizung & Kühlung", "Wenn das Licht nachts läuft, ändert sich auch das Klima.")],
          faq=[("Lohnt sich das ohne dynamischen Tarif?", "Nein. Mit einem Festpreis-Tarif kostet jede Stunde gleich viel, die Uhrzeit spielt dann keine Rolle. Nur bei Tarifen mit stündlichen Börsenpreisen kannst du so sparen."),
-              ("Wann gibt es die Preise für morgen?", "Die Strombörse veröffentlicht die Preise für den nächsten Tag meist gegen 13 Uhr. Vorher zeigt der Lichtplan die Preise von heute."),
+              ("Muss ich die Zeitschaltuhr jeden Tag umstellen?", "Du brauchst sie nicht. Der Lichtplan empfiehlt eine feste Zeit aus dem Durchschnitt der letzten 4 Wochen, die du einmal einstellst. Die Preise für morgen (ab etwa 13 Uhr) zeigt er nur zur Info."),
               ("Darf ich die Licht-an-Zeit einfach umstellen?", "Ja, aber in kleinen Schritten, etwa 1 bis 2 Stunden pro Tag. In der Blüte darf die Dunkelphase nie durch Licht unterbrochen werden, sonst drohen Zwitter."),
               ("Wie viel kann ich sparen?", "Das hängt von den Preisschwankungen ab. Mit einer 250-Watt-Lampe sind oft 3 bis 10 Euro im Monat drin, an windigen Tagen auch mehr.")]),
     dict(datei="en/electricity-price-light-schedule.html", lang="en", gegenstueck="strompreis-lichtplan.html", bild="en-electricity-cost-calculator", og_typ="website",
@@ -258,7 +261,7 @@ SEITEN = [
          inhalt=strom_inhalt(True),
          links=[("electricity-cost-calculator.html", "Electricity cost calculator", "What your tent costs per month."), ("heating-cooling-calculator.html", "Heating & cooling", "Running lights at night changes your climate too."), ("guides.html", "Guides", "Short answers to common grow questions.")],
          faq=[("Does this help without a dynamic tariff?", "No. On a fixed-price tariff every hour costs the same, so the time of day doesn't matter. You only save with tariffs that follow hourly market prices."),
-              ("When are tomorrow's prices available?", "The day-ahead market publishes prices for the next day around 1 pm CET. Before that, the schedule shows today's prices."),
+              ("Do I have to change my timer every day?", "No. The schedule recommends one fixed time based on the average of the last 4 weeks, which you set once. Tomorrow's prices (from about 1 pm CET) are only shown for info."),
               ("Can I just change my light-on time?", "Yes, but in small steps, about 1 to 2 hours per day. In flower the dark period must never be interrupted by light, or plants may turn hermaphrodite."),
               ("Does it work in the US?", "Not yet. The prices come from European power markets. US utilities with time-of-use rates usually have fixed peak hours you can check on your bill.")]),
     dict(datei="trichom-check.html", lang="de", gegenstueck="en/trichome-check.html", bild="erntezeit-rechner", og_typ="website",
