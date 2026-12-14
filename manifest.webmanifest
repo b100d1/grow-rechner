@@ -36,6 +36,18 @@
       ]
     },
     {
+      "name": "Ernte-Countdown",
+      "short_name": "Ernte",
+      "description": "Wie viele Tage noch bis zur Ernte",
+      "url": "heute.html#countdown",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "Dünger-Rechner",
       "short_name": "Dünger",
       "url": "duenger-rechner.html",

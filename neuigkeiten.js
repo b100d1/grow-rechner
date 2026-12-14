@@ -8,23 +8,23 @@
 (function () {
   "use strict";
   if (window.top !== window.self) return;                       // nicht in Widgets/iframes
-  const STAND = 3;
+  const STAND = 4;
   const KEY = "grow-rechner:neu-gesehen";
   const EN = document.documentElement.lang === "en";
   const LISTE = EN ? [
+    ["🌾", "Harvest countdown", "Days until harvest on the home page, shareable as a story.", "today.html#countdown"],
+    ["⚖️", "Compare grows", "Two grows side by side with yield and grams per day.", "diary.html"],
+    ["📄", "Grow report as PDF", "Your whole grow with curves, photos and notes.", "diary.html#growBerichtKarte"],
     ["📱", "Tent guard", "An old phone watches your tent: light leaks, timer, fan, power cuts.", "tent-guard.html"],
     ["🔬", "Trichome check", "Photo through a loupe, AI estimates ripeness.", "trichome-check.html"],
-    ["💧", "Watering reminder", "Set your rhythm in the Grow Guide, also in your morning push.", "today.html"],
-    ["⭐", "My home page", "Pin your favourite calculators to the top.", "./"],
-    ["🎙️", "Voice assistant", "Ask out loud, hands-free in the tent.", "voice-assistant.html"],
-    ["📡", "Live climate", "Bluetooth thermometer, VPD live.", "live-climate.html"]
+    ["💧", "Watering reminder", "Set your rhythm in the Grow Guide, also in your morning push.", "today.html"]
   ] : [
+    ["🌾", "Ernte-Countdown", "Tage bis zur Ernte auf der Startseite, als Story teilbar.", "heute.html#countdown"],
+    ["⚖️", "Grow-Vergleich", "Zwei Grows nebeneinander, mit Ertrag und Gramm pro Tag.", "tagebuch.html"],
+    ["📄", "Grow-Bericht als PDF", "Dein ganzer Grow mit Kurven, Fotos und Notizen.", "tagebuch.html#growBerichtKarte"],
     ["📱", "Zeltwächter", "Altes Handy bewacht dein Zelt: Lichtlecks, Zeitschaltuhr, Lüfter, Stromausfall.", "zeltwaechter.html"],
     ["🔬", "Trichom-Check", "Foto durch die Lupe, die KI schätzt die Reife.", "trichom-check.html"],
-    ["💧", "Gieß-Erinnerung", "Rhythmus im Grow-Guide einstellen, auch in der Push-Nachricht.", "heute.html"],
-    ["⭐", "Meine Startseite", "Lieblingsrechner oben anpinnen.", "./"],
-    ["🎙️", "Sprachsteuerung", "Laut fragen, ohne Hände im Zelt.", "sprachsteuerung.html"],
-    ["📡", "Live-Klima", "Bluetooth-Thermometer, VPD live.", "klima-live.html"]
+    ["💧", "Gieß-Erinnerung", "Rhythmus im Grow-Guide einstellen, auch in der Push-Nachricht.", "heute.html"]
   ];
 
   let gesehen = null, warSchonDa = false;

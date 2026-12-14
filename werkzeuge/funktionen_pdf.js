@@ -44,6 +44,7 @@ const GRUPPEN = [
     ["Zeltwächter", "Altes Handy im Zelt meldet Lichtlecks, Zeitschaltuhr- und Lüfterprobleme.", true],
     ["Grow-Abzeichen", "Abzeichen für gute Gewohnheiten, als Story-Bild zum Teilen.", true],
     ["Grow-Bericht als PDF", "Der ganze Grow mit Kurven, Fotos und Notizen zum Aufheben.", true],
+    ["Grow-Vergleich & Ernte-Countdown", "Zwei Grows mit Ertrag nebeneinander, Tage bis zur Ernte als Story.", true],
     ["Gieß-Erinnerung", "Eigener Rhythmus im Grow-Guide, auch per Push.", true],
     ["Zeitraffer", "Aus den Tagebuch-Fotos ein Video im Story-Format."],
     ["Dein Grow-Jahr", "Jahresrückblick als Story-Bilder und Video zum Teilen."],
@@ -61,6 +62,7 @@ const GRUPPEN = [
   ["#6aa8ff", "🏛", "Für Anbauvereine", [
     ["Vereins-Planer", "Bis zu 12 Zelte: Düngeplan für heute, Ernte-Zeitstrahl, Dünger-Einkaufsliste mit Preisen."],
     ["Abgabebuch nach KCanG", "Abgaben erfassen, Tages- und Monatsgrenzen prüfen, Export für die Jahresmeldung.", true],
+    ["Vereinsbericht", "Alle Zelte, Düngung, Termine, Kosten und Abgaben als PDF für den Vorstand.", true],
     ["Gießpläne & QR-Aufkleber", "Pro Zelt zum Aufhängen, Scannen zeigt die Düngung für heute."],
     ["Widgets", "Rechner und Düngepläne direkt auf der eigenen Vereinsseite."]]],
   ["#c9dccd", "📱", "Technik & Komfort", [

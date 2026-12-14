@@ -130,7 +130,7 @@
     if (!g) return;
     // Grow-Formular
     $("gName").value = g.name; $("gGenetik").value = g.genetik; $("gMedium").value = g.medium; $("gStart").value = g.start;
-    $("gBluete").value = g.bluete != null ? g.bluete + 1 : ""; $("gNotiz").value = g.notiz || "";
+    $("gBluete").value = g.bluete != null ? g.bluete + 1 : ""; $("gNotiz").value = g.notiz || ""; $("gErtrag").value = g.ertrag != null ? g.ertrag : "";
     const tag = tageSeit(g.start, heuteISO());
     $("growStand").textContent = tag >= 0
       ? t(`Tag ${tag + 1} · ${phaseVon(g, heuteISO()) === "bluete" ? `Blüte, Tag ${tag - g.bluete + 1}` : "Wachstum"}`, `Day ${tag + 1} · ${phaseVon(g, heuteISO()) === "bluete" ? `flower, day ${tag - g.bluete + 1}` : "veg"}`)
@@ -182,9 +182,38 @@
   function punkte(g, k) {
     return eintraegeVon(g.id).map(e => ({ x: tageSeit(g.start, e.datum), y: k === "vpd" ? e.vpd : e[k], d: e.datum })).filter(p => p.y != null && !isNaN(p.y));
   }
+  // Zwei Grows nebeneinander: Eckdaten, Mittelwerte, Ertrag
+  function kennzahlen(g) {
+    const ein = eintraegeVon(g.id), w = k => ein.map(e => e[k]).filter(v => v != null && isFinite(v));
+    const mittel = k => { const a = w(k); return a.length ? a.reduce((x, y) => x + y, 0) / a.length : null; };
+    const letzter = ein.length ? tageSeit(g.start, ein[ein.length - 1].datum) + 1 : null;
+    const vp = w("vpd"), wasser = w("wasser").reduce((x, y) => x + y, 0);
+    return { tage: letzter, bluete: g.bluete != null ? g.bluete + 1 : null, blueteTage: g.bluete != null && letzter ? Math.max(0, letzter - g.bluete) : null,
+      eintraege: ein.length, fotos: ein.filter(e => e.foto).length, temp: mittel("temp"), rf: mittel("rf"), vpd: mittel("vpd"),
+      vpdZiel: vp.length ? Math.round(vp.filter(v => v >= 0.8 && v <= 1.6).length / vp.length * 100) : null, ec: mittel("ec"), ph: mittel("ph"),
+      wasser: wasser || null, ertrag: g.ertrag != null ? g.ertrag : null, proTag: g.ertrag != null && letzter ? g.ertrag / letzter : null };
+  }
+  function vergleichTabelle(g, v) {
+    const box = $("vergleichTabelle"); if (!box) return;
+    if (!v) { box.innerHTML = ""; return; }
+    const a = kennzahlen(g), b = kennzahlen(v);
+    const z = (x, s, e) => x == null ? "–" : zahl(x, s) + (e || "");
+    const zeilen = [
+      [t("Dauer (Tage)", "Length (days)"), "tage", 0], [t("Blüte ab Tag", "Flower from day"), "bluete", 0], [t("Tage in Blüte", "Days in flower"), "blueteTage", 0],
+      [t("Einträge", "Entries"), "eintraege", 0], [t("Fotos", "Photos"), "fotos", 0], [t("Ø Temperatur", "Avg temperature"), "temp", 1, " °C"], [t("Ø Luftfeuchte", "Avg humidity"), "rf", 0, " %"],
+      [t("Ø VPD", "Avg VPD"), "vpd", 2, " kPa"], [t("VPD im Zielbereich", "VPD in range"), "vpdZiel", 0, " %"], [t("Ø EC", "Avg EC"), "ec", 2], [t("Ø pH", "Avg pH"), "ph", 1],
+      [t("Wasser gesamt", "Water total"), "wasser", 1, " l"], [t("Ertrag (trocken)", "Yield (dry)"), "ertrag", 0, " g"], [t("Gramm pro Tag", "Grams per day"), "proTag", 2, " g"]];
+    const besser = (k, x, y) => x == null || y == null || x === y ? "" : ((["ertrag", "proTag", "vpdZiel"].includes(k) ? x > y : (k === "tage" ? x < y : false)) ? " tb-besser" : "");
+    box.innerHTML = `<table class="tb-vergleich"><thead><tr><th></th><th>${sicher(g.name)}</th><th>${sicher(v.name)}</th></tr></thead><tbody>${
+      zeilen.map(([n, k, s, e]) => `<tr><td>${n}</td><td class="${besser(k, a[k], b[k])}">${z(a[k], s, e)}</td><td class="${besser(k, b[k], a[k])}">${z(b[k], s, e)}</td></tr>`).join("")}</tbody></table>` +
+      (a.ertrag == null || b.ertrag == null ? `<p class="ideal" style="font-size:.85rem;margin:.4rem 0 0">${t("Tipp: Trag oben beim Grow den Ertrag ein, dann siehst du auch Gramm pro Tag.", "Tip: enter the yield in the grow details above to see grams per day too.")}</p>` : "");
+  }
+  window.TAGEBUCH_VERGLEICH = { kennzahlen };
+
   function kurveZeichnen() {
     const g = grow(), m = MESS.find(x => x.k === messgroesse);
     if (!g) return;   // noch kein Grow angelegt
+    vergleichTabelle(g, D.grows.find(x => x.id === $("vergleich").value));
     document.querySelectorAll("#messTabs button").forEach(b => b.classList.toggle("aktiv", b.dataset.k === messgroesse));
     const v = D.grows.find(x => x.id === $("vergleich").value);
     const p1 = punkte(g, m.k), p2 = v ? punkte(v, m.k) : [];
@@ -244,11 +273,12 @@
   // ---------- Ereignisse ----------
   function merkeAktiv() { try { localStorage.setItem(AKTIV, aktiv || ""); } catch (e) {} }
   $("growListe").addEventListener("click", e => { const b = e.target.closest("[data-grow]"); if (!b) return; aktiv = b.dataset.grow; merkeAktiv(); $("vergleich").value = ""; alles(); });
-  [["gName", "name"], ["gGenetik", "genetik"], ["gMedium", "medium"], ["gStart", "start"], ["gBluete", "bluete"], ["gNotiz", "notiz"]].forEach(([el, k]) =>
+  [["gName", "name"], ["gGenetik", "genetik"], ["gMedium", "medium"], ["gStart", "start"], ["gBluete", "bluete"], ["gNotiz", "notiz"], ["gErtrag", "ertrag"]].forEach(([el, k]) =>
     $(el).addEventListener("change", () => {
       const g = grow(); if (!g) return;
       let w = $(el).value;
       if (k === "bluete") w = w === "" ? null : Math.max(0, Math.round(num(w) - 1));
+      if (k === "ertrag") w = w === "" || num(w) == null ? null : Math.max(0, Math.round(num(w) * 10) / 10);
       if (k === "start" && !w) w = heuteISO();
       if (k === "name") w = w.trim().slice(0, 60) || t("Grow", "Grow");
       if (k === "genetik") w = w.trim().slice(0, 60);

@@ -105,7 +105,7 @@
 <div class="kacheln">
   ${kachel(dauer, t("Tage dokumentiert", "Days tracked"))}${kachel(ein.length, t("Einträge", "Entries"))}${kachel(mitFoto.length, t("Fotos", "Photos"))}${kachel(wasser ? fmt(wasser, 1) + " l" : "–", t("Wasser gesamt", "Water total"))}
   ${kachel(fmt(mittel("temp"), 1) + " °C", t("Ø Temperatur", "Avg temperature"))}${kachel(fmt(mittel("rf"), 0) + " %", t("Ø Luftfeuchte", "Avg humidity"))}${kachel(fmt(mittel("vpd"), 2), t("Ø VPD (kPa)", "Avg VPD (kPa)"))}${kachel(imZiel != null ? imZiel + " %" : "–", t("VPD im Zielbereich", "VPD in range"))}
-  ${kachel(spanne("ec", 2), "EC")}${kachel(spanne("ph", 1), "pH")}${kachel(spanne("ppfd", 0), "PPFD")}${kachel(abz.length, t("Abzeichen", "Badges"))}
+  ${kachel(spanne("ec", 2), "EC")}${kachel(spanne("ph", 1), "pH")}${g.ertrag != null ? kachel(fmt(g.ertrag, 0) + " g", t("Ertrag (trocken)", "Yield (dry)")) : kachel(spanne("ppfd", 0), "PPFD")}${kachel(abz.length, t("Abzeichen", "Badges"))}
 </div>
 ${kurven ? `<h2>${t("Verlauf", "History")}</h2><div class="kurven">${kurven}</div>` : ""}
 ${fotos.length ? `<h2>${t("Fotos", "Photos")}</h2><div class="fotos">${fotos.map(f => `<figure><img src="${f.u}" alt=""><figcaption>${t("Tag", "Day")} ${tag(f.e.datum) + 1} · ${datum(f.e.datum)}</figcaption></figure>`).join("")}</div>` : ""}

@@ -138,6 +138,7 @@ def seite(s):
         <div><label for="gMedium">{s["l_medium"]}</label><select id="gMedium" class="kein-segment">{medien}</select></div>
         <div><label for="gStart">{s["l_start"]}</label><input id="gStart" type="date"></div>
         <div><label for="gBluete">{s["l_bluete"]}</label><input id="gBluete" type="number" min="1" max="200" step="1" placeholder="{"z. B. 29" if not en else "e.g. 29"}"></div>
+        <div><label for="gErtrag">{"Yield (dry, g)" if en else "Ertrag (trocken, g)"}</label><input id="gErtrag" type="number" inputmode="decimal" min="0" max="5000" step="1" placeholder="{"after harvest" if en else "nach der Ernte"}"></div>
         <div style="grid-column:1 / -1"><label for="gNotiz">{s["l_notiz"]}</label><textarea id="gNotiz" rows="2" maxlength="2000"></textarea></div>
       </div>
       <details class="tb-ziele" style="margin-top:1rem">
@@ -186,6 +187,8 @@ def seite(s):
       <div class="segment" id="messTabs" role="group"></div>
       <div style="margin:.8rem 0"><label for="vergleich">{s["l_vergleich"]}</label><select id="vergleich" class="kein-segment"></select></div>
       <div id="kurve" class="tb-kurve"></div>
+      <div id="vergleichTabelle"></div>
+      <style>.tb-vergleich{{width:100%;border-collapse:collapse;margin-top:.9rem;font-size:.92rem}}.tb-vergleich th,.tb-vergleich td{{padding:.4rem .5rem;border-bottom:1px solid var(--border);text-align:right}}.tb-vergleich th:first-child,.tb-vergleich td:first-child{{text-align:left;color:var(--muted)}}.tb-vergleich th{{font-size:.85rem}}.tb-besser{{color:var(--accent);font-weight:700}}</style>
     </section>
 
     <section class="card nur-grow">
@@ -362,13 +365,13 @@ def seite(s):
   <script src="{p}sorten-daten.js?v=1"></script>
   <script src="{p}stammbaum.js?v=1"></script>
   <script src="{p}grow-teilen.js?v=1"></script>
-  <script src="{p}tagebuch.js?v=12"></script>
+  <script src="{p}tagebuch.js?v=13"></script>
   <script src="{p}zeitraffer.js?v=1"></script>
   <script src="{p}grow-jahr.js?v=1"></script>
   <script src="{p}abzeichen.js?v=2"></script>
-  <script src="{p}grow-bericht.js?v=1"></script>
+  <script src="{p}grow-bericht.js?v=2"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="{p}menue.js?v=28"></script>
+  <script src="{p}menue.js?v=29"></script>
 </body>
 </html>
 '''

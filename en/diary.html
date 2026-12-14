@@ -51,6 +51,7 @@
         <div><label for="gMedium">Medium</label><select id="gMedium" class="kein-segment"><option value="erde">Soil</option><option value="coco">Coco</option><option value="hydro">Hydro / DWC</option><option value="living">Living soil</option></select></div>
         <div><label for="gStart">Start (germination / clone)</label><input id="gStart" type="date"></div>
         <div><label for="gBluete">Flower from day</label><input id="gBluete" type="number" min="1" max="200" step="1" placeholder="e.g. 29"></div>
+        <div><label for="gErtrag">Yield (dry, g)</label><input id="gErtrag" type="number" inputmode="decimal" min="0" max="5000" step="1" placeholder="after harvest"></div>
         <div style="grid-column:1 / -1"><label for="gNotiz">Notes on this grow</label><textarea id="gNotiz" rows="2" maxlength="2000"></textarea></div>
       </div>
       <details class="tb-ziele" style="margin-top:1rem">
@@ -99,6 +100,8 @@
       <div class="segment" id="messTabs" role="group"></div>
       <div style="margin:.8rem 0"><label for="vergleich">Compare with</label><select id="vergleich" class="kein-segment"></select></div>
       <div id="kurve" class="tb-kurve"></div>
+      <div id="vergleichTabelle"></div>
+      <style>.tb-vergleich{width:100%;border-collapse:collapse;margin-top:.9rem;font-size:.92rem}.tb-vergleich th,.tb-vergleich td{padding:.4rem .5rem;border-bottom:1px solid var(--border);text-align:right}.tb-vergleich th:first-child,.tb-vergleich td:first-child{text-align:left;color:var(--muted)}.tb-vergleich th{font-size:.85rem}.tb-besser{color:var(--accent);font-weight:700}</style>
     </section>
 
     <section class="card nur-grow">
@@ -326,12 +329,12 @@
   <script src="../sorten-daten.js?v=1"></script>
   <script src="../stammbaum.js?v=1"></script>
   <script src="../grow-teilen.js?v=1"></script>
-  <script src="../tagebuch.js?v=12"></script>
+  <script src="../tagebuch.js?v=13"></script>
   <script src="../zeitraffer.js?v=1"></script>
   <script src="../grow-jahr.js?v=1"></script>
   <script src="../abzeichen.js?v=2"></script>
-  <script src="../grow-bericht.js?v=1"></script>
+  <script src="../grow-bericht.js?v=2"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
-  <script src="../menue.js?v=28"></script>
+  <script src="../menue.js?v=29"></script>
 </body>
 </html>
