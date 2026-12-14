@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Zeltwächter: Altes Handy bewacht dein Growzelt | Grow-Rechner</title>
-  <meta name="description" content="Altes Handy ins Zelt, Seite öffnen, fertig: Der Zeltwächter erkennt Lichtlecks in der Dunkelphase, prüft die Zeitschaltuhr, merkt, wenn der Lüfter ausfällt, und macht automatisch einen Zeitraffer. Kostenlos, ohne App.">
+  <meta name="description" content="Altes Handy ins Zelt, Seite öffnen, fertig: Der Zeltwächter erkennt Lichtlecks in der Dunkelphase, prüft Zeitschaltuhr und Lüfter, meldet Stromausfall und mit Bluetooth-Sensor auch zu hohe Luftfeuchte. Dazu ein automatischer Zeitraffer. Kostenlos, ohne App.">
   <link rel="canonical" href="https://grow-rechner.com/zeltwaechter.html">
   <link rel="alternate" hreflang="de" href="https://grow-rechner.com/zeltwaechter.html">
   <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/tent-guard.html">
@@ -13,7 +13,7 @@
   <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="Grow-Rechner">
   <meta property="og:title" content="Zeltwächter: Altes Handy bewacht dein Growzelt">
-  <meta property="og:description" content="Altes Handy ins Zelt, Seite öffnen, fertig: Der Zeltwächter erkennt Lichtlecks in der Dunkelphase, prüft die Zeitschaltuhr, merkt, wenn der Lüfter ausfällt, und macht automatisch einen Zeitraffer. Kostenlos, ohne App.">
+  <meta property="og:description" content="Altes Handy ins Zelt, Seite öffnen, fertig: Der Zeltwächter erkennt Lichtlecks in der Dunkelphase, prüft Zeitschaltuhr und Lüfter, meldet Stromausfall und mit Bluetooth-Sensor auch zu hohe Luftfeuchte. Dazu ein automatischer Zeitraffer. Kostenlos, ohne App.">
   <meta property="og:url" content="https://grow-rechner.com/zeltwaechter.html">
   <meta property="og:image" content="https://grow-rechner.com/vorschau/s/zeltwaechter.jpg?v=2">
   <meta name="twitter:card" content="summary_large_image">
@@ -60,6 +60,16 @@
         <label><input type="checkbox" id="zwLuefter"> Lüfter über das Mikrofon überwachen (nichts wird aufgenommen)</label>
         <label><input type="checkbox" id="zwTon"> Piepton bei Alarm</label>
       </div>
+      <div style="margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--border)">
+        <b>📡 Klima-Sensor (optional)</b>
+        <p class="ideal" style="text-align:left;font-size:.85rem;margin:.3rem 0 .6rem">Ein Bluetooth-Thermometer wie das Xiaomi LYWSD03MMC (siehe <a href='klima-live.html'>Live-Klima</a>). Der Wächter meldet, wenn Luftfeuchte oder Temperatur 20 Minuten lang außerhalb deiner Grenzen liegen.</p>
+        <div class="eingaben">
+          <div><label for="zwRhMax">Luftfeuchte höchstens <small>(%)</small></label><input id="zwRhMax" type="number" inputmode="numeric" min="30" max="95" value="65"></div>
+          <div><label for="zwTMin">Temperatur mindestens <small>(°C)</small></label><input id="zwTMin" type="number" inputmode="numeric" min="0" max="30" value="16"></div>
+          <div><label for="zwTMax">Temperatur höchstens <small>(°C)</small></label><input id="zwTMax" type="number" inputmode="numeric" min="15" max="45" value="30"></div>
+        </div>
+        <p style="margin:.7rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center"><button type="button" class="zuruecksetzen" id="zwSensor">📡 Sensor verbinden</button><span class="teilen-info" id="zwSensorInfo"></span></p>
+      </div>
       <div style="margin-top:1rem"><label for="zwNtfy">Push aufs eigene Handy (ntfy-Thema, optional)</label>
         <div style="display:flex;gap:.5rem"><input id="zwNtfy" type="text" maxlength="40" autocomplete="off" placeholder="grow-…" style="flex:1"><button type="button" class="zuruecksetzen" id="zwNtfyNeu">Neues Thema</button></div>
         <p class="ideal" id="zwNtfyLink" style="text-align:left;font-size:.85rem;margin:.4rem 0 0"></p>
@@ -95,7 +105,8 @@
       <p style="margin-bottom:0" class="ideal">Beta: Die Erkennung hängt von der Kamera ab. Eine winzige Status-LED erkennt sie nicht immer. Fotos und Protokoll bleiben nur auf dem Wächter-Handy.</p>
     </section>
     <div id="zwSchwarz" hidden tabindex="-1" style="position:fixed;inset:0;background:#000;z-index:9999;display:none;align-items:flex-end;justify-content:center;padding-bottom:2rem;cursor:pointer"><span id="zwDunkelText" style="color:#1d2a20;font-size:.9rem">Zeltwächter läuft · Tippen zum Anzeigen</span></div>
-    <script src="zeltwaechter.js?v=2"></script>
+    <script src="ble-sensor.js?v=1"></script>
+    <script src="zeltwaechter.js?v=3"></script>
 
     <section class="card passende">
       <h2>Direkt ausrechnen</h2>
@@ -165,7 +176,7 @@
     <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
   </footer>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
-  <script src="menue.js?v=27"></script>
+  <script src="menue.js?v=28"></script>
   <script src="ui.js"></script>
 </body>
 </html>

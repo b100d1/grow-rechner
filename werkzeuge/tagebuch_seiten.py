@@ -289,6 +289,12 @@ def seite(s):
       </style>
     </section>
 
+    <section class="card nur-grow" id="growBerichtKarte">
+      <h2>📄 {"Grow report as PDF" if en else "Grow-Bericht als PDF"}</h2>
+      <p class="ideal" style="margin-top:0">{"Your whole grow on a few pages: key numbers, curves, the best photos, badges and notes. To keep, share or show at your club." if en else "Dein ganzer Grow auf wenigen Seiten: Eckdaten, Kurven, die besten Fotos, Abzeichen und Notizen. Zum Aufheben, Teilen oder für den Verein."}</p>
+      <p style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:0"><button type="button" class="teilen-knopf" id="gbStart">{"Create report" if en else "Bericht erstellen"}</button><span class="teilen-info" id="gbInfo" aria-live="polite"></span></p>
+    </section>
+
     <section class="card nur-grow" id="growJahrKarte" style="background:linear-gradient(160deg,rgba(155,225,93,.12),rgba(177,151,252,.10)),var(--card)">
       <h2>🎁 {"Your grow year" if en else "Dein Grow-Jahr"} <span id="gjJahr"></span></h2>
       <p class="ideal" style="margin-top:0">{"Your year in the grow diary as story images and a short video: grows, days tracked, favourite strain, climate and your busiest month. Ready to share." if en else "Dein Jahr im Grow-Tagebuch als Story-Bilder und kurzes Video: Grows, dokumentierte Tage, Lieblingssorte, Klima und dein aktivster Monat. Fertig zum Teilen."}</p>
@@ -360,8 +366,9 @@ def seite(s):
   <script src="{p}zeitraffer.js?v=1"></script>
   <script src="{p}grow-jahr.js?v=1"></script>
   <script src="{p}abzeichen.js?v=2"></script>
+  <script src="{p}grow-bericht.js?v=1"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="{p}menue.js?v=27"></script>
+  <script src="{p}menue.js?v=28"></script>
 </body>
 </html>
 '''

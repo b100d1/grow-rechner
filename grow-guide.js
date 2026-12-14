@@ -24,7 +24,10 @@
     mail: "", mailLink: "", zurRechner: "open", taeglich: "every day",
     hinweis: "Guide values for beginners. Every plant is different, so always look at your plant first.", geplant: "planned",
     wieder: "Show Grow Guide again", einrichten: "Set up my Grow Guide",
-    push: "📲 Every morning as a push notification on your phone", pushLink: "today.html#ggPush"
+    push: "📲 Every morning as a push notification on your phone", pushLink: "today.html#ggPush",
+    giessen: "Watering reminder", giessAus: "off", giessAlle: n => n === 1 ? "every day" : `every ${n} days`,
+    giessHeute: "💧 Watering day today", giessNaechst: (tag, n) => `💧 Next watering: ${tag} (in ${n} day${n === 1 ? "" : "s"})`,
+    giessZuletzt: d => `last watered ${d}`, gegossen: "Watered ✓", giessPush: "Also in your morning push notification."
   } : {
     teaserTitel: "🌱 Neu: Dein täglicher Grow-Guide",
     teaserText: "Keimdatum eintragen und jeden Tag sehen, was ansteht: toppen, herunterbinden, entlauben, Trichome prüfen. Mit Zeitstrahl über deinen ganzen Grow.",
@@ -34,7 +37,10 @@
     mail: "📬 Lieber jeden Morgen per Mail? Täglicher Grow-Guide per Mail", mailLink: "newsletter.html", zurRechner: "öffnen", taeglich: "täglich",
     hinweis: "Richtwerte für Einsteiger. Jede Pflanze ist anders, schau immer zuerst auf deine Pflanze.", geplant: "geplant",
     wieder: "Grow-Guide wieder anzeigen", einrichten: "Grow-Guide einrichten",
-    push: "📲 Jeden Morgen als Push-Nachricht aufs Handy, ohne E-Mail", pushLink: "heute.html#ggPush"
+    push: "📲 Jeden Morgen als Push-Nachricht aufs Handy, ohne E-Mail", pushLink: "heute.html#ggPush",
+    giessen: "Gieß-Erinnerung", giessAus: "aus", giessAlle: n => n === 1 ? "jeden Tag" : `alle ${n} Tage`,
+    giessHeute: "💧 Heute ist Gießtag", giessNaechst: (tag, n) => `💧 Nächstes Gießen: ${tag} (in ${n} Tag${n === 1 ? "" : "en"})`,
+    giessZuletzt: d => `zuletzt gegossen am ${d}`, gegossen: "Gegossen ✓", giessPush: "Steht auch in deiner Push-Nachricht am Morgen."
   };
 
   const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -107,6 +113,13 @@
   karte.id = "growGuide";
   if (platz) platz.appendChild(karte); else ziel.before(karte);
 
+  if (!document.getElementById("ggGiessStil")) {
+    const st = document.createElement("style"); st.id = "ggGiessStil";
+    st.textContent = `.gg-giess{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin:.9rem 0 .2rem;padding:.7rem .9rem;border-radius:14px;border:1px solid var(--border);background:rgba(59,125,216,.10)}
+      .gg-giess small{display:block;color:var(--muted);font-size:.8rem;margin-top:.15rem}.gg-giess-jetzt{border-color:#5aa0f0;background:rgba(59,125,216,.22)}
+      .gg-giess button{flex:none;border:0;border-radius:999px;padding:.45rem .9rem;background:#5aa0f0;color:#06121f;font:inherit;font-weight:700;cursor:pointer}`;
+    document.head.appendChild(st);
+  }
   const FARBEN = { keimen: "#cde3c9", keimling: "#9fc7a8", wachstum: "#5f9e6e", stretch: "#c9a227", bluete: "#b4542d", reife: "#5a3a5e", trocknen: "#8a8f80" };
 
   const typVon = v => (v.auto ? "auto" : "photo") + (v.outdoor ? "Out" : "");
@@ -116,17 +129,43 @@
       <div><label for="ggStart">${T.start}</label><input id="ggStart" type="date" value="${v.start || heute}" max="${heute}"></div>
       <div style="grid-column:1/-1"><label for="ggTyp">${T.typ}</label><select id="ggTyp">${[["photo", T.photo], ["auto", T.auto], ["photoOut", T.photoOut], ["autoOut", T.autoOut]].map(([k, n]) => `<option value="${k}"${typVon(v) === k ? " selected" : ""}>${n}</option>`).join("")}</select></div>
       <div><label for="ggMedium">${T.medium}</label><select id="ggMedium">${["erde", "coco", "hydro"].map(m => `<option value="${m}"${(v.medium || "erde") === m ? " selected" : ""}>${T[m]}</option>`).join("")}</select></div>
+      <div><label for="ggGiess">${T.giessen}</label><select id="ggGiess">${[0, 1, 2, 3, 4, 5, 7].map(n => `<option value="${n}"${(v.giessAlle || 0) === n ? " selected" : ""}>${n ? T.giessAlle(n) : T.giessAus}</option>`).join("")}</select></div>
       <div id="ggBluetefeld"${v.auto || v.outdoor ? " hidden" : ""}><label for="ggBluete">${T.bluete} <small>${EN ? "(if switched)" : "(falls umgestellt)"}</small></label><input id="ggBluete" type="date" value="${v.bluete || ""}" max="${heute}"></div>
     </div>`;
   }
   function formWerte(alt) {
     const typ = document.getElementById("ggTyp").value, auto = /^auto/.test(typ), outdoor = /Out$/.test(typ);
     return { ...(alt || {}), an: true, start: document.getElementById("ggStart").value || heute, auto, outdoor, medium: document.getElementById("ggMedium").value,
-      bluete: auto || outdoor ? null : (document.getElementById("ggBluete").value || null), erledigt: (alt && alt.erledigt) || {} };
+      bluete: auto || outdoor ? null : (document.getElementById("ggBluete").value || null), erledigt: (alt && alt.erledigt) || {},
+      giessAlle: Number((document.getElementById("ggGiess") || {}).value) || 0, giessZuletzt: (alt && alt.giessZuletzt) || null };
+  }
+
+  // Letztes Gießen aus dem Grow-Tagebuch (Einträge mit Wassermenge) übernehmen, wenn es neuer ist
+  function giessAusTagebuch(s) {
+    try {
+      const D = JSON.parse(localStorage.getItem("grow-rechner:tagebuch2") || "null"), aktiv = localStorage.getItem("grow-rechner:tagebuch2-aktiv");
+      if (!D || !Array.isArray(D.eintraege)) return false;
+      const tage = D.eintraege.filter(e => e.wasser != null && (!aktiv || e.grow === aktiv) && e.datum <= heute).map(e => e.datum).sort();
+      const letzt = tage[tage.length - 1];
+      if (letzt && (!s.giessZuletzt || letzt > s.giessZuletzt)) { s.giessZuletzt = letzt; return true; }
+    } catch (e) {}
+    return false;
+  }
+  const datumKurz = d => new Date(d + "T12:00:00").toLocaleDateString(EN ? "en-GB" : "de-DE", { weekday: "short", day: "numeric", month: "numeric" });
+  function giessBlock(s) {
+    if (!s.giessAlle) return { html: "", faellig: false };
+    const seit = s.giessZuletzt ? tageZwischen(s.giessZuletzt, heute) : null;
+    const faellig = seit === null || seit >= s.giessAlle;
+    const naechst = faellig ? 0 : s.giessAlle - seit;
+    const tagName = new Date(Date.now() + naechst * 864e5).toLocaleDateString(EN ? "en-GB" : "de-DE", { weekday: "long" });
+    return { faellig, html: `<div class="gg-giess${faellig ? " gg-giess-jetzt" : ""}"><div><b>${faellig ? T.giessHeute : T.giessNaechst(tagName, naechst)}</b>
+      <small>${T.giessAlle(s.giessAlle)}${s.giessZuletzt ? " · " + T.giessZuletzt(datumKurz(s.giessZuletzt)) : ""}</small></div>
+      ${faellig ? `<button type="button" data-gg="gegossen">${T.gegossen}</button>` : ""}</div>` };
   }
 
   function zeichne() {
     const s = lesen();
+    if (s && s.giessAlle && giessAusTagebuch(s)) schreiben(s);
     if (s && s.an === false) {
       spiegeln(null, 0);
       karte.className = "";
@@ -155,10 +194,12 @@
       <div><b>${sicher(a.titel)}</b>${a.taeglich ? `<span class="gg-tag">${T.taeglich}</span>` : ""}<p>${sicher(a.text)}${a.link ? ` <a href="${a.link}">${T.zurRechner} →</a>` : ""}</p>
       ${a.skizze ? `<div class="gg-skizze">${GROWGUIDE.skizze(a.skizze, EN ? "en" : "de")}</div>` : ""}</div></li>`).join("");
     const alleFertig = aufgaben.length && aufgaben.every(ok);
-    spiegeln(s, aufgaben.filter(a => !ok(a)).length);
+    const giess = giessBlock(s);
+    spiegeln(s, aufgaben.filter(a => !ok(a)).length + (giess.faellig ? 1 : 0));
     karte.innerHTML = `<div class="gg-kopf"><small>${T.heute}</small><h2>${sicher(r.tagText)}</h2><p>${sicher(r.ernteText)}${s.bluete || s.auto || s.outdoor ? "" : ` (${T.geplant})`}${s.outdoor ? " · 🌤 Outdoor" : ""}</p>
         <div class="gg-zeit">${balken}<i class="gg-pin" style="left:calc(${pin}% - 2px)"></i></div>
         <div class="gg-leg">${leg}</div></div>
+      ${giess.html}
       ${alleFertig ? `<p class="gg-alle">${T.alleFertig}</p>` : ""}
       <ul class="gg-liste">${liste}</ul>
       <div class="gg-fuss">${!s.auto && !s.outdoor && !s.bluete && r.tage >= 21 ? `<button type="button" data-gg="umgestellt">${T.umgestellt}</button>` : ""}
@@ -182,6 +223,7 @@
     const s = lesen();
     if (k === "los" || k === "speichern") { schreiben(formWerte(s)); zeichne(); }
     else if (k === "umgestellt" && s) { s.bluete = heute; schreiben(s); zeichne(); }
+    else if (k === "gegossen" && s) { s.giessZuletzt = heute; schreiben(s); zeichne(); }
     else if (k === "oeffnen") { document.getElementById("ggEinrichten").hidden = false; document.getElementById("ggTeaserFuss").hidden = true; }
     else if (k === "einst") { const el = document.getElementById("ggEinst"); el.hidden = !el.hidden; }
     else if (k === "aus") { schreiben({ ...(s || {}), an: false }); zeichne(); }

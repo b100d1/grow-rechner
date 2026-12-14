@@ -130,6 +130,16 @@ def waechter_inhalt(en):
         <label><input type="checkbox" id="zwLuefter"> {t("Lüfter über das Mikrofon überwachen (nichts wird aufgenommen)", "Monitor the fan via microphone (nothing is recorded)")}</label>
         <label><input type="checkbox" id="zwTon"> {t("Piepton bei Alarm", "Beep on alert")}</label>
       </div>
+      <div style="margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--border)">
+        <b>📡 {t("Klima-Sensor (optional)", "Climate sensor (optional)")}</b>
+        <p class="ideal" style="text-align:left;font-size:.85rem;margin:.3rem 0 .6rem">{t(f"Ein Bluetooth-Thermometer wie das Xiaomi LYWSD03MMC (siehe <a href=\'klima-live.html\'>Live-Klima</a>). Der Wächter meldet, wenn Luftfeuchte oder Temperatur 20 Minuten lang außerhalb deiner Grenzen liegen.", f"A Bluetooth thermometer like the Xiaomi LYWSD03MMC (see <a href=\'live-climate.html\'>live climate</a>). The guard alerts you when humidity or temperature stay outside your limits for 20 minutes.")}</p>
+        <div class="eingaben">
+          <div><label for="zwRhMax">{t("Luftfeuchte höchstens", "Humidity max")} <small>(%)</small></label><input id="zwRhMax" type="number" inputmode="numeric" min="30" max="95" value="65"></div>
+          <div><label for="zwTMin">{t("Temperatur mindestens", "Temperature min")} <small>(°C)</small></label><input id="zwTMin" type="number" inputmode="numeric" min="0" max="30" value="16"></div>
+          <div><label for="zwTMax">{t("Temperatur höchstens", "Temperature max")} <small>(°C)</small></label><input id="zwTMax" type="number" inputmode="numeric" min="15" max="45" value="30"></div>
+        </div>
+        <p style="margin:.7rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center"><button type="button" class="zuruecksetzen" id="zwSensor">📡 {t("Sensor verbinden", "Connect sensor")}</button><span class="teilen-info" id="zwSensorInfo"></span></p>
+      </div>
       <div style="margin-top:1rem"><label for="zwNtfy">{t("Push aufs eigene Handy (ntfy-Thema, optional)", "Push to your own phone (ntfy topic, optional)")}</label>
         <div style="display:flex;gap:.5rem"><input id="zwNtfy" type="text" maxlength="40" autocomplete="off" placeholder="grow-…" style="flex:1"><button type="button" class="zuruecksetzen" id="zwNtfyNeu">{t("Neues Thema", "New topic")}</button></div>
         <p class="ideal" id="zwNtfyLink" style="text-align:left;font-size:.85rem;margin:.4rem 0 0"></p>
@@ -165,7 +175,8 @@ def waechter_inhalt(en):
       <p style="margin-bottom:0" class="ideal">{t("Beta: Die Erkennung hängt von der Kamera ab. Eine winzige Status-LED erkennt sie nicht immer. Fotos und Protokoll bleiben nur auf dem Wächter-Handy.", "Beta: detection depends on the camera. A tiny status LED isn't always detected. Photos and log stay only on the guard phone.")}</p>
     </section>
     <div id="zwSchwarz" hidden tabindex="-1" style="position:fixed;inset:0;background:#000;z-index:9999;display:none;align-items:flex-end;justify-content:center;padding-bottom:2rem;cursor:pointer"><span id="zwDunkelText" style="color:#1d2a20;font-size:.9rem">{t("Zeltwächter läuft · Tippen zum Anzeigen", "Tent guard running · tap to show")}</span></div>
-    <script src="{p}zeltwaechter.js?v=2"></script>'''
+    <script src="{p}ble-sensor.js?v=1"></script>
+    <script src="{p}zeltwaechter.js?v=3"></script>'''
 
 
 # ---------------------------------------------------------------- Sprachsteuerung
@@ -289,7 +300,7 @@ SEITEN = [
               ("How often can I check?", "Up to 3 times per day. From week 6 of flower, checking every 2 to 3 days is enough.")]),
     dict(datei="zeltwaechter.html", lang="de", gegenstueck="en/tent-guard.html", bild="zelt-rechner", og_typ="website",
          titel="Zeltwächter: Altes Handy bewacht dein Growzelt",
-         beschreibung="Altes Handy ins Zelt, Seite öffnen, fertig: Der Zeltwächter erkennt Lichtlecks in der Dunkelphase, prüft die Zeitschaltuhr, merkt, wenn der Lüfter ausfällt, und macht automatisch einen Zeitraffer. Kostenlos, ohne App.",
+         beschreibung="Altes Handy ins Zelt, Seite öffnen, fertig: Der Zeltwächter erkennt Lichtlecks in der Dunkelphase, prüft Zeitschaltuhr und Lüfter, meldet Stromausfall und mit Bluetooth-Sensor auch zu hohe Luftfeuchte. Dazu ein automatischer Zeitraffer. Kostenlos, ohne App.",
          h1="Zeltwächter", intro="Dein altes Handy liegt in der Schublade? Leg es ins Zelt. Es meldet Lichtlecks in der Dunkelphase und Probleme mit Zeitschaltuhr oder Lüfter, und es macht nebenbei einen Zeitraffer deiner Pflanzen.",
          inhalt=waechter_inhalt(False),
          links=[("tagebuch.html", "Grow-Tagebuch", "Fotos, Notizen und Messwerte für jeden Grow."), ("strompreis-lichtplan.html", "Strompreis-Lichtplan", "Die günstigste Zeit für deine Lampe."), ("ratgeber-bluetezeit.html", "Blütezeit", "Warum die Dunkelphase in der Blüte so wichtig ist.")],

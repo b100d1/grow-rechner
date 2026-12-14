@@ -145,6 +145,9 @@
   const a = document.createElement("script");
   a.src = ich.src.replace(/menue\.js(\?.*)?$/, "animationen.js?v=2"); a.defer = true; document.head.appendChild(a);
   document.body.appendChild(r);
+  // Einmaliger Hinweis „Neu seit deinem letzten Besuch“
+  const n = document.createElement("script");
+  n.src = ich.src.replace(/menue\.js(\?.*)?$/, "neuigkeiten.js?v=1"); n.defer = true; document.head.appendChild(n);
   // Meine Startseite: Kacheln auf der Startseite, Stern auf den Rechner-Seiten
   if (window.__msName || document.body.classList.contains("neu-start")) {
     const m = document.createElement("script");

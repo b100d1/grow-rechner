@@ -53,7 +53,7 @@
   window.WAECHTER_TEST = { helligkeit, lichtAn, istLeck, sollAn, pegel };
 
   // ---------- Einstellungen ----------
-  const felder = ["zwAn", "zwDauer", "zwIntervall", "zwLeck", "zwLuefter", "zwTon", "zwNtfy"];
+  const felder = ["zwAn", "zwDauer", "zwIntervall", "zwLeck", "zwLuefter", "zwTon", "zwNtfy", "zwRhMax", "zwTMin", "zwTMax"];
   function laden() {
     try {
       const g = JSON.parse(localStorage.getItem(KEY) || "{}");
@@ -90,9 +90,11 @@
   const alle = store => new Promise(ok => { const r = db.transaction(store).objectStore(store).getAll(); r.onsuccess = () => ok(r.result || []); r.onerror = () => ok([]); });
 
   // ---------- Protokoll und Alarme ----------
-  const SYMBOL = { an: "💡", aus: "🌙", leck: "⚠️", plan: "⏰", luefter: "🌀", start: "▶️", stopp: "⏹️", info: "ℹ️" };
+  const SYMBOL = { an: "💡", aus: "🌙", leck: "⚠️", plan: "⏰", luefter: "🌀", start: "▶️", stopp: "⏹️", info: "ℹ️", klima: "🌡️", schimmel: "💦" };
+  let letzteZeit = 0;   // eindeutiger Schlüssel, auch bei mehreren Einträgen in derselben Millisekunde
   async function protokoll(art, text, alarm) {
-    const e = { t: Date.now(), art, text };
+    letzteZeit = Math.max(Date.now(), letzteZeit + 1);
+    const e = { t: letzteZeit, art, text };
     if (db) await tx("log", "readwrite", s => s.put(e)).catch(() => {});
     logZeigen();
     if (alarm) melden(text);
@@ -122,6 +124,48 @@
     const fotos = await alle("fotos");
     $("zwFotoZahl").textContent = fotos.length ? t(`${fotos.length} Fotos gespeichert, ältestes vom ${datumZeit(new Date(fotos[0].t))}.`, `${fotos.length} photos saved, oldest from ${datumZeit(new Date(fotos[0].t))}.`) : t("Noch keine Fotos.", "No photos yet.");
     $("zwVideoKnopf").disabled = fotos.length < 4;
+  }
+
+  // ---------- Klima-Sensor (Bluetooth, optional) ----------
+  const fmt1 = n => Number(n).toLocaleString(EN ? "en-US" : "de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  let sensor = null, klima = null;               // klima = { temp, rh, t }
+  const klimaWerte = [];                         // für Min/Max der Nacht
+  $("zwSensor").addEventListener("click", async () => {
+    if (!window.BLE_SENSOR) return;
+    if (sensor) { sensor.trennen(); sensor = null; klima = null; $("zwSensor").textContent = "📡 " + t("Sensor verbinden", "Connect sensor"); $("zwSensorInfo").textContent = ""; return; }
+    sensor = await BLE_SENSOR.verbinden({
+      en: EN,
+      beiWert: (temp, rh) => { klima = { temp, rh, t: Date.now() }; klimaWerte.push(klima); if (klimaWerte.length > 3000) klimaWerte.shift(); $("zwSensorInfo").textContent = `🌡️ ${fmt1(temp)} °C · ${Math.round(rh)} %`; },
+      beiStatus: (text) => { if (text) $("zwSensorInfo").textContent = text; }
+    });
+    if (sensor) $("zwSensor").textContent = "✕ " + t("Sensor trennen", "Disconnect sensor");
+  });
+  // Grenzwerte: erst Alarm, wenn sie 20 Minuten am Stück überschritten sind
+  function klimaPruefen(jetzt) {
+    if (!klima) return;
+    if (jetzt - klima.t > 10 * 60e3) {
+      if (!zustand.sensorWeg) { zustand.sensorWeg = true; protokoll("info", t("Seit 10 Minuten keine Werte vom Klima-Sensor.", "No readings from the climate sensor for 10 minutes.")); }
+      return;
+    }
+    zustand.sensorWeg = false;
+    const rhMax = +$("zwRhMax").value || 65, tMin = +$("zwTMin").value || 16, tMax = +$("zwTMax").value || 30;
+    const pruef = (schl, raus, text) => {
+      if (raus) { zustand[schl] = zustand[schl] || jetzt; if (jetzt - zustand[schl] >= 20 * 60e3 && !zustand[schl + "Gemeldet"]) { zustand[schl + "Gemeldet"] = true; protokoll(schl === "rh" ? "schimmel" : "klima", text, true); } }
+      else { zustand[schl] = 0; zustand[schl + "Gemeldet"] = false; }
+    };
+    pruef("rh", klima.rh > rhMax, t(`Luftfeuchte seit 20 Minuten über ${rhMax} % (jetzt ${Math.round(klima.rh)} %). Schimmelgefahr, Abluft oder Entfeuchter prüfen!`, `Humidity above ${rhMax} % for 20 minutes (now ${Math.round(klima.rh)} %). Mould risk, check exhaust or dehumidifier!`));
+    pruef("tHoch", klima.temp > tMax, t(`Temperatur seit 20 Minuten über ${tMax} °C (jetzt ${fmt1(klima.temp)} °C). Abluft prüfen!`, `Temperature above ${tMax} °C for 20 minutes (now ${fmt1(klima.temp)} °C). Check the exhaust!`));
+    pruef("tTief", klima.temp < tMin, t(`Temperatur seit 20 Minuten unter ${tMin} °C (jetzt ${fmt1(klima.temp)} °C). Heizung prüfen!`, `Temperature below ${tMin} °C for 20 minutes (now ${fmt1(klima.temp)} °C). Check the heating!`));
+    // stündlich ein Klima-Eintrag ins Protokoll
+    if (jetzt - (zustand.klimaLog || 0) >= 60 * 60e3) { zustand.klimaLog = jetzt; protokoll("klima", `${fmt1(klima.temp)} °C · ${Math.round(klima.rh)} %`); }
+  }
+  window.WAECHTER_TEST.sensorWert = (temp, rh, zeit) => { klima = { temp, rh, t: zeit || Date.now() }; klimaWerte.push(klima); };
+  window.WAECHTER_TEST.klimaPruefen = zeit => klimaPruefen(zeit);
+  function nachtKlima(seit) {
+    const w = klimaWerte.filter(k => k.t >= seit);
+    if (!w.length) return "";
+    const min = k => Math.min(...w.map(x => x[k])), max = k => Math.max(...w.map(x => x[k]));
+    return t(` Klima: ${fmt1(min("temp"))} bis ${fmt1(max("temp"))} °C, ${Math.round(min("rh"))} bis ${Math.round(max("rh"))} %.`, ` Climate: ${fmt1(min("temp"))} to ${fmt1(max("temp"))} °C, ${Math.round(min("rh"))} to ${Math.round(max("rh"))} %.`);
   }
 
   // ---------- Überwachung ----------
@@ -221,9 +265,9 @@
       if (an && zustand.dunkelStart) {
         const min = Math.round((+jetzt - zustand.dunkelStart) / 60e3);
         const dauerText = `${Math.floor(min / 60)} h ${min % 60} min`;
-        const bericht = zustand.dunkelLecks
+        const bericht = (zustand.dunkelLecks
           ? t(`Dunkelphase vorbei: ${dauerText}, ${zustand.dunkelLecks}× Licht erkannt. Protokoll ansehen!`, `Dark period over: ${dauerText}, light detected ${zustand.dunkelLecks}×. Check the log!`)
-          : t(`Dunkelphase vorbei: ${dauerText}, keine Lichtlecks. 👍`, `Dark period over: ${dauerText}, no light leaks. 👍`);
+          : t(`Dunkelphase vorbei: ${dauerText}, keine Lichtlecks. 👍`, `Dark period over: ${dauerText}, no light leaks. 👍`)) + nachtKlima(zustand.dunkelStart);
         protokoll("info", bericht);
         melden(bericht, true);
         zustand.dunkelStart = 0;
@@ -273,8 +317,9 @@
       }
     }
 
+    klimaPruefen(+jetzt);
     $("zwStatus").innerHTML = `${an ? "💡 " + t("Licht an", "Light on") : "🌙 " + t("Licht aus", "Light off")} · ${t("Helligkeit", "Brightness")} ${Math.round(m.mittel)}` +
-      (laut !== null ? ` · ${t("Pegel", "Level")} ${Math.round(laut)} dB` : "") + ` · ${zeitText(jetzt)}`;
+      (laut !== null ? ` · ${t("Pegel", "Level")} ${Math.round(laut)} dB` : "") + (klima ? ` · 🌡️ ${fmt1(klima.temp)} °C ${Math.round(klima.rh)} %` : "") + ` · ${zeitText(jetzt)}`;
     $("zwDunkelText").textContent = (an ? "💡" : "🌙") + " " + t("Zeltwächter läuft", "Tent guard running") + " · " + zeitText(jetzt);
   }
 
@@ -284,7 +329,8 @@
     cv.getContext("2d").drawImage(video, 0, 0, cv.width, cv.height);
     const blob = await new Promise(ok => cv.toBlob(ok, "image/jpeg", 0.8));
     if (!blob || !db) return;
-    await tx("fotos", "readwrite", s => s.put({ t: Date.now(), blob, leck })).catch(() => protokoll("info", t("Speicher voll? Foto nicht gespeichert.", "Storage full? Photo not saved.")));
+    const k = klima && Date.now() - klima.t < 10 * 60e3 ? { temp: klima.temp, rh: klima.rh } : {};
+    await tx("fotos", "readwrite", s => s.put({ t: Date.now(), blob, leck, ...k })).catch(() => protokoll("info", t("Speicher voll? Foto nicht gespeichert.", "Storage full? Photo not saved.")));
     logZeigen();
   }
 
@@ -326,7 +372,8 @@
       let b = null;
       try { b = await createImageBitmap(bilder[i].blob); } catch (e) { continue; }
       g.drawImage(b, 0, 0, W, H); b.close && b.close();
-      g.fillStyle = "#e9f2ea"; g.font = "600 40px system-ui, sans-serif"; g.fillText(datumZeit(new Date(bilder[i].t)), 40, H + 75);
+      g.fillStyle = "#e9f2ea"; g.font = "600 40px system-ui, sans-serif";
+      g.fillText(datumZeit(new Date(bilder[i].t)) + (bilder[i].temp != null ? `  ·  ${fmt1(bilder[i].temp)} °C  ${Math.round(bilder[i].rh)} %` : ""), 40, H + 75);
       g.fillStyle = "#9be15d"; g.textAlign = "right"; g.fillText("grow-rechner.com", W - 40, H + 75); g.textAlign = "left";
       $("zwVideoInfo").textContent = t("Video wird erstellt … ", "Creating video … ") + Math.round(i / bilder.length * 100) + " %";
       await new Promise(ok => setTimeout(ok, proBild * 1000 / 30));

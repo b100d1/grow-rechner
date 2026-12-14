@@ -60,6 +60,16 @@
         <label><input type="checkbox" id="zwLuefter"> Monitor the fan via microphone (nothing is recorded)</label>
         <label><input type="checkbox" id="zwTon"> Beep on alert</label>
       </div>
+      <div style="margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--border)">
+        <b>📡 Climate sensor (optional)</b>
+        <p class="ideal" style="text-align:left;font-size:.85rem;margin:.3rem 0 .6rem">A Bluetooth thermometer like the Xiaomi LYWSD03MMC (see <a href='live-climate.html'>live climate</a>). The guard alerts you when humidity or temperature stay outside your limits for 20 minutes.</p>
+        <div class="eingaben">
+          <div><label for="zwRhMax">Humidity max <small>(%)</small></label><input id="zwRhMax" type="number" inputmode="numeric" min="30" max="95" value="65"></div>
+          <div><label for="zwTMin">Temperature min <small>(°C)</small></label><input id="zwTMin" type="number" inputmode="numeric" min="0" max="30" value="16"></div>
+          <div><label for="zwTMax">Temperature max <small>(°C)</small></label><input id="zwTMax" type="number" inputmode="numeric" min="15" max="45" value="30"></div>
+        </div>
+        <p style="margin:.7rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center"><button type="button" class="zuruecksetzen" id="zwSensor">📡 Connect sensor</button><span class="teilen-info" id="zwSensorInfo"></span></p>
+      </div>
       <div style="margin-top:1rem"><label for="zwNtfy">Push to your own phone (ntfy topic, optional)</label>
         <div style="display:flex;gap:.5rem"><input id="zwNtfy" type="text" maxlength="40" autocomplete="off" placeholder="grow-…" style="flex:1"><button type="button" class="zuruecksetzen" id="zwNtfyNeu">New topic</button></div>
         <p class="ideal" id="zwNtfyLink" style="text-align:left;font-size:.85rem;margin:.4rem 0 0"></p>
@@ -95,7 +105,8 @@
       <p style="margin-bottom:0" class="ideal">Beta: detection depends on the camera. A tiny status LED isn't always detected. Photos and log stay only on the guard phone.</p>
     </section>
     <div id="zwSchwarz" hidden tabindex="-1" style="position:fixed;inset:0;background:#000;z-index:9999;display:none;align-items:flex-end;justify-content:center;padding-bottom:2rem;cursor:pointer"><span id="zwDunkelText" style="color:#1d2a20;font-size:.9rem">Tent guard running · tap to show</span></div>
-    <script src="../zeltwaechter.js?v=2"></script>
+    <script src="../ble-sensor.js?v=1"></script>
+    <script src="../zeltwaechter.js?v=3"></script>
 
     <section class="card passende">
       <h2>Calculate it</h2>
@@ -164,7 +175,7 @@
     <br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
   </footer>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
-  <script src="../menue.js?v=27"></script>
+  <script src="../menue.js?v=28"></script>
   <script src="../ui.js"></script>
 </body>
 </html>

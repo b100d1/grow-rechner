@@ -43,6 +43,8 @@ const GRUPPEN = [
     ["Controller-Import", "Messdaten (CSV) z. B. vom VIVOSUN GrowHub direkt ins Tagebuch."],
     ["Zeltwächter", "Altes Handy im Zelt meldet Lichtlecks, Zeitschaltuhr- und Lüfterprobleme.", true],
     ["Grow-Abzeichen", "Abzeichen für gute Gewohnheiten, als Story-Bild zum Teilen.", true],
+    ["Grow-Bericht als PDF", "Der ganze Grow mit Kurven, Fotos und Notizen zum Aufheben.", true],
+    ["Gieß-Erinnerung", "Eigener Rhythmus im Grow-Guide, auch per Push.", true],
     ["Zeitraffer", "Aus den Tagebuch-Fotos ein Video im Story-Format."],
     ["Dein Grow-Jahr", "Jahresrückblick als Story-Bilder und Video zum Teilen."],
     ["Mutterpflanzen & Stammbaum", "Stecklinge, eigene Kreuzungen und Stammbaum über Generationen."],
@@ -63,6 +65,7 @@ const GRUPPEN = [
     ["Widgets", "Rechner und Düngepläne direkt auf der eigenen Vereinsseite."]]],
   ["#c9dccd", "📱", "Technik & Komfort", [
     ["Wie eine App", "Auf den Startbildschirm legen, funktioniert auch offline, Kurzbefehle am Symbol."],
+    ["Meine Startseite", "Lieblingsrechner anpinnen, Bereiche ausblenden.", true],
     ["App-Leiste & Suche", "Start, Rechner, Mein Grow, Diagnose immer griffbereit, Suche über alles."],
     ["Dunkel & hell", "Grow-Room-Look mit Lichtstaub und LED-Effekten, auf Wunsch hell."],
     ["Datenschutz", "Kein Konto, deine Grow-Daten bleiben auf deinem Gerät."],
