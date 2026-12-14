@@ -1,0 +1,36 @@
+{
+ "hook": [
+  "Mehr aus",
+  "deiner",
+  "Pflanze",
+  "rausholen?",
+  "Nutz den Grow-Rechner. Kostenlos."
+ ],
+ "hookGroesse": 104,
+ "szenen": [
+  {
+   "k": "vpd",
+   "chip": "Klima",
+   "z1": "VPD im grünen Bereich,",
+   "z2": "mehr Wachstum."
+  },
+  {
+   "k": "duenger",
+   "chip": "Dünger",
+   "z1": "Genau die richtige Menge,",
+   "z2": "kein Rätselraten."
+  },
+  {
+   "k": "licht",
+   "chip": "Licht",
+   "z1": "Licht messen,",
+   "z2": "jede Ecke nutzen."
+  },
+  {
+   "k": "vergleich",
+   "chip": "Vergleich",
+   "z1": "Grows vergleichen,",
+   "z2": "Ertrag steigern."
+  }
+ ]
+}
