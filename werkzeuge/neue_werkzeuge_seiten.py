@@ -329,6 +329,124 @@ def fern_inhalt(en):
     <script src="{p}fernblick.js?v=2"></script>'''
 
 
+# ---------------------------------------------------------------- Geruchs-Ampel
+def geruch_inhalt(en):
+    t = lambda de, e: e if en else de
+    p = "../" if en else ""
+    return f'''
+    <section class="card" id="geruchAmpel">
+      <div><label for="grOrt">{t("Ort oder Postleitzahl", "Town or ZIP code")}</label>
+        <div style="display:flex;gap:.5rem"><input id="grOrt" type="text" autocomplete="off" style="flex:1"><button type="button" class="teilen-knopf" id="grSuchen">{t("Los", "Go")}</button></div>
+        <p style="margin:.4rem 0 0"><button type="button" class="zuruecksetzen" id="grStandort">📍 {t("Mein Standort", "My location")}</button></p></div>
+      <div class="eingaben" style="margin-top:.9rem">
+        <div><label for="grRichtung">{t("Wo wohnt der Nachbar? (Himmelsrichtung von der Pflanze aus)", "Where's the neighbour? (direction from the plant)")}</label><select id="grRichtung" class="kein-segment"></select></div>
+        <div><label for="grPhase">{t("Phase", "Stage")}</label><select id="grPhase"><option value="wachstum">{t("Wachstum", "Veg")}</option><option value="bluete" selected>{t("Blüte", "Flower")}</option><option value="spaet">{t("Späte Blüte", "Late flower")}</option></select></div>
+      </div>
+      <p class="ideal" id="grStatus" aria-live="polite" style="text-align:left;margin:.7rem 0 0"></p>
+      <div id="grErgebnis" hidden style="margin-top:1rem">
+        <div id="grJetzt"></div>
+        <h3 style="margin:1.1rem 0 .4rem">{t("Die nächsten 48 Stunden", "Next 48 hours")}</h3>
+        <div id="grVerlauf" class="gr-verlauf"></div>
+        <p class="ideal" style="text-align:left;font-size:.8rem;margin:.3rem 0 0">{t("Pfeil: wohin der Wind zieht. Farbe: Geruch Richtung Nachbar (grün wenig, gelb etwas, rot viel).", "Arrow: where the wind blows to. Colour: smell toward the neighbour (green little, yellow some, red a lot).")}</p>
+        <p id="grTipp" style="margin:.9rem 0 0"></p>
+      </div>
+      <style>.gr-verlauf{{display:grid;grid-template-columns:repeat(8,1fr);gap:.3rem}}.gr-b{{display:flex;flex-direction:column;align-items:center;gap:.15rem;font-size:.72rem;color:var(--muted)}}.gr-b span{{width:100%;height:26px;border-radius:7px}}.gr-b small{{font-size:.68rem;white-space:nowrap}}.gr-b i{{font-style:normal;font-size:1rem;color:var(--text)}}</style>
+    </section>
+
+    <section class="card">
+      <h2>{t("So hältst du den Geruch klein", "How to keep the smell down")}</h2>
+      <ul>
+        <li>{t("Arbeiten an der Pflanze (Entlauben, Ernten) auf Zeiten legen, in denen der Wind vom Nachbarn weg weht. Berührte Blüten riechen am stärksten.", "Do plant work (defoliating, harvesting) when the wind blows away from the neighbour. Touched buds smell the most.")}</li>
+        <li>{t("Windstille Abende sind tückisch: Der Geruch steht dann rund um die Pflanze.", "Calm evenings are tricky: the smell lingers all around the plant.")}</li>
+        <li>{t("Duftende Nachbarpflanzen wie Lavendel, Rosmarin oder Tomaten überdecken einen Teil.", "Fragrant companions like lavender, rosemary or tomatoes mask some of it.")}</li>
+        <li>{t("Sortenwahl: Manche Sorten riechen deutlich weniger. Beim Kauf auf „geruchsarm“ achten.", "Strain choice: some strains smell much less. Look for “low odour”.")}</li>
+      </ul>
+      <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">{t("Eine Schätzung aus Windrichtung, Windstärke und Temperatur, ohne Gewähr. Wetterdaten: <a href=\'https://open-meteo.com/\' target=\'_blank\' rel=\'noopener\'>Open-Meteo</a>. Dein Ort geht nur an Open-Meteo, nicht an uns. Pflanzen müssen vor dem Zugriff durch Kinder, Jugendliche und Dritte geschützt sein.", "An estimate from wind direction, speed and temperature, no guarantee. Weather data: <a href=\'https://open-meteo.com/\' target=\'_blank\' rel=\'noopener\'>Open-Meteo</a>. Your location is only sent to Open-Meteo, not to us. Plants must be protected from access by children, teenagers and third parties.")}</p>
+    </section>
+    <script src="{p}einheiten.js?v=1"></script>
+    <script src="{p}geruch.js?v=1"></script>'''
+
+
+# ---------------------------------------------------------------- Lichtleck-Scanner
+def leck_inhalt(en):
+    t = lambda de, e: e if en else de
+    p = "../" if en else ""
+    return f'''
+    <section class="card">
+      <h2 style="margin-top:0">{t("So suchst du Lichtlecks", "How to find light leaks")}</h2>
+      <ol>
+        <li>{t("Zimmerlicht an, Zelt zu, Growlampe aus.", "Room light on, tent closed, grow light off.")}</li>
+        <li>{t("Mit dem Handy ins Zelt (oder durch einen kleinen Spalt) und die Kamera langsam über Reißverschlüsse, Nähte, Ecken und Lüftungsöffnungen führen.", "Go into the tent with your phone (or through a small gap) and slowly move the camera over zippers, seams, corners and vents.")}</li>
+        <li>{t("Wo Licht reinkommt, leuchtet es gelb bis weiß. Mit „Spitzen halten“ bleiben gefundene Stellen sichtbar.", "Where light gets in, it glows yellow to white. With “Hold peaks” found spots stay visible.")}</li>
+      </ol>
+    </section>
+
+    <section class="card" id="lichtleckScanner">
+      <div class="eingaben">
+        <div><label for="llEmpf">{t("Empfindlichkeit", "Sensitivity")}</label><input id="llEmpf" type="range" min="40" max="230" value="150"></div>
+      </div>
+      <div class="optionen" style="margin-top:.8rem"><label><input type="checkbox" id="llHalten" checked> {t("Spitzen halten (gefundene Stellen bleiben sichtbar)", "Hold peaks (found spots stay visible)")}</label></div>
+      <p style="margin:1rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap">
+        <button type="button" class="teilen-knopf" id="llStart">🔦 {t("Scanner starten", "Start scanner")}</button>
+        <button type="button" class="zuruecksetzen" id="llStopp" hidden>⏹️ {t("Stoppen", "Stop")}</button>
+        <button type="button" class="zuruecksetzen" id="llFoto" hidden>📷 {t("Bild speichern", "Save image")}</button>
+      </p>
+      <p class="ideal" id="llInfo" aria-live="polite" style="text-align:left;margin:.7rem 0 0"></p>
+      <canvas id="llBild" hidden style="width:100%;border-radius:14px;margin-top:.6rem;background:#000;display:block"></canvas>
+      <video id="llVideo" playsinline muted hidden></video>
+    </section>
+
+    <section class="card">
+      <h2>{t("Warum das wichtig ist", "Why it matters")}</h2>
+      <p style="margin-top:0">{t("Photoperiodische Pflanzen brauchen in der Blüte 12 Stunden echte Dunkelheit. Schon kleine Lichtspalten können sie stressen, im schlimmsten Fall bilden sie Zwitterblüten mit Samen. Zum Dauer-Überwachen gibt es den <a href=\'zeltwaechter.html\'>Zeltwächter</a>.", "Photoperiod plants need 12 hours of real darkness in flower. Even small light gaps can stress them, and in the worst case they form hermaphrodite flowers with seeds. For constant monitoring use the <a href=\'tent-guard.html\'>tent guard</a>.")}</p>
+      <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">{t("Das Kamerabild wird nur auf deinem Gerät ausgewertet und nicht gespeichert oder hochgeladen.", "The camera image is only processed on your device and is not stored or uploaded.")}</p>
+    </section>
+    <script src="{p}lichtleck.js?v=1"></script>'''
+
+
+# ---------------------------------------------------------------- Vereins-Leitstand (nur DE)
+def leitstand_inhalt():
+    return '''
+    <section class="card" id="leitstand">
+      <div id="lsBildschirm" class="ls-schirm">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap"><p id="lsUebersicht" style="margin:0;font-weight:600"></p><button type="button" class="zuruecksetzen" id="lsVoll">⛶ Vollbild</button></div>
+        <p id="lsLeer" class="ideal" style="text-align:left">Noch keine Zelte. Unten Fernblick-Links hinzufügen.</p>
+        <div id="lsRaster" class="ls-raster"></div>
+      </div>
+      <h3 style="margin:1.3rem 0 .4rem">Zelt hinzufügen</h3>
+      <div class="eingaben"><div><label for="lsNeuName">Name</label><input id="lsNeuName" type="text" maxlength="30" placeholder="z. B. Zelt 3 Blüte"></div>
+        <div><label for="lsNeuLink">Fernblick-Link</label><input id="lsNeuLink" type="url" placeholder="https://grow-rechner.com/fernblick.html#…"></div></div>
+      <p style="margin:.7rem 0 0"><button type="button" class="teilen-knopf" id="lsHinzu">+ Hinzufügen</button> <span class="teilen-info" id="lsInfo"></span></p>
+      <h3 style="margin:1.3rem 0 .4rem">Leitstand auf anderem Gerät öffnen</h3>
+      <p class="ideal" style="text-align:left;margin-top:0">Mit diesem Link öffnet z. B. der Bildschirm im Vereinsraum alle Zelte. Nur an den Vorstand oder die Verantwortlichen geben.</p>
+      <div style="display:flex;gap:.5rem"><input id="lsLink" type="text" readonly style="flex:1;font-size:.85rem" aria-label="Link zum Leitstand"><button type="button" class="zuruecksetzen" id="lsKopieren">Kopieren</button></div><span class="teilen-info" id="lsLinkInfo"></span>
+      <style>
+        .ls-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.6rem;margin-top:.8rem}
+        .ls-k{border:2px solid;border-radius:16px;padding:.7rem .8rem;background:var(--card2,#18261c)}
+        .ls-kopf{display:flex;justify-content:space-between;align-items:center;gap:.4rem}.ls-kopf b{font-size:1rem}
+        .ls-punkt{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 12px currentColor}
+        .ls-werte{display:grid;grid-template-columns:1fr 1fr;gap:.15rem .5rem;margin:.5rem 0;font-weight:600;font-size:.95rem}
+        .ls-grund{font-size:.8rem;color:var(--muted);min-height:2.2em}
+        .ls-fuss{display:flex;justify-content:space-between;align-items:center;margin-top:.4rem;font-size:.82rem}.ls-fuss button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:.9rem}
+        .ls-schirm:fullscreen{background:#0b120d;padding:2rem;overflow:auto}.ls-schirm:fullscreen .ls-raster{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+        .ls-schirm:fullscreen .ls-werte{font-size:1.4rem}.ls-schirm:fullscreen .ls-kopf b{font-size:1.4rem}.ls-schirm:fullscreen #lsUebersicht{font-size:1.3rem}
+      </style>
+    </section>
+
+    <section class="card">
+      <h2>So richtet ihr den Leitstand ein</h2>
+      <ol>
+        <li>In jedes Zelt ein altes Handy mit dem <a href="zeltwaechter.html">Zeltwächter</a> legen, am besten mit Bluetooth-Thermometer.</li>
+        <li>Im Zeltwächter „Fernblick“ einschalten und den Link kopieren.</li>
+        <li>Hier jeden Link mit einem Namen hinzufügen. Fertig: Alle Zelte erscheinen mit Ampel.</li>
+        <li>Den Leitstand-Link auf einem Bildschirm im Vereinsraum öffnen und „Vollbild“ tippen.</li>
+      </ol>
+      <p><b>Ampel:</b> Grün heißt alles im Rahmen. Gelb heißt bitte prüfen (z. B. Luftfeuchte über 65 % oder länger keine Werte). Rot heißt Alarm: Lichtleck, Luftfeuchte über 70 %, unter 16 oder über 30 °C, oder der Zeltwächter sendet seit 15 Minuten nicht mehr.</p>
+      <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">Die Liste der Zelte bleibt in diesem Browser und im Leitstand-Link. Die Werte kommen aus dem Fernblick und werden dort nach 3 Tagen gelöscht. Keine Namen von Mitgliedern, keine Fotos.</p>
+    </section>
+    <script src="leitstand.js?v=1"></script>'''
+
+
 SEITEN = [
     dict(datei="strompreis-lichtplan.html", lang="de", gegenstueck="en/electricity-price-light-schedule.html", bild="stromkosten-rechner", og_typ="website",
          titel="Strompreis-Lichtplan: Licht an, wenn Strom billig ist",
@@ -450,6 +568,51 @@ SEITEN = [
               ("Who can see my remote view?", "Only people who know the link. It contains a long random ID. Don't share it publicly. In the tent guard you can create a new link anytime; the old one then shows nothing."),
               ("How long are readings stored?", "At most 3 days, then they're deleted automatically. No names, photos or accounts are stored."),
               ("What does “tent guard stopped sending” mean?", "No readings for more than 15 minutes. Usually Wi-Fi is down, the battery is empty, the browser was closed or the power in the tent went out.")]),
+    dict(datei="geruchs-ampel.html", lang="de", gegenstueck="en/smell-forecast.html", bild="erntezeit-rechner", og_typ="website",
+         titel="Geruchs-Ampel: Zieht der Geruch zum Nachbarn?",
+         beschreibung="Outdoor-Grow und Nachbarn: Die Geruchs-Ampel zeigt aus Windrichtung, Windstärke und Temperatur für die nächsten 48 Stunden, wann der Geruch Richtung Nachbar zieht und wann du am besten erntest.",
+         h1="Geruchs-Ampel", intro="Draußen in der Blüte riecht es. Die Ampel zeigt dir für die nächsten 48 Stunden, wann der Wind den Geruch zum Nachbarn trägt und wann du in Ruhe an der Pflanze arbeiten kannst.",
+         inhalt=geruch_inhalt(False),
+         links=[("outdoor-kalender.html", "Outdoor-Kalender", "Zeitplan für draußen, mit Wetterwarnungen."), ("erntezeit-rechner.html", "Erntezeit-Rechner", "Wann deine Pflanze fertig ist."), ("trichom-check.html", "Trichom-Check", "Reife per Foto prüfen.")],
+         faq=[("Wie funktioniert die Geruchs-Ampel?", "Sie holt die Windvorhersage für deinen Ort und prüft für jede Stunde, ob der Wind in Richtung deines Nachbarn weht und wie stark. Leichter Wind trägt Geruch am weitesten, starker Wind verdünnt ihn, bei Windstille steht er rund um die Pflanze. Wärme und späte Blüte verstärken alles."),
+              ("Werden meine Standortdaten gespeichert?", "Nein, nicht bei uns. Der Ort geht nur an den Wetterdienst Open-Meteo. Deine Einstellungen bleiben auf deinem Gerät."),
+              ("Hilft das auch beim Ernten?", "Ja. Die Ampel zeigt die beste Zeit am Tag, in der der Wind vom Nachbarn weg weht. Beim Ernten und Entlauben riechen die Pflanzen am stärksten.")]),
+    dict(datei="en/smell-forecast.html", lang="en", gegenstueck="geruchs-ampel.html", bild="en-harvest-calculator", og_typ="website",
+         titel="Smell Forecast: Will the Odour Drift to the Neighbours?",
+         beschreibung="Outdoor grow and neighbours: the smell forecast uses wind direction, speed and temperature for the next 48 hours to show when the odour drifts toward your neighbour and when to harvest.",
+         h1="Smell forecast", intro="Outdoor plants in flower smell. This forecast shows for the next 48 hours when the wind carries the smell toward your neighbour, and when you can work on your plant in peace.",
+         inhalt=geruch_inhalt(True),
+         links=[("harvest-calculator.html", "Harvest calculator", "When your plant will be ready."), ("trichome-check.html", "Trichome check", "Check ripeness by photo."), ("guides.html", "Guides", "Short answers to common grow questions.")],
+         faq=[("How does the smell forecast work?", "It gets the wind forecast for your location and checks every hour whether the wind blows toward your neighbour and how strongly. Light wind carries smell the furthest, strong wind dilutes it, and in calm air it lingers around the plant. Heat and late flower make everything stronger."),
+              ("Is my location stored?", "Not by us. The location only goes to the weather service Open-Meteo. Your settings stay on your device."),
+              ("Does it help with harvesting?", "Yes. It shows the best time of day when the wind blows away from the neighbour. Harvesting and defoliating release the most smell.")]),
+    dict(datei="lichtleck-scanner.html", lang="de", gegenstueck="en/light-leak-scanner.html", bild="licht-rechner", og_typ="website",
+         titel="Lichtleck-Scanner: Lichtspalten im Growzelt finden",
+         beschreibung="Mit der Handykamera Lichtlecks im Growzelt finden: Helle Stellen leuchten wie auf einem Wärmebild, gefundene Spalten bleiben sichtbar. Wichtig für die Dunkelphase in der Blüte. Kostenlos, ohne App.",
+         h1="Lichtleck-Scanner", intro="Kommt in der Dunkelphase irgendwo Licht ins Zelt? Mit der Handykamera siehst du es sofort: Helle Stellen leuchten wie auf einem Wärmebild.",
+         inhalt=leck_inhalt(False),
+         links=[("zeltwaechter.html", "Zeltwächter", "Lichtlecks rund um die Uhr überwachen."), ("licht-messen.html", "Licht messen", "PPFD mit der Handykamera."), ("ratgeber-bluetezeit.html", "Blütezeit", "Warum die Dunkelphase so wichtig ist.")],
+         faq=[("Wie finde ich Lichtlecks im Growzelt?", "Zimmerlicht an, Zelt zu, Growlampe aus. Dann mit der Handykamera im Zelt langsam über Reißverschlüsse, Nähte, Ecken und Lüftungsöffnungen fahren. Wo Licht reinkommt, leuchtet es im Scanner gelb bis weiß."),
+              ("Was mache ich gegen Lichtlecks?", "Reißverschlüsse mit schwarzem Klebeband abdecken, Lüftungsöffnungen mit Lichtfallen oder Bögen im Rohr versehen, Status-LEDs von Geräten abkleben. Kleine Löcher in der Zeltwand mit lichtdichtem Gewebeband flicken."),
+              ("Wird das Kamerabild hochgeladen?", "Nein, es wird nur auf deinem Gerät ausgewertet.")]),
+    dict(datei="en/light-leak-scanner.html", lang="en", gegenstueck="lichtleck-scanner.html", bild="en-light-calculator", og_typ="website",
+         titel="Light Leak Scanner: Find Light Gaps in Your Grow Tent",
+         beschreibung="Find light leaks in your grow tent with your phone camera: bright spots glow like a thermal image and found gaps stay visible. Important for the dark period in flower. Free, no app.",
+         h1="Light leak scanner", intro="Is light getting into your tent during the dark period? Your phone camera shows it instantly: bright spots glow like a thermal image.",
+         inhalt=leck_inhalt(True),
+         links=[("tent-guard.html", "Tent guard", "Monitor light leaks around the clock."), ("light-meter.html", "Light meter", "PPFD with your phone camera."), ("guides.html", "Guides", "Short answers to common grow questions.")],
+         faq=[("How do I find light leaks in a grow tent?", "Room light on, tent closed, grow light off. Then slowly move your phone camera inside the tent over zippers, seams, corners and vents. Where light gets in, it glows yellow to white in the scanner."),
+              ("How do I fix light leaks?", "Cover zippers with black tape, add light traps or bends to vent ducts, tape over status LEDs. Patch small holes in the tent wall with light-proof fabric tape."),
+              ("Is the camera image uploaded?", "No, it is only processed on your device.")]),
+    dict(datei="vereins-leitstand.html", lang="de", bild="verein", og_typ="website",
+         titel="Vereins-Leitstand: Alle Zelte live auf einem Bildschirm",
+         beschreibung="Für Anbauvereinigungen: Alle Growzelte mit Zeltwächter und Fernblick auf einem Bildschirm, mit Ampel für Licht, Temperatur, Luftfeuchte und Alarme. Kostenlos, ohne Konto, als Vollbild für den Vereinsraum.",
+         h1="Vereins-Leitstand", intro="Alle Zelte eures Vereins auf einen Blick: Licht, Temperatur, Luftfeuchte und Alarme, mit Ampel. Ideal für einen Bildschirm im Vereinsraum.",
+         inhalt=leitstand_inhalt(),
+         links=[("zeltwaechter.html", "Zeltwächter", "Altes Handy bewacht jedes Zelt."), ("verein.html", "Vereins-Planer", "Düngepläne für alle Zelte."), ("verein-abgabebuch.html", "Abgabebuch", "Abgaben nach KCanG erfassen.")],
+         faq=[("Was braucht ein Verein für den Leitstand?", "Pro Zelt ein altes Handy mit WLAN und Ladekabel, darauf der Zeltwächter mit eingeschaltetem Fernblick. Für Temperatur und Luftfeuchte zusätzlich je ein Bluetooth-Thermometer für etwa 5 Euro."),
+              ("Kostet der Leitstand etwas?", "Nein. Er ist kostenlos und braucht kein Konto."),
+              ("Wer kann den Leitstand sehen?", "Nur wer den Leitstand-Link oder die einzelnen Fernblick-Links kennt. Gebt die Links nur an Verantwortliche weiter.")]),
 ]
 
 if __name__ == "__main__":

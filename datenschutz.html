@@ -65,7 +65,9 @@
       <h2 id="zeltwaechter">7a. Zeltwächter, Sprachsteuerung und Live-Klima (freiwillig)</h2>
       <p><strong>Zeltwächter:</strong> Kamera und auf Wunsch Mikrofon werden nur auf deinem Gerät ausgewertet. Fotos und Protokoll bleiben im Speicher dieses Geräts. Vom Mikrofon wird nur die Lautstärke gemessen, es wird nichts aufgenommen. Trägst du ein ntfy-Thema ein, wird bei einem Alarm eine kurze Textmeldung (zum Beispiel „Licht in der Dunkelphase erkannt“) an den Dienst <strong>ntfy.sh</strong> (Betreiber: Philipp C. Heckel) geschickt, der sie an alle weiterleitet, die dieses Thema abonniert haben. Dabei wird deine IP-Adresse an ntfy.sh übertragen. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Siehe die <a href="https://ntfy.sh/docs/privacy/" target="_blank" rel="noopener">Datenschutzhinweise von ntfy</a>.</p>
       <p id="fernblick"><strong>Fernblick (freiwillig):</strong> Schaltest du im Zeltwächter den Fernblick ein, schickt das Wächter-Handy alle 5 Minuten Lichtstatus, Temperatur, Luftfeuchte und Alarmtexte an unseren Server bei <strong>Cloudflare, Inc.</strong> Gespeichert wird das unter einer zufälligen Kennung, zusammen mit einem nicht umkehrbaren Kürzel (Hash) des Schreib-Schlüssels. Wir speichern keine Namen, Fotos, Konten oder IP-Adressen. Schaltest du zusätzlich „Foto mitschicken“ ein, wird einmal pro Stunde ein kleines Foto aus dem Zelt gespeichert. Es wird jedes Mal überschrieben. Die Werte und das Foto werden nach 3 Tagen automatisch gelöscht, mit „Neuer Link“ sofort. Sehen kann sie nur, wer den Link kennt. Nutzt du auf der Fernblick-Seite „Frag dein Zelt“, gehen eine Zusammenfassung der Werte, die Meldungen und das letzte Foto wie bei der KI-Foto-Analyse (siehe oben) zur Auswertung an Cloudflare und Anthropic und werden dort nicht gespeichert. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO).</p>
-      <p id="sprache"><strong>Sprachsteuerung:</strong> Die Spracherkennung übernimmt dein Browser. Bei Chrome wird die Aufnahme dafür an Google übertragen, bei Safari an Apple. Darauf haben wir keinen Einfluss. Dünger- und VPD-Fragen rechnet die Seite selbst. Andere Fragen gehen als Text an „Frag den Grow-Rechner“ (siehe dort).</p>
+      <p id="geruch"><strong>Geruchs-Ampel und Lichtleck-Scanner:</strong> Bei der Geruchs-Ampel geht dein Ort (oder dein Standort, wenn du ihn freigibst) direkt von deinem Browser an den Wetterdienst Open-Meteo, nicht an uns. Der Lichtleck-Scanner wertet das Kamerabild nur auf deinem Gerät aus.</p>
+      <p id="leitstand"><strong>Vereins-Leitstand:</strong> Die Liste der Zelte bleibt in deinem Browser und im Leitstand-Link. Die Werte werden wie beim Fernblick abgefragt.</p>
+<strong>Sprachsteuerung:</strong> Die Spracherkennung übernimmt dein Browser. Bei Chrome wird die Aufnahme dafür an Google übertragen, bei Safari an Apple. Darauf haben wir keinen Einfluss. Dünger- und VPD-Fragen rechnet die Seite selbst. Andere Fragen gehen als Text an „Frag den Grow-Rechner“ (siehe dort).</p>
       <p><strong>Live-Klima per Bluetooth:</strong> Die Verbindung zum Sensor läuft direkt zwischen deinem Gerät und dem Sensor. Die Messwerte werden nicht an uns übertragen.</p>
 
       <h2 id="newsletter">8. Newsletter „Grow-Plan per Mail“ (freiwillig)</h2>
@@ -109,7 +111,7 @@
   </footer>
   <!-- Cloudflare Web Analytics: anonyme Besucherstatistik ohne Cookies -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
-  <script src="menue.js?v=30"></script>
+  <script src="menue.js?v=31"></script>
   <script src="ui.js"></script>
 </body>
 </html>

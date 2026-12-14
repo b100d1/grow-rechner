@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!-- GROW-RECHNER – Info-Seite (erzeugt mit werkzeuge/infoseiten.py – dort ändern) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Light Leak Scanner: Find Light Gaps in Your Grow Tent</title>
+  <meta name="description" content="Find light leaks in your grow tent with your phone camera: bright spots glow like a thermal image and found gaps stay visible. Important for the dark period in flower. Free, no app.">
+  <link rel="canonical" href="https://grow-rechner.com/en/light-leak-scanner.html">
+  <link rel="alternate" hreflang="de" href="https://grow-rechner.com/lichtleck-scanner.html">
+  <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/light-leak-scanner.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Grow Calculator">
+  <meta property="og:title" content="Light Leak Scanner: Find Light Gaps in Your Grow Tent">
+  <meta property="og:description" content="Find light leaks in your grow tent with your phone camera: bright spots glow like a thermal image and found gaps stay visible. Important for the dark period in flower. Free, no app.">
+  <meta property="og:url" content="https://grow-rechner.com/en/light-leak-scanner.html">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/s/en-light-leak-scanner.jpg?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#2f5e3b">
+</head>
+
+<body>
+  <nav class="kopfleiste" aria-label="Main">
+    <a class="marke" href="./"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span>Grow Calculator</span></a>
+    <div class="nav-links sprache"><a href="setup-planner.html">Setup Planner</a><a href="my-grow.html">My Grow</a><a href="diagnosis.html">Diagnosis</a><a class="sprache-link" href="../lichtleck-scanner.html" hreflang="de" lang="de">Deutsch</a></div>
+  </nav>
+  <header>
+    <h1>Light leak scanner</h1>
+    <p>Is light getting into your tent during the dark period? Your phone camera shows it instantly: bright spots glow like a thermal image.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 style="margin-top:0">How to find light leaks</h2>
+      <ol>
+        <li>Room light on, tent closed, grow light off.</li>
+        <li>Go into the tent with your phone (or through a small gap) and slowly move the camera over zippers, seams, corners and vents.</li>
+        <li>Where light gets in, it glows yellow to white. With “Hold peaks” found spots stay visible.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="lichtleckScanner">
+      <div class="eingaben">
+        <div><label for="llEmpf">Sensitivity</label><input id="llEmpf" type="range" min="40" max="230" value="150"></div>
+      </div>
+      <div class="optionen" style="margin-top:.8rem"><label><input type="checkbox" id="llHalten" checked> Hold peaks (found spots stay visible)</label></div>
+      <p style="margin:1rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap">
+        <button type="button" class="teilen-knopf" id="llStart">🔦 Start scanner</button>
+        <button type="button" class="zuruecksetzen" id="llStopp" hidden>⏹️ Stop</button>
+        <button type="button" class="zuruecksetzen" id="llFoto" hidden>📷 Save image</button>
+      </p>
+      <p class="ideal" id="llInfo" aria-live="polite" style="text-align:left;margin:.7rem 0 0"></p>
+      <canvas id="llBild" hidden style="width:100%;border-radius:14px;margin-top:.6rem;background:#000;display:block"></canvas>
+      <video id="llVideo" playsinline muted hidden></video>
+    </section>
+
+    <section class="card">
+      <h2>Why it matters</h2>
+      <p style="margin-top:0">Photoperiod plants need 12 hours of real darkness in flower. Even small light gaps can stress them, and in the worst case they form hermaphrodite flowers with seeds. For constant monitoring use the <a href='tent-guard.html'>tent guard</a>.</p>
+      <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">The camera image is only processed on your device and is not stored or uploaded.</p>
+    </section>
+    <script src="../lichtleck.js?v=1"></script>
+
+    <section class="card passende">
+      <h2>Calculate it</h2>
+      <ol class="fehler-liste"><li><div><b><a href="tent-guard.html">Tent guard</a></b><span>Monitor light leaks around the clock.</span></div></li><li><div><b><a href="light-meter.html">Light meter</a></b><span>PPFD with your phone camera.</span></div></li><li><div><b><a href="guides.html">Guides</a></b><span>Short answers to common grow questions.</span></div></li></ol>
+    </section>
+
+    <section class="card faq">
+      <h2>FAQ</h2>
+      <details><summary>How do I find light leaks in a grow tent?</summary><p>Room light on, tent closed, grow light off. Then slowly move your phone camera inside the tent over zippers, seams, corners and vents. Where light gets in, it glows yellow to white in the scanner.</p></details>
+      <details><summary>How do I fix light leaks?</summary><p>Cover zippers with black tape, add light traps or bends to vent ducts, tape over status LEDs. Patch small holes in the tent wall with light-proof fabric tape.</p></details>
+      <details><summary>Is the camera image uploaded?</summary><p>No, it is only processed on your device.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I find light leaks in a grow tent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Room light on, tent closed, grow light off. Then slowly move your phone camera inside the tent over zippers, seams, corners and vents. Where light gets in, it glows yellow to white in the scanner."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I fix light leaks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cover zippers with black tape, add light traps or bends to vent ducts, tape over status LEDs. Patch small holes in the tent wall with light-proof fabric tape."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the camera image uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, it is only processed on your device."
+      }
+    }
+  ]
+}
+    </script>
+
+    <!-- PASST-DAZU -->
+    <section class="card passende passt-dazu">
+      <h2>Related</h2>
+      <ol class="fehler-liste"><li><div><b><a href="cross-planner.html">Cross planner</a></b><span>Cross two strains and see what comes out: the family tree of the cross, landrace shares, flowering time, F1, …</span></div></li><li><div><b><a href="diagnosis.html">Deficiency Diagnosis</a></b><span>Free deficiency diagnosis tool: tick symptoms like yellow leaves, brown tips, spots or drooping and find the …</span></div></li><li><div><b><a href="diary.html">Grow diary</a></b><span>Free grow diary: track several grows, your own targets per strain, temperature, humidity, VPD, EC, pH and …</span></div></li><li><div><b><a href="drying-calculator.html">Drying Time Calculator</a></b><span>Free drying time calculator: how many days your harvest needs to dry, expected dry weight and the right …</span></div></li></ol>
+    </section>
+    <!-- /PASST-DAZU -->
+  </main>
+
+  <footer>
+    <a href="./">← All calculators</a> · <a href="guides.html">All guides</a> · <a href="about.html">About</a><br><br>
+    For adults only. Only grow where home cultivation is legal where you live. All information without guarantee.
+    <br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
+  </footer>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
+  <script src="../menue.js?v=31"></script>
+  <script src="../ui.js"></script>
+</body>
+</html>

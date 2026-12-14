@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<!-- GROW-RECHNER – Info-Seite (erzeugt mit werkzeuge/infoseiten.py – dort ändern) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smell Forecast: Will the Odour Drift to the Neighbours?</title>
+  <meta name="description" content="Outdoor grow and neighbours: the smell forecast uses wind direction, speed and temperature for the next 48 hours to show when the odour drifts toward your neighbour and when to harvest.">
+  <link rel="canonical" href="https://grow-rechner.com/en/smell-forecast.html">
+  <link rel="alternate" hreflang="de" href="https://grow-rechner.com/geruchs-ampel.html">
+  <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/smell-forecast.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Grow Calculator">
+  <meta property="og:title" content="Smell Forecast: Will the Odour Drift to the Neighbours?">
+  <meta property="og:description" content="Outdoor grow and neighbours: the smell forecast uses wind direction, speed and temperature for the next 48 hours to show when the odour drifts toward your neighbour and when to harvest.">
+  <meta property="og:url" content="https://grow-rechner.com/en/smell-forecast.html">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/s/en-smell-forecast.jpg?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#2f5e3b">
+</head>
+
+<body>
+  <nav class="kopfleiste" aria-label="Main">
+    <a class="marke" href="./"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span>Grow Calculator</span></a>
+    <div class="nav-links sprache"><a href="setup-planner.html">Setup Planner</a><a href="my-grow.html">My Grow</a><a href="diagnosis.html">Diagnosis</a><a class="sprache-link" href="../geruchs-ampel.html" hreflang="de" lang="de">Deutsch</a></div>
+  </nav>
+  <header>
+    <h1>Smell forecast</h1>
+    <p>Outdoor plants in flower smell. This forecast shows for the next 48 hours when the wind carries the smell toward your neighbour, and when you can work on your plant in peace.</p>
+  </header>
+
+  <main>
+    <section class="card" id="geruchAmpel">
+      <div><label for="grOrt">Town or ZIP code</label>
+        <div style="display:flex;gap:.5rem"><input id="grOrt" type="text" autocomplete="off" style="flex:1"><button type="button" class="teilen-knopf" id="grSuchen">Go</button></div>
+        <p style="margin:.4rem 0 0"><button type="button" class="zuruecksetzen" id="grStandort">📍 My location</button></p></div>
+      <div class="eingaben" style="margin-top:.9rem">
+        <div><label for="grRichtung">Where's the neighbour? (direction from the plant)</label><select id="grRichtung" class="kein-segment"></select></div>
+        <div><label for="grPhase">Stage</label><select id="grPhase"><option value="wachstum">Veg</option><option value="bluete" selected>Flower</option><option value="spaet">Late flower</option></select></div>
+      </div>
+      <p class="ideal" id="grStatus" aria-live="polite" style="text-align:left;margin:.7rem 0 0"></p>
+      <div id="grErgebnis" hidden style="margin-top:1rem">
+        <div id="grJetzt"></div>
+        <h3 style="margin:1.1rem 0 .4rem">Next 48 hours</h3>
+        <div id="grVerlauf" class="gr-verlauf"></div>
+        <p class="ideal" style="text-align:left;font-size:.8rem;margin:.3rem 0 0">Arrow: where the wind blows to. Colour: smell toward the neighbour (green little, yellow some, red a lot).</p>
+        <p id="grTipp" style="margin:.9rem 0 0"></p>
+      </div>
+      <style>.gr-verlauf{display:grid;grid-template-columns:repeat(8,1fr);gap:.3rem}.gr-b{display:flex;flex-direction:column;align-items:center;gap:.15rem;font-size:.72rem;color:var(--muted)}.gr-b span{width:100%;height:26px;border-radius:7px}.gr-b small{font-size:.68rem;white-space:nowrap}.gr-b i{font-style:normal;font-size:1rem;color:var(--text)}</style>
+    </section>
+
+    <section class="card">
+      <h2>How to keep the smell down</h2>
+      <ul>
+        <li>Do plant work (defoliating, harvesting) when the wind blows away from the neighbour. Touched buds smell the most.</li>
+        <li>Calm evenings are tricky: the smell lingers all around the plant.</li>
+        <li>Fragrant companions like lavender, rosemary or tomatoes mask some of it.</li>
+        <li>Strain choice: some strains smell much less. Look for “low odour”.</li>
+      </ul>
+      <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">An estimate from wind direction, speed and temperature, no guarantee. Weather data: <a href='https://open-meteo.com/' target='_blank' rel='noopener'>Open-Meteo</a>. Your location is only sent to Open-Meteo, not to us. Plants must be protected from access by children, teenagers and third parties.</p>
+    </section>
+    <script src="../einheiten.js?v=1"></script>
+    <script src="../geruch.js?v=1"></script>
+
+    <section class="card passende">
+      <h2>Calculate it</h2>
+      <ol class="fehler-liste"><li><div><b><a href="harvest-calculator.html">Harvest calculator</a></b><span>When your plant will be ready.</span></div></li><li><div><b><a href="trichome-check.html">Trichome check</a></b><span>Check ripeness by photo.</span></div></li><li><div><b><a href="guides.html">Guides</a></b><span>Short answers to common grow questions.</span></div></li></ol>
+    </section>
+
+    <section class="card faq">
+      <h2>FAQ</h2>
+      <details><summary>How does the smell forecast work?</summary><p>It gets the wind forecast for your location and checks every hour whether the wind blows toward your neighbour and how strongly. Light wind carries smell the furthest, strong wind dilutes it, and in calm air it lingers around the plant. Heat and late flower make everything stronger.</p></details>
+      <details><summary>Is my location stored?</summary><p>Not by us. The location only goes to the weather service Open-Meteo. Your settings stay on your device.</p></details>
+      <details><summary>Does it help with harvesting?</summary><p>Yes. It shows the best time of day when the wind blows away from the neighbour. Harvesting and defoliating release the most smell.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does the smell forecast work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It gets the wind forecast for your location and checks every hour whether the wind blows toward your neighbour and how strongly. Light wind carries smell the furthest, strong wind dilutes it, and in calm air it lingers around the plant. Heat and late flower make everything stronger."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my location stored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not by us. The location only goes to the weather service Open-Meteo. Your settings stay on your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it help with harvesting?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It shows the best time of day when the wind blows away from the neighbour. Harvesting and defoliating release the most smell."
+      }
+    }
+  ]
+}
+    </script>
+
+    <!-- PASST-DAZU -->
+    <section class="card passende passt-dazu">
+      <h2>Related</h2>
+      <ol class="fehler-liste"><li><div><b><a href="cross-planner.html">Cross planner</a></b><span>Cross two strains and see what comes out: the family tree of the cross, landrace shares, flowering time, F1, …</span></div></li><li><div><b><a href="diagnosis.html">Deficiency Diagnosis</a></b><span>Free deficiency diagnosis tool: tick symptoms like yellow leaves, brown tips, spots or drooping and find the …</span></div></li><li><div><b><a href="diary.html">Grow diary</a></b><span>Free grow diary: track several grows, your own targets per strain, temperature, humidity, VPD, EC, pH and …</span></div></li><li><div><b><a href="drying-calculator.html">Drying Time Calculator</a></b><span>Free drying time calculator: how many days your harvest needs to dry, expected dry weight and the right …</span></div></li></ol>
+    </section>
+    <!-- /PASST-DAZU -->
+  </main>
+
+  <footer>
+    <a href="./">← All calculators</a> · <a href="guides.html">All guides</a> · <a href="about.html">About</a><br><br>
+    For adults only. Only grow where home cultivation is legal where you live. All information without guarantee.
+    <br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
+  </footer>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
+  <script src="../menue.js?v=31"></script>
+  <script src="../ui.js"></script>
+</body>
+</html>

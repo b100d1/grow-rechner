@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<!-- GROW-RECHNER – Info-Seite (erzeugt mit werkzeuge/infoseiten.py – dort ändern) -->
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vereins-Leitstand: Alle Zelte live auf einem Bildschirm</title>
+  <meta name="description" content="Für Anbauvereinigungen: Alle Growzelte mit Zeltwächter und Fernblick auf einem Bildschirm, mit Ampel für Licht, Temperatur, Luftfeuchte und Alarme. Kostenlos, ohne Konto, als Vollbild für den Vereinsraum.">
+  <link rel="canonical" href="https://grow-rechner.com/vereins-leitstand.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Grow-Rechner">
+  <meta property="og:title" content="Vereins-Leitstand: Alle Zelte live auf einem Bildschirm">
+  <meta property="og:description" content="Für Anbauvereinigungen: Alle Growzelte mit Zeltwächter und Fernblick auf einem Bildschirm, mit Ampel für Licht, Temperatur, Luftfeuchte und Alarme. Kostenlos, ohne Konto, als Vollbild für den Vereinsraum.">
+  <meta property="og:url" content="https://grow-rechner.com/vereins-leitstand.html">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/s/vereins-leitstand.jpg?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2f5e3b">
+</head>
+
+<body>
+  <nav class="kopfleiste" aria-label="Hauptmenü">
+    <a class="marke" href="./"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span>Grow-Rechner</span></a>
+    <div class="nav-links sprache"><a href="setup-planer.html">Setup-Planer</a><a href="mein-grow.html">Mein Grow</a><a href="diagnose.html">Diagnose</a><a href="ratgeber.html">Ratgeber</a></div>
+  </nav>
+  <header>
+    <h1>Vereins-Leitstand</h1>
+    <p>Alle Zelte eures Vereins auf einen Blick: Licht, Temperatur, Luftfeuchte und Alarme, mit Ampel. Ideal für einen Bildschirm im Vereinsraum.</p>
+  </header>
+
+  <main>
+    <section class="card" id="leitstand">
+      <div id="lsBildschirm" class="ls-schirm">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap"><p id="lsUebersicht" style="margin:0;font-weight:600"></p><button type="button" class="zuruecksetzen" id="lsVoll">⛶ Vollbild</button></div>
+        <p id="lsLeer" class="ideal" style="text-align:left">Noch keine Zelte. Unten Fernblick-Links hinzufügen.</p>
+        <div id="lsRaster" class="ls-raster"></div>
+      </div>
+      <h3 style="margin:1.3rem 0 .4rem">Zelt hinzufügen</h3>
+      <div class="eingaben"><div><label for="lsNeuName">Name</label><input id="lsNeuName" type="text" maxlength="30" placeholder="z. B. Zelt 3 Blüte"></div>
+        <div><label for="lsNeuLink">Fernblick-Link</label><input id="lsNeuLink" type="url" placeholder="https://grow-rechner.com/fernblick.html#…"></div></div>
+      <p style="margin:.7rem 0 0"><button type="button" class="teilen-knopf" id="lsHinzu">+ Hinzufügen</button> <span class="teilen-info" id="lsInfo"></span></p>
+      <h3 style="margin:1.3rem 0 .4rem">Leitstand auf anderem Gerät öffnen</h3>
+      <p class="ideal" style="text-align:left;margin-top:0">Mit diesem Link öffnet z. B. der Bildschirm im Vereinsraum alle Zelte. Nur an den Vorstand oder die Verantwortlichen geben.</p>
+      <div style="display:flex;gap:.5rem"><input id="lsLink" type="text" readonly style="flex:1;font-size:.85rem" aria-label="Link zum Leitstand"><button type="button" class="zuruecksetzen" id="lsKopieren">Kopieren</button></div><span class="teilen-info" id="lsLinkInfo"></span>
+      <style>
+        .ls-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.6rem;margin-top:.8rem}
+        .ls-k{border:2px solid;border-radius:16px;padding:.7rem .8rem;background:var(--card2,#18261c)}
+        .ls-kopf{display:flex;justify-content:space-between;align-items:center;gap:.4rem}.ls-kopf b{font-size:1rem}
+        .ls-punkt{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 12px currentColor}
+        .ls-werte{display:grid;grid-template-columns:1fr 1fr;gap:.15rem .5rem;margin:.5rem 0;font-weight:600;font-size:.95rem}
+        .ls-grund{font-size:.8rem;color:var(--muted);min-height:2.2em}
+        .ls-fuss{display:flex;justify-content:space-between;align-items:center;margin-top:.4rem;font-size:.82rem}.ls-fuss button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:.9rem}
+        .ls-schirm:fullscreen{background:#0b120d;padding:2rem;overflow:auto}.ls-schirm:fullscreen .ls-raster{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+        .ls-schirm:fullscreen .ls-werte{font-size:1.4rem}.ls-schirm:fullscreen .ls-kopf b{font-size:1.4rem}.ls-schirm:fullscreen #lsUebersicht{font-size:1.3rem}
+      </style>
+    </section>
+
+    <section class="card">
+      <h2>So richtet ihr den Leitstand ein</h2>
+      <ol>
+        <li>In jedes Zelt ein altes Handy mit dem <a href="zeltwaechter.html">Zeltwächter</a> legen, am besten mit Bluetooth-Thermometer.</li>
+        <li>Im Zeltwächter „Fernblick“ einschalten und den Link kopieren.</li>
+        <li>Hier jeden Link mit einem Namen hinzufügen. Fertig: Alle Zelte erscheinen mit Ampel.</li>
+        <li>Den Leitstand-Link auf einem Bildschirm im Vereinsraum öffnen und „Vollbild“ tippen.</li>
+      </ol>
+      <p><b>Ampel:</b> Grün heißt alles im Rahmen. Gelb heißt bitte prüfen (z. B. Luftfeuchte über 65 % oder länger keine Werte). Rot heißt Alarm: Lichtleck, Luftfeuchte über 70 %, unter 16 oder über 30 °C, oder der Zeltwächter sendet seit 15 Minuten nicht mehr.</p>
+      <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">Die Liste der Zelte bleibt in diesem Browser und im Leitstand-Link. Die Werte kommen aus dem Fernblick und werden dort nach 3 Tagen gelöscht. Keine Namen von Mitgliedern, keine Fotos.</p>
+    </section>
+    <script src="leitstand.js?v=1"></script>
+
+    <section class="card passende">
+      <h2>Direkt ausrechnen</h2>
+      <ol class="fehler-liste"><li><div><b><a href="zeltwaechter.html">Zeltwächter</a></b><span>Altes Handy bewacht jedes Zelt.</span></div></li><li><div><b><a href="verein.html">Vereins-Planer</a></b><span>Düngepläne für alle Zelte.</span></div></li><li><div><b><a href="verein-abgabebuch.html">Abgabebuch</a></b><span>Abgaben nach KCanG erfassen.</span></div></li></ol>
+    </section>
+
+    <section class="card faq">
+      <h2>Häufige Fragen</h2>
+      <details><summary>Was braucht ein Verein für den Leitstand?</summary><p>Pro Zelt ein altes Handy mit WLAN und Ladekabel, darauf der Zeltwächter mit eingeschaltetem Fernblick. Für Temperatur und Luftfeuchte zusätzlich je ein Bluetooth-Thermometer für etwa 5 Euro.</p></details>
+      <details><summary>Kostet der Leitstand etwas?</summary><p>Nein. Er ist kostenlos und braucht kein Konto.</p></details>
+      <details><summary>Wer kann den Leitstand sehen?</summary><p>Nur wer den Leitstand-Link oder die einzelnen Fernblick-Links kennt. Gebt die Links nur an Verantwortliche weiter.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Was braucht ein Verein für den Leitstand?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pro Zelt ein altes Handy mit WLAN und Ladekabel, darauf der Zeltwächter mit eingeschaltetem Fernblick. Für Temperatur und Luftfeuchte zusätzlich je ein Bluetooth-Thermometer für etwa 5 Euro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kostet der Leitstand etwas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Er ist kostenlos und braucht kein Konto."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wer kann den Leitstand sehen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nur wer den Leitstand-Link oder die einzelnen Fernblick-Links kennt. Gebt die Links nur an Verantwortliche weiter."
+      }
+    }
+  ]
+}
+    </script>
+
+    <!-- PASST-DAZU -->
+    <section class="card passende passt-dazu">
+      <h2>Passt dazu</h2>
+      <ol class="fehler-liste"><li><div><b><a href="diagnose.html">Mangel-Diagnose</a></b><span>Kostenlose Mangel-Diagnose: Symptome wie gelbe Blätter, braune Spitzen, Flecken oder hängende Blätter …</span></div></li><li><div><b><a href="duenger-rechner.html">Dünger-Rechner</a></b><span>Wie viel ml Dünger in die Gießkanne? Herstellerschemata von CANNA, BioBizz, Plagron, Athena, Hesi &amp; Co. für …</span></div></li><li><div><b><a href="dwc-rechner.html">DWC-Rechner</a></b><span>DWC-Rechner: Dünger für deinen Tank, pH-Korrektur, Nachfüllen nach EC und Wassertemperatur-Check. Mit …</span></div></li><li><div><b><a href="ec-rechner.html">Wasser- &amp; EC-Mischrechner</a></b><span>Kostenloser EC-Mischrechner für den Eigenanbau: Wie viel Leitungs- und Osmosewasser für deinen Ziel-EC? Mit …</span></div></li></ol>
+    </section>
+    <!-- /PASST-DAZU -->
+  </main>
+
+  <footer>
+    <a href="./">← Alle Rechner</a> · <a href="ratgeber.html">Alle Ratgeber</a> · <a href="ueber-mich.html">Über mich</a><br><br>
+    Grow-Rechner – Informationen für den legalen Eigenanbau gemäß Konsumcannabisgesetz (KCanG), ab 18 Jahren.<br>
+    Alle Angaben ohne Gewähr.
+    <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
+  </footer>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
+  <script src="menue.js?v=31"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
