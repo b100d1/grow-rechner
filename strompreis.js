@@ -121,6 +121,13 @@
       `Savings with ${fmt(kw * 1000, 0)} W: about <b>€${fmt(ersparnisTag * 30, 2)} per month</b>, without ever changing it again.`);
     zeichnen(p, best, start, dauer);
 
+    // Gleich mitdenken: die andere Phase (18/6 im Wachstum, 12/12 in der Blüte)
+    const andere = dauer === 12 ? 18 : 12;
+    const bA = bestesFenster(p, andere);
+    $("spAndere").innerHTML = t(`${andere === 12 ? "Für die Blüte (12/12)" : "Für das Wachstum (18/6)"}: am günstigsten <b>${uhr(bA)} bis ${uhr((bA + andere) % 24)}</b>.`,
+      `${andere === 12 ? "For flower (12/12)" : "For veg (18/6)"}: cheapest <b>${uhr(bA)} to ${uhr((bA + andere) % 24)}</b>.`) +
+      (andere === 12 ? t(" Beim Umstellen auf Blüte einfach diese Zeiten nehmen.", " Use these times when you switch to flower.") : "");
+
     // 2. Nur zur Info: morgen
     const morgen = liste.find(x => x.tag > heuteTag);
     if (morgen) {
@@ -151,7 +158,7 @@
     $("spGrafik").innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t("Durchschnittlicher Strompreis pro Stunde", "Average electricity price per hour")}">${s}</svg>`;
   }
 
-  ["spZone", "spWatt", "spStunden", "spStart"].forEach(id => $(id).addEventListener("input", () => (id === "spZone" ? laden() : rechnen())));
+  ["spWatt", "spStunden", "spStart"].forEach(id => $(id).addEventListener("input", rechnen));
   $("spZone").addEventListener("change", laden);
   $("spLaden").addEventListener("click", laden);
   // Startzeit-Auswahl füllen

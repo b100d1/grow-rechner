@@ -52,7 +52,8 @@
         <p id="klUrteil" style="margin:.9rem 0 .3rem;font-weight:600"></p>
         <p class="ideal" id="klMinMax" style="text-align:left;font-size:.85rem;margin:0 0 .6rem"></p>
         <div id="klKurve" style="color:var(--text)"></div>
-        <p style="margin:.6rem 0 0"><button type="button" class="zuruecksetzen" id="klCsv">⬇️ Readings as CSV</button></p>
+        <p style="margin:.6rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap"><button type="button" class="teilen-knopf" id="klTagebuch">📒 Save to grow diary</button><button type="button" class="zuruecksetzen" id="klCsv">⬇️ Readings as CSV</button></p>
+        <p class="ideal" id="klTbInfo" aria-live="polite" style="text-align:left;font-size:.88rem;margin:.5rem 0 0"></p>
       </div>
     </section>
 
@@ -66,7 +67,7 @@
       <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">The sensor must be in range (about 5 to 10 metres) and not connected to the manufacturer app at the same time. Readings stay on your device. To work through VPD in detail use the <a href='vpd-calculator.html'>VPD calculator</a>.</p>
     </section>
     <script src="../einheiten.js?v=1"></script>
-    <script src="../klima-live.js?v=1"></script>
+    <script src="../klima-live.js?v=2"></script>
 
     <section class="card passende">
       <h2>Calculate it</h2>

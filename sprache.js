@@ -35,6 +35,8 @@
 
   // ---------- Absicht erkennen (auch für Tests) ----------
   function verstehen(text) {
+    const notiz = text.trim().match(EN ? /^(?:note|diary|journal)\s*[:,]?\s+(.+)/i : /^(?:notiz|notier|tagebuch)\w*\s*[:,]?\s+(.+)/i);
+    if (notiz) return { art: "notiz", text: notiz[1].trim() };
     const s = normal(text);
     const vpdWort = /\bvpd\b|v p d|vapou?r pressure|dampfdruck/.test(s);
     const temp = zahlVor(s, "grad|°|degrees?|celsius|fahrenheit");
@@ -91,7 +93,19 @@
     if (!teile.length) return kopf + t("diese Woche kein Dünger, nur Wasser.", "no nutrients this week, just water.");
     return kopf + teile.join(", ") + ".";
   }
-  window.SPRACHE_TEST = { verstehen, vpdAntwort, duengerAntwort, normal };
+  // Sprachnotiz als Eintrag im aktiven Grow des Grow-Tagebuchs speichern
+  function notizSpeichern(text) {
+    let D = null, aktiv = null;
+    try { D = JSON.parse(localStorage.getItem("grow-rechner:tagebuch2")); aktiv = localStorage.getItem("grow-rechner:tagebuch2-aktiv"); } catch (e) {}
+    const g = D && Array.isArray(D.grows) ? (D.grows.find(x => x.id === aktiv) || D.grows[D.grows.length - 1]) : null;
+    if (!g) return t("Du hast noch keinen Grow im Grow-Tagebuch. Leg zuerst einen an, dann kann ich Notizen speichern.", "You have no grow in the grow diary yet. Create one first, then I can save notes.");
+    const d = new Date(), heute = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    const satz = text.charAt(0).toUpperCase() + text.slice(1);
+    D.eintraege.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), grow: g.id, datum: heute, temp: null, rf: null, vpd: null, ec: null, ph: null, ppfd: null, wasser: null, notiz: "🎙️ " + satz });
+    try { localStorage.setItem("grow-rechner:tagebuch2", JSON.stringify(D)); } catch (e) { return t("Speichern hat nicht geklappt.", "Saving didn't work."); }
+    return t(`Notiz für ${g.name} gespeichert.`, `Note saved for ${g.name}.`);
+  }
+  window.SPRACHE_TEST = { verstehen, vpdAntwort, duengerAntwort, normal, notizSpeichern };
 
   // ---------- Anzeige und Vorlesen ----------
   const verlauf = $("spVerlauf");
@@ -112,8 +126,8 @@
     text = text.trim(); if (!text) return;
     blase("frage", sicher(text));
     const a = verstehen(text);
-    if (a.art === "vpd" || a.art === "duenger") {
-      const antw = a.art === "vpd" ? vpdAntwort(a) : duengerAntwort(a);
+    if (a.art === "vpd" || a.art === "duenger" || a.art === "notiz") {
+      const antw = a.art === "vpd" ? vpdAntwort(a) : a.art === "notiz" ? notizSpeichern(a.text) : duengerAntwort(a);
       blase("antwort", sicher(antw)); vorlesen(antw); return;
     }
     const warte = blase("antwort fr-warte", `<span class="fr-punkte"><i></i><i></i><i></i></span> ${t("Denkt nach …", "Thinking …")}`);

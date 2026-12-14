@@ -356,10 +356,10 @@ def seite(s):
   <script src="{p}sorten-daten.js?v=1"></script>
   <script src="{p}stammbaum.js?v=1"></script>
   <script src="{p}grow-teilen.js?v=1"></script>
-  <script src="{p}tagebuch.js?v=11"></script>
+  <script src="{p}tagebuch.js?v=12"></script>
   <script src="{p}zeitraffer.js?v=1"></script>
   <script src="{p}grow-jahr.js?v=1"></script>
-  <script src="{p}abzeichen.js?v=1"></script>
+  <script src="{p}abzeichen.js?v=2"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
   <script src="{p}menue.js?v=27"></script>
 </body>

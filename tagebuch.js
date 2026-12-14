@@ -27,6 +27,8 @@
     try { D = JSON.parse(localStorage.getItem(KEY)); } catch (e) { D = null; }
     if (!D || !Array.isArray(D.grows)) D = { v: 1, grows: [], eintraege: [], ziele: {} };
     D.ziele = D.ziele || {};
+    D.eintraege = Array.isArray(D.eintraege) ? D.eintraege : [];
+    D.grows.forEach(g => { g.genetik = String(g.genetik || ""); g.name = String(g.name || "Grow"); g.start = g.start || heuteISO(); });   // robust gegen unvollständige Daten
     D.genetiken = Array.isArray(D.genetiken) ? D.genetiken : [];
     // Einmalige Übernahme aus dem alten Tagebuch
     if (!D.grows.length) {

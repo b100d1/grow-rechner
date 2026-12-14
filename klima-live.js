@@ -110,8 +110,23 @@
       if (e && e.name !== "NotFoundError") $("klInfo").textContent = t("Verbindung abgebrochen.", "Connection cancelled.");
       return;
     }
-    geraet.addEventListener("gattserverdisconnected", () => { $("klInfo").textContent = t("Verbindung getrennt. Sensor in der Nähe? Einfach neu verbinden.", "Disconnected. Is the sensor close by? Just connect again."); knoepfe(false); });
+    geraet.addEventListener("gattserverdisconnected", neuVerbinden);
     $("klInfo").textContent = t("Verbinde mit ", "Connecting to ") + (geraet.name || t("Sensor", "sensor")) + " …";
+    absichtlichGetrennt = false; versuche = 0;
+    await koppeln();
+  }
+
+  // Verbindung aufbauen und Werte abonnieren (auch nach einem Abbruch)
+  let absichtlichGetrennt = false, versuche = 0;
+  async function neuVerbinden() {
+    knoepfe(false);
+    if (absichtlichGetrennt || !geraet) return;
+    if (versuche >= 5) { $("klInfo").textContent = t("Verbindung getrennt. Sensor in der Nähe? Einfach neu verbinden.", "Disconnected. Is the sensor close by? Just connect again."); return; }
+    versuche++;
+    $("klInfo").textContent = t(`Verbindung weg, verbinde neu (Versuch ${versuche}) …`, `Connection lost, reconnecting (attempt ${versuche}) …`);
+    setTimeout(koppeln, 2000 * versuche);
+  }
+  async function koppeln() {
     try {
       const server = await geraet.gatt.connect();
       let ok = false;
@@ -131,15 +146,33 @@
         ok = true;
       }
       $("klInfo").textContent = t("Verbunden mit ", "Connected to ") + (geraet.name || t("Sensor", "sensor")) + t(". Der erste Wert kommt in wenigen Sekunden.", ". First reading arrives in a few seconds.");
-      knoepfe(true);
+      knoepfe(true); versuche = 0;
     } catch (e) {
+      if (versuche > 0) return neuVerbinden();
       $("klInfo").textContent = t("Dieser Sensor wird nicht unterstützt oder ist gerade mit einer anderen App verbunden. Schließ die Hersteller-App und versuch es noch einmal.", "This sensor isn't supported or is connected to another app. Close the manufacturer app and try again.");
-      try { geraet.gatt.disconnect(); } catch (x) {}
+      absichtlichGetrennt = true; try { geraet.gatt.disconnect(); } catch (x) {}
     }
   }
   function knoepfe(verbunden) { $("klVerbinden").hidden = verbunden; $("klTrennen").hidden = !verbunden; }
-  $("klTrennen").addEventListener("click", () => { try { geraet && geraet.gatt.disconnect(); } catch (e) {} knoepfe(false); });
+  $("klTrennen").addEventListener("click", () => { absichtlichGetrennt = true; try { geraet && geraet.gatt.disconnect(); } catch (e) {} knoepfe(false); $("klInfo").textContent = ""; });
   $("klVerbinden").addEventListener("click", verbinden);
+  // Mittelwerte der Messung als Eintrag ins Grow-Tagebuch (aktiver Grow, gleiche Datenstruktur wie tagebuch.js)
+  function insTagebuch() {
+    if (!werte.length) return;
+    let D = null, aktiv = null;
+    try { D = JSON.parse(localStorage.getItem("grow-rechner:tagebuch2")); aktiv = localStorage.getItem("grow-rechner:tagebuch2-aktiv"); } catch (e) {}
+    const g = D && Array.isArray(D.grows) ? (D.grows.find(x => x.id === aktiv) || D.grows[D.grows.length - 1]) : null;
+    if (!g) { $("klTbInfo").innerHTML = t('Du hast noch keinen Grow im <a href="tagebuch.html">Grow-Tagebuch</a>. Leg zuerst einen an.', 'You have no grow in the <a href="diary.html">grow diary</a> yet. Create one first.'); return; }
+    const mittel = k => werte.reduce((a, w) => a + w[k], 0) / werte.length;
+    const temp = Math.round(mittel("temp") * 10) / 10, rf = Math.round(mittel("rh"));
+    const offset = parseFloat(String($("klOffset").value).replace(",", ".")) || 2;
+    const d = new Date(), heute = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    D.eintraege.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), grow: g.id, datum: heute, temp, rf, vpd: Math.max(0, vpd(temp, rf, offset)), versatz: offset,
+      ec: null, ph: null, ppfd: null, wasser: null, notiz: (werte.length === 1 ? t("Live-Klima (Bluetooth)", "Live climate (Bluetooth)") : t(`Live-Klima (Bluetooth), Mittel aus ${werte.length} Messungen`, `Live climate (Bluetooth), average of ${werte.length} readings`)), quelle: "bluetooth" });
+    try { localStorage.setItem("grow-rechner:tagebuch2", JSON.stringify(D)); } catch (e) { $("klTbInfo").textContent = t("Speichern nicht möglich.", "Could not save."); return; }
+    $("klTbInfo").innerHTML = t(`✅ Im Tagebuch bei „${g.name.replace(/[<>&]/g, "")}“ gespeichert: ${fmt(temp)} °C, ${rf} %. <a href="tagebuch.html">Ansehen →</a>`, `✅ Saved to “${g.name.replace(/[<>&]/g, "")}” in your diary: ${fmt(temp)} °C, ${rf} %. <a href="diary.html">View →</a>`);
+  }
+  $("klTagebuch").addEventListener("click", insTagebuch);
   $("klCsv").addEventListener("click", () => {
     if (!werte.length) return;
     const zeilen = ["zeit,temperatur_c,luftfeuchte_prozent"].concat(werte.map(w => `${new Date(w.t).toISOString()},${w.temp.toFixed(2)},${w.rh.toFixed(1)}`));

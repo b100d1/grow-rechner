@@ -37,6 +37,7 @@ def strom_inhalt(en):
         <p id="spSpar" style="margin:.2rem 0 .8rem"></p>
         <div id="spGrafik" style="color:var(--text)"></div>
         <p class="ideal" style="text-align:left;font-size:.82rem;margin:.4rem 0 0">{t("Balken: durchschnittlicher Börsenpreis pro Stunde der letzten Wochen in ct/kWh (netto). Grün: empfohlene Licht-an-Zeit. Orange Linie: deine jetzige Zeit.", "Bars: average market price per hour over the last weeks in ct/kWh (net). Green: recommended light-on window. Orange line: your current window.")}</p>
+        <p id="spAndere" style="margin:.4rem 0 0;font-size:.95rem"></p>
         <p class="ideal" id="spMorgen" style="text-align:left;font-size:.88rem;margin:.6rem 0 0"></p>
         <p style="margin:.8rem 0 0"><button type="button" class="zuruecksetzen" id="spLaden">↻ {t("Preise neu laden", "Reload prices")}</button></p>
       </div>
@@ -55,7 +56,7 @@ def strom_inhalt(en):
       </ul>
       <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">{t("Preise: Day-Ahead-Börse, Daten von <a href='https://www.energy-charts.info/' target='_blank' rel='noopener'>Energy-Charts</a> (Fraunhofer ISE, CC BY 4.0). Die Ersparnis ist eine Schätzung mit Mehrwertsteuer, ohne Gewähr.", "Prices: day-ahead market, data from <a href='https://www.energy-charts.info/' target='_blank' rel='noopener'>Energy-Charts</a> (Fraunhofer ISE, CC BY 4.0). Savings are an estimate incl. VAT, no guarantee.")}</p>
     </section>
-    <script src="{p}strompreis.js?v=3"></script>'''
+    <script src="{p}strompreis.js?v=4"></script>'''
 
 
 # ---------------------------------------------------------------- Trichom-Check
@@ -98,7 +99,7 @@ def trichom_inhalt(en):
       </tbody></table>
       <p style="margin-bottom:0">{t("Die Härchen auf der Blüte werden oft schon Wochen vor der Reife orange. Verlässlich sind nur die Trichome. Den groben Zeitplan liefert der <a href=\'erntezeit-rechner.html\'>Erntezeit-Rechner</a>.", "The hairs on the bud often turn orange weeks before ripeness. Only trichomes are reliable. For the rough timeline use the <a href=\'harvest-calculator.html\'>harvest calculator</a>.")}</p>
     </section>
-    <script src="{p}trichom-check.js?v=1"></script>'''
+    <script src="{p}trichom-check.js?v=2"></script>'''
 
 
 # ---------------------------------------------------------------- Zeltwächter
@@ -164,7 +165,7 @@ def waechter_inhalt(en):
       <p style="margin-bottom:0" class="ideal">{t("Beta: Die Erkennung hängt von der Kamera ab. Eine winzige Status-LED erkennt sie nicht immer. Fotos und Protokoll bleiben nur auf dem Wächter-Handy.", "Beta: detection depends on the camera. A tiny status LED isn't always detected. Photos and log stay only on the guard phone.")}</p>
     </section>
     <div id="zwSchwarz" hidden tabindex="-1" style="position:fixed;inset:0;background:#000;z-index:9999;display:none;align-items:flex-end;justify-content:center;padding-bottom:2rem;cursor:pointer"><span id="zwDunkelText" style="color:#1d2a20;font-size:.9rem">{t("Zeltwächter läuft · Tippen zum Anzeigen", "Tent guard running · tap to show")}</span></div>
-    <script src="{p}zeltwaechter.js?v=1"></script>'''
+    <script src="{p}zeltwaechter.js?v=2"></script>'''
 
 
 # ---------------------------------------------------------------- Sprachsteuerung
@@ -181,7 +182,7 @@ def sprach_inhalt(en):
     p = "../" if en else ""
     bsp = [("Wie viel Dünger für 10 Liter in Woche 5?", "How much nutrient for 2 gallons in week 5?"),
            ("VPD bei 25 Grad und 60 Prozent", "VPD at 77 degrees and 60 percent"),
-           ("Wann soll ich in der Blüte entlauben?", "When should I defoliate in flower?")]
+           ("Notiz: heute 2 Liter gegossen", "Note: watered 2 liters today"), ("Wann soll ich in der Blüte entlauben?", "When should I defoliate in flower?")]
     return SPRACH_STIL + f'''
     <section class="card" id="sprachBox">
       <div class="eingaben"><div><label for="spVorlage">{t("Dein Dünger", "Your nutrients")}</label><select id="spVorlage"></select></div></div>
@@ -198,12 +199,13 @@ def sprach_inhalt(en):
       <ul>
         <li><strong>{t("Dünger", "Nutrients")}</strong>: {t("„Wie viel Dünger für 10 Liter in Woche 5?“ Rechnet mit dem Düngeschema, das du oben auswählst.", "“How much nutrient for 2 gallons in week 5?” Uses the feeding chart you pick above.")}</li>
         <li><strong>VPD</strong>: {t("„VPD bei 25 Grad und 60 Prozent“", "“VPD at 77 degrees and 60 percent”")}</li>
+        <li><strong>{t("Notiz ins Tagebuch", "Diary note")}</strong>: {t("„Notiz: untere Blätter leicht gelb“. Wird beim aktiven Grow im Grow-Tagebuch gespeichert.", "“Note: lower leaves slightly yellow”. Saved to the active grow in your grow diary.")}</li>
         <li><strong>{t("Alles andere", "Anything else")}</strong>: {t(f"geht an <a href=\'frage.html\'>Frag den Grow-Rechner</a>, unsere KI (10 Fragen pro Tag).", f"goes to <a href=\'ask.html\'>Ask the Grow Calculator</a>, our AI (10 questions per day).")}</li>
       </ul>
       <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">{t("Die Spracherkennung macht dein Browser. Bei Chrome läuft sie über Google, bei Safari über Apple. Dünger- und VPD-Fragen rechnet die Seite selbst, nur andere Fragen gehen als Text an unsere KI. <a href=\'datenschutz.html#sprache\'>Datenschutz</a>", "Speech recognition is done by your browser. In Chrome it runs via Google, in Safari via Apple. Nutrient and VPD questions are calculated by the page itself, only other questions go to our AI as text. <a href=\'privacy.html#voice\'>Privacy</a>")}</p>
     </section>
     <script src="{p}duenger-vorlagen.js?v=6"></script>
-    <script src="{p}sprache.js?v=1"></script>'''
+    <script src="{p}sprache.js?v=2"></script>'''
 
 
 # ---------------------------------------------------------------- Live-Klima per Bluetooth
@@ -226,7 +228,8 @@ def klima_inhalt(en):
         <p id="klUrteil" style="margin:.9rem 0 .3rem;font-weight:600"></p>
         <p class="ideal" id="klMinMax" style="text-align:left;font-size:.85rem;margin:0 0 .6rem"></p>
         <div id="klKurve" style="color:var(--text)"></div>
-        <p style="margin:.6rem 0 0"><button type="button" class="zuruecksetzen" id="klCsv">⬇️ {t("Messwerte als CSV", "Readings as CSV")}</button></p>
+        <p style="margin:.6rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap"><button type="button" class="teilen-knopf" id="klTagebuch">📒 {t("Ins Grow-Tagebuch", "Save to grow diary")}</button><button type="button" class="zuruecksetzen" id="klCsv">⬇️ {t("Messwerte als CSV", "Readings as CSV")}</button></p>
+        <p class="ideal" id="klTbInfo" aria-live="polite" style="text-align:left;font-size:.88rem;margin:.5rem 0 0"></p>
       </div>
     </section>
 
@@ -240,7 +243,7 @@ def klima_inhalt(en):
       <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">{t("Der Sensor muss in Reichweite sein (etwa 5 bis 10 Meter) und darf nicht gleichzeitig mit der Hersteller-App verbunden sein. Messwerte bleiben auf deinem Gerät. Den VPD in Ruhe durchrechnen kannst du im <a href=\'vpd-rechner.html\'>VPD-Rechner</a>.", "The sensor must be in range (about 5 to 10 metres) and not connected to the manufacturer app at the same time. Readings stay on your device. To work through VPD in detail use the <a href=\'vpd-calculator.html\'>VPD calculator</a>.")}</p>
     </section>
     <script src="{p}einheiten.js?v=1"></script>
-    <script src="{p}klima-live.js?v=1"></script>'''
+    <script src="{p}klima-live.js?v=2"></script>'''
 
 
 SEITEN = [

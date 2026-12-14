@@ -98,11 +98,11 @@
     if (alarm) melden(text);
   }
   let letzterAlarm = {};
-  function melden(text) {
+  function melden(text, still) {
     const jetzt = Date.now();
     if (letzterAlarm[text] && jetzt - letzterAlarm[text] < 30 * 60e3) return;   // gleiche Meldung höchstens alle 30 Min.
     letzterAlarm[text] = jetzt;
-    if ($("zwTon").checked) piep();
+    if ($("zwTon").checked && !still) piep();
     const th = $("zwNtfy").value.trim();
     if (th) fetch("https://ntfy.sh/" + encodeURIComponent(th), { method: "POST", body: "Zeltwächter: " + text, headers: { "Title": t("Zeltwächter", "Tent guard"), "Tags": "seedling" } }).catch(() => {});
   }
@@ -126,7 +126,7 @@
 
   // ---------- Überwachung ----------
   let strom = null, wakeLock = null, timer = null, analyser = null, audioStrom = null;
-  let zustand = { an: null, leckZaehler: 0, letzteFoto: 0, lautBasis: null, leiseSeit: 0, lautWerte: [], planGemeldet: "" };
+  let zustand = { an: null, leckZaehler: 0, letzteFoto: 0, lautBasis: null, leiseSeit: 0, lautWerte: [], planGemeldet: "", dunkelStart: 0, dunkelLecks: 0 };
   const video = $("zwVideo"), cv = document.createElement("canvas"), klein = document.createElement("canvas");
   klein.width = 64; klein.height = 48;
 
@@ -149,16 +149,41 @@
       $("zwStatus").textContent = t("Die Kamera konnte nicht gestartet werden. Bitte Kamera-Zugriff erlauben.", "Couldn't start the camera. Please allow camera access.");
       return;
     }
-    try { wakeLock = await navigator.wakeLock.request("screen"); } catch (e) {}
+    await wachHalten();
     document.addEventListener("visibilitychange", wiederWach);
-    zustand = { an: null, leckZaehler: 0, letzteFoto: 0, lautBasis: null, leiseSeit: 0, lautWerte: [], planGemeldet: "" };
+    akkuBeobachten();
+    zustand = { an: null, leckZaehler: 0, letzteFoto: 0, lautBasis: null, leiseSeit: 0, lautWerte: [], planGemeldet: "", dunkelStart: 0, dunkelLecks: 0 };
     $("zwStart").hidden = true; $("zwStopp").hidden = false; $("zwDunkel").hidden = false;
     protokoll("start", t("Zeltwächter gestartet", "Tent guard started"));
     pruefen(); timer = setInterval(pruefen, TAKT);
     dunkel(true);
   }
+  async function wachHalten() {
+    try {
+      wakeLock = await navigator.wakeLock.request("screen");
+      wakeLock.addEventListener("release", () => { wakeLock = null; });       // z. B. nach kurzem Ausschalten des Bildschirms
+    } catch (e) {}
+  }
   async function wiederWach() {
-    if (document.visibilityState === "visible" && strom && !wakeLock) try { wakeLock = await navigator.wakeLock.request("screen"); } catch (e) {}
+    if (document.visibilityState === "visible" && strom && !wakeLock) await wachHalten();
+  }
+
+  // Akku: Lädt das Handy plötzlich nicht mehr, ist vermutlich der Strom im Zelt weg
+  let akku = null;
+  async function akkuBeobachten() {
+    if (akku || !navigator.getBattery) return;
+    try {
+      akku = await navigator.getBattery();
+      akku.addEventListener("chargingchange", () => {
+        if (!strom) return;
+        if (!akku.charging) protokoll("plan", t("Das Handy lädt nicht mehr. Strom im Zelt weg oder Kabel locker?", "The phone stopped charging. Power cut in the tent or loose cable?"), true);
+        else protokoll("info", t("Das Handy lädt wieder.", "The phone is charging again."));
+      });
+      akku.addEventListener("levelchange", () => {
+        if (strom && !akku.charging && akku.level <= 0.15) protokoll("plan", t(`Akku nur noch ${Math.round(akku.level * 100)} %. Bitte Ladekabel prüfen.`, `Battery at ${Math.round(akku.level * 100)} %. Please check the charger.`), true);
+      });
+      if (!akku.charging) protokoll("info", t("Hinweis: Das Handy hängt nicht am Ladekabel.", "Note: the phone isn't plugged in."));
+    } catch (e) {}
   }
   function stoppen() {
     clearInterval(timer); timer = null;
@@ -186,6 +211,23 @@
       zustand.an = an;
       protokoll(an ? "an" : "aus", an ? t(`Licht an um ${zeitText(jetzt)}`, `Light on at ${zeitText(jetzt)}`) : t(`Licht aus um ${zeitText(jetzt)}`, `Light off at ${zeitText(jetzt)}`));
       zustand.leckZaehler = 0;
+      const planBald = $("zwAn").value !== "" && sollAn(new Date(+jetzt + 15 * 60e3), +$("zwAn").value, +$("zwDauer").value || 18);
+      if (an && planAn === false && !planBald) {
+        // Lampe ging mitten in der geplanten Dunkelphase an (Zeitschaltuhr, Zelt offen, Raumlicht)
+        protokoll("leck", t(`Licht mitten in der Dunkelphase (${zeitText(jetzt)})! Zeitschaltuhr oder offenes Zelt?`, `Light in the middle of the dark period (${zeitText(jetzt)})! Timer or open tent?`), true);
+        zustand.dunkelLecks++;
+      }
+      if (!an) { zustand.dunkelStart = +jetzt; zustand.dunkelLecks = 0; }
+      if (an && zustand.dunkelStart) {
+        const min = Math.round((+jetzt - zustand.dunkelStart) / 60e3);
+        const dauerText = `${Math.floor(min / 60)} h ${min % 60} min`;
+        const bericht = zustand.dunkelLecks
+          ? t(`Dunkelphase vorbei: ${dauerText}, ${zustand.dunkelLecks}× Licht erkannt. Protokoll ansehen!`, `Dark period over: ${dauerText}, light detected ${zustand.dunkelLecks}×. Check the log!`)
+          : t(`Dunkelphase vorbei: ${dauerText}, keine Lichtlecks. 👍`, `Dark period over: ${dauerText}, no light leaks. 👍`);
+        protokoll("info", bericht);
+        melden(bericht, true);
+        zustand.dunkelStart = 0;
+      }
     }
 
     // Abweichung vom Lichtplan (mehr als 15 Minuten nach der geplanten Zeit)
@@ -206,6 +248,7 @@
       if (istLeck(m)) zustand.leckZaehler++; else zustand.leckZaehler = 0;
       if (zustand.leckZaehler === 3) {
         protokoll("leck", t(`Licht in der Dunkelphase erkannt (${zeitText(jetzt)}). Lichtleck oder Lampe kurz an?`, `Light detected during the dark period (${zeitText(jetzt)}). Light leak or lamp switched on?`), true);
+        zustand.dunkelLecks++;
         await fotoSpeichern(true);
       }
     }
@@ -263,22 +306,26 @@
   $("zwVideoKnopf").addEventListener("click", async () => {
     if (!format) { $("zwVideoInfo").textContent = t("Dieser Browser kann keine Videos erstellen. Versuch es mit Chrome.", "This browser can't create videos. Try Chrome."); return; }
     db = db || await dbOeffnen();
-    const fotos = (await alle("fotos")).filter(f => !f.leck);
+    let fotos = (await alle("fotos")).filter(f => !f.leck);
     if (fotos.length < 4) return;
+    if (fotos.length > 600) { const schritt = fotos.length / 600; fotos = Array.from({ length: 600 }, (_, i) => fotos[Math.floor(i * schritt)]); }
     $("zwVideoKnopf").disabled = true;
-    const bilder = [];
-    for (const f of fotos) { try { bilder.push({ t: f.t, b: await createImageBitmap(f.blob) }); } catch (e) {} }
-    const W = 1080, H = Math.round(W * bilder[0].b.height / bilder[0].b.width) || 810;
+    const erstes = await createImageBitmap(fotos[0].blob);
+    const W = 1080, H = Math.round(W * erstes.height / erstes.width) || 810;
+    erstes.close && erstes.close();
+    const bilder = fotos;
     const c = document.createElement("canvas"); c.width = W; c.height = H + 120;
     const g = c.getContext("2d");
-    const proBild = Math.max(2, Math.min(8, Math.round(240 / bilder.length)));     // ca. 8–20 s Video
+    const proBild = Math.max(2, Math.min(15, Math.round(300 / bilder.length)));    // ca. 10–20 s Video, kurze Serien langsamer
     const rec = new MediaRecorder(c.captureStream(30), { mimeType: format, videoBitsPerSecond: 6e6 });
     const teile = []; rec.ondataavailable = e => e.data.size && teile.push(e.data);
     const fertig = new Promise(ok => (rec.onstop = ok));
     rec.start(250);
     for (let i = 0; i < bilder.length; i++) {
       g.fillStyle = "#0f1a13"; g.fillRect(0, 0, c.width, c.height);
-      g.drawImage(bilder[i].b, 0, 0, W, H);
+      let b = null;
+      try { b = await createImageBitmap(bilder[i].blob); } catch (e) { continue; }
+      g.drawImage(b, 0, 0, W, H); b.close && b.close();
       g.fillStyle = "#e9f2ea"; g.font = "600 40px system-ui, sans-serif"; g.fillText(datumZeit(new Date(bilder[i].t)), 40, H + 75);
       g.fillStyle = "#9be15d"; g.textAlign = "right"; g.fillText("grow-rechner.com", W - 40, H + 75); g.textAlign = "left";
       $("zwVideoInfo").textContent = t("Video wird erstellt … ", "Creating video … ") + Math.round(i / bilder.length * 100) + " %";
@@ -291,7 +338,6 @@
     $("zwVideoLaden").href = url; $("zwVideoLaden").download = "zeltwaechter-zeitraffer." + (format.startsWith("video/mp4") ? "mp4" : "webm"); $("zwVideoLaden").hidden = false;
     $("zwVideoInfo").textContent = t("Fertig!", "Done!") + " " + (blob.size / 1048576).toFixed(1) + " MB";
     $("zwVideoKnopf").disabled = false;
-    bilder.forEach(b => b.b.close && b.b.close());
   });
   $("zwLoeschen").addEventListener("click", async () => {
     if (!confirm(t("Alle Fotos und das Protokoll auf diesem Gerät löschen?", "Delete all photos and the log on this device?"))) return;

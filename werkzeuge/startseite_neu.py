@@ -196,7 +196,7 @@ def bauen(L):
 {klappen}
   </main>
 
-''' + fuss + skripte + f'''  <script src="{p}start-neu.js?v=3"></script>
+''' + fuss + skripte + f'''  <script src="{p}start-neu.js?v=4"></script>
 </body>
 </html>
 '''

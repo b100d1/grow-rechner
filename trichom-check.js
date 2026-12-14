@@ -60,9 +60,25 @@
       balken(t("Klar", "Clear"), e.klar, "#9fc7d8") + balken(t("Milchig", "Milky"), e.milchig, "#e9e4d8") + balken(t("Bernstein", "Amber"), e.bernstein, "#c98b2b") +
       (e.beschreibung ? `<p style="margin:.8rem 0 .3rem">${sicher(e.beschreibung)}</p>` : "") +
       (e.foto_tipp ? `<p class="ideal" style="text-align:left;margin:.3rem 0">${sicher(e.foto_tipp)}</p>` : "") +
+      `<p style="margin:.8rem 0 0"><button type="button" class="zuruecksetzen" id="tcTagebuch">📒 ${t("Ins Grow-Tagebuch", "Save to grow diary")}</button> <span class="teilen-info" id="tcTbInfo"></span></p>` +
       `<p class="ideal" style="text-align:left;font-size:.85rem;margin:.6rem 0 0">${t("Eine Schätzung der KI, kein Messwert. Prüf mehrere Blüten an verschiedenen Stellen, oben reifen sie oft früher.", "An AI estimate, not a measurement. Check several buds in different spots, top buds often ripen earlier.")}${typeof uebrig === "number" ? " " + t(`Heute noch ${Math.max(0, uebrig)} Checks möglich.`, `${Math.max(0, uebrig)} checks left today.`) : ""}</p>`;
   }
   window.TRICHOM_TEST = { anzeigen };
+
+  // Ergebnis als Notiz beim aktiven Grow speichern, so sieht man den Reifeverlauf
+  let letztes = null;
+  erg.addEventListener("click", e => {
+    if (!e.target.closest("#tcTagebuch") || !letztes) return;
+    let D = null, aktiv = null;
+    try { D = JSON.parse(localStorage.getItem("grow-rechner:tagebuch2")); aktiv = localStorage.getItem("grow-rechner:tagebuch2-aktiv"); } catch (x) {}
+    const g = D && Array.isArray(D.grows) ? (D.grows.find(x => x.id === aktiv) || D.grows[D.grows.length - 1]) : null;
+    if (!g) { $("tcTbInfo").innerHTML = t('Erst einen Grow im <a href="tagebuch.html">Tagebuch</a> anlegen.', 'Create a grow in the <a href="diary.html">diary</a> first.'); return; }
+    const d = new Date(), heute = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    const e2 = letztes;
+    D.eintraege.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), grow: g.id, datum: heute, temp: null, rf: null, vpd: null, ec: null, ph: null, ppfd: null, wasser: null,
+      notiz: t(`🔬 Trichom-Check: ${e2.klar} % klar, ${e2.milchig} % milchig, ${e2.bernstein} % bernstein, noch ${e2.tage_min} bis ${e2.tage_max} Tage`, `🔬 Trichome check: ${e2.klar} % clear, ${e2.milchig} % milky, ${e2.bernstein} % amber, ${e2.tage_min} to ${e2.tage_max} days left`) });
+    try { localStorage.setItem("grow-rechner:tagebuch2", JSON.stringify(D)); $("tcTbInfo").textContent = t("✅ Gespeichert", "✅ Saved"); } catch (x) { $("tcTbInfo").textContent = t("Speichern nicht möglich.", "Could not save."); }
+  });
 
   datei.addEventListener("change", async () => {
     const file = datei.files[0]; datei.value = "";
@@ -75,7 +91,8 @@
       const d = await r.json().catch(() => ({}));
       status.textContent = "";
       if (d.fehler) { status.textContent = FEHLER[d.fehler] || FEHLER.sonst; return; }
-      anzeigen(d.ergebnis || {}, d.uebrig);
+      letztes = d.ergebnis || {};
+      anzeigen(letztes, d.uebrig);
       erg.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (err) {
       status.textContent = FEHLER.sonst;

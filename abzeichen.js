@@ -55,6 +55,10 @@
       p: D => { const ok = (D.genetiken || []).some(x => x.art === "kreuzung"); return { ok, stand: ok ? 1 : 0 }; } },
     { id: "daten", s: "📈", n: t("Daten-Nerd", "Data nerd"), w: t("Importiere Messwerte von deinem Controller (CSV).", "Import readings from your controller (CSV)."),
       p: D => { const ok = D.eintraege.some(e => e.quelle === "controller"); return { ok, stand: ok ? 1 : 0 }; } },
+    { id: "funk", s: "📡", n: t("Funk-Messung", "Wireless reading"), w: t("Übernimm Werte vom Bluetooth-Sensor (Live-Klima) ins Tagebuch.", "Save readings from a Bluetooth sensor (live climate) to the diary."),
+      p: D => { const ok = D.eintraege.some(e => e.quelle === "bluetooth"); return { ok, stand: ok ? 1 : 0 }; } },
+    { id: "reife", s: "🔬", n: t("Reife-Check", "Ripeness check"), w: t("Speichere 3 Trichom-Checks im Tagebuch.", "Save 3 trichome checks to the diary."),
+      p: D => { const n = D.eintraege.filter(e => String(e.notiz || "").startsWith("🔬")).length; return { ok: n >= 3, stand: n / 3 }; } },
   ];
   function sortiert(D) { return D.eintraege.slice().sort((a, b) => a.datum.localeCompare(b.datum) || String(a.id).localeCompare(String(b.id))); }
   function auswerten(D) { return ABZEICHEN.map(a => { let r = { ok: false, stand: 0 }; try { r = a.p(D); } catch (e) {} return { ...a, ok: !!r.ok, stand: Math.max(0, Math.min(1, r.stand || 0)) }; }); }

@@ -67,7 +67,7 @@
       <div class="eingaben"><div><label for="spVorlage">Dein Dünger</label><select id="spVorlage"></select></div></div>
       <button type="button" class="sp-mic" id="spMic" aria-label="Frage sprechen">🎙️</button>
       <p class="ideal" id="spInfo" aria-live="polite" style="text-align:center;margin:0 0 .6rem;min-height:1.4em">Tippen und Frage sprechen</p>
-      <div class="fr-beispiele" aria-label="Beispiele"><button type="button" data-sp-beispiel>Wie viel Dünger für 10 Liter in Woche 5?</button><button type="button" data-sp-beispiel>VPD bei 25 Grad und 60 Prozent</button><button type="button" data-sp-beispiel>Wann soll ich in der Blüte entlauben?</button></div>
+      <div class="fr-beispiele" aria-label="Beispiele"><button type="button" data-sp-beispiel>Wie viel Dünger für 10 Liter in Woche 5?</button><button type="button" data-sp-beispiel>VPD bei 25 Grad und 60 Prozent</button><button type="button" data-sp-beispiel>Notiz: heute 2 Liter gegossen</button><button type="button" data-sp-beispiel>Wann soll ich in der Blüte entlauben?</button></div>
       <div class="fr-verlauf" id="spVerlauf" aria-live="polite"></div>
       <form class="fr-form" id="spForm"><textarea id="spText" rows="1" maxlength="600" placeholder="Oder hier eintippen …"></textarea><button type="submit" class="teilen-knopf">Fragen</button></form>
       <label class="merken" style="margin:.8rem 0 0"><input type="checkbox" id="spVorlesen" checked> Antworten vorlesen</label>
@@ -78,12 +78,13 @@
       <ul>
         <li><strong>Dünger</strong>: „Wie viel Dünger für 10 Liter in Woche 5?“ Rechnet mit dem Düngeschema, das du oben auswählst.</li>
         <li><strong>VPD</strong>: „VPD bei 25 Grad und 60 Prozent“</li>
+        <li><strong>Notiz ins Tagebuch</strong>: „Notiz: untere Blätter leicht gelb“. Wird beim aktiven Grow im Grow-Tagebuch gespeichert.</li>
         <li><strong>Alles andere</strong>: geht an <a href='frage.html'>Frag den Grow-Rechner</a>, unsere KI (10 Fragen pro Tag).</li>
       </ul>
       <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">Die Spracherkennung macht dein Browser. Bei Chrome läuft sie über Google, bei Safari über Apple. Dünger- und VPD-Fragen rechnet die Seite selbst, nur andere Fragen gehen als Text an unsere KI. <a href='datenschutz.html#sprache'>Datenschutz</a></p>
     </section>
     <script src="duenger-vorlagen.js?v=6"></script>
-    <script src="sprache.js?v=1"></script>
+    <script src="sprache.js?v=2"></script>
 
     <section class="card passende">
       <h2>Direkt ausrechnen</h2>

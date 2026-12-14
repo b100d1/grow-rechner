@@ -67,7 +67,7 @@
       <div class="eingaben"><div><label for="spVorlage">Your nutrients</label><select id="spVorlage"></select></div></div>
       <button type="button" class="sp-mic" id="spMic" aria-label="Speak your question">🎙️</button>
       <p class="ideal" id="spInfo" aria-live="polite" style="text-align:center;margin:0 0 .6rem;min-height:1.4em">Tap and ask your question</p>
-      <div class="fr-beispiele" aria-label="Examples"><button type="button" data-sp-beispiel>How much nutrient for 2 gallons in week 5?</button><button type="button" data-sp-beispiel>VPD at 77 degrees and 60 percent</button><button type="button" data-sp-beispiel>When should I defoliate in flower?</button></div>
+      <div class="fr-beispiele" aria-label="Examples"><button type="button" data-sp-beispiel>How much nutrient for 2 gallons in week 5?</button><button type="button" data-sp-beispiel>VPD at 77 degrees and 60 percent</button><button type="button" data-sp-beispiel>Note: watered 2 liters today</button><button type="button" data-sp-beispiel>When should I defoliate in flower?</button></div>
       <div class="fr-verlauf" id="spVerlauf" aria-live="polite"></div>
       <form class="fr-form" id="spForm"><textarea id="spText" rows="1" maxlength="600" placeholder="Or type here …"></textarea><button type="submit" class="teilen-knopf">Ask</button></form>
       <label class="merken" style="margin:.8rem 0 0"><input type="checkbox" id="spVorlesen" checked> Read answers aloud</label>
@@ -78,12 +78,13 @@
       <ul>
         <li><strong>Nutrients</strong>: “How much nutrient for 2 gallons in week 5?” Uses the feeding chart you pick above.</li>
         <li><strong>VPD</strong>: “VPD at 77 degrees and 60 percent”</li>
+        <li><strong>Diary note</strong>: “Note: lower leaves slightly yellow”. Saved to the active grow in your grow diary.</li>
         <li><strong>Anything else</strong>: goes to <a href='ask.html'>Ask the Grow Calculator</a>, our AI (10 questions per day).</li>
       </ul>
       <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">Speech recognition is done by your browser. In Chrome it runs via Google, in Safari via Apple. Nutrient and VPD questions are calculated by the page itself, only other questions go to our AI as text. <a href='privacy.html#voice'>Privacy</a></p>
     </section>
     <script src="../duenger-vorlagen.js?v=6"></script>
-    <script src="../sprache.js?v=1"></script>
+    <script src="../sprache.js?v=2"></script>
 
     <section class="card passende">
       <h2>Calculate it</h2>
