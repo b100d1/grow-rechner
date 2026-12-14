@@ -383,7 +383,7 @@ const VORLAGEN = {
   // ---------- BioBizz ----------
   // ---------- Vorgedüngte All-in-One-Erde (kein Dünger nötig) ----------
   "aio-erde": {
-    marke: T("Vorgedüngte Erde", "Pre-fertilized soil"), titel: T("All-in-One-Erde – nur gießen (z. B. The Dope Mix)", "All-in-one soil – just water (e.g. The Dope Mix)"), medium: T("Erde", "soil"),
+    marke: T("Vorgedüngte Erde", "Pre-fertilized soil"), titel: T("All-in-One-Erde: nur gießen (allgemein)", "All-in-one soil: just water (general)"), medium: T("Erde", "soil"),
     wochen: WOCHEN_DURCHGEHEND, start: 2, ohneDuenger: true, produkte: [],
     hinweise: [
       T("Gießen nach Gewicht: erst gießen, wenn der Topf deutlich leichter ist. Dauerhaft nasse Erde lockt Trauermücken an.",
@@ -397,6 +397,26 @@ const VORLAGEN = {
     ],
     quelle: T("Herstellerangaben vorgedüngter Komplett-Erden (z. B. The Dope Mix von Highland Hum: „Plant. Water. Enjoy.“)",
               "manufacturer information for pre-fertilized all-in-one soils (e.g. The Dope Mix by Highland Hum)")
+  },
+
+  "dopemix": {
+    marke: "The Dope Mix", titel: T("The Dope Mix: vorgedüngte Erde, nur gießen", "The Dope Mix: pre-fertilized soil, just water"), medium: T("Erde", "soil"),
+    wochen: WOCHEN_DURCHGEHEND, start: 2, ohneDuenger: true, produkte: [],
+    naehrstoffe: [["N", 200], ["P", 180], ["K", 300], ["Mg", 120]],
+    hinweise: [
+      T("Vorgedüngt für bis zu 6 Monate. Mutterpflanzen stehen laut Hersteller über 8 Monate darin ohne Mangel.",
+        "Pre-fertilized for up to 6 months. According to the manufacturer, mother plants have lived in it for over 8 months without deficiencies."),
+      T("Topfgröße: mindestens 20 Liter Erde pro Pflanze, gern mehr. Mehr Erde heißt mehr Nährstoffe.",
+        "Pot size: at least 20 liters of soil per plant, more is fine. More soil means more nutrients."),
+      T("pH des Gießwassers ist laut Hersteller egal. Normales Leitungswasser reicht.",
+        "According to the manufacturer, the pH of your water doesn't matter. Plain tap water is fine."),
+      T("Späte Blüte: Nachdüngen ist meist nicht nötig. Laut Hersteller gibt es keinen sichtbaren Unterschied.",
+        "Late flower: extra feeding is usually not needed. According to the manufacturer there is no visible difference."),
+      T("Wie viel du gießt, hängt von deinem Setup ab (Topf, Licht, Klima). Am besten nach Gewicht: erst gießen, wenn der Topf deutlich leichter ist.",
+        "How much to water depends on your setup (pot, light, climate). Best by weight: only water when the pot is clearly lighter.")
+    ],
+    quelle: T("Herstellerangaben The Dope Mix (Highland Hum), Nachricht vom Dezember 2026",
+              "manufacturer information The Dope Mix (Highland Hum), message from December 2026")
   },
 
   "biobizz-lightmix": {
@@ -805,9 +825,11 @@ function vorlageBerechnen(key, o) {
     h0.push(`<small class="ideal">${en ? "Source:" : "Quelle:"} ${L(v.quelle)}. ${en ? "No guarantee." : "Ohne Gewähr."}</small>`);
     return {
       titelWoche: L(woche),
-      html: `<p style="font-size:1.15rem"><strong>${en ? "No nutrients needed – just water." : "Kein Dünger nötig – nur Wasser."}</strong></p>` +
+      html: `<p style="font-size:1.15rem"><strong>${en ? "No nutrients needed. Just water." : "Kein Dünger nötig. Nur Wasser."}</strong></p>` +
             `<p class="ideal">${en ? `The soil already contains everything for a full grow (good all-in-one soils last about 4–6 months). Plain tap water is fine, no pH adjustment needed. For ${fmt(o.liter)} liters: just water.`
-                                   : `Die Erde enthält schon alles für einen kompletten Grow (gute All-in-One-Erden reichen etwa 4–6 Monate). Normales Leitungswasser reicht, pH-Einstellen ist nicht nötig. Für ${fmt(o.liter)} Liter: einfach nur Wasser.`}</p>`,
+                                   : `Die Erde enthält schon alles für einen kompletten Grow (gute All-in-One-Erden reichen etwa 4–6 Monate). Normales Leitungswasser reicht, pH-Einstellen ist nicht nötig. Für ${fmt(o.liter)} Liter: einfach nur Wasser.`}</p>` +
+            (v.naehrstoffe ? `<p style="margin:.8rem 0 .3rem"><strong>${en ? "Nutrients per liter of soil (manufacturer):" : "Nährstoffe pro Liter Erde (Hersteller):"}</strong></p>` +
+              v.naehrstoffe.map(([n, mg]) => zeile(n, `${gross(mg)} mg`, "")).join("") : ""),
       hinweis: h0.join("<br>")
     };
   }

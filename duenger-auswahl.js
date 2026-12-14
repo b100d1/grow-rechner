@@ -27,7 +27,7 @@
 
   // Titel ohne doppelten Markennamen ("CANNA Aqua …" unter CANNA → "Aqua …")
   const kurz = (titel, marke) => {
-    const t = titel.replace(new RegExp("^" + marke.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*[–-]?\\s*", "i"), "");
+    const t = titel.replace(new RegExp("^" + marke.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*[–:-]?\\s*", "i"), "");
     return t.length > 2 ? t : titel;
   };
   const knopf = o => {
