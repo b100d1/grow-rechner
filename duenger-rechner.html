@@ -91,11 +91,11 @@
         </div>
 
         <!-- Nur bei Vorlagen -->
-        <div class="nur-vorlage" hidden>
+        <div class="nur-vorlage mit-duenger" hidden>
           <label for="woche" id="wocheLabel">Woche</label>
           <select id="woche"></select>
         </div>
-        <div class="nur-vorlage" hidden>
+        <div class="nur-vorlage mit-duenger" hidden>
           <label for="vstaerke">Stärke <small>(% vom Schema)</small></label>
           <input id="vstaerke" type="number" value="100" min="25" max="150" step="5">
         </div>
@@ -107,8 +107,8 @@
           </select>
         </div>
       </div>
-      <p class="ideal nur-vorlage" id="planInfo" hidden style="margin:.9rem 0 0;font-size:.88rem"></p>
-      <div class="optionen nur-vorlage" style="margin-top:1rem" hidden>
+      <p class="ideal nur-vorlage mit-duenger" id="planInfo" hidden style="margin:.9rem 0 0;font-size:.88rem"></p>
+      <div class="optionen nur-vorlage mit-duenger" style="margin-top:1rem" hidden>
         <label><input type="checkbox" id="optional"> Optionale Zusatzstoffe anzeigen (Booster, Wurzelstimulatoren, CalMag …)</label>
       </div>
     </section>
@@ -134,7 +134,7 @@
     </section>
 
     <!-- Produktempfehlungen: erscheinen automatisch, sobald in empfehlungen.js Links eingetragen sind -->
-    <section class="card"><p class="ideal" style="margin-top:0">📋 Lieber das ganze Schema auf einen Blick? <a href="duengeschemata.html">Alle Düngeschemata als Tabelle →</a></p></section>
+    <section class="card mit-duenger"><p class="ideal" style="margin-top:0">📋 Lieber das ganze Schema auf einen Blick? <a href="duengeschemata.html">Alle Düngeschemata als Tabelle →</a></p></section>
 
     <section id="empfehlungen" data-seite="duenger"></section>
 
@@ -301,6 +301,9 @@
       const eigene = document.getElementById("vorlage").value === "eigene";
       document.querySelectorAll(".nur-eigene").forEach(el => el.hidden = !eigene);
       document.querySelectorAll(".nur-vorlage").forEach(el => el.hidden = eigene);
+      // vorgedüngte Erde: Woche, Stärke, Zusatzstoffe und Schema-Link braucht es nicht
+      const ohne = !eigene && VORLAGEN[document.getElementById("vorlage").value]?.ohneDuenger;
+      document.querySelectorAll(".mit-duenger").forEach(el => { el.hidden = ohne || (el.classList.contains("nur-vorlage") && eigene); el.style.display = el.hidden ? "none" : ""; });
     }
 
     // ---------------- Modus 1: Eigene Dünger ----------------
@@ -381,7 +384,7 @@
         wasser: document.getElementById("wasser").value,
         optional: document.getElementById("optional").checked
       });
-      document.getElementById("ergebnisTitel").textContent = `${VORLAGEN[key].titel.de}: ${r.titelWoche} · ${literText(liter)} Liter${staerkeText()}`;
+      document.getElementById("ergebnisTitel").textContent = VORLAGEN[key].ohneDuenger ? `${VORLAGEN[key].titel.de} · ${literText(liter)} Liter` : `${VORLAGEN[key].titel.de}: ${r.titelWoche} · ${literText(liter)} Liter${staerkeText()}`;
       document.getElementById("ergebnis").innerHTML = r.html;
       document.getElementById("hinweis").innerHTML = r.hinweis;
       planAnzeigen(key);
