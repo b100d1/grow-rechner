@@ -45,13 +45,14 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-14 | Reel | 12 Uhr (Wunsch von Daniel, zusätzlich): Werbe-Reel „Dein Grow. Alles berechnet.“ | druck/reel-werbung.mp4 | erinnert |
 | 2026-12-15 | Story | 15 Uhr: Teaser „7 °C – Mir ist die Heizung ausgefallen“ + Quiz-Sticker „Was passiert bei 7 °C? Trocknet schneller / Trocknet langsamer (richtig)“ in die freie Fläche | instagram/story-heizung.jpg | geplant |
 | 2026-12-15 | Beitrag | So lief mein Trocknen wirklich: echte Controller-Daten (→ Grow-Tagebuch, CSV-Import) | instagram/61-trocknen-echte-daten | geplant |
+| 2026-12-15 | Reel | 12 Uhr: Kurz-Reel Richtig trocknen, 4 Regeln (passt zum Trocknen-Beitrag am Abend) | druck/reel-kurz-trocknen.mp4 | geplant |
 | Reserve | Beitrag | Welcher Lüfter passt? (alter Stil, bei Bedarf neu rendern) | instagram/06-abluft | Reserve |
 | 2026-12-16 | Beitrag | Wie viel Licht braucht deine Pflanze? PPFD & DLI | instagram/21-ppfd | geplant |
-| 2026-12-16 | Reel | Kurz-Reel: 3 PPFD-Stufen (passt zum Licht-Post) | druck/reel-kurz-licht.mp4 | geplant |
+| 2026-12-16 | Reel | 12 Uhr: Kurz-Reel 3 PPFD-Stufen (passt zum Licht-Post) | druck/reel-kurz-licht.mp4 | geplant |
 | 2026-12-17 | Beitrag | Was kostet eine Growbox? (vom 15.12. verschoben) | instagram/09-was-kostet-growbox | geplant |
 | 2026-12-18 | Beitrag | 5 Zeichen, dass du zu viel gießt | instagram/22-zu-viel-giessen | geplant |
 | 2026-12-19 | Beitrag | 5 Schritte zum eigenen Steckling (→ Tagebuch: Mutterpflanzen) | instagram/24-stecklinge | geplant |
-| 2026-12-19 | Reel | Kurz-Reel: Zu viel gegossen? 4 Warnzeichen (passt zum Gieß-Post vom 18.12.) | druck/reel-kurz-giessen.mp4 | geplant |
+| 2026-12-19 | Reel | 12 Uhr: Kurz-Reel Zu viel gegossen? 4 Warnzeichen (passt zum Gieß-Post vom 18.12.) | druck/reel-kurz-giessen.mp4 | geplant |
 | 2026-12-20 | Beitrag | Der Sonntags-Check fürs Zelt (→ Grow-Tagebuch) | instagram/23-wochencheck | geplant |
 | 2026-12-21 | Beitrag | Genetik-Serie 3: Woher kommt eigentlich OG Kush? | instagram/15-genetik-og-kush | geplant |
 | 2026-12-22 | Beitrag | Dünger mischen: die richtige Reihenfolge | instagram/20-duenger-mischen | geplant |

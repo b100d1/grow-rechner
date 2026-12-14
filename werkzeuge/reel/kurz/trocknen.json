@@ -1,0 +1,15 @@
+{
+  "hook": "Richtig trocknen?",
+  "vor": "Merk dir diese",
+  "zahl": "4",
+  "nach": "Regeln",
+  "hinweis": "Speichern 📌",
+  "hookFarbe": "dunkel",
+  "punkte": [
+    ["Dunkel", "Licht baut Aroma ab. Trocknen <b>im Dunkeln</b>.", "Zelt zu, Lampe aus."],
+    ["15–20 °C", "Kühl trocknet <b>langsam</b> und schonend.", "Zu warm = Heu-Geruch."],
+    ["55–62 % Luftfeuchte", "Zu trocken geht zu schnell, zu feucht schimmelt.", "Hygrometer ins Zelt hängen."],
+    ["7–14 Tage", "Fertig, wenn die Stiele <b>knacken</b> statt sich zu biegen.", "Dann ab ins Glas."]
+  ],
+  "cta": {"titel": "Wie lange dauert's bei dir?", "text": "Der Trocknungs-Rechner prüft dein Klima und rechnet das Trockengewicht", "icon": "🍂", "zeile": "kostenlos · ohne Anmeldung"}
+}

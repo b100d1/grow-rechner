@@ -918,3 +918,14 @@ Wie viel Wasser dein Topf wirklich braucht: Gieß-Rechner auf grow-rechner.com, 
 ### Story · Licht messen (`story-licht-messen.jpg`, So 13.12., 15 Uhr)
 Link-Sticker: `https://grow-rechner.com/licht-messen.html` · Sticker-Text: „Licht messen“
 Umfrage-Sticker (zweite Story oder rechts oben): „Wie misst du dein Licht?“ · Messgerät / Handy-App / Gar nicht
+
+### Reel · Richtig trocknen, 4 Regeln (`druck/reel-kurz-trocknen.mp4`, Di 15.12., 12 Uhr)
+```
+Richtig trocknen? Merk dir diese 4 Regeln 🍂 Speichern 📌
+
+Dunkel, 15–20 °C, 55–62 % Luftfeuchte und 7–14 Tage Geduld. Heute Abend zeige ich euch, wie mein Trocknen wirklich lief, mit echten Controller-Daten.
+
+Schreib TROCKNEN und ich schick dir den Trocknungs-Rechner 👇
+
+#trocknen #ernte #homegrow #growtips #growzelt #indoorgarden #growrechner
+```
