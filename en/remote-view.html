@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Remote View: Monitor Your Grow Tent From Anywhere</title>
+  <title>Remote View: Monitor Your Grow Tent From Anywhere | Grow Calculator</title>
   <meta name="description" content="See light, temperature, humidity and VPD from your grow tent anywhere: the tent guard on an old phone sends readings to your private link. Free, no app, no account.">
   <link rel="canonical" href="https://grow-rechner.com/en/remote-view.html">
   <link rel="alternate" hreflang="de" href="https://grow-rechner.com/fernblick.html">
@@ -15,10 +15,8 @@
   <meta property="og:title" content="Remote View: Monitor Your Grow Tent From Anywhere">
   <meta property="og:description" content="See light, temperature, humidity and VPD from your grow tent anywhere: the tent guard on an old phone sends readings to your private link. Free, no app, no account.">
   <meta property="og:url" content="https://grow-rechner.com/en/remote-view.html">
-  <meta property="og:image" content="https://grow-rechner.com/vorschau/s/en-remote-view.jpg?v=2">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/en-grow-tent-calculator.jpg?v=4">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" href="../fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css?v=32">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
@@ -56,6 +54,14 @@
           <div class="ergebnis fb-k"><span>Temperature</span><b id="fbTemp">–</b></div>
           <div class="ergebnis fb-k"><span>Humidity</span><b id="fbRh">–</b></div>
         </div>
+        <figure id="fbFotoBox" hidden style="margin:1rem 0 0"><img id="fbFoto" alt="Latest photo from the tent" style="width:100%;border-radius:14px;display:block"><figcaption class="ideal" id="fbFotoZeit" style="text-align:left;font-size:.8rem;margin:.3rem 0 0"></figcaption></figure>
+        <div class="fb-ki" style="margin-top:1.1rem;padding:1rem;border-radius:16px;border:1px solid rgba(177,151,252,.45);background:rgba(177,151,252,.08)">
+          <b>🤖 Ask your tent</b>
+          <p class="ideal" style="text-align:left;font-size:.85rem;margin:.3rem 0 .6rem">The AI looks at the last 24 hours of readings and the latest photo and tells you what's going well and what to do.</p>
+          <div style="display:flex;gap:.5rem"><input id="fbFrage" type="text" maxlength="300" placeholder="How is my tent doing?" style="flex:1"><button type="button" class="teilen-knopf" id="fbFragen">Ask</button></div>
+          <div id="fbAntwort" aria-live="polite" style="margin-top:.7rem"></div>
+          <p class="ideal" style="text-align:left;font-size:.75rem;margin:.5rem 0 0">Readings and photo are sent to Cloudflare and Anthropic (USA) for analysis and are not stored. 5 questions per day.</p>
+        </div>
         <h3 style="margin:1.2rem 0 .3rem">Last 24 hours</h3>
         <div id="fbKurve" style="color:var(--text)"></div>
         <p class="ideal" style="text-align:left;font-size:.8rem;margin:.2rem 0 0">Orange: temperature · Blue: humidity · Yellow area: light on</p>
@@ -66,7 +72,7 @@
       <style>.fb-k{margin:0;padding:.9rem;text-align:center;border-radius:14px}.fb-k span{display:block;color:var(--muted);font-size:.85rem}.fb-k b{display:block;font-size:1.7rem;line-height:1.2;white-space:nowrap}</style>
     </section>
     <script src="../einheiten.js?v=1"></script>
-    <script src="../fernblick.js?v=1"></script>
+    <script src="../fernblick.js?v=2"></script>
 
     <section class="card passende">
       <h2>Calculate it</h2>
@@ -121,12 +127,6 @@
 }
     </script>
 
-    <!-- PASST-DAZU -->
-    <section class="card passende passt-dazu">
-      <h2>Related</h2>
-      <ol class="fehler-liste"><li><div><b><a href="cross-planner.html">Cross planner</a></b><span>Cross two strains and see what comes out: the family tree of the cross, landrace shares, flowering time, F1, …</span></div></li><li><div><b><a href="diagnosis.html">Deficiency Diagnosis</a></b><span>Free deficiency diagnosis tool: tick symptoms like yellow leaves, brown tips, spots or drooping and find the …</span></div></li><li><div><b><a href="diary.html">Grow diary</a></b><span>Free grow diary: track several grows, your own targets per strain, temperature, humidity, VPD, EC, pH and …</span></div></li><li><div><b><a href="drying-calculator.html">Drying Time Calculator</a></b><span>Free drying time calculator: how many days your harvest needs to dry, expected dry weight and the right …</span></div></li></ol>
-    </section>
-    <!-- /PASST-DAZU -->
   </main>
 
   <footer>

@@ -27,7 +27,8 @@ export class Kanal extends DurableObject {
     this.sql = ctx.storage.sql;
     this.sql.exec(`CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT);
       CREATE TABLE IF NOT EXISTS werte (t INTEGER PRIMARY KEY, temp REAL, rh REAL, licht INTEGER);
-      CREATE TABLE IF NOT EXISTS meldungen (t INTEGER PRIMARY KEY, text TEXT);`);
+      CREATE TABLE IF NOT EXISTS meldungen (t INTEGER PRIMARY KEY, text TEXT);
+      CREATE TABLE IF NOT EXISTS foto (n INTEGER PRIMARY KEY, t INTEGER, bild TEXT);`);
   }
   async schreiben(d) {
     const kh = await hash(String(d.key || ""));
@@ -46,18 +47,36 @@ export class Kanal extends DurableObject {
     this.sql.exec("DELETE FROM meldungen WHERE t < ?", jetzt - HALTEN);
     return { status: 200, daten: { ok: true } };
   }
+  async fotoSchreiben(d) {
+    const kh = await hash(String(d.key || ""));
+    const alt = this.sql.exec("SELECT v FROM meta WHERE k = 'key'").toArray()[0];
+    if (alt && alt.v !== kh) return { status: 403, daten: { fehler: "schluessel" } };
+    if (!alt) this.sql.exec("INSERT INTO meta (k, v) VALUES ('key', ?)", kh);
+    const bild = String(d.bild || "");
+    if (!/^[A-Za-z0-9+/=]+$/.test(bild) || bild.length < 500 || bild.length > 200000) return { status: 400, daten: { fehler: "bild" } };
+    const letzt = this.sql.exec("SELECT t FROM foto WHERE n = 1").toArray()[0];
+    if (letzt && Date.now() - letzt.t < 9 * 60e3) return { status: 429, daten: { fehler: "zu_oft" } };
+    this.sql.exec("INSERT OR REPLACE INTO foto (n, t, bild) VALUES (1, ?, ?)", Date.now(), bild);
+    return { status: 200, daten: { ok: true } };
+  }
+  fotoLesen() {
+    const f = this.sql.exec("SELECT t, bild FROM foto WHERE n = 1").toArray()[0];
+    if (!f || Date.now() - f.t > HALTEN) return null;
+    return f;
+  }
   lesen() {
     const seit = Date.now() - 864e5;
     const werte = this.sql.exec("SELECT t, temp, rh, licht FROM werte WHERE t >= ? ORDER BY t", seit).toArray();
     const meldungen = this.sql.exec("SELECT t, text FROM meldungen ORDER BY t DESC LIMIT 10").toArray();
     const da = !!this.sql.exec("SELECT v FROM meta WHERE k = 'key'").toArray()[0];
-    return { jetzt: Date.now(), da, werte, meldungen };
+    const f = this.sql.exec("SELECT t FROM foto WHERE n = 1").toArray()[0];
+    return { jetzt: Date.now(), da, werte, meldungen, foto: f && Date.now() - f.t <= HALTEN ? f.t : null };
   }
   loeschen(key) {
     return hash(String(key || "")).then(kh => {
       const alt = this.sql.exec("SELECT v FROM meta WHERE k = 'key'").toArray()[0];
       if (!alt || alt.v !== kh) return false;
-      this.sql.exec("DELETE FROM werte; DELETE FROM meldungen; DELETE FROM meta;");
+      this.sql.exec("DELETE FROM werte; DELETE FROM meldungen; DELETE FROM meta; DELETE FROM foto;");
       return true;
     });
   }
@@ -81,12 +100,21 @@ export default {
         const stub = env.KANAL.get(env.KANAL.idFromName(id));
         return antwort(await stub.lesen(), 200, cors);
       }
-      if ((url.pathname === "/schreiben" || url.pathname === "/loeschen") && req.method === "POST") {
+      if (url.pathname === "/foto" && req.method === "GET") {
+        const id = url.searchParams.get("id") || "";
+        if (!ID_RE.test(id)) return antwort({ fehler: "id" }, 400, cors);
+        const f = await env.KANAL.get(env.KANAL.idFromName(id)).fotoLesen();
+        if (!f) return antwort({ fehler: "kein_foto" }, 404, cors);
+        const bytes = Uint8Array.from(atob(f.bild), c => c.charCodeAt(0));
+        return new Response(bytes, { headers: { "content-type": "image/jpeg", "access-control-allow-origin": cors, "vary": "Origin", "cache-control": "no-store", "x-foto-zeit": String(f.t), "access-control-expose-headers": "x-foto-zeit" } });
+      }
+      if ((url.pathname === "/schreiben" || url.pathname === "/loeschen" || url.pathname === "/foto") && req.method === "POST") {
         if (!erlaubt) return antwort({ fehler: "nicht_erlaubt" }, 403, cors);
         let d; try { d = await req.json(); } catch { return antwort({ fehler: "ungueltig" }, 400, cors); }
         if (!ID_RE.test(String(d.id || "")) || String(d.key || "").length < 20 || String(d.key || "").length > 80) return antwort({ fehler: "id" }, 400, cors);
         const stub = env.KANAL.get(env.KANAL.idFromName(d.id));
         if (url.pathname === "/loeschen") return antwort({ ok: await stub.loeschen(d.key) }, 200, cors);
+        if (url.pathname === "/foto") { const r = await stub.fotoSchreiben(d); return antwort(r.daten, r.status, cors); }
         const r = await stub.schreiben(d);
         return antwort(r.daten, r.status, cors);
       }

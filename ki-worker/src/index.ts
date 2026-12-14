@@ -14,6 +14,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { frage } from "./frage";
 import { strompreis } from "./strompreis";
 import { trichome } from "./trichome";
+import { zelt } from "./zelt";
 
 export interface Env {
   ANTHROPIC_API_KEY: string;   // Secret, im Cloudflare-Dashboard eingetragen
@@ -112,6 +113,7 @@ export default {
     if (req.method !== "POST" || !erlaubt) return antwort({ fehler: "nicht_erlaubt" }, 403, cors);
     if (new URL(req.url).pathname === "/frage") return frage(req, env, cors, antwort, kuerzel);
     if (pfad === "/trichome") return trichome(req, env, cors, antwort, kuerzel);
+    if (pfad === "/zelt") return zelt(req, env, cors, antwort, kuerzel);
 
     let daten: { bild?: unknown; phase?: unknown; sprache?: unknown };
     try { daten = await req.json(); } catch { return antwort({ fehler: "ungueltig" }, 400, cors); }

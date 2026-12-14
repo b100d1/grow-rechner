@@ -129,6 +129,9 @@ def waechter_inhalt(en):
         <label><input type="checkbox" id="zwLeck" checked> {t("Lichtleck in der Dunkelphase melden", "Alert on light during the dark period")}</label>
         <label><input type="checkbox" id="zwLuefter"> {t("Lüfter über das Mikrofon überwachen (nichts wird aufgenommen)", "Monitor the fan via microphone (nothing is recorded)")}</label>
         <label><input type="checkbox" id="zwTon"> {t("Piepton bei Alarm", "Beep on alert")}</label>
+        <label><input type="checkbox" id="zwBlaetter" checked> {t("Hängende Blätter melden (Beta, vergleicht die Kamerabilder)", "Alert on drooping leaves (beta, compares camera images)")}</label>
+        <label><input type="checkbox" id="zwRadio"> 🎵 {t("Zelt-Radio: ruhige Klänge, solange das Licht an ist", "Tent radio: calm sounds while the light is on")}</label>
+        <div style="display:flex;align-items:center;gap:.6rem;margin-left:1.8rem"><small>{t("Lautstärke", "Volume")}</small><input id="zwRadioLaut" type="range" min="5" max="100" value="30" style="flex:1" aria-label="{t("Lautstärke Zelt-Radio", "Tent radio volume")}"></div>
       </div>
       <div style="margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--border)">
         <b>📡 {t("Klima-Sensor (optional)", "Climate sensor (optional)")}</b>
@@ -154,6 +157,7 @@ def waechter_inhalt(en):
           <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-top:.6rem"><div id="zwFernQr" style="background:#fff;border-radius:10px;padding:4px;line-height:0;width:132px"></div>
             <div style="flex:1;min-width:160px"><p class="ideal" style="text-align:left;font-size:.82rem;margin:0">{t("QR-Code mit deinem eigenen Handy scannen und die Seite zum Startbildschirm hinzufügen. Den Link nicht öffentlich teilen.", "Scan the QR code with your own phone and add the page to your home screen. Don't share the link publicly.")}</p>
             <p style="margin:.5rem 0 0;display:flex;gap:.5rem;flex-wrap:wrap"><a class="zuruecksetzen" id="zwFernOeffnen" target="_blank" rel="noopener">{t("Öffnen", "Open")}</a><button type="button" class="zuruecksetzen" id="zwFernNeu">{t("Neuer Link", "New link")}</button></p></div></div>
+          <label class="merken" style="margin:.6rem 0 0;align-items:flex-start"><input type="checkbox" id="zwFernFoto" style="margin-top:.25rem"> <span>📷 {t("Einmal pro Stunde ein kleines Foto mitschicken (für „Frag dein Zelt“ und den Blick ins Zelt). Wird überschrieben, nach 3 Tagen gelöscht.", "Send a small photo once an hour (for “Ask your tent” and a look inside). Overwritten each time, deleted after 3 days.")}</span></label>
           <p class="teilen-info" id="zwFernStatus" style="display:block;margin:.5rem 0 0"></p><span class="teilen-info" id="zwFernInfo"></span>
         </div>
       </div>
@@ -172,12 +176,23 @@ def waechter_inhalt(en):
     </section>
 
     <section class="card">
+      <h2>🌱 {t("Wachstum", "Growth")}</h2>
+      <div id="zwWachstum"></div>
+    </section>
+
+    <section class="card">
       <h2>{t("Zeitraffer", "Time-lapse")}</h2>
       <p class="ideal" id="zwFotoZahl" style="text-align:left;margin-top:0"></p>
       <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin:0"><button type="button" class="teilen-knopf" id="zwVideoKnopf" disabled>🎬 {t("Zeitraffer erstellen", "Create time-lapse")}</button><button type="button" class="zuruecksetzen" id="zwLoeschen">{t("Fotos und Protokoll löschen", "Delete photos and log")}</button></p>
       <p class="ideal" id="zwVideoInfo" style="text-align:left;margin:.6rem 0 0"></p>
       <video id="zwVideo2" controls playsinline hidden style="width:100%;border-radius:12px;margin-top:.6rem"></video>
       <p style="margin:.6rem 0 0"><a class="teilen-knopf" id="zwVideoLaden" hidden>⬇️ {t("Video speichern", "Save video")}</a></p>
+    </section>
+
+    <section class="card">
+      <h2>🎵 {t("Zelt-Radio: hilft Musik den Pflanzen?", "Tent radio: does music help plants?")}</h2>
+      <p style="margin-top:0">{t("Ehrlich gesagt: Es gibt ein paar Versuche, in denen Pflanzen auf Töne und Vibrationen reagiert haben, aber keinen sicheren Beweis, dass Musik den Ertrag steigert. Schaden tut leise Musik nicht. Das Zelt-Radio spielt ruhige Klänge, die direkt im Browser entstehen, nur in der Licht-an-Phase. Nachts ist Ruhe.", "Honestly: a few experiments found plants reacting to sounds and vibration, but there's no solid proof that music increases yield. Quiet music doesn't hurt either. The tent radio plays calm sounds generated right in the browser, only while the light is on. At night it's quiet.")}</p>
+      <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">{t("Solange das Radio läuft, pausiert die Lüfter-Überwachung über das Mikrofon, weil sie sonst die Musik hören würde.", "While the radio plays, fan monitoring via microphone is paused, because it would hear the music.")}</p>
     </section>
 
     <section class="card">
@@ -188,7 +203,7 @@ def waechter_inhalt(en):
     <div id="zwSchwarz" hidden tabindex="-1" style="position:fixed;inset:0;background:#000;z-index:9999;display:none;align-items:flex-end;justify-content:center;padding-bottom:2rem;cursor:pointer"><span id="zwDunkelText" style="color:#1d2a20;font-size:.9rem">{t("Zeltwächter läuft · Tippen zum Anzeigen", "Tent guard running · tap to show")}</span></div>
     <script src="{p}ble-sensor.js?v=1"></script>
     <script src="{p}qrcode.js"></script>
-    <script src="{p}zeltwaechter.js?v=5"></script>'''
+    <script src="{p}zeltwaechter.js?v=7"></script>'''
 
 
 # ---------------------------------------------------------------- Sprachsteuerung
@@ -293,6 +308,14 @@ def fern_inhalt(en):
           <div class="ergebnis fb-k"><span>{t("Temperatur", "Temperature")}</span><b id="fbTemp">–</b></div>
           <div class="ergebnis fb-k"><span>{t("Luftfeuchte", "Humidity")}</span><b id="fbRh">–</b></div>
         </div>
+        <figure id="fbFotoBox" hidden style="margin:1rem 0 0"><img id="fbFoto" alt="{t("Letztes Foto aus dem Zelt", "Latest photo from the tent")}" style="width:100%;border-radius:14px;display:block"><figcaption class="ideal" id="fbFotoZeit" style="text-align:left;font-size:.8rem;margin:.3rem 0 0"></figcaption></figure>
+        <div class="fb-ki" style="margin-top:1.1rem;padding:1rem;border-radius:16px;border:1px solid rgba(177,151,252,.45);background:rgba(177,151,252,.08)">
+          <b>🤖 {t("Frag dein Zelt", "Ask your tent")}</b>
+          <p class="ideal" style="text-align:left;font-size:.85rem;margin:.3rem 0 .6rem">{t("Die KI schaut sich die Werte der letzten 24 Stunden und das letzte Foto an und sagt dir, was gut läuft und was du tun solltest.", "The AI looks at the last 24 hours of readings and the latest photo and tells you what's going well and what to do.")}</p>
+          <div style="display:flex;gap:.5rem"><input id="fbFrage" type="text" maxlength="300" placeholder="{t("Wie geht es meinem Zelt?", "How is my tent doing?")}" style="flex:1"><button type="button" class="teilen-knopf" id="fbFragen">{t("Fragen", "Ask")}</button></div>
+          <div id="fbAntwort" aria-live="polite" style="margin-top:.7rem"></div>
+          <p class="ideal" style="text-align:left;font-size:.75rem;margin:.5rem 0 0">{t("Werte und Foto gehen zur Auswertung an Cloudflare und Anthropic (USA) und werden nicht gespeichert. 5 Fragen pro Tag.", "Readings and photo are sent to Cloudflare and Anthropic (USA) for analysis and are not stored. 5 questions per day.")}</p>
+        </div>
         <h3 style="margin:1.2rem 0 .3rem">{t("Letzte 24 Stunden", "Last 24 hours")}</h3>
         <div id="fbKurve" style="color:var(--text)"></div>
         <p class="ideal" style="text-align:left;font-size:.8rem;margin:.2rem 0 0">{t("Orange: Temperatur · Blau: Luftfeuchte · Gelbe Fläche: Licht an", "Orange: temperature · Blue: humidity · Yellow area: light on")}</p>
@@ -303,7 +326,7 @@ def fern_inhalt(en):
       <style>.fb-k{{margin:0;padding:.9rem;text-align:center;border-radius:14px}}.fb-k span{{display:block;color:var(--muted);font-size:.85rem}}.fb-k b{{display:block;font-size:1.7rem;line-height:1.2;white-space:nowrap}}</style>
     </section>
     <script src="{p}einheiten.js?v=1"></script>
-    <script src="{p}fernblick.js?v=1"></script>'''
+    <script src="{p}fernblick.js?v=2"></script>'''
 
 
 SEITEN = [

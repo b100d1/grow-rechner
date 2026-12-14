@@ -53,6 +53,13 @@
     $("fbRh").textContent = mitKlima ? fmt(mitKlima.rh, 0) + " %" : "–";
     $("fbVpd").textContent = mitKlima ? fmt(Math.max(0, svp(mitKlima.temp - 2) - svp(mitKlima.temp) * mitKlima.rh / 100), 2) + " kPa" : "–";
     kurve(w, jetzt);
+    letzteDaten = d;
+    if (d.foto) {
+      $("fbFotoBox").hidden = false;
+      const src = URL_FERN + "/foto?id=" + id + "&t=" + d.foto;
+      if ($("fbFoto").dataset.src !== src) { $("fbFoto").dataset.src = src; $("fbFoto").src = src; }
+      $("fbFotoZeit").textContent = t("Letztes Foto: ", "Latest photo: ") + new Date(d.foto).toLocaleString(EN ? "en-GB" : "de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+    } else $("fbFotoBox").hidden = true;
     const m = d.meldungen || [];
     $("fbMeldungen").innerHTML = m.length ? m.map(x => `<li><span class="ideal" style="margin:0">${new Date(x.t).toLocaleString(EN ? "en-GB" : "de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</span> ${sicher(x.text)}</li>`).join("")
       : `<li class="ideal">${t("Keine Meldungen. Alles ruhig. 👍", "No alerts. All quiet. 👍")}</li>`;
@@ -80,7 +87,54 @@
     [0, 6, 12, 18, 24].forEach(h => { const tt = von + h * 3600e3; s += `<text x="${x(tt).toFixed(1)}" y="${H - 6}" font-size="17" text-anchor="middle" fill="currentColor" opacity=".55">${uhr(tt)}</text>`; });
     $("fbKurve").innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t("Verlauf der letzten 24 Stunden", "Last 24 hours")}">${s}</svg>`;
   }
-  window.FERNBLICK_TEST = { zeigen };
+  // ---------- Frag dein Zelt ----------
+  let letzteDaten = null;
+  function zusammenfassen(d) {
+    const w = d.werte || [], k = w.filter(p => p.temp != null && p.rh != null);
+    const r1 = n => Math.round(n * 10) / 10;
+    const stat = (liste, f) => liste.length ? { min: r1(Math.min(...liste.map(f))), max: r1(Math.max(...liste.map(f))), mittel: r1(liste.reduce((a, p) => a + f(p), 0) / liste.length) } : null;
+    const vpd = p => Math.max(0, svp(p.temp - 2) - svp(p.temp) * p.rh / 100);
+    let lichtMin = 0; for (let i = 1; i < w.length; i++) if (w[i - 1].licht === 1) lichtMin += Math.min(30, (w[i].t - w[i - 1].t) / 60e3);
+    const an = k.filter(p => p.licht === 1), aus = k.filter(p => p.licht === 0), letzt = w[w.length - 1];
+    return {
+      messungen: w.length, minutenSeitLetztemWert: letzt ? Math.round((d.jetzt - letzt.t) / 60e3) : null,
+      lichtJetzt: letzt ? (letzt.licht === 1 ? "an" : letzt.licht === 0 ? "aus" : "unbekannt") : "unbekannt", lichtStunden24h: r1(lichtMin / 60),
+      temperatur: { gesamt: stat(k, p => p.temp), lichtAn: stat(an, p => p.temp), lichtAus: stat(aus, p => p.temp) },
+      luftfeuchte: { gesamt: stat(k, p => p.rh), lichtAn: stat(an, p => p.rh), lichtAus: stat(aus, p => p.rh) },
+      vpd: stat(k, vpd), jetzt: k.length ? { temp: k[k.length - 1].temp, rh: k[k.length - 1].rh } : null,
+      meldungen: (d.meldungen || []).slice(0, 8).map(m => m.text)
+    };
+  }
+  async function bildHolen() {
+    if (!letzteDaten || !letzteDaten.foto) return "";
+    try {
+      const b = await (await fetch(URL_FERN + "/foto?id=" + id + "&t=" + letzteDaten.foto)).blob();
+      return await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1] || ""); r.onerror = () => ok(""); r.readAsDataURL(b); });
+    } catch (e) { return ""; }
+  }
+  const URL_KI = window.KI_URL || "https://grow-rechner-ki.grow-rechner-ki.workers.dev";
+  async function fragen() {
+    if (!letzteDaten) return;
+    const knopf = $("fbFragen"), ziel = $("fbAntwort");
+    knopf.disabled = true;
+    ziel.innerHTML = `<p class="ideal" style="text-align:left;margin:0">${t("Die KI schaut sich dein Zelt an …", "The AI is looking at your tent …")}</p>`;
+    try {
+      const bild = await bildHolen();
+      const r = await fetch(URL_KI + "/zelt", { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ daten: zusammenfassen(letzteDaten), frage: $("fbFrage").value.trim(), bild, sprache: EN ? "en" : "de" }) });
+      const d = await r.json().catch(() => ({}));
+      if (d.fehler) throw new Error(d.fehler);
+      const e = d.ergebnis || {}, farbe = { gruen: "#9be15d", gelb: "#e0c04f", rot: "#e0704f" }[e.ampel] || "#9be15d";
+      ziel.innerHTML = `<div style="border-left:4px solid ${farbe};padding:.2rem 0 .2rem .8rem;white-space:pre-line">${sicher(e.antwort || "")}</div>` +
+        (typeof d.uebrig === "number" ? `<p class="ideal" style="text-align:left;font-size:.75rem;margin:.4rem 0 0">${t(`Heute noch ${Math.max(0, d.uebrig)} Fragen.`, `${Math.max(0, d.uebrig)} questions left today.`)}</p>` : "");
+    } catch (err) {
+      ziel.innerHTML = `<p style="margin:0">${String(err.message) === "limit" ? t("Für heute sind deine Fragen aufgebraucht. Morgen geht es weiter.", "You've used today's questions. See you tomorrow.") : t("Das hat gerade nicht geklappt. Bitte später noch einmal.", "That didn't work. Please try again later.")}</p>`;
+    } finally { knopf.disabled = false; }
+  }
+  $("fbFragen").addEventListener("click", fragen);
+  $("fbFrage").addEventListener("keydown", e => { if (e.key === "Enter") fragen(); });
+
+  window.FERNBLICK_TEST = { zeigen, zusammenfassen };
 
   async function laden() {
     try {

@@ -15,10 +15,8 @@
   <meta property="og:title" content="Fernblick: Growzelt von unterwegs überwachen">
   <meta property="og:description" content="Licht, Temperatur, Luftfeuchte und VPD aus deinem Growzelt von überall sehen: Der Zeltwächter auf einem alten Handy schickt die Werte an deinen privaten Link. Kostenlos, ohne App, ohne Konto.">
   <meta property="og:url" content="https://grow-rechner.com/fernblick.html">
-  <meta property="og:image" content="https://grow-rechner.com/vorschau/s/fernblick.jpg?v=2">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/zelt-rechner.jpg?v=4">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=32">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -56,6 +54,14 @@
           <div class="ergebnis fb-k"><span>Temperatur</span><b id="fbTemp">–</b></div>
           <div class="ergebnis fb-k"><span>Luftfeuchte</span><b id="fbRh">–</b></div>
         </div>
+        <figure id="fbFotoBox" hidden style="margin:1rem 0 0"><img id="fbFoto" alt="Letztes Foto aus dem Zelt" style="width:100%;border-radius:14px;display:block"><figcaption class="ideal" id="fbFotoZeit" style="text-align:left;font-size:.8rem;margin:.3rem 0 0"></figcaption></figure>
+        <div class="fb-ki" style="margin-top:1.1rem;padding:1rem;border-radius:16px;border:1px solid rgba(177,151,252,.45);background:rgba(177,151,252,.08)">
+          <b>🤖 Frag dein Zelt</b>
+          <p class="ideal" style="text-align:left;font-size:.85rem;margin:.3rem 0 .6rem">Die KI schaut sich die Werte der letzten 24 Stunden und das letzte Foto an und sagt dir, was gut läuft und was du tun solltest.</p>
+          <div style="display:flex;gap:.5rem"><input id="fbFrage" type="text" maxlength="300" placeholder="Wie geht es meinem Zelt?" style="flex:1"><button type="button" class="teilen-knopf" id="fbFragen">Fragen</button></div>
+          <div id="fbAntwort" aria-live="polite" style="margin-top:.7rem"></div>
+          <p class="ideal" style="text-align:left;font-size:.75rem;margin:.5rem 0 0">Werte und Foto gehen zur Auswertung an Cloudflare und Anthropic (USA) und werden nicht gespeichert. 5 Fragen pro Tag.</p>
+        </div>
         <h3 style="margin:1.2rem 0 .3rem">Letzte 24 Stunden</h3>
         <div id="fbKurve" style="color:var(--text)"></div>
         <p class="ideal" style="text-align:left;font-size:.8rem;margin:.2rem 0 0">Orange: Temperatur · Blau: Luftfeuchte · Gelbe Fläche: Licht an</p>
@@ -66,7 +72,7 @@
       <style>.fb-k{margin:0;padding:.9rem;text-align:center;border-radius:14px}.fb-k span{display:block;color:var(--muted);font-size:.85rem}.fb-k b{display:block;font-size:1.7rem;line-height:1.2;white-space:nowrap}</style>
     </section>
     <script src="einheiten.js?v=1"></script>
-    <script src="fernblick.js?v=1"></script>
+    <script src="fernblick.js?v=2"></script>
 
     <section class="card passende">
       <h2>Direkt ausrechnen</h2>
@@ -121,12 +127,6 @@
 }
     </script>
 
-    <!-- PASST-DAZU -->
-    <section class="card passende passt-dazu">
-      <h2>Passt dazu</h2>
-      <ol class="fehler-liste"><li><div><b><a href="diagnose.html">Mangel-Diagnose</a></b><span>Kostenlose Mangel-Diagnose: Symptome wie gelbe Blätter, braune Spitzen, Flecken oder hängende Blätter …</span></div></li><li><div><b><a href="duenger-rechner.html">Dünger-Rechner</a></b><span>Wie viel ml Dünger in die Gießkanne? Herstellerschemata von CANNA, BioBizz, Plagron, Athena, Hesi &amp; Co. für …</span></div></li><li><div><b><a href="dwc-rechner.html">DWC-Rechner</a></b><span>DWC-Rechner: Dünger für deinen Tank, pH-Korrektur, Nachfüllen nach EC und Wassertemperatur-Check. Mit …</span></div></li><li><div><b><a href="ec-rechner.html">Wasser- &amp; EC-Mischrechner</a></b><span>Kostenloser EC-Mischrechner für den Eigenanbau: Wie viel Leitungs- und Osmosewasser für deinen Ziel-EC? Mit …</span></div></li></ol>
-    </section>
-    <!-- /PASST-DAZU -->
   </main>
 
   <footer>

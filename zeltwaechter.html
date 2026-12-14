@@ -15,10 +15,8 @@
   <meta property="og:title" content="Zeltwächter: Altes Handy bewacht dein Growzelt">
   <meta property="og:description" content="Altes Handy ins Zelt, Seite öffnen, fertig: Der Zeltwächter erkennt Lichtlecks in der Dunkelphase, prüft Zeitschaltuhr und Lüfter, meldet Stromausfall und mit Bluetooth-Sensor auch zu hohe Luftfeuchte. Dazu ein automatischer Zeitraffer. Kostenlos, ohne App.">
   <meta property="og:url" content="https://grow-rechner.com/zeltwaechter.html">
-  <meta property="og:image" content="https://grow-rechner.com/vorschau/s/zeltwaechter.jpg?v=2">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/zelt-rechner.jpg?v=4">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=32">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -59,6 +57,9 @@
         <label><input type="checkbox" id="zwLeck" checked> Lichtleck in der Dunkelphase melden</label>
         <label><input type="checkbox" id="zwLuefter"> Lüfter über das Mikrofon überwachen (nichts wird aufgenommen)</label>
         <label><input type="checkbox" id="zwTon"> Piepton bei Alarm</label>
+        <label><input type="checkbox" id="zwBlaetter" checked> Hängende Blätter melden (Beta, vergleicht die Kamerabilder)</label>
+        <label><input type="checkbox" id="zwRadio"> 🎵 Zelt-Radio: ruhige Klänge, solange das Licht an ist</label>
+        <div style="display:flex;align-items:center;gap:.6rem;margin-left:1.8rem"><small>Lautstärke</small><input id="zwRadioLaut" type="range" min="5" max="100" value="30" style="flex:1" aria-label="Lautstärke Zelt-Radio"></div>
       </div>
       <div style="margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--border)">
         <b>📡 Klima-Sensor (optional)</b>
@@ -84,6 +85,7 @@
           <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-top:.6rem"><div id="zwFernQr" style="background:#fff;border-radius:10px;padding:4px;line-height:0;width:132px"></div>
             <div style="flex:1;min-width:160px"><p class="ideal" style="text-align:left;font-size:.82rem;margin:0">QR-Code mit deinem eigenen Handy scannen und die Seite zum Startbildschirm hinzufügen. Den Link nicht öffentlich teilen.</p>
             <p style="margin:.5rem 0 0;display:flex;gap:.5rem;flex-wrap:wrap"><a class="zuruecksetzen" id="zwFernOeffnen" target="_blank" rel="noopener">Öffnen</a><button type="button" class="zuruecksetzen" id="zwFernNeu">Neuer Link</button></p></div></div>
+          <label class="merken" style="margin:.6rem 0 0;align-items:flex-start"><input type="checkbox" id="zwFernFoto" style="margin-top:.25rem"> <span>📷 Einmal pro Stunde ein kleines Foto mitschicken (für „Frag dein Zelt“ und den Blick ins Zelt). Wird überschrieben, nach 3 Tagen gelöscht.</span></label>
           <p class="teilen-info" id="zwFernStatus" style="display:block;margin:.5rem 0 0"></p><span class="teilen-info" id="zwFernInfo"></span>
         </div>
       </div>
@@ -102,12 +104,23 @@
     </section>
 
     <section class="card">
+      <h2>🌱 Wachstum</h2>
+      <div id="zwWachstum"></div>
+    </section>
+
+    <section class="card">
       <h2>Zeitraffer</h2>
       <p class="ideal" id="zwFotoZahl" style="text-align:left;margin-top:0"></p>
       <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin:0"><button type="button" class="teilen-knopf" id="zwVideoKnopf" disabled>🎬 Zeitraffer erstellen</button><button type="button" class="zuruecksetzen" id="zwLoeschen">Fotos und Protokoll löschen</button></p>
       <p class="ideal" id="zwVideoInfo" style="text-align:left;margin:.6rem 0 0"></p>
       <video id="zwVideo2" controls playsinline hidden style="width:100%;border-radius:12px;margin-top:.6rem"></video>
       <p style="margin:.6rem 0 0"><a class="teilen-knopf" id="zwVideoLaden" hidden>⬇️ Video speichern</a></p>
+    </section>
+
+    <section class="card">
+      <h2>🎵 Zelt-Radio: hilft Musik den Pflanzen?</h2>
+      <p style="margin-top:0">Ehrlich gesagt: Es gibt ein paar Versuche, in denen Pflanzen auf Töne und Vibrationen reagiert haben, aber keinen sicheren Beweis, dass Musik den Ertrag steigert. Schaden tut leise Musik nicht. Das Zelt-Radio spielt ruhige Klänge, die direkt im Browser entstehen, nur in der Licht-an-Phase. Nachts ist Ruhe.</p>
+      <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">Solange das Radio läuft, pausiert die Lüfter-Überwachung über das Mikrofon, weil sie sonst die Musik hören würde.</p>
     </section>
 
     <section class="card">
@@ -118,7 +131,7 @@
     <div id="zwSchwarz" hidden tabindex="-1" style="position:fixed;inset:0;background:#000;z-index:9999;display:none;align-items:flex-end;justify-content:center;padding-bottom:2rem;cursor:pointer"><span id="zwDunkelText" style="color:#1d2a20;font-size:.9rem">Zeltwächter läuft · Tippen zum Anzeigen</span></div>
     <script src="ble-sensor.js?v=1"></script>
     <script src="qrcode.js"></script>
-    <script src="zeltwaechter.js?v=5"></script>
+    <script src="zeltwaechter.js?v=7"></script>
 
     <section class="card passende">
       <h2>Direkt ausrechnen</h2>
@@ -173,12 +186,6 @@
 }
     </script>
 
-    <!-- PASST-DAZU -->
-    <section class="card passende passt-dazu">
-      <h2>Passt dazu</h2>
-      <ol class="fehler-liste"><li><div><b><a href="diagnose.html">Mangel-Diagnose</a></b><span>Kostenlose Mangel-Diagnose: Symptome wie gelbe Blätter, braune Spitzen, Flecken oder hängende Blätter …</span></div></li><li><div><b><a href="duenger-rechner.html">Dünger-Rechner</a></b><span>Wie viel ml Dünger in die Gießkanne? Herstellerschemata von CANNA, BioBizz, Plagron, Athena, Hesi &amp; Co. für …</span></div></li><li><div><b><a href="dwc-rechner.html">DWC-Rechner</a></b><span>DWC-Rechner: Dünger für deinen Tank, pH-Korrektur, Nachfüllen nach EC und Wassertemperatur-Check. Mit …</span></div></li><li><div><b><a href="ec-rechner.html">Wasser- &amp; EC-Mischrechner</a></b><span>Kostenloser EC-Mischrechner für den Eigenanbau: Wie viel Leitungs- und Osmosewasser für deinen Ziel-EC? Mit …</span></div></li></ol>
-    </section>
-    <!-- /PASST-DAZU -->
   </main>
 
   <footer>

@@ -50,10 +50,33 @@
     let s = 0; for (const v of werte) s += v * v;
     return 20 * Math.log10(Math.sqrt(s / werte.length) + 1e-9);
   }
-  window.WAECHTER_TEST = { helligkeit, lichtAn, istLeck, sollAn, pegel };
+  // Pflanze im Bild: Anteil grüner Pixel, Höhe des grünen Schwerpunkts und der Oberkante (0 = oben, 1 = unten)
+  function pflanze(daten, breite, hoehe) {
+    let n = 0, sy = 0; const zeilen = new Array(hoehe).fill(0);
+    for (let i = 0, p = 0; i < daten.length; i += 4, p++) {
+      const r = daten[i] / 255, g = daten[i + 1] / 255, b = daten[i + 2] / 255;
+      const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+      if (mx < 0.15 || d / mx < 0.2 || g !== mx) continue;       // zu dunkel, zu grau oder nicht grün-dominant
+      let h = 60 * ((b - r) / d + 2); if (h < 0) h += 360;
+      if (h < 65 || h > 170) continue;
+      const y = Math.floor(p / breite); n++; sy += y; zeilen[y]++;
+    }
+    const gesamt = breite * hoehe;
+    if (!n) return { gruen: 0, schwer: null, oben: null };
+    let acc = 0, oben = 0; for (let y = 0; y < hoehe; y++) { acc += zeilen[y]; if (acc >= n * 0.1) { oben = y; break; } }
+    return { gruen: n / gesamt, schwer: sy / n / hoehe, oben: oben / hoehe };
+  }
+  // Hängen die Blätter? Vergleich mit dem Mittel der letzten 24 Stunden (nur Licht an)
+  function haengt(jetzt, vorher) {
+    const ok = vorher.filter(a => a.gruen > 0.03);
+    if (ok.length < 4 || !jetzt || jetzt.gruen <= 0.03) return false;
+    const m = k => ok.reduce((s, a) => s + a[k], 0) / ok.length;
+    return jetzt.schwer - m("schwer") >= 0.06 && jetzt.oben - m("oben") >= 0.05 && jetzt.gruen < m("gruen") * 0.92;
+  }
+  window.WAECHTER_TEST = { helligkeit, lichtAn, istLeck, sollAn, pegel, pflanze, haengt };
 
   // ---------- Einstellungen ----------
-  const felder = ["zwAn", "zwDauer", "zwIntervall", "zwLeck", "zwLuefter", "zwTon", "zwNtfy", "zwRhMax", "zwTMin", "zwTMax"];
+  const felder = ["zwAn", "zwDauer", "zwIntervall", "zwLeck", "zwLuefter", "zwTon", "zwNtfy", "zwRhMax", "zwTMin", "zwTMax", "zwBlaetter", "zwRadio", "zwRadioLaut"];
   function laden() {
     try {
       const g = JSON.parse(localStorage.getItem(KEY) || "{}");
@@ -90,7 +113,7 @@
   const alle = store => new Promise(ok => { const r = db.transaction(store).objectStore(store).getAll(); r.onsuccess = () => ok(r.result || []); r.onerror = () => ok([]); });
 
   // ---------- Protokoll und Alarme ----------
-  const SYMBOL = { an: "💡", aus: "🌙", leck: "⚠️", plan: "⏰", luefter: "🌀", start: "▶️", stopp: "⏹️", info: "ℹ️", klima: "🌡️", schimmel: "💦" };
+  const SYMBOL = { an: "💡", aus: "🌙", leck: "⚠️", plan: "⏰", luefter: "🌀", start: "▶️", stopp: "⏹️", info: "ℹ️", klima: "🌡️", schimmel: "💦", haengt: "🥀", radio: "🎵" };
   let letzteZeit = 0;   // eindeutiger Schlüssel, auch bei mehreren Einträgen in derselben Millisekunde
   async function protokoll(art, text, alarm) {
     letzteZeit = Math.max(Date.now(), letzteZeit + 1);
@@ -146,6 +169,20 @@
     try { localStorage.setItem(FERN_KEY, JSON.stringify({ id: zufall(24), key: zufall(40), an: true })); } catch (e) {}
     fernZeigen(); $("zwFernInfo").textContent = t("Neuer Link erstellt.", "New link created.");
   });
+  // Foto für den Fernblick: höchstens einmal pro Stunde, klein (480 px), nur wenn eingeschaltet
+  let fernFotoZuletzt = 0;
+  function fernFoto(quelle) {
+    const f = fern();
+    if (!f || !f.an || !$("zwFernFoto").checked || Date.now() - fernFotoZuletzt < 55 * 60e3) return;
+    fernFotoZuletzt = Date.now();
+    const c = document.createElement("canvas"), fa = Math.min(1, 480 / quelle.width);
+    c.width = Math.round(quelle.width * fa); c.height = Math.round(quelle.height * fa);
+    c.getContext("2d").drawImage(quelle, 0, 0, c.width, c.height);
+    const bild = c.toDataURL("image/jpeg", 0.72).split(",")[1];
+    fetch(FERN_URL + "/foto", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: f.id, key: f.key, bild }) }).catch(() => {});
+  }
+  $("zwFernFoto").checked = (() => { try { return localStorage.getItem("grow-rechner:fernblick-foto") === "1"; } catch (e) { return false; } })();
+  $("zwFernFoto").addEventListener("change", () => { try { localStorage.setItem("grow-rechner:fernblick-foto", $("zwFernFoto").checked ? "1" : "0"); } catch (e) {} if ($("zwFernFoto").checked) fernFotoZuletzt = 0; });
   let fernZuletzt = 0;
   function fernSenden(extra, sofort) {
     const f = fern();
@@ -175,6 +212,7 @@
     const fotos = await alle("fotos");
     $("zwFotoZahl").textContent = fotos.length ? t(`${fotos.length} Fotos gespeichert, ältestes vom ${datumZeit(new Date(fotos[0].t))}.`, `${fotos.length} photos saved, oldest from ${datumZeit(new Date(fotos[0].t))}.`) : t("Noch keine Fotos.", "No photos yet.");
     $("zwVideoKnopf").disabled = fotos.length < 4;
+    wachstumZeigen();
   }
 
   // ---------- Klima-Sensor (Bluetooth, optional) ----------
@@ -282,6 +320,7 @@
   }
   function stoppen() {
     clearInterval(timer); timer = null;
+    radioStopp();
     [strom, audioStrom].forEach(s => s && s.getTracks().forEach(tr => tr.stop()));
     strom = audioStrom = null; analyser = null;
     if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
@@ -354,7 +393,7 @@
 
     // Lüfter
     let laut = null;
-    if (analyser) {
+    if (analyser && !radio) {
       const w = new Float32Array(analyser.fftSize); analyser.getFloatTimeDomainData(w);
       laut = pegel(w);
       zustand.lautWerte.push(laut); if (zustand.lautWerte.length > 24) zustand.lautWerte.shift();
@@ -369,6 +408,8 @@
     }
 
     klimaPruefen(+jetzt);
+    blaetterPruefen(an);
+    radioPruefen(an);
     fernSenden({});
     $("zwStatus").innerHTML = `${an ? "💡 " + t("Licht an", "Light on") : "🌙 " + t("Licht aus", "Light off")} · ${t("Helligkeit", "Brightness")} ${Math.round(m.mittel)}` +
       (laut !== null ? ` · ${t("Pegel", "Level")} ${Math.round(laut)} dB` : "") + (klima ? ` · 🌡️ ${fmt1(klima.temp)} °C ${Math.round(klima.rh)} %` : "") + ` · ${zeitText(jetzt)}`;
@@ -382,8 +423,96 @@
     const blob = await new Promise(ok => cv.toBlob(ok, "image/jpeg", 0.8));
     if (!blob || !db) return;
     const k = klima && Date.now() - klima.t < 10 * 60e3 ? { temp: klima.temp, rh: klima.rh } : {};
-    await tx("fotos", "readwrite", s => s.put({ t: Date.now(), blob, leck, ...k })).catch(() => protokoll("info", t("Speicher voll? Foto nicht gespeichert.", "Storage full? Photo not saved.")));
+    const a = leck ? {} : analyse(cv);
+    if (!leck) fernFoto(cv);
+    await tx("fotos", "readwrite", s => s.put({ t: Date.now(), blob, leck, ...k, ...(a.gruen != null ? { gruen: a.gruen } : {}) })).catch(() => protokoll("info", t("Speicher voll? Foto nicht gespeichert.", "Storage full? Photo not saved.")));
     logZeigen();
+  }
+
+  // ---------- Zelt-Radio: ruhige, im Browser erzeugte Klänge in der Licht-an-Phase ----------
+  // Akkorde (Frequenzen in Hz), langsam wechselnd. Keine Aufnahmen, keine Rechte Dritter.
+  const AKKORDE = [[220, 261.6, 329.6, 392], [174.6, 220, 261.6, 329.6], [130.8, 196, 246.9, 329.6], [196, 246.9, 293.7, 329.6]];
+  let radio = null;
+  function radioStart() {
+    if (radio) return;
+    try {
+      audioCtx = audioCtx || new AudioContext();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const haupt = audioCtx.createGain(); haupt.gain.value = 0;
+      const filter = audioCtx.createBiquadFilter(); filter.type = "lowpass"; filter.frequency.value = 1400;
+      haupt.connect(filter).connect(audioCtx.destination);
+      const stimmen = AKKORDE[0].map((f, i) => {
+        const o = audioCtx.createOscillator(), o2 = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = "sine"; o2.type = "triangle"; o.frequency.value = f; o2.frequency.value = f * 1.003; g.gain.value = 0.12 / (i + 1);
+        o.connect(g); o2.connect(g); g.connect(haupt); o.start(); o2.start();
+        return { o, o2 };
+      });
+      let schritt = 0;
+      const wechsel = setInterval(() => {
+        schritt = (schritt + 1) % AKKORDE.length;
+        const zeit = audioCtx.currentTime;
+        stimmen.forEach((v, i) => { v.o.frequency.setTargetAtTime(AKKORDE[schritt][i], zeit, 1.5); v.o2.frequency.setTargetAtTime(AKKORDE[schritt][i] * 1.003, zeit, 1.5); });
+      }, 9000);
+      const laut = () => Math.max(0, Math.min(1, (+$("zwRadioLaut").value || 30) / 100)) * 0.5;
+      haupt.gain.setTargetAtTime(laut(), audioCtx.currentTime, 3);
+      radio = { haupt, stimmen, wechsel, laut };
+      protokoll("radio", t("Zelt-Radio an", "Tent radio on"));
+    } catch (e) { radio = null; }
+  }
+  function radioStopp() {
+    if (!radio) return;
+    const r = radio; radio = null;
+    clearInterval(r.wechsel);
+    try { r.haupt.gain.setTargetAtTime(0, audioCtx.currentTime, 1.5); setTimeout(() => r.stimmen.forEach(v => { try { v.o.stop(); v.o2.stop(); } catch (e) {} }), 6000); } catch (e) {}
+    protokoll("radio", t("Zelt-Radio aus", "Tent radio off"));
+  }
+  $("zwRadioLaut").addEventListener("input", () => { if (radio) radio.haupt.gain.setTargetAtTime(radio.laut(), audioCtx.currentTime, 0.3); });
+  $("zwRadio").addEventListener("change", () => { if (!$("zwRadio").checked) radioStopp(); });
+  function radioPruefen(an) {
+    if ($("zwRadio").checked && an && strom) radioStart(); else radioStopp();
+  }
+
+  // Pflanzen-Analyse auf kleinem Bild (96 × 72)
+  const mini = document.createElement("canvas"); mini.width = 96; mini.height = 72;
+  function analyse(quelle) {
+    const g = mini.getContext("2d", { willReadFrequently: true });
+    g.drawImage(quelle, 0, 0, mini.width, mini.height);
+    return pflanze(g.getImageData(0, 0, mini.width, mini.height).data, mini.width, mini.height);
+  }
+  // alle 30 Minuten bei Licht an: Analyse für den Hängende-Blätter-Alarm
+  const analysen = [];
+  function blaetterPruefen(an) {
+    if (!an || !video.videoWidth) return;
+    const jetzt = Date.now();
+    if (analysen.length && jetzt - analysen[analysen.length - 1].t < 30 * 60e3) return;
+    const a = { ...analyse(video), t: jetzt };
+    const vorher = analysen.filter(x => jetzt - x.t <= 24 * 3600e3 && jetzt - x.t >= 2 * 3600e3);
+    if ($("zwBlaetter").checked && haengt(a, vorher) && jetzt - (zustand.haengtGemeldet || 0) > 6 * 3600e3) {
+      zustand.haengtGemeldet = jetzt;
+      protokoll("haengt", t("Die Blätter scheinen zu hängen. Durst oder zu viel Wasser? Topf anheben und prüfen.", "The leaves seem to droop. Thirsty or overwatered? Lift the pot and check."), true);
+    }
+    analysen.push(a); while (analysen.length && jetzt - analysen[0].t > 30 * 3600e3) analysen.shift();
+  }
+  window.WAECHTER_TEST.analysen = analysen;
+
+  // Wachstumskurve aus den gespeicherten Fotos (Tagesmittel der grünen Fläche)
+  async function wachstumZeigen() {
+    if (!db || !$("zwWachstum")) return;
+    const fotos = (await alle("fotos")).filter(f => !f.leck && f.gruen != null && f.gruen > 0.005);
+    const tage = new Map();
+    fotos.forEach(f => { const d = new Date(f.t); const k = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); (tage.get(k) || tage.set(k, []).get(k)).push(f.gruen); });
+    const reihe = [...tage.entries()].sort().map(([k, w]) => ({ k, v: w.sort((a, b) => a - b)[Math.floor(w.length / 2)] }));
+    if (reihe.length < 2) { $("zwWachstum").innerHTML = `<p class="ideal" style="text-align:left;margin:0">${t("Ab dem zweiten Tag mit Fotos siehst du hier, wie deine Pflanze wächst.", "From the second day with photos you'll see your plant grow here.")}</p>`; return; }
+    const letzt = reihe[reihe.length - 1], vor7 = reihe.find(r => (new Date(letzt.k) - new Date(r.k)) / 864e5 <= 7) || reihe[0];
+    const plus = vor7.v > 0 ? Math.round((letzt.v / vor7.v - 1) * 100) : 0;
+    const W = 720, H = 200, L = 10, O = 10, U = 26, max = Math.max(...reihe.map(r => r.v)) * 1.1;
+    const x = i => L + i / Math.max(1, reihe.length - 1) * (W - 2 * L), y = v => O + (1 - v / max) * (H - O - U);
+    const pfad = reihe.map((r, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(r.v).toFixed(1)}`).join(" ");
+    const flaeche = pfad + ` L${x(reihe.length - 1).toFixed(1)} ${H - U} L${x(0).toFixed(1)} ${H - U} Z`;
+    $("zwWachstum").innerHTML = `<p style="margin:0 0 .4rem;font-weight:700">${plus >= 0 ? "📈" : "📉"} ${t(`${plus >= 0 ? "+" : ""}${plus} % grüne Fläche in ${Math.max(1, Math.round((new Date(letzt.k) - new Date(vor7.k)) / 864e5))} Tagen`, `${plus >= 0 ? "+" : ""}${plus} % green area in ${Math.max(1, Math.round((new Date(letzt.k) - new Date(vor7.k)) / 864e5))} days`)}</p>
+      <svg viewBox="0 0 ${W} ${H}" width="100%"><path d="${flaeche}" fill="var(--accent,#9be15d)" opacity=".15"/><path d="${pfad}" fill="none" stroke="var(--accent,#9be15d)" stroke-width="4" stroke-linejoin="round"/>
+      <text x="${L}" y="${H - 6}" font-size="18" fill="currentColor" opacity=".6">${reihe[0].k.slice(8)}.${reihe[0].k.slice(5, 7)}.</text><text x="${W - L}" y="${H - 6}" font-size="18" text-anchor="end" fill="currentColor" opacity=".6">${letzt.k.slice(8)}.${letzt.k.slice(5, 7)}.</text></svg>
+      <p class="ideal" style="text-align:left;font-size:.8rem;margin:.3rem 0 0">${t("Grüne Fläche im Kamerabild, Tagesmittel. Kamera und Licht sollten gleich bleiben, sonst springt die Kurve.", "Green area in the camera image, daily average. Keep camera and light the same, otherwise the curve jumps.")}</p>`;
   }
 
   // Schwarzer Bildschirm: das Display selbst wäre sonst ein Lichtleck
