@@ -1,0 +1,36 @@
+{
+ "url": "http://localhost:8765/heute.html",
+ "sekunden": 3.4,
+ "speicher": {
+  "grow-rechner:guide": {
+   "an": true,
+   "start": "2026-10-15",
+   "auto": false,
+   "outdoor": false,
+   "medium": "erde",
+   "bluete": "2026-11-19",
+   "erledigt": {},
+   "giessAlle": 3,
+   "giessZuletzt": "2026-12-11"
+  },
+  "grow-rechner:tagebuch2": {
+   "v": 1,
+   "grows": [
+    {
+     "id": "g",
+     "name": "Winter",
+     "genetik": "Gelato"
+    }
+   ],
+   "eintraege": []
+  },
+  "grow-rechner:tagebuch2-aktiv": "g"
+ },
+ "vorbereitung": "document.querySelectorAll('.ani-warte').forEach(e=>e.classList.remove('ani-warte','ani-da'));(()=>{const e=document.querySelector('#countdown');scrollTo(0,e.getBoundingClientRect().top+scrollY-16);})()",
+ "aktionen": [
+  [
+   1.7,
+   "document.querySelector('[data-gg=\"gegossen\"]').click()"
+  ]
+ ]
+}

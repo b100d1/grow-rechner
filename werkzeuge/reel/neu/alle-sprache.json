@@ -1,0 +1,19 @@
+{
+ "url": "http://localhost:8765/sprachsteuerung.html",
+ "sekunden": 3.4,
+ "vorbereitung": "document.querySelectorAll('.ani-warte').forEach(e=>e.classList.remove('ani-warte','ani-da'));document.getElementById('spVorlage').value='biobizz-lightmix';document.getElementById('spVorlesen').checked=false;(()=>{const e=document.querySelector('#sprachBox');scrollTo(0,e.getBoundingClientRect().top+scrollY-16);})()",
+ "aktionen": [
+  [
+   0.5,
+   "(()=>{const f=document.getElementById('spText');f.value='Wie viel Dünger für 10 Liter in Woche 5?';document.getElementById('spForm').requestSubmit();})()"
+  ],
+  [
+   1.7,
+   "(()=>{const f=document.getElementById('spText');f.value='VPD bei 25 Grad und 60 Prozent';document.getElementById('spForm').requestSubmit();})()"
+  ],
+  [
+   2.0,
+   "(()=>{const e=document.querySelector('#spVerlauf');scrollTo({top:e.getBoundingClientRect().top+scrollY-160,behavior:'smooth'});})()"
+  ]
+ ]
+}

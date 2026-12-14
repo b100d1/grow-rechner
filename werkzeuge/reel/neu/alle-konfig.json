@@ -1,0 +1,36 @@
+{
+ "hook": [
+  "12",
+  "neue",
+  "Funktionen.",
+  "",
+  "Zeltwächter, KI-Trichom-Check, Countdown und mehr. Kostenlos."
+ ],
+ "hookGroesse": 150,
+ "szenen": [
+  {
+   "k": "countdown",
+   "chip": "Ernte-Countdown",
+   "z1": "Wie lange noch?",
+   "z2": "Jeden Tag im Blick."
+  },
+  {
+   "k": "trichom",
+   "chip": "Trichom-Check",
+   "z1": "Wann ernten?",
+   "z2": "Die KI schaut hin."
+  },
+  {
+   "k": "vergleich",
+   "chip": "Grow-Vergleich",
+   "z1": "Grows vergleichen,",
+   "z2": "mit Ertrag pro Tag."
+  },
+  {
+   "k": "sprache",
+   "chip": "Sprachsteuerung",
+   "z1": "Hände voll Erde?",
+   "z2": "Einfach fragen."
+  }
+ ]
+}

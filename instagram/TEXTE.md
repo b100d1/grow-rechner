@@ -978,3 +978,14 @@ Schreib HANDY 👇
 
 ### Story-Serie „Neu im Grow-Rechner“ (`instagram/story-neu-1 … 6`, werkzeuge/insta-story-neu.js)
 Jeweils Link-Sticker auf die Seite in die freie Fläche rechts unten, dazu eine Umfrage oder ein Frage-Sticker passend zur Frage unten im Bild.
+
+### Reel · 12 neue Funktionen (`druck/reel-neue-funktionen.mp4`, dunkler Look, Bauskript werkzeuge/reel/neu/mach-alle-neu.sh)
+```
+12 neue Funktionen auf grow-rechner.com 🌱
+
+Ernte-Countdown, KI-Trichom-Check, Grow-Vergleich mit Ertrag, Sprachsteuerung fürs Zelt, Zeltwächter, Gieß-Erinnerung, Grow-Bericht als PDF und mehr. Alles kostenlos, ohne Anmeldung, direkt am Handy.
+
+Welche probierst du zuerst? Schreib NEU 👇
+
+#homegrow #growzelt #growbox #growtips #indoorgarden #growrechner
+```
