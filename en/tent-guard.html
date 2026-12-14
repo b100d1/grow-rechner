@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<!-- GROW-RECHNER – Info-Seite (erzeugt mit werkzeuge/infoseiten.py – dort ändern) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tent Guard: Turn an Old Phone Into a Grow Tent Monitor</title>
+  <meta name="description" content="Put an old phone in your grow tent and open this page: it detects light leaks in the dark period, checks your timer, notices when the fan stops and builds a time-lapse. Free, no app.">
+  <link rel="canonical" href="https://grow-rechner.com/en/tent-guard.html">
+  <link rel="alternate" hreflang="de" href="https://grow-rechner.com/zeltwaechter.html">
+  <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/tent-guard.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Grow Calculator">
+  <meta property="og:title" content="Tent Guard: Turn an Old Phone Into a Grow Tent Monitor">
+  <meta property="og:description" content="Put an old phone in your grow tent and open this page: it detects light leaks in the dark period, checks your timer, notices when the fan stops and builds a time-lapse. Free, no app.">
+  <meta property="og:url" content="https://grow-rechner.com/en/tent-guard.html">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/s/en-tent-guard.jpg?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#2f5e3b">
+</head>
+
+<body>
+  <nav class="kopfleiste" aria-label="Main">
+    <a class="marke" href="./"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span>Grow Calculator</span></a>
+    <div class="nav-links sprache"><a href="setup-planner.html">Setup Planner</a><a href="my-grow.html">My Grow</a><a href="diagnosis.html">Diagnosis</a><a class="sprache-link" href="../zeltwaechter.html" hreflang="de" lang="de">Deutsch</a></div>
+  </nav>
+  <header>
+    <h1>Tent guard</h1>
+    <p>Got an old phone in a drawer? Put it in your tent. It alerts you to light leaks in the dark period and timer or fan problems, and it makes a time-lapse of your plants on the side.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 style="margin-top:0">How to set it up</h2>
+      <ol>
+        <li>Put an old phone with its charger in the tent, camera facing the plants. A small phone mount or a cable tie on the frame is enough.</li>
+        <li>Open this page on the old phone, Wi-Fi on, enter your light schedule and tap “Start guard”.</li>
+        <li>Turn screen brightness all the way down. The guard turns the screen black so the display itself doesn't leak light.</li>
+        <li>For alerts on your own phone: install the free <strong>ntfy</strong> app and subscribe to the topic below.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="zeltWaechter">
+      <h2 style="margin-top:0">Settings</h2>
+      <div class="eingaben">
+        <div><label for="zwAn">Lights on at</label><select id="zwAn"></select></div>
+        <div><label for="zwDauer">Light hours</label><input id="zwDauer" type="number" inputmode="numeric" min="1" max="24" value="18"></div>
+        <div><label for="zwIntervall">Photo every</label><select id="zwIntervall"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60" selected>hour</option><option value="180">3 hours</option></select></div>
+      </div>
+      <div class="optionen" style="margin-top:1rem">
+        <label><input type="checkbox" id="zwLeck" checked> Alert on light during the dark period</label>
+        <label><input type="checkbox" id="zwLuefter"> Monitor the fan via microphone (nothing is recorded)</label>
+        <label><input type="checkbox" id="zwTon"> Beep on alert</label>
+      </div>
+      <div style="margin-top:1rem"><label for="zwNtfy">Push to your own phone (ntfy topic, optional)</label>
+        <div style="display:flex;gap:.5rem"><input id="zwNtfy" type="text" maxlength="40" autocomplete="off" placeholder="grow-…" style="flex:1"><button type="button" class="zuruecksetzen" id="zwNtfyNeu">New topic</button></div>
+        <p class="ideal" id="zwNtfyLink" style="text-align:left;font-size:.85rem;margin:.4rem 0 0"></p>
+        <p class="ideal" style="text-align:left;font-size:.8rem;margin:.2rem 0 0">Alerts then go through the ntfy.sh service. Anyone who knows the topic can read them, so use a random one. <a href='privacy.html#tent-guard'>Privacy</a></p>
+        <p style="margin:.5rem 0 0"><button type="button" class="zuruecksetzen" id="zwTest">Send test alert</button> <span class="teilen-info" id="zwTestInfo"></span></p>
+      </div>
+      <p style="margin:1.2rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap">
+        <button type="button" class="teilen-knopf" id="zwStart">▶️ Start guard</button>
+        <button type="button" class="teilen-knopf" id="zwStopp" hidden>⏹️ Stop</button>
+        <button type="button" class="zuruecksetzen" id="zwDunkel" hidden>🌑 Black screen</button>
+      </p>
+      <p class="ideal" id="zwStatus" aria-live="polite" style="text-align:left;margin:.8rem 0 0"></p>
+      <video id="zwVideo" playsinline muted style="width:100%;max-width:320px;border-radius:12px;margin-top:.6rem;background:#000"></video>
+    </section>
+
+    <section class="card">
+      <h2>Log</h2>
+      <ul id="zwLog" style="list-style:none;padding:0;margin:0;display:grid;gap:.35rem"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Time-lapse</h2>
+      <p class="ideal" id="zwFotoZahl" style="text-align:left;margin-top:0"></p>
+      <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin:0"><button type="button" class="teilen-knopf" id="zwVideoKnopf" disabled>🎬 Create time-lapse</button><button type="button" class="zuruecksetzen" id="zwLoeschen">Delete photos and log</button></p>
+      <p class="ideal" id="zwVideoInfo" style="text-align:left;margin:.6rem 0 0"></p>
+      <video id="zwVideo2" controls playsinline hidden style="width:100%;border-radius:12px;margin-top:.6rem"></video>
+      <p style="margin:.6rem 0 0"><a class="teilen-knopf" id="zwVideoLaden" hidden>⬇️ Save video</a></p>
+    </section>
+
+    <section class="card">
+      <h2>Why light leaks matter</h2>
+      <p style="margin-top:0">In flower, photoperiod plants need 12 hours of real darkness. A gap in the zipper, a status LED or a timer that shifted can stress them, and in the worst case they turn hermaphrodite and make seeds. Most growers only notice when it's too late. The guard sees it right away.</p>
+      <p style="margin-bottom:0" class="ideal">Beta: detection depends on the camera. A tiny status LED isn't always detected. Photos and log stay only on the guard phone.</p>
+    </section>
+    <div id="zwSchwarz" hidden tabindex="-1" style="position:fixed;inset:0;background:#000;z-index:9999;display:none;align-items:flex-end;justify-content:center;padding-bottom:2rem;cursor:pointer"><span id="zwDunkelText" style="color:#1d2a20;font-size:.9rem">Tent guard running · tap to show</span></div>
+    <script src="../zeltwaechter.js?v=1"></script>
+
+    <section class="card passende">
+      <h2>Calculate it</h2>
+      <ol class="fehler-liste"><li><div><b><a href="diary.html">Grow diary</a></b><span>Photos, notes and readings for every grow.</span></div></li><li><div><b><a href="electricity-price-light-schedule.html">Electricity price light schedule</a></b><span>The cheapest time for your light.</span></div></li><li><div><b><a href="harvest-calculator.html">Harvest calculator</a></b><span>Your timeline to harvest.</span></div></li></ol>
+    </section>
+
+    <section class="card faq">
+      <h2>FAQ</h2>
+      <details><summary>What phone do I need?</summary><p>Almost any phone from the last few years with Chrome or Safari. It needs power and Wi-Fi, no SIM card.</p></details>
+      <details><summary>Are photos uploaded?</summary><p>No. Photos and the log stay on the guard phone. Only if you enter an ntfy topic, a short text alert goes through ntfy.sh to your phone.</p></details>
+      <details><summary>Doesn't the phone screen leak light itself?</summary><p>That's why the guard turns the screen completely black. Also turn the brightness all the way down. On phones with an OLED screen practically no light comes out.</p></details>
+      <details><summary>Does the microphone record anything?</summary><p>No. It only measures the loudness every few seconds to notice if the fan gets much quieter. Nothing is stored or sent.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What phone do I need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Almost any phone from the last few years with Chrome or Safari. It needs power and Wi-Fi, no SIM card."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are photos uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Photos and the log stay on the guard phone. Only if you enter an ntfy topic, a short text alert goes through ntfy.sh to your phone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Doesn't the phone screen leak light itself?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That's why the guard turns the screen completely black. Also turn the brightness all the way down. On phones with an OLED screen practically no light comes out."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the microphone record anything?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It only measures the loudness every few seconds to notice if the fan gets much quieter. Nothing is stored or sent."
+      }
+    }
+  ]
+}
+    </script>
+
+    <!-- PASST-DAZU -->
+    <section class="card passende passt-dazu">
+      <h2>Related</h2>
+      <ol class="fehler-liste"><li><div><b><a href="cross-planner.html">Cross planner</a></b><span>Cross two strains and see what comes out: the family tree of the cross, landrace shares, flowering time, F1, …</span></div></li><li><div><b><a href="diagnosis.html">Deficiency Diagnosis</a></b><span>Free deficiency diagnosis tool: tick symptoms like yellow leaves, brown tips, spots or drooping and find the …</span></div></li><li><div><b><a href="diary.html">Grow diary</a></b><span>Free grow diary: track several grows, your own targets per strain, temperature, humidity, VPD, EC, pH and …</span></div></li><li><div><b><a href="drying-calculator.html">Drying Time Calculator</a></b><span>Free drying time calculator: how many days your harvest needs to dry, expected dry weight and the right …</span></div></li></ol>
+    </section>
+    <!-- /PASST-DAZU -->
+  </main>
+
+  <footer>
+    <a href="./">← All calculators</a> · <a href="guides.html">All guides</a> · <a href="about.html">About</a><br><br>
+    For adults only. Only grow where home cultivation is legal where you live. All information without guarantee.
+    <br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
+  </footer>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
+  <script src="../menue.js?v=26"></script>
+  <script src="../ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<!-- GROW-RECHNER – Info-Seite (erzeugt mit werkzeuge/infoseiten.py – dort ändern) -->
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sprachsteuerung fürs Growzelt: Fragen ohne Hände | Grow-Rechner</title>
+  <meta name="description" content="Hände voller Erde? Frag einfach laut: „Wie viel Dünger für 10 Liter in Woche 5?“ Die Seite rechnet und liest die Antwort vor. Auch VPD und alle anderen Grow-Fragen. Kostenlos, ohne App.">
+  <link rel="canonical" href="https://grow-rechner.com/sprachsteuerung.html">
+  <link rel="alternate" hreflang="de" href="https://grow-rechner.com/sprachsteuerung.html">
+  <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/voice-assistant.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Grow-Rechner">
+  <meta property="og:title" content="Sprachsteuerung fürs Growzelt: Fragen ohne Hände">
+  <meta property="og:description" content="Hände voller Erde? Frag einfach laut: „Wie viel Dünger für 10 Liter in Woche 5?“ Die Seite rechnet und liest die Antwort vor. Auch VPD und alle anderen Grow-Fragen. Kostenlos, ohne App.">
+  <meta property="og:url" content="https://grow-rechner.com/sprachsteuerung.html">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/s/sprachsteuerung.jpg?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2f5e3b">
+</head>
+
+<body>
+  <nav class="kopfleiste" aria-label="Hauptmenü">
+    <a class="marke" href="./"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span>Grow-Rechner</span></a>
+    <div class="nav-links sprache"><a href="setup-planer.html">Setup-Planer</a><a href="mein-grow.html">Mein Grow</a><a href="diagnose.html">Diagnose</a><a href="ratgeber.html">Ratgeber</a><a class="sprache-link" href="en/voice-assistant.html" hreflang="en" lang="en">English</a></div>
+  </nav>
+  <header>
+    <h1>Sprachsteuerung fürs Zelt</h1>
+    <p>Die Hände sind voller Erde und du brauchst schnell eine Zahl? Frag einfach laut. Die Seite rechnet Dünger und VPD sofort aus und liest dir die Antwort vor.</p>
+  </header>
+
+  <main>
+    <style>
+      #frageBox{padding-bottom:1rem}
+      .fr-verlauf{display:flex;flex-direction:column;gap:.7rem;margin:.4rem 0 1rem;min-height:2rem}
+      .fr-blase{max-width:88%;padding:.75rem 1rem;border-radius:16px;line-height:1.5;font-size:1rem}
+      .fr-blase p{margin:0 0 .6rem}.fr-blase p:last-child{margin:0}
+      .fr-frage{align-self:flex-end;background:var(--accent);color:#0b120d;border-bottom-right-radius:4px;font-weight:600}
+      .fr-antwort{align-self:flex-start;background:var(--card2,#18261c);border:1px solid var(--border);border-bottom-left-radius:4px}
+      .fr-fehler{border-color:#e07a4f}
+      .fr-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}
+      .fr-chip{display:inline-block;padding:.35rem .7rem;border-radius:999px;border:1px solid var(--accent);font-size:.88rem;font-weight:700;text-decoration:none}
+      .fr-form{display:flex;gap:.5rem;align-items:flex-end}
+      .fr-form textarea{flex:1;min-height:3rem;max-height:9rem;resize:vertical;font:inherit}
+      .fr-form button{flex:none}
+      .fr-beispiele{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .9rem}
+      .fr-beispiele button{font-size:.85rem;padding:.4rem .7rem;border-radius:999px;background:none;border:1px solid var(--border);color:var(--text);cursor:pointer}
+      .fr-punkte{display:inline-flex;gap:3px;vertical-align:middle}
+      .fr-punkte i{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:frPunkt 1s infinite ease-in-out}
+      .fr-punkte i:nth-child(2){animation-delay:.15s}.fr-punkte i:nth-child(3){animation-delay:.3s}
+      @keyframes frPunkt{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+    
+      .sp-mic{display:flex;align-items:center;justify-content:center;width:7.5rem;height:7.5rem;margin:.4rem auto .6rem;border-radius:50%;border:0;background:var(--accent);color:#0b120d;font-size:3rem;cursor:pointer;box-shadow:0 0 0 0 rgba(155,225,93,.5)}
+      .sp-mic:disabled{opacity:.4;cursor:not-allowed}
+      .sp-mic.sp-hoert{animation:spPuls 1.2s infinite}
+      @keyframes spPuls{0%{box-shadow:0 0 0 0 rgba(155,225,93,.55)}70%{box-shadow:0 0 0 22px rgba(155,225,93,0)}100%{box-shadow:0 0 0 0 rgba(155,225,93,0)}}
+    </style>
+    <section class="card" id="sprachBox">
+      <div class="eingaben"><div><label for="spVorlage">Dein Dünger</label><select id="spVorlage"></select></div></div>
+      <button type="button" class="sp-mic" id="spMic" aria-label="Frage sprechen">🎙️</button>
+      <p class="ideal" id="spInfo" aria-live="polite" style="text-align:center;margin:0 0 .6rem;min-height:1.4em">Tippen und Frage sprechen</p>
+      <div class="fr-beispiele" aria-label="Beispiele"><button type="button" data-sp-beispiel>Wie viel Dünger für 10 Liter in Woche 5?</button><button type="button" data-sp-beispiel>VPD bei 25 Grad und 60 Prozent</button><button type="button" data-sp-beispiel>Wann soll ich in der Blüte entlauben?</button></div>
+      <div class="fr-verlauf" id="spVerlauf" aria-live="polite"></div>
+      <form class="fr-form" id="spForm"><textarea id="spText" rows="1" maxlength="600" placeholder="Oder hier eintippen …"></textarea><button type="submit" class="teilen-knopf">Fragen</button></form>
+      <label class="merken" style="margin:.8rem 0 0"><input type="checkbox" id="spVorlesen" checked> Antworten vorlesen</label>
+    </section>
+
+    <section class="card">
+      <h2>Was du fragen kannst</h2>
+      <ul>
+        <li><strong>Dünger</strong>: „Wie viel Dünger für 10 Liter in Woche 5?“ Rechnet mit dem Düngeschema, das du oben auswählst.</li>
+        <li><strong>VPD</strong>: „VPD bei 25 Grad und 60 Prozent“</li>
+        <li><strong>Alles andere</strong>: geht an <a href='frage.html'>Frag den Grow-Rechner</a>, unsere KI (10 Fragen pro Tag).</li>
+      </ul>
+      <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">Die Spracherkennung macht dein Browser. Bei Chrome läuft sie über Google, bei Safari über Apple. Dünger- und VPD-Fragen rechnet die Seite selbst, nur andere Fragen gehen als Text an unsere KI. <a href='datenschutz.html#sprache'>Datenschutz</a></p>
+    </section>
+    <script src="duenger-vorlagen.js?v=6"></script>
+    <script src="sprache.js?v=1"></script>
+
+    <section class="card passende">
+      <h2>Direkt ausrechnen</h2>
+      <ol class="fehler-liste"><li><div><b><a href="duenger-rechner.html">Dünger-Rechner</a></b><span>Alle Düngeschemata mit Woche und Stärke.</span></div></li><li><div><b><a href="frage.html">Frag den Grow-Rechner</a></b><span>Die KI für alle Grow-Fragen, zum Tippen.</span></div></li><li><div><b><a href="vpd-rechner.html">VPD-Rechner</a></b><span>Klima im Zelt genau einstellen.</span></div></li></ol>
+    </section>
+
+    <section class="card faq">
+      <h2>Häufige Fragen</h2>
+      <details><summary>Welche Browser gehen?</summary><p>Chrome auf Android und am PC sowie Safari auf dem iPhone. Firefox kann noch keine Sprache erkennen, dort kannst du die Frage eintippen.</p></details>
+      <details><summary>Muss ich etwas installieren?</summary><p>Nein. Einfach die Seite öffnen, auf das Mikrofon tippen und den Zugriff einmal erlauben. Tipp: Seite zum Startbildschirm hinzufügen, dann ist sie mit einem Tipp da.</p></details>
+      <details><summary>Wie genau sind die Dünger-Antworten?</summary><p>Genauso genau wie im Dünger-Rechner, denn es sind dieselben Herstellerschemata. Optionale Zusätze und Blattspray werden beim Vorlesen weggelassen.</p></details>
+      <details><summary>Wird meine Stimme gespeichert?</summary><p>Nicht von uns. Die Spracherkennung macht dein Browser (bei Chrome über Google, bei Safari über Apple). Bei uns kommt höchstens der erkannte Text an, und auch nur bei Fragen an die KI.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Welche Browser gehen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Chrome auf Android und am PC sowie Safari auf dem iPhone. Firefox kann noch keine Sprache erkennen, dort kannst du die Frage eintippen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Muss ich etwas installieren?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Einfach die Seite öffnen, auf das Mikrofon tippen und den Zugriff einmal erlauben. Tipp: Seite zum Startbildschirm hinzufügen, dann ist sie mit einem Tipp da."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie genau sind die Dünger-Antworten?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Genauso genau wie im Dünger-Rechner, denn es sind dieselben Herstellerschemata. Optionale Zusätze und Blattspray werden beim Vorlesen weggelassen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wird meine Stimme gespeichert?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nicht von uns. Die Spracherkennung macht dein Browser (bei Chrome über Google, bei Safari über Apple). Bei uns kommt höchstens der erkannte Text an, und auch nur bei Fragen an die KI."
+      }
+    }
+  ]
+}
+    </script>
+
+    <!-- PASST-DAZU -->
+    <section class="card passende passt-dazu">
+      <h2>Passt dazu</h2>
+      <ol class="fehler-liste"><li><div><b><a href="diagnose.html">Mangel-Diagnose</a></b><span>Kostenlose Mangel-Diagnose: Symptome wie gelbe Blätter, braune Spitzen, Flecken oder hängende Blätter …</span></div></li><li><div><b><a href="duenger-rechner.html">Dünger-Rechner</a></b><span>Wie viel ml Dünger in die Gießkanne? Herstellerschemata von CANNA, BioBizz, Plagron, Athena, Hesi &amp; Co. für …</span></div></li><li><div><b><a href="dwc-rechner.html">DWC-Rechner</a></b><span>DWC-Rechner: Dünger für deinen Tank, pH-Korrektur, Nachfüllen nach EC und Wassertemperatur-Check. Mit …</span></div></li><li><div><b><a href="ec-rechner.html">Wasser- &amp; EC-Mischrechner</a></b><span>Kostenloser EC-Mischrechner für den Eigenanbau: Wie viel Leitungs- und Osmosewasser für deinen Ziel-EC? Mit …</span></div></li></ol>
+    </section>
+    <!-- /PASST-DAZU -->
+  </main>
+
+  <footer>
+    <a href="./">← Alle Rechner</a> · <a href="ratgeber.html">Alle Ratgeber</a> · <a href="ueber-mich.html">Über mich</a><br><br>
+    Grow-Rechner – Informationen für den legalen Eigenanbau gemäß Konsumcannabisgesetz (KCanG), ab 18 Jahren.<br>
+    Alle Angaben ohne Gewähr.
+    <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
+  </footer>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
+  <script src="menue.js?v=26"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+#!/usr/bin/env python3
+# Erzeugt die neuen Werkzeug-Seiten (DE + EN), jeweils mit eigener Logik-Datei:
+#   Strompreis-Lichtplan   strompreis-lichtplan.html / en/electricity-price-light-schedule.html  (strompreis.js)
+# Aufruf aus dem Projektordner: python3 werkzeuge/neue_werkzeuge_seiten.py  (danach nachbearbeiten.py)
+import pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from infoseiten import seite, ROOT
+from frage_seite import STIL as FRAGE_STIL
+
+
+# ---------------------------------------------------------------- Strompreis-Lichtplan
+ZONEN = [("DE-LU", "Deutschland / Luxemburg", "Germany / Luxembourg"), ("AT", "Österreich", "Austria"), ("CH", "Schweiz", "Switzerland"),
+         ("NL", "Niederlande", "Netherlands"), ("BE", "Belgien", "Belgium"), ("FR", "Frankreich", "France"), ("DK1", "Dänemark West", "Denmark West"),
+         ("DK2", "Dänemark Ost", "Denmark East"), ("PL", "Polen", "Poland"), ("CZ", "Tschechien", "Czechia"), ("SE3", "Schweden (Stockholm)", "Sweden (Stockholm)"),
+         ("SE4", "Schweden Süd", "Sweden South"), ("NO1", "Norwegen (Oslo)", "Norway (Oslo)"), ("IT-North", "Italien Nord", "Italy North"), ("ES", "Spanien", "Spain")]
+
+
+def strom_inhalt(en):
+    t = lambda de, e: e if en else de
+    p = "../" if en else ""
+    zonen = "".join(f'<option value="{z}">{e if en else d}</option>' for z, d, e in ZONEN)
+    return f'''
+    <section class="card" id="stromPlan">
+      <h2 style="margin-top:0">{t("Dein Zelt", "Your tent")}</h2>
+      <div class="eingaben">
+        <div><label for="spZone">{t("Strommarkt", "Power market")}</label><select id="spZone">{zonen}</select></div>
+        <div><label for="spWatt">{t("Leistung bei Licht an", "Power while lights on")} <small>(W, {t("Lampe + Lüfter", "light + fan")})</small></label><input id="spWatt" type="number" inputmode="numeric" min="10" max="5000" step="10" value="250"></div>
+        <div><label for="spStunden">{t("Lichtstunden pro Tag", "Light hours per day")}</label><input id="spStunden" type="number" inputmode="numeric" min="1" max="24" value="18"></div>
+        <div><label for="spStart">{t("Licht an um (jetzt)", "Lights on at (now)")}</label><select id="spStart"></select></div>
+      </div>
+      <p class="ideal" id="spInfo" aria-live="polite" style="text-align:left;margin:.8rem 0 0"></p>
+      <div id="spErgebnis" hidden class="ergebnis" style="margin-top:1rem">
+        <p style="margin:0;color:var(--muted)" id="spTag"></p>
+        <p style="margin:.3rem 0 .1rem;color:var(--muted)">{t("Günstigste Licht-an-Zeit", "Cheapest light-on window")}</p>
+        <p style="margin:0 0 .5rem;font-size:2.2rem;font-weight:700;line-height:1.1" id="spBest">–</p>
+        <p id="spVergleich" style="margin:.2rem 0"></p>
+        <p id="spSpar" style="margin:.2rem 0 .8rem"></p>
+        <div id="spGrafik" style="color:var(--text)"></div>
+        <p class="ideal" style="text-align:left;font-size:.82rem;margin:.4rem 0 0">{t("Balken: Börsenpreis pro Stunde in ct/kWh (netto). Grün: günstigste Licht-an-Zeit. Orange Linie: deine jetzige Zeit.", "Bars: market price per hour in ct/kWh (net). Green: cheapest light-on window. Orange line: your current window.")}</p>
+        <p style="margin:.8rem 0 0"><button type="button" class="zuruecksetzen" id="spLaden">↻ {t("Preise neu laden", "Reload prices")}</button></p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>{t("Für wen lohnt sich das?", "Who is this for?")}</h2>
+      <p style="margin-top:0">{t("Nur mit einem <strong>dynamischen Stromtarif</strong>, zum Beispiel von Tibber, Octopus, Rabot oder aWATTar. Dort zahlst du jede Stunde den Börsenpreis plus feste Aufschläge. Die Aufschläge sind immer gleich, die Ersparnis kommt allein aus den Preisunterschieden über den Tag. Mit einem normalen Festpreis-Tarif sparst du durch die Uhrzeit nichts.", "Only with a <strong>dynamic electricity tariff</strong> (hourly pricing, e.g. Tibber or Octopus Agile). You pay the market price each hour plus fixed charges. The charges don't change, so the savings come only from price differences across the day. On a normal fixed-price tariff the time of day doesn't matter.")}</p>
+      <ul>
+        <li>{t("Meist ist Strom <strong>nachts und mittags</strong> billig (viel Wind und Sonne) und <strong>morgens und abends</strong> teuer.", "Power is usually cheap <strong>at night and around midday</strong> (lots of wind and sun) and expensive <strong>in the morning and evening</strong>.")}</li>
+        <li>{t("Im Winter hat Licht in der Nacht noch einen Vorteil: Die Lampe heizt, wenn es am kältesten ist.", "In winter, lights on at night has another upside: the lamp heats when it's coldest.")}</li>
+        <li>{t("Licht-an-Zeit nur in kleinen Schritten verschieben, etwa 1 bis 2 Stunden pro Tag. In der Blüte die 12 Stunden Dunkelheit nie unterbrechen.", "Shift the light-on time in small steps, about 1 to 2 hours per day. In flower never interrupt the 12 hours of darkness.")}</li>
+        <li>{t("Auf Lärm achten: Läuft der Lüfter nachts auf Hochtouren, hören es vielleicht die Nachbarn.", "Mind the noise: if the fan runs at full speed at night, the neighbours might hear it.")}</li>
+      </ul>
+      <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">{t("Preise: Day-Ahead-Börse, Daten von <a href='https://www.energy-charts.info/' target='_blank' rel='noopener'>Energy-Charts</a> (Fraunhofer ISE, CC BY 4.0). Die Ersparnis ist eine Schätzung mit Mehrwertsteuer, ohne Gewähr.", "Prices: day-ahead market, data from <a href='https://www.energy-charts.info/' target='_blank' rel='noopener'>Energy-Charts</a> (Fraunhofer ISE, CC BY 4.0). Savings are an estimate incl. VAT, no guarantee.")}</p>
+    </section>
+    <script src="{p}strompreis.js?v=1"></script>'''
+
+
+# ---------------------------------------------------------------- Trichom-Check
+def trichom_inhalt(en):
+    t = lambda de, e: e if en else de
+    p = "../" if en else ""
+    ds = "privacy.html#ki" if en else "datenschutz.html#ki"
+    return f'''
+    <section class="card">
+      <h2 style="margin-top:0">{t("So machst du das Foto", "How to take the photo")}</h2>
+      <ol>
+        <li>{t("<strong>Clip-Lupe</strong> mit 30- bis 60-facher Vergrößerung auf die Handykamera stecken (gibt es für wenige Euro).", "Put a <strong>clip-on loupe</strong> with 30x to 60x magnification on your phone camera (costs a few euros).")}</li>
+        <li>{t("Auf eine <strong>Blüte</strong> halten, nicht auf die kleinen Blätter. Die reifen früher und täuschen.", "Aim at a <strong>bud</strong>, not the small sugar leaves. They ripen earlier and mislead.")}</li>
+        <li>{t("Gutes Licht, ruhige Hand. Erst scharf stellen, dann auslösen. Serienbild hilft.", "Good light, steady hand. Focus first, then shoot. Burst mode helps.")}</li>
+      </ol>
+    </section>
+
+    <section class="card" id="trichomCheck">
+      <div class="eingaben">
+        <div><label for="tcZiel">{t("Dein Ernteziel", "Your harvest goal")}</label><select id="tcZiel">
+          <option value="frueh">{t("Früh: fast nur milchig, eher anregend", "Early: almost all milky, more uplifting")}</option>
+          <option value="mitte" selected>{t("Klassisch: milchig, 10 bis 20 % bernstein", "Classic: milky, 10 to 20 % amber")}</option>
+          <option value="spaet">{t("Spät: 25 bis 40 % bernstein, eher ruhig", "Late: 25 to 40 % amber, more relaxing")}</option>
+        </select></div>
+      </div>
+      <label class="merken" style="align-items:flex-start;margin:.9rem 0"><input type="checkbox" id="tcOk" style="margin-top:.25rem"> <span>{t(f"Ich bin einverstanden, dass mein Foto zur Auswertung an Cloudflare und Anthropic (USA) übertragen wird. Es wird nicht gespeichert. <a href=\'{ds}\'>Mehr dazu</a>", f"I agree that my photo is sent to Cloudflare and Anthropic (USA) for analysis. It is not stored. <a href=\'{ds}\'>More info</a>")}</span></label>
+      <input type="file" id="tcDatei" accept="image/*" capture="environment" hidden>
+      <button type="button" class="teilen-knopf" id="tcKnopf" disabled>🔬 {t("Foto aufnehmen oder auswählen", "Take or choose a photo")}</button>
+      <p class="ideal" id="tcStatus" aria-live="polite" style="text-align:left;margin:.8rem 0 0"></p>
+      <img id="tcVorschau" alt="" hidden style="display:block;max-width:180px;border-radius:10px;margin:.8rem 0 0">
+      <div id="tcErgebnis" class="ergebnis" hidden style="margin-top:1rem;text-align:left"></div>
+    </section>
+
+    <section class="card">
+      <h2>{t("Was die Farben bedeuten", "What the colours mean")}</h2>
+      <table class="info-tabelle"><tbody>
+        <tr><td><b>{t("Klar", "Clear")}</b></td><td>{t("wie Glas, noch zu früh", "glassy, too early")}</td></tr>
+        <tr><td><b>{t("Milchig", "Milky")}</b></td><td>{t("trüb weiß, Höhepunkt der Reife", "cloudy white, peak ripeness")}</td></tr>
+        <tr><td><b>{t("Bernstein", "Amber")}</b></td><td>{t("bräunlich, spät", "brownish, late")}</td></tr>
+      </tbody></table>
+      <p style="margin-bottom:0">{t("Die Härchen auf der Blüte werden oft schon Wochen vor der Reife orange. Verlässlich sind nur die Trichome. Den groben Zeitplan liefert der <a href=\'erntezeit-rechner.html\'>Erntezeit-Rechner</a>.", "The hairs on the bud often turn orange weeks before ripeness. Only trichomes are reliable. For the rough timeline use the <a href=\'harvest-calculator.html\'>harvest calculator</a>.")}</p>
+    </section>
+    <script src="{p}trichom-check.js?v=1"></script>'''
+
+
+# ---------------------------------------------------------------- Zeltwächter
+def waechter_inhalt(en):
+    t = lambda de, e: e if en else de
+    p = "../" if en else ""
+    ds = "privacy.html#tent-guard" if en else "datenschutz.html#zeltwaechter"
+    return f'''
+    <section class="card">
+      <h2 style="margin-top:0">{t("So richtest du es ein", "How to set it up")}</h2>
+      <ol>
+        <li>{t("Altes Handy mit Ladekabel ins Zelt, Kamera auf die Pflanzen. Eine kleine Handyhalterung oder ein Kabelbinder am Gestänge reicht.", "Put an old phone with its charger in the tent, camera facing the plants. A small phone mount or a cable tie on the frame is enough.")}</li>
+        <li>{t("Diese Seite auf dem alten Handy öffnen, WLAN an, Lichtplan eintragen und auf „Wächter starten“ tippen.", "Open this page on the old phone, Wi-Fi on, enter your light schedule and tap “Start guard”.")}</li>
+        <li>{t("Bildschirmhelligkeit ganz runter. Der Wächter macht den Bildschirm schwarz, damit das Display selbst kein Licht abgibt.", "Turn screen brightness all the way down. The guard turns the screen black so the display itself doesn't leak light.")}</li>
+        <li>{t("Für Meldungen auf dein eigenes Handy: kostenlose App <strong>ntfy</strong> installieren und das Thema unten abonnieren.", "For alerts on your own phone: install the free <strong>ntfy</strong> app and subscribe to the topic below.")}</li>
+      </ol>
+    </section>
+
+    <section class="card" id="zeltWaechter">
+      <h2 style="margin-top:0">{t("Einstellungen", "Settings")}</h2>
+      <div class="eingaben">
+        <div><label for="zwAn">{t("Licht an um", "Lights on at")}</label><select id="zwAn"></select></div>
+        <div><label for="zwDauer">{t("Lichtstunden", "Light hours")}</label><input id="zwDauer" type="number" inputmode="numeric" min="1" max="24" value="18"></div>
+        <div><label for="zwIntervall">{t("Foto alle", "Photo every")}</label><select id="zwIntervall"><option value="15">15 {t("Minuten", "minutes")}</option><option value="30">30 {t("Minuten", "minutes")}</option><option value="60" selected>{t("Stunde", "hour")}</option><option value="180">3 {t("Stunden", "hours")}</option></select></div>
+      </div>
+      <div class="optionen" style="margin-top:1rem">
+        <label><input type="checkbox" id="zwLeck" checked> {t("Lichtleck in der Dunkelphase melden", "Alert on light during the dark period")}</label>
+        <label><input type="checkbox" id="zwLuefter"> {t("Lüfter über das Mikrofon überwachen (nichts wird aufgenommen)", "Monitor the fan via microphone (nothing is recorded)")}</label>
+        <label><input type="checkbox" id="zwTon"> {t("Piepton bei Alarm", "Beep on alert")}</label>
+      </div>
+      <div style="margin-top:1rem"><label for="zwNtfy">{t("Push aufs eigene Handy (ntfy-Thema, optional)", "Push to your own phone (ntfy topic, optional)")}</label>
+        <div style="display:flex;gap:.5rem"><input id="zwNtfy" type="text" maxlength="40" autocomplete="off" placeholder="grow-…" style="flex:1"><button type="button" class="zuruecksetzen" id="zwNtfyNeu">{t("Neues Thema", "New topic")}</button></div>
+        <p class="ideal" id="zwNtfyLink" style="text-align:left;font-size:.85rem;margin:.4rem 0 0"></p>
+        <p class="ideal" style="text-align:left;font-size:.8rem;margin:.2rem 0 0">{t(f"Meldungen gehen dann über den Dienst ntfy.sh. Wer das Thema kennt, kann mitlesen, also ein zufälliges nehmen. <a href=\'{ds}\'>Datenschutz</a>", f"Alerts then go through the ntfy.sh service. Anyone who knows the topic can read them, so use a random one. <a href=\'{ds}\'>Privacy</a>")}</p>
+        <p style="margin:.5rem 0 0"><button type="button" class="zuruecksetzen" id="zwTest">{t("Testalarm senden", "Send test alert")}</button> <span class="teilen-info" id="zwTestInfo"></span></p>
+      </div>
+      <p style="margin:1.2rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap">
+        <button type="button" class="teilen-knopf" id="zwStart">▶️ {t("Wächter starten", "Start guard")}</button>
+        <button type="button" class="teilen-knopf" id="zwStopp" hidden>⏹️ {t("Stoppen", "Stop")}</button>
+        <button type="button" class="zuruecksetzen" id="zwDunkel" hidden>🌑 {t("Bildschirm schwarz", "Black screen")}</button>
+      </p>
+      <p class="ideal" id="zwStatus" aria-live="polite" style="text-align:left;margin:.8rem 0 0"></p>
+      <video id="zwVideo" playsinline muted style="width:100%;max-width:320px;border-radius:12px;margin-top:.6rem;background:#000"></video>
+    </section>
+
+    <section class="card">
+      <h2>{t("Protokoll", "Log")}</h2>
+      <ul id="zwLog" style="list-style:none;padding:0;margin:0;display:grid;gap:.35rem"></ul>
+    </section>
+
+    <section class="card">
+      <h2>{t("Zeitraffer", "Time-lapse")}</h2>
+      <p class="ideal" id="zwFotoZahl" style="text-align:left;margin-top:0"></p>
+      <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin:0"><button type="button" class="teilen-knopf" id="zwVideoKnopf" disabled>🎬 {t("Zeitraffer erstellen", "Create time-lapse")}</button><button type="button" class="zuruecksetzen" id="zwLoeschen">{t("Fotos und Protokoll löschen", "Delete photos and log")}</button></p>
+      <p class="ideal" id="zwVideoInfo" style="text-align:left;margin:.6rem 0 0"></p>
+      <video id="zwVideo2" controls playsinline hidden style="width:100%;border-radius:12px;margin-top:.6rem"></video>
+      <p style="margin:.6rem 0 0"><a class="teilen-knopf" id="zwVideoLaden" hidden>⬇️ {t("Video speichern", "Save video")}</a></p>
+    </section>
+
+    <section class="card">
+      <h2>{t("Warum Lichtlecks so gefährlich sind", "Why light leaks matter")}</h2>
+      <p style="margin-top:0">{t("In der Blüte brauchen photoperiodische Pflanzen 12 Stunden echte Dunkelheit. Schon ein Lichtspalt am Reißverschluss, eine Status-LED oder eine Zeitschaltuhr, die sich verstellt hat, kann sie stressen. Die Folge sind im schlimmsten Fall Zwitter mit Samen. Meistens merkt man das erst, wenn es zu spät ist. Der Wächter sieht es sofort.", "In flower, photoperiod plants need 12 hours of real darkness. A gap in the zipper, a status LED or a timer that shifted can stress them, and in the worst case they turn hermaphrodite and make seeds. Most growers only notice when it's too late. The guard sees it right away.")}</p>
+      <p style="margin-bottom:0" class="ideal">{t("Beta: Die Erkennung hängt von der Kamera ab. Eine winzige Status-LED erkennt sie nicht immer. Fotos und Protokoll bleiben nur auf dem Wächter-Handy.", "Beta: detection depends on the camera. A tiny status LED isn't always detected. Photos and log stay only on the guard phone.")}</p>
+    </section>
+    <div id="zwSchwarz" hidden tabindex="-1" style="position:fixed;inset:0;background:#000;z-index:9999;display:none;align-items:flex-end;justify-content:center;padding-bottom:2rem;cursor:pointer"><span id="zwDunkelText" style="color:#1d2a20;font-size:.9rem">{t("Zeltwächter läuft · Tippen zum Anzeigen", "Tent guard running · tap to show")}</span></div>
+    <script src="{p}zeltwaechter.js?v=1"></script>'''
+
+
+# ---------------------------------------------------------------- Sprachsteuerung
+SPRACH_STIL = FRAGE_STIL.replace("</style>", """
+      .sp-mic{display:flex;align-items:center;justify-content:center;width:7.5rem;height:7.5rem;margin:.4rem auto .6rem;border-radius:50%;border:0;background:var(--accent);color:#0b120d;font-size:3rem;cursor:pointer;box-shadow:0 0 0 0 rgba(155,225,93,.5)}
+      .sp-mic:disabled{opacity:.4;cursor:not-allowed}
+      .sp-mic.sp-hoert{animation:spPuls 1.2s infinite}
+      @keyframes spPuls{0%{box-shadow:0 0 0 0 rgba(155,225,93,.55)}70%{box-shadow:0 0 0 22px rgba(155,225,93,0)}100%{box-shadow:0 0 0 0 rgba(155,225,93,0)}}
+    </style>""")
+
+
+def sprach_inhalt(en):
+    t = lambda de, e: e if en else de
+    p = "../" if en else ""
+    bsp = [("Wie viel Dünger für 10 Liter in Woche 5?", "How much nutrient for 2 gallons in week 5?"),
+           ("VPD bei 25 Grad und 60 Prozent", "VPD at 77 degrees and 60 percent"),
+           ("Wann soll ich in der Blüte entlauben?", "When should I defoliate in flower?")]
+    return SPRACH_STIL + f'''
+    <section class="card" id="sprachBox">
+      <div class="eingaben"><div><label for="spVorlage">{t("Dein Dünger", "Your nutrients")}</label><select id="spVorlage"></select></div></div>
+      <button type="button" class="sp-mic" id="spMic" aria-label="{t("Frage sprechen", "Speak your question")}">🎙️</button>
+      <p class="ideal" id="spInfo" aria-live="polite" style="text-align:center;margin:0 0 .6rem;min-height:1.4em">{t("Tippen und Frage sprechen", "Tap and ask your question")}</p>
+      <div class="fr-beispiele" aria-label="{t("Beispiele", "Examples")}">{"".join(f'<button type="button" data-sp-beispiel>{e if en else d}</button>' for d, e in bsp)}</div>
+      <div class="fr-verlauf" id="spVerlauf" aria-live="polite"></div>
+      <form class="fr-form" id="spForm"><textarea id="spText" rows="1" maxlength="600" placeholder="{t("Oder hier eintippen …", "Or type here …")}"></textarea><button type="submit" class="teilen-knopf">{t("Fragen", "Ask")}</button></form>
+      <label class="merken" style="margin:.8rem 0 0"><input type="checkbox" id="spVorlesen" checked> {t("Antworten vorlesen", "Read answers aloud")}</label>
+    </section>
+
+    <section class="card">
+      <h2>{t("Was du fragen kannst", "What you can ask")}</h2>
+      <ul>
+        <li><strong>{t("Dünger", "Nutrients")}</strong>: {t("„Wie viel Dünger für 10 Liter in Woche 5?“ Rechnet mit dem Düngeschema, das du oben auswählst.", "“How much nutrient for 2 gallons in week 5?” Uses the feeding chart you pick above.")}</li>
+        <li><strong>VPD</strong>: {t("„VPD bei 25 Grad und 60 Prozent“", "“VPD at 77 degrees and 60 percent”")}</li>
+        <li><strong>{t("Alles andere", "Anything else")}</strong>: {t(f"geht an <a href=\'frage.html\'>Frag den Grow-Rechner</a>, unsere KI (10 Fragen pro Tag).", f"goes to <a href=\'ask.html\'>Ask the Grow Calculator</a>, our AI (10 questions per day).")}</li>
+      </ul>
+      <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">{t("Die Spracherkennung macht dein Browser. Bei Chrome läuft sie über Google, bei Safari über Apple. Dünger- und VPD-Fragen rechnet die Seite selbst, nur andere Fragen gehen als Text an unsere KI. <a href=\'datenschutz.html#sprache\'>Datenschutz</a>", "Speech recognition is done by your browser. In Chrome it runs via Google, in Safari via Apple. Nutrient and VPD questions are calculated by the page itself, only other questions go to our AI as text. <a href=\'privacy.html#voice\'>Privacy</a>")}</p>
+    </section>
+    <script src="{p}duenger-vorlagen.js?v=6"></script>
+    <script src="{p}sprache.js?v=1"></script>'''
+
+
+# ---------------------------------------------------------------- Live-Klima per Bluetooth
+def klima_inhalt(en):
+    t = lambda de, e: e if en else de
+    p = "../" if en else ""
+    kachel = lambda id_, name, extra="": f'<div class="ergebnis" {extra} style="margin:0;padding:.9rem;text-align:center;border:2px solid var(--border);border-radius:14px"><div style="color:var(--muted);font-size:.85rem">{name}</div><div id="{id_}" style="font-size:1.5rem;font-weight:700;line-height:1.2;white-space:nowrap">–</div></div>'
+    return f'''
+    <section class="card" id="klimaLive">
+      <div class="eingaben">
+        <div><label for="klPhase">{t("Phase", "Stage")}</label><select id="klPhase"><option value="steckling">{t("Steckling / Keimling", "Clone / seedling")}</option><option value="wachstum" selected>{t("Wachstum", "Veg")}</option><option value="bluete">{t("Blüte", "Flower")}</option></select></div>
+        <div><label for="klOffset">{t("Blatt kühler als Luft", "Leaf cooler than air")} <small>(°C)</small></label><input id="klOffset" type="number" inputmode="decimal" min="0" max="5" step="0.5" value="2"></div>
+      </div>
+      <p style="margin:1rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap"><button type="button" class="teilen-knopf" id="klVerbinden">📡 {t("Sensor verbinden", "Connect sensor")}</button><button type="button" class="zuruecksetzen" id="klTrennen" hidden>{t("Trennen", "Disconnect")}</button></p>
+      <p class="ideal" id="klInfo" aria-live="polite" style="text-align:left;margin:.7rem 0 0"></p>
+      <div id="klWerte" hidden style="margin-top:1rem">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem">
+          {kachel("klTemp", t("Temperatur", "Temperature"))}{kachel("klRh", t("Luftfeuchte", "Humidity"))}{kachel("klVpd", "VPD (kPa)", 'id="klVpdBox"')}
+        </div>
+        <p id="klUrteil" style="margin:.9rem 0 .3rem;font-weight:600"></p>
+        <p class="ideal" id="klMinMax" style="text-align:left;font-size:.85rem;margin:0 0 .6rem"></p>
+        <div id="klKurve" style="color:var(--text)"></div>
+        <p style="margin:.6rem 0 0"><button type="button" class="zuruecksetzen" id="klCsv">⬇️ {t("Messwerte als CSV", "Readings as CSV")}</button></p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>{t("Welche Sensoren gehen?", "Which sensors work?")}</h2>
+      <ul>
+        <li>{t("<strong>Xiaomi Mijia LYWSD03MMC</strong> (das kleine eckige Thermometer für etwa 5 €), MHO-C401 und LYWSD02 mit Original-Software.", "<strong>Xiaomi Mijia LYWSD03MMC</strong> (the small square thermometer for about 5 €), MHO-C401 and LYWSD02 with stock firmware.")}</li>
+        <li>{t("Sensoren mit Bluetooth-Standard „Environmental Sensing“, zum Beispiel Xiaomi-Sensoren mit pvvx-Firmware oder selbstgebaute ESP32-Sensoren.", "Sensors with the Bluetooth “Environmental Sensing” standard, e.g. Xiaomi sensors with pvvx firmware or DIY ESP32 sensors.")}</li>
+      </ul>
+      <p>{t("Browser: <strong>Chrome</strong> auf Android, Windows, Mac und ChromeOS. Auf dem iPhone kann Safari kein Bluetooth, dort geht es mit der kostenlosen App <strong>Bluefy</strong>.", "Browser: <strong>Chrome</strong> on Android, Windows, Mac and ChromeOS. Safari on iPhone has no Bluetooth; the free <strong>Bluefy</strong> app works there.")}</p>
+      <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">{t("Der Sensor muss in Reichweite sein (etwa 5 bis 10 Meter) und darf nicht gleichzeitig mit der Hersteller-App verbunden sein. Messwerte bleiben auf deinem Gerät. Den VPD in Ruhe durchrechnen kannst du im <a href=\'vpd-rechner.html\'>VPD-Rechner</a>.", "The sensor must be in range (about 5 to 10 metres) and not connected to the manufacturer app at the same time. Readings stay on your device. To work through VPD in detail use the <a href=\'vpd-calculator.html\'>VPD calculator</a>.")}</p>
+    </section>
+    <script src="{p}einheiten.js?v=1"></script>
+    <script src="{p}klima-live.js?v=1"></script>'''
+
+
+SEITEN = [
+    dict(datei="strompreis-lichtplan.html", lang="de", gegenstueck="en/electricity-price-light-schedule.html", bild="stromkosten-rechner", og_typ="website",
+         titel="Strompreis-Lichtplan: Licht an, wenn Strom billig ist",
+         beschreibung="Mit dynamischem Stromtarif Geld sparen: Der Lichtplan holt die Börsenstrompreise für morgen und zeigt die günstigste Licht-an-Zeit für dein Growzelt, mit Ersparnis pro Monat.",
+         h1="Strompreis-Lichtplan", intro="Mit einem dynamischen Stromtarif kostet jede Stunde anders. Hier siehst du, wann deine Lampe am günstigsten läuft und wie viel du damit im Monat sparst.",
+         inhalt=strom_inhalt(False),
+         links=[("stromkosten-rechner.html", "Stromkosten-Rechner", "Was dein Zelt im Monat an Strom kostet."), ("ratgeber-growzelt-keller-winter.html", "Growzelt im Winter", "Licht nachts an hält das Zelt warm."), ("klima-rechner.html", "Heizung & Kühlung", "Wenn das Licht nachts läuft, ändert sich auch das Klima.")],
+         faq=[("Lohnt sich das ohne dynamischen Tarif?", "Nein. Mit einem Festpreis-Tarif kostet jede Stunde gleich viel, die Uhrzeit spielt dann keine Rolle. Nur bei Tarifen mit stündlichen Börsenpreisen kannst du so sparen."),
+              ("Wann gibt es die Preise für morgen?", "Die Strombörse veröffentlicht die Preise für den nächsten Tag meist gegen 13 Uhr. Vorher zeigt der Lichtplan die Preise von heute."),
+              ("Darf ich die Licht-an-Zeit einfach umstellen?", "Ja, aber in kleinen Schritten, etwa 1 bis 2 Stunden pro Tag. In der Blüte darf die Dunkelphase nie durch Licht unterbrochen werden, sonst drohen Zwitter."),
+              ("Wie viel kann ich sparen?", "Das hängt von den Preisschwankungen ab. Mit einer 250-Watt-Lampe sind oft 3 bis 10 Euro im Monat drin, an windigen Tagen auch mehr.")]),
+    dict(datei="en/electricity-price-light-schedule.html", lang="en", gegenstueck="strompreis-lichtplan.html", bild="en-electricity-cost-calculator", og_typ="website",
+         titel="Grow Light Schedule by Electricity Price (Dynamic Tariff)",
+         beschreibung="Save money with a dynamic electricity tariff: get tomorrow's market prices and the cheapest lights-on window for your grow tent, with savings per month. European power markets.",
+         h1="Electricity price light schedule", intro="With a dynamic tariff every hour costs a different amount. See when your grow light runs cheapest and how much you save per month.",
+         inhalt=strom_inhalt(True),
+         links=[("electricity-cost-calculator.html", "Electricity cost calculator", "What your tent costs per month."), ("heating-cooling-calculator.html", "Heating & cooling", "Running lights at night changes your climate too."), ("guides.html", "Guides", "Short answers to common grow questions.")],
+         faq=[("Does this help without a dynamic tariff?", "No. On a fixed-price tariff every hour costs the same, so the time of day doesn't matter. You only save with tariffs that follow hourly market prices."),
+              ("When are tomorrow's prices available?", "The day-ahead market publishes prices for the next day around 1 pm CET. Before that, the schedule shows today's prices."),
+              ("Can I just change my light-on time?", "Yes, but in small steps, about 1 to 2 hours per day. In flower the dark period must never be interrupted by light, or plants may turn hermaphrodite."),
+              ("Does it work in the US?", "Not yet. The prices come from European power markets. US utilities with time-of-use rates usually have fixed peak hours you can check on your bill.")]),
+    dict(datei="trichom-check.html", lang="de", gegenstueck="en/trichome-check.html", bild="erntezeit-rechner", og_typ="website",
+         titel="Trichom-Check per Foto: Wann ernten? KI schätzt die Reife",
+         beschreibung="Foto durch die Lupe machen, die KI schätzt den Anteil klarer, milchiger und bernsteinfarbener Trichome und wie viele Tage es noch bis zur Ernte sind. Kostenlos, 3 Checks pro Tag.",
+         h1="Trichom-Check per Foto", intro="Wann ist der richtige Erntezeitpunkt? Mach ein Foto durch die Lupe, die KI schätzt die Farbe der Trichome und sagt dir, wie viele Tage es ungefähr noch sind.",
+         inhalt=trichom_inhalt(False),
+         links=[("erntezeit-rechner.html", "Erntezeit-Rechner", "Der Zeitplan bis zur Ernte, passend zu deiner Sorte."), ("ratgeber-wann-ernten.html", "Wann ernten?", "Trichome, Härchen und Blütezeit erklärt."), ("trocknungs-rechner.html", "Trocknungs-Rechner", "Nach der Ernte: richtig trocknen.")],
+         faq=[("Wie genau ist der Trichom-Check?", "Es ist eine Schätzung der KI. Bei einem scharfen Foto liegt sie meist nah an dem, was du selbst unter der Lupe siehst. Prüf trotzdem mehrere Blüten, oben reifen sie oft früher als unten."),
+              ("Welche Lupe brauche ich?", "Eine Clip-Lupe für die Handykamera mit 30- bis 60-facher Vergrößerung reicht. Ein Taschenmikroskop mit Licht geht auch."),
+              ("Wird mein Foto gespeichert?", "Nein. Es wird im Browser verkleinert, ohne Standortdaten übertragen, ausgewertet und danach verworfen."),
+              ("Wie oft kann ich prüfen?", "Bis zu 3 Mal pro Tag. Ab Woche 6 der Blüte reicht es, alle 2 bis 3 Tage zu schauen.")]),
+    dict(datei="en/trichome-check.html", lang="en", gegenstueck="trichom-check.html", bild="en-harvest-calculator", og_typ="website",
+         titel="Trichome Checker: When to Harvest? AI Reads Your Photo",
+         beschreibung="Take a photo through a loupe and the AI estimates the share of clear, milky and amber trichomes and how many days are left until harvest. Free, 3 checks per day.",
+         h1="Trichome check by photo", intro="When is the right time to harvest? Take a photo through a loupe, the AI estimates the trichome colours and tells you roughly how many days are left.",
+         inhalt=trichom_inhalt(True),
+         links=[("harvest-calculator.html", "Harvest calculator", "Your timeline to harvest, by strain type."), ("drying-calculator.html", "Drying calculator", "After harvest: dry it right."), ("diagnosis.html", "Plant diagnosis", "Something wrong with the leaves?")],
+         faq=[("How accurate is the trichome check?", "It's an AI estimate. With a sharp photo it's usually close to what you'd see under the loupe yourself. Still check several buds, top buds often ripen earlier."),
+              ("What loupe do I need?", "A clip-on loupe for your phone camera with 30x to 60x magnification is enough. A pocket microscope with light works too."),
+              ("Is my photo stored?", "No. It's resized in your browser, sent without location data, analysed and then discarded."),
+              ("How often can I check?", "Up to 3 times per day. From week 6 of flower, checking every 2 to 3 days is enough.")]),
+    dict(datei="zeltwaechter.html", lang="de", gegenstueck="en/tent-guard.html", bild="zelt-rechner", og_typ="website",
+         titel="Zeltwächter: Altes Handy bewacht dein Growzelt",
+         beschreibung="Altes Handy ins Zelt, Seite öffnen, fertig: Der Zeltwächter erkennt Lichtlecks in der Dunkelphase, prüft die Zeitschaltuhr, merkt, wenn der Lüfter ausfällt, und macht automatisch einen Zeitraffer. Kostenlos, ohne App.",
+         h1="Zeltwächter", intro="Dein altes Handy liegt in der Schublade? Leg es ins Zelt. Es meldet Lichtlecks in der Dunkelphase und Probleme mit Zeitschaltuhr oder Lüfter, und es macht nebenbei einen Zeitraffer deiner Pflanzen.",
+         inhalt=waechter_inhalt(False),
+         links=[("tagebuch.html", "Grow-Tagebuch", "Fotos, Notizen und Messwerte für jeden Grow."), ("strompreis-lichtplan.html", "Strompreis-Lichtplan", "Die günstigste Zeit für deine Lampe."), ("ratgeber-bluetezeit.html", "Blütezeit", "Warum die Dunkelphase in der Blüte so wichtig ist.")],
+         faq=[("Welches Handy brauche ich?", "Fast jedes Handy der letzten Jahre mit Chrome oder Safari. Es braucht Strom und WLAN, eine SIM-Karte ist nicht nötig."),
+              ("Werden Fotos hochgeladen?", "Nein. Fotos und Protokoll bleiben im Speicher des Wächter-Handys. Nur wenn du ein ntfy-Thema einträgst, geht bei einem Alarm eine kurze Textmeldung über ntfy.sh an dein Handy."),
+              ("Leuchtet das Handy-Display nicht selbst ins Zelt?", "Darum macht der Wächter den Bildschirm komplett schwarz. Zusätzlich die Helligkeit ganz runterdrehen. Bei Handys mit OLED-Display kommt dann praktisch kein Licht mehr."),
+              ("Wird mit dem Mikrofon etwas aufgenommen?", "Nein. Es wird nur alle paar Sekunden die Lautstärke gemessen, um zu merken, ob der Lüfter deutlich leiser wird. Es wird nichts gespeichert oder übertragen.")]),
+    dict(datei="en/tent-guard.html", lang="en", gegenstueck="zeltwaechter.html", bild="en-grow-tent-calculator", og_typ="website",
+         titel="Tent Guard: Turn an Old Phone Into a Grow Tent Monitor",
+         beschreibung="Put an old phone in your grow tent and open this page: it detects light leaks in the dark period, checks your timer, notices when the fan stops and builds a time-lapse. Free, no app.",
+         h1="Tent guard", intro="Got an old phone in a drawer? Put it in your tent. It alerts you to light leaks in the dark period and timer or fan problems, and it makes a time-lapse of your plants on the side.",
+         inhalt=waechter_inhalt(True),
+         links=[("diary.html", "Grow diary", "Photos, notes and readings for every grow."), ("electricity-price-light-schedule.html", "Electricity price light schedule", "The cheapest time for your light."), ("harvest-calculator.html", "Harvest calculator", "Your timeline to harvest.")],
+         faq=[("What phone do I need?", "Almost any phone from the last few years with Chrome or Safari. It needs power and Wi-Fi, no SIM card."),
+              ("Are photos uploaded?", "No. Photos and the log stay on the guard phone. Only if you enter an ntfy topic, a short text alert goes through ntfy.sh to your phone."),
+              ("Doesn't the phone screen leak light itself?", "That's why the guard turns the screen completely black. Also turn the brightness all the way down. On phones with an OLED screen practically no light comes out."),
+              ("Does the microphone record anything?", "No. It only measures the loudness every few seconds to notice if the fan gets much quieter. Nothing is stored or sent.")]),
+    dict(datei="sprachsteuerung.html", lang="de", gegenstueck="en/voice-assistant.html", bild="duenger-rechner", og_typ="website",
+         titel="Sprachsteuerung fürs Growzelt: Fragen ohne Hände",
+         beschreibung="Hände voller Erde? Frag einfach laut: „Wie viel Dünger für 10 Liter in Woche 5?“ Die Seite rechnet und liest die Antwort vor. Auch VPD und alle anderen Grow-Fragen. Kostenlos, ohne App.",
+         h1="Sprachsteuerung fürs Zelt", intro="Die Hände sind voller Erde und du brauchst schnell eine Zahl? Frag einfach laut. Die Seite rechnet Dünger und VPD sofort aus und liest dir die Antwort vor.",
+         inhalt=sprach_inhalt(False),
+         links=[("duenger-rechner.html", "Dünger-Rechner", "Alle Düngeschemata mit Woche und Stärke."), ("frage.html", "Frag den Grow-Rechner", "Die KI für alle Grow-Fragen, zum Tippen."), ("vpd-rechner.html", "VPD-Rechner", "Klima im Zelt genau einstellen.")],
+         faq=[("Welche Browser gehen?", "Chrome auf Android und am PC sowie Safari auf dem iPhone. Firefox kann noch keine Sprache erkennen, dort kannst du die Frage eintippen."),
+              ("Muss ich etwas installieren?", "Nein. Einfach die Seite öffnen, auf das Mikrofon tippen und den Zugriff einmal erlauben. Tipp: Seite zum Startbildschirm hinzufügen, dann ist sie mit einem Tipp da."),
+              ("Wie genau sind die Dünger-Antworten?", "Genauso genau wie im Dünger-Rechner, denn es sind dieselben Herstellerschemata. Optionale Zusätze und Blattspray werden beim Vorlesen weggelassen."),
+              ("Wird meine Stimme gespeichert?", "Nicht von uns. Die Spracherkennung macht dein Browser (bei Chrome über Google, bei Safari über Apple). Bei uns kommt höchstens der erkannte Text an, und auch nur bei Fragen an die KI.")]),
+    dict(datei="en/voice-assistant.html", lang="en", gegenstueck="sprachsteuerung.html", bild="en-nutrient-calculator", og_typ="website",
+         titel="Grow Tent Voice Assistant: Hands-Free Nutrient & VPD Answers",
+         beschreibung="Hands covered in soil? Just ask out loud: “How much nutrient for 2 gallons in week 5?” The page calculates and reads the answer aloud. VPD and any grow question too. Free, no app.",
+         h1="Voice assistant for your tent", intro="Hands full of soil and you need a number fast? Just ask out loud. The page calculates nutrients and VPD instantly and reads the answer to you.",
+         inhalt=sprach_inhalt(True),
+         links=[("nutrient-calculator.html", "Nutrient calculator", "All feeding charts by week and strength."), ("ask.html", "Ask the Grow Calculator", "The AI for any grow question, by typing."), ("vpd-calculator.html", "VPD calculator", "Dial in your tent climate.")],
+         faq=[("Which browsers work?", "Chrome on Android and desktop and Safari on iPhone. Firefox can't recognise speech yet; you can type your question there."),
+              ("Do I need to install anything?", "No. Open the page, tap the microphone and allow access once. Tip: add the page to your home screen so it's one tap away."),
+              ("How accurate are the nutrient answers?", "As accurate as the nutrient calculator, because they use the same manufacturer charts. Optional additives and foliar sprays are left out when reading aloud."),
+              ("Is my voice stored?", "Not by us. Speech recognition is done by your browser (Chrome via Google, Safari via Apple). We only receive the recognised text, and only for questions that go to the AI.")]),
+    dict(datei="klima-live.html", lang="de", gegenstueck="en/live-climate.html", bild="vpd-rechner", og_typ="website",
+         titel="Live-Klima per Bluetooth: VPD direkt vom Sensor",
+         beschreibung="Günstiges Bluetooth-Thermometer wie das Xiaomi LYWSD03MMC mit dem Handy verbinden und Temperatur, Luftfeuchte und VPD im Growzelt live sehen. Ohne App, direkt im Browser.",
+         h1="Live-Klima per Bluetooth", intro="Verbinde ein Bluetooth-Thermometer für ein paar Euro mit deinem Handy. Temperatur, Luftfeuchte und VPD aus deinem Zelt erscheinen live, ohne Abtippen.",
+         inhalt=klima_inhalt(False),
+         links=[("vpd-rechner.html", "VPD-Rechner", "Zielwerte und Tabelle für jede Phase."), ("vpd-tabelle.html", "VPD-Tabelle", "Alle Werte auf einen Blick."), ("zeltwaechter.html", "Zeltwächter", "Altes Handy bewacht Licht und Lüfter.")],
+         faq=[("Welches Thermometer soll ich kaufen?", "Am einfachsten ist das Xiaomi Mijia LYWSD03MMC. Es kostet etwa 5 Euro, misst genau genug und funktioniert direkt."),
+              ("Geht das auch auf dem iPhone?", "Safari unterstützt kein Bluetooth im Browser. Mit der kostenlosen App Bluefy klappt es auf dem iPhone trotzdem."),
+              ("Warum findet mein Handy den Sensor nicht?", "Bluetooth und Standort müssen am Handy an sein. Die Hersteller-App muss geschlossen sein, weil sich der Sensor nur mit einem Gerät gleichzeitig verbindet. Und er muss in Reichweite sein."),
+              ("Werden die Messwerte gespeichert?", "Nur solange die Seite offen ist, auf deinem Gerät. Mit dem CSV-Knopf kannst du sie herunterladen.")]),
+    dict(datei="en/live-climate.html", lang="en", gegenstueck="klima-live.html", bild="en-vpd-calculator", og_typ="website",
+         titel="Live Grow Tent VPD from a Bluetooth Sensor (Xiaomi)",
+         beschreibung="Connect a cheap Bluetooth thermometer like the Xiaomi LYWSD03MMC to your phone and see temperature, humidity and VPD in your grow tent live. No app, right in the browser.",
+         h1="Live climate via Bluetooth", intro="Connect a Bluetooth thermometer that costs a few euros to your phone. Temperature, humidity and VPD from your tent appear live, no typing.",
+         inhalt=klima_inhalt(True),
+         links=[("vpd-calculator.html", "VPD calculator", "Targets and chart for every stage."), ("vpd-chart.html", "VPD chart", "All values at a glance."), ("tent-guard.html", "Tent guard", "An old phone watches light and fan.")],
+         faq=[("Which thermometer should I buy?", "The easiest is the Xiaomi Mijia LYWSD03MMC. It costs about 5 euros, is accurate enough and works out of the box."),
+              ("Does it work on iPhone?", "Safari doesn't support Bluetooth in the browser. With the free Bluefy app it works on iPhone anyway."),
+              ("Why can't my phone find the sensor?", "Bluetooth and location must be on. Close the manufacturer app, because the sensor connects to one device at a time. And it must be in range."),
+              ("Are readings stored?", "Only while the page is open, on your device. Use the CSV button to download them.")]),
+]
+
+if __name__ == "__main__":
+    for s in SEITEN:
+        (ROOT / s["datei"]).write_text(seite(s), encoding="utf-8")
+        print("geschrieben:", s["datei"])

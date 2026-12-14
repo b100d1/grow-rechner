@@ -274,6 +274,21 @@ def seite(s):
       <p class="ideal" style="font-size:.85rem;margin-bottom:0">{s["tl_hinweis"]}</p>
     </section>
 
+    <section class="card" id="abzeichenKarte">
+      <h2>🏅 {"Your badges" if en else "Deine Abzeichen"} <small id="azZahl" style="font-size:.9rem;color:var(--muted)"></small></h2>
+      <p class="ideal" style="margin-top:0">{"Badges for good grow habits. Tap an unlocked badge to get it as a story image." if en else "Abzeichen für gute Grow-Gewohnheiten. Tipp auf ein erreichtes Abzeichen, dann bekommst du es als Story-Bild."}</p>
+      <p id="azNeu" hidden role="status" style="margin:.2rem 0 .8rem;padding:.6rem .8rem;border-radius:12px;background:rgba(155,225,93,.15);border:1px solid var(--accent)"></p>
+      <div id="azListe" class="az-liste"></div>
+      <div id="azBildBox" hidden style="margin-top:.9rem"><img id="azBild" alt="" style="width:100%;max-width:260px;border-radius:14px;display:block"><p style="margin:.6rem 0 0"><a class="teilen-knopf" id="azLaden">{"Save image" if en else "Bild speichern"}</a></p></div>
+      <style>
+        .az-liste{{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.6rem}}
+        .az-k{{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.8rem .5rem;border-radius:14px;border:1px solid var(--border);background:var(--card2,#18261c);color:var(--text);font:inherit;text-align:center;opacity:.6;cursor:default}}
+        .az-k.az-ok{{opacity:1;border-color:var(--accent);cursor:pointer;box-shadow:0 0 0 1px rgba(155,225,93,.25) inset}}
+        .az-s{{font-size:2rem;line-height:1.1}} .az-k b{{font-size:.95rem}} .az-k small{{font-size:.75rem;color:var(--muted);line-height:1.3}}
+        .az-b{{display:block;width:80%;height:5px;border-radius:3px;background:var(--border);overflow:hidden;margin-top:.3rem}} .az-b i{{display:block;height:100%;background:var(--accent)}}
+      </style>
+    </section>
+
     <section class="card nur-grow" id="growJahrKarte" style="background:linear-gradient(160deg,rgba(155,225,93,.12),rgba(177,151,252,.10)),var(--card)">
       <h2>🎁 {"Your grow year" if en else "Dein Grow-Jahr"} <span id="gjJahr"></span></h2>
       <p class="ideal" style="margin-top:0">{"Your year in the grow diary as story images and a short video: grows, days tracked, favourite strain, climate and your busiest month. Ready to share." if en else "Dein Jahr im Grow-Tagebuch als Story-Bilder und kurzes Video: Grows, dokumentierte Tage, Lieblingssorte, Klima und dein aktivster Monat. Fertig zum Teilen."}</p>
@@ -344,8 +359,9 @@ def seite(s):
   <script src="{p}tagebuch.js?v=11"></script>
   <script src="{p}zeitraffer.js?v=1"></script>
   <script src="{p}grow-jahr.js?v=1"></script>
+  <script src="{p}abzeichen.js?v=1"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="{p}menue.js?v=25"></script>
+  <script src="{p}menue.js?v=26"></script>
 </body>
 </html>
 '''

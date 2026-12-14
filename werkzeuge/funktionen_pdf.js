@@ -3,7 +3,7 @@
 const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path");
 const R = path.resolve(__dirname, "..");
-const STAND = "13. Dezember 2026";
+const STAND = "14. Dezember 2026";
 
 const ZAHLEN = [["1.231", "Seiten"], ["30+", "Rechner"], ["35", "Düngeschemata"], ["131", "Sorten"], ["DE + EN", "zweisprachig"], ["0 €", "ohne Anmeldung"]];
 
@@ -21,7 +21,8 @@ const GRUPPEN = [
     ["VPD-Rechner", "Temperatur, Luftfeuchte und Blatttemperatur, Bewertung je Phase."],
     ["VPD-Tabelle", "Die farbige Übersicht zum Nachschlagen und Speichern."],
     ["Licht-Rechner", "PPFD, DLI und Watt pro Fläche für deine Lampe."],
-    ["Licht messen mit dem Handy", "PPFD per Foto von weißem Papier, mehrere Messpunkte, Kalibrierung.", true],
+    ["Licht messen mit dem Handy", "PPFD per Foto von weißem Papier, mehrere Messpunkte, Kalibrierung."],
+    ["Live-Klima per Bluetooth", "Xiaomi-Thermometer verbinden, Temperatur, Luftfeuchte und VPD live.", true],
     ["Heizung & Kühlung", "Wie warm das Zelt im Keller wird und welche Heizung oder Kühlung nötig ist."],
     ["Abluft & Zelt", "Passender Lüfter und Aktivkohlefilter für jede Zeltgröße."]]],
   ["#f1c36b", "📅", "Planen & Ernten", [
@@ -30,23 +31,28 @@ const GRUPPEN = [
     ["Erntezeit-Rechner", "Zeitplan von Keimung bis Ernte, indoor und Autoflower."],
     ["Outdoor-Kalender", "Rausstellen, Blüte und Ernte nach Region, mit Wetter und DWD-Warnungen."],
     ["Ertrags-Rechner", "Was Zelt und Lampe ungefähr bringen."],
+    ["Trichom-Check per Foto", "Foto durch die Lupe, KI schätzt Reife und Tage bis zur Ernte.", true],
     ["Trocknungs-Rechner", "Temperatur, Luftfeuchte und Tage bis zum perfekten Trocknen."],
-    ["Stromkosten & Grow-Kosten", "Was Lampe, Abluft und Ausrüstung pro Grow wirklich kosten."]]],
+    ["Stromkosten & Grow-Kosten", "Was Lampe, Abluft und Ausrüstung pro Grow wirklich kosten."],
+    ["Strompreis-Lichtplan", "Licht an, wenn Strom an der Börse billig ist. Ersparnis pro Monat.", true]]],
   ["#9be15d", "🌱", "Deinen Grow begleiten", [
     ["Grow-Guide", "Jeden Tag die passenden Aufgaben mit Zeitstrahl und Skizzen: toppen, LST, entlauben, Trichome."],
     ["Indoor & Outdoor", "Photo und Autoflower, draußen nach Kalender mit Abhärten, Regen, Raupen und Frost.", true],
     ["Push-Nachricht & Mail", "Der Guide jeden Morgen aufs Handy, ohne App, oder per E-Mail.", true],
     ["Grow-Tagebuch", "Mehrere Grows, Werte, Fotos, eigene Zielwerte, Kurven und Vergleich mit dem letzten Run."],
     ["Controller-Import", "Messdaten (CSV) z. B. vom VIVOSUN GrowHub direkt ins Tagebuch."],
-    ["Zeitraffer", "Aus den Tagebuch-Fotos ein Video im Story-Format.", true],
-    ["Dein Grow-Jahr", "Jahresrückblick als Story-Bilder und Video zum Teilen.", true],
+    ["Zeltwächter", "Altes Handy im Zelt meldet Lichtlecks, Zeitschaltuhr- und Lüfterprobleme.", true],
+    ["Grow-Abzeichen", "Abzeichen für gute Gewohnheiten, als Story-Bild zum Teilen.", true],
+    ["Zeitraffer", "Aus den Tagebuch-Fotos ein Video im Story-Format."],
+    ["Dein Grow-Jahr", "Jahresrückblick als Story-Bilder und Video zum Teilen."],
     ["Mutterpflanzen & Stammbaum", "Stecklinge, eigene Kreuzungen und Stammbaum über Generationen."],
     ["Grow teilen", "Als Bild oder Link für Story, WhatsApp-Gruppe oder Verein."],
     ["Mein Grow", "Alles zu deinem aktuellen Grow auf einer Seite."]]],
   ["#b197fc", "🔍", "Hilfe & Wissen", [
     ["Mangel-Diagnose", "Symptome antippen oder Foto hochladen, Ursache und Lösung finden."],
     ["KI-Foto-Analyse", "Die KI erkennt sichtbare Symptome direkt auf dem Foto."],
-    ["Frag den Grow-Rechner", "KI beantwortet Grow-Fragen kurz und zeigt den passenden Rechner.", true],
+    ["Frag den Grow-Rechner", "KI beantwortet Grow-Fragen kurz und zeigt den passenden Rechner."],
+    ["Sprachsteuerung", "Laut fragen, Antwort wird vorgelesen. Dünger und VPD ohne Hände.", true],
     ["Sorten-Lexikon", "131 Sorten mit Herkunft, Blütezeit und Stammbaum."],
     ["Kreuzungs-Planer", "Zwei Sorten kreuzen: Stammbaum, Landrassen-Anteile, Pheno-Suche."],
     ["Ratgeber & Diagnose-Seiten", "Kurze Antworten zu den häufigsten Fragen, 16 Mängel und Schädlinge im Detail."]]],
@@ -122,8 +128,8 @@ li b{display:block;color:#e9f2ea;font-size:10.4pt}
   <div class="zahlen">${ZAHLEN.map(([z, t]) => `<div class="zahl"><b>${z}</b><small>${t}</small></div>`).join("")}</div>
 </div>
 <div class="raster"><div class="spalte">${karte(0)}</div><div class="spalte">${karte(1)}</div></div>${fuss}</div>
-<div class="seite"><div class="raster"><div class="spalte">${karte(2)}${karte(4)}</div><div class="spalte">${karte(3)}</div></div>${fuss}</div>
-<div class="seite"><div class="raster"><div class="spalte">${karte(5)}${karte(6)}</div><div class="spalte"><section class="ende"><h2>Probier's aus</h2><p>Kostenlos, ohne Anmeldung, direkt im Browser. Einfach den Code scannen.</p><div class="qr">${QR}</div><div class="url">grow-rechner.com</div><div class="kontakt">Instagram: @dergrowrechner<br>Kontakt: info@grow-rechner.com<br>Für Vereine: grow-rechner.com/fuer-vereine.html</div></section></div></div>${fuss}</div>
+<div class="seite"><div class="raster"><div class="spalte">${karte(2)}</div><div class="spalte">${karte(3)}</div></div>${fuss}</div>
+<div class="seite"><div class="raster"><div class="spalte">${karte(4)}${karte(5)}</div><div class="spalte">${karte(6)}<section class="ende"><h2>Probier's aus</h2><p>Kostenlos, ohne Anmeldung, direkt im Browser. Einfach den Code scannen.</p><div class="qr">${QR}</div><div class="url">grow-rechner.com</div><div class="kontakt">Instagram: @dergrowrechner<br>Kontakt: info@grow-rechner.com<br>Für Vereine: grow-rechner.com/fuer-vereine.html</div></section></div></div>${fuss}</div>
 `;
 
 (async () => {

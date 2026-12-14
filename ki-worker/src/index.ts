@@ -12,6 +12,8 @@
 
 import Anthropic from "@anthropic-ai/sdk";
 import { frage } from "./frage";
+import { strompreis } from "./strompreis";
+import { trichome } from "./trichome";
 
 export interface Env {
   ANTHROPIC_API_KEY: string;   // Secret, im Cloudflare-Dashboard eingetragen
@@ -89,7 +91,7 @@ async function kuerzel(text: string): Promise<string> {
 }
 
 export default {
-  async fetch(req: Request, env: Env): Promise<Response> {
+  async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const herkunft = req.headers.get("origin") || "";
     const erlaubt = ERLAUBTE_HERKUNFT.includes(herkunft);
     const cors = erlaubt ? herkunft : ERLAUBTE_HERKUNFT[0];
@@ -99,14 +101,17 @@ export default {
         status: erlaubt ? 204 : 403,
         headers: {
           "access-control-allow-origin": cors,
-          "access-control-allow-methods": "POST",
+          "access-control-allow-methods": "GET, POST",
           "access-control-allow-headers": "content-type",
           "access-control-max-age": "86400",
         },
       });
     }
+    const pfad = new URL(req.url).pathname;
+    if (pfad === "/strompreis" && req.method === "GET") return strompreis(req, cors, antwort, ctx);
     if (req.method !== "POST" || !erlaubt) return antwort({ fehler: "nicht_erlaubt" }, 403, cors);
     if (new URL(req.url).pathname === "/frage") return frage(req, env, cors, antwort, kuerzel);
+    if (pfad === "/trichome") return trichome(req, env, cors, antwort, kuerzel);
 
     let daten: { bild?: unknown; phase?: unknown; sprache?: unknown };
     try { daten = await req.json(); } catch { return antwort({ fehler: "ungueltig" }, 400, cors); }

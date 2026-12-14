@@ -15,7 +15,7 @@ DE = dict(
     unter="Rechner, Pläne und Wissen für den legalen Eigenanbau. Vom ersten Zelt bis zur Ernte.",
     suche="Was willst du berechnen? z. B. Dünger, Lüfter, VPD", suche_label="Rechner suchen",
     schnell=[("setup-planer.html", "🛒", "Erster Grow"), ("diagnose.html", "🔍", "Pflanze krank?"), ("duenger-rechner.html", "🧪", "Dünger in ml")],
-    neu_wort="Neu", neu=[("#growGuide", "Grow-Guide für jeden Tag"), ("frage.html", "Frag die KI"), ("tagebuch.html#growJahrKarte", "Dein Grow-Jahr 2026"), ("licht-messen.html", "Licht messen mit dem Handy")],
+    neu_wort="Neu", neu=[("zeltwaechter.html", "Zeltwächter: altes Handy bewacht dein Zelt"), ("trichom-check.html", "Trichom-Check per Foto"), ("strompreis-lichtplan.html", "Strompreis-Lichtplan"), ("sprachsteuerung.html", "Sprachsteuerung"), ("klima-live.html", "Live-Klima per Bluetooth"), ("tagebuch.html#abzeichenKarte", "Grow-Abzeichen")],
     bereiche="Bereiche",
     gruppen=[
         ("planen", "🛒", "Planen", "Bevor die erste Pflanze steht", [
@@ -23,7 +23,8 @@ DE = dict(
             ("growzelt-groessen.html", "Zeltgrößen", "60×60 bis 240×120 im Überblick"),
             ("stromkosten-rechner.html", "Stromkosten", "Was kostet dein Zelt im Monat?"),
             ("kosten-rechner.html", "Grow-Kosten", "Kosten pro Grow und pro Gramm"),
-            ("outdoor-kalender.html", "Outdoor-Kalender", "Zeitplan für draußen, mit Wetter")]),
+            ("outdoor-kalender.html", "Outdoor-Kalender", "Zeitplan für draußen, mit Wetter"),
+            ("strompreis-lichtplan.html", "Strompreis-Lichtplan", "Licht an, wenn Strom billig ist")]),
         ("duengen", "🧪", "Düngen & Gießen", "Genau die richtige Menge", [
             ("duenger-rechner.html", "Dünger-Rechner", "35 Schemata, ml pro Kanne"),
             ("giess-rechner.html", "Gieß-Rechner", "Wie viel und wann gießen?"),
@@ -35,15 +36,19 @@ DE = dict(
             ("vpd-tabelle.html", "VPD-Tabelle", "Zum Ablesen für jede Phase"),
             ("licht-rechner.html", "Licht-Rechner", "PPFD und DLI für deine Lampe"),
             ("zelt-rechner.html", "Abluft-Rechner", "Lüfter und Filter fürs Zelt"),
-            ("klima-rechner.html", "Heizung & Kühlung", "Zu kalt im Winter, zu heiß im Sommer?")]),
+            ("klima-rechner.html", "Heizung & Kühlung", "Zu kalt im Winter, zu heiß im Sommer?"),
+            ("klima-live.html", "Live-Klima", "VPD live vom Bluetooth-Sensor")]),
         ("probleme", "🔍", "Probleme lösen", "Wenn die Pflanze Hilfe braucht", []),
         ("ernte", "✂️", "Ernte", "Zum richtigen Zeitpunkt fertig", [
             ("erntezeit-rechner.html", "Erntezeit-Rechner", "Wann ist deine Pflanze fertig?"),
             ("ertrags-rechner.html", "Ertrags-Rechner", "Was ist realistisch?"),
+            ("trichom-check.html", "Trichom-Check", "Foto durch die Lupe, KI schätzt die Reife"),
             ("trocknungs-rechner.html", "Trocknungs-Rechner", "Trocknen und Fermentieren")]),
         ("begleiten", "🌱", "Dein Grow & Genetik", "Begleiten, festhalten, verstehen", [
             ("mein-grow.html", "Mein Grow", "Dein Grow auf einen Blick"),
             ("tagebuch.html", "Grow-Tagebuch", "Werte, Fotos, Controller-Daten"),
+            ("zeltwaechter.html", "Zeltwächter", "Altes Handy bewacht Licht und Lüfter"),
+            ("sprachsteuerung.html", "Sprachsteuerung", "Fragen ohne Hände im Zelt"),
             ("sorten.html", "Sorten-Lexikon", "Über 130 Sorten mit Stammbaum"),
             ("kreuzung.html", "Kreuzungs-Planer", "Was steckt in einer Kreuzung?"),
             ("verein.html", "Vereins-Planer", "Für Anbauvereine")]),
@@ -67,14 +72,15 @@ EN = dict(
     unter="Calculators, plans and know-how for growing at home. From your first tent to harvest.",
     suche="What do you want to calculate? e.g. nutrients, fan, VPD", suche_label="Search calculators",
     schnell=[("setup-planner.html", "🛒", "First grow"), ("diagnosis.html", "🔍", "Plant problem?"), ("nutrient-calculator.html", "🧪", "Nutrients in ml")],
-    neu_wort="New", neu=[("#growGuide", "Daily Grow Guide"), ("ask.html", "Ask the AI"), ("diary.html#growJahrKarte", "Your grow year 2026"), ("light-meter.html", "Measure light with your phone")],
+    neu_wort="New", neu=[("tent-guard.html", "Tent guard: an old phone watches your tent"), ("trichome-check.html", "Trichome check by photo"), ("electricity-price-light-schedule.html", "Light schedule by power price"), ("voice-assistant.html", "Voice assistant"), ("live-climate.html", "Live climate via Bluetooth"), ("diary.html#abzeichenKarte", "Grow badges")],
     bereiche="Sections",
     gruppen=[
         ("planen", "🛒", "Plan", "Before the first plant goes in", [
             ("setup-planner.html", "Setup Planner", "Complete shopping list for your tent"),
             ("grow-tent-sizes.html", "Tent sizes", "2×2 to 8×4 ft at a glance"),
             ("electricity-cost-calculator.html", "Electricity cost", "What does your tent cost per month?"),
-            ("grow-cost-calculator.html", "Grow cost", "Cost per grow and per gram")]),
+            ("grow-cost-calculator.html", "Grow cost", "Cost per grow and per gram"),
+            ("electricity-price-light-schedule.html", "Power price light schedule", "Lights on when power is cheap")]),
         ("duengen", "🧪", "Feeding & watering", "Exactly the right amount", [
             ("nutrient-calculator.html", "Nutrient Calculator", "35 charts, ml per gallon or liter"),
             ("watering-calculator.html", "Watering Calculator", "How much and when to water?"),
@@ -86,15 +92,19 @@ EN = dict(
             ("vpd-chart.html", "VPD chart", "Read it off for every stage"),
             ("light-calculator.html", "Light Calculator", "PPFD and DLI for your light"),
             ("grow-tent-calculator.html", "Exhaust Calculator", "Fan and filter for your tent"),
-            ("heating-cooling-calculator.html", "Heating & cooling", "Too cold in winter, too hot in summer?")]),
+            ("heating-cooling-calculator.html", "Heating & cooling", "Too cold in winter, too hot in summer?"),
+            ("live-climate.html", "Live climate", "VPD live from a Bluetooth sensor")]),
         ("probleme", "🔍", "Fix problems", "When your plant needs help", []),
         ("ernte", "✂️", "Harvest", "Ready at the right time", [
             ("harvest-calculator.html", "Harvest Calculator", "When will your plant be ready?"),
             ("yield-calculator.html", "Yield Calculator", "What's realistic?"),
+            ("trichome-check.html", "Trichome check", "Photo through a loupe, AI estimates ripeness"),
             ("drying-calculator.html", "Drying Calculator", "Drying and curing")]),
         ("begleiten", "🌱", "Your grow & genetics", "Track, log, understand", [
             ("my-grow.html", "My Grow", "Your grow at a glance"),
             ("diary.html", "Grow Diary", "Values, photos, controller data"),
+            ("tent-guard.html", "Tent guard", "An old phone watches light and fan"),
+            ("voice-assistant.html", "Voice assistant", "Hands-free answers in the tent"),
             ("strains.html", "Strain Library", "130+ strains with family trees"),
             ("cross-planner.html", "Cross Planner", "What's in a cross?")]),
     ],

@@ -12,6 +12,11 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [VPD-Rechner](https://grow-rechner.com/vpd-rechner.html): Dampfdruckdefizit aus Temperatur und Luftfeuchte, mit Zielbereichen pro Phase.
 - [Licht-Rechner](https://grow-rechner.com/licht-rechner.html): PPFD und DLI fürs Growzelt – reicht die LED?
 - [Licht messen mit dem Handy](https://grow-rechner.com/licht-messen.html): PPFD mit der Handykamera schätzen (Foto von weißem Papier, Belichtungsdaten), Messpunkte, Gleichmäßigkeit, DLI, Kalibrierung mit Messgerät. Foto bleibt auf dem Gerät.
+- [Strompreis-Lichtplan](https://grow-rechner.com/strompreis-lichtplan.html): Börsenstrompreise (Day-Ahead) für morgen, günstigste Licht-an-Zeit fürs Growzelt und Ersparnis pro Monat, nur mit dynamischem Stromtarif sinnvoll.
+- [Trichom-Check per Foto](https://grow-rechner.com/trichom-check.html): Foto durch die Lupe, KI schätzt Anteil klarer, milchiger und bernsteinfarbener Trichome und Tage bis zur Ernte, 3 Checks pro Tag.
+- [Zeltwächter](https://grow-rechner.com/zeltwaechter.html): altes Handy im Zelt erkennt Lichtlecks in der Dunkelphase, prüft die Zeitschaltuhr, merkt Lüfterausfall per Mikrofon, macht Zeitraffer, Alarm per ntfy.
+- [Sprachsteuerung](https://grow-rechner.com/sprachsteuerung.html): Fragen laut stellen („Wie viel Dünger für 10 Liter in Woche 5?“, „VPD bei 25 Grad und 60 Prozent“), Antwort wird vorgelesen.
+- [Live-Klima per Bluetooth](https://grow-rechner.com/klima-live.html): Xiaomi LYWSD03MMC und andere Bluetooth-Sensoren direkt im Browser verbinden, Temperatur, Luftfeuchte und VPD live.
 - [Abluft- & Zelt-Rechner](https://grow-rechner.com/zelt-rechner.html): Welcher Rohrlüfter und Aktivkohlefilter passt zum Growzelt?
 - [Heizung- & Kühlung-Rechner](https://grow-rechner.com/klima-rechner.html): Wird das Growzelt im Keller zu kalt oder im Sommer zu heiß? Zelttemperatur bei Licht an/aus, Heizung in Watt, nötige Abluft, Kühlleistung in W/BTU.
 - [Gieß-Rechner](https://grow-rechner.com/giess-rechner.html): Wie viel Wasser pro Topf und Gießgang?
@@ -57,6 +62,11 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [VPD calculator](https://grow-rechner.com/en/vpd-calculator.html): vapor pressure deficit in °C or °F with target ranges.
 - [Light calculator (PPFD/DLI)](https://grow-rechner.com/en/light-calculator.html)
 - [Light meter (phone)](https://grow-rechner.com/en/light-meter.html): estimate PPFD with the phone camera from a photo of white paper, multiple spots, uniformity, DLI, optional calibration. The photo stays on the device.
+- [Electricity price light schedule](https://grow-rechner.com/en/electricity-price-light-schedule.html): day-ahead power prices for European markets, cheapest lights-on window and monthly savings with a dynamic tariff.
+- [Trichome check](https://grow-rechner.com/en/trichome-check.html): photo through a loupe, AI estimates clear/milky/amber trichome share and days to harvest, 3 checks per day.
+- [Tent guard](https://grow-rechner.com/en/tent-guard.html): an old phone in the tent detects light leaks in the dark period, checks the timer, notices fan failure via microphone, builds a time-lapse, alerts via ntfy.
+- [Voice assistant](https://grow-rechner.com/en/voice-assistant.html): ask out loud (“How much nutrient for 2 gallons in week 5?”, “VPD at 77 degrees and 60 percent”), answers are read aloud.
+- [Live climate via Bluetooth](https://grow-rechner.com/en/live-climate.html): connect a Xiaomi LYWSD03MMC or other Bluetooth sensor in the browser, live temperature, humidity and VPD.
 - [Yield calculator](https://grow-rechner.com/en/yield-calculator.html): estimated dry yield in grams from tent size, real LED watts and setup.
 - [Heating & cooling calculator](https://grow-rechner.com/en/heating-cooling-calculator.html): tent temperature with lights on/off, heater watts, exhaust and AC size in BTU.
 - [Grow tent & fan calculator](https://grow-rechner.com/en/grow-tent-calculator.html)

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!-- GROW-RECHNER – Info-Seite (erzeugt mit werkzeuge/infoseiten.py – dort ändern) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grow Light Schedule by Electricity Price (Dynamic Tariff)</title>
+  <meta name="description" content="Save money with a dynamic electricity tariff: get tomorrow&#x27;s market prices and the cheapest lights-on window for your grow tent, with savings per month. European power markets.">
+  <link rel="canonical" href="https://grow-rechner.com/en/electricity-price-light-schedule.html">
+  <link rel="alternate" hreflang="de" href="https://grow-rechner.com/strompreis-lichtplan.html">
+  <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/electricity-price-light-schedule.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Grow Calculator">
+  <meta property="og:title" content="Grow Light Schedule by Electricity Price (Dynamic Tariff)">
+  <meta property="og:description" content="Save money with a dynamic electricity tariff: get tomorrow&#x27;s market prices and the cheapest lights-on window for your grow tent, with savings per month. European power markets.">
+  <meta property="og:url" content="https://grow-rechner.com/en/electricity-price-light-schedule.html">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/s/en-electricity-price-light-schedule.jpg?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#2f5e3b">
+</head>
+
+<body>
+  <nav class="kopfleiste" aria-label="Main">
+    <a class="marke" href="./"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span>Grow Calculator</span></a>
+    <div class="nav-links sprache"><a href="setup-planner.html">Setup Planner</a><a href="my-grow.html">My Grow</a><a href="diagnosis.html">Diagnosis</a><a class="sprache-link" href="../strompreis-lichtplan.html" hreflang="de" lang="de">Deutsch</a></div>
+  </nav>
+  <header>
+    <h1>Electricity price light schedule</h1>
+    <p>With a dynamic tariff every hour costs a different amount. See when your grow light runs cheapest and how much you save per month.</p>
+  </header>
+
+  <main>
+    <section class="card" id="stromPlan">
+      <h2 style="margin-top:0">Your tent</h2>
+      <div class="eingaben">
+        <div><label for="spZone">Power market</label><select id="spZone"><option value="DE-LU">Germany / Luxembourg</option><option value="AT">Austria</option><option value="CH">Switzerland</option><option value="NL">Netherlands</option><option value="BE">Belgium</option><option value="FR">France</option><option value="DK1">Denmark West</option><option value="DK2">Denmark East</option><option value="PL">Poland</option><option value="CZ">Czechia</option><option value="SE3">Sweden (Stockholm)</option><option value="SE4">Sweden South</option><option value="NO1">Norway (Oslo)</option><option value="IT-North">Italy North</option><option value="ES">Spain</option></select></div>
+        <div><label for="spWatt">Power while lights on <small>(W, light + fan)</small></label><input id="spWatt" type="number" inputmode="numeric" min="10" max="5000" step="10" value="250"></div>
+        <div><label for="spStunden">Light hours per day</label><input id="spStunden" type="number" inputmode="numeric" min="1" max="24" value="18"></div>
+        <div><label for="spStart">Lights on at (now)</label><select id="spStart"></select></div>
+      </div>
+      <p class="ideal" id="spInfo" aria-live="polite" style="text-align:left;margin:.8rem 0 0"></p>
+      <div id="spErgebnis" hidden class="ergebnis" style="margin-top:1rem">
+        <p style="margin:0;color:var(--muted)" id="spTag"></p>
+        <p style="margin:.3rem 0 .1rem;color:var(--muted)">Cheapest light-on window</p>
+        <p style="margin:0 0 .5rem;font-size:2.2rem;font-weight:700;line-height:1.1" id="spBest">–</p>
+        <p id="spVergleich" style="margin:.2rem 0"></p>
+        <p id="spSpar" style="margin:.2rem 0 .8rem"></p>
+        <div id="spGrafik" style="color:var(--text)"></div>
+        <p class="ideal" style="text-align:left;font-size:.82rem;margin:.4rem 0 0">Bars: market price per hour in ct/kWh (net). Green: cheapest light-on window. Orange line: your current window.</p>
+        <p style="margin:.8rem 0 0"><button type="button" class="zuruecksetzen" id="spLaden">↻ Reload prices</button></p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Who is this for?</h2>
+      <p style="margin-top:0">Only with a <strong>dynamic electricity tariff</strong> (hourly pricing, e.g. Tibber or Octopus Agile). You pay the market price each hour plus fixed charges. The charges don't change, so the savings come only from price differences across the day. On a normal fixed-price tariff the time of day doesn't matter.</p>
+      <ul>
+        <li>Power is usually cheap <strong>at night and around midday</strong> (lots of wind and sun) and expensive <strong>in the morning and evening</strong>.</li>
+        <li>In winter, lights on at night has another upside: the lamp heats when it's coldest.</li>
+        <li>Shift the light-on time in small steps, about 1 to 2 hours per day. In flower never interrupt the 12 hours of darkness.</li>
+        <li>Mind the noise: if the fan runs at full speed at night, the neighbours might hear it.</li>
+      </ul>
+      <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">Prices: day-ahead market, data from <a href='https://www.energy-charts.info/' target='_blank' rel='noopener'>Energy-Charts</a> (Fraunhofer ISE, CC BY 4.0). Savings are an estimate incl. VAT, no guarantee.</p>
+    </section>
+    <script src="../strompreis.js?v=1"></script>
+
+    <section class="card passende">
+      <h2>Calculate it</h2>
+      <ol class="fehler-liste"><li><div><b><a href="electricity-cost-calculator.html">Electricity cost calculator</a></b><span>What your tent costs per month.</span></div></li><li><div><b><a href="heating-cooling-calculator.html">Heating & cooling</a></b><span>Running lights at night changes your climate too.</span></div></li><li><div><b><a href="guides.html">Guides</a></b><span>Short answers to common grow questions.</span></div></li></ol>
+    </section>
+
+    <section class="card faq">
+      <h2>FAQ</h2>
+      <details><summary>Does this help without a dynamic tariff?</summary><p>No. On a fixed-price tariff every hour costs the same, so the time of day doesn't matter. You only save with tariffs that follow hourly market prices.</p></details>
+      <details><summary>When are tomorrow's prices available?</summary><p>The day-ahead market publishes prices for the next day around 1 pm CET. Before that, the schedule shows today's prices.</p></details>
+      <details><summary>Can I just change my light-on time?</summary><p>Yes, but in small steps, about 1 to 2 hours per day. In flower the dark period must never be interrupted by light, or plants may turn hermaphrodite.</p></details>
+      <details><summary>Does it work in the US?</summary><p>Not yet. The prices come from European power markets. US utilities with time-of-use rates usually have fixed peak hours you can check on your bill.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does this help without a dynamic tariff?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. On a fixed-price tariff every hour costs the same, so the time of day doesn't matter. You only save with tariffs that follow hourly market prices."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When are tomorrow's prices available?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The day-ahead market publishes prices for the next day around 1 pm CET. Before that, the schedule shows today's prices."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I just change my light-on time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, but in small steps, about 1 to 2 hours per day. In flower the dark period must never be interrupted by light, or plants may turn hermaphrodite."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work in the US?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet. The prices come from European power markets. US utilities with time-of-use rates usually have fixed peak hours you can check on your bill."
+      }
+    }
+  ]
+}
+    </script>
+
+    <!-- PASST-DAZU -->
+    <section class="card passende passt-dazu">
+      <h2>Related</h2>
+      <ol class="fehler-liste"><li><div><b><a href="cross-planner.html">Cross planner</a></b><span>Cross two strains and see what comes out: the family tree of the cross, landrace shares, flowering time, F1, …</span></div></li><li><div><b><a href="diagnosis.html">Deficiency Diagnosis</a></b><span>Free deficiency diagnosis tool: tick symptoms like yellow leaves, brown tips, spots or drooping and find the …</span></div></li><li><div><b><a href="diary.html">Grow diary</a></b><span>Free grow diary: track several grows, your own targets per strain, temperature, humidity, VPD, EC, pH and …</span></div></li><li><div><b><a href="drying-calculator.html">Drying Time Calculator</a></b><span>Free drying time calculator: how many days your harvest needs to dry, expected dry weight and the right …</span></div></li></ol>
+    </section>
+    <!-- /PASST-DAZU -->
+  </main>
+
+  <footer>
+    <a href="./">← All calculators</a> · <a href="guides.html">All guides</a> · <a href="about.html">About</a><br><br>
+    For adults only. Only grow where home cultivation is legal where you live. All information without guarantee.
+    <br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
+  </footer>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
+  <script src="../menue.js?v=26"></script>
+  <script src="../ui.js"></script>
+</body>
+</html>
