@@ -65,6 +65,19 @@ const ease = x => 1 - Math.pow(1 - x, 3);
 const federn = x => x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(2, -10 * x) * Math.cos(x * 10.5);
 const T = { s0: [0, 2.35], s1: [2.15, 5.55], s2: [5.35, 8.75], s3: [8.55, 11.95], s4: [11.75, 15.15], s5: [14.95, 17.5] };
 const ORDNER = window.ORDNER || {}, N = window.ANZAHL || {};
+// Eigene Texte (render.js mit KONFIG): { hook: [w1, w2, w3, w4, w5], szenen: [{k, chip, z1, z2}, …4] }
+const SZ_KEYS = ["vpd", "guide", "licht", "ki"];
+if (window.KONFIG) {
+  const K = window.KONFIG;
+  ["w1", "w2", "w3", "w4", "w5"].forEach((id, i) => { if (K.hook && K.hook[i] != null) $(id).textContent = K.hook[i]; });
+  if (K.hookGroesse) document.querySelectorAll("#s0 h1").forEach(h => h.style.fontSize = K.hookGroesse + "px");
+  K.szenen.forEach((sz, i) => {
+    SZ_KEYS[i] = sz.k;
+    const s = $("s" + (i + 1));
+    s.querySelector(".chip").textContent = sz.chip;
+    s.querySelector(".kopf h1").innerHTML = sz.z1 + '<br><span class="v">' + sz.z2 + "</span>";
+  });
+}
 // Lichtstaub (deterministisch)
 const zz = i => { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); };
 const TEILE = Array.from({ length: 70 }, (_, i) => ({ x: zz(i) * 1080, y: zz(i + 99) * 1920, r: 1.5 + zz(i + 7) * 4, v: 25 + zz(i + 3) * 55, p: zz(i + 5) * 6.28, f: zz(i + 11) < .75 ? "155,225,93" : "177,151,252" }));
@@ -93,7 +106,7 @@ async function zeichne(t) {
     [["w1", .25], ["w2", .45], ["w3", .75], ["w4", .95]].forEach(([id, a]) => { const k = federn(ein(t, a, .55)); $(id).style.opacity = klemm(ein(t, a, .15)); $(id).style.transform = `translateY(${(1 - k) * 60}px) scale(${.7 + .3 * k})`; });
     const k5 = ease(ein(t, 1.35, .5)); $("w5").style.opacity = k5; $("w5").style.transform = `translateY(${(1 - k5) * 30}px)`;
   }
-  [["s1", "h1", "i1", "vpd"], ["s2", "h2", "i2", "guide"], ["s3", "h3", "i3", "licht"], ["s4", "h4", "i4", "ki"]].forEach(([sz, h, i, k]) => {
+  [["s1", "h1", "i1", SZ_KEYS[0]], ["s2", "h2", "i2", SZ_KEYS[1]], ["s3", "h3", "i3", SZ_KEYS[2]], ["s4", "h4", "i4", SZ_KEYS[3]]].forEach(([sz, h, i, k]) => {
     if (!sicht(sz, t)) return;
     const lt = t - T[sz][0], e = federn(ein(lt, 0, .8));
     $(h).style.transform = `perspective(1800px) translateY(${(1 - e) * 260}px) rotateX(${(1 - e) * 18}deg) rotateY(${(1 - e) * -14}deg) scale(${.86 + .14 * e})`;

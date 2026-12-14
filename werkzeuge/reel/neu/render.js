@@ -6,8 +6,11 @@ const [TMP, OUT, NURS] = process.argv.slice(2), NUR = NURS ? NURS.split(",").map
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   const ordner = {}, anzahl = {};
-  for (const k of ["vpd", "guide", "licht", "ki"]) { ordner[k] = TMP + "/" + k; anzahl[k] = fs.readdirSync(TMP + "/" + k).length; }
-  await p.addInitScript(x => { window.ORDNER = x.ordner; window.ANZAHL = x.anzahl; }, { ordner, anzahl });
+  // Optional: eigene Texte und Szenen (KONFIG=datei.json), sonst das Werbe-Reel
+  const konfig = process.env.KONFIG ? JSON.parse(fs.readFileSync(process.env.KONFIG, "utf8")) : null;
+  const keys = konfig ? konfig.szenen.map(s => s.k) : ["vpd", "guide", "licht", "ki"];
+  for (const k of keys) { ordner[k] = TMP + "/" + k; anzahl[k] = fs.readdirSync(TMP + "/" + k).length; }
+  await p.addInitScript(x => { window.ORDNER = x.ordner; window.ANZAHL = x.anzahl; window.KONFIG = x.konfig; }, { ordner, anzahl, konfig });
   await p.goto("file://" + __dirname + "/schnitt.html");
   await p.evaluate(() => document.fonts.ready);
   fs.mkdirSync(OUT, { recursive: true });

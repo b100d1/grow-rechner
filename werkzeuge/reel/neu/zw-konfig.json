@@ -1,0 +1,35 @@
+{
+ "hook": [
+  "Altes",
+  "Handy?",
+  "Dein",
+  "Zeltwächter.",
+  "Lichtlecks, Klima, Strom. Kostenlos."
+ ],
+ "szenen": [
+  {
+   "k": "ein",
+   "chip": "Einrichten",
+   "z1": "Ins Zelt legen,",
+   "z2": "Start tippen."
+  },
+  {
+   "k": "leck",
+   "chip": "Lichtleck",
+   "z1": "Licht in der Nacht?",
+   "z2": "Sofort Alarm."
+  },
+  {
+   "k": "klima",
+   "chip": "Klima",
+   "z1": "Zu feucht?",
+   "z2": "Schimmel-Warnung."
+  },
+  {
+   "k": "bericht",
+   "chip": "Bericht",
+   "z1": "Jeden Morgen",
+   "z2": "dein Nachtbericht."
+  }
+ ]
+}

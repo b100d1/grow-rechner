@@ -99,6 +99,7 @@
     logZeigen();
     if (alarm) melden(text);
   }
+  window.WAECHTER_TEST.protokoll = (art, text) => protokoll(art, text, false);
   let letzterAlarm = {};
   function melden(text, still) {
     const jetzt = Date.now();

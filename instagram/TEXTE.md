@@ -953,3 +953,28 @@ Was fehlt dir? Schreib es hier 👇
 
 #homegrow #growzelt #growbox #growtips #indoorgarden #growrechner
 ```
+
+### Reel · Zeltwächter (`druck/reel-zeltwaechter.mp4`, dunkler Look, Bauskript werkzeuge/reel/neu/mach-zeltwaechter.sh)
+```
+Dein altes Handy hat einen neuen Job 📱🌱
+
+Ins Zelt legen, Seite öffnen, Start tippen. Es meldet Lichtlecks in der Dunkelphase, eine spinnende Zeitschaltuhr, Lüfter- und Stromausfall und mit einem 5-€-Thermometer auch zu hohe Luftfeuchte. Jeden Morgen gibt's den Nachtbericht aufs eigene Handy. Kostenlos, ohne App.
+
+Liegt bei dir auch ein altes Handy rum? Schreib HANDY 👇
+
+#homegrow #growzelt #growbox #growtips #indoorgarden #growrechner
+```
+
+### Reel · Kurz Zeltwächter (`druck/reel-kurz-zeltwaechter.mp4`, heller Stil, Reserve)
+```
+Altes Handy in der Schublade? Ab ins Zelt 📱
+
+4 Probleme, die es dir sofort meldet. Zeltwächter auf grow-rechner.com, kostenlos.
+
+Schreib HANDY 👇
+
+#homegrow #growzelt #growbox #growrechner
+```
+
+### Story-Serie „Neu im Grow-Rechner“ (`instagram/story-neu-1 … 6`, werkzeuge/insta-story-neu.js)
+Jeweils Link-Sticker auf die Seite in die freie Fläche rechts unten, dazu eine Umfrage oder ein Frage-Sticker passend zur Frage unten im Bild.

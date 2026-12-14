@@ -1,0 +1,15 @@
+{
+  "hook": "Altes Handy in der Schublade?",
+  "vor": "Ab ins Zelt damit. Es meldet dir",
+  "zahl": "4",
+  "nach": "Probleme sofort",
+  "hinweis": "Speichern 📌",
+  "hookFarbe": "dunkel",
+  "punkte": [
+    ["Lichtlecks", "Licht in der <b>Dunkelphase</b>? Sofort Alarm aufs eigene Handy.", "Schützt die Blüte vor Zwittern."],
+    ["Zeitschaltuhr", "Lampe geht <b>zu früh</b> oder gar nicht an? Du merkst es sofort.", "Jeden Morgen ein kurzer Nachtbericht."],
+    ["Lüfter & Strom", "Lüfter leiser oder <b>Strom weg</b>? Das Handy schlägt Alarm.", "Läuft über Kamera, Mikro und Akku."],
+    ["Zeitraffer", "Jede Stunde ein Foto, am Ende dein <b>Zeitraffer-Video</b>.", "Mit Thermometer auch Luftfeuchte-Alarm."]
+  ],
+  "cta": {"titel": "Zeltwächter", "text": "Seite aufs alte Handy, Start tippen, fertig", "icon": "📱", "zeile": "kostenlos · ohne App"}
+}

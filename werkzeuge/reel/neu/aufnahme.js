@@ -11,7 +11,7 @@ const S = JSON.parse(fs.readFileSync(DATEI, "utf8"));
   const p = await c.newPage();
   if (S.ki) await p.route("**/frage", r => r.fulfill({ status: 200, headers: { "content-type": "application/json", "access-control-allow-origin": "*" }, body: JSON.stringify({ antwort: S.ki.antwort, links: S.ki.links, uebrig: 9 }) }));
   await p.route("**/beacon.min.js", r => r.fulfill({ status: 200, body: "" }));
-  await p.addInitScript(sp => { try { localStorage.setItem("grow-rechner:thema", "dark"); for (const [k, v] of Object.entries(sp || {})) localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v)); } catch (e) {} }, S.speicher || {});
+  await p.addInitScript(sp => { try { localStorage.setItem("grow-rechner:thema", "dark"); localStorage.setItem("grow-rechner:neu-gesehen", "999"); for (const [k, v] of Object.entries(sp || {})) localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v)); } catch (e) {} }, S.speicher || {});
   await p.clock.install({ time: new Date("2026-12-14T12:00:00") });
   await p.goto(S.url, { waitUntil: "load" });
   await p.evaluate(() => document.fonts.ready);
