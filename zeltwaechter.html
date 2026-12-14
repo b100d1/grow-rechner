@@ -76,6 +76,17 @@
         <p class="ideal" style="text-align:left;font-size:.8rem;margin:.2rem 0 0">Meldungen gehen dann über den Dienst ntfy.sh. Wer das Thema kennt, kann mitlesen, also ein zufälliges nehmen. <a href='datenschutz.html#zeltwaechter'>Datenschutz</a></p>
         <p style="margin:.5rem 0 0"><button type="button" class="zuruecksetzen" id="zwTest">Testalarm senden</button> <span class="teilen-info" id="zwTestInfo"></span></p>
       </div>
+      <div style="margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--border)">
+        <label class="merken" style="margin:0"><input type="checkbox" id="zwFern"> <b>🌍 Fernblick: Werte von überall ansehen</b></label>
+        <p class="ideal" style="text-align:left;font-size:.85rem;margin:.3rem 0 0">Das Handy schickt alle 5 Minuten Licht, Temperatur und Luftfeuchte an einen privaten Link. Den öffnest du auf deinem eigenen Handy, egal wo du bist. Die Werte werden nach 3 Tagen gelöscht. <a href='datenschutz.html#zeltwaechter'>Datenschutz</a></p>
+        <div id="zwFernBox" hidden style="margin-top:.7rem">
+          <div style="display:flex;gap:.5rem"><input id="zwFernLink" type="text" readonly style="flex:1;font-size:.85rem" aria-label="Privater Link"><button type="button" class="zuruecksetzen" id="zwFernKopieren">Kopieren</button></div>
+          <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-top:.6rem"><div id="zwFernQr" style="background:#fff;border-radius:10px;padding:4px;line-height:0;width:132px"></div>
+            <div style="flex:1;min-width:160px"><p class="ideal" style="text-align:left;font-size:.82rem;margin:0">QR-Code mit deinem eigenen Handy scannen und die Seite zum Startbildschirm hinzufügen. Den Link nicht öffentlich teilen.</p>
+            <p style="margin:.5rem 0 0;display:flex;gap:.5rem;flex-wrap:wrap"><a class="zuruecksetzen" id="zwFernOeffnen" target="_blank" rel="noopener">Öffnen</a><button type="button" class="zuruecksetzen" id="zwFernNeu">Neuer Link</button></p></div></div>
+          <p class="teilen-info" id="zwFernStatus" style="display:block;margin:.5rem 0 0"></p><span class="teilen-info" id="zwFernInfo"></span>
+        </div>
+      </div>
       <p style="margin:1.2rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap">
         <button type="button" class="teilen-knopf" id="zwStart">▶️ Wächter starten</button>
         <button type="button" class="teilen-knopf" id="zwStopp" hidden>⏹️ Stoppen</button>
@@ -106,7 +117,8 @@
     </section>
     <div id="zwSchwarz" hidden tabindex="-1" style="position:fixed;inset:0;background:#000;z-index:9999;display:none;align-items:flex-end;justify-content:center;padding-bottom:2rem;cursor:pointer"><span id="zwDunkelText" style="color:#1d2a20;font-size:.9rem">Zeltwächter läuft · Tippen zum Anzeigen</span></div>
     <script src="ble-sensor.js?v=1"></script>
-    <script src="zeltwaechter.js?v=3"></script>
+    <script src="qrcode.js"></script>
+    <script src="zeltwaechter.js?v=5"></script>
 
     <section class="card passende">
       <h2>Direkt ausrechnen</h2>
@@ -176,7 +188,7 @@
     <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
   </footer>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
-  <script src="menue.js?v=29"></script>
+  <script src="menue.js?v=30"></script>
   <script src="ui.js"></script>
 </body>
 </html>

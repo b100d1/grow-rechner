@@ -15,7 +15,7 @@ DE = dict(
     unter="Rechner, Pläne und Wissen für den legalen Eigenanbau. Vom ersten Zelt bis zur Ernte.",
     suche="Was willst du berechnen? z. B. Dünger, Lüfter, VPD", suche_label="Rechner suchen",
     schnell=[("setup-planer.html", "🛒", "Erster Grow"), ("diagnose.html", "🔍", "Pflanze krank?"), ("duenger-rechner.html", "🧪", "Dünger in ml")],
-    neu_wort="Neu", neu=[("zeltwaechter.html", "Zeltwächter: altes Handy bewacht dein Zelt"), ("trichom-check.html", "Trichom-Check per Foto"), ("strompreis-lichtplan.html", "Strompreis-Lichtplan"), ("sprachsteuerung.html", "Sprachsteuerung"), ("klima-live.html", "Live-Klima per Bluetooth"), ("tagebuch.html#abzeichenKarte", "Grow-Abzeichen")],
+    neu_wort="Neu", neu=[("fernblick.html", "Fernblick: dein Zelt von überall"), ("zeltwaechter.html", "Zeltwächter: altes Handy bewacht dein Zelt"), ("trichom-check.html", "Trichom-Check per Foto"), ("strompreis-lichtplan.html", "Strompreis-Lichtplan"), ("sprachsteuerung.html", "Sprachsteuerung"), ("klima-live.html", "Live-Klima per Bluetooth"), ("tagebuch.html#abzeichenKarte", "Grow-Abzeichen")],
     bereiche="Bereiche",
     gruppen=[
         ("planen", "🛒", "Planen", "Bevor die erste Pflanze steht", [
@@ -48,6 +48,7 @@ DE = dict(
             ("mein-grow.html", "Mein Grow", "Dein Grow auf einen Blick"),
             ("tagebuch.html", "Grow-Tagebuch", "Werte, Fotos, Controller-Daten"),
             ("zeltwaechter.html", "Zeltwächter", "Altes Handy bewacht Licht und Lüfter"),
+            ("fernblick.html", "Fernblick", "Dein Zelt von überall live sehen"),
             ("sprachsteuerung.html", "Sprachsteuerung", "Fragen ohne Hände im Zelt"),
             ("sorten.html", "Sorten-Lexikon", "Über 130 Sorten mit Stammbaum"),
             ("kreuzung.html", "Kreuzungs-Planer", "Was steckt in einer Kreuzung?"),
@@ -72,7 +73,7 @@ EN = dict(
     unter="Calculators, plans and know-how for growing at home. From your first tent to harvest.",
     suche="What do you want to calculate? e.g. nutrients, fan, VPD", suche_label="Search calculators",
     schnell=[("setup-planner.html", "🛒", "First grow"), ("diagnosis.html", "🔍", "Plant problem?"), ("nutrient-calculator.html", "🧪", "Nutrients in ml")],
-    neu_wort="New", neu=[("tent-guard.html", "Tent guard: an old phone watches your tent"), ("trichome-check.html", "Trichome check by photo"), ("electricity-price-light-schedule.html", "Light schedule by power price"), ("voice-assistant.html", "Voice assistant"), ("live-climate.html", "Live climate via Bluetooth"), ("diary.html#abzeichenKarte", "Grow badges")],
+    neu_wort="New", neu=[("remote-view.html", "Remote view: your tent from anywhere"), ("tent-guard.html", "Tent guard: an old phone watches your tent"), ("trichome-check.html", "Trichome check by photo"), ("electricity-price-light-schedule.html", "Light schedule by power price"), ("voice-assistant.html", "Voice assistant"), ("live-climate.html", "Live climate via Bluetooth"), ("diary.html#abzeichenKarte", "Grow badges")],
     bereiche="Sections",
     gruppen=[
         ("planen", "🛒", "Plan", "Before the first plant goes in", [
@@ -104,6 +105,7 @@ EN = dict(
             ("my-grow.html", "My Grow", "Your grow at a glance"),
             ("diary.html", "Grow Diary", "Values, photos, controller data"),
             ("tent-guard.html", "Tent guard", "An old phone watches light and fan"),
+            ("remote-view.html", "Remote view", "See your tent live from anywhere"),
             ("voice-assistant.html", "Voice assistant", "Hands-free answers in the tent"),
             ("strains.html", "Strain Library", "130+ strains with family trees"),
             ("cross-planner.html", "Cross Planner", "What's in a cross?")]),

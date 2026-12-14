@@ -146,6 +146,17 @@ def waechter_inhalt(en):
         <p class="ideal" style="text-align:left;font-size:.8rem;margin:.2rem 0 0">{t(f"Meldungen gehen dann über den Dienst ntfy.sh. Wer das Thema kennt, kann mitlesen, also ein zufälliges nehmen. <a href=\'{ds}\'>Datenschutz</a>", f"Alerts then go through the ntfy.sh service. Anyone who knows the topic can read them, so use a random one. <a href=\'{ds}\'>Privacy</a>")}</p>
         <p style="margin:.5rem 0 0"><button type="button" class="zuruecksetzen" id="zwTest">{t("Testalarm senden", "Send test alert")}</button> <span class="teilen-info" id="zwTestInfo"></span></p>
       </div>
+      <div style="margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--border)">
+        <label class="merken" style="margin:0"><input type="checkbox" id="zwFern"> <b>🌍 {t("Fernblick: Werte von überall ansehen", "Remote view: see readings from anywhere")}</b></label>
+        <p class="ideal" style="text-align:left;font-size:.85rem;margin:.3rem 0 0">{t(f"Das Handy schickt alle 5 Minuten Licht, Temperatur und Luftfeuchte an einen privaten Link. Den öffnest du auf deinem eigenen Handy, egal wo du bist. Die Werte werden nach 3 Tagen gelöscht. <a href=\'{ds}\'>Datenschutz</a>", f"The phone sends light, temperature and humidity to a private link every 5 minutes. Open it on your own phone, wherever you are. Readings are deleted after 3 days. <a href=\'{ds}\'>Privacy</a>")}</p>
+        <div id="zwFernBox" hidden style="margin-top:.7rem">
+          <div style="display:flex;gap:.5rem"><input id="zwFernLink" type="text" readonly style="flex:1;font-size:.85rem" aria-label="{t("Privater Link", "Private link")}"><button type="button" class="zuruecksetzen" id="zwFernKopieren">{t("Kopieren", "Copy")}</button></div>
+          <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-top:.6rem"><div id="zwFernQr" style="background:#fff;border-radius:10px;padding:4px;line-height:0;width:132px"></div>
+            <div style="flex:1;min-width:160px"><p class="ideal" style="text-align:left;font-size:.82rem;margin:0">{t("QR-Code mit deinem eigenen Handy scannen und die Seite zum Startbildschirm hinzufügen. Den Link nicht öffentlich teilen.", "Scan the QR code with your own phone and add the page to your home screen. Don't share the link publicly.")}</p>
+            <p style="margin:.5rem 0 0;display:flex;gap:.5rem;flex-wrap:wrap"><a class="zuruecksetzen" id="zwFernOeffnen" target="_blank" rel="noopener">{t("Öffnen", "Open")}</a><button type="button" class="zuruecksetzen" id="zwFernNeu">{t("Neuer Link", "New link")}</button></p></div></div>
+          <p class="teilen-info" id="zwFernStatus" style="display:block;margin:.5rem 0 0"></p><span class="teilen-info" id="zwFernInfo"></span>
+        </div>
+      </div>
       <p style="margin:1.2rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap">
         <button type="button" class="teilen-knopf" id="zwStart">▶️ {t("Wächter starten", "Start guard")}</button>
         <button type="button" class="teilen-knopf" id="zwStopp" hidden>⏹️ {t("Stoppen", "Stop")}</button>
@@ -176,7 +187,8 @@ def waechter_inhalt(en):
     </section>
     <div id="zwSchwarz" hidden tabindex="-1" style="position:fixed;inset:0;background:#000;z-index:9999;display:none;align-items:flex-end;justify-content:center;padding-bottom:2rem;cursor:pointer"><span id="zwDunkelText" style="color:#1d2a20;font-size:.9rem">{t("Zeltwächter läuft · Tippen zum Anzeigen", "Tent guard running · tap to show")}</span></div>
     <script src="{p}ble-sensor.js?v=1"></script>
-    <script src="{p}zeltwaechter.js?v=3"></script>'''
+    <script src="{p}qrcode.js"></script>
+    <script src="{p}zeltwaechter.js?v=5"></script>'''
 
 
 # ---------------------------------------------------------------- Sprachsteuerung
@@ -255,6 +267,43 @@ def klima_inhalt(en):
     </section>
     <script src="{p}einheiten.js?v=1"></script>
     <script src="{p}klima-live.js?v=2"></script>'''
+
+
+# ---------------------------------------------------------------- Fernblick
+def fern_inhalt(en):
+    t = lambda de, e: e if en else de
+    p = "../" if en else ""
+    zw = "tent-guard.html" if en else "zeltwaechter.html"
+    return f'''
+    <section class="card" id="fernblick">
+      <div id="fbLeer" hidden>
+        <h2 style="margin-top:0">{t("So bekommst du deinen Fernblick", "How to get your remote view")}</h2>
+        <ol>
+          <li>{t(f"Auf dem alten Handy im Zelt den <a href=\'{zw}\'>Zeltwächter</a> öffnen.", f"Open the <a href=\'{zw}\'>tent guard</a> on the old phone in your tent.")}</li>
+          <li>{t("Häkchen bei „Fernblick“ setzen und den Wächter starten.", "Tick “Remote view” and start the guard.")}</li>
+          <li>{t("Den QR-Code mit deinem eigenen Handy scannen. Fertig.", "Scan the QR code with your own phone. Done.")}</li>
+        </ol>
+        <div id="fbGemerkt"></div>
+      </div>
+      <div id="fbDaten" hidden>
+        <p id="fbStand" style="margin:0 0 .8rem;font-weight:600"></p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem">
+          <div class="ergebnis fb-k"><span>{t("Licht", "Light")}</span><b id="fbLicht">–</b></div>
+          <div class="ergebnis fb-k"><span>VPD</span><b id="fbVpd">–</b></div>
+          <div class="ergebnis fb-k"><span>{t("Temperatur", "Temperature")}</span><b id="fbTemp">–</b></div>
+          <div class="ergebnis fb-k"><span>{t("Luftfeuchte", "Humidity")}</span><b id="fbRh">–</b></div>
+        </div>
+        <h3 style="margin:1.2rem 0 .3rem">{t("Letzte 24 Stunden", "Last 24 hours")}</h3>
+        <div id="fbKurve" style="color:var(--text)"></div>
+        <p class="ideal" style="text-align:left;font-size:.8rem;margin:.2rem 0 0">{t("Orange: Temperatur · Blau: Luftfeuchte · Gelbe Fläche: Licht an", "Orange: temperature · Blue: humidity · Yellow area: light on")}</p>
+        <h3 style="margin:1.2rem 0 .3rem">{t("Meldungen", "Alerts")}</h3>
+        <ul id="fbMeldungen" style="list-style:none;padding:0;margin:0;display:grid;gap:.35rem"></ul>
+        <p class="ideal" style="text-align:left;font-size:.82rem;margin:1rem 0 0">{t("Tipp: Diese Seite zum Startbildschirm hinzufügen, dann ist dein Zelt immer einen Tipp entfernt. Aktualisiert sich jede Minute.", "Tip: add this page to your home screen so your tent is always one tap away. Refreshes every minute.")}</p>
+      </div>
+      <style>.fb-k{{margin:0;padding:.9rem;text-align:center;border-radius:14px}}.fb-k span{{display:block;color:var(--muted);font-size:.85rem}}.fb-k b{{display:block;font-size:1.7rem;line-height:1.2;white-space:nowrap}}</style>
+    </section>
+    <script src="{p}einheiten.js?v=1"></script>
+    <script src="{p}fernblick.js?v=1"></script>'''
 
 
 SEITEN = [
@@ -358,6 +407,26 @@ SEITEN = [
               ("Does it work on iPhone?", "Safari doesn't support Bluetooth in the browser. With the free Bluefy app it works on iPhone anyway."),
               ("Why can't my phone find the sensor?", "Bluetooth and location must be on. Close the manufacturer app, because the sensor connects to one device at a time. And it must be in range."),
               ("Are readings stored?", "Only while the page is open, on your device. Use the CSV button to download them.")]),
+    dict(datei="fernblick.html", lang="de", gegenstueck="en/remote-view.html", bild="zelt-rechner", og_typ="website",
+         titel="Fernblick: Growzelt von unterwegs überwachen",
+         beschreibung="Licht, Temperatur, Luftfeuchte und VPD aus deinem Growzelt von überall sehen: Der Zeltwächter auf einem alten Handy schickt die Werte an deinen privaten Link. Kostenlos, ohne App, ohne Konto.",
+         h1="Fernblick", intro="Wie geht es deinem Zelt gerade? Hier siehst du Licht, Temperatur, Luftfeuchte und VPD live, auch wenn du nicht zu Hause bist.",
+         inhalt=fern_inhalt(False),
+         links=[("zeltwaechter.html", "Zeltwächter", "Altes Handy bewacht Licht, Lüfter und Klima."), ("klima-live.html", "Live-Klima", "Bluetooth-Thermometer direkt am Handy."), ("vpd-rechner.html", "VPD-Rechner", "Zielwerte für jede Phase.")],
+         faq=[("Was brauche ich für den Fernblick?", "Ein altes Handy im oder am Zelt mit WLAN und Ladekabel, darauf läuft der Zeltwächter. Für Temperatur und Luftfeuchte zusätzlich ein Bluetooth-Thermometer wie das Xiaomi LYWSD03MMC. Ohne Thermometer siehst du nur, ob das Licht an ist."),
+              ("Wer kann meinen Fernblick sehen?", "Nur wer den Link kennt. Er enthält eine lange Zufallskennung. Teile ihn nicht öffentlich. Im Zeltwächter kannst du jederzeit einen neuen Link erstellen, dann zeigt der alte nichts mehr."),
+              ("Wie lange werden die Werte gespeichert?", "Höchstens 3 Tage, danach werden sie automatisch gelöscht. Es werden keine Namen, Fotos oder Konten gespeichert."),
+              ("Was heißt „Zeltwächter sendet nicht mehr“?", "Seit mehr als 15 Minuten kamen keine Werte an. Meist ist das WLAN weg, der Akku leer, der Browser geschlossen oder der Strom im Zelt ausgefallen.")]),
+    dict(datei="en/remote-view.html", lang="en", gegenstueck="fernblick.html", bild="en-grow-tent-calculator", og_typ="website",
+         titel="Remote View: Monitor Your Grow Tent From Anywhere",
+         beschreibung="See light, temperature, humidity and VPD from your grow tent anywhere: the tent guard on an old phone sends readings to your private link. Free, no app, no account.",
+         h1="Remote view", intro="How is your tent doing right now? See light, temperature, humidity and VPD live, even when you're away.",
+         inhalt=fern_inhalt(True),
+         links=[("tent-guard.html", "Tent guard", "An old phone watches light, fan and climate."), ("live-climate.html", "Live climate", "Bluetooth thermometer on your phone."), ("vpd-calculator.html", "VPD calculator", "Targets for every stage.")],
+         faq=[("What do I need for remote view?", "An old phone in or next to the tent with Wi-Fi and a charger, running the tent guard. For temperature and humidity also a Bluetooth thermometer like the Xiaomi LYWSD03MMC. Without it you only see whether the light is on."),
+              ("Who can see my remote view?", "Only people who know the link. It contains a long random ID. Don't share it publicly. In the tent guard you can create a new link anytime; the old one then shows nothing."),
+              ("How long are readings stored?", "At most 3 days, then they're deleted automatically. No names, photos or accounts are stored."),
+              ("What does “tent guard stopped sending” mean?", "No readings for more than 15 minutes. Usually Wi-Fi is down, the battery is empty, the browser was closed or the power in the tent went out.")]),
 ]
 
 if __name__ == "__main__":

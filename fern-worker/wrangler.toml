@@ -1,0 +1,14 @@
+# Cloudflare Worker für den „Fernblick“: der Zeltwächter schickt Messwerte, ein privater Link zeigt sie an
+name = "grow-rechner-fern"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# Pro Zelt-Kanal ein Durable Object mit eigener kleiner SQLite-Datenbank (Werte max. 3 Tage)
+[[durable_objects.bindings]]
+name = "KANAL"
+class_name = "Kanal"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Kanal"]

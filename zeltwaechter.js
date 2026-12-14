@@ -108,6 +108,56 @@
     if ($("zwTon").checked && !still) piep();
     const th = $("zwNtfy").value.trim();
     if (th) fetch("https://ntfy.sh/" + encodeURIComponent(th), { method: "POST", body: "Zeltwächter: " + text, headers: { "Title": t("Zeltwächter", "Tent guard"), "Tags": "seedling" } }).catch(() => {});
+    fernSenden({ meldung: text });
+  }
+
+  // ---------- Fernblick: Werte an den privaten Link schicken ----------
+  const FERN_URL = window.FERN_URL || "https://grow-rechner-fern.grow-rechner-ki.workers.dev";
+  const FERN_KEY = "grow-rechner:fernblick";
+  const zufall = n => [...crypto.getRandomValues(new Uint8Array(n))].map(b => (b % 36).toString(36)).join("");
+  function fern() { try { return JSON.parse(localStorage.getItem(FERN_KEY) || "null"); } catch (e) { return null; } }
+  function fernLink(f) { return location.origin + (EN ? "/en/remote-view.html" : "/fernblick.html") + "#" + f.id; }
+  function fernZeigen() {
+    const f = fern(), an = !!(f && f.an);
+    $("zwFern").checked = an;
+    $("zwFernBox").hidden = !an;
+    if (!an) return;
+    const link = fernLink(f);
+    $("zwFernLink").value = link;
+    $("zwFernOeffnen").href = link;
+    const qr = $("zwFernQr");
+    if (qr && typeof qrcode === "function") { try { const q = qrcode(0, "M"); q.addData(link); q.make(); qr.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2 }); } catch (e) { qr.innerHTML = ""; } }
+  }
+  $("zwFern").addEventListener("change", () => {
+    let f = fern();
+    if ($("zwFern").checked) { f = f && f.id ? { ...f, an: true } : { id: zufall(24), key: zufall(40), an: true }; }
+    else if (f) f.an = false;
+    try { localStorage.setItem(FERN_KEY, JSON.stringify(f)); } catch (e) {}
+    fernZeigen();
+    if (f && f.an && strom) fernSenden({}, true);
+  });
+  $("zwFernKopieren").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("zwFernLink").value); $("zwFernInfo").textContent = t("Kopiert.", "Copied."); } catch (e) { $("zwFernLink").select(); }
+  });
+  $("zwFernNeu").addEventListener("click", async () => {
+    if (!confirm(t("Neuen Link erstellen? Der alte Link zeigt dann nichts mehr an.", "Create a new link? The old link will stop showing anything."))) return;
+    const alt = fern();
+    if (alt && alt.id) fetch(FERN_URL + "/loeschen", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: alt.id, key: alt.key }) }).catch(() => {});
+    try { localStorage.setItem(FERN_KEY, JSON.stringify({ id: zufall(24), key: zufall(40), an: true })); } catch (e) {}
+    fernZeigen(); $("zwFernInfo").textContent = t("Neuer Link erstellt.", "New link created.");
+  });
+  let fernZuletzt = 0;
+  function fernSenden(extra, sofort) {
+    const f = fern();
+    if (!f || !f.an || !strom) return;
+    const jetzt = Date.now();
+    if (!extra.meldung && !sofort && jetzt - fernZuletzt < 5 * 60e3) return;
+    if (!extra.meldung) fernZuletzt = jetzt;
+    const k = klima && jetzt - klima.t < 10 * 60e3 ? { temp: klima.temp, rh: klima.rh } : {};
+    fetch(FERN_URL + "/schreiben", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ id: f.id, key: f.key, licht: zustand.an === null ? null : !!zustand.an, ...k, ...extra }) })
+      .then(r => { $("zwFernStatus").textContent = r.ok || r.status === 429 ? t("✅ Zuletzt gesendet: ", "✅ Last sent: ") + zeitText(new Date()) : t("⚠️ Senden fehlgeschlagen", "⚠️ Sending failed"); })
+      .catch(() => { $("zwFernStatus").textContent = t("⚠️ Kein Internet?", "⚠️ No internet?"); });
   }
   let audioCtx = null;
   function piep() {
@@ -136,7 +186,7 @@
     if (sensor) { sensor.trennen(); sensor = null; klima = null; $("zwSensor").textContent = "📡 " + t("Sensor verbinden", "Connect sensor"); $("zwSensorInfo").textContent = ""; return; }
     sensor = await BLE_SENSOR.verbinden({
       en: EN,
-      beiWert: (temp, rh) => { klima = { temp, rh, t: Date.now() }; klimaWerte.push(klima); if (klimaWerte.length > 3000) klimaWerte.shift(); $("zwSensorInfo").textContent = `🌡️ ${fmt1(temp)} °C · ${Math.round(rh)} %`; },
+      beiWert: (temp, rh) => { const erster = !klima; klima = { temp, rh, t: Date.now() }; if (erster) setTimeout(() => fernSenden({}, true), 0); klimaWerte.push(klima); if (klimaWerte.length > 3000) klimaWerte.shift(); $("zwSensorInfo").textContent = `🌡️ ${fmt1(temp)} °C · ${Math.round(rh)} %`; },
       beiStatus: (text) => { if (text) $("zwSensorInfo").textContent = text; }
     });
     if (sensor) $("zwSensor").textContent = "✕ " + t("Sensor trennen", "Disconnect sensor");
@@ -319,6 +369,7 @@
     }
 
     klimaPruefen(+jetzt);
+    fernSenden({});
     $("zwStatus").innerHTML = `${an ? "💡 " + t("Licht an", "Light on") : "🌙 " + t("Licht aus", "Light off")} · ${t("Helligkeit", "Brightness")} ${Math.round(m.mittel)}` +
       (laut !== null ? ` · ${t("Pegel", "Level")} ${Math.round(laut)} dB` : "") + (klima ? ` · 🌡️ ${fmt1(klima.temp)} °C ${Math.round(klima.rh)} %` : "") + ` · ${zeitText(jetzt)}`;
     $("zwDunkelText").textContent = (an ? "💡" : "🌙") + " " + t("Zeltwächter läuft", "Tent guard running") + " · " + zeitText(jetzt);
@@ -400,4 +451,5 @@
     $("zwStatus").textContent = t("Dieser Browser hat keinen Kamera-Zugriff.", "This browser has no camera access.");
   }
   dbOeffnen().then(d => { db = d; logZeigen(); }).catch(() => {});
+  fernZeigen();
 })();

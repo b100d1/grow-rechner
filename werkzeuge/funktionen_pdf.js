@@ -41,7 +41,7 @@ const GRUPPEN = [
     ["Push-Nachricht & Mail", "Der Guide jeden Morgen aufs Handy, ohne App, oder per E-Mail.", true],
     ["Grow-Tagebuch", "Mehrere Grows, Werte, Fotos, eigene Zielwerte, Kurven und Vergleich mit dem letzten Run."],
     ["Controller-Import", "Messdaten (CSV) z. B. vom VIVOSUN GrowHub direkt ins Tagebuch."],
-    ["Zeltwächter", "Altes Handy im Zelt meldet Lichtlecks, Zeitschaltuhr- und Lüfterprobleme.", true],
+    ["Zeltwächter & Fernblick", "Altes Handy im Zelt meldet Lichtlecks und Klimaprobleme, Werte von überall live sehen.", true],
     ["Grow-Abzeichen", "Abzeichen für gute Gewohnheiten, als Story-Bild zum Teilen.", true],
     ["Grow-Bericht als PDF", "Der ganze Grow mit Kurven, Fotos und Notizen zum Aufheben.", true],
     ["Grow-Vergleich & Ernte-Countdown", "Zwei Grows mit Ertrag nebeneinander, Tage bis zur Ernte als Story.", true],
