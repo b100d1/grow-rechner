@@ -42,11 +42,11 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-13 | Story | 15 Uhr: Licht messen ohne Messgerät. Link-Sticker → grow-rechner.com/licht-messen.html in die freie Fläche unten, Umfrage-Sticker „Wie misst du dein Licht? Messgerät / Handy-App / Gar nicht“ | instagram/story-licht-messen.jpg | erinnert |
 | 2026-12-14 | Story | Was brauchst du alles? Link-Sticker → grow-rechner.com/setup-planer.html (Partnerlinks grow-shop24 dort) | instagram/story-setup-planer.jpg | erinnert |
 | 2026-12-14 | Beitrag | Genetik-Serie 2: Woher kommt eigentlich Wedding Cake? | instagram/14-genetik-wedding-cake | geplant |
-| 2026-12-14 | Reel | 12 Uhr (Wunsch von Daniel, zusätzlich): Werbe-Reel „Dein Grow. Alles berechnet.“ | druck/reel-werbung.mp4 | erinnert |
+| 2026-12-14 | Reel | 12 Uhr: Werbe-Reel NEU im dunklen Look (Klima live, Grow-Guide, Licht messen, KI) | druck/reel-werbung-neu.mp4 | erinnert |
 | 2026-12-15 | Story | 15 Uhr: Teaser „7 °C – Mir ist die Heizung ausgefallen“ + Quiz-Sticker „Was passiert bei 7 °C? Trocknet schneller / Trocknet langsamer (richtig)“ in die freie Fläche | instagram/story-heizung.jpg | geplant |
 | 2026-12-15 | Beitrag | So lief mein Trocknen wirklich: echte Controller-Daten (→ Grow-Tagebuch, CSV-Import) | instagram/61-trocknen-echte-daten | geplant |
 | 2026-12-15 | Reel | 12 Uhr: Kurz-Reel Richtig trocknen, 4 Regeln (passt zum Trocknen-Beitrag am Abend) | druck/reel-kurz-trocknen.mp4 | geplant |
-| Reserve | Reel | Werbe-Reel NEU im dunklen Look (Klima live, Grow-Guide, Licht messen, KI) | druck/reel-werbung-neu.mp4 | Reserve |
+| Reserve | Reel | Werbe-Reel „Dein Grow. Alles berechnet.“ (alter heller Look) | druck/reel-werbung.mp4 | Reserve |
 | Reserve | Beitrag | Welcher Lüfter passt? (alter Stil, bei Bedarf neu rendern) | instagram/06-abluft | Reserve |
 | 2026-12-16 | Beitrag | Wie viel Licht braucht deine Pflanze? PPFD & DLI | instagram/21-ppfd | geplant |
 | 2026-12-16 | Reel | 12 Uhr: Kurz-Reel 3 PPFD-Stufen (passt zum Licht-Post) | druck/reel-kurz-licht.mp4 | geplant |
