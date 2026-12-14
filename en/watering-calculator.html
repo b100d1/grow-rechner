@@ -24,6 +24,7 @@
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="manifest" href="../manifest.webmanifest">
   <meta name="theme-color" content="#2f5e3b">
+  <script src="../einheiten.js?v=1"></script>
 </head>
 
 <body>
@@ -221,7 +222,7 @@
     const vol = l => imperial() ? `${num(l / GAL, l / GAL < 1 ? 2 : 1)} gal` : `${num(l, l < 1 ? 2 : 1)} L`;
     const volBig = (a, b) => imperial() ? `${num(a / GAL, a / GAL < 1 ? 2 : 1)}–${num(b / GAL, b / GAL < 1 ? 2 : 1)} <span>gallons</span>` : `${num(a, a < 1 ? 2 : 1)}–${num(b, b < 1 ? 2 : 1)} <span>liters</span>`;
 
-    if (navigator.language === "en-US") { unitsEl.value = "imperial"; document.getElementById("topf").value = 3; }
+    if (usEinheiten()) { unitsEl.value = "imperial"; document.getElementById("topf").value = 3; }
 
     function berechne() {
       document.querySelectorAll(".u-vol").forEach(el => el.textContent = imperial() ? "(gallons)" : "(liters)");

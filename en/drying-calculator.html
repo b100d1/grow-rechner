@@ -24,6 +24,7 @@
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="manifest" href="../manifest.webmanifest">
   <meta name="theme-color" content="#2f5e3b">
+  <script src="../einheiten.js?v=1"></script>
 </head>
 
 <body>
@@ -189,7 +190,7 @@
     const unitsEl = document.getElementById("units");
     const imperial = () => unitsEl.value === "imperial";
     const toC = f => (f - 32) * 5 / 9;
-    if (navigator.language === "en-US") { unitsEl.value = "imperial"; document.getElementById("nass").value = 14; document.getElementById("temp").value = 66; }
+    if (usEinheiten()) { unitsEl.value = "imperial"; document.getElementById("nass").value = 14; document.getElementById("temp").value = 66; }
 
     const METHODS = {
       haengen: { name: "Hanging", tMin: 15, tMax: 21, rMin: 55, rMax: 65, dauer: "7–14 days", ferm: "2–4 weeks", fermText: "curing in jars",

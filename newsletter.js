@@ -13,4 +13,31 @@
     i.style.cssText = "width:100%;min-height:1150px;border:0;border-radius:12px;background:#fff";
     f.appendChild(i);
   }
+  // Hinweis-Karten in den Rechnern: Formular direkt hier aufklappen statt die Seite zu wechseln
+  document.querySelectorAll(".nl-hinweis a[href$='newsletter.html']").forEach(a => {
+    const karte = a.closest(".nl-hinweis");
+    const text = a.textContent;
+    let box = null;
+    a.setAttribute("role", "button");
+    a.setAttribute("aria-expanded", "false");
+    a.addEventListener("click", e => {
+      e.preventDefault();
+      if (!box) {
+        box = document.createElement("div");
+        box.style.marginTop = "1rem";
+        const i = document.createElement("iframe");
+        i.src = NEWSLETTER_URL; i.title = "Anmeldung Grow-Plan per Mail";
+        i.style.cssText = "width:100%;min-height:1150px;border:0;border-radius:12px;background:#fff";
+        const mehr = document.createElement("p");
+        mehr.className = "ideal"; mehr.style.cssText = "margin:.6rem 0 0;font-size:.85rem";
+        mehr.innerHTML = 'Was drinsteht und wie du dich abmeldest: <a href="newsletter.html">mehr zum Grow-Plan</a>';
+        box.append(i, mehr);
+        karte.appendChild(box);
+      } else box.hidden = !box.hidden;
+      const offen = !box.hidden;
+      a.textContent = offen ? "Formular schließen ✕" : text;
+      a.setAttribute("aria-expanded", String(offen));
+      if (offen) box.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
 })();

@@ -97,6 +97,11 @@
       <p class="ideal" style="text-align:center;font-size:.85rem;margin-bottom:0">Lädt eine Kalenderdatei mit allen Terminen und Erinnerung um 9 Uhr – öffne sie mit deiner Kalender-App.</p>
     </section>
 
+    <!-- Newsletter-Hinweis (erscheint nur, wenn newsletter.js eingerichtet ist) -->
+    <section class="card nl-hinweis" data-newsletter hidden>
+      <p style="margin:0"><b>📬 Jede Woche erinnert werden?</b> Der Grow-Plan per Mail sagt dir jeden Montag, in welcher Woche du stehst, was ansteht und wie viel Dünger in die Kanne kommt. Kostenlos, jederzeit abbestellbar. <a href="newsletter.html">Jetzt anmelden →</a></p>
+    </section>
+
     <!-- Produktempfehlungen: erscheinen automatisch, sobald in empfehlungen.js Links eingetragen sind -->
     <section id="empfehlungen" data-seite="ernte"></section>
 
@@ -335,6 +340,7 @@
   <!-- Cloudflare Web Analytics: anonyme Besucherstatistik ohne Cookies -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
   <script src="kalender.js"></script>
+  <script src="newsletter.js?v=3"></script>
   <script src="menue.js?v=25"></script>
   <script src="ui.js"></script>
 </body>

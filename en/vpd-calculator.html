@@ -24,6 +24,7 @@
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="manifest" href="../manifest.webmanifest">
   <meta name="theme-color" content="#2f5e3b">
+  <script src="../einheiten.js?v=1"></script>
 </head>
 
 <body>
@@ -179,7 +180,7 @@
     const read = id => parseFloat(document.getElementById(id).value);
 
     // Default units: US visitors get °F
-    if (navigator.language === "en-US") {
+    if (usEinheiten()) {
       unitsEl.value = "imperial";
       document.getElementById("temp").value = 77;
       document.getElementById("offset").value = 3.6;

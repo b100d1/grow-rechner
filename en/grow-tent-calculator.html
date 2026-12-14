@@ -24,6 +24,7 @@
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="manifest" href="../manifest.webmanifest">
   <meta name="theme-color" content="#2f5e3b">
+  <script src="../einheiten.js?v=1"></script>
 </head>
 
 <body>
@@ -218,7 +219,7 @@
       document.getElementById("pflanzentipp").textContent = tip + " The LED wattage refers to the actual power draw of a good LED (approx. 2.5 µmol/J).";
     }
 
-    if (navigator.language === "en-US") { unitsEl.value = "imperial"; document.getElementById("breite").value = 2; document.getElementById("tiefe").value = 4; document.getElementById("hoehe").value = 5; }
+    if (usEinheiten()) { unitsEl.value = "imperial"; document.getElementById("breite").value = 2; document.getElementById("tiefe").value = 4; document.getElementById("hoehe").value = 5; }
     fillPresets(imperial() ? "2x4x5" : "80x80x160");
 
     document.getElementById("zelt").addEventListener("input", e => {

@@ -24,6 +24,7 @@
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="manifest" href="../manifest.webmanifest">
   <meta name="theme-color" content="#2f5e3b">
+  <script src="../einheiten.js?v=1"></script>
 </head>
 
 <body>
@@ -163,7 +164,7 @@
     const unitsEl = document.getElementById("units");
     const imperial = () => unitsEl.value === "imperial";
     const ec = w => num(w, 2);
-    if (navigator.language === "en-US") { unitsEl.value = "imperial"; document.getElementById("liter").value = 5; }
+    if (usEinheiten()) { unitsEl.value = "imperial"; document.getElementById("liter").value = 5; }
 
     function berechne() {
       const u = imperial() ? "gal" : "L";

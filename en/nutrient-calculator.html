@@ -24,6 +24,7 @@
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="manifest" href="../manifest.webmanifest">
   <meta name="theme-color" content="#2f5e3b">
+  <script src="../einheiten.js?v=1"></script>
 </head>
 
 <body>
@@ -233,7 +234,7 @@
         ${note ? `<div class="ideal" style="margin:0;font-size:.85rem">${safe(note)}</div>` : ""}
       </div>`;
 
-    if (navigator.language === "en-US") { unitsEl.value = "imperial"; document.getElementById("liter").value = 2; duenger.forEach(d => d.mlProLiter = +(d.mlProLiter * GAL).toFixed(1)); }
+    if (usEinheiten()) { unitsEl.value = "imperial"; document.getElementById("liter").value = 2; duenger.forEach(d => d.mlProLiter = +(d.mlProLiter * GAL).toFixed(1)); }
 
     function zeigeModus() {
       const eigene = document.getElementById("vorlage").value === "eigene";

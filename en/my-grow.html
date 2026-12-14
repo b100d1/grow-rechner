@@ -22,6 +22,7 @@
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="manifest" href="../manifest.webmanifest">
   <meta name="theme-color" content="#2f5e3b">
+  <script src="../einheiten.js?v=1"></script>
 </head>
 
 <body>
@@ -237,7 +238,7 @@
     // ---------- 4. Diary (shared with the German page) ----------
     const TB_KEY = "grow-rechner:tagebuch";
     const nutrientS = saved("nutrient-calculator.html", null), wateringS = saved("watering-calculator.html", null);
-    const diaryUnit = isImperial(nutrientS) || isImperial(wateringS) || (!nutrientS && !wateringS && navigator.language === "en-US") ? "gal" : "l";
+    const diaryUnit = isImperial(nutrientS) || isImperial(wateringS) || (!nutrientS && !wateringS && usEinheiten()) ? "gal" : "l";
     document.querySelector(".u-vol").textContent = diaryUnit === "gal" ? "(gallons, optional)" : "(liters, optional)";
     const load = () => { try { return JSON.parse(localStorage.getItem(TB_KEY) || "[]"); } catch (e) { return []; } };
     const store = list => { try { localStorage.setItem(TB_KEY, JSON.stringify(list)); return true; } catch (e) { return false; } };
