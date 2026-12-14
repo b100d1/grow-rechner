@@ -1044,3 +1044,14 @@ Schreib DÜNGER und ich schick dir den Rechner 👇
 
 #homegrow #growzelt #growbox #growtips #growrechner
 ```
+
+### Reel · Mehr aus deiner Pflanze rausholen (`druck/reel-mehr-rausholen.mp4`, dunkler Look, Bauskript werkzeuge/reel/neu/mach-mehr.sh)
+```
+Willst du mehr aus deiner Pflanze rausholen? 🌱
+
+Klima im grünen Bereich, genau die richtige Düngermenge, Licht bis in die Ecken und jeden Grow mit dem letzten vergleichen. Alles mit dem Grow-Rechner, kostenlos und ohne Anmeldung.
+
+Woran hakt es bei dir gerade? Schreib MEHR 👇
+
+#homegrow #growzelt #growbox #growtips #indoorgarden #growrechner
+```
