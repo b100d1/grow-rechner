@@ -858,7 +858,7 @@ Unsicher? Mangel-Diagnose mit Foto, kostenlos auf grow-rechner.com. Link in der 
 #growtips #homegrow #growbox #pflanzenpflege #indoorgarden #growrechner
 ```
 
-### Reel · 3 PPFD-Stufen (`druck/reel-kurz-licht.mp4`, Mi 16.12.)
+### Reel · 3 PPFD-Stufen (`druck/reel-kurz-licht.mp4`, Di 22.12.)
 ```
 Zu viel oder zu wenig Licht? Merk dir die 3 PPFD-Stufen 💡 Speichern 📌
 
@@ -919,11 +919,11 @@ Wie viel Wasser dein Topf wirklich braucht: Gieß-Rechner auf grow-rechner.com, 
 Link-Sticker: `https://grow-rechner.com/licht-messen.html` · Sticker-Text: „Licht messen“
 Umfrage-Sticker (zweite Story oder rechts oben): „Wie misst du dein Licht?“ · Messgerät / Handy-App / Gar nicht
 
-### Reel · Richtig trocknen, 4 Regeln (`druck/reel-kurz-trocknen.mp4`, Di 15.12., 12 Uhr)
+### Reel · Richtig trocknen, 4 Regeln (`druck/reel-kurz-trocknen.mp4`, Mi 16.12., 12 Uhr)
 ```
 Richtig trocknen? Merk dir diese 4 Regeln 🍂 Speichern 📌
 
-Dunkel, 15–20 °C, 55–62 % Luftfeuchte und 7–14 Tage Geduld. Heute Abend zeige ich euch, wie mein Trocknen wirklich lief, mit echten Controller-Daten.
+Dunkel, 15–20 °C, 55–62 % Luftfeuchte und 7–14 Tage Geduld. Wie mein Trocknen wirklich lief, mit echten Controller-Daten, seht ihr im Beitrag von gestern.
 
 Schreib TROCKNEN und ich schick dir den Trocknungs-Rechner 👇
 

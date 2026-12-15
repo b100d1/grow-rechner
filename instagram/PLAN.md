@@ -45,7 +45,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-14 | Reel | 12 Uhr: Werbe-Reel NEU im dunklen Look (Klima live, Grow-Guide, Licht messen, KI) | druck/reel-werbung-neu.mp4 | erinnert |
 | 2026-12-15 | Story | 15 Uhr: Teaser „7 °C – Mir ist die Heizung ausgefallen“ + Quiz-Sticker „Was passiert bei 7 °C? Trocknet schneller / Trocknet langsamer (richtig)“ in die freie Fläche | instagram/story-heizung.jpg | erinnert |
 | 2026-12-15 | Beitrag | So lief mein Trocknen wirklich: echte Controller-Daten (→ Grow-Tagebuch, CSV-Import) | instagram/61-trocknen-echte-daten | geplant |
-| 2026-12-15 | Reel | 12 Uhr: Kurz-Reel Richtig trocknen, 4 Regeln (passt zum Trocknen-Beitrag am Abend) | druck/reel-kurz-trocknen.mp4 | erinnert |
+| 2026-12-16 | Reel | 12 Uhr: Kurz-Reel Richtig trocknen, 4 Regeln (verschoben vom 15.12., passt zum Trocknen-Beitrag vom Vorabend) | druck/reel-kurz-trocknen.mp4 | erinnert |
 | 2026-12-15 | Story | 19 Uhr: Neu 1/6 Zeltwächter. Link-Sticker → grow-rechner.com/zeltwaechter.html | instagram/story-neu-1-zeltwaechter.jpg | erinnert |
 | 2026-12-14 | Beitrag | Mittags: Was fehlt euch? Feedback-Aufruf | instagram/62-feedback | gepostet |
 | 2026-12-15 | Reel | Low Budget: Zelt-Kontrolle live für ca. 5 € (früh, vor dem Trocknen-Reel) | druck/reel-budget-kontrolle.mp4 | gepostet |
@@ -54,7 +54,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | Reserve | Reel | Werbe-Reel „Dein Grow. Alles berechnet.“ (alter heller Look) | druck/reel-werbung.mp4 | Reserve |
 | Reserve | Beitrag | Welcher Lüfter passt? (alter Stil, bei Bedarf neu rendern) | instagram/06-abluft | Reserve |
 | 2026-12-16 | Beitrag | Wie viel Licht braucht deine Pflanze? PPFD & DLI | instagram/21-ppfd | geplant |
-| 2026-12-16 | Reel | 12 Uhr: Kurz-Reel 3 PPFD-Stufen (passt zum Licht-Post) | druck/reel-kurz-licht.mp4 | geplant |
+| 2026-12-22 | Reel | 12 Uhr: Kurz-Reel 3 PPFD-Stufen (verschoben vom 16.12.) | druck/reel-kurz-licht.mp4 | geplant |
 | 2026-12-16 | Story | 19 Uhr: Neu 2/6 Trichom-Check. Link-Sticker → grow-rechner.com/trichom-check.html | instagram/story-neu-2-trichom-check.jpg | geplant |
 | 2026-12-17 | Reel | 12 Uhr: 12 neue Funktionen (Ernte-Countdown, Trichom-Check, Grow-Vergleich, Sprachsteuerung) | druck/reel-neue-funktionen.mp4 | geplant |
 | 2026-12-17 | Beitrag | Was kostet eine Growbox? (vom 15.12. verschoben) | instagram/09-was-kostet-growbox | geplant |
