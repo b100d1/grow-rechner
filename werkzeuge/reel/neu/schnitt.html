@@ -70,6 +70,7 @@ const SZ_KEYS = ["vpd", "guide", "licht", "ki"];
 if (window.KONFIG) {
   const K = window.KONFIG;
   ["w1", "w2", "w3", "w4", "w5"].forEach((id, i) => { if (K.hook && K.hook[i] != null) $(id).textContent = K.hook[i]; });
+  if (K.knopf) $("knopf").textContent = K.knopf;
   if (K.hookGroesse) document.querySelectorAll("#s0 h1").forEach(h => h.style.fontSize = K.hookGroesse + "px");
   K.szenen.forEach((sz, i) => {
     SZ_KEYS[i] = sz.k;

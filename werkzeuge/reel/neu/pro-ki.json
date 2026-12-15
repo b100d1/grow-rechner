@@ -1,0 +1,15 @@
+{
+ "url": "http://localhost:8765/zeltwaechter.html",
+ "sekunden": 3.4,
+ "vorbereitung": "document.querySelectorAll('.ani-warte').forEach(e=>e.classList.remove('ani-warte','ani-da'));(()=>{const e=document.getElementById('zwLog').closest('section');scrollTo(0,e.getBoundingClientRect().top+scrollY-12);})()",
+ "aktionen": [
+  [
+   0.3,
+   "WAECHTER_TEST.protokoll('ki',\"KI-Check: Blätter kräftig grün, keine Mängel zu sehen. Klima passt. ✅\")"
+  ],
+  [
+   1.5,
+   "WAECHTER_TEST.protokoll('aktiv',\"Jemand war am Zelt (10:32, 3 Min.).\")"
+  ]
+ ]
+}

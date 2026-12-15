@@ -1,0 +1,36 @@
+{
+ "hook": [
+  "Dein",
+  "Zeltwächter",
+  "kann",
+  "jetzt mehr.",
+  "Notfall-Alarm, KI-Check, Kamera 2. Kostenlos."
+ ],
+ "szenen": [
+  {
+   "k": "notfall",
+   "chip": "Notfall",
+   "z1": "Hitze oder Leck?",
+   "z2": "Alarm auch nachts."
+  },
+  {
+   "k": "ki",
+   "chip": "KI-Check",
+   "z1": "Jeden Tag",
+   "z2": "schaut die KI drauf."
+  },
+  {
+   "k": "kamera",
+   "chip": "Kamera 2",
+   "z1": "Zweites altes Handy?",
+   "z2": "Per QR koppeln."
+  },
+  {
+   "k": "woche",
+   "chip": "Wochenbericht",
+   "z1": "Jeden Sonntag",
+   "z2": "deine Woche."
+  }
+ ],
+ "knopf": "Link antippen 👇"
+}
