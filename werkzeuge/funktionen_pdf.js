@@ -10,7 +10,7 @@ const ZAHLEN = [["1.231", "Seiten"], ["30+", "Rechner"], ["35", "Düngeschemata"
 // [Farbe, Symbol, Titel, [[Name, Text, neu?], ...]]
 const GRUPPEN = [
   ["#e07a4f", "🧪", "Düngen & Gießen", [
-    ["Dünger-Rechner", "35 Herstellerschemata in ml pro Liter, Stärke in % einstellbar, Wasser hart oder weich."],
+    ["Dünger-Rechner", "35 Herstellerschemata in ml pro Liter, Stärke in %. Gießwasser per PLZ: Härte, Calcium, Magnesium und CalMag-Tipp.", true],
     ["Dünge-Kalender", "Alle Düngetage als Termine für Google- oder Apple-Kalender, mit Link zur richtigen Woche."],
     ["Düngeschemata als Tabelle", "Jedes Schema Woche für Woche, mit EC und pH."],
     ["Woche für Woche", "752 eigene Seiten: jede Düngewoche mit Mengen für 1, 5, 10 und 20 Liter.", true],
