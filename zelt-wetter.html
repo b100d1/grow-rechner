@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!-- GROW-RECHNER – Info-Seite (erzeugt mit werkzeuge/infoseiten.py – dort ändern) -->
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zelt-Wetterbericht: Wie kalt oder heiß wird dein Growzelt?</title>
+  <meta name="description" content="Zelt-Wetterbericht: Aus der Wettervorhersage für deinen Ort schätzt die Seite die Temperatur in deinem Growzelt für 3 Tage, warnt vor Kälte und Hitze und schlägt den besten Lichtplan vor. Kostenlos.">
+  <link rel="canonical" href="https://grow-rechner.com/zelt-wetter.html">
+  <link rel="alternate" hreflang="de" href="https://grow-rechner.com/zelt-wetter.html">
+  <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/tent-weather.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Grow-Rechner">
+  <meta property="og:title" content="Zelt-Wetterbericht: Wie kalt oder heiß wird dein Growzelt?">
+  <meta property="og:description" content="Zelt-Wetterbericht: Aus der Wettervorhersage für deinen Ort schätzt die Seite die Temperatur in deinem Growzelt für 3 Tage, warnt vor Kälte und Hitze und schlägt den besten Lichtplan vor. Kostenlos.">
+  <meta property="og:url" content="https://grow-rechner.com/zelt-wetter.html">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/s/zelt-wetter.jpg?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2f5e3b">
+</head>
+
+<body>
+  <nav class="kopfleiste" aria-label="Hauptmenü">
+    <a class="marke" href="./"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span>Grow-Rechner</span></a>
+    <div class="nav-links sprache"><a href="setup-planer.html">Setup-Planer</a><a href="mein-grow.html">Mein Grow</a><a href="diagnose.html">Diagnose</a><a href="ratgeber.html">Ratgeber</a><a class="sprache-link" href="en/tent-weather.html" hreflang="en" lang="en">English</a></div>
+  </nav>
+  <header>
+    <h1>Zelt-Wetterbericht</h1>
+    <p>Frost angesagt oder Hitzewelle? Sieh vorher, wie warm es in deinem Zelt wird, und wann du das Licht am besten anschaltest.</p>
+  </header>
+
+  <main>
+    <section class="card" id="zeltWetter">
+      <div class="eingaben">
+        <div style="grid-column:1 / -1"><label for="zwOrt">Dein Ort oder deine Postleitzahl</label>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap"><input id="zwOrt" style="flex:1;min-width:160px" placeholder="z. B. Hannover">
+          <button type="button" id="zwSuchen">Suchen</button><button type="button" class="zuruecksetzen" id="zwStandort">📍 Standort</button></div></div>
+        <div><label for="zwRaum">Wo steht das Zelt?</label><select id="zwRaum">
+          <option value="wohnung">Beheizte Wohnung</option><option value="keller">Keller</option>
+          <option value="unbeheizt">Unbeheizter Raum, Garage, Gartenhaus</option><option value="dach">Dachboden</option></select></div>
+        <div><label for="zwAn">Licht an um</label><select id="zwAn"><option value="0">00:00</option><option value="1">01:00</option><option value="2">02:00</option><option value="3">03:00</option><option value="4">04:00</option><option value="5">05:00</option><option value="6" selected>06:00</option><option value="7">07:00</option><option value="8">08:00</option><option value="9">09:00</option><option value="10">10:00</option><option value="11">11:00</option><option value="12">12:00</option><option value="13">13:00</option><option value="14">14:00</option><option value="15">15:00</option><option value="16">16:00</option><option value="17">17:00</option><option value="18">18:00</option><option value="19">19:00</option><option value="20">20:00</option><option value="21">21:00</option><option value="22">22:00</option><option value="23">23:00</option></select></div>
+        <div><label for="zwDauer">Lichtstunden</label><select id="zwDauer"><option value="18">18/6</option><option value="20">20/4</option><option value="12">12/12</option></select></div>
+        <div><label for="zwLampe">Lampe macht wärmer um <small>(°C)</small></label><input id="zwLampe" type="number" step="1" min="0" max="15" value="6"></div>
+      </div>
+      <p class="ideal" id="zwStatus" aria-live="polite" style="text-align:left;margin:.7rem 0 0"></p>
+      <div id="zwErgebnis" hidden style="margin-top:.8rem"></div>
+    </section>
+
+    <section class="card">
+      <h2>So funktioniert's</h2>
+      <p style="margin-top:0">Die Seite holt die Wettervorhersage für deinen Ort und schätzt, wie sich die Temperatur draußen auf deinen Raum und dein Zelt auswirkt. Im Keller kaum, im Gartenhaus stark. Dazu kommt die Abwärme der Lampe. Läuft bei dir der <a href='zeltwaechter.html'>Zeltwächter</a> mit Fernblick, vergleicht die Seite die Schätzung mit deinen echten Messwerten und wird dadurch genauer.</p>
+      <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">Dein Ort geht direkt von deinem Browser an den Wetterdienst Open-Meteo, nicht an uns. Gegen Kälte hilft der <a href='klima-rechner.html'>Heizungs-Rechner</a>.</p>
+    </section>
+    <script src="zelt-wetter.js?v=1"></script>
+
+    <section class="card passende">
+      <h2>Direkt ausrechnen</h2>
+      <ol class="fehler-liste"><li><div><b><a href="klima-rechner.html">Heizung & Kühlung</a></b><span>Was tun, wenn es zu kalt oder zu heiß ist?</span></div></li><li><div><b><a href="zeltwaechter.html">Zeltwächter</a></b><span>Echte Temperatur rund um die Uhr.</span></div></li><li><div><b><a href="ratgeber-growzelt-keller-winter.html">Growzelt im Keller</a></b><span>Temperatur im Winter halten.</span></div></li></ol>
+    </section>
+
+    <section class="card faq">
+      <h2>Häufige Fragen</h2>
+      <details><summary>Wie kalt darf es im Growzelt nachts werden?</summary><p>Nachts sollte es nicht unter etwa 18 °C fallen, mit Licht sind 20 bis 28 °C ideal. Zu kalt bremst das Wachstum, in der Blüte kann es Schimmel begünstigen.</p></details>
+      <details><summary>Wann sollte ich im Winter das Licht anschalten?</summary><p>Am besten in den kältesten Stunden, also meist nachts bis zum Morgen. Dann heizt die Lampe genau dann, wenn es draußen am kältesten ist. Der Wetterbericht schlägt dir die beste Uhrzeit vor.</p></details>
+      <details><summary>Wie genau ist die Schätzung?</summary><p>Ohne Messwerte ist es eine grobe Schätzung je nach Raum. Mit Zeltwächter und Fernblick vergleicht die Seite mit deinen echten Werten und wird deutlich genauer.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wie kalt darf es im Growzelt nachts werden?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nachts sollte es nicht unter etwa 18 °C fallen, mit Licht sind 20 bis 28 °C ideal. Zu kalt bremst das Wachstum, in der Blüte kann es Schimmel begünstigen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wann sollte ich im Winter das Licht anschalten?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Am besten in den kältesten Stunden, also meist nachts bis zum Morgen. Dann heizt die Lampe genau dann, wenn es draußen am kältesten ist. Der Wetterbericht schlägt dir die beste Uhrzeit vor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie genau ist die Schätzung?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ohne Messwerte ist es eine grobe Schätzung je nach Raum. Mit Zeltwächter und Fernblick vergleicht die Seite mit deinen echten Werten und wird deutlich genauer."
+      }
+    }
+  ]
+}
+    </script>
+
+    <!-- PASST-DAZU -->
+    <section class="card passende passt-dazu">
+      <h2>Passt dazu</h2>
+      <ol class="fehler-liste"><li><div><b><a href="diagnose.html">Mangel-Diagnose</a></b><span>Kostenlose Mangel-Diagnose: Symptome wie gelbe Blätter, braune Spitzen, Flecken oder hängende Blätter …</span></div></li><li><div><b><a href="duenger-rechner.html">Dünger-Rechner</a></b><span>Wie viel ml Dünger in die Gießkanne? Herstellerschemata von CANNA, BioBizz, Plagron, Athena, Hesi &amp; Co. für …</span></div></li><li><div><b><a href="dwc-rechner.html">DWC-Rechner</a></b><span>DWC-Rechner: Dünger für deinen Tank, pH-Korrektur, Nachfüllen nach EC und Wassertemperatur-Check. Mit …</span></div></li><li><div><b><a href="ec-rechner.html">Wasser- &amp; EC-Mischrechner</a></b><span>Kostenloser EC-Mischrechner für den Eigenanbau: Wie viel Leitungs- und Osmosewasser für deinen Ziel-EC? Mit …</span></div></li></ol>
+    </section>
+    <!-- /PASST-DAZU -->
+  </main>
+
+  <footer>
+    <a href="./">← Alle Rechner</a> · <a href="ratgeber.html">Alle Ratgeber</a> · <a href="ueber-mich.html">Über mich</a><br><br>
+    Grow-Rechner – Informationen für den legalen Eigenanbau gemäß Konsumcannabisgesetz (KCanG), ab 18 Jahren.<br>
+    Alle Angaben ohne Gewähr.
+    <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
+  </footer>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
+  <script src="menue.js?v=34"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

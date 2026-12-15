@@ -14,5 +14,5 @@ Falls das Kontingent nicht reicht: am Donnerstag 17.12. hier weitermachen (Erinn
 | 7 | Wie laut ist mein Zelt? | zelt-lautstaerke.html, en/tent-noise.html, zelt-laut.js | ✅ 15.12. |
 | 8 | Lockout-Radar (pH-Trend + EC-Anstieg) | lockout.js | ✅ 15.12. |
 | 2 | Gelbtafel-Zähler (Foto → KI zählt Schädlinge, Verlauf) | eigene Seite + ki-worker /gelbtafel | offen |
-| 3 | Zelt-Wetterbericht (Vorhersage + Zeltwächter-Daten) | eigene Seite | offen |
+| 3 | Zelt-Wetterbericht (Open-Meteo + Raum-Modell + Fernblick-Korrektur + Lichtplan-Tipp) | zelt-wetter.html, en/tent-weather.html, zelt-wetter.js | ✅ 15.12. |
 | 6 | Stretch-Rechner (Eingabe statt Foto, Faustregeln je Sortentyp) | stretch-rechner.html, en/stretch-calculator.html, stretch.js | ✅ 15.12. |

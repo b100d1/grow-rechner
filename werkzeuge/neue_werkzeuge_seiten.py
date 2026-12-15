@@ -515,6 +515,35 @@ def stretch_inhalt(en):
     <script src="{p}stretch.js?v=1"></script>"""
 
 
+# ---------------------------------------------------------------- Zelt-Wetterbericht
+def wetter_inhalt(en):
+    t = lambda de, e: e if en else de
+    p = "../" if en else ""
+    return f"""
+    <section class="card" id="zeltWetter">
+      <div class="eingaben">
+        <div style="grid-column:1 / -1"><label for="zwOrt">{t("Dein Ort oder deine Postleitzahl", "Your town or ZIP code")}</label>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap"><input id="zwOrt" style="flex:1;min-width:160px" placeholder="{t("z. B. Hannover", "e.g. Hanover")}">
+          <button type="button" id="zwSuchen">{t("Suchen", "Search")}</button><button type="button" class="zuruecksetzen" id="zwStandort">📍 {t("Standort", "Location")}</button></div></div>
+        <div><label for="zwRaum">{t("Wo steht das Zelt?", "Where is the tent?")}</label><select id="zwRaum">
+          <option value="wohnung">{t("Beheizte Wohnung", "Heated home")}</option><option value="keller">{t("Keller", "Basement")}</option>
+          <option value="unbeheizt">{t("Unbeheizter Raum, Garage, Gartenhaus", "Unheated room, garage, shed")}</option><option value="dach">{t("Dachboden", "Attic")}</option></select></div>
+        <div><label for="zwAn">{t("Licht an um", "Lights on at")}</label><select id="zwAn">{"".join(f'<option value="{h}"{" selected" if h == 6 else ""}>{h:02d}:00</option>' for h in range(24))}</select></div>
+        <div><label for="zwDauer">{t("Lichtstunden", "Light hours")}</label><select id="zwDauer"><option value="18">18/6</option><option value="20">20/4</option><option value="12">12/12</option></select></div>
+        <div><label for="zwLampe">{t("Lampe macht wärmer um", "Light adds")} <small>(°C)</small></label><input id="zwLampe" type="number" step="1" min="0" max="15" value="6"></div>
+      </div>
+      <p class="ideal" id="zwStatus" aria-live="polite" style="text-align:left;margin:.7rem 0 0"></p>
+      <div id="zwErgebnis" hidden style="margin-top:.8rem"></div>
+    </section>
+
+    <section class="card">
+      <h2>{t("So funktioniert's", "How it works")}</h2>
+      <p style="margin-top:0">{t("Die Seite holt die Wettervorhersage für deinen Ort und schätzt, wie sich die Temperatur draußen auf deinen Raum und dein Zelt auswirkt. Im Keller kaum, im Gartenhaus stark. Dazu kommt die Abwärme der Lampe. Läuft bei dir der <a href=\'zeltwaechter.html\'>Zeltwächter</a> mit Fernblick, vergleicht die Seite die Schätzung mit deinen echten Messwerten und wird dadurch genauer.", "The page gets the weather forecast for your place and estimates how the outside temperature affects your room and tent. Hardly in a basement, strongly in a shed. Then it adds the heat from your light. If you run the <a href=\'tent-guard.html\'>tent guard</a> with remote view, the page compares its estimate with your real readings and gets more accurate.")}</p>
+      <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">{t("Dein Ort geht direkt von deinem Browser an den Wetterdienst Open-Meteo, nicht an uns. Gegen Kälte hilft der <a href=\'klima-rechner.html\'>Heizungs-Rechner</a>.", "Your location goes straight from your browser to the weather service Open-Meteo, not to us. For cold tents see the <a href=\'heating-cooling-calculator.html\'>heating calculator</a>.")}</p>
+    </section>
+    <script src="{p}zelt-wetter.js?v=1"></script>"""
+
+
 # ---------------------------------------------------------------- Vereins-Leitstand (nur DE)
 def leitstand_inhalt():
     return '''
@@ -769,6 +798,24 @@ SEITEN = [
          faq=[("How much does cannabis stretch in flower?", "Rule of thumb: indica-dominant strains grow 50–100 % after the flip, hybrids 100–150 %, sativa-dominant 150–200 %. The stretch usually lasts the first 2–3 weeks of flower."),
               ("When should I flip to flower?", "At the latest when the plant has reached about a third to half of the usable height. The calculator shows the value for your tent."),
               ("What if the plant gets too tall?", "Train it low (LST), carefully bend the tops (supercropping), hang the light as high as possible and flip earlier next time.")]),
+    dict(datei="zelt-wetter.html", lang="de", gegenstueck="en/tent-weather.html", bild="klima-rechner", og_typ="website",
+         titel="Zelt-Wetterbericht: Wie kalt oder heiß wird dein Growzelt?",
+         beschreibung="Zelt-Wetterbericht: Aus der Wettervorhersage für deinen Ort schätzt die Seite die Temperatur in deinem Growzelt für 3 Tage, warnt vor Kälte und Hitze und schlägt den besten Lichtplan vor. Kostenlos.",
+         h1="Zelt-Wetterbericht", intro="Frost angesagt oder Hitzewelle? Sieh vorher, wie warm es in deinem Zelt wird, und wann du das Licht am besten anschaltest.",
+         inhalt=wetter_inhalt(False),
+         links=[("klima-rechner.html", "Heizung & Kühlung", "Was tun, wenn es zu kalt oder zu heiß ist?"), ("zeltwaechter.html", "Zeltwächter", "Echte Temperatur rund um die Uhr."), ("ratgeber-growzelt-keller-winter.html", "Growzelt im Keller", "Temperatur im Winter halten.")],
+         faq=[("Wie kalt darf es im Growzelt nachts werden?", "Nachts sollte es nicht unter etwa 18 °C fallen, mit Licht sind 20 bis 28 °C ideal. Zu kalt bremst das Wachstum, in der Blüte kann es Schimmel begünstigen."),
+              ("Wann sollte ich im Winter das Licht anschalten?", "Am besten in den kältesten Stunden, also meist nachts bis zum Morgen. Dann heizt die Lampe genau dann, wenn es draußen am kältesten ist. Der Wetterbericht schlägt dir die beste Uhrzeit vor."),
+              ("Wie genau ist die Schätzung?", "Ohne Messwerte ist es eine grobe Schätzung je nach Raum. Mit Zeltwächter und Fernblick vergleicht die Seite mit deinen echten Werten und wird deutlich genauer.")]),
+    dict(datei="en/tent-weather.html", lang="en", gegenstueck="zelt-wetter.html", bild="en-heating-cooling-calculator", og_typ="website",
+         titel="Tent Weather Forecast: How Cold or Hot Will Your Grow Tent Get?",
+         beschreibung="Tent weather forecast: from the weather forecast for your place, the page estimates the temperature in your grow tent for 3 days, warns about cold and heat and suggests the best light schedule. Free.",
+         h1="Tent weather forecast", intro="Frost coming or a heat wave? See in advance how warm your tent will get, and when to switch on the light.",
+         inhalt=wetter_inhalt(True),
+         links=[("heating-cooling-calculator.html", "Heating & cooling", "What to do when it's too cold or too hot."), ("tent-guard.html", "Tent guard", "Real temperature around the clock."), ("guides.html", "Guides", "Short answers to common grow questions.")],
+         faq=[("How cold can a grow tent get at night?", "At night it shouldn't drop below about 18 °C (64 °F); with lights on 20–28 °C (68–82 °F) is ideal. Too cold slows growth and in flower it can encourage mold."),
+              ("When should I run the light in winter?", "During the coldest hours, usually at night until morning. Then the lamp heats exactly when it's coldest outside. The forecast suggests the best time."),
+              ("How accurate is the estimate?", "Without readings it's a rough estimate based on the room. With the tent guard and remote view the page compares with your real values and gets much more accurate.")]),
     dict(datei="vereins-leitstand.html", lang="de", bild="verein", og_typ="website",
          titel="Vereins-Leitstand: Alle Zelte live auf einem Bildschirm",
          beschreibung="Für Anbauvereinigungen: Alle Growzelte mit Zeltwächter und Fernblick auf einem Bildschirm, mit Ampel für Licht, Temperatur, Luftfeuchte und Alarme. Kostenlos, ohne Konto, als Vollbild für den Vereinsraum.",
