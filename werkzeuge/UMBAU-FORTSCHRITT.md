@@ -7,8 +7,8 @@ am Donnerstag 17.12. hier weitermachen (Erinnerung eingeplant).
 
 | Nr | Schritt | Dateien | Status |
 |---|---|---|---|
-| 2 | Gemeinsames Grow-Profil (grow-profil.js), füllt Rechner vor | grow-profil.js | offen |
-| 1 | Grow-Assistent (9 Fragen, legt Tagebuch-Grow, Guide, Dünger, Gieß-Erinnerung an) | grow-starten.html, en/start-grow.html, grow-assistent.js | offen |
+| 2 | Gemeinsames Grow-Profil (grow-profil.js), füllt Rechner vor | grow-profil.js | ✅ 15.12. |
+| 1 | Grow-Assistent | grow-starten.html, en/start-grow.html, grow-assistent.js | ✅ 15.12. |
 | 3 | Cockpit (Heute + Mein Grow zusammen, Aufgaben, Schnellknöpfe, passende Werkzeuge je Phase) | heute.html / en/today.html | offen |
 | 4 | Tagebuch mit Reitern (Heute, Verlauf, Auswertung, Technik) | tagebuch-reiter.js, tagebuch_seiten.py | offen |
 | 5 | Startseite aufräumen (Neue: großer Start-Knopf; mit Grow: Cockpit-Banner) | startseite_neu.py, startseite.js | offen |

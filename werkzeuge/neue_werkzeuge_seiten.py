@@ -577,6 +577,41 @@ def gelbtafel_inhalt(en):
     <script src="{p}gelbtafel.js?v=1"></script>"""
 
 
+# ---------------------------------------------------------------- Grow-Assistent
+ASSISTENT_STIL = """
+    <style>
+      #assistent{min-height:420px}
+      .ga-fortschritt{height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+      .ga-fortschritt span{display:block;height:100%;background:linear-gradient(90deg,#9be15d,#d7f5a8,#b197fc);transition:width .3s}
+      .ga-zahl{margin:.7rem 0 0;font-size:.85rem;color:var(--muted)}
+      .ga-titel{margin:.2rem 0 1rem;font-size:1.6rem}
+      .ga-raster{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
+      .ga-raster.ga-3{grid-template-columns:repeat(3,1fr)} .ga-raster.ga-4{grid-template-columns:repeat(2,1fr)}
+      .ga-wahl{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:1.1rem .6rem;border-radius:18px;border:2px solid var(--border);background:var(--card2,#18261c);color:var(--text);font:inherit;cursor:pointer;text-align:center}
+      .ga-wahl:hover{border-color:rgba(155,225,93,.6)} .ga-wahl.ga-an{border-color:var(--accent);box-shadow:0 0 0 3px rgba(155,225,93,.18) inset}
+      .ga-sym{font-size:2rem;line-height:1.1} .ga-wahl small{color:var(--muted);font-size:.8rem}
+      .ga-unter{margin:1.3rem 0 .6rem;font-size:1.05rem}
+      .ga-hilfe{color:var(--muted);font-size:.88rem;margin:.8rem 0 0;text-align:left}
+      .ga-check{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.6rem 0;padding:.8rem 1rem;border:1px solid var(--border);border-radius:14px}
+      .ga-fuss{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:1.4rem}
+      .ga-liste{list-style:none;padding:0;margin:0}.ga-liste li{display:flex;gap:.7rem;padding:.55rem 0;border-bottom:1px solid var(--border)}.ga-liste span{width:1.6rem;text-align:center}
+    </style>"""
+
+def assistent_inhalt(en):
+    t = lambda de, e: e if en else de
+    p = "../" if en else ""
+    return ASSISTENT_STIL + f"""
+    <section class="card" id="assistent"><p class="ideal">{t("Lädt …", "Loading …")}</p></section>
+    <section class="card">
+      <h2 style="margin-top:0">{t("Was passiert danach?", "What happens next?")}</h2>
+      <p style="margin-top:0">{t("Du landest in deinem <a href=\'heute.html\'>Cockpit</a>: Tag, Phase, Aufgaben für heute und genau die Werkzeuge, die gerade passen. Dein Grow steht im <a href=\'tagebuch.html\'>Tagebuch</a>, und der <a href=\'duenger-rechner.html\'>Dünger-Rechner</a> kennt deinen Dünger und deine Woche.", "You land in your <a href=\'today.html\'>cockpit</a>: day, phase, today's tasks and exactly the tools that fit right now. Your grow is in the <a href=\'diary.html\'>diary</a>, and the <a href=\'nutrient-calculator.html\'>nutrient calculator</a> knows your nutrients and your week.")}</p>
+      <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">{t("Kein Konto nötig. Alles bleibt nur auf diesem Gerät.", "No account needed. Everything stays on this device only.")}</p>
+    </section>
+    <script src="{p}duenger-vorlagen.js?v=6"></script>
+    <script src="{p}grow-profil.js?v=1"></script>
+    <script src="{p}grow-assistent.js?v=1"></script>"""
+
+
 # ---------------------------------------------------------------- Vereins-Leitstand (nur DE)
 def leitstand_inhalt():
     return '''
@@ -867,6 +902,24 @@ SEITEN = [
          faq=[("How many fungus gnats on a sticky trap are normal?", "A few per week are no problem. If there are clearly more each week, act: let the soil dry out and use nematodes or BTI."),
               ("How often should I change the sticky trap?", "Ideally every week. Then you can compare the numbers and see whether your measures work."),
               ("Is my photo stored?", "No. With your consent it's sent to Cloudflare and Anthropic for analysis and not stored there. Only your browser keeps the history.")]),
+    dict(datei="grow-starten.html", lang="de", gegenstueck="en/start-grow.html", bild="setup-planer", og_typ="website",
+         titel="Grow starten: In 2 Minuten alles eingerichtet",
+         beschreibung="Neuen Grow anlegen mit ein paar einfachen Fragen: Zelt, Lampe, Medium, Dünger, Startdatum. Danach sind Tagebuch, Grow-Guide, Dünger-Plan und alle Rechner passend eingerichtet. Kostenlos, ohne Anmeldung.",
+         h1="Grow starten", intro="Ein paar einfache Fragen, eine pro Bildschirm. Danach ist alles für deinen Grow eingerichtet.",
+         inhalt=assistent_inhalt(False),
+         links=[("heute.html", "Cockpit", "Dein Grow auf einen Blick."), ("tagebuch.html", "Grow-Tagebuch", "Werte und Fotos festhalten."), ("setup-planer.html", "Setup-Planer", "Was du für dein Zelt brauchst.")],
+         faq=[("Brauche ich ein Konto?", "Nein. Alles wird nur auf deinem Gerät gespeichert."),
+              ("Kann ich die Angaben später ändern?", "Ja. Im Cockpit kannst du den Assistenten jederzeit wieder öffnen und deine Angaben ändern."),
+              ("Was passiert mit meinem alten Grow?", "Er bleibt im Tagebuch erhalten. Ein neuer Grow wird zusätzlich angelegt.")]),
+    dict(datei="en/start-grow.html", lang="en", gegenstueck="grow-starten.html", bild="en-setup-planner", og_typ="website",
+         titel="Start Your Grow: Everything Set Up in 2 Minutes",
+         beschreibung="Set up a new grow with a few simple questions: tent, light, medium, nutrients, start date. Then the diary, grow guide, feeding plan and all calculators are set up to match. Free, no sign-up.",
+         h1="Start your grow", intro="A few simple questions, one per screen. Then everything is set up for your grow.",
+         inhalt=assistent_inhalt(True),
+         links=[("today.html", "Cockpit", "Your grow at a glance."), ("diary.html", "Grow diary", "Track readings and photos."), ("setup-planner.html", "Setup planner", "What you need for your tent.")],
+         faq=[("Do I need an account?", "No. Everything is stored on your device only."),
+              ("Can I change my answers later?", "Yes. You can reopen the assistant in the cockpit any time and change your answers."),
+              ("What happens to my old grow?", "It stays in the diary. A new grow is added.")]),
     dict(datei="vereins-leitstand.html", lang="de", bild="verein", og_typ="website",
          titel="Vereins-Leitstand: Alle Zelte live auf einem Bildschirm",
          beschreibung="Für Anbauvereinigungen: Alle Growzelte mit Zeltwächter und Fernblick auf einem Bildschirm, mit Ampel für Licht, Temperatur, Luftfeuchte und Alarme. Kostenlos, ohne Konto, als Vollbild für den Vereinsraum.",

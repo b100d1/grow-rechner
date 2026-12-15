@@ -118,5 +118,6 @@
   const m = document.getElementById("medium"); if (m) m.addEventListener("change", () => { try { const w = JSON.parse(localStorage.getItem(KEY)); if (w) anzeigen(w); } catch (e) {} });
 
   try { const w = JSON.parse(localStorage.getItem(KEY)); if (w) { if (w.plz) $("wsPlz").value = w.plz; anzeigen(w); } } catch (e) {}
+  try { const pr = JSON.parse(localStorage.getItem("grow-rechner:profil")); if (pr && pr.plz && !$("wsPlz").value) $("wsPlz").value = pr.plz; } catch (e) {}
   window.WASSER_TEST = { bewerten, anzeigen };
 })();
