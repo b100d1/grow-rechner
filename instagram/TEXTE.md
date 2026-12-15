@@ -1055,3 +1055,14 @@ Woran hakt es bei dir gerade? Schreib MEHR 👇
 
 #homegrow #growzelt #growbox #growtips #indoorgarden #growrechner
 ```
+
+### Reel · Zelt-Kontrolle live für ca. 5 € (`druck/reel-budget-kontrolle.mp4`, dunkler Look, Bauskript werkzeuge/reel/neu/mach-budget.sh)
+```
+Zelt-Kontrolle live für ca. 5 Euro 📱🌡️
+
+Altes Handy aus der Schublade ins Zelt, Xiaomi-Thermometer für ein paar Euro per Bluetooth verbinden, fertig. Temperatur, Luftfeuchte und Licht siehst du live von überall, und bei Lichtleck oder zu hoher Luftfeuchte kommt sofort ein Alarm. Kein Controller für 100 Euro nötig. Kostenlos auf grow-rechner.com.
+
+Womit überwachst du dein Zelt? Schreib LIVE 👇
+
+#homegrow #growzelt #growbox #growtips #indoorgarden #growrechner
+```
