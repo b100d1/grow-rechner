@@ -1,0 +1,36 @@
+{
+ "hook": [
+  "Zelt-Kontrolle",
+  "live",
+  "für ca.",
+  "5 Euro?",
+  "Altes Handy rein, Thermometer dran. Mehr brauchst du nicht."
+ ],
+ "hookGroesse": 118,
+ "szenen": [
+  {
+   "k": "handy",
+   "chip": "Altes Handy",
+   "z1": "Ab ins Zelt,",
+   "z2": "kostet dich nichts."
+  },
+  {
+   "k": "sensor",
+   "chip": "Thermometer ca. 5 €",
+   "z1": "Per Bluetooth",
+   "z2": "verbunden."
+  },
+  {
+   "k": "live",
+   "chip": "Live",
+   "z1": "Dein Zelt am Handy,",
+   "z2": "von überall."
+  },
+  {
+   "k": "alarm",
+   "chip": "Sicher",
+   "z1": "Lichtleck? Zu feucht?",
+   "z2": "Sofort Alarm."
+  }
+ ]
+}
