@@ -1066,3 +1066,15 @@ Womit überwachst du dein Zelt? Schreib LIVE 👇
 
 #homegrow #growzelt #growbox #growtips #indoorgarden #growrechner
 ```
+
+### Reel · Erntereif? (`druck/reel-erntereif.mp4`, Fr 25.12., 12 Uhr)
+Beim Posten „Mit KI erstellt“ anhaken (Einstieg ist ein Kling-Clip).
+```
+Erntereif? 🤔 Frag die KI.
+
+Foto durch die Lupe machen, hochladen, fertig: Der Trichom-Check schätzt, wie viele Köpfe klar, milchig oder bernstein sind, und wie viele Tage es noch ungefähr dauert. Kostenlos auf grow-rechner.com, Link in der Bio 👆
+
+Erntest du nach Trichomen oder nach Gefühl? Kommentiere LUPE 👇
+
+#ernte #trichome #homegrow #growtips #growzelt #indoorgarden #growrechner
+```

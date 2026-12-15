@@ -1,0 +1,11 @@
+{
+ "url": "http://localhost:8765/trichom-check.html",
+ "sekunden": 6.6,
+ "vorbereitung": "document.querySelectorAll('.ani-warte').forEach(e=>e.classList.remove('ani-warte','ani-da'));(()=>{const e=document.querySelector('#trichomCheck');scrollTo(0,e.getBoundingClientRect().top+scrollY-16);})()",
+ "aktionen": [
+  [0.5, "document.getElementById('tcOk').checked=true;document.getElementById('tcKnopf').disabled=false;"],
+  [0.9, "document.getElementById('tcStatus').textContent='🔬 Die KI schaut sich dein Foto an …';"],
+  [2.3, "document.getElementById('tcStatus').textContent='';TRICHOM_TEST.anzeigen({trichome_erkannt:true,klar:10,milchig:78,bernstein:12,tage_min:3,tage_max:6,beschreibung:'Fast alle Köpfe sind milchig, die ersten werden bernsteinfarben.',foto_tipp:''},2);document.getElementById('tcErgebnis').hidden=false;"],
+  [2.6, "(()=>{const e=document.querySelector('#tcErgebnis');scrollTo({top:e.getBoundingClientRect().top+scrollY-40,behavior:'smooth'});})()"]
+ ]
+}
