@@ -415,6 +415,74 @@ def leck_inhalt(en):
     <script src="{p}lichtleck.js?v=1"></script>'''
 
 
+# ---------------------------------------------------------------- Topf-Waage
+def waage_inhalt(en):
+    t = lambda de, e: e if en else de
+    p = "../" if en else ""
+    return f"""
+    <section class="card">
+      <h2 style="margin-top:0">{t("So geht's", "How it works")}</h2>
+      <ol>
+        <li>{t("Topf wiegen, wenn er trocken ist und gegossen werden muss (Personenwaage oder Kofferwaage reicht).", "Weigh the pot when it's dry and needs water (a bathroom or luggage scale is enough).")}</li>
+        <li>{t("Gießen, kurz abtropfen lassen und nochmal wiegen.", "Water it, let it drip for a moment and weigh again.")}</li>
+        <li>{t("Ab jetzt nur noch das aktuelle Gewicht eintragen. Die Seite sagt dir, wie viel Wasser noch drin ist und wann du gießen musst.", "From now on just enter the current weight. The page tells you how much water is left and when to water.")}</li>
+      </ol>
+      <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">{t("Tipp: Auf der Personenwaage erst dich allein wiegen, dann mit Topf im Arm. Der Unterschied ist das Topfgewicht.", "Tip: on a bathroom scale weigh yourself first, then holding the pot. The difference is the pot's weight.")}</p>
+    </section>
+
+    <section class="card" id="topfWaage">
+      <h2 style="margin-top:0">{t("Neuer Topf", "New pot")}</h2>
+      <div class="eingaben">
+        <div><label for="twName">{t("Name", "Name")}</label><input id="twName" maxlength="40" placeholder="{t("z. B. Topf links", "e.g. left pot")}"></div>
+        <div><label for="twTrocken">{t("Trocken", "Dry")} <small>(kg)</small></label><input id="twTrocken" inputmode="decimal" placeholder="4,2"></div>
+        <div><label for="twNass">{t("Frisch gegossen", "Just watered")} <small>(kg)</small></label><input id="twNass" inputmode="decimal" placeholder="7,0"></div>
+      </div>
+      <p style="margin:.9rem 0 0"><button type="button" class="teilen-knopf" id="twNeu">➕ {t("Topf anlegen", "Add pot")}</button> <span class="teilen-info" id="twInfo" aria-live="polite"></span></p>
+      <div id="twListe" style="margin-top:.6rem"></div>
+    </section>
+
+    <section class="card">
+      <h2>{t("Warum wiegen besser ist als der Fingertest", "Why weighing beats the finger test")}</h2>
+      <p style="margin-top:0">{t("Der Finger fühlt nur die obersten Zentimeter. Das Gewicht zeigt das Wasser im ganzen Topf. So gießt du weder zu früh (Wurzeln faulen) noch zu spät (Pflanze hängt). Wie viel ein Topf braucht, zeigt der <a href=\'giess-rechner.html\'>Gieß-Rechner</a>.", "Your finger only feels the top few centimeters. The weight shows the water in the whole pot. So you water neither too early (roots rot) nor too late (plant droops). How much a pot needs is shown by the <a href=\'watering-calculator.html\'>watering calculator</a>.")}</p>
+      <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">{t("Die Werte bleiben nur in deinem Browser gespeichert.", "Your values are only stored in your browser.")}</p>
+    </section>
+    <script src="{p}topf-waage.js?v=2"></script>"""
+
+
+# ---------------------------------------------------------------- Wie laut ist mein Zelt?
+def laut_inhalt(en):
+    t = lambda de, e: e if en else de
+    p = "../" if en else ""
+    return f"""
+    <section class="card" id="zeltLaut">
+      <h2 style="margin-top:0">{t("Messen", "Measure")}</h2>
+      <p style="margin-top:0">{t("Stell dich dorthin, wo es stören könnte, zum Beispiel ans Bett oder an die Wand zum Nachbarn. Zuerst mit laufendem Zelt messen, dann (wenn möglich) einmal mit ausgeschalteten Lüftern.", "Stand where it might bother someone, e.g. by the bed or at the wall to your neighbour. First measure with the tent running, then (if possible) once with the fans off.")}</p>
+      <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin:0">
+        <button type="button" class="teilen-knopf" id="zlZelt">🔊 {t("Mit Zelt messen", "Measure with tent")}</button>
+        <button type="button" class="zuruecksetzen" id="zlRuhe">🤫 {t("Ohne Zelt messen", "Measure without tent")}</button></p>
+      <div style="margin-top:1rem;height:16px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden"><div id="zlBalken" style="height:100%;width:0;background:linear-gradient(90deg,#9be15d,#f1c36b,#e0704f)"></div></div>
+      <p style="margin:.4rem 0 0;font-size:2rem;font-weight:700" id="zlLive">– dB</p>
+      <p class="ideal" id="zlInfo" aria-live="polite" style="text-align:left;margin:.3rem 0 0"></p>
+      <div id="zlErgebnis" hidden style="margin-top:.8rem;padding:.8rem 1rem;border-radius:14px;background:rgba(155,225,93,.07);border:1px solid rgba(155,225,93,.35)"></div>
+      <details style="margin-top:.8rem"><summary>{t("Genauer machen (Kalibrieren)", "Make it more accurate (calibrate)")}</summary>
+        <p class="ideal" style="text-align:left;font-size:.85rem">{t("Handy-Mikrofone sind nicht geeicht, die Werte sind Schätzungen. Hast du ein echtes Schallpegel-Messgerät oder eine Mess-App mit bekanntem Wert, kannst du hier die Abweichung eintragen.", "Phone microphones aren't calibrated, readings are estimates. If you have a real sound level meter or an app with a known value, enter the difference here.")}</p>
+        <label for="zlKalib">{t("Korrektur in dB", "Correction in dB")}</label> <input id="zlKalib" type="number" step="1" min="-30" max="30" value="0" style="width:6rem"></details>
+    </section>
+
+    <section class="card">
+      <h2>{t("So wird dein Zelt leiser", "How to make your tent quieter")}</h2>
+      <ul>
+        <li>{t("<b>EC-Lüfter drosseln:</b> Auf 50 bis 70 % ist er oft nur halb so laut und reicht meistens noch. Wie viel Luft du brauchst, zeigt der <a href=\'zelt-rechner.html\'>Abluft-Rechner</a>.", "<b>Throttle the EC fan:</b> at 50–70 % it's often half as loud and usually still enough. How much airflow you need: <a href=\'grow-tent-calculator.html\'>exhaust calculator</a>.")}</li>
+        <li>{t("<b>Schalldämpfer</b> hinter den Lüfter setzen.", "<b>Add a silencer</b> after the fan.")}</li>
+        <li>{t("<b>Lüfter aufhängen</b> statt aufstellen, mit Gummi oder Gurten. Dann überträgt sich kein Brummen auf Boden und Wand.", "<b>Hang the fan</b> instead of standing it, with rubber or straps, so no hum travels into floor and walls.")}</li>
+        <li>{t("<b>Schlauch gerade und straff</b> verlegen. Knicke und Falten pfeifen.", "<b>Keep the duct straight and taut.</b> Kinks and folds whistle.")}</li>
+        <li>{t("<b>Zelt nicht direkt an die Wand</b> zum Nachbarn stellen.", "<b>Don't put the tent right against</b> the wall to your neighbour.")}</li>
+      </ul>
+      <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">{t("Das Mikrofon wird nur im Browser ausgewertet. Es wird nichts aufgenommen, gespeichert oder gesendet. Gegen Geruch hilft die <a href=\'geruchs-ampel.html\'>Geruchs-Ampel</a>.", "The microphone is only analysed in your browser. Nothing is recorded, stored or sent. For smell, see the <a href=\'smell-forecast.html\'>smell forecast</a>.")}</p>
+    </section>
+    <script src="{p}zelt-laut.js?v=2"></script>"""
+
+
 # ---------------------------------------------------------------- Vereins-Leitstand (nur DE)
 def leitstand_inhalt():
     return '''
@@ -615,6 +683,42 @@ SEITEN = [
          faq=[("How do I find light leaks in a grow tent?", "Room light on, tent closed, grow light off. Then slowly move your phone camera inside the tent over zippers, seams, corners and vents. Where light gets in, it glows yellow to white in the scanner."),
               ("How do I fix light leaks?", "Cover zippers with black tape, add light traps or bends to vent ducts, tape over status LEDs. Patch small holes in the tent wall with light-proof fabric tape."),
               ("Is the camera image uploaded?", "No, it is only processed on your device.")]),
+    dict(datei="topf-waage.html", lang="de", gegenstueck="en/pot-weight.html", bild="giess-rechner", og_typ="website",
+         titel="Topf-Waage: Gießen nach Gewicht statt nach Gefühl",
+         beschreibung="Gießen nach Gewicht: Topf trocken und frisch gegossen wiegen, danach zeigt die Seite, wie viel Wasser noch drin ist, wann du gießen musst und wie viel. Mit Prognose. Kostenlos, ohne App.",
+         h1="Topf-Waage", intro="Kein Rätselraten mehr beim Gießen: Wiege deinen Topf, und die Seite sagt dir, wie viel Wasser noch drin ist und wann du wieder gießen musst.",
+         inhalt=waage_inhalt(False),
+         links=[("giess-rechner.html", "Gieß-Rechner", "Wie viel Wasser pro Topf und Tag."), ("tagebuch.html", "Grow-Tagebuch", "Gießen und Werte festhalten."), ("diagnose-staunaesse.html", "Staunässe?", "Woran du zu viel Wasser erkennst.")],
+         faq=[("Woher weiß ich, wann ich gießen muss?", "Am zuverlässigsten am Gewicht. Wiege den Topf einmal trocken und einmal frisch gegossen. Ist nur noch etwa ein Drittel des Wassers drin, ist es Zeit zum Gießen."),
+              ("Welche Waage brauche ich?", "Eine Personenwaage oder eine Kofferwaage reicht. Bei der Personenwaage erst dich allein, dann mit Topf wiegen und die Differenz nehmen."),
+              ("Wie viel soll ich nachgießen?", "Ungefähr so viel, wie zwischen aktuellem Gewicht und „frisch gegossen“ fehlt. Bei Coco gibst du etwas mehr, damit Ablaufwasser kommt.")]),
+    dict(datei="en/pot-weight.html", lang="en", gegenstueck="topf-waage.html", bild="en-watering-calculator", og_typ="website",
+         titel="Pot Weight: Water by Weight Instead of Guessing",
+         beschreibung="Water by weight: weigh your pot dry and just watered, then the page shows how much water is left, when to water and how much. With forecast. Free, no app.",
+         h1="Pot weight", intro="No more guessing when to water: weigh your pot and the page tells you how much water is left and when to water again.",
+         inhalt=waage_inhalt(True),
+         links=[("watering-calculator.html", "Watering calculator", "How much water per pot and day."), ("diary.html", "Grow diary", "Track watering and readings."), ("diagnosis-overwatering.html", "Overwatered?", "How to spot too much water.")],
+         faq=[("How do I know when to water?", "Most reliably by weight. Weigh the pot once dry and once just watered. When only about a third of the water is left, it's time to water."),
+              ("Which scale do I need?", "A bathroom or luggage scale is enough. On a bathroom scale weigh yourself alone, then holding the pot, and take the difference."),
+              ("How much should I add?", "Roughly the difference between the current weight and “just watered”. In coco add a bit more so you get some runoff.")]),
+    dict(datei="zelt-lautstaerke.html", lang="de", gegenstueck="en/tent-noise.html", bild="zelt-rechner", og_typ="website",
+         titel="Wie laut ist mein Growzelt? Lautstärke mit dem Handy messen",
+         beschreibung="Wie laut ist dein Growzelt? Mit dem Handy-Mikrofon messen, mit Alltagsgeräuschen vergleichen und sehen, ob es nachts stört. Mit Tipps gegen Lüfterlärm. Kostenlos, nichts wird aufgenommen.",
+         h1="Wie laut ist mein Zelt?", intro="Hört man dein Zelt im Schlafzimmer oder beim Nachbarn? Miss es mit dem Handy und vergleiche mit Kühlschrank, Flüstern und Regen.",
+         inhalt=laut_inhalt(False),
+         links=[("zelt-rechner.html", "Abluft-Rechner", "Wie viel Luft dein Zelt wirklich braucht."), ("geruchs-ampel.html", "Geruchs-Ampel", "Zieht der Geruch zum Nachbarn?"), ("zeltwaechter.html", "Zeltwächter", "Lüfter-Ausfall und -Klang überwachen.")],
+         faq=[("Wie laut darf ein Growzelt nachts sein?", "Für ruhigen Schlaf werden im Schlafzimmer nachts etwa 30 dB empfohlen. Liegt dein Zelt deutlich darüber, lohnt sich ein gedrosselter EC-Lüfter oder ein Schalldämpfer."),
+              ("Wie genau ist die Messung mit dem Handy?", "Handy-Mikrofone sind nicht geeicht, die Werte sind Schätzungen auf einige dB genau. Sehr aussagekräftig ist der Vergleich: einmal mit und einmal ohne Zelt messen."),
+              ("Was ist am Zelt am lautesten?", "Meist der Abluft-Lüfter und pfeifende Schläuche. Drosseln, Schalldämpfer, aufhängen statt aufstellen und gerade Schläuche bringen am meisten.")]),
+    dict(datei="en/tent-noise.html", lang="en", gegenstueck="zelt-lautstaerke.html", bild="en-grow-tent-calculator", og_typ="website",
+         titel="How Loud Is My Grow Tent? Measure Noise With Your Phone",
+         beschreibung="How loud is your grow tent? Measure with your phone microphone, compare with everyday sounds and see if it's a problem at night. With tips against fan noise. Free, nothing is recorded.",
+         h1="How loud is my tent?", intro="Can you hear your tent in the bedroom or next door? Measure it with your phone and compare with a fridge, a whisper and rain.",
+         inhalt=laut_inhalt(True),
+         links=[("grow-tent-calculator.html", "Exhaust calculator", "How much air your tent really needs."), ("smell-forecast.html", "Smell forecast", "Will the smell drift next door?"), ("tent-guard.html", "Tent guard", "Monitor fan failure and fan sound.")],
+         faq=[("How loud can a grow tent be at night?", "For good sleep about 30 dB is recommended in a bedroom at night. If your tent is clearly above that, a throttled EC fan or a silencer is worth it."),
+              ("How accurate is measuring with a phone?", "Phone microphones aren't calibrated, readings are estimates within a few dB. Comparing is very meaningful: measure once with and once without the tent."),
+              ("What's the loudest part of a tent?", "Usually the exhaust fan and whistling ducts. Throttling, a silencer, hanging instead of standing and straight ducts help most.")]),
     dict(datei="vereins-leitstand.html", lang="de", bild="verein", og_typ="website",
          titel="Vereins-Leitstand: Alle Zelte live auf einem Bildschirm",
          beschreibung="Für Anbauvereinigungen: Alle Growzelte mit Zeltwächter und Fernblick auf einem Bildschirm, mit Ampel für Licht, Temperatur, Luftfeuchte und Alarme. Kostenlos, ohne Konto, als Vollbild für den Vereinsraum.",

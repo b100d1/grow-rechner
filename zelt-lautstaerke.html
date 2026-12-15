@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<!-- GROW-RECHNER – Info-Seite (erzeugt mit werkzeuge/infoseiten.py – dort ändern) -->
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wie laut ist mein Growzelt? Lautstärke mit dem Handy messen</title>
+  <meta name="description" content="Wie laut ist dein Growzelt? Mit dem Handy-Mikrofon messen, mit Alltagsgeräuschen vergleichen und sehen, ob es nachts stört. Mit Tipps gegen Lüfterlärm. Kostenlos, nichts wird aufgenommen.">
+  <link rel="canonical" href="https://grow-rechner.com/zelt-lautstaerke.html">
+  <link rel="alternate" hreflang="de" href="https://grow-rechner.com/zelt-lautstaerke.html">
+  <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/tent-noise.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Grow-Rechner">
+  <meta property="og:title" content="Wie laut ist mein Growzelt? Lautstärke mit dem Handy messen">
+  <meta property="og:description" content="Wie laut ist dein Growzelt? Mit dem Handy-Mikrofon messen, mit Alltagsgeräuschen vergleichen und sehen, ob es nachts stört. Mit Tipps gegen Lüfterlärm. Kostenlos, nichts wird aufgenommen.">
+  <meta property="og:url" content="https://grow-rechner.com/zelt-lautstaerke.html">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/s/zelt-lautstaerke.jpg?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2f5e3b">
+</head>
+
+<body>
+  <nav class="kopfleiste" aria-label="Hauptmenü">
+    <a class="marke" href="./"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span>Grow-Rechner</span></a>
+    <div class="nav-links sprache"><a href="setup-planer.html">Setup-Planer</a><a href="mein-grow.html">Mein Grow</a><a href="diagnose.html">Diagnose</a><a href="ratgeber.html">Ratgeber</a><a class="sprache-link" href="en/tent-noise.html" hreflang="en" lang="en">English</a></div>
+  </nav>
+  <header>
+    <h1>Wie laut ist mein Zelt?</h1>
+    <p>Hört man dein Zelt im Schlafzimmer oder beim Nachbarn? Miss es mit dem Handy und vergleiche mit Kühlschrank, Flüstern und Regen.</p>
+  </header>
+
+  <main>
+    <section class="card" id="zeltLaut">
+      <h2 style="margin-top:0">Messen</h2>
+      <p style="margin-top:0">Stell dich dorthin, wo es stören könnte, zum Beispiel ans Bett oder an die Wand zum Nachbarn. Zuerst mit laufendem Zelt messen, dann (wenn möglich) einmal mit ausgeschalteten Lüftern.</p>
+      <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin:0">
+        <button type="button" class="teilen-knopf" id="zlZelt">🔊 Mit Zelt messen</button>
+        <button type="button" class="zuruecksetzen" id="zlRuhe">🤫 Ohne Zelt messen</button></p>
+      <div style="margin-top:1rem;height:16px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden"><div id="zlBalken" style="height:100%;width:0;background:linear-gradient(90deg,#9be15d,#f1c36b,#e0704f)"></div></div>
+      <p style="margin:.4rem 0 0;font-size:2rem;font-weight:700" id="zlLive">– dB</p>
+      <p class="ideal" id="zlInfo" aria-live="polite" style="text-align:left;margin:.3rem 0 0"></p>
+      <div id="zlErgebnis" hidden style="margin-top:.8rem;padding:.8rem 1rem;border-radius:14px;background:rgba(155,225,93,.07);border:1px solid rgba(155,225,93,.35)"></div>
+      <details style="margin-top:.8rem"><summary>Genauer machen (Kalibrieren)</summary>
+        <p class="ideal" style="text-align:left;font-size:.85rem">Handy-Mikrofone sind nicht geeicht, die Werte sind Schätzungen. Hast du ein echtes Schallpegel-Messgerät oder eine Mess-App mit bekanntem Wert, kannst du hier die Abweichung eintragen.</p>
+        <label for="zlKalib">Korrektur in dB</label> <input id="zlKalib" type="number" step="1" min="-30" max="30" value="0" style="width:6rem"></details>
+    </section>
+
+    <section class="card">
+      <h2>So wird dein Zelt leiser</h2>
+      <ul>
+        <li><b>EC-Lüfter drosseln:</b> Auf 50 bis 70 % ist er oft nur halb so laut und reicht meistens noch. Wie viel Luft du brauchst, zeigt der <a href='zelt-rechner.html'>Abluft-Rechner</a>.</li>
+        <li><b>Schalldämpfer</b> hinter den Lüfter setzen.</li>
+        <li><b>Lüfter aufhängen</b> statt aufstellen, mit Gummi oder Gurten. Dann überträgt sich kein Brummen auf Boden und Wand.</li>
+        <li><b>Schlauch gerade und straff</b> verlegen. Knicke und Falten pfeifen.</li>
+        <li><b>Zelt nicht direkt an die Wand</b> zum Nachbarn stellen.</li>
+      </ul>
+      <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">Das Mikrofon wird nur im Browser ausgewertet. Es wird nichts aufgenommen, gespeichert oder gesendet. Gegen Geruch hilft die <a href='geruchs-ampel.html'>Geruchs-Ampel</a>.</p>
+    </section>
+    <script src="zelt-laut.js?v=2"></script>
+
+    <section class="card passende">
+      <h2>Direkt ausrechnen</h2>
+      <ol class="fehler-liste"><li><div><b><a href="zelt-rechner.html">Abluft-Rechner</a></b><span>Wie viel Luft dein Zelt wirklich braucht.</span></div></li><li><div><b><a href="geruchs-ampel.html">Geruchs-Ampel</a></b><span>Zieht der Geruch zum Nachbarn?</span></div></li><li><div><b><a href="zeltwaechter.html">Zeltwächter</a></b><span>Lüfter-Ausfall und -Klang überwachen.</span></div></li></ol>
+    </section>
+
+    <section class="card faq">
+      <h2>Häufige Fragen</h2>
+      <details><summary>Wie laut darf ein Growzelt nachts sein?</summary><p>Für ruhigen Schlaf werden im Schlafzimmer nachts etwa 30 dB empfohlen. Liegt dein Zelt deutlich darüber, lohnt sich ein gedrosselter EC-Lüfter oder ein Schalldämpfer.</p></details>
+      <details><summary>Wie genau ist die Messung mit dem Handy?</summary><p>Handy-Mikrofone sind nicht geeicht, die Werte sind Schätzungen auf einige dB genau. Sehr aussagekräftig ist der Vergleich: einmal mit und einmal ohne Zelt messen.</p></details>
+      <details><summary>Was ist am Zelt am lautesten?</summary><p>Meist der Abluft-Lüfter und pfeifende Schläuche. Drosseln, Schalldämpfer, aufhängen statt aufstellen und gerade Schläuche bringen am meisten.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wie laut darf ein Growzelt nachts sein?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Für ruhigen Schlaf werden im Schlafzimmer nachts etwa 30 dB empfohlen. Liegt dein Zelt deutlich darüber, lohnt sich ein gedrosselter EC-Lüfter oder ein Schalldämpfer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie genau ist die Messung mit dem Handy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Handy-Mikrofone sind nicht geeicht, die Werte sind Schätzungen auf einige dB genau. Sehr aussagekräftig ist der Vergleich: einmal mit und einmal ohne Zelt messen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was ist am Zelt am lautesten?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Meist der Abluft-Lüfter und pfeifende Schläuche. Drosseln, Schalldämpfer, aufhängen statt aufstellen und gerade Schläuche bringen am meisten."
+      }
+    }
+  ]
+}
+    </script>
+
+    <!-- PASST-DAZU -->
+    <section class="card passende passt-dazu">
+      <h2>Passt dazu</h2>
+      <ol class="fehler-liste"><li><div><b><a href="diagnose.html">Mangel-Diagnose</a></b><span>Kostenlose Mangel-Diagnose: Symptome wie gelbe Blätter, braune Spitzen, Flecken oder hängende Blätter …</span></div></li><li><div><b><a href="duenger-rechner.html">Dünger-Rechner</a></b><span>Wie viel ml Dünger in die Gießkanne? Herstellerschemata von CANNA, BioBizz, Plagron, Athena, Hesi &amp; Co. für …</span></div></li><li><div><b><a href="dwc-rechner.html">DWC-Rechner</a></b><span>DWC-Rechner: Dünger für deinen Tank, pH-Korrektur, Nachfüllen nach EC und Wassertemperatur-Check. Mit …</span></div></li><li><div><b><a href="ec-rechner.html">Wasser- &amp; EC-Mischrechner</a></b><span>Kostenloser EC-Mischrechner für den Eigenanbau: Wie viel Leitungs- und Osmosewasser für deinen Ziel-EC? Mit …</span></div></li></ol>
+    </section>
+    <!-- /PASST-DAZU -->
+  </main>
+
+  <footer>
+    <a href="./">← Alle Rechner</a> · <a href="ratgeber.html">Alle Ratgeber</a> · <a href="ueber-mich.html">Über mich</a><br><br>
+    Grow-Rechner – Informationen für den legalen Eigenanbau gemäß Konsumcannabisgesetz (KCanG), ab 18 Jahren.<br>
+    Alle Angaben ohne Gewähr.
+    <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
+  </footer>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
+  <script src="menue.js?v=32"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

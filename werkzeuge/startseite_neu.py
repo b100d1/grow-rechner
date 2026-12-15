@@ -19,6 +19,8 @@ NEU_SYMBOLE = {
     "klimalive": _svg('<path d="M10 4.5a2 2 0 0 1 4 0v9.3a4 4 0 1 1-4 0z"/><path d="M12 16.5v-6"/><path d="M18.5 6.5a4 4 0 0 1 0 5.5M20.5 4.5a7 7 0 0 1 0 9.5"/>'),
     "lichtleck": _svg('<path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V15h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 2.5z"/><path d="m3 3 18 18"/>'),
     "geruch": _svg('<path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7"/>'),
+    "waage": _svg('<path d="M12 3v3M5 7h14"/><path d="M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0z"/><path d="M12 6v14M8 21h8"/>'),
+    "laut": _svg('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'),
     "leitstand": _svg('<rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 16.5v4"/><circle cx="7.5" cy="10" r="1.5"/><circle cx="12" cy="10" r="1.5"/><circle cx="16.5" cy="10" r="1.5"/>'),
 }
 NEU_ZUORDNUNG = {
@@ -26,7 +28,7 @@ NEU_ZUORDNUNG = {
     "fernblick.html": "fernblick", "remote-view.html": "fernblick", "sprachsteuerung.html": "sprache", "voice-assistant.html": "sprache",
     "strompreis-lichtplan.html": "strompreis", "electricity-price-light-schedule.html": "strompreis", "klima-live.html": "klimalive", "live-climate.html": "klimalive",
     "lichtleck-scanner.html": "lichtleck", "light-leak-scanner.html": "lichtleck", "geruchs-ampel.html": "geruch", "smell-forecast.html": "geruch",
-    "vereins-leitstand.html": "leitstand",
+    "vereins-leitstand.html": "leitstand", "topf-waage.html": "waage", "pot-weight.html": "waage", "zelt-lautstaerke.html": "laut", "tent-noise.html": "laut",
 }
 
 KREUZ_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="M6 7.5c0 5 6 4 6 9M18 7.5c0 5-6 4-6 9"/></svg>'
@@ -37,7 +39,7 @@ DE = dict(
     unter="Rechner, Pläne und Wissen für den legalen Eigenanbau. Vom ersten Zelt bis zur Ernte.",
     suche="Was willst du berechnen? z. B. Dünger, Lüfter, VPD", suche_label="Rechner suchen",
     schnell=[("setup-planer.html", "🛒", "Erster Grow"), ("diagnose.html", "🔍", "Pflanze krank?"), ("duenger-rechner.html", "🧪", "Dünger in ml")],
-    neu_wort="Neu", neu=[("fernblick.html", "Fernblick mit „Frag dein Zelt“"), ("lichtleck-scanner.html", "Lichtleck-Scanner"), ("geruchs-ampel.html", "Geruchs-Ampel"), ("vereins-leitstand.html", "Vereins-Leitstand"), ("zeltwaechter.html", "Zeltwächter: altes Handy bewacht dein Zelt"), ("trichom-check.html", "Trichom-Check per Foto"), ("strompreis-lichtplan.html", "Strompreis-Lichtplan"), ("sprachsteuerung.html", "Sprachsteuerung"), ("klima-live.html", "Live-Klima per Bluetooth"), ("tagebuch.html#abzeichenKarte", "Grow-Abzeichen")],
+    neu_wort="Neu", neu=[("topf-waage.html", "Topf-Waage: gießen nach Gewicht"), ("zelt-lautstaerke.html", "Wie laut ist mein Zelt?"), ("fernblick.html", "Fernblick mit „Frag dein Zelt“"), ("lichtleck-scanner.html", "Lichtleck-Scanner"), ("geruchs-ampel.html", "Geruchs-Ampel"), ("vereins-leitstand.html", "Vereins-Leitstand"), ("zeltwaechter.html", "Zeltwächter: altes Handy bewacht dein Zelt"), ("trichom-check.html", "Trichom-Check per Foto"), ("strompreis-lichtplan.html", "Strompreis-Lichtplan"), ("sprachsteuerung.html", "Sprachsteuerung"), ("klima-live.html", "Live-Klima per Bluetooth"), ("tagebuch.html#abzeichenKarte", "Grow-Abzeichen")],
     bereiche="Bereiche",
     gruppen=[
         ("planen", "🛒", "Planen", "Bevor die erste Pflanze steht", [
@@ -51,6 +53,7 @@ DE = dict(
         ("duengen", "🧪", "Düngen & Gießen", "Genau die richtige Menge", [
             ("duenger-rechner.html", "Dünger-Rechner", "35 Schemata, ml pro Kanne"),
             ("giess-rechner.html", "Gieß-Rechner", "Wie viel und wann gießen?"),
+            ("topf-waage.html", "Topf-Waage", "Gießen nach Gewicht"),
             ("ec-rechner.html", "EC-Mischrechner", "Leitungs- und Osmosewasser mischen"),
             ("dwc-rechner.html", "DWC-Rechner", "Nährlösung für Hydro"),
             ("duengeschemata.html", "Alle Düngeschemata", "Tabellen aller Hersteller")]),
@@ -61,7 +64,8 @@ DE = dict(
             ("zelt-rechner.html", "Abluft-Rechner", "Lüfter und Filter fürs Zelt"),
             ("klima-rechner.html", "Heizung & Kühlung", "Zu kalt im Winter, zu heiß im Sommer?"),
             ("klima-live.html", "Live-Klima", "VPD live vom Bluetooth-Sensor"),
-            ("lichtleck-scanner.html", "Lichtleck-Scanner", "Lichtspalten mit der Kamera finden")]),
+            ("lichtleck-scanner.html", "Lichtleck-Scanner", "Lichtspalten mit der Kamera finden"),
+            ("zelt-lautstaerke.html", "Wie laut ist mein Zelt?", "Lautstärke mit dem Handy messen")]),
         ("probleme", "🔍", "Probleme lösen", "Wenn die Pflanze Hilfe braucht", []),
         ("ernte", "✂️", "Ernte", "Zum richtigen Zeitpunkt fertig", [
             ("erntezeit-rechner.html", "Erntezeit-Rechner", "Wann ist deine Pflanze fertig?"),
@@ -98,7 +102,7 @@ EN = dict(
     unter="Calculators, plans and know-how for growing at home. From your first tent to harvest.",
     suche="What do you want to calculate? e.g. nutrients, fan, VPD", suche_label="Search calculators",
     schnell=[("setup-planner.html", "🛒", "First grow"), ("diagnosis.html", "🔍", "Plant problem?"), ("nutrient-calculator.html", "🧪", "Nutrients in ml")],
-    neu_wort="New", neu=[("remote-view.html", "Remote view with “Ask your tent”"), ("light-leak-scanner.html", "Light leak scanner"), ("smell-forecast.html", "Smell forecast"), ("tent-guard.html", "Tent guard: an old phone watches your tent"), ("trichome-check.html", "Trichome check by photo"), ("electricity-price-light-schedule.html", "Light schedule by power price"), ("voice-assistant.html", "Voice assistant"), ("live-climate.html", "Live climate via Bluetooth"), ("diary.html#abzeichenKarte", "Grow badges")],
+    neu_wort="New", neu=[("pot-weight.html", "Pot weight: water by weight"), ("tent-noise.html", "How loud is my tent?"), ("remote-view.html", "Remote view with “Ask your tent”"), ("light-leak-scanner.html", "Light leak scanner"), ("smell-forecast.html", "Smell forecast"), ("tent-guard.html", "Tent guard: an old phone watches your tent"), ("trichome-check.html", "Trichome check by photo"), ("electricity-price-light-schedule.html", "Light schedule by power price"), ("voice-assistant.html", "Voice assistant"), ("live-climate.html", "Live climate via Bluetooth"), ("diary.html#abzeichenKarte", "Grow badges")],
     bereiche="Sections",
     gruppen=[
         ("planen", "🛒", "Plan", "Before the first plant goes in", [
@@ -110,6 +114,7 @@ EN = dict(
         ("duengen", "🧪", "Feeding & watering", "Exactly the right amount", [
             ("nutrient-calculator.html", "Nutrient Calculator", "35 charts, ml per gallon or liter"),
             ("watering-calculator.html", "Watering Calculator", "How much and when to water?"),
+            ("pot-weight.html", "Pot weight", "Water by weight"),
             ("ec-calculator.html", "EC Mixing", "Mix tap and RO water"),
             ("dwc-calculator.html", "DWC Calculator", "Nutrient solution for hydro"),
             ("feeding-charts.html", "All feeding charts", "Tables for every brand")]),
@@ -120,7 +125,8 @@ EN = dict(
             ("grow-tent-calculator.html", "Exhaust Calculator", "Fan and filter for your tent"),
             ("heating-cooling-calculator.html", "Heating & cooling", "Too cold in winter, too hot in summer?"),
             ("live-climate.html", "Live climate", "VPD live from a Bluetooth sensor"),
-            ("light-leak-scanner.html", "Light leak scanner", "Find light gaps with your camera")]),
+            ("light-leak-scanner.html", "Light leak scanner", "Find light gaps with your camera"),
+            ("tent-noise.html", "How loud is my tent?", "Measure noise with your phone")]),
         ("probleme", "🔍", "Fix problems", "When your plant needs help", []),
         ("ernte", "✂️", "Harvest", "Ready at the right time", [
             ("harvest-calculator.html", "Harvest Calculator", "When will your plant be ready?"),
