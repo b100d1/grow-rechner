@@ -205,6 +205,13 @@
       </style>
     </section>
 
+    <section class="card" id="waechterKarte" hidden>
+      <h2>📡 Werte vom Zeltwächter</h2>
+      <p class="ideal" style="margin-top:0">Dein Zeltwächter schickt Werte und Foto an deinen Fernblick. Hier wird daraus ein Tagebuch-Eintrag: Durchschnitt von Temperatur, Luftfeuchte, VPD und das letzte Foto des Tages.</p>
+      <p style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:0"><button type="button" class="teilen-knopf" id="wtJetzt">Heute übernehmen</button><span class="teilen-info" id="wtInfo" aria-live="polite"></span></p>
+      <label class="merken" style="margin:.7rem 0 0"><input type="checkbox" id="wtAuto" checked> Automatisch einmal am Tag, wenn ich das Tagebuch öffne</label>
+    </section>
+
     <section class="card nur-grow" id="growBerichtKarte">
       <h2>📄 Grow-Bericht als PDF</h2>
       <p class="ideal" style="margin-top:0">Dein ganzer Grow auf wenigen Seiten: Eckdaten, Kurven, die besten Fotos, Abzeichen und Notizen. Zum Aufheben, Teilen oder für den Verein.</p>
@@ -329,11 +336,12 @@
   <script src="sorten-daten.js?v=1"></script>
   <script src="stammbaum.js?v=1"></script>
   <script src="grow-teilen.js?v=1"></script>
-  <script src="tagebuch.js?v=13"></script>
+  <script src="tagebuch.js?v=14"></script>
   <script src="zeitraffer.js?v=1"></script>
   <script src="grow-jahr.js?v=1"></script>
   <script src="abzeichen.js?v=2"></script>
   <script src="grow-bericht.js?v=2"></script>
+  <script src="waechter-tagebuch.js?v=1"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
   <script src="menue.js?v=31"></script>
 </body>

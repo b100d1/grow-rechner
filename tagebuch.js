@@ -762,7 +762,15 @@
     }
   }
   // Schnittstelle für zeitraffer.js (nur lesen)
-  window.TAGEBUCH = { grow, eintraegeVon, fotoLaden, tageSeit, daten: () => D };
+  // Eintrag von außen hinzufügen (z. B. Tageswerte vom Zeltwächter über den Fernblick), optional mit Foto
+  async function eintragHinzufuegen(e, blob) {
+    const g = grow(); if (!g) return false;
+    const neu = { id: id(), grow: g.id, datum: heuteISO(), temp: null, rf: null, vpd: null, ec: null, ph: null, ppfd: null, wasser: null, notiz: "", ...e };
+    if (blob) { const key = "f" + neu.id; try { await fotoSpeichern(key, blob); neu.foto = key; } catch (x) {} }
+    D.eintraege.push(neu); speichern(); alles();
+    return true;
+  }
+  window.TAGEBUCH = { grow, eintraegeVon, fotoLaden, tageSeit, daten: () => D, eintragHinzufuegen };
   if (/^#sorte=/.test(location.hash)) {
     const lid = decodeURIComponent(location.hash.slice(7));
     if (LEX[lid]) { $("lexSuche").value = LEX[lid][0]; lexZeigen(lid); setTimeout(() => $("genetikKarte").scrollIntoView({ block: "start" }), 50); }

@@ -76,7 +76,7 @@
   window.WAECHTER_TEST = { helligkeit, lichtAn, istLeck, sollAn, pegel, pflanze, haengt };
 
   // ---------- Einstellungen ----------
-  const felder = ["zwAn", "zwDauer", "zwIntervall", "zwLeck", "zwLuefter", "zwTon", "zwNtfy", "zwRhMax", "zwTMin", "zwTMax", "zwBlaetter", "zwRadio", "zwRadioLaut"];
+  const felder = ["zwAn", "zwDauer", "zwIntervall", "zwLeck", "zwLuefter", "zwTon", "zwNtfy", "zwRhMax", "zwTMin", "zwTMax", "zwBlaetter", "zwRadio", "zwRadioLaut", "zwNotfall", "zwKiCheck", "zwAktiv", "zwKlang", "zwStory"];
   function laden() {
     try {
       const g = JSON.parse(localStorage.getItem(KEY) || "{}");
@@ -113,24 +113,27 @@
   const alle = store => new Promise(ok => { const r = db.transaction(store).objectStore(store).getAll(); r.onsuccess = () => ok(r.result || []); r.onerror = () => ok([]); });
 
   // ---------- Protokoll und Alarme ----------
-  const SYMBOL = { an: "💡", aus: "🌙", leck: "⚠️", plan: "⏰", luefter: "🌀", start: "▶️", stopp: "⏹️", info: "ℹ️", klima: "🌡️", schimmel: "💦", haengt: "🥀", radio: "🎵" };
+  const SYMBOL = { strom: "🔌", notfall: "🚨", aktiv: "👋", ki: "🤖", klang: "🔊", woche: "📅", an: "💡", aus: "🌙", leck: "⚠️", plan: "⏰", luefter: "🌀", start: "▶️", stopp: "⏹️", info: "ℹ️", klima: "🌡️", schimmel: "💦", haengt: "🥀", radio: "🎵" };
   let letzteZeit = 0;   // eindeutiger Schlüssel, auch bei mehreren Einträgen in derselben Millisekunde
   async function protokoll(art, text, alarm) {
     letzteZeit = Math.max(Date.now(), letzteZeit + 1);
     const e = { t: letzteZeit, art, text };
     if (db) await tx("log", "readwrite", s => s.put(e)).catch(() => {});
     logZeigen();
-    if (alarm) melden(text);
+    if (alarm) melden(text, false, NOTFALL.has(art));
   }
+  const NOTFALL = new Set(["leck", "strom", "notfall"]);   // weckt auch nachts, wenn eingeschaltet
   window.WAECHTER_TEST.protokoll = (art, text) => protokoll(art, text, false);
   let letzterAlarm = {};
-  function melden(text, still) {
+  function melden(text, still, notfall) {
     const jetzt = Date.now();
     if (letzterAlarm[text] && jetzt - letzterAlarm[text] < 30 * 60e3) return;   // gleiche Meldung höchstens alle 30 Min.
     letzterAlarm[text] = jetzt;
     if ($("zwTon").checked && !still) piep();
     const th = $("zwNtfy").value.trim();
-    if (th) fetch("https://ntfy.sh/" + encodeURIComponent(th), { method: "POST", body: "Zeltwächter: " + text, headers: { "Title": t("Zeltwächter", "Tent guard"), "Tags": "seedling" } }).catch(() => {});
+    const dringend = notfall && $("zwNotfall") && $("zwNotfall").checked;
+    if (th) fetch("https://ntfy.sh/" + encodeURIComponent(th), { method: "POST", body: (dringend ? "🚨 " : "") + "Zeltwächter: " + text,
+      headers: { "Title": dringend ? t("NOTFALL im Zelt", "EMERGENCY in the tent") : t("Zeltwächter", "Tent guard"), "Tags": dringend ? "rotating_light" : "seedling", "Priority": dringend ? "urgent" : "default" } }).catch(() => {});
     fernSenden({ meldung: text });
   }
 
@@ -140,6 +143,15 @@
   const zufall = n => [...crypto.getRandomValues(new Uint8Array(n))].map(b => (b % 36).toString(36)).join("");
   function fern() { try { return JSON.parse(localStorage.getItem(FERN_KEY) || "null"); } catch (e) { return null; } }
   function fernLink(f) { return location.origin + (EN ? "/en/remote-view.html" : "/fernblick.html") + "#" + f.id; }
+  function koppelLink(f) { return location.origin + location.pathname + "#koppeln=" + f.id + "." + f.key; }
+  // Wird diese Seite über den Kopplungs-Link geöffnet, wird dieses Handy Kamera 2 desselben Zelts
+  (() => {
+    const m = location.hash.match(/koppeln=([a-z0-9]{16,40})\.([a-z0-9]{20,80})/);
+    if (!m) return;
+    try { localStorage.setItem(FERN_KEY, JSON.stringify({ id: m[1], key: m[2], an: true, kamera: 2 })); localStorage.setItem("grow-rechner:fernblick-foto", "1"); } catch (e) {}
+    history.replaceState(null, "", location.pathname);
+    setTimeout(() => { $("zwFernInfo").textContent = t("✅ Gekoppelt: Dieses Handy ist Kamera 2. Einfach Wächter starten.", "✅ Paired: this phone is camera 2. Just start the guard."); }, 50);
+  })();
   function fernZeigen() {
     const f = fern(), an = !!(f && f.an);
     $("zwFern").checked = an;
@@ -148,6 +160,8 @@
     const link = fernLink(f);
     $("zwFernLink").value = link;
     $("zwFernOeffnen").href = link;
+    $("zwKamera").textContent = f.kamera === 2 ? t("📷 Dieses Handy ist Kamera 2", "📷 This phone is camera 2") : "";
+    $("zwKoppelnBox").hidden = f.kamera === 2;
     const qr = $("zwFernQr");
     if (qr && typeof qrcode === "function") { try { const q = qrcode(0, "M"); q.addData(link); q.make(); qr.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2 }); } catch (e) { qr.innerHTML = ""; } }
   }
@@ -158,6 +172,12 @@
     try { localStorage.setItem(FERN_KEY, JSON.stringify(f)); } catch (e) {}
     fernZeigen();
     if (f && f.an && strom) fernSenden({}, true);
+  });
+  $("zwKoppeln").addEventListener("click", () => {
+    const f = fern(); if (!f || !f.id) return;
+    const link = koppelLink(f), box = $("zwKoppelnQr");
+    box.hidden = !box.hidden;
+    if (!box.hidden && typeof qrcode === "function") { const q = qrcode(0, "M"); q.addData(link); q.make(); box.innerHTML = q.createSvgTag({ cellSize: 3, margin: 2 }) + `<p class="ideal" style="text-align:left;font-size:.8rem;margin:.3rem 0 0">${t("Mit dem zweiten alten Handy scannen. Nur selbst nutzen, der Code enthält den Schreib-Schlüssel.", "Scan with the second old phone. Use it yourself only, the code contains the write key.")}</p>`; }
   });
   $("zwFernKopieren").addEventListener("click", async () => {
     try { await navigator.clipboard.writeText($("zwFernLink").value); $("zwFernInfo").textContent = t("Kopiert.", "Copied."); } catch (e) { $("zwFernLink").select(); }
@@ -179,7 +199,7 @@
     c.width = Math.round(quelle.width * fa); c.height = Math.round(quelle.height * fa);
     c.getContext("2d").drawImage(quelle, 0, 0, c.width, c.height);
     const bild = c.toDataURL("image/jpeg", 0.72).split(",")[1];
-    fetch(FERN_URL + "/foto", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: f.id, key: f.key, bild }) }).catch(() => {});
+    fetch(FERN_URL + "/foto", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: f.id, key: f.key, bild, kamera: f.kamera === 2 ? 2 : 1 }) }).catch(() => {});
   }
   $("zwFernFoto").checked = (() => { try { return localStorage.getItem("grow-rechner:fernblick-foto") === "1"; } catch (e) { return false; } })();
   $("zwFernFoto").addEventListener("change", () => { try { localStorage.setItem("grow-rechner:fernblick-foto", $("zwFernFoto").checked ? "1" : "0"); } catch (e) {} if ($("zwFernFoto").checked) fernFotoZuletzt = 0; });
@@ -245,6 +265,12 @@
     pruef("rh", klima.rh > rhMax, t(`Luftfeuchte seit 20 Minuten über ${rhMax} % (jetzt ${Math.round(klima.rh)} %). Schimmelgefahr, Abluft oder Entfeuchter prüfen!`, `Humidity above ${rhMax} % for 20 minutes (now ${Math.round(klima.rh)} %). Mould risk, check exhaust or dehumidifier!`));
     pruef("tHoch", klima.temp > tMax, t(`Temperatur seit 20 Minuten über ${tMax} °C (jetzt ${fmt1(klima.temp)} °C). Abluft prüfen!`, `Temperature above ${tMax} °C for 20 minutes (now ${fmt1(klima.temp)} °C). Check the exhaust!`));
     pruef("tTief", klima.temp < tMin, t(`Temperatur seit 20 Minuten unter ${tMin} °C (jetzt ${fmt1(klima.temp)} °C). Heizung prüfen!`, `Temperature below ${tMin} °C for 20 minutes (now ${fmt1(klima.temp)} °C). Check the heating!`));
+    // Notfall: über 35 °C oder unter 12 °C (sofort, nicht erst nach 20 Minuten)
+    if ((klima.temp > 35 || klima.temp < 12) && jetzt - (zustand.notfallTemp || 0) > 60 * 60e3) {
+      zustand.notfallTemp = jetzt;
+      protokoll("notfall", klima.temp > 35 ? t(`Hitze im Zelt: ${fmt1(klima.temp)} °C! Abluft und Lampe prüfen.`, `Heat in the tent: ${fmt1(klima.temp)} °C! Check exhaust and light.`)
+                                           : t(`Kälte im Zelt: ${fmt1(klima.temp)} °C! Heizung prüfen.`, `Cold in the tent: ${fmt1(klima.temp)} °C! Check the heating.`), true);
+    }
     // stündlich ein Klima-Eintrag ins Protokoll
     if (jetzt - (zustand.klimaLog || 0) >= 60 * 60e3) { zustand.klimaLog = jetzt; protokoll("klima", `${fmt1(klima.temp)} °C · ${Math.round(klima.rh)} %`); }
   }
@@ -309,7 +335,7 @@
       akku = await navigator.getBattery();
       akku.addEventListener("chargingchange", () => {
         if (!strom) return;
-        if (!akku.charging) protokoll("plan", t("Das Handy lädt nicht mehr. Strom im Zelt weg oder Kabel locker?", "The phone stopped charging. Power cut in the tent or loose cable?"), true);
+        if (!akku.charging) protokoll("strom", t("Das Handy lädt nicht mehr. Strom im Zelt weg oder Kabel locker?", "The phone stopped charging. Power cut in the tent or loose cable?"), true);
         else protokoll("info", t("Das Handy lädt wieder.", "The phone is charging again."));
       });
       akku.addEventListener("levelchange", () => {
@@ -387,6 +413,9 @@
       }
     }
 
+    // Aktivität am Zelt (jemand gießt oder arbeitet): großes Bild-Wackeln bei Licht an
+    if (an && $("zwAktiv").checked) aktivPruefen(k.getImageData(0, 0, klein.width, klein.height).data, jetzt);
+
     // Foto in der Licht-an-Phase
     const intervall = (+$("zwIntervall").value || 60) * 60e3;
     if (an && Date.now() - zustand.letzteFoto >= intervall) { zustand.letzteFoto = Date.now(); await fotoSpeichern(false); }
@@ -408,7 +437,10 @@
     }
 
     klimaPruefen(+jetzt);
-    blaetterPruefen(an);
+    klangPruefen();
+    kiCheck(an, jetzt);
+    wochenbericht(jetzt);
+    if (!zustand.aktivSeit) blaetterPruefen(an);
     radioPruefen(an);
     fernSenden({});
     $("zwStatus").innerHTML = `${an ? "💡 " + t("Licht an", "Light on") : "🌙 " + t("Licht aus", "Light off")} · ${t("Helligkeit", "Brightness")} ${Math.round(m.mittel)}` +
@@ -470,6 +502,93 @@
   $("zwRadio").addEventListener("change", () => { if (!$("zwRadio").checked) radioStopp(); });
   function radioPruefen(an) {
     if ($("zwRadio").checked && an && strom) radioStart(); else radioStopp();
+  }
+
+  // ---------- Aktivität am Zelt ----------
+  let vorBild = null;
+  function bildUnterschied(a, b) { let s = 0; for (let i = 0; i < a.length; i += 4) s += Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]); return s / (a.length / 4) / 3; }
+  window.WAECHTER_TEST.bildUnterschied = bildUnterschied;
+  function aktivPruefen(d, jetzt) {
+    const kopie = new Uint8ClampedArray(d);
+    if (vorBild) {
+      const u = bildUnterschied(kopie, vorBild);
+      if (u > 18) { zustand.aktivZaehler = (zustand.aktivZaehler || 0) + 1; zustand.ruhig = 0; if (zustand.aktivZaehler === 2 && !zustand.aktivSeit) zustand.aktivSeit = +jetzt - TAKT; }
+      else { zustand.aktivZaehler = 0; zustand.ruhig = (zustand.ruhig || 0) + 1; }
+      if (zustand.aktivSeit && zustand.ruhig >= 6) {
+        const min = Math.max(1, Math.round((+jetzt - zustand.aktivSeit) / 60e3));
+        const text = t(`Jemand war am Zelt (${zeitText(new Date(zustand.aktivSeit))}, ${min} Min.). Gegossen? Im Fernblick abhaken.`, `Someone was at the tent (${zeitText(new Date(zustand.aktivSeit))}, ${min} min). Watered? Tick it in the remote view.`);
+        protokoll("aktiv", text); fernSenden({ meldung: "👋 " + text });
+        zustand.aktivSeit = 0;
+      }
+    }
+    vorBild = kopie;
+  }
+
+  // ---------- Wochenbericht (sonntags ab 18 Uhr) ----------
+  async function wochenbericht(jetzt) {
+    if (jetzt.getDay() !== 0 || jetzt.getHours() < 18 || !db) return;
+    const schl = "grow-rechner:waechter-woche", tag = jetzt.toDateString();
+    try { if (localStorage.getItem(schl) === tag) return; localStorage.setItem(schl, tag); } catch (e) { return; }
+    const seit = +jetzt - 7 * 864e5;
+    const log = (await alle("log")).filter(e => e.t >= seit);
+    const alarme = log.filter(e => ["leck", "plan", "luefter", "schimmel", "haengt", "strom", "notfall", "klang"].includes(e.art)).length;
+    const kl = log.filter(e => e.art === "klima").map(e => (e.text.match(/(-?\d+[.,]?\d*) °C · (\d+) %/) || [])).filter(m => m[1]).map(m => ({ t: parseFloat(m[1].replace(",", ".")), rh: +m[2] }));
+    let lichtMin = 0, anT = null;
+    log.slice().sort((a, b) => a.t - b.t).forEach(e => { if (e.art === "an") anT = e.t; if (e.art === "aus" && anT) { lichtMin += (e.t - anT) / 60e3; anT = null; } });
+    const fotos = (await alle("fotos")).filter(f => !f.leck && f.gruen > 0.005 && f.t >= seit);
+    const wachs = fotos.length >= 2 ? Math.round((fotos[fotos.length - 1].gruen / fotos[0].gruen - 1) * 100) : null;
+    const teile = [t("Wochenbericht", "Weekly report") + ":"];
+    if (wachs !== null) teile.push(t(`Wachstum ${wachs >= 0 ? "+" : ""}${wachs} %`, `growth ${wachs >= 0 ? "+" : ""}${wachs} %`));
+    if (lichtMin) teile.push(t(`Licht ø ${fmt1(lichtMin / 60 / 7)} h/Tag`, `light avg ${fmt1(lichtMin / 60 / 7)} h/day`));
+    if (kl.length) teile.push(`${fmt1(Math.min(...kl.map(k => k.t)))} ${t("bis", "to")} ${fmt1(Math.max(...kl.map(k => k.t)))} °C, ${Math.min(...kl.map(k => k.rh))} ${t("bis", "to")} ${Math.max(...kl.map(k => k.rh))} %`);
+    teile.push(alarme ? t(`${alarme} Alarme`, `${alarme} alerts`) : t("keine Alarme 👍", "no alerts 👍"));
+    const text = teile.join(" · ");
+    protokoll("woche", text); melden(text, true);
+  }
+
+  // ---------- KI-Gesundheitscheck (einmal am Tag, 2 Stunden nach Licht an) ----------
+  const KI_URL = window.KI_URL || "https://grow-rechner-ki.grow-rechner-ki.workers.dev";
+  async function kiCheck(an, jetzt) {
+    if (!an || !$("zwKiCheck").checked || !video.videoWidth) { if (!an) zustand.anSeit = 0; return; }
+    zustand.anSeit = zustand.anSeit || +jetzt;
+    if (+jetzt - zustand.anSeit < 2 * 3600e3) return;
+    const schl = "grow-rechner:waechter-ki", tag = jetzt.toDateString();
+    try { if (localStorage.getItem(schl) === tag) return; localStorage.setItem(schl, tag); } catch (e) { return; }
+    const c = document.createElement("canvas"), f = Math.min(1, 640 / video.videoWidth);
+    c.width = Math.round(video.videoWidth * f); c.height = Math.round(video.videoHeight * f);
+    c.getContext("2d").drawImage(video, 0, 0, c.width, c.height);
+    const bild = c.toDataURL("image/jpeg", 0.8).split(",")[1];
+    const w = klimaWerte.filter(k => +jetzt - k.t < 864e5), r1 = n => Math.round(n * 10) / 10;
+    const daten = w.length ? { temperatur: { min: r1(Math.min(...w.map(k => k.temp))), max: r1(Math.max(...w.map(k => k.temp))) }, luftfeuchte: { min: Math.round(Math.min(...w.map(k => k.rh))), max: Math.round(Math.max(...w.map(k => k.rh))) } } : { hinweis: "kein Thermometer verbunden" };
+    try {
+      const r = await fetch(KI_URL + "/zelt", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ daten, bild, sprache: EN ? "en" : "de",
+        frage: t("Täglicher Gesundheitscheck: Sind auf dem Foto Probleme zu sehen, zum Beispiel gelbe oder fleckige Blätter, Schädlinge, Schimmel oder hängende Blätter? Wenn alles gut aussieht, sag das in einem Satz.", "Daily health check: are there problems visible in the photo, e.g. yellow or spotted leaves, pests, mould or drooping leaves? If all looks fine, say so in one sentence.") }) });
+      const d = await r.json();
+      if (d.fehler || !d.ergebnis) throw new Error(d.fehler);
+      const text = "KI-Check: " + d.ergebnis.antwort.replace(/\s+/g, " ").slice(0, 400);
+      protokoll("ki", text, false);
+      if (d.ergebnis.ampel !== "gruen") melden(text, false);
+    } catch (e) { protokoll("info", t("KI-Check heute nicht möglich.", "AI check not possible today.")); }
+  }
+
+  // ---------- Lüfter-Klang: klingt der Lüfter anders als sonst? ----------
+  const BAENDER = 16;
+  function klangBild() {
+    const f = new Float32Array(analyser.frequencyBinCount); analyser.getFloatFrequencyData(f);
+    const b = new Array(BAENDER).fill(0), n = new Array(BAENDER).fill(0), max = f.length;
+    for (let i = 1; i < max; i++) { const k = Math.min(BAENDER - 1, Math.floor(Math.log2(i) / Math.log2(max) * BAENDER)); if (isFinite(f[i])) { b[k] += f[i]; n[k]++; } }
+    return b.map((v, i) => n[i] ? v / n[i] : -120);
+  }
+  function klangAbstand(a, b) { return a.reduce((s, v, i) => s + Math.abs(v - b[i]), 0) / a.length; }
+  window.WAECHTER_TEST.klangAbstand = klangAbstand;
+  function klangPruefen() {
+    if (!analyser || radio || !$("zwKlang").checked) return;
+    const k = klangBild();
+    zustand.klang = zustand.klang || [];
+    if (!zustand.klangBasis) { zustand.klang.push(k); if (zustand.klang.length >= 24) zustand.klangBasis = k.map((_, i) => zustand.klang.reduce((s, x) => s + x[i], 0) / zustand.klang.length); return; }
+    const d = klangAbstand(k, zustand.klangBasis);
+    if (d > 8) { zustand.klangSeit = zustand.klangSeit || Date.now(); if (Date.now() - zustand.klangSeit > 120e3 && Date.now() - (zustand.klangGemeldet || 0) > 6 * 3600e3) { zustand.klangGemeldet = Date.now(); protokoll("klang", t("Der Lüfter klingt anders als sonst. Lager, Klappern oder etwas lose?", "The fan sounds different than usual. Bearing, rattling or something loose?"), true); } }
+    else zustand.klangSeit = 0;
   }
 
   // Pflanzen-Analyse auf kleinem Bild (96 × 72)
@@ -538,11 +657,15 @@
     if (fotos.length > 600) { const schritt = fotos.length / 600; fotos = Array.from({ length: 600 }, (_, i) => fotos[Math.floor(i * schritt)]); }
     $("zwVideoKnopf").disabled = true;
     const erstes = await createImageBitmap(fotos[0].blob);
+    const story = $("zwStory").checked;
     const W = 1080, H = Math.round(W * erstes.height / erstes.width) || 810;
     erstes.close && erstes.close();
     const bilder = fotos;
-    const c = document.createElement("canvas"); c.width = W; c.height = H + 120;
+    const c = document.createElement("canvas"); c.width = W; c.height = story ? 1920 : H + 120;
     const g = c.getContext("2d");
+    const startTag = new Date(bilder[0].t); startTag.setHours(0, 0, 0, 0);
+    const gruen0 = (bilder.find(b => b.gruen > 0.005) || {}).gruen;
+    let guide = null; try { guide = JSON.parse(localStorage.getItem("grow-rechner:guide") || "null"); } catch (e) {}
     const proBild = Math.max(2, Math.min(15, Math.round(300 / bilder.length)));    // ca. 10–20 s Video, kurze Serien langsamer
     const rec = new MediaRecorder(c.captureStream(30), { mimeType: format, videoBitsPerSecond: 6e6 });
     const teile = []; rec.ondataavailable = e => e.data.size && teile.push(e.data);
@@ -552,10 +675,14 @@
       g.fillStyle = "#0f1a13"; g.fillRect(0, 0, c.width, c.height);
       let b = null;
       try { b = await createImageBitmap(bilder[i].blob); } catch (e) { continue; }
-      g.drawImage(b, 0, 0, W, H); b.close && b.close();
-      g.fillStyle = "#e9f2ea"; g.font = "600 40px system-ui, sans-serif";
-      g.fillText(datumZeit(new Date(bilder[i].t)) + (bilder[i].temp != null ? `  ·  ${fmt1(bilder[i].temp)} °C  ${Math.round(bilder[i].rh)} %` : ""), 40, H + 75);
-      g.fillStyle = "#9be15d"; g.textAlign = "right"; g.fillText("grow-rechner.com", W - 40, H + 75); g.textAlign = "left";
+      if (story) storyBild(g, b, bilder[i], startTag, gruen0, guide, i / Math.max(1, bilder.length - 1));
+      else {
+        g.drawImage(b, 0, 0, W, H);
+        g.fillStyle = "#e9f2ea"; g.font = "600 40px system-ui, sans-serif";
+        g.fillText(datumZeit(new Date(bilder[i].t)) + (bilder[i].temp != null ? `  ·  ${fmt1(bilder[i].temp)} °C  ${Math.round(bilder[i].rh)} %` : ""), 40, H + 75);
+        g.fillStyle = "#9be15d"; g.textAlign = "right"; g.fillText("grow-rechner.com", W - 40, H + 75); g.textAlign = "left";
+      }
+      b.close && b.close();
       $("zwVideoInfo").textContent = t("Video wird erstellt … ", "Creating video … ") + Math.round(i / bilder.length * 100) + " %";
       await new Promise(ok => setTimeout(ok, proBild * 1000 / 30));
     }
@@ -567,6 +694,38 @@
     $("zwVideoInfo").textContent = t("Fertig!", "Done!") + " " + (blob.size / 1048576).toFixed(1) + " MB";
     $("zwVideoKnopf").disabled = false;
   });
+  // Story-Format 9:16: Foto mittig, oben Tag und Datum, unten Klima, Wachstum und Ernte-Countdown
+  function storyBild(g, b, f, startTag, gruen0, guide, anteil) {
+    const W = 1080, H = 1920;
+    let grad = g.createRadialGradient(240, 200, 0, 240, 200, 900); grad.addColorStop(0, "rgba(155,225,93,.22)"); grad.addColorStop(1, "rgba(155,225,93,0)"); g.fillStyle = grad; g.fillRect(0, 0, W, H);
+    const fh = Math.round(W * b.height / b.width), y0 = Math.round((H - fh) / 2) + 40;
+    g.save(); g.beginPath(); g.roundRect ? g.roundRect(40, y0, W - 80, fh * (W - 80) / W, 36) : g.rect(40, y0, W - 80, fh * (W - 80) / W); g.clip();
+    g.drawImage(b, 40, y0, W - 80, fh * (W - 80) / W); g.restore();
+    const tag = Math.floor((f.t - startTag) / 864e5) + 1, d = new Date(f.t);
+    g.textAlign = "left"; g.fillStyle = "#9be15d"; g.font = "700 44px system-ui, sans-serif"; g.fillText(t("ZELTWÄCHTER · ZEITRAFFER", "TENT GUARD · TIME-LAPSE"), 60, 170);
+    g.fillStyle = "#f4ffe6"; g.font = "800 120px Georgia, serif"; g.fillText(t("Tag ", "Day ") + tag, 60, 300);
+    g.fillStyle = "#c9dccd"; g.font = "600 44px system-ui, sans-serif"; g.fillText(d.toLocaleDateString(EN ? "en-GB" : "de-DE", { weekday: "short", day: "numeric", month: "long" }) + " · " + zeitText(d), 60, 370);
+    const unten = y0 + fh * (W - 80) / W + 90;
+    const zeilen = [];
+    if (f.temp != null) zeilen.push(`🌡️ ${fmt1(f.temp)} °C   💧 ${Math.round(f.rh)} %`);
+    if (gruen0 && f.gruen > 0.005) { const p = Math.round((f.gruen / gruen0 - 1) * 100); zeilen.push(`🌱 ${p >= 0 ? "+" : ""}${p} % ${t("grüne Fläche", "green area")}`); }
+    if (guide && guide.start && typeof GROWGUIDE !== "undefined") {
+      try {
+        const tz = (a, b2) => Math.round((new Date(b2 + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5);
+        const iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+        const r = GROWGUIDE.tag({ tage: tz(guide.start, iso), auto: guide.auto, outdoor: !!guide.outdoor, startDatum: guide.start, bluete: guide.bluete ? tz(guide.start, guide.bluete) : null, medium: guide.medium, lang: EN ? "en" : "de" });
+        const rest = Math.max(0, Math.round(r.ernte - r.tage));
+        zeilen.push(`🌾 ${r.phase.name} · ${rest ? t(`Ernte in ${rest} Tagen`, `harvest in ${rest} days`) : t("Erntezeit", "harvest time")}`);
+      } catch (e) {}
+    }
+    g.fillStyle = "#e9f2ea"; g.font = "600 50px system-ui, sans-serif";
+    zeilen.forEach((z, k) => g.fillText(z, 60, unten + k * 72));
+    g.fillStyle = "rgba(155,225,93,.25)"; g.fillRect(60, H - 150, W - 120, 10);
+    g.fillStyle = "#9be15d"; g.fillRect(60, H - 150, (W - 120) * anteil, 10);
+    g.font = "700 54px Georgia, serif"; g.textAlign = "center"; g.fillStyle = "#d7f5a8"; g.fillText("grow-rechner.com", W / 2, H - 70); g.textAlign = "left";
+  }
+  window.WAECHTER_TEST.storyBild = storyBild;
+
   $("zwLoeschen").addEventListener("click", async () => {
     if (!confirm(t("Alle Fotos und das Protokoll auf diesem Gerät löschen?", "Delete all photos and the log on this device?"))) return;
     db = db || await dbOeffnen();

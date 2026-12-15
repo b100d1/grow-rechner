@@ -8,23 +8,23 @@
 (function () {
   "use strict";
   if (window.top !== window.self) return;                       // nicht in Widgets/iframes
-  const STAND = 6;
+  const STAND = 7;
   const KEY = "grow-rechner:neu-gesehen";
   const EN = document.documentElement.lang === "en";
   const LISTE = EN ? [
+    ["🚨", "Tent guard: emergency alarm", "Leaks, power cuts and heat ring through even at night.", "tent-guard.html"],
+    ["📷", "Second phone as camera 2", "Pair a second old phone by QR code.", "tent-guard.html#zwKoppelnBox"],
+    ["🩺", "Daily AI check", "The tent guard checks the plant every day, plus a weekly report.", "tent-guard.html"],
     ["🤖", "Ask your tent", "Remote view with photo: the AI checks the last 24 hours.", "remote-view.html"],
     ["🔦", "Light leak scanner", "Find light gaps with your phone camera.", "light-leak-scanner.html"],
     ["👃", "Smell forecast", "Will the smell drift to the neighbours? Next 48 hours.", "smell-forecast.html"],
-    ["🌾", "Harvest countdown", "Days until harvest on the home page, shareable as a story.", "today.html#countdown"],
-    ["⚖️", "Compare grows", "Two grows side by side with yield and grams per day.", "diary.html"],
-    ["📄", "Grow report as PDF", "Your whole grow with curves, photos and notes.", "diary.html#growBerichtKarte"],
   ] : [
+    ["🚨", "Zeltwächter: Notfall-Alarm", "Leck, Stromausfall und Hitze klingeln auch nachts durch.", "zeltwaechter.html"],
+    ["📷", "Zweites Handy als Kamera 2", "Ein zweites altes Handy per QR-Code koppeln.", "zeltwaechter.html#zwKoppelnBox"],
+    ["📒", "Zeltwerte ins Tagebuch", "Jeden Tag Foto und Klima automatisch im Grow-Tagebuch.", "tagebuch.html"],
     ["🤖", "Frag dein Zelt", "Fernblick mit Foto: Die KI prüft die letzten 24 Stunden.", "fernblick.html"],
     ["🌱", "Grow-Zwilling", "Eine Pflanze auf der Startseite, die mit deinem Grow wächst.", "./"],
     ["🔦", "Lichtleck-Scanner", "Lichtspalten mit der Handykamera finden.", "lichtleck-scanner.html"],
-    ["👃", "Geruchs-Ampel", "Zieht der Geruch zum Nachbarn? Die nächsten 48 Stunden.", "geruchs-ampel.html"],
-    ["🌾", "Ernte-Countdown", "Tage bis zur Ernte auf der Startseite, als Story teilbar.", "heute.html#countdown"],
-    ["⚖️", "Grow-Vergleich", "Zwei Grows nebeneinander, mit Ertrag und Gramm pro Tag.", "tagebuch.html"],
   ];
 
   let gesehen = null, warSchonDa = false;

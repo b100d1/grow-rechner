@@ -54,13 +54,14 @@ export class Kanal extends DurableObject {
     if (!alt) this.sql.exec("INSERT INTO meta (k, v) VALUES ('key', ?)", kh);
     const bild = String(d.bild || "");
     if (!/^[A-Za-z0-9+/=]+$/.test(bild) || bild.length < 500 || bild.length > 200000) return { status: 400, daten: { fehler: "bild" } };
-    const letzt = this.sql.exec("SELECT t FROM foto WHERE n = 1").toArray()[0];
+    const n = d.kamera === 2 ? 2 : 1;                       // zweites Handy = zweiter Blickwinkel
+    const letzt = this.sql.exec("SELECT t FROM foto WHERE n = ?", n).toArray()[0];
     if (letzt && Date.now() - letzt.t < 9 * 60e3) return { status: 429, daten: { fehler: "zu_oft" } };
-    this.sql.exec("INSERT OR REPLACE INTO foto (n, t, bild) VALUES (1, ?, ?)", Date.now(), bild);
+    this.sql.exec("INSERT OR REPLACE INTO foto (n, t, bild) VALUES (?, ?, ?)", n, Date.now(), bild);
     return { status: 200, daten: { ok: true } };
   }
-  fotoLesen() {
-    const f = this.sql.exec("SELECT t, bild FROM foto WHERE n = 1").toArray()[0];
+  fotoLesen(n) {
+    const f = this.sql.exec("SELECT t, bild FROM foto WHERE n = ?", n === 2 ? 2 : 1).toArray()[0];
     if (!f || Date.now() - f.t > HALTEN) return null;
     return f;
   }
@@ -69,8 +70,8 @@ export class Kanal extends DurableObject {
     const werte = this.sql.exec("SELECT t, temp, rh, licht FROM werte WHERE t >= ? ORDER BY t", seit).toArray();
     const meldungen = this.sql.exec("SELECT t, text FROM meldungen ORDER BY t DESC LIMIT 10").toArray();
     const da = !!this.sql.exec("SELECT v FROM meta WHERE k = 'key'").toArray()[0];
-    const f = this.sql.exec("SELECT t FROM foto WHERE n = 1").toArray()[0];
-    return { jetzt: Date.now(), da, werte, meldungen, foto: f && Date.now() - f.t <= HALTEN ? f.t : null };
+    const fo = n => { const f = this.sql.exec("SELECT t FROM foto WHERE n = ?", n).toArray()[0]; return f && Date.now() - f.t <= HALTEN ? f.t : null; };
+    return { jetzt: Date.now(), da, werte, meldungen, foto: fo(1), foto2: fo(2) };
   }
   loeschen(key) {
     return hash(String(key || "")).then(kh => {
@@ -103,7 +104,7 @@ export default {
       if (url.pathname === "/foto" && req.method === "GET") {
         const id = url.searchParams.get("id") || "";
         if (!ID_RE.test(id)) return antwort({ fehler: "id" }, 400, cors);
-        const f = await env.KANAL.get(env.KANAL.idFromName(id)).fotoLesen();
+        const f = await env.KANAL.get(env.KANAL.idFromName(id)).fotoLesen(Number(url.searchParams.get("n")) || 1);
         if (!f) return antwort({ fehler: "kein_foto" }, 404, cors);
         const bytes = Uint8Array.from(atob(f.bild), c => c.charCodeAt(0));
         return new Response(bytes, { headers: { "content-type": "image/jpeg", "access-control-allow-origin": cors, "vary": "Origin", "cache-control": "no-store", "x-foto-zeit": String(f.t), "access-control-expose-headers": "x-foto-zeit" } });

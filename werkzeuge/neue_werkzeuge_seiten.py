@@ -130,6 +130,9 @@ def waechter_inhalt(en):
         <label><input type="checkbox" id="zwLuefter"> {t("Lüfter über das Mikrofon überwachen (nichts wird aufgenommen)", "Monitor the fan via microphone (nothing is recorded)")}</label>
         <label><input type="checkbox" id="zwTon"> {t("Piepton bei Alarm", "Beep on alert")}</label>
         <label><input type="checkbox" id="zwBlaetter" checked> {t("Hängende Blätter melden (Beta, vergleicht die Kamerabilder)", "Alert on drooping leaves (beta, compares camera images)")}</label>
+        <label><input type="checkbox" id="zwAktiv" checked> 👋 {t("Erkennen, wenn jemand am Zelt war (z. B. Gießen)", "Detect when someone was at the tent (e.g. watering)")}</label>
+        <label><input type="checkbox" id="zwKlang"> 🔊 {t("Lüfter-Klang überwachen: merkt Schleifen oder Klappern (braucht das Mikrofon)", "Monitor fan sound: notices grinding or rattling (needs the microphone)")}</label>
+        <label><input type="checkbox" id="zwKiCheck"> 🤖 {t("Täglicher KI-Gesundheitscheck: einmal am Tag geht ein Foto an die KI, sie meldet sich nur bei Problemen", "Daily AI health check: one photo a day goes to the AI, it only alerts you on problems")}</label>
         <label><input type="checkbox" id="zwRadio"> 🎵 {t("Zelt-Radio: ruhige Klänge, solange das Licht an ist", "Tent radio: calm sounds while the light is on")}</label>
         <div style="display:flex;align-items:center;gap:.6rem;margin-left:1.8rem"><small>{t("Lautstärke", "Volume")}</small><input id="zwRadioLaut" type="range" min="5" max="100" value="30" style="flex:1" aria-label="{t("Lautstärke Zelt-Radio", "Tent radio volume")}"></div>
       </div>
@@ -147,6 +150,7 @@ def waechter_inhalt(en):
         <div style="display:flex;gap:.5rem"><input id="zwNtfy" type="text" maxlength="40" autocomplete="off" placeholder="grow-…" style="flex:1"><button type="button" class="zuruecksetzen" id="zwNtfyNeu">{t("Neues Thema", "New topic")}</button></div>
         <p class="ideal" id="zwNtfyLink" style="text-align:left;font-size:.85rem;margin:.4rem 0 0"></p>
         <p class="ideal" style="text-align:left;font-size:.8rem;margin:.2rem 0 0">{t(f"Meldungen gehen dann über den Dienst ntfy.sh. Wer das Thema kennt, kann mitlesen, also ein zufälliges nehmen. <a href=\'{ds}\'>Datenschutz</a>", f"Alerts then go through the ntfy.sh service. Anyone who knows the topic can read them, so use a random one. <a href=\'{ds}\'>Privacy</a>")}</p>
+        <label class="merken" style="margin:.6rem 0 0;align-items:flex-start"><input type="checkbox" id="zwNotfall" checked style="margin-top:.25rem"> <span>🚨 {t("Notfälle als Dauer-Alarm, der auch nachts weckt (Licht in der Dunkelphase, Strom weg, über 35 oder unter 12 °C). In der ntfy-App dringende Meldungen erlauben.", "Emergencies as a persistent alarm that wakes you at night too (light in the dark period, power cut, above 35 or below 12 °C). Allow urgent notifications in the ntfy app.")}</span></label>
         <p style="margin:.5rem 0 0"><button type="button" class="zuruecksetzen" id="zwTest">{t("Testalarm senden", "Send test alert")}</button> <span class="teilen-info" id="zwTestInfo"></span></p>
       </div>
       <div style="margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--border)">
@@ -158,6 +162,9 @@ def waechter_inhalt(en):
             <div style="flex:1;min-width:160px"><p class="ideal" style="text-align:left;font-size:.82rem;margin:0">{t("QR-Code mit deinem eigenen Handy scannen und die Seite zum Startbildschirm hinzufügen. Den Link nicht öffentlich teilen.", "Scan the QR code with your own phone and add the page to your home screen. Don't share the link publicly.")}</p>
             <p style="margin:.5rem 0 0;display:flex;gap:.5rem;flex-wrap:wrap"><a class="zuruecksetzen" id="zwFernOeffnen" target="_blank" rel="noopener">{t("Öffnen", "Open")}</a><button type="button" class="zuruecksetzen" id="zwFernNeu">{t("Neuer Link", "New link")}</button></p></div></div>
           <label class="merken" style="margin:.6rem 0 0;align-items:flex-start"><input type="checkbox" id="zwFernFoto" style="margin-top:.25rem"> <span>📷 {t("Einmal pro Stunde ein kleines Foto mitschicken (für „Frag dein Zelt“ und den Blick ins Zelt). Wird überschrieben, nach 3 Tagen gelöscht.", "Send a small photo once an hour (for “Ask your tent” and a look inside). Overwritten each time, deleted after 3 days.")}</span></label>
+          <p class="teilen-info" id="zwKamera" style="display:block;margin:.5rem 0 0;font-weight:700"></p>
+          <div id="zwKoppelnBox" style="margin-top:.5rem"><button type="button" class="zuruecksetzen" id="zwKoppeln">📱 {t("Zweites Handy als Kamera 2 koppeln", "Pair a second phone as camera 2")}</button>
+            <div id="zwKoppelnQr" hidden style="margin-top:.5rem;max-width:200px"></div></div>
           <p class="teilen-info" id="zwFernStatus" style="display:block;margin:.5rem 0 0"></p><span class="teilen-info" id="zwFernInfo"></span>
         </div>
       </div>
@@ -183,6 +190,7 @@ def waechter_inhalt(en):
     <section class="card">
       <h2>{t("Zeitraffer", "Time-lapse")}</h2>
       <p class="ideal" id="zwFotoZahl" style="text-align:left;margin-top:0"></p>
+      <div class="optionen" style="margin:0 0 .8rem"><label><input type="checkbox" id="zwStory" checked> {t("Story-Format 9:16 mit Tag, Klima, Wachstum und Ernte-Countdown", "Story format 9:16 with day, climate, growth and harvest countdown")}</label></div>
       <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin:0"><button type="button" class="teilen-knopf" id="zwVideoKnopf" disabled>🎬 {t("Zeitraffer erstellen", "Create time-lapse")}</button><button type="button" class="zuruecksetzen" id="zwLoeschen">{t("Fotos und Protokoll löschen", "Delete photos and log")}</button></p>
       <p class="ideal" id="zwVideoInfo" style="text-align:left;margin:.6rem 0 0"></p>
       <video id="zwVideo2" controls playsinline hidden style="width:100%;border-radius:12px;margin-top:.6rem"></video>
@@ -203,7 +211,8 @@ def waechter_inhalt(en):
     <div id="zwSchwarz" hidden tabindex="-1" style="position:fixed;inset:0;background:#000;z-index:9999;display:none;align-items:flex-end;justify-content:center;padding-bottom:2rem;cursor:pointer"><span id="zwDunkelText" style="color:#1d2a20;font-size:.9rem">{t("Zeltwächter läuft · Tippen zum Anzeigen", "Tent guard running · tap to show")}</span></div>
     <script src="{p}ble-sensor.js?v=1"></script>
     <script src="{p}qrcode.js"></script>
-    <script src="{p}zeltwaechter.js?v=7"></script>'''
+    <script src="{p}grow-guide-kern.js?v=2"></script>
+    <script src="{p}zeltwaechter.js?v=8"></script>'''
 
 
 # ---------------------------------------------------------------- Sprachsteuerung
@@ -309,6 +318,8 @@ def fern_inhalt(en):
           <div class="ergebnis fb-k"><span>{t("Luftfeuchte", "Humidity")}</span><b id="fbRh">–</b></div>
         </div>
         <figure id="fbFotoBox" hidden style="margin:1rem 0 0"><img id="fbFoto" alt="{t("Letztes Foto aus dem Zelt", "Latest photo from the tent")}" style="width:100%;border-radius:14px;display:block"><figcaption class="ideal" id="fbFotoZeit" style="text-align:left;font-size:.8rem;margin:.3rem 0 0"></figcaption></figure>
+        <figure id="fbFoto2Box" hidden style="margin:.6rem 0 0"><img id="fbFoto2" alt="{t("Zweiter Blickwinkel", "Second angle")}" style="width:100%;border-radius:14px;display:block"><figcaption class="ideal" style="text-align:left;font-size:.8rem;margin:.3rem 0 0">{t("Kamera 2", "Camera 2")}</figcaption></figure>
+        <p id="fbGiessen" hidden style="margin:.9rem 0 0;padding:.7rem .9rem;border-radius:14px;border:1px solid #5aa0f0;background:rgba(59,125,216,.12)">👋 {t("Heute war jemand am Zelt. Gegossen?", "Someone was at the tent today. Watered?")} <button type="button" class="zuruecksetzen" id="fbGiessenKnopf">{t("Ja, gegossen ✓", "Yes, watered ✓")}</button> <span class="teilen-info" id="fbGiessenInfo"></span></p>
         <div class="fb-ki" style="margin-top:1.1rem;padding:1rem;border-radius:16px;border:1px solid rgba(177,151,252,.45);background:rgba(177,151,252,.08)">
           <b>🤖 {t("Frag dein Zelt", "Ask your tent")}</b>
           <p class="ideal" style="text-align:left;font-size:.85rem;margin:.3rem 0 .6rem">{t("Die KI schaut sich die Werte der letzten 24 Stunden und das letzte Foto an und sagt dir, was gut läuft und was du tun solltest.", "The AI looks at the last 24 hours of readings and the latest photo and tells you what's going well and what to do.")}</p>
@@ -326,7 +337,7 @@ def fern_inhalt(en):
       <style>.fb-k{{margin:0;padding:.9rem;text-align:center;border-radius:14px}}.fb-k span{{display:block;color:var(--muted);font-size:.85rem}}.fb-k b{{display:block;font-size:1.7rem;line-height:1.2;white-space:nowrap}}</style>
     </section>
     <script src="{p}einheiten.js?v=1"></script>
-    <script src="{p}fernblick.js?v=2"></script>'''
+    <script src="{p}fernblick.js?v=3"></script>'''
 
 
 # ---------------------------------------------------------------- Geruchs-Ampel

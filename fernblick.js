@@ -60,6 +60,16 @@
       if ($("fbFoto").dataset.src !== src) { $("fbFoto").dataset.src = src; $("fbFoto").src = src; }
       $("fbFotoZeit").textContent = t("Letztes Foto: ", "Latest photo: ") + new Date(d.foto).toLocaleString(EN ? "en-GB" : "de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
     } else $("fbFotoBox").hidden = true;
+    // zweiter Blickwinkel (Kamera 2)
+    if (d.foto2) {
+      $("fbFoto2Box").hidden = false;
+      const src2 = URL_FERN + "/foto?id=" + id + "&n=2&t=" + d.foto2;
+      if ($("fbFoto2").dataset.src !== src2) { $("fbFoto2").dataset.src = src2; $("fbFoto2").src = src2; }
+    } else $("fbFoto2Box").hidden = true;
+    // Aktivität am Zelt heute: als Gießen abhaken (Gieß-Erinnerung auf diesem Handy)
+    const heute = new Date().toDateString();
+    const aktiv = (d.meldungen || []).find(x => x.text.startsWith("👋") && new Date(x.t).toDateString() === heute);
+    $("fbGiessen").hidden = !aktiv;
     const m = d.meldungen || [];
     $("fbMeldungen").innerHTML = m.length ? m.map(x => `<li><span class="ideal" style="margin:0">${new Date(x.t).toLocaleString(EN ? "en-GB" : "de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</span> ${sicher(x.text)}</li>`).join("")
       : `<li class="ideal">${t("Keine Meldungen. Alles ruhig. 👍", "No alerts. All quiet. 👍")}</li>`;
@@ -133,6 +143,16 @@
   }
   $("fbFragen").addEventListener("click", fragen);
   $("fbFrage").addEventListener("keydown", e => { if (e.key === "Enter") fragen(); });
+
+  $("fbGiessenKnopf").addEventListener("click", () => {
+    try {
+      const s = JSON.parse(localStorage.getItem("grow-rechner:guide") || "null");
+      if (!s || !s.start) { $("fbGiessenInfo").textContent = t("Richte zuerst den Grow-Guide ein, dann zählt das als Gießtag.", "Set up the Grow Guide first, then this counts as watering."); return; }
+      const d = new Date(); s.giessZuletzt = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      localStorage.setItem("grow-rechner:guide", JSON.stringify(s));
+      $("fbGiessenInfo").textContent = t("✅ Als gegossen eingetragen.", "✅ Marked as watered.");
+    } catch (e) {}
+  });
 
   window.FERNBLICK_TEST = { zeigen, zusammenfassen };
 
