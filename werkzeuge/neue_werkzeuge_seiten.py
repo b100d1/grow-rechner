@@ -483,6 +483,38 @@ def laut_inhalt(en):
     <script src="{p}zelt-laut.js?v=2"></script>"""
 
 
+# ---------------------------------------------------------------- Stretch-Rechner
+def stretch_inhalt(en):
+    t = lambda de, e: e if en else de
+    p = "../" if en else ""
+    return f"""
+    <section class="card" id="stretchRechner">
+      <div class="eingaben">
+        <div><label for="stHoehe">{t("Pflanze jetzt", "Plant now")} <small>(cm, {t("ab Erde", "from soil")})</small></label><input id="stHoehe" type="number" inputmode="decimal" min="0" value="35"></div>
+        <div><label for="stTyp">{t("Sorte", "Strain")}</label><select id="stTyp">
+          <option value="indica">{t("Indica-lastig (streckt wenig)", "Indica-dominant (stretches little)")}</option>
+          <option value="hybrid" selected>{t("Hybrid", "Hybrid")}</option>
+          <option value="sativa">{t("Sativa-lastig (streckt stark)", "Sativa-dominant (stretches a lot)")}</option></select></div>
+        <div><label for="stZelt">{t("Zelthöhe", "Tent height")} <small>(cm)</small></label><input id="stZelt" type="number" inputmode="decimal" value="180"></div>
+        <div><label for="stTopf">{t("Topf + Untersetzer", "Pot + saucer")} <small>(cm)</small></label><input id="stTopf" type="number" inputmode="decimal" value="30"></div>
+        <div><label for="stLampe">{t("Lampe + Aufhängung", "Light + hangers")} <small>(cm)</small></label><input id="stLampe" type="number" inputmode="decimal" value="25"></div>
+        <div><label for="stAbstand">{t("Mindestabstand Lampe", "Min. light distance")} <small>(cm)</small></label><input id="stAbstand" type="number" inputmode="decimal" value="30"></div>
+      </div>
+      <div id="stErgebnis" hidden style="margin-top:1rem"></div>
+    </section>
+
+    <section class="card">
+      <h2>{t("Was ist der Stretch?", "What is the stretch?")}</h2>
+      <p style="margin-top:0">{t("In den ersten 2 bis 3 Wochen nach der Umstellung auf 12/12 schießen photoperiodische Pflanzen in die Höhe. Indica-lastige Sorten wachsen dabei oft um die Hälfte bis das Doppelte, Sativa-lastige können sich verdreifachen. Die Werte hier sind Faustregeln, jede Genetik ist etwas anders.", "In the first 2–3 weeks after flipping to 12/12, photoperiod plants shoot up. Indica-dominant strains often grow by half to double, sativa-dominant ones can triple. The values here are rules of thumb, every genetic is a little different.")}</p>
+      <ul>
+        <li>{t("<b>Zu hoch?</b> Flach binden (LST), Spitzen umknicken (Supercropping) oder früher umstellen.", "<b>Too tall?</b> Train it low (LST), bend the tops (supercropping) or flip earlier.")}</li>
+        <li>{t("<b>Mindestabstand:</b> Steht in der Anleitung deiner Lampe. Bei LED meist 30 bis 45 cm. Wie viel Licht ankommt, zeigt der <a href=\'licht-rechner.html\'>Licht-Rechner</a>.", "<b>Minimum distance:</b> it's in your light's manual, for LEDs usually 30–45 cm. How much light reaches the plant: <a href=\'light-calculator.html\'>light calculator</a>.")}</li>
+        <li>{t("Autoflower stellen nicht um, für sie gilt das nur grob.", "Autoflowers don't flip, so this only roughly applies to them.")}</li>
+      </ul>
+    </section>
+    <script src="{p}stretch.js?v=1"></script>"""
+
+
 # ---------------------------------------------------------------- Vereins-Leitstand (nur DE)
 def leitstand_inhalt():
     return '''
@@ -719,6 +751,24 @@ SEITEN = [
          faq=[("How loud can a grow tent be at night?", "For good sleep about 30 dB is recommended in a bedroom at night. If your tent is clearly above that, a throttled EC fan or a silencer is worth it."),
               ("How accurate is measuring with a phone?", "Phone microphones aren't calibrated, readings are estimates within a few dB. Comparing is very meaningful: measure once with and once without the tent."),
               ("What's the loudest part of a tent?", "Usually the exhaust fan and whistling ducts. Throttling, a silencer, hanging instead of standing and straight ducts help most.")]),
+    dict(datei="stretch-rechner.html", lang="de", gegenstueck="en/stretch-calculator.html", bild="licht-rechner", og_typ="website",
+         titel="Stretch-Rechner: Wie hoch wird die Pflanze in der Blüte?",
+         beschreibung="Stretch-Rechner: Wie hoch wird deine Pflanze nach der Umstellung auf Blüte, und passt sie noch unter die Lampe? Mit spätestem Umstell-Zeitpunkt für dein Zelt. Kostenlos, ohne Anmeldung.",
+         h1="Stretch-Rechner", intro="Nach der Umstellung auf Blüte schießt die Pflanze in die Höhe. Rechne aus, wie hoch sie wird, ob sie unter die Lampe passt und wann du spätestens umstellen solltest.",
+         inhalt=stretch_inhalt(False),
+         links=[("licht-rechner.html", "Licht-Rechner", "PPFD und Abstand zur Lampe."), ("growzelt-groessen.html", "Growzelt-Größen", "Welches Zelt für wie viele Pflanzen."), ("erntezeit-rechner.html", "Erntezeit-Rechner", "Wann ist die Pflanze fertig?")],
+         faq=[("Wie stark streckt sich Cannabis in der Blüte?", "Als Faustregel: Indica-lastige Sorten wachsen nach der Umstellung um 50 bis 100 %, Hybride um 100 bis 150 %, Sativa-lastige um 150 bis 200 %. Der Stretch dauert meist die ersten 2 bis 3 Blütewochen."),
+              ("Wann sollte ich auf Blüte umstellen?", "Spätestens, wenn die Pflanze etwa ein Drittel bis die Hälfte der nutzbaren Höhe erreicht hat. Der Rechner zeigt dir den Wert für dein Zelt."),
+              ("Was tun, wenn die Pflanze zu hoch wird?", "Flach binden (LST), Spitzen vorsichtig umknicken (Supercropping), Lampe so hoch wie möglich hängen und beim nächsten Mal früher umstellen.")]),
+    dict(datei="en/stretch-calculator.html", lang="en", gegenstueck="stretch-rechner.html", bild="en-light-calculator", og_typ="website",
+         titel="Stretch Calculator: How Tall Will the Plant Get in Flower?",
+         beschreibung="Stretch calculator: how tall will your plant get after flipping to flower, and will it still fit under the light? With the latest flip point for your tent. Free, no sign-up.",
+         h1="Stretch calculator", intro="After the flip to flower, plants shoot up. Work out how tall yours will get, whether it fits under the light and when to flip at the latest.",
+         inhalt=stretch_inhalt(True),
+         links=[("light-calculator.html", "Light calculator", "PPFD and light distance."), ("grow-tent-sizes.html", "Grow tent sizes", "Which tent for how many plants."), ("harvest-calculator.html", "Harvest calculator", "When will the plant be ready?")],
+         faq=[("How much does cannabis stretch in flower?", "Rule of thumb: indica-dominant strains grow 50–100 % after the flip, hybrids 100–150 %, sativa-dominant 150–200 %. The stretch usually lasts the first 2–3 weeks of flower."),
+              ("When should I flip to flower?", "At the latest when the plant has reached about a third to half of the usable height. The calculator shows the value for your tent."),
+              ("What if the plant gets too tall?", "Train it low (LST), carefully bend the tops (supercropping), hang the light as high as possible and flip earlier next time.")]),
     dict(datei="vereins-leitstand.html", lang="de", bild="verein", og_typ="website",
          titel="Vereins-Leitstand: Alle Zelte live auf einem Bildschirm",
          beschreibung="Für Anbauvereinigungen: Alle Growzelte mit Zeltwächter und Fernblick auf einem Bildschirm, mit Ampel für Licht, Temperatur, Luftfeuchte und Alarme. Kostenlos, ohne Konto, als Vollbild für den Vereinsraum.",

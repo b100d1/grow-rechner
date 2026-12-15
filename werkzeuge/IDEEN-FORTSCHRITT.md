@@ -15,4 +15,4 @@ Falls das Kontingent nicht reicht: am Donnerstag 17.12. hier weitermachen (Erinn
 | 8 | Lockout-Radar (pH-Trend + EC-Anstieg) | lockout.js | ✅ 15.12. |
 | 2 | Gelbtafel-Zähler (Foto → KI zählt Schädlinge, Verlauf) | eigene Seite + ki-worker /gelbtafel | offen |
 | 3 | Zelt-Wetterbericht (Vorhersage + Zeltwächter-Daten) | eigene Seite | offen |
-| 6 | Stretch-Prognose (Höhe jetzt → Höhe nach Blüte, Lampenabstand) | eigene Seite | offen |
+| 6 | Stretch-Rechner (Eingabe statt Foto, Faustregeln je Sortentyp) | stretch-rechner.html, en/stretch-calculator.html, stretch.js | ✅ 15.12. |

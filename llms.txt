@@ -18,6 +18,7 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [Fernblick](https://grow-rechner.com/fernblick.html): Licht, Temperatur, Luftfeuchte und VPD aus dem Growzelt von überall sehen, der Zeltwächter sendet alle 5 Minuten an einen privaten Link, Werte 3 Tage gespeichert. Mit „Frag dein Zelt“ (KI wertet 24 Stunden und das letzte Foto aus).
 - [Lichtleck-Scanner](https://grow-rechner.com/lichtleck-scanner.html): Lichtspalten im Growzelt mit der Handykamera finden, helle Stellen leuchten wie auf einem Wärmebild.
 - [Topf-Waage](https://grow-rechner.com/topf-waage.html): Gießen nach Gewicht, zeigt Restwasser im Topf, Gießzeitpunkt und Menge.
+- [Stretch-Rechner](https://grow-rechner.com/stretch-rechner.html): wie hoch die Pflanze nach der Umstellung auf Blüte wird, ob sie unter die Lampe passt und wann spätestens umstellen.
 - [Wie laut ist mein Zelt?](https://grow-rechner.com/zelt-lautstaerke.html): Lautstärke des Growzelts mit dem Handy messen und mit Alltagsgeräuschen vergleichen.
 - [Geruchs-Ampel](https://grow-rechner.com/geruchs-ampel.html): Outdoor, Wind und Temperatur der nächsten 48 Stunden, wann der Geruch zum Nachbarn zieht und beste Zeit zum Ernten.
 - [Vereins-Leitstand](https://grow-rechner.com/vereins-leitstand.html): alle Zelte einer Anbauvereinigung mit Zeltwächter und Fernblick auf einem Bildschirm, Ampel, Vollbild.
@@ -75,6 +76,7 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [Remote view](https://grow-rechner.com/en/remote-view.html): see light, temperature, humidity and VPD from your grow tent anywhere; the tent guard sends readings to a private link every 5 minutes, kept for 3 days. Includes “Ask your tent” (AI reviews 24 hours of data and the latest photo).
 - [Light leak scanner](https://grow-rechner.com/en/light-leak-scanner.html): find light gaps in your grow tent with the phone camera, bright spots glow like a thermal image.
 - [Pot weight](https://grow-rechner.com/en/pot-weight.html): water by weight, shows water left in the pot, when to water and how much.
+- [Stretch calculator](https://grow-rechner.com/en/stretch-calculator.html): how tall the plant gets after the flip, whether it fits under the light and when to flip at the latest.
 - [How loud is my tent?](https://grow-rechner.com/en/tent-noise.html): measure grow tent noise with your phone and compare with everyday sounds.
 - [Smell forecast](https://grow-rechner.com/en/smell-forecast.html): outdoor, wind and temperature for the next 48 hours, when the smell drifts to the neighbours and the best time to harvest.
 - [Voice assistant](https://grow-rechner.com/en/voice-assistant.html): ask out loud (“How much nutrient for 2 gallons in week 5?”, “VPD at 77 degrees and 60 percent”), answers are read aloud.
