@@ -292,6 +292,10 @@ def seite(s):
       </style>
     </section>
 
+    <section class="card" id="lockoutKarte" hidden></section>
+
+    <section class="card" id="nfcKarte" hidden></section>
+
     <section class="card" id="waechterKarte" hidden>
       <h2>📡 {"Readings from the tent guard" if en else "Werte vom Zeltwächter"}</h2>
       <p class="ideal" style="margin-top:0">{"Your tent guard sends readings and a photo to your remote view. Here they become a diary entry: average temperature, humidity, VPD and the latest photo of the day." if en else "Dein Zeltwächter schickt Werte und Foto an deinen Fernblick. Hier wird daraus ein Tagebuch-Eintrag: Durchschnitt von Temperatur, Luftfeuchte, VPD und das letzte Foto des Tages."}</p>
@@ -372,12 +376,16 @@ def seite(s):
   <script src="{p}sorten-daten.js?v=1"></script>
   <script src="{p}stammbaum.js?v=1"></script>
   <script src="{p}grow-teilen.js?v=1"></script>
+  <script src="{p}qrcode.js"></script>
+  <script src="{p}nfc-topf.js?v=1"></script>
   <script src="{p}tagebuch.js?v=14"></script>
   <script src="{p}zeitraffer.js?v=1"></script>
   <script src="{p}grow-jahr.js?v=1"></script>
   <script src="{p}abzeichen.js?v=2"></script>
   <script src="{p}grow-bericht.js?v=2"></script>
   <script src="{p}waechter-tagebuch.js?v=1"></script>
+  <script src="{p}sprach-eintrag.js?v=1"></script>
+  <script src="{p}lockout.js?v=1"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
   <script src="{p}menue.js?v=31"></script>
 </body>
