@@ -342,6 +342,44 @@ EN_GUIDES.append(dict(
        ("Which kit for beginners?", "An <strong>80 × 80 cm (2.6×2.6 ft)</strong> kit with an LED of about <strong>180–270 W</strong> real power and a 4-inch fan with filter is a good start for up to 2 plants."),
        ("What is often missing from kits?", "Usually a <strong>pH meter</strong>, a <strong>thermo-hygrometer</strong> and a <strong>timer</strong>. Without these three, the first grow gets hard.")]))
 
+EN_GUIDES.append(dict(
+  datei="en/guide-saving-electricity.html", lang="en", gegenstueck="ratgeber-strom-sparen.html", bild="en-electricity-cost-calculator",
+  titel="Saving Electricity When Growing: What Really Helps (With Example)",
+  beschreibung="Save electricity in your grow tent: example calculation for a 2.6×2.6 ft tent, how much the light and fan use, and 7 simple tips from LED and EC fans to cheap off-peak power.",
+  h1="Saving electricity when growing",
+  intro="Where the power in a grow tent goes, roughly what a grow costs, and simple steps to pay noticeably less.",
+  inhalt='''
+    <section class="card">
+      <h2>Where the power goes</h2>
+      <p>The <strong>light</strong> uses by far the most, followed by the <strong>exhaust fan</strong> because it runs around the clock. Clip fans, timers and meters hardly matter. So if you want to save, start with the light and the fan.</p>
+      <h2>Example for an 80×80 cm (2.6×2.6 ft) tent</h2>
+      <p>Assumptions: LED with 240 W real power draw, 4 weeks of veg at 18 hours of light, 9 weeks of flower at 12 hours, electricity at 0.35 € per kWh. Our <a href="electricity-cost-calculator.html">electricity cost calculator</a> works the same way.</p>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Device</th><th>Usage</th><th>Cost per grow</th></tr>
+        <tr><td>LED 240 W</td><td>approx. 302 kWh</td><td>approx. 106 €</td></tr>
+        <tr><td>EC fan 30 W, 24 h</td><td>approx. 66 kWh</td><td>approx. 23 €</td></tr>
+        <tr><td><b>Total</b></td><td><b>approx. 368 kWh</b></td><td><b>approx. 129 €</b></td></tr>
+      </table></div>
+      <p class="ideal">Example values. Work out your own numbers with the <a href="electricity-cost-calculator.html">electricity cost calculator</a>.</p>
+      <h2>7 tips that really help</h2>
+      <ol class="fehler-liste">
+        <li><div><b>LED instead of an old HPS lamp</b><span>A 400 W HPS would use about 504 kWh in this example, around 70 € more per grow than the 240 W LED.</span></div></li>
+        <li><div><b>Light sized to the tent</b><span>Too many watts means more power and more heat. The <a href="light-calculator.html">light calculator</a> shows what your tent needs.</span></div></li>
+        <li><div><b>Dim during veg</b><span>Young plants need less light. Many LEDs can be dimmed, which saves power in the first weeks.</span></div></li>
+        <li><div><b>EC fan with a controller</b><span>A basic 60 W fan at full speed would cost around 23 € more in this example than a throttled EC fan.</span></div></li>
+        <li><div><b>Run the light in cheap hours</b><span>With a dynamic tariff, power is often cheaper at night and around midday. The <a href="electricity-price-light-schedule.html">electricity price light schedule</a> shows the best hours.</span></div></li>
+        <li><div><b>Use the waste heat</b><span>In winter the light warms the tent. If it runs at night, when it is coldest, you often need no heater.</span></div></li>
+        <li><div><b>No standby, nothing running for nothing</b><span>Timers for light and clip fan, and switch everything off after harvest.</span></div></li>
+      </ol>
+      <p>What the whole grow costs with equipment, soil and nutrients is shown in the <a href="grow-cost-calculator.html">grow cost calculator</a>.</p>
+    </section>''',
+  links=[("electricity-cost-calculator.html", "Electricity cost calculator", "What your light and fan cost per grow at your electricity price."),
+         ("electricity-price-light-schedule.html", "Electricity price light schedule", "Lights on when power on the exchange is cheapest."),
+         ("grow-cost-calculator.html", "Grow cost calculator", "All costs per grow at a glance.")],
+  faq=[("How much electricity does a grow tent use?", "An <strong>80 × 80 cm (2.6×2.6 ft)</strong> tent with a 240 W LED and an EC fan uses roughly <strong>370 kWh</strong> per grow. At 0.35 € per kWh that is about <strong>130 €</strong>."),
+       ("Does an LED really save power?", "Yes. For a similar result a modern LED needs far fewer watts than an old HPS lamp and makes less heat, so the exhaust has less work to do."),
+       ("Is off-peak power worth it for growing?", "With a <strong>dynamic tariff</strong> often yes, because power can be cheaper at night and around midday. With a fixed tariff the time of day does not change the price.")]))
+
 # Übersicht der englischen Ratgeber
 _liste = "".join(f'''
       <a class="kachel" href="{g["datei"].split("/")[-1]}"><h2>{g["h1"]}</h2><p>{g["intro"]}</p></a>''' for g in EN_GUIDES)

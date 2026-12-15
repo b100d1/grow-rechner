@@ -23,7 +23,8 @@ EN_GEGEN = {"ratgeber.html": "en/guides.html", "ratgeber-led-watt-growzelt.html"
             "ratgeber-luftfeuchtigkeit.html": "en/guide-humidity.html",
             "ratgeber-wann-ernten.html": "en/guide-when-to-harvest.html",
             "ratgeber-bluetezeit.html": "en/guide-flowering-time.html",
-            "ratgeber-growzelt-komplettset.html": "en/guide-grow-tent-kit.html"}
+            "ratgeber-growzelt-komplettset.html": "en/guide-grow-tent-kit.html",
+            "ratgeber-strom-sparen.html": "en/guide-saving-electricity.html"}
 
 def kopf(datei, titel, beschreibung, bild):
     url = f"https://grow-rechner.com/{datei}"
@@ -450,6 +451,42 @@ SEITEN = [
     faq=[("Lohnt sich ein Growzelt Komplettset?", "Für Anfänger oft ja, weil alles zusammenpasst. Prüf aber die <strong>echte Wattzahl</strong> der Lampe und ob ein <strong>Aktivkohlefilter</strong> dabei ist. Einzeln gekauft ist es manchmal besser und nicht teurer."),
          ("Welches Komplettset für Anfänger?", "Ein <strong>80 × 80 cm</strong> Set mit einer LED von etwa <strong>180–270 W</strong> echter Leistung und einem 100-mm-Lüfter mit Filter ist ein guter Start für bis zu 2 Pflanzen."),
          ("Was fehlt in Komplettsets oft?", "Meist fehlen <strong>pH-Messgerät</strong>, <strong>Thermo-Hygrometer</strong> und eine <strong>Zeitschaltuhr</strong>. Ohne diese drei Teile wird der erste Grow schwierig.")]),
+  dict(datei="ratgeber-strom-sparen.html", bild="stromkosten-rechner", seite="licht",
+    titel="Strom sparen beim Growen: Was wirklich hilft (mit Beispielrechnung)",
+    h1="Strom sparen beim Growen",
+    intro="Wo im Growzelt der Strom hingeht, was ein Grow ungefähr kostet und mit welchen einfachen Schritten du spürbar weniger bezahlst.",
+    beschreibung="Strom sparen beim Growen: Beispielrechnung für ein 80×80-Zelt, wie viel Lampe und Lüfter verbrauchen, und 7 einfache Tipps von LED über EC-Lüfter bis zum günstigen Nachtstrom.",
+    inhalt='''
+    <section class="card">
+      <h2>Wo der Strom hingeht</h2>
+      <p>Den größten Teil frisst die <strong>Lampe</strong>, danach kommt der <strong>Abluft-Lüfter</strong>, weil er rund um die Uhr läuft. Ventilator, Zeitschaltuhr und Messgeräte fallen kaum ins Gewicht. Wer sparen will, setzt also bei Lampe und Lüfter an.</p>
+      <h2>Beispielrechnung für ein 80×80-Zelt</h2>
+      <p>Annahmen: LED mit 240 W echter Leistung, 4 Wochen Wachstum mit 18 Stunden Licht, 9 Wochen Blüte mit 12 Stunden Licht, Strompreis 0,35 € pro kWh. So rechnet auch unser <a href="stromkosten-rechner.html">Stromkosten-Rechner</a>.</p>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Gerät</th><th>Verbrauch</th><th>Kosten pro Grow</th></tr>
+        <tr><td>LED 240 W</td><td>ca. 302 kWh</td><td>ca. 106 €</td></tr>
+        <tr><td>EC-Lüfter 30 W, 24 h</td><td>ca. 66 kWh</td><td>ca. 23 €</td></tr>
+        <tr><td><b>Zusammen</b></td><td><b>ca. 368 kWh</b></td><td><b>ca. 129 €</b></td></tr>
+      </table></div>
+      <p class="ideal">Beispielwerte. Deine eigenen Zahlen rechnest du mit dem <a href="stromkosten-rechner.html">Stromkosten-Rechner</a> aus.</p>
+      <h2>7 Tipps, die wirklich etwas bringen</h2>
+      <ol class="fehler-liste">
+        <li><div><b>LED statt alter Natriumdampflampe</b><span>Eine 400-W-Natriumdampflampe bräuchte im Beispiel ca. 504 kWh, also rund 70 € mehr pro Grow als die 240-W-LED.</span></div></li>
+        <li><div><b>Lampe passend zum Zelt</b><span>Zu viel Watt heißt mehr Strom und mehr Hitze. Der <a href="licht-rechner.html">Licht-Rechner</a> zeigt, wie viel dein Zelt braucht.</span></div></li>
+        <li><div><b>Dimmen im Wachstum</b><span>Junge Pflanzen brauchen weniger Licht. Viele LEDs lassen sich dimmen, das spart in den ersten Wochen Strom.</span></div></li>
+        <li><div><b>EC-Lüfter mit Regler</b><span>Ein einfacher Lüfter auf voller Stufe mit 60 W würde im Beispiel rund 23 € mehr kosten als ein gedrosselter EC-Lüfter.</span></div></li>
+        <li><div><b>Licht in die günstigen Stunden legen</b><span>Mit einem dynamischen Stromtarif ist Strom nachts und mittags oft billiger. Der <a href="strompreis-lichtplan.html">Strompreis-Lichtplan</a> zeigt die besten Stunden.</span></div></li>
+        <li><div><b>Abwärme nutzen</b><span>Im Winter wärmt die Lampe das Zelt. Leuchtet sie nachts, wenn es am kältesten ist, brauchst du oft keine Heizung.</span></div></li>
+        <li><div><b>Kein Standby, keine Dauerläufer</b><span>Zeitschaltuhr für Lampe und Ventilator, Geräte nach der Ernte ganz ausschalten.</span></div></li>
+      </ol>
+      <p>Was der ganze Grow mit Ausrüstung, Erde und Dünger kostet, siehst du im <a href="kosten-rechner.html">Grow-Kosten-Rechner</a>.</p>
+    </section>''',
+    links=[("stromkosten-rechner.html", "Stromkosten-Rechner", "Was Lampe und Lüfter bei deinem Strompreis pro Grow kosten."),
+           ("strompreis-lichtplan.html", "Strompreis-Lichtplan", "Licht an, wenn der Strom an der Börse am billigsten ist."),
+           ("kosten-rechner.html", "Grow-Kosten-Rechner", "Alle Kosten pro Grow auf einen Blick.")],
+    faq=[("Wie viel Strom braucht ein Growzelt?", "Ein <strong>80 × 80 cm</strong> Zelt mit 240-W-LED und EC-Lüfter braucht pro Grow grob <strong>370 kWh</strong>. Bei 0,35 € pro kWh sind das etwa <strong>130 €</strong>."),
+         ("Spart eine LED wirklich Strom?", "Ja. Für ein ähnliches Ergebnis braucht eine moderne LED deutlich weniger Watt als eine alte Natriumdampflampe und macht weniger Hitze, damit muss auch die Abluft weniger arbeiten."),
+         ("Lohnt sich Nachtstrom fürs Growen?", "Mit einem <strong>dynamischen Tarif</strong> oft ja, weil Strom nachts und mittags billiger sein kann. Mit einem festen Tarif spielt die Uhrzeit keine Rolle für den Preis.")]),
 ]
 
 for s in SEITEN:

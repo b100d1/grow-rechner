@@ -6,7 +6,7 @@ Reihenfolge darf angepasst werden (Saison, Zahlen aus Cloudflare/Instagram, Wün
 - [x] Growzelt im Keller: Temperatur im Winter richtig halten → klima-rechner, vpd-rechner (ratgeber-growzelt-keller-winter.html, 05.12.)
 - [x] Wie lange dauert die Blüte? Wochen für Autoflower und photoperiodische Sorten → erntezeit-rechner (ratgeber-bluetezeit.html + en/guide-flowering-time.html, 08.12.)
 - [x] Growzelt Komplettset: Was muss drin sein und worauf achten? (Bing: "growzelt komplettset" stabil gesucht, kaufnah) → setup-planer, zelt-rechner, Partnerlinks DE → ratgeber-growzelt-komplettset.html, en/guide-grow-tent-kit.html
-- [ ] Strom sparen beim Growen (Stromkosten-Rechner legt zu: 14 Aufrufe/Woche, Winter = Heizkosten-Thema) → stromkosten-rechner, kosten-rechner
+- [x] Strom sparen beim Growen (Stromkosten-Rechner legt zu: 14 Aufrufe/Woche, Winter = Heizkosten-Thema) → stromkosten-rechner, kosten-rechner (ratgeber-strom-sparen.html + en/guide-saving-electricity.html, 15.12.)
 - [ ] Lichtzyklus erklärt: 18/6, 20/4 und 12/12 → licht-rechner, stromkosten-rechner
 - [ ] Autoflower oder photoperiodisch: Was passt zu dir? → erntezeit-rechner, ertrags-rechner
 - [x] Wann ernten? Trichome richtig erkennen → erntezeit-rechner, trocknungs-rechner (ratgeber-wann-ernten.html + en/guide-when-to-harvest.html, 08.12., auf Wunsch von Daniel)
