@@ -7,6 +7,28 @@ import re, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
+# Eigene Symbole für neuere Seiten (gleicher Stil wie die übrigen Kacheln: 24er-Raster, Strich 1,75)
+def _svg(inhalt):
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inhalt + '</svg>'
+NEU_SYMBOLE = {
+    "trichom": _svg('<circle cx="10" cy="10" r="6"/><path d="m20.5 20.5-6-6"/><circle cx="10" cy="10" r="1.5"/><path d="M10 6v1.5M10 12.5V14M6 10h1.5M12.5 10H14"/>'),
+    "zeltwaechter": _svg('<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M12 7v3l2 1.5"/><circle cx="12" cy="10" r="3.5"/>'),
+    "fernblick": _svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>'),
+    "sprache": _svg('<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21.5M8.5 21.5h7"/>'),
+    "strompreis": _svg('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/><path d="M19 3.5v3M17.5 5h3" />'),
+    "klimalive": _svg('<path d="M10 4.5a2 2 0 0 1 4 0v9.3a4 4 0 1 1-4 0z"/><path d="M12 16.5v-6"/><path d="M18.5 6.5a4 4 0 0 1 0 5.5M20.5 4.5a7 7 0 0 1 0 9.5"/>'),
+    "lichtleck": _svg('<path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V15h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 2.5z"/><path d="m3 3 18 18"/>'),
+    "geruch": _svg('<path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7"/>'),
+    "leitstand": _svg('<rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 16.5v4"/><circle cx="7.5" cy="10" r="1.5"/><circle cx="12" cy="10" r="1.5"/><circle cx="16.5" cy="10" r="1.5"/>'),
+}
+NEU_ZUORDNUNG = {
+    "trichom-check.html": "trichom", "trichome-check.html": "trichom", "zeltwaechter.html": "zeltwaechter", "tent-guard.html": "zeltwaechter",
+    "fernblick.html": "fernblick", "remote-view.html": "fernblick", "sprachsteuerung.html": "sprache", "voice-assistant.html": "sprache",
+    "strompreis-lichtplan.html": "strompreis", "electricity-price-light-schedule.html": "strompreis", "klima-live.html": "klimalive", "live-climate.html": "klimalive",
+    "lichtleck-scanner.html": "lichtleck", "light-leak-scanner.html": "lichtleck", "geruchs-ampel.html": "geruch", "smell-forecast.html": "geruch",
+    "vereins-leitstand.html": "leitstand",
+}
+
 KREUZ_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="M6 7.5c0 5 6 4 6 9M18 7.5c0 5-6 4-6 9"/></svg>'
 
 DE = dict(
@@ -143,6 +165,8 @@ def bauen(L):
     for neu, alt in L["extra_symbole"].items():
         symbol[neu] = symbol.get(alt, "")
     symbol["kreuzung.html"] = symbol["cross-planner.html"] = KREUZ_SVG
+    for href, k in NEU_ZUORDNUNG.items():
+        symbol.setdefault(href, NEU_SYMBOLE[k])
 
     def abschnitt(titel):
         m = re.search(r'    <section class="card"[^>]*>\s*<h2>' + re.escape(titel) + r'.*?</section>\n', src, re.S)
