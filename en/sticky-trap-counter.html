@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!-- GROW-RECHNER – Info-Seite (erzeugt mit werkzeuge/infoseiten.py – dort ändern) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sticky Trap Counter: AI Counts Fungus Gnats, Thrips and Whiteflies</title>
+  <meta name="description" content="Upload a photo of your yellow sticky trap and the AI counts fungus gnats, thrips, whiteflies and aphids. With history and comparison to last week so you spot pests early. Free.">
+  <link rel="canonical" href="https://grow-rechner.com/en/sticky-trap-counter.html">
+  <link rel="alternate" hreflang="de" href="https://grow-rechner.com/gelbtafel-zaehler.html">
+  <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/sticky-trap-counter.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Grow Calculator">
+  <meta property="og:title" content="Sticky Trap Counter: AI Counts Fungus Gnats, Thrips and Whiteflies">
+  <meta property="og:description" content="Upload a photo of your yellow sticky trap and the AI counts fungus gnats, thrips, whiteflies and aphids. With history and comparison to last week so you spot pests early. Free.">
+  <meta property="og:url" content="https://grow-rechner.com/en/sticky-trap-counter.html">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/s/en-sticky-trap-counter.jpg?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#2f5e3b">
+</head>
+
+<body>
+  <nav class="kopfleiste" aria-label="Main">
+    <a class="marke" href="./"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span>Grow Calculator</span></a>
+    <div class="nav-links sprache"><a href="setup-planner.html">Setup Planner</a><a href="my-grow.html">My Grow</a><a href="diagnosis.html">Diagnosis</a><a class="sprache-link" href="../gelbtafel-zaehler.html" hreflang="de" lang="de">Deutsch</a></div>
+  </nav>
+  <header>
+    <h1>Sticky trap counter</h1>
+    <p>Take a photo of your sticky trap and the AI counts the pests. With the history you see right away whether numbers are rising.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 style="margin-top:0">How it works</h2>
+      <ol>
+        <li>Hang a yellow sticky trap just above the pots and leave it for a week.</li>
+        <li>Take it down and photograph it head-on in bright light, fully in frame and sharp.</li>
+        <li>Upload the photo. The AI counts and you see the comparison with last week. Then hang a fresh trap.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="gelbtafel">
+      <label class="merken" style="align-items:flex-start;margin:0 0 .9rem"><input type="checkbox" id="gtOk" style="margin-top:.25rem"> <span>I agree that my photo is sent to Cloudflare and Anthropic (USA) for analysis. It is not stored. <a href='privacy.html#ki'>More</a></span></label>
+      <input type="file" id="gtDatei" accept="image/*" capture="environment" hidden>
+      <button type="button" class="teilen-knopf" id="gtKnopf" disabled>📷 Take or choose a photo of the trap</button>
+      <p class="ideal" id="gtStatus" aria-live="polite" style="text-align:left;margin:.8rem 0 0"></p>
+      <img id="gtVorschau" alt="" hidden style="display:block;max-width:200px;border-radius:10px;margin:.8rem 0 0">
+      <div id="gtErgebnis" class="ergebnis" hidden style="margin-top:1rem;text-align:left"></div>
+      <div id="gtVerlauf" hidden style="margin-top:1.2rem"></div>
+    </section>
+
+    <section class="card">
+      <h2>Why count?</h2>
+      <p style="margin-top:0">A few insects on the trap are normal. What matters is whether there are more each week. If you notice early that numbers rise, beneficial insects are usually enough and you don't need sprays. More in <a href='diagnosis-fungus-gnats.html'>fungus gnats</a> and the <a href='diagnosis.html'>diagnosis</a>.</p>
+      <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">The AI can miscount, especially with very many or tiny insects. The history stays only in your browser.</p>
+    </section>
+    <script src="../gelbtafel.js?v=1"></script>
+
+    <section class="card passende">
+      <h2>Calculate it</h2>
+      <ol class="fehler-liste"><li><div><b><a href="diagnosis-fungus-gnats.html">Fungus gnats</a></b><span>Spot them and get rid of them.</span></div></li><li><div><b><a href="diagnosis.html">Diagnosis</a></b><span>Find deficiencies and pests.</span></div></li><li><div><b><a href="diary.html">Grow diary</a></b><span>Track everything about your grow.</span></div></li></ol>
+    </section>
+
+    <section class="card faq">
+      <h2>FAQ</h2>
+      <details><summary>How many fungus gnats on a sticky trap are normal?</summary><p>A few per week are no problem. If there are clearly more each week, act: let the soil dry out and use nematodes or BTI.</p></details>
+      <details><summary>How often should I change the sticky trap?</summary><p>Ideally every week. Then you can compare the numbers and see whether your measures work.</p></details>
+      <details><summary>Is my photo stored?</summary><p>No. With your consent it's sent to Cloudflare and Anthropic for analysis and not stored there. Only your browser keeps the history.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many fungus gnats on a sticky trap are normal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A few per week are no problem. If there are clearly more each week, act: let the soil dry out and use nematodes or BTI."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often should I change the sticky trap?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ideally every week. Then you can compare the numbers and see whether your measures work."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my photo stored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. With your consent it's sent to Cloudflare and Anthropic for analysis and not stored there. Only your browser keeps the history."
+      }
+    }
+  ]
+}
+    </script>
+
+    <!-- PASST-DAZU -->
+    <section class="card passende passt-dazu">
+      <h2>Related</h2>
+      <ol class="fehler-liste"><li><div><b><a href="cross-planner.html">Cross planner</a></b><span>Cross two strains and see what comes out: the family tree of the cross, landrace shares, flowering time, F1, …</span></div></li><li><div><b><a href="diagnosis.html">Deficiency Diagnosis</a></b><span>Free deficiency diagnosis tool: tick symptoms like yellow leaves, brown tips, spots or drooping and find the …</span></div></li><li><div><b><a href="diary.html">Grow diary</a></b><span>Free grow diary: track several grows, your own targets per strain, temperature, humidity, VPD, EC, pH and …</span></div></li><li><div><b><a href="drying-calculator.html">Drying Time Calculator</a></b><span>Free drying time calculator: how many days your harvest needs to dry, expected dry weight and the right …</span></div></li></ol>
+    </section>
+    <!-- /PASST-DAZU -->
+  </main>
+
+  <footer>
+    <a href="./">← All calculators</a> · <a href="guides.html">All guides</a> · <a href="about.html">About</a><br><br>
+    For adults only. Only grow where home cultivation is legal where you live. All information without guarantee.
+    <br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
+  </footer>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
+  <script src="../menue.js?v=36"></script>
+  <script src="../ui.js"></script>
+</body>
+</html>

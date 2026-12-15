@@ -544,6 +544,39 @@ def wetter_inhalt(en):
     <script src="{p}zelt-wetter.js?v=1"></script>"""
 
 
+# ---------------------------------------------------------------- Gelbtafel-Zähler
+def gelbtafel_inhalt(en):
+    t = lambda de, e: e if en else de
+    p = "../" if en else ""
+    ds = "privacy.html#ki" if en else "datenschutz.html#ki"
+    return f"""
+    <section class="card">
+      <h2 style="margin-top:0">{t("So geht's", "How it works")}</h2>
+      <ol>
+        <li>{t("Gelbtafel (Leimfalle) knapp über den Töpfen aufhängen und eine Woche hängen lassen.", "Hang a yellow sticky trap just above the pots and leave it for a week.")}</li>
+        <li>{t("Tafel abnehmen und bei hellem Licht von vorne fotografieren, ganz im Bild und scharf.", "Take it down and photograph it head-on in bright light, fully in frame and sharp.")}</li>
+        <li>{t("Foto hochladen. Die KI zählt, und du siehst den Vergleich zur letzten Woche. Dann neue Tafel aufhängen.", "Upload the photo. The AI counts and you see the comparison with last week. Then hang a fresh trap.")}</li>
+      </ol>
+    </section>
+
+    <section class="card" id="gelbtafel">
+      <label class="merken" style="align-items:flex-start;margin:0 0 .9rem"><input type="checkbox" id="gtOk" style="margin-top:.25rem"> <span>{t("Ich bin einverstanden, dass mein Foto zur Auswertung an Cloudflare und Anthropic (USA) übertragen wird. Es wird nicht gespeichert.", "I agree that my photo is sent to Cloudflare and Anthropic (USA) for analysis. It is not stored.")} <a href=\'{ds}\'>{t("Mehr dazu", "More")}</a></span></label>
+      <input type="file" id="gtDatei" accept="image/*" capture="environment" hidden>
+      <button type="button" class="teilen-knopf" id="gtKnopf" disabled>📷 {t("Gelbtafel fotografieren oder auswählen", "Take or choose a photo of the trap")}</button>
+      <p class="ideal" id="gtStatus" aria-live="polite" style="text-align:left;margin:.8rem 0 0"></p>
+      <img id="gtVorschau" alt="" hidden style="display:block;max-width:200px;border-radius:10px;margin:.8rem 0 0">
+      <div id="gtErgebnis" class="ergebnis" hidden style="margin-top:1rem;text-align:left"></div>
+      <div id="gtVerlauf" hidden style="margin-top:1.2rem"></div>
+    </section>
+
+    <section class="card">
+      <h2>{t("Warum zählen?", "Why count?")}</h2>
+      <p style="margin-top:0">{t("Ein paar Insekten auf der Tafel sind normal. Wichtig ist, ob es von Woche zu Woche mehr werden. Wer früh merkt, dass die Zahl steigt, kommt meist mit Nützlingen aus und braucht kein Spritzmittel. Mehr zu den Schädlingen in der <a href=\'diagnose-trauermuecken.html\'>Diagnose Trauermücken</a> und der <a href=\'diagnose.html\'>Mangel- und Schädlings-Diagnose</a>.", "A few insects on the trap are normal. What matters is whether there are more each week. If you notice early that numbers rise, beneficial insects are usually enough and you don't need sprays. More in <a href=\'diagnosis-fungus-gnats.html\'>fungus gnats</a> and the <a href=\'diagnosis.html\'>diagnosis</a>.")}</p>
+      <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">{t("Die KI kann sich verzählen, vor allem bei sehr vielen oder winzigen Tieren. Der Verlauf bleibt nur in deinem Browser.", "The AI can miscount, especially with very many or tiny insects. The history stays only in your browser.")}</p>
+    </section>
+    <script src="{p}gelbtafel.js?v=1"></script>"""
+
+
 # ---------------------------------------------------------------- Vereins-Leitstand (nur DE)
 def leitstand_inhalt():
     return '''
@@ -816,6 +849,24 @@ SEITEN = [
          faq=[("How cold can a grow tent get at night?", "At night it shouldn't drop below about 18 °C (64 °F); with lights on 20–28 °C (68–82 °F) is ideal. Too cold slows growth and in flower it can encourage mold."),
               ("When should I run the light in winter?", "During the coldest hours, usually at night until morning. Then the lamp heats exactly when it's coldest outside. The forecast suggests the best time."),
               ("How accurate is the estimate?", "Without readings it's a rough estimate based on the room. With the tent guard and remote view the page compares with your real values and gets much more accurate.")]),
+    dict(datei="gelbtafel-zaehler.html", lang="de", gegenstueck="en/sticky-trap-counter.html", bild="diagnose", og_typ="website",
+         titel="Gelbtafel-Zähler: KI zählt Trauermücken, Thripse und Weiße Fliegen",
+         beschreibung="Foto von der Gelbtafel hochladen, die KI zählt Trauermücken, Thripse, Weiße Fliegen und Blattläuse. Mit Verlauf und Vergleich zur letzten Woche, damit du Schädlinge früh erkennst. Kostenlos.",
+         h1="Gelbtafel-Zähler", intro="Foto von deiner Gelbtafel, und die KI zählt die Schädlinge. Mit Verlauf siehst du sofort, ob es mehr werden.",
+         inhalt=gelbtafel_inhalt(False),
+         links=[("diagnose-trauermuecken.html", "Trauermücken", "Erkennen und loswerden."), ("diagnose.html", "Diagnose", "Mängel und Schädlinge finden."), ("tagebuch.html", "Grow-Tagebuch", "Alles zu deinem Grow festhalten.")],
+         faq=[("Wie viele Trauermücken auf der Gelbtafel sind normal?", "Ein paar einzelne pro Woche sind kein Problem. Werden es von Woche zu Woche deutlich mehr, solltest du handeln: Erde abtrocknen lassen und Nematoden oder BTI einsetzen."),
+              ("Wie oft sollte ich die Gelbtafel wechseln?", "Am besten jede Woche. Dann kannst du die Zahlen gut vergleichen und siehst, ob deine Maßnahmen wirken."),
+              ("Wird mein Foto gespeichert?", "Nein. Es geht nach deiner Zustimmung zur Auswertung an Cloudflare und Anthropic und wird dort nicht gespeichert. Den Verlauf speichert nur dein Browser.")]),
+    dict(datei="en/sticky-trap-counter.html", lang="en", gegenstueck="gelbtafel-zaehler.html", bild="en-diagnosis", og_typ="website",
+         titel="Sticky Trap Counter: AI Counts Fungus Gnats, Thrips and Whiteflies",
+         beschreibung="Upload a photo of your yellow sticky trap and the AI counts fungus gnats, thrips, whiteflies and aphids. With history and comparison to last week so you spot pests early. Free.",
+         h1="Sticky trap counter", intro="Take a photo of your sticky trap and the AI counts the pests. With the history you see right away whether numbers are rising.",
+         inhalt=gelbtafel_inhalt(True),
+         links=[("diagnosis-fungus-gnats.html", "Fungus gnats", "Spot them and get rid of them."), ("diagnosis.html", "Diagnosis", "Find deficiencies and pests."), ("diary.html", "Grow diary", "Track everything about your grow.")],
+         faq=[("How many fungus gnats on a sticky trap are normal?", "A few per week are no problem. If there are clearly more each week, act: let the soil dry out and use nematodes or BTI."),
+              ("How often should I change the sticky trap?", "Ideally every week. Then you can compare the numbers and see whether your measures work."),
+              ("Is my photo stored?", "No. With your consent it's sent to Cloudflare and Anthropic for analysis and not stored there. Only your browser keeps the history.")]),
     dict(datei="vereins-leitstand.html", lang="de", bild="verein", og_typ="website",
          titel="Vereins-Leitstand: Alle Zelte live auf einem Bildschirm",
          beschreibung="Für Anbauvereinigungen: Alle Growzelte mit Zeltwächter und Fernblick auf einem Bildschirm, mit Ampel für Licht, Temperatur, Luftfeuchte und Alarme. Kostenlos, ohne Konto, als Vollbild für den Vereinsraum.",

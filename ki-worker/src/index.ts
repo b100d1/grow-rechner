@@ -16,6 +16,7 @@ import { strompreis } from "./strompreis";
 import { trichome } from "./trichome";
 import { zelt } from "./zelt";
 import { wasser } from "./wasser";
+import { gelbtafel } from "./gelbtafel";
 
 export interface Env {
   ANTHROPIC_API_KEY: string;   // Secret, im Cloudflare-Dashboard eingetragen
@@ -116,6 +117,7 @@ export default {
     if (pfad === "/trichome") return trichome(req, env, cors, antwort, kuerzel);
     if (pfad === "/zelt") return zelt(req, env, cors, antwort, kuerzel);
     if (pfad === "/wasser") return wasser(req, env, cors, antwort, kuerzel);
+    if (pfad === "/gelbtafel") return gelbtafel(req, env, cors, antwort, kuerzel);
 
     let daten: { bild?: unknown; phase?: unknown; sprache?: unknown };
     try { daten = await req.json(); } catch { return antwort({ fehler: "ungueltig" }, 400, cors); }

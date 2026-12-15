@@ -23,6 +23,7 @@ NEU_SYMBOLE = {
     "laut": _svg('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'),
     "stretch": _svg('<path d="M12 21V9"/><path d="M8 13l4-4 4 4"/><path d="M5 3h14"/><path d="M12 21c-3 0-4-2-4-4M12 17c2 0 3-1 3-3"/>'),
     "zeltwetter": _svg('<path d="M7 18a4.5 4.5 0 1 1 .5-9 6 6 0 0 1 11.5 2 3.5 3.5 0 0 1-1 7z"/><path d="M12 13v4M10.5 15.5h3"/>'),
+    "gelbtafel": _svg('<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="10" cy="9" r="1.2"/><circle cx="14.5" cy="12.5" r="1.2"/><circle cx="9.5" cy="15.5" r="1.2"/><path d="M12 3V1.5"/>'),
     "leitstand": _svg('<rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 16.5v4"/><circle cx="7.5" cy="10" r="1.5"/><circle cx="12" cy="10" r="1.5"/><circle cx="16.5" cy="10" r="1.5"/>'),
 }
 NEU_ZUORDNUNG = {
@@ -30,7 +31,7 @@ NEU_ZUORDNUNG = {
     "fernblick.html": "fernblick", "remote-view.html": "fernblick", "sprachsteuerung.html": "sprache", "voice-assistant.html": "sprache",
     "strompreis-lichtplan.html": "strompreis", "electricity-price-light-schedule.html": "strompreis", "klima-live.html": "klimalive", "live-climate.html": "klimalive",
     "lichtleck-scanner.html": "lichtleck", "light-leak-scanner.html": "lichtleck", "geruchs-ampel.html": "geruch", "smell-forecast.html": "geruch",
-    "vereins-leitstand.html": "leitstand", "topf-waage.html": "waage", "pot-weight.html": "waage", "zelt-lautstaerke.html": "laut", "tent-noise.html": "laut", "stretch-rechner.html": "stretch", "stretch-calculator.html": "stretch", "zelt-wetter.html": "zeltwetter", "tent-weather.html": "zeltwetter",
+    "vereins-leitstand.html": "leitstand", "topf-waage.html": "waage", "pot-weight.html": "waage", "zelt-lautstaerke.html": "laut", "tent-noise.html": "laut", "stretch-rechner.html": "stretch", "stretch-calculator.html": "stretch", "zelt-wetter.html": "zeltwetter", "tent-weather.html": "zeltwetter", "gelbtafel-zaehler.html": "gelbtafel", "sticky-trap-counter.html": "gelbtafel",
 }
 
 KREUZ_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="M6 7.5c0 5 6 4 6 9M18 7.5c0 5-6 4-6 9"/></svg>'
@@ -41,7 +42,7 @@ DE = dict(
     unter="Rechner, Pläne und Wissen für den legalen Eigenanbau. Vom ersten Zelt bis zur Ernte.",
     suche="Was willst du berechnen? z. B. Dünger, Lüfter, VPD", suche_label="Rechner suchen",
     schnell=[("setup-planer.html", "🛒", "Erster Grow"), ("diagnose.html", "🔍", "Pflanze krank?"), ("duenger-rechner.html", "🧪", "Dünger in ml")],
-    neu_wort="Neu", neu=[("zelt-wetter.html", "Zelt-Wetterbericht"), ("stretch-rechner.html", "Stretch-Rechner"), ("topf-waage.html", "Topf-Waage: gießen nach Gewicht"), ("zelt-lautstaerke.html", "Wie laut ist mein Zelt?"), ("fernblick.html", "Fernblick mit „Frag dein Zelt“"), ("lichtleck-scanner.html", "Lichtleck-Scanner"), ("geruchs-ampel.html", "Geruchs-Ampel"), ("vereins-leitstand.html", "Vereins-Leitstand"), ("zeltwaechter.html", "Zeltwächter: altes Handy bewacht dein Zelt"), ("trichom-check.html", "Trichom-Check per Foto"), ("strompreis-lichtplan.html", "Strompreis-Lichtplan"), ("sprachsteuerung.html", "Sprachsteuerung"), ("klima-live.html", "Live-Klima per Bluetooth"), ("tagebuch.html#abzeichenKarte", "Grow-Abzeichen")],
+    neu_wort="Neu", neu=[("gelbtafel-zaehler.html", "Gelbtafel-Zähler: KI zählt Schädlinge"), ("zelt-wetter.html", "Zelt-Wetterbericht"), ("stretch-rechner.html", "Stretch-Rechner"), ("topf-waage.html", "Topf-Waage: gießen nach Gewicht"), ("zelt-lautstaerke.html", "Wie laut ist mein Zelt?"), ("fernblick.html", "Fernblick mit „Frag dein Zelt“"), ("lichtleck-scanner.html", "Lichtleck-Scanner"), ("geruchs-ampel.html", "Geruchs-Ampel"), ("vereins-leitstand.html", "Vereins-Leitstand"), ("zeltwaechter.html", "Zeltwächter: altes Handy bewacht dein Zelt"), ("trichom-check.html", "Trichom-Check per Foto"), ("strompreis-lichtplan.html", "Strompreis-Lichtplan"), ("sprachsteuerung.html", "Sprachsteuerung"), ("klima-live.html", "Live-Klima per Bluetooth"), ("tagebuch.html#abzeichenKarte", "Grow-Abzeichen")],
     bereiche="Bereiche",
     gruppen=[
         ("planen", "🛒", "Planen", "Bevor die erste Pflanze steht", [
@@ -106,7 +107,7 @@ EN = dict(
     unter="Calculators, plans and know-how for growing at home. From your first tent to harvest.",
     suche="What do you want to calculate? e.g. nutrients, fan, VPD", suche_label="Search calculators",
     schnell=[("setup-planner.html", "🛒", "First grow"), ("diagnosis.html", "🔍", "Plant problem?"), ("nutrient-calculator.html", "🧪", "Nutrients in ml")],
-    neu_wort="New", neu=[("tent-weather.html", "Tent weather forecast"), ("stretch-calculator.html", "Stretch calculator"), ("pot-weight.html", "Pot weight: water by weight"), ("tent-noise.html", "How loud is my tent?"), ("remote-view.html", "Remote view with “Ask your tent”"), ("light-leak-scanner.html", "Light leak scanner"), ("smell-forecast.html", "Smell forecast"), ("tent-guard.html", "Tent guard: an old phone watches your tent"), ("trichome-check.html", "Trichome check by photo"), ("electricity-price-light-schedule.html", "Light schedule by power price"), ("voice-assistant.html", "Voice assistant"), ("live-climate.html", "Live climate via Bluetooth"), ("diary.html#abzeichenKarte", "Grow badges")],
+    neu_wort="New", neu=[("sticky-trap-counter.html", "Sticky trap counter: AI counts pests"), ("tent-weather.html", "Tent weather forecast"), ("stretch-calculator.html", "Stretch calculator"), ("pot-weight.html", "Pot weight: water by weight"), ("tent-noise.html", "How loud is my tent?"), ("remote-view.html", "Remote view with “Ask your tent”"), ("light-leak-scanner.html", "Light leak scanner"), ("smell-forecast.html", "Smell forecast"), ("tent-guard.html", "Tent guard: an old phone watches your tent"), ("trichome-check.html", "Trichome check by photo"), ("electricity-price-light-schedule.html", "Light schedule by power price"), ("voice-assistant.html", "Voice assistant"), ("live-climate.html", "Live climate via Bluetooth"), ("diary.html#abzeichenKarte", "Grow badges")],
     bereiche="Sections",
     gruppen=[
         ("planen", "🛒", "Plan", "Before the first plant goes in", [

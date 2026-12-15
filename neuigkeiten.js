@@ -8,23 +8,23 @@
 (function () {
   "use strict";
   if (window.top !== window.self) return;                       // nicht in Widgets/iframes
-  const STAND = 8;
+  const STAND = 9;
   const KEY = "grow-rechner:neu-gesehen";
   const EN = document.documentElement.lang === "en";
   const LISTE = EN ? [
-    ["💧", "Your tap water", "Postal code in, water hardness and CalMag tip out.", "nutrient-calculator.html#wasserKarte"],
-    ["🚨", "Tent guard: emergency alarm", "Leaks, power cuts and heat ring through even at night.", "tent-guard.html"],
-    ["📷", "Second phone as camera 2", "Pair a second old phone by QR code.", "tent-guard.html#zwKoppelnBox"],
-    ["🩺", "Daily AI check", "The tent guard checks the plant every day, plus a weekly report.", "tent-guard.html"],
-    ["🤖", "Ask your tent", "Remote view with photo: the AI checks the last 24 hours.", "remote-view.html"],
-    ["👃", "Smell forecast", "Will the smell drift to the neighbours? Next 48 hours.", "smell-forecast.html"],
+    ["🎤", "Speak your diary entry", "Say it, the values land in the right fields.", "diary.html"],
+    ["🪤", "Sticky trap counter", "Photo of the trap, the AI counts the pests.", "sticky-trap-counter.html"],
+    ["🌦️", "Tent weather forecast", "How cold will your tent get the next 3 days?", "tent-weather.html"],
+    ["⚖️", "Pot weight", "Water by weight instead of guessing.", "pot-weight.html"],
+    ["📏", "Stretch calculator", "Will the plant still fit under the light in flower?", "stretch-calculator.html"],
+    ["🔊", "How loud is my tent?", "Measure with your phone, compare with a fridge.", "tent-noise.html"],
   ] : [
-    ["💧", "Dein Gießwasser", "PLZ eingeben: Härte, Calcium, Magnesium und ob du CalMag brauchst.", "duenger-rechner.html#wasserKarte"],
-    ["🚨", "Zeltwächter: Notfall-Alarm", "Leck, Stromausfall und Hitze klingeln auch nachts durch.", "zeltwaechter.html"],
-    ["📷", "Zweites Handy als Kamera 2", "Ein zweites altes Handy per QR-Code koppeln.", "zeltwaechter.html#zwKoppelnBox"],
-    ["📒", "Zeltwerte ins Tagebuch", "Jeden Tag Foto und Klima automatisch im Grow-Tagebuch.", "tagebuch.html"],
-    ["🤖", "Frag dein Zelt", "Fernblick mit Foto: Die KI prüft die letzten 24 Stunden.", "fernblick.html"],
-    ["🌱", "Grow-Zwilling", "Eine Pflanze auf der Startseite, die mit deinem Grow wächst.", "./"],
+    ["🎤", "Tagebuch einsprechen", "Einfach sagen, die Werte landen in den richtigen Feldern.", "tagebuch.html"],
+    ["🪤", "Gelbtafel-Zähler", "Foto der Gelbtafel, die KI zählt die Schädlinge.", "gelbtafel-zaehler.html"],
+    ["🌦️", "Zelt-Wetterbericht", "Wie kalt wird dein Zelt die nächsten 3 Tage?", "zelt-wetter.html"],
+    ["⚖️", "Topf-Waage", "Gießen nach Gewicht statt nach Gefühl.", "topf-waage.html"],
+    ["📏", "Stretch-Rechner", "Passt die Pflanze in der Blüte noch unter die Lampe?", "stretch-rechner.html"],
+    ["📲", "NFC-Sticker am Topf", "Handy dran, „Gegossen“ tippen, fertig.", "tagebuch.html#nfcKarte"],
   ];
 
   let gesehen = null, warSchonDa = false;
