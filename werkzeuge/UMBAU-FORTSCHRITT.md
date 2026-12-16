@@ -15,3 +15,14 @@ am Donnerstag 17.12. hier weitermachen (Erinnerung eingeplant).
 | 5 | Startseite: erster Knopf „Grow starten“, mit Grow „Mein Cockpit“ + Cockpit-Banner oben; Kacheln Grow starten + Cockpit | startseite_neu.py, startseite.js | ✅ 16.12. |
 | 6 | Einfach/Profi-Schalter: im Menü (Fuß) und auf der Startseite (Bereiche-Leiste); Einfach blendet Spezial-Werkzeuge aus, neue Besucher starten mit Einfach | menue.js | ✅ 16.12. |
 | – | Abschluss: alle Schritte in PR 2; nach Merge IndexNow | | ✅ 16.12. (PR) |
+
+## Runde 2 (16.12.2026, „Erledige das alles so wie du willst“)
+
+| Nr | Schritt | Dateien | Status |
+|---|---|---|---|
+| 1 | Neuheiten-Fenster nicht mehr bei Erstbesuch (grow-rechner:modus zählt nicht als Besuch) | neuigkeiten.js | ✅ |
+| 2 | Eine Rechnung für alle: growPlanLesen nimmt zuerst den Grow-Guide (gleiches Modell wie Cockpit). Mein Grow = Reiter „Plan & Termine“ im Cockpit, ohne doppelte Aufgaben und altes Tagebuch-Formular | duenger-vorlagen.js, mein-grow.html, en/my-grow.html, wegweiser.js | ✅ |
+| 3 | Startseite: kein Grow-Guide, Zwilling, Countdown mehr; Banner zeigt „heute gießen · N Aufgaben“ | startseite.js, startseite_neu.py, startseite_quelle_*.html | ✅ |
+| 4 | Cockpit: Reiter Heute / Plan & Termine; Erinnerungen (Push + App-Symbol) zugeklappt; ohne Grow nur der Assistent (Keimdatum-Formular auf Wunsch); Zwilling/Countdown unter dem Schnellzugriff | heute_seite.py, cockpit.js, grow-willkommen.js | ✅ |
+| 5 | Rechner: Ergebnis-Leiste über der App-Leiste, auch nach Scrollen; Erklärtexte unter dem Ergebnis zugeklappt („Mehr erfahren“) | rechner-layout.js | ✅ |
+| 6 | Düngeschema-Wochenseiten: Wochen-Leiste oben, mit Grow „deine Woche“ markiert | schema_wochen.py | ✅ |

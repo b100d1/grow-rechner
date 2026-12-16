@@ -38,35 +38,47 @@
   </header>
 
   <main>
+    <style>.cockpit-reiter{display:flex;gap:.4rem;margin:0 0 1rem;padding:.3rem;border-radius:999px;background:var(--card2,#18261c);border:1px solid var(--border);width:max-content;max-width:100%}
+    .cockpit-reiter a{padding:.45rem 1rem;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem}
+    .cockpit-reiter a[aria-current="page"]{background:var(--accent);color:#0d1a10}
+    .gg-erinnern>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+    .gg-erinnern>summary::-webkit-details-marker{display:none}.gg-erinnern>summary h2{margin:0}
+    .gg-erinnern>summary::after{content:"+";font-size:1.4rem;color:var(--accent)}.gg-erinnern[open]>summary::after{content:"–"}
+    .gg-erinnern>summary small{display:block;color:var(--muted);font-size:.85rem;font-weight:400;margin-top:.2rem}
+    .gg-erinnern h3{margin:1.3rem 0 .4rem}</style>
+    <nav class="cockpit-reiter" aria-label="Cockpit"><a href="heute.html" aria-current="page">Heute</a><a href="mein-grow.html">Plan &amp; Termine</a></nav>
     <div id="ggPlatz" data-offen="1"></div>
 
-    <section class="card" id="ggPush">
-      <h2>📲 Jeden Morgen als Push-Nachricht</h2>
+    <details class="card gg-erinnern" id="ggErinnern">
+      <summary><div><h2>🔔 Erinnerungen einrichten</h2><small>Push-Nachricht am Morgen oder App-Symbol auf dem Handy</small></div></summary>
+    <div id="ggPush">
+      <h3>📲 Jeden Morgen als Push-Nachricht</h3>
       <p style="margin-top:0">Ohne E-Mail und ohne Anmeldung: Dein Handy meldet sich jeden Morgen mit den Aufgaben für heute. <a href="datenschutz.html#push">Datenschutz</a></p>
       <noscript><p>Dafür braucht es JavaScript.</p></noscript>
-    </section>
+    </div>
 
-    <section class="card" id="ggSymbol">
-      <h2>🌱 Als App-Symbol auf den Startbildschirm</h2>
+    <div id="ggSymbol">
+      <h3>🌱 Als App-Symbol auf den Startbildschirm</h3>
       <p style="margin-top:0">Dann öffnet ein Tipp direkt diese Seite, und am Symbol steht, wie viele Aufgaben heute noch offen sind.</p>
       <ul>
         <li><strong>iPhone (Safari):</strong> Teilen-Knopf □↑ antippen → „Zum Home-Bildschirm“ → Hinzufügen.</li>
         <li><strong>Android (Chrome):</strong> Menü ⋮ antippen → „Zum Startbildschirm hinzufügen“ oder „App installieren“.</li>
       </ul>
       <p class="ideal" style="text-align:left;margin-bottom:0">Tipp: Hältst du das Symbol lange gedrückt, kommst du über „Grow-Guide heute“ direkt hierher.</p>
-    </section>
+    </div>
+    </details>
     <script src="grow-guide-kern.js?v=3"></script>
     <script src="grow-profil.js?v=2"></script>
     <script src="grow-guide.js?v=8"></script>
   <script src="ernte-countdown.js?v=1"></script>
   <script src="grow-zwilling.js?v=1"></script>
     <script src="guide-push.js?v=3"></script>
-    <script src="grow-willkommen.js?v=3"></script>
-    <script src="cockpit.js?v=1"></script>
+    <script src="grow-willkommen.js?v=4"></script>
+    <script src="cockpit.js?v=2"></script>
 
     <section class="card passende">
       <h2>Direkt ausrechnen</h2>
-      <ol class="fehler-liste"><li><div><b><a href="mein-grow.html">Mein Grow</a></b><span>Termine und Düngung für den ganzen Grow.</span></div></li><li><div><b><a href="tagebuch.html">Grow-Tagebuch</a></b><span>Werte und Fotos festhalten.</span></div></li><li><div><b><a href="duenger-rechner.html">Dünger-Rechner</a></b><span>Die Düngermenge für diese Woche.</span></div></li></ol>
+      <ol class="fehler-liste"><li><div><b><a href="mein-grow.html">Plan & Termine</a></b><span>Termine und Düngung für den ganzen Grow.</span></div></li><li><div><b><a href="tagebuch.html">Grow-Tagebuch</a></b><span>Werte und Fotos festhalten.</span></div></li><li><div><b><a href="duenger-rechner.html">Dünger-Rechner</a></b><span>Die Düngermenge für diese Woche.</span></div></li></ol>
     </section>
 
     <section class="card faq">
@@ -123,7 +135,7 @@
     <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
   </footer>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
-  <script src="menue.js?v=38"></script>
+  <script src="menue.js?v=39"></script>
   <script src="ui.js"></script>
 </body>
 </html>

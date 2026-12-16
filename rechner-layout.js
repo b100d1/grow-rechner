@@ -2,8 +2,9 @@
 // GROW-RECHNER – Layout für Rechner-Seiten (DE + EN), wird von menue.js nachgeladen
 // ============================================================
 // 1. Am PC (ab 1100 px): Eingaben links, Ergebnis rechts, das Ergebnis läuft beim Scrollen mit.
-// 2. Auf dem Handy: Sobald man etwas eingibt und das Ergebnis nicht zu sehen ist,
-//    zeigt eine kleine Leiste unten das Wichtigste. Antippen springt zum Ergebnis.
+// 2. Auf dem Handy: Sobald man etwas eingibt oder scrollt und das Ergebnis nicht zu sehen ist,
+//    zeigt eine kleine Leiste unten (über der App-Leiste) das Wichtigste. Antippen springt zum Ergebnis.
+// 3. Lange Erklärtexte unter dem Ergebnis sind zugeklappt („Mehr erfahren“), damit die Seite kürzer wird.
 // Rechner-Seiten erkennt das Skript an einer Ergebnis-Karte (.card.ergebnis oder #ergebnis).
 // ============================================================
 (function () {
@@ -54,7 +55,14 @@
   leiste.className = "rl-leiste";
   leiste.hidden = true;
   document.body.appendChild(leiste);
-  let benutzt = false, sichtbar = true;
+  let benutzt = false, sichtbar = true, unterhalb = true;
+  // Über der App-Leiste schweben (die hat einen höheren z-index und würde die Leiste sonst verdecken)
+  function hoehe() {
+    const app = document.querySelector(".app-leiste");
+    const h = app && getComputedStyle(app).display !== "none" && !app.classList.contains("weg") ? app.getBoundingClientRect().height : 0;
+    leiste.style.bottom = h ? `calc(${Math.round(h) + 8}px)` : "";
+  }
+  addEventListener("scroll", () => { if (!benutzt && scrollY > 150) { benutzt = true; aktualisieren(); } }, { passive: true });
 
   // Kurzfassung des Ergebnisses: der größte Wert, sonst die ersten Zeilen
   function kurz() {
@@ -76,13 +84,38 @@
     if (breit.matches || !benutzt || sichtbar) { leiste.hidden = true; return; }
     const text = kurz();
     if (!text) { leiste.hidden = true; return; }
-    leiste.innerHTML = `<span class="rl-l-titel">${EN ? "Result" : "Ergebnis"}</span><span class="rl-l-text"></span><span class="rl-l-pfeil" aria-hidden="true">↓</span>`;
+    hoehe();
+    leiste.innerHTML = `<span class="rl-l-titel">${EN ? "Result" : "Ergebnis"}</span><span class="rl-l-text"></span><span class="rl-l-pfeil" aria-hidden="true">${unterhalb ? "↓" : "↑"}</span>`;
     leiste.querySelector(".rl-l-text").textContent = text.length > 70 ? text.slice(0, 68) + " …" : text;
     leiste.setAttribute("aria-label", (EN ? "Jump to result: " : "Zum Ergebnis: ") + text);
     leiste.hidden = false;
   }
-  new IntersectionObserver(e => { sichtbar = e[0].isIntersecting; aktualisieren(); }, { threshold: 0.15 }).observe(ergebnis);
+  new IntersectionObserver(e => { sichtbar = e[0].isIntersecting; unterhalb = e[0].boundingClientRect.top > 0; aktualisieren(); }, { threshold: 0.15 }).observe(ergebnis);
+  new MutationObserver(() => { if (!leiste.hidden) aktualisieren(); }).observe(ergebnis, { childList: true, subtree: true, characterData: true });
   main.addEventListener("input", e => { if (eingaben.some(k => k.contains(e.target))) { benutzt = true; setTimeout(aktualisieren, 60); } });
   main.addEventListener("click", e => { if (e.target.closest(".segment button, .segment-knopf") && eingaben.some(k => k.contains(e.target))) { benutzt = true; setTimeout(aktualisieren, 60); } });
   leiste.addEventListener("click", () => { ergebnis.scrollIntoView({ behavior: "smooth", block: "start" }); leiste.hidden = true; });
+
+  // ---------- 3. Lange Erklärtexte unter dem Ergebnis zuklappen ----------
+  // Nur reine Textkarten (keine Eingaben, Tabellen, Grafiken, keine per Skript gefüllten Bereiche).
+  // FAQ, Passt dazu, Empfehlungen und Newsletter bleiben, wie sie sind. Der Text bleibt im HTML (für Suchmaschinen).
+  const AUSNAHMEN = ".faq, .passende, .passt-dazu, .nl-hinweis, [data-newsletter], #empfehlungen, .ergebnis, .teilen-box, [hidden]";
+  const stil = document.createElement("style");
+  stil.textContent = `.rl-zu > .rl-weg{display:none!important}.rl-mehr{display:inline-flex;align-items:center;gap:.3rem;margin:.6rem 0 0;padding:.45rem .9rem;border-radius:999px;border:1px solid var(--border);background:none;color:var(--accent);font:inherit;font-weight:600;cursor:pointer}`;
+  document.head.appendChild(stil);
+  for (let el = ergebnis.nextElementSibling; el; el = el.nextElementSibling) {
+    if (!el.matches("section.card") || el.matches(AUSNAHMEN)) continue;
+    if (el.querySelector("input, select, textarea, button, canvas, table, svg, iframe, img, [id]")) continue;
+    if (el.innerText.length < 500) continue;
+    const kinder = [...el.children];
+    const erstesP = kinder.findIndex((k, i) => i > 0 && k.matches("p, ul, ol"));
+    if (erstesP < 0 || erstesP >= kinder.length - 1) continue;
+    kinder.slice(erstesP + 1).forEach(k => k.classList.add("rl-weg"));
+    el.classList.add("rl-zu");
+    const knopf = document.createElement("button");
+    knopf.type = "button"; knopf.className = "rl-mehr"; knopf.setAttribute("aria-expanded", "false");
+    knopf.textContent = EN ? "Read more ▾" : "Mehr erfahren ▾";
+    knopf.addEventListener("click", () => { el.classList.remove("rl-zu"); knopf.remove(); });
+    el.appendChild(knopf);
+  }
 })();

@@ -869,6 +869,27 @@ function vorlageBerechnen(key, o) {
 // Liest nur Werte, die der Besucher im Erntezeit-Rechner selbst mit
 // "Werte auf diesem Gerät merken" gespeichert hat (localStorage, bleibt auf dem Gerät).
 function growPlanLesen() {
+  // 1) Laufender Grow aus dem Grow-Guide/Assistenten: gleiches Modell wie das Cockpit (grow-guide-kern.js),
+  //    damit Cockpit, Mein Grow und Rechner überall dieselbe Woche und dasselbe Erntedatum zeigen.
+  try {
+    const g = JSON.parse(localStorage.getItem("grow-rechner:guide") || "null");
+    if (g && g.an !== false && g.start && !g.beendet && !g.geloescht) {
+      const tag0 = s => { const [j, m, t] = String(s).slice(0, 10).split("-").map(Number); return new Date(j, m - 1, t); };
+      const h = new Date(), heute = new Date(h.getFullYear(), h.getMonth(), h.getDate()), s0 = tag0(g.start);
+      const tage = Math.round((heute - s0) / 86400000);
+      if (!isNaN(tage)) {
+        let veg;
+        if (g.auto) veg = 28;
+        else if (g.outdoor) { const b = new Date(s0.getFullYear(), 6, 31); veg = Math.max(21, Math.round((b - s0) / 86400000)); }
+        else {
+          const bt = g.bluete ? Math.round((tag0(g.bluete) - s0) / 86400000) : NaN;
+          veg = Number.isFinite(bt) && bt >= 14 ? bt : Math.max(35, tage + 1);
+        }
+        return { tage, veg, ernte: g.auto ? 77 : veg + 63, auto: !!g.auto, quelle: "guide" };
+      }
+    }
+  } catch (e) {}
+  // 2) Sonst: gespeicherter Zeitplan aus dem Erntezeit-Rechner
   let roh = null;
   try {
     const basis = location.pathname.replace(/(en\/)?[^/]*$/, "");
@@ -889,7 +910,7 @@ function growPlanLesen() {
   // Gleiches Modell wie im Erntezeit-Rechner: Autoflower blühen ab Tag 28
   const veg = auto ? 28 : (parseInt(q.get("wachstum")) || 5) * 7;
   const ernte = auto ? (parseInt(q.get("gesamt")) || 11) * 7 : veg + (parseInt(q.get("bluete")) || 9) * 7;
-  return { tage, veg, ernte };
+  return { tage, veg, ernte, auto };
 }
 
 // Welche Zeile der Vorlage passt zum heutigen Tag?

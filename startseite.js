@@ -65,7 +65,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const heute = new Date(); heute.setHours(12, 0, 0, 0);
   const tageSeit = s => Math.round((heute - new Date(s + "T12:00:00")) / 86400000);
   const g = lies("grow-rechner:guide"), profil = lies("grow-rechner:profil") || {};
-  let tag = null, ernte = null, phase = "";
+  let tag = null, ernte = null, phase = "", offen = null, giessen = false;
 
   let trockenText = null;                                         // beendeter Grow: Banner nur während der geführten Trocknung
   if (g && g.beendet) {
@@ -76,6 +76,11 @@ document.addEventListener("DOMContentLoaded", function () {
     tag = tageSeit(g.start);
     const r = GROWGUIDE.tag({ tage: Math.max(0, tag), auto: g.auto, outdoor: !!g.outdoor, startDatum: g.start, bluete: g.bluete ? tageSeit(g.start) - tageSeit(g.bluete) : null, medium: g.medium, lang: EN ? "en" : "de" });
     phase = r.phase.name; ernte = r.phasen[r.phasen.length - 1].von;
+    // Kurz-Zusammenfassung für heute (gleiche Regeln wie grow-guide.js): offene Aufgaben und Gießtag
+    const hISO = [heute.getFullYear(), String(heute.getMonth() + 1).padStart(2, "0"), String(heute.getDate()).padStart(2, "0")].join("-");
+    const erl = g.erledigt || {};
+    offen = (r.aufgaben || []).filter(a => !(a.einmal && erl[a.id]) && erl[a.id] !== hISO).length;
+    giessen = !!g.giessAlle && (!g.giessZuletzt || tageSeit(g.giessZuletzt) >= g.giessAlle);
   } else {
     let roh = null;
     try {
@@ -98,12 +103,14 @@ document.addEventListener("DOMContentLoaded", function () {
   const text = trockenText ? `<b>${trockenText}</b>` : tag < 0 ? (EN ? `starts in <b>${-tag} days</b>` : `startet in <b>${-tag} Tagen</b>`)
     : tag >= ernte ? (EN ? `Day <b>${tag}</b> · harvest time 🎉` : `Tag <b>${tag}</b> · Erntezeit 🎉`)
     : (EN ? `Day <b>${tag}</b> · ${phase} · about ${ernte - tag} days to harvest` : `Tag <b>${tag}</b> · ${phase} · noch ca. ${ernte - tag} Tage bis zur Ernte`);
+  const heuteZeile = [giessen ? (EN ? "💧 watering day" : "💧 heute gießen") : "",
+    offen ? (EN ? `✅ ${offen} ${offen === 1 ? "task" : "tasks"} today` : `✅ ${offen} ${offen === 1 ? "Aufgabe" : "Aufgaben"} heute`) : offen === 0 ? (EN ? "✅ all done today" : "✅ heute alles erledigt") : ""].filter(Boolean).join(" · ");
   const ziel = EN ? "today.html" : "heute.html";
   const name = String(profil.name || (g && g.name) || (EN ? "Your grow" : "Dein Grow")).replace(/[<>&"]/g, "");
   const banner = document.createElement("a");
   banner.className = "n-cockpit";
   banner.href = ziel;
-  banner.innerHTML = `<span class="n-cockpit-sym" aria-hidden="true">🌱</span><span><small>${EN ? "Welcome back" : "Willkommen zurück"} · ${name}</small><b>${text}</b></span><em>${EN ? "Cockpit →" : "Cockpit →"}</em>`;
+  banner.innerHTML = `<span class="n-cockpit-sym" aria-hidden="true">🌱</span><span><small>${EN ? "Welcome back" : "Willkommen zurück"} · ${name}</small><b>${text}</b>${heuteZeile ? `<i class="n-cockpit-heute">${heuteZeile}</i>` : ""}</span><em>${EN ? "Cockpit →" : "Cockpit →"}</em>`;
   if (held) {
     held.appendChild(banner);
     const erster = held.querySelector(".n-schnell a");
@@ -112,6 +119,6 @@ document.addEventListener("DOMContentLoaded", function () {
   const stil = document.createElement("style");
   stil.textContent = `.n-cockpit{position:relative;display:flex;align-items:center;gap:.8rem;margin-top:1.1rem;padding:.9rem 1rem;border-radius:18px;border:1px solid var(--accent);background:rgba(155,225,93,.08);color:var(--text);text-decoration:none}
     .n-cockpit:hover{background:rgba(155,225,93,.14)}.n-cockpit-sym{font-size:1.8rem}.n-cockpit>span:nth-child(2){flex:1;min-width:0}
-    .n-cockpit small{display:block;color:var(--muted);font-size:.8rem}.n-cockpit b{font-weight:600;color:var(--text)}.n-cockpit b b{font-weight:800}.n-cockpit em{font-style:normal;font-weight:700;color:var(--accent);white-space:nowrap}`;
+    .n-cockpit small{display:block;color:var(--muted);font-size:.8rem}.n-cockpit b{font-weight:600;color:var(--text)}.n-cockpit b b{font-weight:800}.n-cockpit-heute{display:block;font-style:normal;font-size:.88rem;color:var(--accent);margin-top:.2rem}.n-cockpit em{font-style:normal;font-weight:700;color:var(--accent);white-space:nowrap}`;
   document.head.appendChild(stil);
 });

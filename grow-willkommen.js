@@ -49,7 +49,12 @@
   } else if (!guide || !guide.an) {
     karte.innerHTML = `<h2 style="margin-top:0">🚀 ${t("Neu hier? In 2 Minuten eingerichtet", "New here? Set up in 2 minutes")}</h2>
       <p style="margin-top:0">${t("Beantworte ein paar einfache Fragen zu Zelt, Lampe, Dünger und Start. Danach sind Grow-Guide, Tagebuch und alle Rechner passend eingerichtet.", "Answer a few simple questions about tent, light, nutrients and start. Then the grow guide, diary and all calculators are set up to match.")}</p>
-      <p style="margin-bottom:0"><a class="teilen-knopf" href="${L.start}">${t("Grow starten", "Start your grow")} →</a></p>`;
+      <p style="margin-bottom:0"><a class="teilen-knopf" href="${L.start}">${t("Grow starten", "Start your grow")} →</a></p>
+      <p class="ideal" style="text-align:left;margin:.9rem 0 0"><button type="button" class="zuruecksetzen" data-gw="nurdatum">${t("Pflanzen stehen schon? Nur Keimdatum eintragen", "Plants already growing? Just enter the germination date")}</button></p>`;
+    // Ohne Grow nur EIN Weg: der Assistent. Das Kurz-Formular des Grow-Guides und die Erinnerungen erst auf Wunsch zeigen.
+    platz.hidden = true;
+    const er = document.getElementById("ggErinnern"); if (er) er.hidden = true;
+    platz.addEventListener("click", e => { if (e.target.dataset && e.target.dataset.gg === "los") { karte.remove(); if (er) er.hidden = false; } });
   } else return;
 
   const main = platz.closest("main") || platz.parentNode;   // ganz oben, vor Grow-Zwilling und Countdown
@@ -63,6 +68,7 @@
   karte.addEventListener("click", e => {
     const k = e.target.closest("[data-gw]"); if (!k) return;
     if (k.dataset.gw === "zu") karte.remove();
-    if (k.dataset.gw === "push") { const z = document.getElementById("ggPush"); if (z) { e.preventDefault(); z.scrollIntoView({ behavior: "smooth", block: "start" }); } }
+    if (k.dataset.gw === "push") { const z = document.getElementById("ggPush"); if (z) { e.preventDefault(); const d = z.closest("details"); if (d) d.open = true; z.scrollIntoView({ behavior: "smooth", block: "start" }); } }
+    if (k.dataset.gw === "nurdatum") { platz.hidden = false; k.closest("p").remove(); platz.scrollIntoView({ behavior: "smooth", block: "start" }); }
   });
 })();

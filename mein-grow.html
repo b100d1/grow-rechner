@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ============================================================
-  GROW-RECHNER – Mein Grow (persönliche Übersicht + Tagebuch)
+  GROW-RECHNER – Mein Grow: Plan & Termine (Reiter im Cockpit, Tagebuch steht in tagebuch.html)
   ============================================================
   Liest die Werte, die der Besucher in den Rechnern selbst mit
   "Werte auf diesem Gerät merken" gespeichert hat (localStorage), und rechnet
@@ -12,8 +12,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mein Grow – Übersicht &amp; Grow-Tagebuch | Grow-Rechner</title>
-  <meta name="description" content="Dein Grow auf einen Blick: aktueller Tag und Phase, heutige Düngermenge, Gießmenge, Klima, nächste Termine und ein einfaches Grow-Tagebuch – gespeichert nur auf deinem Gerät.">
+  <title>Mein Grow: Plan &amp; Termine | Grow-Rechner</title>
+  <meta name="description" content="Teil deines Cockpits: nächste Termine, heutige Düngermenge, Gießmenge und Klima für deinen laufenden Grow, gespeichert nur auf deinem Gerät.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://grow-rechner.com/mein-grow.html">
   <link rel="alternate" hreflang="de" href="https://grow-rechner.com/mein-grow.html">
@@ -24,16 +24,20 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#2f5e3b">
+<style>.cockpit-reiter{display:flex;gap:.4rem;margin:.9rem 0 0;padding:.3rem;border-radius:999px;background:var(--card2,#18261c);border:1px solid var(--border);width:max-content;max-width:100%}
+.cockpit-reiter a{padding:.45rem 1rem;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem}
+.cockpit-reiter a[aria-current="page"]{background:var(--accent);color:#0d1a10}</style>
 </head>
 
 <body>
   <nav class="kopfleiste" aria-label="Hauptmenü">
     <a class="marke" href="./"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span>Grow-Rechner</span></a>
-    <div class="nav-links sprache"><a href="setup-planer.html">Setup-Planer</a><a href="mein-grow.html">Mein Grow</a><a href="diagnose.html">Diagnose</a><a href="ratgeber.html">Ratgeber</a><a class="sprache-link" href="en/my-grow.html" hreflang="en" lang="en">English</a></div>
+    <div class="nav-links sprache"><a href="setup-planer.html">Setup-Planer</a><a href="heute.html">Cockpit</a><a href="diagnose.html">Diagnose</a><a href="ratgeber.html">Ratgeber</a><a class="sprache-link" href="en/my-grow.html" hreflang="en" lang="en">English</a></div>
   </nav>
   <header>
-    <h1>Mein Grow</h1>
-    <p>Dein Grow auf einen Blick: Tag, Phase, heutige Düngung, Gießmenge und die nächsten Termine.</p>
+    <h1>Plan &amp; Termine</h1>
+    <p>Teil deines Cockpits: nächste Termine, heutige Düngung, Gießen und Klima. Die Aufgaben für heute stehen unter „Heute“.</p>
+    <nav class="cockpit-reiter" aria-label="Cockpit"><a href="heute.html">Heute</a><a href="mein-grow.html" aria-current="page">Plan &amp; Termine</a></nav>
   </header>
 
   <main>
@@ -46,12 +50,10 @@
       <div class="ideal" id="ernteText" style="margin-top:0"></div>
     </section>
 
-    <!-- Aufgaben für die aktuelle Woche (wochenaufgaben.js) -->
-    <section class="card" id="aufgabenKarte" hidden></section>
 
     <!-- Wird angezeigt, solange noch kein Zeitplan gespeichert ist -->
     <section class="card" id="einrichten" hidden>
-      <h2>So richtest du „Mein Grow“ ein</h2>
+      <h2>Noch kein Grow angelegt</h2>
       <p style="margin-top:0">Beantworte ein paar einfache Fragen zu Zelt, Lampe, Dünger und Start. Danach siehst du hier jeden Tag deinen Stand, die Aufgaben und die heutige Düngermenge.</p>
       <p><a class="teilen-knopf" href="grow-starten.html">🚀 Grow starten (2 Minuten)</a></p>
       <p class="ideal" style="margin-top:0">Noch keine Ausrüstung? Der <a href="setup-planer.html"><strong>Setup-Planer</strong></a> stellt dir die komplette Einkaufsliste für dein Zelt zusammen.</p>
@@ -90,27 +92,11 @@
       <p class="ideal" id="giessKlimaHinweis"></p>
     </section>
 
-    <!-- ======== 5. TAGEBUCH ======== -->
-    <section class="card" id="tagebuch">
+    <!-- ======== 5. TAGEBUCH (nur Verweis, Einträge macht das Grow-Tagebuch) ======== -->
+    <section class="card">
       <h2>Grow-Tagebuch</h2>
-      <p class="ideal" style="margin-top:0"><strong>Neu:</strong> Das <a href="tagebuch.html">Grow-Tagebuch 2.0</a> mit mehreren Grows, Zielwerten pro Genetik, Verlaufskurven und Fotos. Deine Einträge von hier werden dort automatisch übernommen.</p>
-      <div class="eingaben">
-        <div><label for="tbDatum">Datum</label><input id="tbDatum" type="date"></div>
-        <div><label for="tbWasser">Gegossen <small>(Liter, optional)</small></label><input id="tbWasser" type="number" step="0.1" inputmode="decimal"></div>
-        <div><label for="tbEc">EC <small>(optional)</small></label><input id="tbEc" type="number" step="0.1" inputmode="decimal"></div>
-        <div><label for="tbPh">pH <small>(optional)</small></label><input id="tbPh" type="number" step="0.1" inputmode="decimal"></div>
-      </div>
-      <div style="margin-top:1rem">
-        <label for="tbText">Notiz</label>
-        <textarea id="tbText" rows="3" placeholder="z. B. Auf 12/12 umgestellt, erste Blütenhärchen, Pflanze 2 hochgebunden …"></textarea>
-      </div>
-      <p style="margin-bottom:0"><button type="button" class="teilen-knopf" id="tbSpeichern">+ Eintrag speichern</button> <span class="teilen-info" id="tbInfo"></span></p>
-      <div id="tbListe" style="margin-top:1.2rem"></div>
-      <div class="merken-leiste" style="justify-content:flex-start">
-        <button type="button" class="zuruecksetzen" id="tbExport">⬇️ Als Datei exportieren</button>
-        <button type="button" class="zuruecksetzen" id="tbLoeschen">🗑️ Alle Einträge löschen</button>
-      </div>
-      <p class="ideal" style="font-size:.85rem">🔒 Deine Einträge werden <strong>nur auf diesem Gerät</strong> im Browser gespeichert und nirgendwohin übertragen. Wenn du die Browserdaten löschst, sind sie weg, also exportiere sie ab und zu als Sicherung.</p>
+      <p style="margin-top:0">Gießen, EC, pH, Fotos und Notizen trägst du im <a href="tagebuch.html">Grow-Tagebuch</a> ein. Ältere Einträge von dieser Seite sind dort schon drin.</p>
+      <p style="margin-bottom:0"><a class="teilen-knopf" style="display:inline-block;text-decoration:none" href="tagebuch.html">📓 Grow-Tagebuch öffnen</a></p>
     </section>
   </main>
 
@@ -121,7 +107,7 @@
     <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
   </footer>
 
-  <script src="duenger-vorlagen.js?v=6"></script>
+  <script src="duenger-vorlagen.js?v=7"></script>
   <script>
     // ============================================================
     // JAVASCRIPT – Mein Grow
@@ -148,7 +134,7 @@
     // ---------- 1. Status & Termine ----------
     const plan = growPlanLesen();
     const ernteQ = gespeichert("erntezeit-rechner.html") || gespeichert("en/harvest-calculator.html");
-    const istAuto = ernteQ && ernteQ.get("typ") === "auto";
+    const istAuto = plan && plan.auto !== undefined ? plan.auto : !!(ernteQ && ernteQ.get("typ") === "auto");
 
     if (!plan) {
       document.getElementById("tag").textContent = "Noch kein Grow";
@@ -206,6 +192,10 @@
         // Eigene Dünger
         const staerke = parseFloat(q.get("staerke")) || 0;
         const liste = (q.get("duenger") || "").split("|").filter(Boolean).map(t => { const [n, ml] = t.split("~"); return { n, ml: parseFloat(ml) || 0 }; });
+        if (!liste.length || !staerke) {
+          el.innerHTML = '<p class="ideal" style="margin-top:0">Trag deine Dünger einmal im <a href="duenger-rechner.html">Dünger-Rechner</a> ein und setz „Werte merken“. Dann steht hier jeden Tag die passende Menge.</p>';
+          return;
+        }
         el.innerHTML = `<p class="ideal" style="margin-top:0">Deine eigenen Dünger · ${zahl(liter, liter % 1 ? 1 : 0)} Liter · ${staerke} % Stärke (zuletzt gespeichert)</p>` +
           liste.map(d => `<div class="balken-kopf" style="padding:.55rem 0;border-bottom:1px solid var(--border)"><span>${sicher(d.n)}</span><span><b style="font-size:1.3rem">${zahl(d.ml * liter * staerke / 100)}</b> ml</span></div>`).join("") +
           '<p style="margin-bottom:0"><a href="duenger-rechner.html">Im Dünger-Rechner anpassen →</a></p>';
@@ -243,63 +233,6 @@
       document.getElementById("giessKlimaHinweis").innerHTML = hinweise.join(" · ");
     })();
 
-    // ---------- 4. Tagebuch ----------
-    const TB_KEY = "grow-rechner:tagebuch";
-    const tbLaden = () => { try { return JSON.parse(localStorage.getItem(TB_KEY) || "[]"); } catch (e) { return []; } };
-    const tbSichern = liste => { try { localStorage.setItem(TB_KEY, JSON.stringify(liste)); return true; } catch (e) { return false; } };
-    const lies = id => document.getElementById(id).value.trim();
-    const zahlText = (w, einheit = "") => w === "" || w === null || w === undefined ? "" : zahl(parseFloat(w), 1) + einheit;
-
-    function tbZeichnen() {
-      const liste = tbLaden().sort((a, b) => b.datum.localeCompare(a.datum) || b.id - a.id);
-      document.getElementById("tbListe").innerHTML = liste.length ? liste.map(e => {
-        const [j, m, t] = e.datum.split("-").map(Number);
-        const werte = [e.wasser !== "" ? `🚿 ${zahlText(e.wasser, e.einheit === "gal" ? " gal" : " l")}` : "", e.ec !== "" ? `EC ${zahlText(e.ec)}` : "", e.ph !== "" ? `pH ${zahlText(e.ph)}` : ""].filter(Boolean).join(" · ");
-        return `<div class="schritt" style="border-left-color:var(--accent)">
-          <div class="schritt-kopf"><b>${datumKurz(new Date(j, m - 1, t))}${e.tag !== null && e.tag !== undefined ? ` · Tag ${e.tag}` : ""}</b>
-            <button type="button" class="zuruecksetzen" data-loeschen="${e.id}" aria-label="Eintrag löschen">✕</button></div>
-          ${werte ? `<div class="schritt-info">${werte}</div>` : ""}
-          ${e.text ? `<div style="white-space:pre-wrap">${sicher(e.text)}</div>` : ""}
-        </div>`;
-      }).join("") : '<p class="ideal">Noch keine Einträge. Notiere z. B., wann du gegossen, gedüngt oder umgestellt hast.</p>';
-    }
-
-    document.getElementById("tbDatum").value = alsText(heute);
-    document.getElementById("tbSpeichern").addEventListener("click", () => {
-      const datum = lies("tbDatum") || alsText(heute);
-      const e = { id: Date.now(), datum, wasser: lies("tbWasser"), einheit: "l", ec: lies("tbEc"), ph: lies("tbPh"), text: lies("tbText") };
-      if (!e.wasser && !e.ec && !e.ph && !e.text) { document.getElementById("tbInfo").textContent = "Bitte mindestens ein Feld ausfüllen."; return; }
-      if (plan) { const [j, m, t] = datum.split("-").map(Number); e.tag = plan.tage - Math.round((heute - new Date(j, m - 1, t)) / TAG); } else e.tag = null;
-      const liste = tbLaden(); liste.push(e);
-      if (!tbSichern(liste)) { document.getElementById("tbInfo").textContent = "⚠️ Speichern nicht möglich (Browser-Speicher gesperrt?)."; return; }
-      for (const id of ["tbWasser", "tbEc", "tbPh", "tbText"]) document.getElementById(id).value = "";
-      document.getElementById("tbInfo").textContent = "✓ Gespeichert";
-      setTimeout(() => document.getElementById("tbInfo").textContent = "", 2500);
-      tbZeichnen();
-    });
-    document.getElementById("tbListe").addEventListener("click", e => {
-      const id = e.target.dataset.loeschen; if (!id) return;
-      if (!confirm("Diesen Eintrag löschen?")) return;
-      tbSichern(tbLaden().filter(x => String(x.id) !== id)); tbZeichnen();
-    });
-    document.getElementById("tbLoeschen").addEventListener("click", () => {
-      if (!tbLaden().length || !confirm("Wirklich alle Tagebuch-Einträge löschen? Das kann nicht rückgängig gemacht werden.")) return;
-      try { localStorage.removeItem(TB_KEY); } catch (e) {}
-      tbZeichnen();
-    });
-    document.getElementById("tbExport").addEventListener("click", () => {
-      const liste = tbLaden().sort((a, b) => a.datum.localeCompare(b.datum) || a.id - b.id);
-      if (!liste.length) return;
-      // CSV mit Semikolon (öffnet sich in deutschem Excel/LibreOffice direkt richtig)
-      const feld = t => `"${String(t ?? "").replace(/"/g, '""')}"`;
-      const csv = ["Datum;Tag;Gegossen;Einheit;EC;pH;Notiz", ...liste.map(e => [e.datum, e.tag ?? "", e.wasser, e.wasser !== "" ? (e.einheit === "gal" ? "gal" : "l") : "", e.ec, e.ph, e.text].map(feld).join(";"))].join("\r\n");
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
-      a.download = `grow-tagebuch-${alsText(heute)}.csv`;
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    });
-    tbZeichnen();
   </script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
   <script src="verein-kern.js?v=3"></script>
@@ -333,10 +266,9 @@
       });
     })();
   </script>
-  <script src="wochenaufgaben.js?v=4"></script>
   <script src="grow-karte.js?v=1"></script>
   <script src="newsletter.js?v=3"></script>
-  <script src="menue.js?v=38"></script>
+  <script src="menue.js?v=39"></script>
   <script src="ui.js"></script>
 </body>
 </html>

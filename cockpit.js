@@ -6,6 +6,16 @@
 // Liest grow-rechner:guide und grow-rechner:profil, braucht grow-guide-kern.js (GROWGUIDE). Schreibt nichts.
 // Steht unter dem Grow-Guide (#ggPlatz), damit die Aufgaben von heute oben bleiben.
 // ============================================================
+// Erinnerungen (Push + App-Symbol) stehen zugeklappt in <details id="ggErinnern">:
+// bei Links auf #ggPush / #ggSymbol (auch von anderen Seiten) automatisch aufklappen.
+(function () {
+  const box = document.getElementById("ggErinnern");
+  if (!box) return;
+  const auf = () => { if (/^#gg(Push|Symbol|Erinnern)$/.test(location.hash)) { box.open = true; const z = document.querySelector(location.hash); if (z) setTimeout(() => z.scrollIntoView({ block: "start" }), 50); } };
+  auf(); window.addEventListener("hashchange", auf);
+  document.addEventListener("click", e => { const a = e.target.closest && e.target.closest('a[href$="#ggPush"],a[href$="#ggSymbol"]'); if (a) box.open = true; }, true);
+})();
+
 (function () {
   "use strict";
   const platz = document.getElementById("ggPlatz");
@@ -82,6 +92,11 @@
     <h2 class="ck-unter">🧰 ${t("Passt gerade", "Useful right now")} <small>${r.phase.name}</small></h2>
     <ul class="ck-werkzeuge">${liste.map(([sym, name, warum, ziel]) => `<li><a href="${L(ziel)}"><span aria-hidden="true">${sym}</span><b>${name}</b><small>${warum}</small></a></li>`).join("")}</ul>`;
   platz.parentNode.insertBefore(karte, platz.nextSibling);
+  // Aufgaben von heute zuerst: Grow-Zwilling und Ernte-Countdown kommen unter den Schnellzugriff
+  let nach = karte;
+  for (const el of [document.querySelector(".zw-box"), document.getElementById("countdown")]) {
+    if (el && el.parentNode) { nach.parentNode.insertBefore(el, nach.nextSibling); nach = el; }
+  }
 
   const stil = document.createElement("style");
   stil.textContent = `.ck-schnell{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:.5rem}

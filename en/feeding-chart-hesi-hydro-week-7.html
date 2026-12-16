@@ -39,6 +39,18 @@
 
   <main>
     <section class="card ergebnis">
+      <nav class="wo-leiste" aria-label="Weeks" data-key="hesi-hydro"><a href="feeding-chart-hesi-hydro-week-1.html" data-index="0" title="Clone / seedling (18 h light)">🌱1</a><a href="feeding-chart-hesi-hydro-week-2.html" data-index="1" title="Veg – week 1">🌱2</a><a href="feeding-chart-hesi-hydro-week-3.html" data-index="2" title="Veg – week 2">🌱3</a><a href="feeding-chart-hesi-hydro-week-4.html" data-index="3" title="Flower – week 1">🌸1</a><a href="feeding-chart-hesi-hydro-week-5.html" data-index="4" title="Flower – week 2">🌸2</a><a href="feeding-chart-hesi-hydro-week-6.html" data-index="5" title="Flower – week 3">🌸3</a><a href="feeding-chart-hesi-hydro-week-7.html" data-index="6" title="Flower – week 4" aria-current="page">🌸4</a><a href="feeding-chart-hesi-hydro-week-8.html" data-index="7" title="Flower – week 5">🌸5</a><a href="feeding-chart-hesi-hydro-week-9.html" data-index="8" title="Flower – week 6">🌸6</a><a href="feeding-chart-hesi-hydro-week-10.html" data-index="9" title="Flower – week 7">🌸7</a></nav>
+      <p class="wo-legende">🌱 Veg · 🌸 Flower<span class="wo-deine" hidden> · <b>●</b> your week</span></p>
+      <style>.wo-leiste{display:flex;gap:.35rem;overflow-x:auto;padding:.2rem 0 .4rem;margin:0 0 .2rem;scrollbar-width:thin}
+      .wo-leiste a{flex:none;min-width:2.9rem;padding:.4rem .5rem;border-radius:10px;border:1px solid var(--border);text-align:center;text-decoration:none;color:var(--text);font-weight:700;font-size:.9rem}
+      .wo-leiste a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#0d1a10}
+      .wo-leiste a.wo-meine{box-shadow:0 0 0 2px var(--accent) inset}.wo-legende{margin:0 0 1rem;font-size:.8rem;color:var(--muted)}.wo-legende b{color:var(--accent)}</style>
+      <script>(function(){try{if(!localStorage.getItem("grow-rechner:guide"))return;}catch(e){return;}
+        var s=document.createElement("script");s.src="../duenger-vorlagen.js?v=7";s.onload=function(){
+        var n=document.querySelector(".wo-leiste");if(!n||typeof growPlanWoche!=="function")return;
+        var w=growPlanWoche(n.dataset.key,growPlanLesen());if(!w||w.vorbei||w.index==null)return;
+        var a=n.querySelector('[data-index="'+w.index+'"]');if(!a)return;a.classList.add("wo-meine");a.title+=" (your week)";
+        document.querySelector(".wo-deine").hidden=false;};document.head.appendChild(s);})();</script>
       <h2 style="margin-top:0">How much goes into the water</h2>
       <div class="tabelle-wrapper"><table class="info-tabelle"><tr><th>Product</th><th>1 L</th><th>10 L</th><th>1 gal</th><th>5 gal</th></tr><tr><td><strong>Hydro Blüte</strong><br><small>ml</small></td><td>5</td><td>50</td><td>18.9</td><td>94.6</td></tr><tr><td><strong>PK 13/14</strong><br><small>ml</small></td><td>0.2</td><td>2.5</td><td>0.9</td><td>4.7</td></tr><tr><td><strong>SuperVit</strong> <small>(optional)</small><br><small>drops</small></td><td>0.2</td><td>2.2</td><td>0.8</td><td>4.2</td></tr><tr><td><strong>PowerZyme</strong> <small>(optional)</small><br><small>ml</small></td><td>2</td><td>20</td><td>7.6</td><td>37.9</td></tr><tr><td><strong>Boost</strong> <small>(optional)</small><br><small>ml</small></td><td>2</td><td>20</td><td>7.6</td><td>37.9</td></tr></table></div>
       
@@ -108,7 +120,7 @@
     <br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
   </footer>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
-  <script src="../menue.js?v=38"></script>
+  <script src="../menue.js?v=39"></script>
   <script src="../ui.js"></script>
 </body>
 </html>

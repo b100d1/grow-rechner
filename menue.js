@@ -181,15 +181,15 @@
   document.body.appendChild(s);
   // Rechner-Layout: zweispaltig am PC, Ergebnis-Leiste auf dem Handy
   const r = document.createElement("script");
-  r.src = ich.src.replace(/menue\.js(\?.*)?$/, "rechner-layout.js?v=1"); r.defer = true;
+  r.src = ich.src.replace(/menue\.js(\?.*)?$/, "rechner-layout.js?v=2"); r.defer = true;
   const w = document.createElement("script");
-  w.src = ich.src.replace(/menue\.js(\?.*)?$/, "wegweiser.js?v=6"); w.defer = true; document.head.appendChild(w);
+  w.src = ich.src.replace(/menue\.js(\?.*)?$/, "wegweiser.js?v=7"); w.defer = true; document.head.appendChild(w);
   const a = document.createElement("script");
   a.src = ich.src.replace(/menue\.js(\?.*)?$/, "animationen.js?v=2"); a.defer = true; document.head.appendChild(a);
   document.body.appendChild(r);
   // Einmaliger Hinweis „Neu seit deinem letzten Besuch“
   const n = document.createElement("script");
-  n.src = ich.src.replace(/menue\.js(\?.*)?$/, "neuigkeiten.js?v=8"); n.defer = true; document.head.appendChild(n);
+  n.src = ich.src.replace(/menue\.js(\?.*)?$/, "neuigkeiten.js?v=9"); n.defer = true; document.head.appendChild(n);
   // Meine Startseite: Kacheln auf der Startseite, Stern auf den Rechner-Seiten
   if (window.__msName || document.body.classList.contains("neu-start")) {
     const m = document.createElement("script");

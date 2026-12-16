@@ -251,7 +251,7 @@ def sprach_inhalt(en):
       </ul>
       <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">{t("Die Spracherkennung macht dein Browser. Bei Chrome läuft sie über Google, bei Safari über Apple. Dünger- und VPD-Fragen rechnet die Seite selbst, nur andere Fragen gehen als Text an unsere KI. <a href=\'datenschutz.html#sprache\'>Datenschutz</a>", "Speech recognition is done by your browser. In Chrome it runs via Google, in Safari via Apple. Nutrient and VPD questions are calculated by the page itself, only other questions go to our AI as text. <a href=\'privacy.html#voice\'>Privacy</a>")}</p>
     </section>
-    <script src="{p}duenger-vorlagen.js?v=6"></script>
+    <script src="{p}duenger-vorlagen.js?v=7"></script>
     <script src="{p}sprache.js?v=2"></script>'''
 
 
@@ -623,7 +623,7 @@ def assistent_inhalt(en):
       <p style="margin-top:0">{t("Du landest in deinem <a href=\'heute.html\'>Cockpit</a>: Tag, Phase, deine Aufgaben für heute und die Werkzeuge, die jetzt passen. Dein Grow steht im <a href=\'tagebuch.html\'>Tagebuch</a>, und der <a href=\'duenger-rechner.html\'>Dünger-Rechner</a> kennt deinen Dünger und deine Woche.", "You land in your <a href=\'today.html\'>cockpit</a>: day, phase, your tasks for today and the tools that fit right now. Your grow is in the <a href=\'diary.html\'>diary</a>, and the <a href=\'nutrient-calculator.html\'>nutrient calculator</a> knows your nutrients and your week.")}</p>
       <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">{t("Kein Konto nötig. Alles bleibt nur auf diesem Gerät.", "No account needed. Everything stays on this device only.")}</p>
     </section>
-    <script src="{p}duenger-vorlagen.js?v=6"></script>
+    <script src="{p}duenger-vorlagen.js?v=7"></script>
     <script src="{p}grow-profil.js?v=2"></script>
     <script src="{p}grow-assistent.js?v=2"></script>"""
 
