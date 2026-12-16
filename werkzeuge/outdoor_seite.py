@@ -119,7 +119,7 @@ html = f'''<!DOCTYPE html>
   <script src="wetter.js?v=1"></script>
   <script src="newsletter.js?v=3"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="menue.js?v=43"></script>
+  <script src="menue.js?v=44"></script>
   <script src="ui.js"></script>
 </body>
 </html>

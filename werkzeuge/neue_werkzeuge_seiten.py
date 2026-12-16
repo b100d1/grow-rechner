@@ -450,6 +450,50 @@ def waage_inhalt(en):
     <script src="{p}topf-waage.js?v=2"></script>"""
 
 
+# ---------------------------------------------------------------- Urlaubs-Check
+def urlaub_inhalt(en):
+    t = lambda de, e: e if en else de
+    p = "../" if en else ""
+    opt = lambda werte, wahl: "".join(f'<option value="{v}"{" selected" if v == wahl else ""}>{n}</option>' for v, n in werte)
+    return f"""
+    <section class="card">
+      <h2 style="margin-top:0">{t("Deine Reise", "Your trip")}</h2>
+      <p class="ideal" id="ucVorbelegt" hidden style="text-align:left;margin-top:0">✓ {t("Phase und Medium aus deinem Grow übernommen.", "Phase and medium taken from your grow.")}</p>
+      <div class="eingaben">
+        <div><label for="ucTage">{t("Wie viele Tage bist du weg?", "How many days are you away?")}</label><input id="ucTage" type="number" min="1" max="30" value="7" inputmode="numeric"></div>
+        <div><label for="ucPhase">{t("Phase", "Phase")}</label><select id="ucPhase" class="kein-segment">{opt([("keimling", t("Keimling", "Seedling")), ("wachstum", t("Wachstum", "Veg")), ("bluete", t("Blüte", "Flower")), ("reife", t("Kurz vor der Ernte", "Close to harvest"))], "wachstum")}</select></div>
+        <div><label for="ucMedium">{t("Medium", "Medium")}</label><select id="ucMedium" class="kein-segment">{opt([("erde", t("Erde", "Soil")), ("coco", "Coco"), ("hydro", t("Hydro / DWC", "Hydro / DWC"))], "erde")}</select></div>
+        <div><label for="ucTopf">{t("Topfgröße", "Pot size")} <small>({t("Liter", "liters")})</small></label><input id="ucTopf" type="number" min="1" max="100" value="11" inputmode="decimal"></div>
+        <div><label for="ucHilfe">{t("Schaut jemand vorbei?", "Is someone checking in?")}</label><select id="ucHilfe" class="kein-segment">{opt([("nein", t("Nein, niemand", "No, nobody")), ("einmal", t("Ja, einmal in der Mitte", "Yes, once halfway")), ("oft", t("Ja, alle 2 Tage", "Yes, every 2 days"))], "nein")}</select></div>
+      </div>
+    </section>
+
+    <section class="card ergebnis">
+      <h2 style="margin-top:0">{t("Können deine Pflanzen allein bleiben?", "Can your plants stay alone?")}</h2>
+      <div id="ucErgebnis"></div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0">✅ {t("Deine Checkliste", "Your checklist")}</h2>
+      <ul class="uc-liste" id="ucListe"></ul>
+    </section>
+
+    <section class="card" id="ucZettelKarte" hidden>
+      <h2 style="margin-top:0">📝 {t("Zettel für deine Vertretung", "Note for your helper")}</h2>
+      <p class="ideal" style="text-align:left;margin-top:0">{t("Einfach kopieren und per Nachricht schicken oder ausdrucken. Du kannst den Text vorher ändern.", "Just copy and send it as a message or print it. You can edit the text first.")}</p>
+      <textarea id="ucZettel" rows="8" style="width:100%;box-sizing:border-box"></textarea>
+      <p style="margin:.6rem 0 0"><button type="button" class="teilen-knopf" id="ucKopieren">📋 {t("Zettel kopieren", "Copy note")}</button> <span class="teilen-info" id="ucKopiert" aria-live="polite"></span></p>
+    </section>
+    <style>.uc-ampel{{border-radius:14px;padding:.9rem 1rem;border:1px solid var(--border)}}.uc-ampel b{{display:block;font-size:1.25rem;margin-bottom:.25rem}}
+      .uc-gruen{{border-color:var(--accent);background:rgba(155,225,93,.10)}}.uc-gelb{{border-color:#d9a21b;background:rgba(217,162,27,.10)}}.uc-rot{{border-color:#e5533d;background:rgba(229,83,61,.10)}}
+      .uc-ernte{{margin:.7rem 0 0;padding:.7rem .9rem;border-radius:12px;border:1px solid #d9a21b}}
+      .uc-liste{{list-style:none;padding:0;margin:0}}.uc-liste li{{margin:.45rem 0}}.uc-liste .uc-wann{{margin-top:1rem;font-weight:700;color:var(--accent);font-size:.9rem;text-transform:uppercase;letter-spacing:.05em}}
+      .uc-liste label{{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}}.uc-liste input{{margin-top:.25rem;flex:none;width:1.2rem;height:1.2rem}}.uc-liste label span{{flex:1}}</style>
+    <script src="{p}grow-guide-kern.js?v=3"></script>
+    <script src="{p}urlaubs-check.js?v=1"></script>"""
+
+
+
 # ---------------------------------------------------------------- Wie laut ist mein Zelt?
 def laut_inhalt(en):
     t = lambda de, e: e if en else de
@@ -626,7 +670,7 @@ def assistent_inhalt(en):
     </section>
     <script src="{p}duenger-vorlagen.js?v=7"></script>
     <script src="{p}grow-profil.js?v=3"></script>
-    <script src="{p}grow-assistent.js?v=3"></script>"""
+    <script src="{p}grow-assistent.js?v=4"></script>"""
 
 
 # ---------------------------------------------------------------- Vereins-Leitstand (nur DE)
@@ -847,6 +891,24 @@ SEITEN = [
          faq=[("How do I know when to water?", "Most reliably by weight. Weigh the pot once dry and once just watered. When only about a third of the water is left, it's time to water."),
               ("Which scale do I need?", "A bathroom or luggage scale is enough. On a bathroom scale weigh yourself alone, then holding the pot, and take the difference."),
               ("How much should I add?", "Roughly the difference between the current weight and “just watered”. In coco add a bit more so you get some runoff.")]),
+    dict(datei="urlaubs-check.html", lang="de", gegenstueck="en/vacation-check.html", bild="giess-rechner", og_typ="website",
+         titel="Urlaubs-Check: Wie lange können Cannabis-Pflanzen allein bleiben?",
+         beschreibung="Urlaub mit Pflanzen im Zelt: Der Urlaubs-Check sagt dir, wie lange deine Pflanzen ohne Gießen auskommen, was du vorher vorbereiten musst und gibt dir einen Zettel für die Vertretung. Kostenlos.",
+         h1="Urlaubs-Check", intro="Du fährst weg und die Pflanzen bleiben da? Hier siehst du, ob das klappt, was du vorher erledigen solltest und was deine Vertretung wissen muss.",
+         inhalt=urlaub_inhalt(False),
+         links=[("giess-rechner.html", "Gieß-Rechner", "Wie viel Wasser pro Topf und Tag."), ("zeltwaechter.html", "Zeltwächter", "Unterwegs Fotos und Werte aus dem Zelt sehen."), ("zelt-wetter.html", "Zelt-Wetterbericht", "Wird es im Zelt zu heiß oder zu kalt?")],
+         faq=[("Wie lange kann eine Cannabis-Pflanze ohne Wasser auskommen?", "In Erde reicht ein gründlich gegossener 11-Liter-Topf im Wachstum etwa 3 bis 4 Tage, in der Blüte eher 2 bis 3. Coco trocknet schneller. Keimlinge brauchen fast täglich Wasser."),
+              ("Was ist die einfachste Lösung für eine Woche Urlaub?", "Eine Bewässerung mit Wassertank, zum Beispiel ein Dochtsystem oder Tonkegel, die du ein paar Tage vorher testest. Oder jemand, der einmal in der Mitte gießt."),
+              ("Soll ich vor dem Urlaub mehr düngen?", "Nein. Gib die normale Dosis. Zu viel Dünger auf einmal verbrennt die Wurzeln und lässt sich unterwegs nicht korrigieren.")]),
+    dict(datei="en/vacation-check.html", lang="en", gegenstueck="urlaubs-check.html", bild="en-watering-calculator", og_typ="website",
+         titel="Vacation Check: How Long Can Cannabis Plants Stay Alone?",
+         beschreibung="Going away with plants in the tent? The vacation check tells you how long your plants last without watering, what to prepare and gives you a note for your helper. Free.",
+         h1="Vacation check", intro="You're going away and the plants stay home? See whether that works, what to do before you leave and what your helper needs to know.",
+         inhalt=urlaub_inhalt(True),
+         links=[("watering-calculator.html", "Watering calculator", "How much water per pot and day."), ("tent-guard.html", "Tent guard", "See photos and readings from your tent while away."), ("tent-weather.html", "Tent weather forecast", "Will the tent get too hot or too cold?")],
+         faq=[("How long can a cannabis plant go without water?", "In soil, a thoroughly watered 11 liter pot lasts about 3 to 4 days in veg and more like 2 to 3 in flower. Coco dries faster. Seedlings need water almost daily."),
+              ("What's the easiest solution for a week away?", "Watering with a reservoir, for example a wick system or clay spikes, tested a few days before. Or someone who waters once halfway."),
+              ("Should I feed more before leaving?", "No. Give the normal dose. Too much at once burns the roots and can't be corrected while you're away.")]),
     dict(datei="zelt-lautstaerke.html", lang="de", gegenstueck="en/tent-noise.html", bild="zelt-rechner", og_typ="website",
          titel="Wie laut ist mein Growzelt? Lautstärke mit dem Handy messen",
          beschreibung="Wie laut ist dein Growzelt? Mit dem Handy-Mikrofon messen, mit Alltagsgeräuschen vergleichen und sehen, ob es nachts stört. Mit Tipps gegen Lüfterlärm. Kostenlos, nichts wird aufgenommen.",

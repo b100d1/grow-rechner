@@ -50,6 +50,7 @@ def inhalt(en):
     <script src="{p}guide-push.js?v=3"></script>
     <script src="{p}grow-willkommen.js?v=6"></script>
     <script src="{p}cockpit.js?v=3"></script>
+    <script src="{p}cockpit-extras.js?v=1"></script>
     {'<script src="../einheiten.js?v=1"></script>' if en else ''}
     <script src="{p}zelt-jetzt.js?v=3"></script>'''
 
