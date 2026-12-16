@@ -58,3 +58,11 @@ am Donnerstag 17.12. hier weitermachen (Erinnerung eingeplant).
 - grow-guide.js v10, cockpit.js v3, CACHE v126.
 - Willkommens-Karte für Erstbesucher (willkommen-tour.js, von menue.js geladen, Key grow-rechner:willkommen): Startseite nach 1,2 s, andere Seiten nach 8 s oder beim Scrollen. Nicht im Assistenten, Cockpit, eingebettet, Rechtsseiten.
 - Fehler behoben: neuigkeiten.js zeigte „Neu seit deinem letzten Besuch“ schon beim Erstbesuch auf Rechnern (zuletzt/bewaesserung zählten als „war schon da“). Jetzt gleiche Whitelist wie Einfach/Profi. neuigkeiten.js v10, menue.js v42, CACHE v128.
+
+## Runde 6 (16.12.): Neue Funktionen
+- cockpit-extras.js: ⚠️ Frühwarnung (Tagebuch-Werte 7 Tage: pH, Temp, RF, VPD je Phase; Dünger-Vorrat ≤ 2 Wochen) und 📆 Wochenrückblick (So/Mo, Key grow-rechner:rueckblick).
+- vorrat.js im Dünger-Rechner (DE + EN): Flaschen mit Restmenge und Verbrauch pro Woche, „Aus dem Ergebnis übernehmen“. Key grow-rechner:vorrat.
+- tagebuch-extras.js: 🪴 einzelne Pflanzen (grow.pflanzen, eintrag.pflanze, Filter) und ⚖️ Ernte-Waage (grow.ernte, g/W, g/m², Vergleich). tagebuch.js v15 exportiert speichern, alles, pflanzeFilter.
+- Neue Seite Urlaubs-Check (urlaubs-check.html / en/vacation-check.html, urlaubs-check.js), in Sitemap, llms.txt, Startseiten.
+- Training-Helfer gab es schon (Tagesaufgaben toppen, lst-auto, entlauben mit Skizze).
+- neuigkeiten.js STAND 10, menue.js v43, CACHE v130.

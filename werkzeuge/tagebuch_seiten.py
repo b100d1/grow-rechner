@@ -162,6 +162,7 @@ def seite(s):
         <div><label for="ePh">{s["l_ph"]}</label><input id="ePh" type="number" step="0.1" inputmode="decimal"></div>
         <div><label for="ePpfd">{s["l_ppfd"]}</label><input id="ePpfd" type="number" step="10" inputmode="decimal"></div>
         <div><label for="eWasser">{s["l_wasser"]}</label><input id="eWasser" type="number" step="0.1" inputmode="decimal"></div>
+        <div id="ePflanzeBox" hidden><label for="ePflanze">{"Plant" if en else "Pflanze"}</label><select id="ePflanze" class="kein-segment"></select></div>
         <div style="grid-column:1 / -1"><label for="eNotiz">{s["l_eintragnotiz"]}</label><textarea id="eNotiz" rows="3" maxlength="2000" placeholder="{s["ph_notiz"]}"></textarea></div>
       </div>
       <div id="eCheck" class="tb-check"></div>
@@ -193,6 +194,7 @@ def seite(s):
 
     <section class="card nur-grow" data-reiter="verlauf">
       <h2>{s["k_liste"]} <small class="ideal" style="font-size:.9rem">(<span id="anzahl">0</span>)</small></h2>
+      <div id="pflanzenFilter" class="tb-pfilter" hidden></div>
       <div id="liste"></div>
     </section>
 
@@ -303,6 +305,10 @@ def seite(s):
       <label class="merken" style="margin:.7rem 0 0"><input type="checkbox" id="wtAuto" checked> {"Automatically once a day when I open the diary" if en else "Automatisch einmal am Tag, wenn ich das Tagebuch öffne"}</label>
     </section>
 
+    <section class="card nur-grow" id="ernteKarte" data-reiter="auswertung"></section>
+
+    <section class="card nur-grow" id="pflanzenKarte" data-reiter="heute"></section>
+
     <section class="card nur-grow" id="growBerichtKarte" data-reiter="auswertung">
       <h2>📄 {"Grow report as PDF" if en else "Grow-Bericht als PDF"}</h2>
       <p class="ideal" style="margin-top:0">{"Your whole grow on a few pages: key numbers, curves, the best photos, badges and notes. To keep, share or show at your club." if en else "Dein ganzer Grow auf wenigen Seiten: Eckdaten, Kurven, die besten Fotos, Abzeichen und Notizen. Zum Aufheben, Teilen oder für den Verein."}</p>
@@ -378,7 +384,8 @@ def seite(s):
   <script src="{p}grow-teilen.js?v=1"></script>
   <script src="{p}qrcode.js"></script>
   <script src="{p}nfc-topf.js?v=1"></script>
-  <script src="{p}tagebuch.js?v=14"></script>
+  <script src="{p}tagebuch.js?v=15"></script>
+  <script src="{p}tagebuch-extras.js?v=1"></script>
   <script src="{p}zeitraffer.js?v=1"></script>
   <script src="{p}grow-jahr.js?v=1"></script>
   <script src="{p}abzeichen.js?v=2"></script>
@@ -388,7 +395,7 @@ def seite(s):
   <script src="{p}lockout.js?v=1"></script>
   <script src="{p}tagebuch-reiter.js?v=1"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="{p}menue.js?v=42"></script>
+  <script src="{p}menue.js?v=43"></script>
 </body>
 </html>
 '''

@@ -9,10 +9,15 @@
   "use strict";
   if (window.top !== window.self) return;                       // nicht in Widgets/iframes
   if (document.getElementById("assistent")) return;            // nicht mitten im Grow-Assistenten, kommt beim nächsten Seitenaufruf
-  const STAND = 9;
+  const STAND = 10;
   const KEY = "grow-rechner:neu-gesehen";
   const EN = document.documentElement.lang === "en";
   const LISTE = EN ? [
+    ["⚠️", "Early warning in the cockpit", "Your diary values drift off? You'll see it before the plant does.", "today.html"],
+    ["⚖️", "Harvest scale", "Grams per watt and per m², compared with your other grows.", "diary.html#ernteKarte"],
+    ["🧳", "Vacation check", "Can your plants stay alone? With checklist and a note for your helper.", "vacation-check.html"],
+    ["🧴", "Nutrient stock", "The cockpit warns you before a bottle runs out.", "nutrient-calculator.html#vorratKarte"],
+    ["🪴", "Single plants in the diary", "Assign entries to a plant and filter by plant.", "diary.html"],
     ["🎤", "Speak your diary entry", "Say it, the values land in the right fields.", "diary.html"],
     ["🪤", "Sticky trap counter", "Photo of the trap, the AI counts the pests.", "sticky-trap-counter.html"],
     ["🌦️", "Tent weather forecast", "How cold will your tent get the next 3 days?", "tent-weather.html"],
@@ -20,6 +25,11 @@
     ["📏", "Stretch calculator", "Will the plant still fit under the light in flower?", "stretch-calculator.html"],
     ["🔊", "How loud is my tent?", "Measure with your phone, compare with a fridge.", "tent-noise.html"],
   ] : [
+    ["⚠️", "Frühwarnung im Cockpit", "Laufen deine Tagebuch-Werte weg, siehst du es, bevor die Pflanze es zeigt.", "heute.html"],
+    ["⚖️", "Ernte-Waage", "Gramm pro Watt und pro m², im Vergleich mit deinen anderen Grows.", "tagebuch.html#ernteKarte"],
+    ["🧳", "Urlaubs-Check", "Können die Pflanzen allein bleiben? Mit Checkliste und Zettel für die Vertretung.", "urlaubs-check.html"],
+    ["🧴", "Dünger-Vorrat", "Das Cockpit warnt dich, bevor eine Flasche leer ist.", "duenger-rechner.html#vorratKarte"],
+    ["🪴", "Einzelne Pflanzen im Tagebuch", "Einträge einer Pflanze zuordnen und danach filtern.", "tagebuch.html"],
     ["🎤", "Tagebuch einsprechen", "Einfach sagen, die Werte landen in den richtigen Feldern.", "tagebuch.html"],
     ["🪤", "Gelbtafel-Zähler", "Foto der Gelbtafel, die KI zählt die Schädlinge.", "gelbtafel-zaehler.html"],
     ["🌦️", "Zelt-Wetterbericht", "Wie kalt wird dein Zelt die nächsten 3 Tage?", "zelt-wetter.html"],
@@ -46,7 +56,7 @@
     box.className = "nk-box"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", EN ? "What's new" : "Was ist neu");
     box.innerHTML = `<button type="button" class="nk-zu" aria-label="${EN ? "Close" : "Schließen"}">✕</button>
       <b class="nk-titel">✨ ${EN ? "New since your last visit" : "Neu seit deinem letzten Besuch"}</b>
-      <ul>${LISTE.map(([s, n, txt, h]) => `<li><a href="${basis}${h}"><span>${s}</span><div><b>${sicher(n)}</b><small>${sicher(txt)}</small></div></a></li>`).join("")}</ul>`;
+      <ul>${LISTE.slice(0, 6).map(([s, n, txt, h]) => `<li><a href="${basis}${h}"><span>${s}</span><div><b>${sicher(n)}</b><small>${sicher(txt)}</small></div></a></li>`).join("")}</ul>`;
     const st = document.createElement("style");
     st.textContent = `.nk-box{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;width:min(430px,calc(100% - 24px));max-height:62vh;overflow:auto;padding:1rem 1rem .6rem;border-radius:18px;background:var(--card,#132018);border:1px solid var(--accent,#9be15d);box-shadow:0 18px 50px rgba(0,0,0,.45);animation:nkRein .35s ease-out}
       @keyframes nkRein{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
