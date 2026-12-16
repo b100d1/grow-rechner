@@ -12,6 +12,6 @@ am Donnerstag 17.12. hier weitermachen (Erinnerung eingeplant).
 | 1b | Assistent übersichtlicher: Startauswahl (neu/ändern), 4 Abschnitte + Prüfen, Ändern-Links, Prüfung der Eingaben, Abbrechen, Zwischenstand; Willkommenskarte auf heute.html (grow-willkommen.js); Mein Grow verlinkt den Assistenten | grow-assistent.js, grow-willkommen.js, heute_seite.py, mein-grow.html | ✅ 16.12. (PR) |
 | 3 | Cockpit: heute.html heißt jetzt Cockpit (H1, Titel, Menü oben + App-Leiste), cockpit.js mit Schnellzugriff und „Passt gerade“ je Phase; Mein Grow bleibt für Termine/Düngung | cockpit.js, heute_seite.py, menue.js, wegweiser.js | ✅ 16.12. |
 | 4 | Tagebuch mit Reitern (Heute, Verlauf, Auswertung, Technik), Zuordnung per data-reiter im Generator | tagebuch-reiter.js, tagebuch_seiten.py | ✅ 16.12. |
-| 5 | Startseite aufräumen (Neue: großer Start-Knopf; mit Grow: Cockpit-Banner) | startseite_neu.py, startseite.js | offen |
+| 5 | Startseite: erster Knopf „Grow starten“, mit Grow „Mein Cockpit“ + Cockpit-Banner oben; Kacheln Grow starten + Cockpit | startseite_neu.py, startseite.js | ✅ 16.12. |
 | 6 | Einfach/Profi-Schalter | menue.js, style.css | offen |
 | – | Abschluss: Neuigkeiten, Funktionskatalog, Datenschutz falls nötig, Nachricht an Daniel | | offen |

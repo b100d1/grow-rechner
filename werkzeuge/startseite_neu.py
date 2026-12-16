@@ -41,7 +41,7 @@ DE = dict(
     dach="Kostenlos · ohne Anmeldung · direkt am Handy", h1a="Dein Grow.", h1b="Alles berechnet.",
     unter="Rechner, Pläne und Wissen für den legalen Eigenanbau. Vom ersten Zelt bis zur Ernte.",
     suche="Was willst du berechnen? z. B. Dünger, Lüfter, VPD", suche_label="Rechner suchen",
-    schnell=[("setup-planer.html", "🛒", "Erster Grow"), ("diagnose.html", "🔍", "Pflanze krank?"), ("duenger-rechner.html", "🧪", "Dünger in ml")],
+    schnell=[("grow-starten.html", "🚀", "Grow starten"), ("diagnose.html", "🔍", "Pflanze krank?"), ("duenger-rechner.html", "🧪", "Dünger in ml"), ("setup-planer.html", "🛒", "Was brauche ich?")],
     neu_wort="Neu", neu=[("gelbtafel-zaehler.html", "Gelbtafel-Zähler: KI zählt Schädlinge"), ("zelt-wetter.html", "Zelt-Wetterbericht"), ("stretch-rechner.html", "Stretch-Rechner"), ("topf-waage.html", "Topf-Waage: gießen nach Gewicht"), ("zelt-lautstaerke.html", "Wie laut ist mein Zelt?"), ("fernblick.html", "Fernblick mit „Frag dein Zelt“"), ("lichtleck-scanner.html", "Lichtleck-Scanner"), ("geruchs-ampel.html", "Geruchs-Ampel"), ("vereins-leitstand.html", "Vereins-Leitstand"), ("zeltwaechter.html", "Zeltwächter: altes Handy bewacht dein Zelt"), ("trichom-check.html", "Trichom-Check per Foto"), ("strompreis-lichtplan.html", "Strompreis-Lichtplan"), ("sprachsteuerung.html", "Sprachsteuerung"), ("klima-live.html", "Live-Klima per Bluetooth"), ("tagebuch.html#abzeichenKarte", "Grow-Abzeichen")],
     bereiche="Bereiche",
     gruppen=[
@@ -78,7 +78,9 @@ DE = dict(
             ("trichom-check.html", "Trichom-Check", "Foto durch die Lupe, KI schätzt die Reife"),
             ("trocknungs-rechner.html", "Trocknungs-Rechner", "Trocknen und Fermentieren")]),
         ("begleiten", "🌱", "Dein Grow & Genetik", "Begleiten, festhalten, verstehen", [
-            ("mein-grow.html", "Mein Grow", "Dein Grow auf einen Blick"),
+            ("grow-starten.html", "Grow starten", "In 2 Minuten alles eingerichtet"),
+            ("heute.html", "Cockpit", "Aufgaben für heute und passende Werkzeuge"),
+            ("mein-grow.html", "Mein Grow", "Termine und Düngung für den ganzen Grow"),
             ("tagebuch.html", "Grow-Tagebuch", "Werte, Fotos, Controller-Daten"),
             ("zeltwaechter.html", "Zeltwächter", "Altes Handy bewacht Licht und Lüfter"),
             ("fernblick.html", "Fernblick", "Dein Zelt von überall live sehen"),
@@ -98,7 +100,7 @@ DE = dict(
         ("ratgeber-wann-ernten.html", "Ernte", "Wann ist der richtige Zeitpunkt zum Ernten?")], ("ratgeber.html", "Alle Ratgeber →")),
     nl='''    <section class="n-nl" data-newsletter hidden><span class="n-emoji">📬</span><div><b>Grow-Plan per Mail</b><p>Jeden Montag die Düngermengen der Woche, auf Wunsch jeden Morgen der Grow-Guide.</p></div><a href="newsletter.html">Anmelden →</a></section>''',
     klappen=[("🧑‍🌾 Mein Setup: damit grow ich selbst", "Mein Setup"), ("⚠️ Die 5 häufigsten Anfängerfehler", "Die 5 häufigsten Anfängerfehler"), ("👋 Wer steckt dahinter?", "Wer steckt dahinter?")],
-    extra_symbole={"growzelt-groessen.html": "zelt-rechner.html", "vpd-tabelle.html": "vpd-rechner.html", "duengeschemata.html": "duenger-rechner.html"},
+    extra_symbole={"heute.html": "mein-grow.html", "grow-starten.html": "setup-planer.html", "growzelt-groessen.html": "zelt-rechner.html", "vpd-tabelle.html": "vpd-rechner.html", "duengeschemata.html": "duenger-rechner.html"},
 )
 
 EN = dict(
@@ -106,7 +108,7 @@ EN = dict(
     dach="Free · no sign-up · right on your phone", h1a="Your grow.", h1b="Fully calculated.",
     unter="Calculators, plans and know-how for growing at home. From your first tent to harvest.",
     suche="What do you want to calculate? e.g. nutrients, fan, VPD", suche_label="Search calculators",
-    schnell=[("setup-planner.html", "🛒", "First grow"), ("diagnosis.html", "🔍", "Plant problem?"), ("nutrient-calculator.html", "🧪", "Nutrients in ml")],
+    schnell=[("start-grow.html", "🚀", "Start your grow"), ("diagnosis.html", "🔍", "Plant problem?"), ("nutrient-calculator.html", "🧪", "Nutrients in ml"), ("setup-planner.html", "🛒", "What do I need?")],
     neu_wort="New", neu=[("sticky-trap-counter.html", "Sticky trap counter: AI counts pests"), ("tent-weather.html", "Tent weather forecast"), ("stretch-calculator.html", "Stretch calculator"), ("pot-weight.html", "Pot weight: water by weight"), ("tent-noise.html", "How loud is my tent?"), ("remote-view.html", "Remote view with “Ask your tent”"), ("light-leak-scanner.html", "Light leak scanner"), ("smell-forecast.html", "Smell forecast"), ("tent-guard.html", "Tent guard: an old phone watches your tent"), ("trichome-check.html", "Trichome check by photo"), ("electricity-price-light-schedule.html", "Light schedule by power price"), ("voice-assistant.html", "Voice assistant"), ("live-climate.html", "Live climate via Bluetooth"), ("diary.html#abzeichenKarte", "Grow badges")],
     bereiche="Sections",
     gruppen=[
@@ -142,7 +144,9 @@ EN = dict(
             ("smell-forecast.html", "Smell forecast", "Will the smell drift to the neighbours?"),
             ("drying-calculator.html", "Drying Calculator", "Drying and curing")]),
         ("begleiten", "🌱", "Your grow & genetics", "Track, log, understand", [
-            ("my-grow.html", "My Grow", "Your grow at a glance"),
+            ("start-grow.html", "Start your grow", "Set everything up in 2 minutes"),
+            ("today.html", "Cockpit", "Today's tasks and the right tools"),
+            ("my-grow.html", "My Grow", "Dates and feeding for the whole grow"),
             ("diary.html", "Grow Diary", "Values, photos, controller data"),
             ("tent-guard.html", "Tent guard", "An old phone watches light and fan"),
             ("remote-view.html", "Remote view", "See your tent live from anywhere"),
@@ -160,7 +164,7 @@ EN = dict(
         ("guide-when-to-harvest.html", "Harvest", "When is the right time to harvest?")], ("guides.html", "All guides →")),
     nl="",
     klappen=[("⚠️ The 5 most common beginner mistakes", "The 5 most common beginner mistakes"), ("👋 Who's behind this?", "Who's behind this?")],
-    extra_symbole={"grow-tent-sizes.html": "grow-tent-calculator.html", "vpd-chart.html": "vpd-calculator.html", "feeding-charts.html": "nutrient-calculator.html"},
+    extra_symbole={"today.html": "my-grow.html", "start-grow.html": "setup-planner.html", "grow-tent-sizes.html": "grow-tent-calculator.html", "vpd-chart.html": "vpd-calculator.html", "feeding-charts.html": "nutrient-calculator.html"},
 )
 
 
