@@ -189,11 +189,11 @@
     try { localStorage.setItem(FERN_KEY, JSON.stringify({ id: zufall(24), key: zufall(40), an: true })); } catch (e) {}
     fernZeigen(); $("zwFernInfo").textContent = t("Neuer Link erstellt.", "New link created.");
   });
-  // Foto für den Fernblick: höchstens einmal pro Stunde, klein (480 px), nur wenn eingeschaltet
+  // Foto für den Fernblick: höchstens alle 10 Minuten (Worker erlaubt ab 9 Min.), klein (480 px), nur wenn eingeschaltet
   let fernFotoZuletzt = 0;
   function fernFoto(quelle) {
     const f = fern();
-    if (!f || !f.an || !$("zwFernFoto").checked || Date.now() - fernFotoZuletzt < 55 * 60e3) return;
+    if (!f || !f.an || !$("zwFernFoto").checked || Date.now() - fernFotoZuletzt < 10 * 60e3) return;
     fernFotoZuletzt = Date.now();
     const c = document.createElement("canvas"), fa = Math.min(1, 480 / quelle.width);
     c.width = Math.round(quelle.width * fa); c.height = Math.round(quelle.height * fa);

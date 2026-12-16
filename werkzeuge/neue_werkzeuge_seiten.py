@@ -161,7 +161,7 @@ def waechter_inhalt(en):
           <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-top:.6rem"><div id="zwFernQr" style="background:#fff;border-radius:10px;padding:4px;line-height:0;width:132px"></div>
             <div style="flex:1;min-width:160px"><p class="ideal" style="text-align:left;font-size:.82rem;margin:0">{t("QR-Code mit deinem eigenen Handy scannen und die Seite zum Startbildschirm hinzufügen. Den Link nicht öffentlich teilen.", "Scan the QR code with your own phone and add the page to your home screen. Don't share the link publicly.")}</p>
             <p style="margin:.5rem 0 0;display:flex;gap:.5rem;flex-wrap:wrap"><a class="zuruecksetzen" id="zwFernOeffnen" target="_blank" rel="noopener">{t("Öffnen", "Open")}</a><button type="button" class="zuruecksetzen" id="zwFernNeu">{t("Neuer Link", "New link")}</button></p></div></div>
-          <label class="merken" style="margin:.6rem 0 0;align-items:flex-start"><input type="checkbox" id="zwFernFoto" style="margin-top:.25rem"> <span>📷 {t("Einmal pro Stunde ein kleines Foto mitschicken (für „Frag dein Zelt“ und den Blick ins Zelt). Wird überschrieben, nach 3 Tagen gelöscht.", "Send a small photo once an hour (for “Ask your tent” and a look inside). Overwritten each time, deleted after 3 days.")}</span></label>
+          <label class="merken" style="margin:.6rem 0 0;align-items:flex-start"><input type="checkbox" id="zwFernFoto" style="margin-top:.25rem"> <span>📷 {t("Alle 10 Minuten ein kleines Foto mitschicken (für das Cockpit, „Frag dein Zelt“ und den Blick ins Zelt). Wird überschrieben, nach 3 Tagen gelöscht.", "Send a small photo every 10 minutes (for the cockpit, “Ask your tent” and a look inside). Overwritten each time, deleted after 3 days.")}</span></label>
           <p class="teilen-info" id="zwKamera" style="display:block;margin:.5rem 0 0;font-weight:700"></p>
           <div id="zwKoppelnBox" style="margin-top:.5rem"><button type="button" class="zuruecksetzen" id="zwKoppeln">📱 {t("Zweites Handy als Kamera 2 koppeln", "Pair a second phone as camera 2")}</button>
             <div id="zwKoppelnQr" hidden style="margin-top:.5rem;max-width:200px"></div></div>
@@ -212,7 +212,7 @@ def waechter_inhalt(en):
     <script src="{p}ble-sensor.js?v=1"></script>
     <script src="{p}qrcode.js"></script>
     <script src="{p}grow-guide-kern.js?v=2"></script>
-    <script src="{p}zeltwaechter.js?v=8"></script>'''
+    <script src="{p}zeltwaechter.js?v=9"></script>'''
 
 
 # ---------------------------------------------------------------- Sprachsteuerung
