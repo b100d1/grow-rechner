@@ -56,3 +56,5 @@ am Donnerstag 17.12. hier weitermachen (Erinnerung eingeplant).
 - Einführung beim ersten Cockpit-Besuch (grow-rechner:cockpit-tour).
 - Schnellzugriff „📷 Foto von heute“: Kamera, Foto als Tagebuch-Eintrag (tagebuch2 + IndexedDB grow-rechner-fotos).
 - grow-guide.js v10, cockpit.js v3, CACHE v126.
+- Willkommens-Karte für Erstbesucher (willkommen-tour.js, von menue.js geladen, Key grow-rechner:willkommen): Startseite nach 1,2 s, andere Seiten nach 8 s oder beim Scrollen. Nicht im Assistenten, Cockpit, eingebettet, Rechtsseiten.
+- Fehler behoben: neuigkeiten.js zeigte „Neu seit deinem letzten Besuch“ schon beim Erstbesuch auf Rechnern (zuletzt/bewaesserung zählten als „war schon da“). Jetzt gleiche Whitelist wie Einfach/Profi. neuigkeiten.js v10, menue.js v42, CACHE v128.

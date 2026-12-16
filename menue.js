@@ -189,7 +189,10 @@
   document.body.appendChild(r);
   // Einmaliger Hinweis „Neu seit deinem letzten Besuch“
   const n = document.createElement("script");
-  n.src = ich.src.replace(/menue\.js(\?.*)?$/, "neuigkeiten.js?v=9"); n.defer = true; document.head.appendChild(n);
+  n.src = ich.src.replace(/menue\.js(\?.*)?$/, "neuigkeiten.js?v=10"); n.defer = true; document.head.appendChild(n);
+  // Willkommen beim allerersten Besuch: was die Seite kann, in 3 Schritten
+  const wk = document.createElement("script");
+  wk.src = ich.src.replace(/menue\.js(\?.*)?$/, "willkommen-tour.js?v=1"); wk.defer = true; document.head.appendChild(wk);
   // Meine Startseite: Kacheln auf der Startseite, Stern auf den Rechner-Seiten
   if (window.__msName || document.body.classList.contains("neu-start")) {
     const m = document.createElement("script");
