@@ -38,7 +38,7 @@
   const keyBytes = s => { const b = atob(s.replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from(b, c => c.charCodeAt(0)); };
   const lesen = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
   const merken = v => { try { v === null ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, v); } catch (e) {} };
-  const guideDa = () => { try { const s = JSON.parse(localStorage.getItem("grow-rechner:guide")); return !!(s && s.start); } catch (e) { return false; } };
+  const guideDa = () => { try { const s = JSON.parse(localStorage.getItem("grow-rechner:guide")); return !!(s && (s.start || (s.trocknung && !s.trocknung.aus))); } catch (e) { return false; } };
 
   const ui = document.createElement("div");
   box.appendChild(ui);

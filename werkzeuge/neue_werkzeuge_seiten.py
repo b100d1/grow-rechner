@@ -624,7 +624,7 @@ def assistent_inhalt(en):
       <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">{t("Kein Konto nötig. Alles bleibt nur auf diesem Gerät.", "No account needed. Everything stays on this device only.")}</p>
     </section>
     <script src="{p}duenger-vorlagen.js?v=6"></script>
-    <script src="{p}grow-profil.js?v=1"></script>
+    <script src="{p}grow-profil.js?v=2"></script>
     <script src="{p}grow-assistent.js?v=2"></script>"""
 
 
