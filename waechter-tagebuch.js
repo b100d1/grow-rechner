@@ -33,7 +33,7 @@
     if (!k.length) return null;
     const m = f => k.reduce((s, w) => s + f(w), 0) / k.length;
     const temp = Math.round(m(w => w.temp) * 10) / 10, rf = Math.round(m(w => w.rh));
-    return { temp, rf, vpd: Math.max(0, svp(temp - 2) - svp(temp) * rf / 100), versatz: 2, min: Math.min(...k.map(w => w.temp)), max: Math.max(...k.map(w => w.temp)) };
+    return { temp, rf, vpd: Math.max(0, svp(temp - 2) - svp(temp) * rf / 100), versatz: 2, min: Math.round(Math.min(...k.map(w => w.temp)) * 10) / 10, max: Math.round(Math.max(...k.map(w => w.temp)) * 10) / 10 };
   }
   window.WAECHTER_TAGEBUCH_TEST = { tageswerte };
 

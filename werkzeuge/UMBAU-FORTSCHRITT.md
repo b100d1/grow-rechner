@@ -26,3 +26,11 @@ am Donnerstag 17.12. hier weitermachen (Erinnerung eingeplant).
 | 4 | Cockpit: Reiter Heute / Plan & Termine; Erinnerungen (Push + App-Symbol) zugeklappt; ohne Grow nur der Assistent (Keimdatum-Formular auf Wunsch); Zwilling/Countdown unter dem Schnellzugriff | heute_seite.py, cockpit.js, grow-willkommen.js | ✅ |
 | 5 | Rechner: Ergebnis-Leiste über der App-Leiste, auch nach Scrollen; Erklärtexte unter dem Ergebnis zugeklappt („Mehr erfahren“) | rechner-layout.js | ✅ |
 | 6 | Düngeschema-Wochenseiten: Wochen-Leiste oben, mit Grow „deine Woche“ markiert | schema_wochen.py | ✅ |
+
+## Cockpit: Zeltwerte und Wächter-Foto (16.12.)
+
+| Was | Dateien | Stand |
+|---|---|---|
+| Karte „Im Zelt gerade“ oben im Cockpit: Temperatur, Luftfeuchte, VPD, Licht mit „passt / zu hoch / zu niedrig“ je Phase, ein Rat, letztes Foto (Kamera 1 + 2), letzte Meldung, Profi: Min/Max 24 Std. Quelle: Fernblick-Worker (eigener Fernblick oder zuletzt geöffneter Fernblick-Link). Ohne Wächter: letzte Tagebuch-Werte + Link einfügen | zelt-jetzt.js, heute_seite.py | ✅ |
+| Wächter schickt das Fernblick-Foto alle 10 statt 60 Minuten (Worker erlaubt ab 9 Min.), Texte + Datenschutz angepasst | zeltwaechter.js, neue_werkzeuge_seiten.py, datenschutz.html, en/privacy.html | ✅ |
+| Extras (Daniel: „Erledige alles“): Ins Tagebuch übernehmen (Werte + Foto), Licht-Check nach Phase (Lichtstunden aus dem Fernblick), 24-Std.-Kurve (Profi), Wachstum im Vergleich (ein Foto pro Tag in IndexedDB grow-rechner-zeltfotos, daneben vor ~7 Tagen), Zeltwerte der letzten 12 Std. in der Morgen-Nachricht (sw.js liest /zelt-kennung.json aus dem Guide-Cache). Wächter schickt das Fernblick-Foto jetzt eigenständig alle 10 Min. | zelt-jetzt.js, sw.js, zeltwaechter.js, waechter-tagebuch.js | ✅ |

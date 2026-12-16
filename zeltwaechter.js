@@ -189,11 +189,11 @@
     try { localStorage.setItem(FERN_KEY, JSON.stringify({ id: zufall(24), key: zufall(40), an: true })); } catch (e) {}
     fernZeigen(); $("zwFernInfo").textContent = t("Neuer Link erstellt.", "New link created.");
   });
-  // Foto für den Fernblick: höchstens einmal pro Stunde, klein (480 px), nur wenn eingeschaltet
+  // Foto für den Fernblick: höchstens alle 10 Minuten (Worker erlaubt ab 9 Min.), klein (480 px), nur wenn eingeschaltet
   let fernFotoZuletzt = 0;
   function fernFoto(quelle) {
     const f = fern();
-    if (!f || !f.an || !$("zwFernFoto").checked || Date.now() - fernFotoZuletzt < 55 * 60e3) return;
+    if (!f || !f.an || !$("zwFernFoto").checked || Date.now() - fernFotoZuletzt < 10 * 60e3) return;
     fernFotoZuletzt = Date.now();
     const c = document.createElement("canvas"), fa = Math.min(1, 480 / quelle.width);
     c.width = Math.round(quelle.width * fa); c.height = Math.round(quelle.height * fa);
@@ -419,6 +419,13 @@
     // Foto in der Licht-an-Phase
     const intervall = (+$("zwIntervall").value || 60) * 60e3;
     if (an && Date.now() - zustand.letzteFoto >= intervall) { zustand.letzteFoto = Date.now(); await fotoSpeichern(false); }
+    // Fernblick-Foto fürs Cockpit: alle 10 Minuten, auch wenn die Zeitraffer-Fotos seltener sind
+    else if (an && video.videoWidth && Date.now() - fernFotoZuletzt >= 10 * 60e3) {
+      const c = document.createElement("canvas"), fa = Math.min(1, 480 / video.videoWidth);
+      c.width = Math.round(video.videoWidth * fa); c.height = Math.round(video.videoHeight * fa);
+      c.getContext("2d").drawImage(video, 0, 0, c.width, c.height);
+      fernFoto(c);
+    }
 
     // Lüfter
     let laut = null;
