@@ -18,6 +18,7 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [Fernblick](https://grow-rechner.com/fernblick.html): Licht, Temperatur, Luftfeuchte und VPD aus dem Growzelt von überall sehen, der Zeltwächter sendet alle 5 Minuten an einen privaten Link, Werte 3 Tage gespeichert. Mit „Frag dein Zelt“ (KI wertet 24 Stunden und das letzte Foto aus).
 - [Lichtleck-Scanner](https://grow-rechner.com/lichtleck-scanner.html): Lichtspalten im Growzelt mit der Handykamera finden, helle Stellen leuchten wie auf einem Wärmebild.
 - [Topf-Waage](https://grow-rechner.com/topf-waage.html): Gießen nach Gewicht, zeigt Restwasser im Topf, Gießzeitpunkt und Menge.
+- [Urlaubs-Check](https://grow-rechner.com/urlaubs-check.html): wie lange Pflanzen allein bleiben können, Checkliste vor der Reise und Zettel für die Vertretung.
 - [Grow starten](https://grow-rechner.com/grow-starten.html): Assistent mit einfachen Fragen, legt Tagebuch, Grow-Guide, Dünger-Plan und alle Rechner passend an.
 - [Gelbtafel-Zähler](https://grow-rechner.com/gelbtafel-zaehler.html): Foto der Gelbtafel, die KI zählt Trauermücken, Thripse, Weiße Fliegen und Blattläuse, mit Verlauf.
 - [Zelt-Wetterbericht](https://grow-rechner.com/zelt-wetter.html): schätzt aus der Wettervorhersage die Temperatur im Growzelt für 3 Tage, warnt vor Kälte und Hitze, schlägt den besten Lichtplan vor.
@@ -79,6 +80,7 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [Remote view](https://grow-rechner.com/en/remote-view.html): see light, temperature, humidity and VPD from your grow tent anywhere; the tent guard sends readings to a private link every 5 minutes, kept for 3 days. Includes “Ask your tent” (AI reviews 24 hours of data and the latest photo).
 - [Light leak scanner](https://grow-rechner.com/en/light-leak-scanner.html): find light gaps in your grow tent with the phone camera, bright spots glow like a thermal image.
 - [Pot weight](https://grow-rechner.com/en/pot-weight.html): water by weight, shows water left in the pot, when to water and how much.
+- [Vacation check](https://grow-rechner.com/en/vacation-check.html): how long plants can stay alone, a checklist before the trip and a note for your helper.
 - [Start your grow](https://grow-rechner.com/en/start-grow.html): assistant with simple questions, sets up diary, grow guide, feeding plan and all calculators to match.
 - [Sticky trap counter](https://grow-rechner.com/en/sticky-trap-counter.html): photo of a sticky trap, the AI counts fungus gnats, thrips, whiteflies and aphids, with history.
 - [Tent weather forecast](https://grow-rechner.com/en/tent-weather.html): estimates grow tent temperature for 3 days from the weather forecast, warns about cold and heat, suggests the best light schedule.

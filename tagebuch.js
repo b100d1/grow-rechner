@@ -246,8 +246,12 @@
   }
 
   // ---------- Liste ----------
+  let pflanzeFilter = "";
   async function listeZeichnen() {
-    const g = grow(), liste = eintraegeVon(g.id).reverse();
+    const g = grow(), pfl = Array.isArray(g.pflanzen) ? g.pflanzen : [];
+    if (pflanzeFilter && !pfl.some(p => p.id === pflanzeFilter)) pflanzeFilter = "";
+    const liste = eintraegeVon(g.id).filter(e => !pflanzeFilter || !e.pflanze || e.pflanze === pflanzeFilter).reverse();
+    const pname = id => { const p = pfl.find(x => x.id === id); return p ? p.name : ""; };
     $("anzahl").textContent = liste.length;
     if (!liste.length) { $("liste").innerHTML = `<p class="ideal">${t("Noch keine Einträge in diesem Grow.", "No entries in this grow yet.")}</p>`; return; }
     $("liste").innerHTML = liste.map(e => {
@@ -258,7 +262,7 @@
         return `<span class="tb-wert${s ? " tb-" + s : ""}"><small>${m.name}</small>${zahl(w, m.s)}${m.e ? " " + m.e : ""}</span>`;
       }).join("");
       return `<div class="tb-eintrag" data-id="${e.id}">
-        <div class="tb-kopf"><b>${kurz(e.datum)}</b><span>${t("Tag", "Day")} ${tag + 1} · ${phaseVon(g, e.datum) === "bluete" ? t("Blüte", "Flower") : t("Wachstum", "Veg")}</span>
+        <div class="tb-kopf"><b>${kurz(e.datum)}</b><span>${t("Tag", "Day")} ${tag + 1} · ${phaseVon(g, e.datum) === "bluete" ? t("Blüte", "Flower") : t("Wachstum", "Veg")}${e.pflanze && pname(e.pflanze) ? ` · 🪴 ${sicher(pname(e.pflanze))}` : ""}</span>
           <button type="button" class="tb-x" data-loeschen="${e.id}" aria-label="${t("Eintrag löschen", "Delete entry")}">✕</button></div>
         ${werte ? `<div class="tb-werte">${werte}</div>` : ""}
         ${e.notiz ? `<p class="tb-notiz">${sicher(e.notiz)}</p>` : ""}
@@ -310,6 +314,7 @@
     const g = grow(); if (!g) return;
     const e = { id: id(), grow: g.id, datum: $("eDatum").value || heuteISO(), temp: num($("eTemp").value), rf: num($("eRf").value), versatz: num($("eVersatz").value) ?? 2,
       ec: num($("eEc").value), ph: num($("ePh").value), ppfd: num($("ePpfd").value), wasser: num($("eWasser").value), notiz: $("eNotiz").value.trim().slice(0, 2000) };
+    if ($("ePflanze") && $("ePflanze").value) e.pflanze = $("ePflanze").value;   // einzelne Pflanze (tagebuch-extras.js)
     e.vpd = vpdBerechnen(e.temp, e.rf, e.versatz);
     const datei = $("eFoto").files[0];
     if (!["temp", "rf", "ec", "ph", "ppfd", "wasser"].some(k => e[k] != null) && !e.notiz && !datei) { $("eInfo").textContent = t("Bitte mindestens einen Wert, eine Notiz oder ein Foto eintragen.", "Please enter at least one value, a note or a photo."); return; }
@@ -770,7 +775,7 @@
     D.eintraege.push(neu); speichern(); alles();
     return true;
   }
-  window.TAGEBUCH = { grow, eintraegeVon, fotoLaden, tageSeit, daten: () => D, eintragHinzufuegen };
+  window.TAGEBUCH = { grow, eintraegeVon, fotoLaden, tageSeit, daten: () => D, eintragHinzufuegen, speichern, alles, pflanzeFilter: f => { pflanzeFilter = f || ""; listeZeichnen(); } };
   if (/^#sorte=/.test(location.hash)) {
     const lid = decodeURIComponent(location.hash.slice(7));
     if (LEX[lid]) { $("lexSuche").value = LEX[lid][0]; lexZeigen(lid); setTimeout(() => $("genetikKarte").scrollIntoView({ block: "start" }), 50); }
