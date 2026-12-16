@@ -48,6 +48,26 @@ self.addEventListener("fetch", e => {
 const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const tageZwischen = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 86400000);
 
+// Zeltwerte der letzten 12 Stunden vom Fernblick-Worker (Kennung legt zelt-jetzt.js im Cockpit ab)
+const FERN_URL = "https://grow-rechner-fern.grow-rechner-ki.workers.dev";
+async function zeltZeile(en, phaseK) {
+  let k = null;
+  try { const r = await caches.match(location.origin + "/zelt-kennung.json", { cacheName: GUIDE_CACHE }); k = r && await r.json(); } catch (e) {}
+  if (!k || !/^[a-z0-9]{16,40}$/.test(k.id || "")) return null;
+  try {
+    const ctl = new AbortController(); setTimeout(() => ctl.abort(), 5000);
+    const d = await (await fetch(FERN_URL + "/lesen?id=" + k.id, { cache: "no-store", signal: ctl.signal })).json();
+    const alle = d.werte || [], jetzt = d.jetzt || Date.now(), letzt = alle[alle.length - 1];
+    if (!letzt || jetzt - letzt.t > 30 * 60e3) return { warn: true, text: en ? "⚠️ Tent guard isn't sending." : "⚠️ Zeltwächter sendet nicht." };
+    const w = alle.filter(p => p.t >= jetzt - 12 * 3600e3 && p.temp != null && p.rh != null);
+    if (!w.length) return null;
+    const f = n => Math.round(n), tMin = Math.min(...w.map(p => p.temp)), tMax = Math.max(...w.map(p => p.temp)), rhMax = Math.max(...w.map(p => p.rh));
+    const rhGrenze = ["stretch", "bluete", "reife", "trocknen"].includes(phaseK) ? 60 : 72;
+    const warn = tMax > 30 || tMin < 16 || rhMax > rhGrenze;
+    return { warn, text: (warn ? "⚠️ " : "🌡️ ") + (en ? `Tent last 12 h: ${f(tMin)} to ${f(tMax)} °C, up to ${f(rhMax)} %` : `Zelt (12 Std.): ${f(tMin)} bis ${f(tMax)} °C, bis ${f(rhMax)} %`) };
+  } catch (e) { return null; }
+}
+
 async function guideMeldung() {
   let daten = null;
   try { const r = await caches.match(location.origin + "/guide-daten.json", { cacheName: GUIDE_CACHE }); daten = r && await r.json(); } catch (e) {}
@@ -55,10 +75,12 @@ async function guideMeldung() {
   const url = en ? "en/today.html" : "heute.html";
   let titel = en ? "🌱 Your Grow Guide for today" : "🌱 Dein Grow-Guide für heute", text = en ? "Tap to see what's due in your grow today." : "Tippen und sehen, was heute in deinem Grow ansteht.", offen = 0;
   const s = daten && daten.s;
+  let phaseK = null;
   if (s && s.beendet && s.trocknung && !s.trocknung.aus && self.GROWGUIDE && GROWGUIDE.trocknung) {
     // Nach der Ernte: Trocknen und Fermentieren
     const heute = iso(new Date()), tr = s.trocknung, erl = tr.erledigt || {};
     const r = GROWGUIDE.trocknung({ start: tr.start, glas: tr.glas, heute, lang: en ? "en" : "de" });
+    phaseK = r.schritt < 2 ? "trocknen" : null;
     const aufgaben = r.aufgaben.filter(a => !(a.einmal && erl[a.id]) && erl[a.id] !== heute);
     offen = aufgaben.length;
     titel = (r.schritt < 2 ? "🌬️ " : "🫙 ") + (r.fertig ? (en ? "Curing done" : "Fertig fermentiert") : r.tagText);
@@ -67,6 +89,7 @@ async function guideMeldung() {
   } else if (s && s.start && s.an !== false && self.GROWGUIDE) {
     const heute = iso(new Date());
     const r = GROWGUIDE.tag({ tage: tageZwischen(s.start, heute), auto: s.auto, outdoor: !!s.outdoor, startDatum: s.start, bluete: s.bluete ? tageZwischen(s.start, s.bluete) : null, medium: s.medium, lang: en ? "en" : "de" });
+    phaseK = r.phase.k;
     const erl = s.erledigt || {};
     const aufgaben = r.aufgaben.filter(a => !(a.einmal && erl[a.id]) && erl[a.id] !== heute);
     offen = aufgaben.length;
@@ -78,6 +101,9 @@ async function guideMeldung() {
       text = (en ? "💧 Watering day! " : "💧 Heute gießen! ") + text; offen++;
     }
   }
+  // Zeltwerte: Warnung nach vorn, sonst hinten anhängen
+  const zelt = await zeltZeile(en, phaseK);
+  if (zelt) text = zelt.warn ? zelt.text + " · " + text : text + " · " + zelt.text;
   try { if (self.navigator && navigator.setAppBadge) offen ? await navigator.setAppBadge(offen) : await navigator.clearAppBadge(); } catch (e) {}
   return self.registration.showNotification(titel, { body: text, icon: "icon-192.png", badge: "favicon-32.png", tag: "grow-guide", renotify: true, data: { url } });
 }

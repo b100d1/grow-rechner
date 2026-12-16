@@ -383,7 +383,7 @@ def seite(s):
   <script src="{p}grow-jahr.js?v=1"></script>
   <script src="{p}abzeichen.js?v=2"></script>
   <script src="{p}grow-bericht.js?v=2"></script>
-  <script src="{p}waechter-tagebuch.js?v=1"></script>
+  <script src="{p}waechter-tagebuch.js?v=2"></script>
   <script src="{p}sprach-eintrag.js?v=1"></script>
   <script src="{p}lockout.js?v=1"></script>
   <script src="{p}tagebuch-reiter.js?v=1"></script>

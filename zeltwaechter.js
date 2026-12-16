@@ -419,6 +419,13 @@
     // Foto in der Licht-an-Phase
     const intervall = (+$("zwIntervall").value || 60) * 60e3;
     if (an && Date.now() - zustand.letzteFoto >= intervall) { zustand.letzteFoto = Date.now(); await fotoSpeichern(false); }
+    // Fernblick-Foto fürs Cockpit: alle 10 Minuten, auch wenn die Zeitraffer-Fotos seltener sind
+    else if (an && video.videoWidth && Date.now() - fernFotoZuletzt >= 10 * 60e3) {
+      const c = document.createElement("canvas"), fa = Math.min(1, 480 / video.videoWidth);
+      c.width = Math.round(video.videoWidth * fa); c.height = Math.round(video.videoHeight * fa);
+      c.getContext("2d").drawImage(video, 0, 0, c.width, c.height);
+      fernFoto(c);
+    }
 
     // Lüfter
     let laut = null;

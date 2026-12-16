@@ -51,7 +51,7 @@ def inhalt(en):
     <script src="{p}grow-willkommen.js?v=5"></script>
     <script src="{p}cockpit.js?v=2"></script>
     {'<script src="../einheiten.js?v=1"></script>' if en else ''}
-    <script src="{p}zelt-jetzt.js?v=1"></script>'''
+    <script src="{p}zelt-jetzt.js?v=2"></script>'''
 
 
 SEITEN = [

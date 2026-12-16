@@ -212,7 +212,7 @@ def waechter_inhalt(en):
     <script src="{p}ble-sensor.js?v=1"></script>
     <script src="{p}qrcode.js"></script>
     <script src="{p}grow-guide-kern.js?v=2"></script>
-    <script src="{p}zeltwaechter.js?v=9"></script>'''
+    <script src="{p}zeltwaechter.js?v=10"></script>'''
 
 
 # ---------------------------------------------------------------- Sprachsteuerung

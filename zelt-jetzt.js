@@ -120,7 +120,10 @@
     .zj-fotos.gross{grid-template-columns:1fr}.zj-fotos.gross img{aspect-ratio:auto;object-fit:contain;cursor:zoom-out}
     .zj-fotos figcaption{font-size:.8rem;color:var(--muted);margin-top:.25rem}
     .zj-klein{font-size:.85rem;color:var(--muted);margin:.6rem 0 0}.zj-meldung{margin:.6rem 0 0;font-size:.9rem}
-    .zj-fuss{display:flex;gap:1rem;flex-wrap:wrap;margin:.8rem 0 0;font-size:.9rem}
+    .zj-fuss{display:flex;gap:.6rem 1rem;flex-wrap:wrap;align-items:center;margin:.8rem 0 0;font-size:.9rem}
+    .zj-tb{font:inherit;font-weight:600;padding:.45rem .9rem;border-radius:999px;border:1px solid var(--accent);background:none;color:var(--accent);cursor:pointer}.zj-tb:disabled{opacity:.5}
+    .zj-kurve{margin:.8rem 0 0}.zj-kurve small{display:flex;gap:.8rem;flex-wrap:wrap;font-size:.78rem}
+    .zj-vergleich h3{margin:1rem 0 0;font-size:1rem}
     .zj-verbinden{display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0 0}.zj-verbinden input{flex:1 1 220px;min-width:0}`;
   document.head.appendChild(stil);
 
@@ -165,10 +168,13 @@
     let h = `<div class="zj-kopf"><h2>📡 ${t("Im Zelt gerade", "In the tent now")}</h2>${stand}</div>`;
     h += `<div class="zj-werte">`;
     if (mitKlima) h += werteHtml(mitKlima.temp, mitKlima.rh, licht);
-    h += kachel("💡 " + t("Licht", "Light"), licht == null ? "–" : licht ? t("an", "on") : t("aus", "off"), "ok", lichtStunden(w));
+    const lc = lichtCheck(w);
+    h += kachel("💡 " + t("Licht", "Light"), licht == null ? "–" : licht ? t("an", "on") : t("aus", "off"), lc ? "hoch" : "ok", lichtStunden(w));
     h += `</div>`;
     if (mitKlima) { const r = rat(mitKlima.temp, mitKlima.rh, vpd(mitKlima.temp, mitKlima.rh), licht); if (r) h += `<p class="zj-rat ${r[0] === "rot" ? "rot" : ""}">${r[1]}</p>`; }
     else if (letzt) h += `<p class="zj-klein">${t("Temperatur und Luftfeuchte kommen, sobald am Wächter ein Bluetooth-Klima-Sensor verbunden ist.", "Temperature and humidity appear once a Bluetooth climate sensor is connected to the guard.")} <a href="${WAECHTER}">${t("So geht's", "How to")}</a></p>`;
+    if (lc) h += `<p class="zj-rat">${lc}</p>`;
+    h += kurve(w, jetzt);
 
     // Fotos
     const fotos = [];
@@ -176,6 +182,7 @@
     if (d.foto2) fotos.push([URL_FERN + "/foto?id=" + id + "&n=2&t=" + d.foto2, d.foto2, 2]);
     if (fotos.length) {
       h += `<div class="zj-fotos${fotoGross ? " gross" : ""}">${fotos.map(([src, zeit, n]) => `<figure><img src="${src}" alt="${t("Letztes Foto vom Zeltwächter", "Latest photo from the tent guard")}" loading="lazy" width="480" height="360"><figcaption>📷 ${fotos.length > 1 ? t(`Kamera ${n}, `, `Camera ${n}, `) : ""}${t("Foto von", "Photo from")} ${tagUhr(zeit, jetzt)}</figcaption></figure>`).join("")}</div>`;
+      h += `<div class="zj-vergleich" hidden></div>`;
     } else if (letzt) h += `<p class="zj-klein">📷 ${t("Noch kein Foto. Am Wächter unter Fernblick „Foto mitschicken“ einschalten.", "No photo yet. On the guard, switch on “Send a photo” under remote view.")}</p>`;
 
     // Profi: 24 Stunden und letzte Meldung
@@ -188,11 +195,132 @@
     const m = (d.meldungen || []).find(x => jetzt - x.t < 864e5);
     if (m) h += `<p class="zj-meldung">🔔 <span class="zj-stand">${tagUhr(m.t, jetzt)}</span> ${sicher(m.text)}</p>`;
 
-    h += `<div class="zj-fuss"><a href="${FERNBLICK}#${id}">${t("Verlauf und „Frag dein Zelt“", "History and “Ask your tent”")} →</a><a href="${WAECHTER}">${t("Zeltwächter", "Tent guard")}</a></div>`;
+    h += `<div class="zj-fuss">${mitKlima || d.foto ? `<button type="button" class="zj-tb">📝 ${t("Ins Tagebuch übernehmen", "Save to diary")}</button>` : ""}<a href="${FERNBLICK}#${id}">${t("Verlauf und „Frag dein Zelt“", "History and “Ask your tent”")} →</a><a href="${WAECHTER}">${t("Zeltwächter", "Tent guard")}</a></div>`;
     karte.innerHTML = h;
     karte.hidden = false;
     const box = karte.querySelector(".zj-fotos");
     if (box) box.addEventListener("click", e => { if (e.target.tagName === "IMG") { fotoGross = !fotoGross; box.classList.toggle("gross", fotoGross); } });
+    const tb = karte.querySelector(".zj-tb");
+    if (tb) tb.addEventListener("click", () => insTagebuch(d, mitKlima, licht));
+    if (tbInfo) karte.querySelector(".zj-fuss").insertAdjacentHTML("afterend", `<p class="zj-klein zj-tbinfo">${tbInfo}</p>`);
+    vergleich(d, licht);
+  }
+
+  // ---------- 24-Stunden-Kurve (nur Profi) ----------
+  function kurve(w, jetzt) {
+    const k = w.filter(x => x.temp != null && x.rh != null);
+    if (k.length < 6) return "";
+    const W = 600, H = 120, O = 8, U = 20, von = jetzt - 864e5;
+    const x = tt => ((tt - von) / 864e5 * W).toFixed(1);
+    const tMin = Math.min(...k.map(p => p.temp)) - 0.5, tMax = Math.max(...k.map(p => p.temp)) + 0.5;
+    const yT = v => (O + (1 - (v - tMin) / (tMax - tMin)) * (H - O - U)).toFixed(1), yR = v => (O + (1 - v / 100) * (H - O - U)).toFixed(1);
+    let svg = "", start = null;
+    w.forEach((p, i) => {
+      if (p.licht === 1 && start === null) start = p.t;
+      if (start !== null && (p.licht !== 1 || i === w.length - 1)) { svg += `<rect x="${x(start)}" y="${O}" width="${Math.max(2, x(p.t) - x(start))}" height="${H - O - U}" fill="#f1c36b" opacity=".13"/>`; start = null; }
+    });
+    svg += `<path d="${k.map((p, i) => (i ? "L" : "M") + x(p.t) + " " + yT(p.temp)).join(" ")}" fill="none" stroke="#e0894f" stroke-width="2.5"/>`;
+    svg += `<path d="${k.map((p, i) => (i ? "L" : "M") + x(p.t) + " " + yR(p.rh)).join(" ")}" fill="none" stroke="#5aa0f0" stroke-width="2.5"/>`;
+    [0, 6, 12, 18, 24].forEach(hh => { const tt = von + hh * 3600e3; svg += `<text x="${Math.min(W - 18, Math.max(18, x(tt)))}" y="${H - 4}" font-size="13" text-anchor="middle" fill="currentColor" opacity=".55">${uhr(tt)}</text>`; });
+    return `<div class="zj-kurve" data-profi><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t("Temperatur und Luftfeuchte der letzten 24 Stunden", "Temperature and humidity over the last 24 hours")}">${svg}</svg>
+      <small><span style="color:#e0894f">━ ${t("Temperatur", "Temperature")}</span> <span style="color:#5aa0f0">━ ${t("Luftfeuchte", "Humidity")}</span> <span style="color:#f1c36b">▮ ${t("Licht an", "Light on")}</span></small></div>`;
+  }
+
+  // ---------- Licht-Check: passen die Lichtstunden zur Phase? ----------
+  function lichtStundenZahl(w) {
+    if (w.length < 2 || w[w.length - 1].t - w[0].t < 20 * 3600e3 || w.every(p => p.licht == null)) return null;
+    let min = 0; for (let i = 1; i < w.length; i++) if (w[i - 1].licht === 1) min += Math.min(30, (w[i].t - w[i - 1].t) / 60e3);
+    return min / 60;
+  }
+  function lichtCheck(w) {
+    const h = lichtStundenZahl(w);
+    if (h == null || !phase || outdoor || phase === "trocknen") return null;
+    const std = n => fmt(n, 0);
+    if (s && s.auto) {
+      if (h < 15) return t(`Licht war nur ${std(h)} Std. an. Autoflowers wachsen am besten mit 18 bis 20 Std. Zeitschaltuhr prüfen.`, `Light was only on for ${std(h)} h. Autoflowers do best with 18 to 20 h. Check the timer.`);
+      return null;
+    }
+    if (phase === "stretch" || phase === "bluete" || phase === "reife") {
+      if (h > 12.75) return t(`Licht war ${std(h)} Std. an. In der Blüte sollen es 12 Std. sein, sonst blüht sie schlechter. Zeitschaltuhr prüfen.`, `Light was on for ${std(h)} h. In flower it should be 12 h, otherwise flowering suffers. Check the timer.`);
+      if (h < 10.5) return t(`Licht war nur ${std(h)} Std. an. In der Blüte sind 12 Std. richtig. Zeitschaltuhr prüfen.`, `Light was only on for ${std(h)} h. 12 h is right in flower. Check the timer.`);
+    } else if (phase === "wachstum" || phase === "keimling") {
+      if (h < 15) return t(`Licht war nur ${std(h)} Std. an. Im Wachstum braucht sie 18 Std., sonst fängt sie zu früh an zu blühen.`, `Light was only on for ${std(h)} h. In veg she needs 18 h, otherwise she may start flowering too early.`);
+    }
+    return null;
+  }
+
+  // ---------- Ins Tagebuch übernehmen (gleiche Datenstruktur wie tagebuch.js) ----------
+  let tbInfo = "";
+  function fotoDb() {
+    return new Promise((ok, nein) => {
+      if (!window.indexedDB) return nein(new Error("idb"));
+      const r = indexedDB.open("grow-rechner-fotos", 1);
+      r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains("fotos")) r.result.createObjectStore("fotos"); };
+      r.onsuccess = () => ok(r.result); r.onerror = () => nein(r.error);
+    });
+  }
+  async function insTagebuch(d, k, licht) {
+    const knopf = karte.querySelector(".zj-tb"); if (knopf) knopf.disabled = true;
+    const D = lies("grow-rechner:tagebuch2");
+    let aktiv = null; try { aktiv = localStorage.getItem("grow-rechner:tagebuch2-aktiv"); } catch (e) {}
+    const g = D && Array.isArray(D.grows) ? (D.grows.find(x => x.id === aktiv) || D.grows[D.grows.length - 1]) : null;
+    if (!g) { tbInfo = t(`Du hast noch keinen Grow im <a href="${TAGEBUCH}">Tagebuch</a>. Leg dort zuerst einen an.`, `You have no grow in the <a href="${TAGEBUCH}">diary</a> yet. Create one there first.`); zeigen(d); return; }
+    D.eintraege = Array.isArray(D.eintraege) ? D.eintraege : [];
+    const eid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const temp = k ? Math.round(k.temp * 10) / 10 : null, rf = k ? Math.round(k.rh) : null;
+    const e = { id: eid, grow: g.id, datum: heute, temp, rf, vpd: k ? vpd(temp, rf) : null, versatz: 2, ec: null, ph: null, ppfd: null, wasser: null,
+      notiz: t("📡 Vom Zeltwächter", "📡 From the tent guard") + (licht != null ? (licht ? t(", Licht an", ", light on") : t(", Licht aus", ", light off")) : "") + (k ? `, ${uhr(k.t)}` : ""), quelle: "waechter" };
+    if (d.foto) {
+      try {
+        const blob = await (await fetch(URL_FERN + "/foto?id=" + id + "&t=" + d.foto)).blob();
+        if (blob && blob.size > 500) { const db = await fotoDb(); await new Promise((ok, f) => { const tx = db.transaction("fotos", "readwrite"); tx.objectStore("fotos").put(blob, "f-" + eid); tx.oncomplete = ok; tx.onerror = () => f(tx.error); }); e.foto = "f-" + eid; }
+      } catch (err) {}
+    }
+    D.eintraege.push(e);
+    try { localStorage.setItem("grow-rechner:tagebuch2", JSON.stringify(D)); }
+    catch (err) { tbInfo = t("Speichern nicht möglich. Ist der Speicher voll?", "Could not save. Is storage full?"); zeigen(d); return; }
+    tbInfo = t(`✅ Bei „${sicher(g.name)}“ gespeichert${e.foto ? ", mit Foto" : ""}. <a href="${TAGEBUCH}">Ansehen →</a>`, `✅ Saved to “${sicher(g.name)}”${e.foto ? " with photo" : ""}. <a href="${TAGEBUCH}">View →</a>`);
+    zeigen(d);
+  }
+
+  // ---------- Wachstum im Vergleich: ein Foto pro Tag auf diesem Gerät, daneben das von vor einer Woche ----------
+  const ARCHIV_TAGE = 60;
+  let archivDb = null, vergleichUrl = null, vergleichTag = null;
+  function archiv() {
+    if (archivDb) return archivDb;
+    archivDb = new Promise((ok, nein) => {
+      if (!window.indexedDB) return nein(new Error("idb"));
+      const r = indexedDB.open("grow-rechner-zeltfotos", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("tage", { keyPath: "tag" });
+      r.onsuccess = () => ok(r.result); r.onerror = () => nein(r.error);
+    });
+    return archivDb;
+  }
+  const isoVon = ms => { const x = new Date(ms); return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); };
+  async function vergleich(d, licht) {
+    const platzV = karte.querySelector(".zj-vergleich");
+    if (!platzV || !d.foto) return;
+    try {
+      const db = await archiv();
+      const alle = await new Promise(ok => { const r = db.transaction("tage").objectStore("tage").getAll(); r.onsuccess = () => ok(r.result || []); r.onerror = () => ok([]); });
+      // heutiges Foto merken (eins pro Tag, gern das erste ab 10 Uhr bei Licht an, damit die Bilder vergleichbar sind)
+      const tag = isoVon(d.foto), heutiges = alle.find(x => x.tag === tag), stunde = new Date(d.foto).getHours();
+      if (!heutiges || (heutiges.stunde < 10 && stunde >= 10)) {
+        const blob = await (await fetch(URL_FERN + "/foto?id=" + id + "&t=" + d.foto)).blob();
+        if (blob && blob.size > 500) {
+          const tx = db.transaction("tage", "readwrite"), st = tx.objectStore("tage");
+          st.put({ tag, t: d.foto, stunde, blob });
+          alle.filter(x => tageZwischen(x.tag, heute) > ARCHIV_TAGE).forEach(x => st.delete(x.tag));
+        }
+      }
+      // das Foto von vor etwa einer Woche (5 bis 9 Tage, am liebsten genau 7)
+      const kandidaten = alle.map(x => ({ x, n: tageZwischen(x.tag, tag) })).filter(o => o.n >= 5 && o.n <= 9).sort((a, b) => Math.abs(a.n - 7) - Math.abs(b.n - 7));
+      if (!kandidaten.length) return;
+      const alt = kandidaten[0];
+      if (vergleichTag !== alt.x.tag) { if (vergleichUrl) URL.revokeObjectURL(vergleichUrl); vergleichUrl = URL.createObjectURL(alt.x.blob); vergleichTag = alt.x.tag; }
+      platzV.innerHTML = `<h3>🌱 ${t("Wachstum im Vergleich", "Growth comparison")}</h3><div class="zj-fotos"><figure><img src="${vergleichUrl}" alt="${t("Foto von vor einer Woche", "Photo from a week ago")}"><figcaption>${t(`vor ${alt.n} Tagen`, `${alt.n} days ago`)}</figcaption></figure><figure><img src="${URL_FERN}/foto?id=${id}&t=${d.foto}" alt="${t("Foto von jetzt", "Photo from now")}"><figcaption>${t("jetzt", "now")}</figcaption></figure></div>`;
+      platzV.hidden = false;
+    } catch (e) {}
   }
   function tagUhr(ms, jetzt) {
     const d = new Date(ms), heuteStr = new Date(jetzt).toDateString();
@@ -257,13 +385,18 @@
     });
   }
 
+  // Kennung für die Morgen-Nachricht (sw.js liest sie aus demselben Cache wie die Guide-Daten)
+  function spiegeln() {
+    try { if (id && "caches" in window) caches.open("grow-rechner-guide").then(c => c.put(location.origin + "/zelt-kennung.json", new Response(JSON.stringify({ id }), { headers: { "content-type": "application/json" } }))).catch(() => {}); } catch (e) {}
+  }
   let takt = null;
   function starten() {
+    spiegeln();
     laden();
     if (takt) return;
     takt = setInterval(() => { if (document.visibilityState === "visible") laden(); }, 60e3);
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") laden(); });
   }
-  window.ZELTJETZT_TEST = { zeigen, rat, stufe, ziel, phase };
+  window.ZELTJETZT_TEST = { zeigen, rat, stufe, ziel, phase, lichtCheck };
   if (id) starten(); else ohneWaechter();
 })();
