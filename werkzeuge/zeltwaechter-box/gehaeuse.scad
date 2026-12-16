@@ -13,11 +13,14 @@
 //   haltering    hält die Licht-Kuppel von unten im Sensordeckel fest
 //   klemme       Stangen-Clip (rohr = Durchmesser in mm), WECHSELBAR: wird in die Schiene
 //                unter Box oder Sensorkopf geschoben und rastet in der Mitte ein
+//   klemme_schraeg  wie klemme, aber um "neigung" Grad gekippt: an der senkrechten Stange schaut die
+//                Kamera schräg nach unten auf die Pflanzen. Andersherum eingeschoben schaut sie nach oben.
 //   haken        statt Clip: Haken zum Einhängen an Querstange, Netz oder Schnur
 // Druck: PETG (verträgt Wärme und Feuchte besser als PLA), 0,2 mm Schicht, 3 Wände, ohne Stützen.
 // ============================================================
 teil = "alles";
 rohr = 19;            // Durchmesser der Zeltstange: 16, 19, 22 oder 25 mm
+neigung = 30;         // schräger Clip: so viele Grad schaut die Kamera nach unten
 $fn = 64;
 
 spiel = 0.3;          // Luft für Passungen
@@ -179,6 +182,33 @@ module klemme() {
     translate([0, 0, -2 - r - dicke + 0.5 - r]) cube([rohr * 0.72, breite + 2, rohr * 0.9], center = true);
   }
 }
+// Schräger Clip: Ring um die Stange ist gegenüber der Schiene um "neigung" gekippt
+lang_s = 24;    // Ring ist länger, damit er beim Drucken die ganze Grundfläche bildet
+module klemme_schraeg() {
+  r = rohr / 2;
+  dicke = 3;
+  mitte = [0, 0, -2 - r - dicke - 2];
+  module ring_voll() translate(mitte) rotate([neigung, 0, 0]) rotate([90, 0, 0]) cylinder(r = r + dicke, h = lang_s, center = true);
+  difference() {
+    union() {
+      feder();
+      ring_voll();
+      // Keil zwischen Platte und Ring
+      hull() {
+        translate([-8, -breite / 2, -2]) cube([16, breite, 0.01]);
+        intersection() { ring_voll(); translate([-8, -50, mitte[2]]) cube([16, 100, 50]); }
+      }
+    }
+    translate(mitte) rotate([neigung, 0, 0]) {
+      rotate([90, 0, 0]) cylinder(r = r, h = lang_s + 2, center = true);
+      translate([0, 0, -r]) cube([rohr * 0.72, lang_s + 2, rohr * 0.9], center = true);
+    }
+    // Schiene oben frei halten (Keil darf nicht in die Nut ragen)
+    translate([-20, -50, 0]) cube([40, 100, 20]);
+  }
+  feder();
+}
+
 module haken() {
   difference() {
     union() {
@@ -202,6 +232,11 @@ if (teil == "sensordeckel") sensordeckel();
 if (teil == "haltering") haltering();
 // liegend drucken: das Profil steht senkrecht, so brauchen Clip und Haken keine Stützen
 if (teil == "klemme") translate([0, 0, breite / 2]) rotate([-90, 0, 0]) klemme();
+// zum Drucken so gedreht, dass das Ende des Rings flach auf dem Druckbett liegt
+if (teil == "klemme_schraeg") {
+  zr = (-2 - rohr / 2 - 3 - 2) * cos(90 - neigung);
+  translate([0, 0, lang_s / 2 - zr]) rotate([90 - neigung, 0, 0]) klemme_schraeg();
+}
 if (teil == "haken") translate([0, 0, breite / 2]) rotate([-90, 0, 0]) haken();
 if (teil == "alles") {
   box();

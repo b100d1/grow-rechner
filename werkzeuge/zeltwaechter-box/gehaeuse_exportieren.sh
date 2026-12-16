@@ -11,5 +11,6 @@ for t in box boxdeckel sensorkopf sensordeckel haltering haken; do
 done
 for r in 16 19 22 25; do
   openscad -q -D 'teil="klemme"' -D "rohr=$r" -o "box/zeltwaechter-box-klemme-$r.stl" "$Q"
+  openscad -q -D 'teil="klemme_schraeg"' -D "rohr=$r" -o "box/zeltwaechter-box-klemme-schraeg-$r.stl" "$Q"
 done
 echo "fertig: box/*.stl"

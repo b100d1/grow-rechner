@@ -47,6 +47,7 @@ def inhalt(en):
            ("haltering", t("Haltering, hält die Kuppel im Deckel", "Retaining ring, holds the dome in the lid")), ("haken", t("Haken statt Clip, zum Einhängen", "Hook instead of a clip, for hanging"))]
     stl_links = "".join(f'<li><a href="{p}box/zeltwaechter-box-{d}.stl" download>{n}</a></li>' for d, n in stl)
     klemmen = " · ".join(f'<a href="{p}box/zeltwaechter-box-klemme-{r}.stl" download>{r} mm</a>' for r in (16, 19, 22, 25))
+    schraeg = " · ".join(f'<a href="{p}box/zeltwaechter-box-klemme-schraeg-{r}.stl" download>{r} mm</a>' for r in (16, 19, 22, 25))
     return f'''
     <section class="card">
       <h2 style="margin-top:0">{t("Was die Box kann", "What the box does")}</h2>
@@ -84,7 +85,8 @@ def inhalt(en):
       <h2>{t("3. Gehäuse drucken", "3. Print the case")}</h2>
       <p style="margin-top:0">{t("Alle Teile drucken ohne Stützen. Am besten <strong>PETG</strong>, das hält Wärme und Feuchte im Zelt besser aus als PLA. 0,2 mm Schichthöhe, 3 Wände, 20 % Füllung.", "All parts print without supports. <strong>PETG</strong> is best, it handles the heat and humidity in the tent better than PLA. 0.2 mm layers, 3 walls, 20 % infill.")}</p>
       <ul>{stl_links}
-        <li>{t("Clip für die Zeltstange, passend zum Durchmesser (am besten zwei drucken)", "Clip for the tent pole, by diameter (best print two)")}: {klemmen}</li></ul>
+        <li>{t("Clip für die Zeltstange, passend zum Durchmesser (am besten zwei drucken)", "Clip for the tent pole, by diameter (best print two)")}: {klemmen}</li>
+        <li>{t("Schräger Clip für die Box, 30 Grad geneigt: an der senkrechten Stange schaut die Kamera schräg von oben auf die Pflanzen", "Angled clip for the box, tilted 30 degrees: on an upright pole the camera looks down at the plants")}: {schraeg}</li></ul>
       <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">{t("Box und Sensorkopf haben unten dieselbe Schiene. Jeder Clip und der Haken passen an beide: einfach seitlich einschieben, bis er in der Mitte einrastet. So tauschst du den Clip, wenn du das Zelt wechselst. Die Kamera drückst du in der Box von oben auf die zwei Stege, bis sie einrastet. Die Licht-Kuppel steckst du von unten durch den Sensorkopf-Deckel und drückst den Haltering hinterher. Die Vorlage für OpenSCAD liegt im <a href='https://github.com/b100d1/grow-rechner/tree/main/werkzeuge/zeltwaechter-box' rel='noopener'>Quellcode</a>, dort kannst du die Maße anpassen.", "The box and the sensor head have the same rail underneath. Every clip and the hook fit both: just slide it in from the side until it clicks in the middle. That way you swap the clip when you change tents. In the box, press the camera onto the two supports from above until it clicks. Push the light dome through the sensor head lid from below and press the retaining ring in after it. The OpenSCAD source is in the <a href='https://github.com/b100d1/grow-rechner/tree/main/werkzeuge/zeltwaechter-box' rel='noopener'>source code</a>, where you can change the sizes.")}</p>
     </section>
 
@@ -123,7 +125,7 @@ def inhalt(en):
     <section class="card">
       <h2>{t("5. Ins Zelt hängen", "5. Hang it in the tent")}</h2>
       <ol style="margin-bottom:0">
-        <li>{t("Box mit dem Clip an eine Eckstange, etwas über den Pflanzen, das Kamerafenster zu den Pflanzen.", "Clip the box to a corner pole, a bit above the plants, camera window facing the plants.")}</li>
+        <li>{t("Box mit dem schrägen Clip an eine Eckstange, etwa 40 bis 80 cm von den Pflanzen und etwas über ihnen, das Kamerafenster zu den Pflanzen. Schaut die Kamera nach oben statt nach unten, den Clip andersherum einschieben.", "Clip the box to a corner pole with the angled clip, about 40 to 80 cm from the plants and a bit above them, camera window facing the plants. If the camera looks up instead of down, slide the clip in the other way round.")}</li>
         <li>{t("Sensorkopf mit Clip oder Haken auf Höhe der Pflanzenspitzen anbringen, die Kuppel nach oben zur Lampe, nicht direkt in den Luftstrom des Ventilators.", "Attach the sensor head with a clip or the hook at canopy height, dome facing up to the lamp, not directly in the fan's airflow.")}</li>
         <li>{t("USB-Netzteil außerhalb des Zelts einstecken und das Kabel durch eine Kabeldurchführung führen.", "Plug the USB charger in outside the tent and run the cable through a cable port.")}</li>
         <li>{t("Nach ein paar Minuten erscheinen die Werte im <a href='" + fern + "'>Fernblick</a> und im Cockpit.", "After a few minutes the readings show up in your <a href='" + fern + "'>remote view</a> and the cockpit.")}</li>
