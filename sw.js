@@ -6,7 +6,7 @@
 // Wird registriert, wenn die Seite als App installiert ist (siehe ui.js)
 // oder die Grow-Guide-Push-Nachricht eingeschaltet wird (guide-push.js).
 // ============================================================
-importScripts("grow-guide-kern.js?v=2");
+importScripts("grow-guide-kern.js?v=3");
 const GUIDE_CACHE = "grow-rechner-guide";
 const CACHE = "grow-rechner-v115";
 const DATEIEN = [
@@ -55,7 +55,16 @@ async function guideMeldung() {
   const url = en ? "en/today.html" : "heute.html";
   let titel = en ? "🌱 Your Grow Guide for today" : "🌱 Dein Grow-Guide für heute", text = en ? "Tap to see what's due in your grow today." : "Tippen und sehen, was heute in deinem Grow ansteht.", offen = 0;
   const s = daten && daten.s;
-  if (s && s.start && s.an !== false && self.GROWGUIDE) {
+  if (s && s.beendet && s.trocknung && !s.trocknung.aus && self.GROWGUIDE && GROWGUIDE.trocknung) {
+    // Nach der Ernte: Trocknen und Fermentieren
+    const heute = iso(new Date()), tr = s.trocknung, erl = tr.erledigt || {};
+    const r = GROWGUIDE.trocknung({ start: tr.start, glas: tr.glas, heute, lang: en ? "en" : "de" });
+    const aufgaben = r.aufgaben.filter(a => !(a.einmal && erl[a.id]) && erl[a.id] !== heute);
+    offen = aufgaben.length;
+    titel = (r.schritt < 2 ? "🌬️ " : "🫙 ") + (r.fertig ? (en ? "Curing done" : "Fertig fermentiert") : r.tagText);
+    const wichtig = aufgaben.filter(a => !a.taeglich).concat(aufgaben.filter(a => a.taeglich));
+    text = wichtig.slice(0, 3).map(a => a.titel).join(" · ") || (en ? "Nothing to do today." : "Heute nichts zu tun.");
+  } else if (s && s.start && s.an !== false && self.GROWGUIDE) {
     const heute = iso(new Date());
     const r = GROWGUIDE.tag({ tage: tageZwischen(s.start, heute), auto: s.auto, outdoor: !!s.outdoor, startDatum: s.start, bluete: s.bluete ? tageZwischen(s.start, s.bluete) : null, medium: s.medium, lang: en ? "en" : "de" });
     const erl = s.erledigt || {};

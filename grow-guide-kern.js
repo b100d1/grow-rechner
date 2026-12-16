@@ -10,6 +10,7 @@
 //     bluete = Tag, an dem auf 12/12 umgestellt wurde (nur photo, sonst null → Plan-Annahme)
 //     medium = "erde" | "coco" | "hydro"
 //     vegPlan = optional: geplante Tage bis 12/12 (Standard 35)
+//   GROWGUIDE.trocknung({ start, glas, heute, lang }): Aufgaben nach der Ernte (Trocknen, Fermentieren)
 //     outdoor = draußen (true): Blüte photoperiodischer Pflanzen nach dem Kalender (Mitte DE: Ende Juli),
 //               eigene Aufgaben (Abhärten, Rausstellen, Wetter, Raupen, Regen, Frost)
 //     startDatum = Keimdatum als "JJJJ-MM-TT" (für outdoor nötig)
@@ -245,7 +246,53 @@
   const SKIZZEN_EN = { trichome: SKIZZEN.trichome.replace(">klar<", ">clear<").replace(">milchig<", ">milky<").replace(">bernstein<", ">amber<"), toppen: SKIZZEN.toppen.replace("✂ hier", "✂ here"), keimen: SKIZZEN.keimen.replace("Wurzel ↓", "root ↓") };
   const skizze = (k, lang) => (lang === "en" && SKIZZEN_EN[k]) || SKIZZEN[k] || "";
 
-  const GROWGUIDE = { tag, phasen, eckdaten, skizze };
+  // ---------- Nach der Ernte: Trocknen und Fermentieren ----------
+  //   GROWGUIDE.trocknung({ start, glas, heute, lang })
+  //     start = Tag des Aufhängens, glas = Tag, an dem die Blüten ins Glas kamen (oder null), heute = "JJJJ-MM-TT"
+  //     → { titel, tagText, unter, schritt (0–3), aufgaben, fertig }
+  function trocknung(o) {
+    const en = o.lang === "en", heute = o.heute, liste = [];
+    const tz = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 86400000);
+    const L = en ? "drying-calculator.html" : "trocknungs-rechner.html", TB = en ? "diary.html" : "tagebuch.html";
+    const add = (id, de, enT, tde, ten, x) => liste.push({ id, titel: en ? enT : de, text: en ? ten : tde, ...(x || {}) });
+    if (!o.glas) {
+      const n = Math.max(0, tz(o.start, heute));
+      if (n <= 1) add("aufhaengen", "Zweige aufhängen", "Hang the branches",
+        "Große Blätter ab, Zweige kopfüber an eine Schnur oder auf ein Netz. Dunkel, 15 bis 20 °C, 55 bis 62 % Luftfeuchte. Ein leichter Luftzug im Raum, aber nicht direkt auf die Blüten.",
+        "Remove big fan leaves, hang branches upside down on a line or lay them on a net. Dark, 15 to 20 °C (60–68 °F), 55 to 62 % humidity. Gentle air movement in the room, not blowing on the buds.", { link: L, einmal: true });
+      add("klima", "Klima prüfen", "Check the climate",
+        "Temperatur und Luftfeuchte ablesen. Über 65 %: Entfeuchter oder Abluft an. Unter 50 %: es trocknet zu schnell, Luftzug verringern.",
+        "Read temperature and humidity. Above 65 %: run a dehumidifier or exhaust. Below 50 %: it dries too fast, reduce airflow.", { taeglich: true });
+      add("schimmel", "Auf Schimmel schauen", "Look for mould",
+        "Grauer Flaum oder muffiger Geruch? Betroffene Blüten sofort wegwerfen und Luftfeuchte senken.",
+        "Grey fuzz or a musty smell? Throw affected buds away right away and lower the humidity.", { taeglich: true, link: en ? "diagnosis.html" : "diagnose-grauschimmel.html" });
+      if (n >= 5) add("stieltest", "Stiel-Test", "Stem test",
+        "Einen kleinen Stiel biegen. Knackt er, sind die Blüten bereit fürs Glas: Knopf unten antippen. Biegt er sich noch, ein, zwei Tage warten.",
+        "Bend a small stem. If it snaps, the buds are ready for jars: tap the button below. If it still bends, wait a day or two.", { taeglich: true });
+      if (n >= 14) add("langsam", "Dauert es lange?", "Taking long?",
+        "Nach zwei Wochen sollten die Stiele knacken. Wenn nicht: Luftfeuchte prüfen, sie ist dann meist zu hoch.",
+        "After two weeks the stems should snap. If not, check the humidity, it's usually too high.");
+      return { titel: en ? "Drying" : "Trocknen", tagText: en ? `Drying day ${n + 1}` : `Trocknen Tag ${n + 1}`, unter: en ? "Dry slowly: dark, 15 to 20 °C, 55 to 62 % humidity." : "Langsam trocknen: dunkel, 15 bis 20 °C, 55 bis 62 % Luftfeuchte.", schritt: n <= 1 ? 0 : 1, aufgaben: liste, fertig: false };
+    }
+    const g = Math.max(0, tz(o.glas, heute));
+    if (g <= 1) add("glas", "Ins Glas füllen", "Fill the jars",
+      "Blüten vom Stiel schneiden und locker in Gläser füllen, nur zu drei Vierteln. Kühl und dunkel stellen. Ein kleines Hygrometer im Glas zeigt am besten, ob es passt: 58 bis 62 %.",
+      "Cut the buds off the stems and fill jars loosely, only three quarters full. Keep them cool and dark. A small hygrometer in the jar shows best if it's right: 58 to 62 %.", { einmal: true });
+    if (g < 7) add("lueften1", "Gläser lüften", "Burp the jars",
+      "Heute zweimal für 10 bis 15 Minuten öffnen. Riecht es nach Heu oder Ammoniak oder fühlt es sich feucht an: Deckel ein bis zwei Stunden offen lassen.",
+      "Open twice today for 10 to 15 minutes. If it smells like hay or ammonia or feels moist, leave the lid off for one to two hours.", { taeglich: true });
+    else if (g < 14) add("lueften2", "Gläser lüften", "Burp the jars",
+      "Einmal am Tag für ein paar Minuten öffnen.", "Open once a day for a few minutes.", { taeglich: true });
+    else if (g < 28 && g % 3 === 0) add("lueften3", "Gläser kurz lüften", "Burp the jars briefly",
+      "Ab jetzt reicht alle paar Tage ein kurzer Blick und ein paar Minuten offen.", "From now on a quick check and a few minutes open every few days is enough.");
+    if (g >= 7) add("wiegen", "Ertrag wiegen", "Weigh your harvest",
+      "Jetzt ist es trocken genug zum Wiegen. Trag das Gewicht im Tagebuch ein, dann siehst du beim nächsten Grow den Vergleich.",
+      "It's dry enough to weigh now. Note the weight in your diary to compare with your next grow.", { einmal: true, link: TB });
+    return { titel: en ? "Curing" : "Fermentieren", tagText: en ? `Day ${g + 1} in the jar` : `Tag ${g + 1} im Glas`, unter: en ? "Cool and dark, burp the jars regularly." : "Kühl und dunkel lagern, Gläser regelmäßig lüften.", schritt: g <= 1 ? 2 : 3, aufgaben: liste, fertig: g >= 28 };
+  }
+
+
+  const GROWGUIDE = { tag, phasen, eckdaten, skizze, trocknung };
   if (typeof module !== "undefined" && module.exports) module.exports = GROWGUIDE;
   wurzel.GROWGUIDE = GROWGUIDE;
 })(typeof window !== "undefined" ? window : this);
