@@ -504,16 +504,16 @@ for s in SEITEN:
     open(f'{ROOT}/{s["datei"]}', "w", encoding="utf-8").write(seite)
 
 # Übersicht
-liste = "".join(f'''
-      <a class="kachel" href="{s["datei"]}"><h2>{s["h1"]}</h2><p>{s["intro"]}</p></a>''' for s in SEITEN)
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from ratgeber_gruppen import uebersicht as _gruppiert
+liste = _gruppiert([dict(href=s["datei"], h1=s["h1"], intro=s["intro"], de=s["datei"]) for s in SEITEN], "de")
 uebersicht = kopf("ratgeber.html", "Grow-Ratgeber: Licht, pH-Wert, Luftfeuchte und Mängel", "Kurze, verständliche Grow-Ratgeber mit Tabellen und Richtwerten, jeweils mit passendem Rechner zum direkten Ausrechnen.", "index") + f'''  <header>
     <h1>Ratgeber</h1>
     <p>Kurze Antworten auf die häufigsten Grow-Fragen, mit Tabellen und dem passenden Rechner.</p>
   </header>
 
-  <main>
-    <div class="kacheln">{liste}
-    </div>
+  <main>{liste}
   </main>
 
 ''' + FOOT

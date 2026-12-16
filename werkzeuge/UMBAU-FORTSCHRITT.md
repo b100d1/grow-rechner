@@ -43,3 +43,8 @@ am Donnerstag 17.12. hier weitermachen (Erinnerung eingeplant).
 - Teilen: nur der erste Knopf grün, Rest dezent (teilen-neben).
 - menue.js v40, CACHE v123.
 - Ideen für später: doppelte „Passende Rechner“/„Passt dazu“ zusammenlegen, Ratgeber-Übersicht nach Themen mit Diagnose-Links.
+
+## Runde 4 (16.12.): Ideen aus Runde 3
+- „Passende Rechner“ und „Passt dazu“ sind auf 135 Seiten eine Karte: nachbearbeiten.py hängt die Liste als „Mehr zum Thema“ in die vorhandene Karte (ohne doppelte Links). Seiten ohne eigene Karte behalten „Passt dazu“.
+- Ratgeber-Übersicht (ratgeber.html, en/guides.html) nach Themen geordnet, oben „Problem an der Pflanze?“ mit 12 Diagnose-Chips. Gruppen in werkzeuge/ratgeber_gruppen.py.
+- CACHE v124.

@@ -381,16 +381,16 @@ EN_GUIDES.append(dict(
        ("Is off-peak power worth it for growing?", "With a <strong>dynamic tariff</strong> often yes, because power can be cheaper at night and around midday. With a fixed tariff the time of day does not change the price.")]))
 
 # Übersicht der englischen Ratgeber
-_liste = "".join(f'''
-      <a class="kachel" href="{g["datei"].split("/")[-1]}"><h2>{g["h1"]}</h2><p>{g["intro"]}</p></a>''' for g in EN_GUIDES)
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from ratgeber_gruppen import uebersicht as _gruppiert
+_liste = _gruppiert([dict(href=g["datei"].split("/")[-1], h1=g["h1"], intro=g["intro"], de=g["gegenstueck"]) for g in EN_GUIDES], "en")
 EN_GUIDES.append(dict(
   datei="en/guides.html", lang="en", gegenstueck="ratgeber.html", bild="en-index", og_typ="website",
   titel="Grow Guides: Light, pH, Humidity and Deficiencies",
   beschreibung="Short, easy grow guides with charts and guidelines, each with a matching calculator.",
   h1="Guides",
   intro="Short answers to the most common grow questions, with charts and the matching calculator.",
-  inhalt=f'''
-    <div class="kacheln">{_liste}
-    </div>'''))
+  inhalt=_liste))
 
 SEITEN += EN_GUIDES

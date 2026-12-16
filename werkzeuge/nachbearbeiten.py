@@ -115,6 +115,22 @@ def block(s, liste):
 '''
 
 
+def block_innen(s, liste):
+    """Gleiche Liste als Teil der vorhandenen Karte „Passende Rechner“ (eine Karte statt zwei)."""
+    en = s["lang"] == "en"
+    tiefe = s["datei"].count("/")
+    rel = lambda ziel: ("../" * tiefe + ziel) if not (en and ziel.startswith("en/")) else ziel[3:]
+    li = "".join(f'<li><div><b><a href="{rel(x["datei"])}">{html.escape(x["h1"] or x["titel"])}</a></b><span>{html.escape(kurz(x["beschr"]))}</span></div></li>' for x in liste)
+    return f'''{MARK_A}
+      <h3 class="passt-zwischen" style="margin:1.4rem 0 .4rem;font-size:1.05rem">{"More on this topic" if en else "Mehr zum Thema"}</h3>
+      <ol class="fehler-liste">{li}</ol>
+      {MARK_E}'''
+
+
+# Karte „Passende Rechner“ bis kurz vor ihr </section>
+PASSENDE = re.compile(r'<section class="card passende">.*?(?=\n?[ \t]*</section>)', re.S)
+
+
 def kurz(t, n=110):
     t = t.strip()
     return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + " …"
@@ -153,7 +169,18 @@ def main():
         # 1. Passt dazu
         if not re.match(AUSLASSEN, s["name"]) and "</main>" in t:
             t = re.sub(r"[ \t]*" + re.escape(MARK_A) + r".*?" + re.escape(MARK_E) + r"\n?", "", t, flags=re.S)
-            t = t.replace("  </main>", "    " + block(s, passt_dazu(s, alle)) + "  </main>", 1) if "  </main>" in t else t.replace("</main>", block(s, passt_dazu(s, alle)) + "</main>", 1)
+            liste = passt_dazu(s, alle)
+            m = PASSENDE.search(t)
+            if m:
+                # Seite hat schon „Passende Rechner“: Links dort anhängen (eine Karte statt zwei), ohne Doppelte
+                en, tiefe = s["lang"] == "en", s["datei"].count("/")
+                rel = lambda ziel: ("../" * tiefe + ziel) if not (en and ziel.startswith("en/")) else ziel[3:]
+                da = set(re.findall(r'href="([^"]+)"', m.group(0)))
+                liste = [x for x in liste if rel(x["datei"]) not in da]
+                if liste:
+                    t = t[:m.end()] + "\n      " + block_innen(s, liste) + t[m.end():]
+            else:
+                t = t.replace("  </main>", "    " + block(s, liste) + "  </main>", 1) if "  </main>" in t else t.replace("</main>", block(s, liste) + "</main>", 1)
         # 2. Vorschaubild
         if not eigenes_bild(s) and re.match(r"^(index|en/index)$", s["name"]) is None:
             bn = bild_name(s)
