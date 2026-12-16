@@ -14,7 +14,7 @@
   const t = (de, en) => (EN ? en : de);
   const lies = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   const s = lies("grow-rechner:guide"), p = lies("grow-rechner:profil") || {};
-  if (!s || !s.an || !s.start) return;                         // ohne laufenden Grow nichts zeigen
+  if (!s || !s.an || !s.start || s.beendet) return;            // ohne laufenden Grow nichts zeigen (beendet: siehe „Grow beenden“)
 
   const heute = (() => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); })();
   const tageZwischen = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5);

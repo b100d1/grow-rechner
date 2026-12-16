@@ -67,6 +67,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const g = lies("grow-rechner:guide"), profil = lies("grow-rechner:profil") || {};
   let tag = null, ernte = null, phase = "";
 
+  if (g && g.beendet) return;                                     // beendeter Grow: kein Banner
   if (g && g.an && g.start && window.GROWGUIDE) {
     tag = tageSeit(g.start);
     const r = GROWGUIDE.tag({ tage: Math.max(0, tag), auto: g.auto, outdoor: !!g.outdoor, startDatum: g.start, bluete: g.bluete ? tageSeit(g.start) - tageSeit(g.bluete) : null, medium: g.medium, lang: EN ? "en" : "de" });
