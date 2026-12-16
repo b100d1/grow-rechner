@@ -63,6 +63,12 @@
       <h2>Your schedule</h2>
       <div id="zeitplan"></div>
       <p style="margin-bottom:0;text-align:center"><button type="button" id="kalenderExport" class="teilen-knopf">📅 Add to calendar</button></p>
+      <p style="margin:.6rem 0 0;text-align:center"><a id="growStart" class="teilen-knopf teilen-neben" href="start-grow.html">🚀 Track this grow in the cockpit</a></p>
+      <script>(function () { // Keimdatum und Sortentyp an den Grow-Assistenten übergeben
+        const a = document.getElementById("growStart");
+        const neu = () => { const q = new URLSearchParams({ neu: "", typ: document.getElementById("typ").value === "auto" ? "auto" : "photo" }); const d = document.getElementById("keimdatum").value; if (d) q.set("start", d); a.href = "start-grow.html?" + q.toString(); };
+        document.addEventListener("input", neu); document.addEventListener("change", neu); document.addEventListener("DOMContentLoaded", neu);
+      })();</script>
       <p class="ideal" style="text-align:center;font-size:.85rem;margin-bottom:0">Downloads a calendar file with all dates and a reminder at 9 am – open it with your calendar app.</p>
     </section>
 
