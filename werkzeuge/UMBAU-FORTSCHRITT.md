@@ -9,6 +9,7 @@ am Donnerstag 17.12. hier weitermachen (Erinnerung eingeplant).
 |---|---|---|---|
 | 2 | Gemeinsames Grow-Profil (grow-profil.js), füllt Rechner vor | grow-profil.js | ✅ 15.12. |
 | 1 | Grow-Assistent | grow-starten.html, en/start-grow.html, grow-assistent.js | ✅ 15.12. |
+| 1b | Assistent übersichtlicher: Startauswahl (neu/ändern), 4 Abschnitte + Prüfen, Ändern-Links, Prüfung der Eingaben, Abbrechen, Zwischenstand; Willkommenskarte auf heute.html (grow-willkommen.js); Mein Grow verlinkt den Assistenten | grow-assistent.js, grow-willkommen.js, heute_seite.py, mein-grow.html | ✅ 16.12. (PR) |
 | 3 | Cockpit (Heute + Mein Grow zusammen, Aufgaben, Schnellknöpfe, passende Werkzeuge je Phase) | heute.html / en/today.html | offen |
 | 4 | Tagebuch mit Reitern (Heute, Verlauf, Auswertung, Technik) | tagebuch-reiter.js, tagebuch_seiten.py | offen |
 | 5 | Startseite aufräumen (Neue: großer Start-Knopf; mit Grow: Cockpit-Banner) | startseite_neu.py, startseite.js | offen |

@@ -34,7 +34,7 @@
   </nav>
   <header>
     <h1>Start your grow</h1>
-    <p>A few simple questions, one per screen. Then everything is set up for your grow.</p>
+    <p>A few simple questions, one per screen, in 4 sections: plant, equipment, start and helpers. Then everything is set up for your grow.</p>
   </header>
 
   <main>
@@ -53,27 +53,42 @@
       .ga-hilfe{color:var(--muted);font-size:.88rem;margin:.8rem 0 0;text-align:left}
       .ga-check{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.6rem 0;padding:.8rem 1rem;border:1px solid var(--border);border-radius:14px}
       .ga-fuss{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:1.4rem}
-      .ga-liste{list-style:none;padding:0;margin:0}.ga-liste li{display:flex;gap:.7rem;padding:.55rem 0;border-bottom:1px solid var(--border)}.ga-liste span{width:1.6rem;text-align:center}
+      .ga-liste{list-style:none;padding:0;margin:0}.ga-liste li{display:flex;align-items:center;gap:.7rem;padding:.55rem 0;border-bottom:1px solid var(--border)}.ga-liste span{width:1.6rem;text-align:center;flex:none}
+      .ga-liste li>div{flex:1;min-width:0}.ga-liste small{display:block;color:var(--muted);font-size:.78rem}
+      .ga-aendern{background:none;border:1px solid var(--border);border-radius:10px;color:var(--accent);font:inherit;font-size:.85rem;padding:.3rem .7rem;cursor:pointer;flex:none}
+      .ga-abschnitte{display:flex;gap:.3rem;list-style:none;padding:0;margin:0 0 .7rem}
+      .ga-abschnitte li{flex:1;min-width:0}
+      .ga-abschnitte li>span,.ga-abschnitte li>button{display:flex;flex-direction:column;align-items:center;gap:.1rem;width:100%;padding:.35rem .1rem;border-radius:12px;font:inherit;font-size:.75rem;color:var(--muted);background:none;border:1px solid transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .ga-abschnitte li>button{cursor:pointer}.ga-abschnitte li>button:hover{border-color:var(--border)}
+      .ga-abschnitte i{font-style:normal;font-size:1rem}
+      .ga-abschnitte li.fertig>*{color:var(--accent)}
+      .ga-abschnitte li.jetzt>*{color:var(--text);font-weight:700;border-color:var(--accent);background:rgba(155,225,93,.08)}
+      .ga-modus{margin:0 0 .7rem;font-size:.9rem;color:var(--muted)}
+      .ga-warn{color:#f1c36b}
+      .ga-fehler{margin:.9rem 0 0;padding:.6rem .9rem;border-radius:12px;background:rgba(241,195,107,.12);border:1px solid rgba(241,195,107,.5);color:#f1c36b}
+      .ga-abbrechen{text-align:center;margin:1rem 0 0}.ga-abbrechen button{background:none;border:0;color:var(--muted);font:inherit;font-size:.85rem;text-decoration:underline;cursor:pointer}
+      .ga-titel:focus{outline:none}
+      @media (max-width:420px){.ga-raster.ga-3{grid-template-columns:repeat(2,1fr)}.ga-abschnitte li>span,.ga-abschnitte li>button{font-size:.68rem}}
     </style>
     <section class="card" id="assistent"><p class="ideal">Loading …</p></section>
     <section class="card">
       <h2 style="margin-top:0">What happens next?</h2>
-      <p style="margin-top:0">You land in your <a href='today.html'>cockpit</a>: day, phase, today's tasks and exactly the tools that fit right now. Your grow is in the <a href='diary.html'>diary</a>, and the <a href='nutrient-calculator.html'>nutrient calculator</a> knows your nutrients and your week.</p>
+      <p style="margin-top:0">You land on <a href='today.html'>Grow Guide today</a>: day, phase, your tasks for today and the tools that fit right now. Your grow is in the <a href='diary.html'>diary</a>, and the <a href='nutrient-calculator.html'>nutrient calculator</a> knows your nutrients and your week.</p>
       <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">No account needed. Everything stays on this device only.</p>
     </section>
     <script src="../duenger-vorlagen.js?v=6"></script>
     <script src="../grow-profil.js?v=1"></script>
-    <script src="../grow-assistent.js?v=1"></script>
+    <script src="../grow-assistent.js?v=2"></script>
 
     <section class="card passende">
       <h2>Calculate it</h2>
-      <ol class="fehler-liste"><li><div><b><a href="today.html">Cockpit</a></b><span>Your grow at a glance.</span></div></li><li><div><b><a href="diary.html">Grow diary</a></b><span>Track readings and photos.</span></div></li><li><div><b><a href="setup-planner.html">Setup planner</a></b><span>What you need for your tent.</span></div></li></ol>
+      <ol class="fehler-liste"><li><div><b><a href="today.html">Grow Guide today</a></b><span>Your tasks for today.</span></div></li><li><div><b><a href="diary.html">Grow diary</a></b><span>Track readings and photos.</span></div></li><li><div><b><a href="setup-planner.html">Setup planner</a></b><span>What you need for your tent.</span></div></li></ol>
     </section>
 
     <section class="card faq">
       <h2>FAQ</h2>
       <details><summary>Do I need an account?</summary><p>No. Everything is stored on your device only.</p></details>
-      <details><summary>Can I change my answers later?</summary><p>Yes. You can reopen the assistant in the cockpit any time and change your answers.</p></details>
+      <details><summary>Can I change my answers later?</summary><p>Yes. Open “Start your grow” again and pick “Change details”. You'll also find the link on “Grow Guide today” and “My Grow”.</p></details>
       <details><summary>What happens to my old grow?</summary><p>It stays in the diary. A new grow is added.</p></details>
     </section>
     <script type="application/ld+json">
@@ -94,7 +109,7 @@
       "name": "Can I change my answers later?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. You can reopen the assistant in the cockpit any time and change your answers."
+        "text": "Yes. Open “Start your grow” again and pick “Change details”. You'll also find the link on “Grow Guide today” and “My Grow”."
       }
     },
     {

@@ -32,7 +32,8 @@ def inhalt(en):
     <script src="{p}grow-guide.js?v=7"></script>
   <script src="{p}ernte-countdown.js?v=1"></script>
   <script src="{p}grow-zwilling.js?v=1"></script>
-    <script src="{p}guide-push.js?v=2"></script>'''
+    <script src="{p}guide-push.js?v=2"></script>
+    <script src="{p}grow-willkommen.js?v=1"></script>'''
 
 
 SEITEN = [
