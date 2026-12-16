@@ -68,6 +68,7 @@ document.addEventListener("DOMContentLoaded", function () {
   let tag = null, ernte = null, phase = "", offen = null, giessen = false;
 
   let trockenText = null;                                         // beendeter Grow: Banner nur während der geführten Trocknung
+  if (g && g.geloescht) return;                                    // Grow im Cockpit gelöscht
   if (g && g.beendet) {
     if (!(g.trocknung && !g.trocknung.aus && window.GROWGUIDE && GROWGUIDE.trocknung)) return;
     trockenText = GROWGUIDE.trocknung({ start: g.trocknung.start, glas: g.trocknung.glas, heute: [heute.getFullYear(), String(heute.getMonth() + 1).padStart(2, "0"), String(heute.getDate()).padStart(2, "0")].join("-"), lang: EN ? "en" : "de" }).tagText;

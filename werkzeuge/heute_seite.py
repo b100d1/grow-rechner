@@ -43,12 +43,12 @@ def inhalt(en):
     </div>
     </details>
     <script src="{p}grow-guide-kern.js?v=3"></script>
-    <script src="{p}grow-profil.js?v=2"></script>
-    <script src="{p}grow-guide.js?v=8"></script>
+    <script src="{p}grow-profil.js?v=3"></script>
+    <script src="{p}grow-guide.js?v=9"></script>
   <script src="{p}ernte-countdown.js?v=1"></script>
   <script src="{p}grow-zwilling.js?v=1"></script>
     <script src="{p}guide-push.js?v=3"></script>
-    <script src="{p}grow-willkommen.js?v=4"></script>
+    <script src="{p}grow-willkommen.js?v=5"></script>
     <script src="{p}cockpit.js?v=2"></script>'''
 
 
