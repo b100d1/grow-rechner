@@ -32,7 +32,13 @@
     ernte: "🌾 Harvested", abbruch: "✖ Cancelled", beendenJa: "Yes, end grow", beendenNein: "Keep going",
     beendetTitel: g => g === "abbruch" ? "Grow cancelled" : "Grow finished 🎉",
     beendetText: (n, d, g) => `${n ? "“" + n + "” " : "Your grow "}${g === "abbruch" ? "was cancelled" : "was harvested"} on ${d}. Your diary stays saved.`,
-    neuStarten: "🌱 Start a new grow", neuLink: "start-grow.html?neu", tagebuch: "Open diary", tagebuchLink: "diary.html", rueck: "Undo"
+    neuStarten: "🌱 Start a new grow", neuLink: "start-grow.html?neu", tagebuch: "Open diary", tagebuchLink: "diary.html", rueck: "Undo",
+    trBegleiten: "🌬️ Then guide me through drying and curing", trStarten: "🌬️ Guide me through drying", trLink: "drying-calculator.html",
+    trTitel: "Drying", fermTitel: "Curing", trTag: n => `Day ${n + 1}`, glasTag: n => `Day ${n + 1} in the jar`,
+    trUnter: "Hang slowly, dark, 15 to 20 °C, 55 to 62 % humidity.", fermUnter: "Cool and dark, burp the jars regularly.",
+    trInsGlas: "🫙 Stems snap: into the jars", trZurueck: "Back to drying", trBeenden: "Stop drying guide", trFertigTitel: "Cured and ready 🎉",
+    trFertigText: "Four weeks in the jar are done. From now on just store cool and dark. Up to 8 weeks of curing often makes the taste even smoother.",
+    trSchritte: ["Hang", "Dry", "Jar", "Cure"]
   } : {
     teaserTitel: "🌱 Neu: Dein täglicher Grow-Guide",
     teaserText: "Keimdatum eintragen und jeden Tag sehen, was ansteht: toppen, herunterbinden, entlauben, Trichome prüfen. Mit Zeitstrahl über deinen ganzen Grow.",
@@ -50,7 +56,13 @@
     ernte: "🌾 Geerntet", abbruch: "✖ Abgebrochen", beendenJa: "Ja, Grow beenden", beendenNein: "Doch nicht",
     beendetTitel: g => g === "abbruch" ? "Grow abgebrochen" : "Grow geschafft 🎉",
     beendetText: (n, d, g) => `${n ? "„" + n + "“" : "Dein Grow"} wurde am ${d} ${g === "abbruch" ? "abgebrochen" : "beendet und geerntet"}. Dein Tagebuch bleibt gespeichert.`,
-    neuStarten: "🌱 Neuen Grow starten", neuLink: "grow-starten.html?neu", tagebuch: "Tagebuch ansehen", tagebuchLink: "tagebuch.html", rueck: "Rückgängig"
+    neuStarten: "🌱 Neuen Grow starten", neuLink: "grow-starten.html?neu", tagebuch: "Tagebuch ansehen", tagebuchLink: "tagebuch.html", rueck: "Rückgängig",
+    trBegleiten: "🌬️ Danach Schritt für Schritt durchs Trocknen und Fermentieren führen", trStarten: "🌬️ Durchs Trocknen führen", trLink: "trocknungs-rechner.html",
+    trTitel: "Trocknen", fermTitel: "Fermentieren", trTag: n => `Tag ${n + 1}`, glasTag: n => `Tag ${n + 1} im Glas`,
+    trUnter: "Langsam trocknen: dunkel, 15 bis 20 °C, 55 bis 62 % Luftfeuchte.", fermUnter: "Kühl und dunkel lagern, Gläser regelmäßig lüften.",
+    trInsGlas: "🫙 Stiele knacken: ab ins Glas", trZurueck: "Zurück zum Trocknen", trBeenden: "Begleitung beenden", trFertigTitel: "Fertig fermentiert 🎉",
+    trFertigText: "Vier Wochen im Glas sind geschafft. Ab jetzt reicht es, kühl und dunkel zu lagern. Bis zu 8 Wochen Fermentieren macht den Geschmack oft noch runder.",
+    trSchritte: ["Aufhängen", "Trocknen", "Ins Glas", "Fermentieren"]
   };
 
   const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -122,6 +134,9 @@
   .gg-ende .gg-wahl label{display:inline-flex;flex-direction:row;align-items:center;gap:.45rem;margin:0;padding:.5rem .9rem;border:1px solid var(--border,#e0d6c2);border-radius:999px;cursor:pointer;font-weight:600;font-size:.95rem;white-space:nowrap}
   .gg-ende .gg-wahl input{width:auto;height:auto;margin:0;accent-color:#b4542d}
   .gg-ende .gg-knoepfe{display:flex;flex-wrap:wrap;gap:.5rem}
+  .gg-ende .gg-tr-wahl{display:flex;align-items:center;gap:.5rem;margin:0 0 .9rem;font-size:.92rem;font-weight:600;cursor:pointer}
+  .gg-ende .gg-tr-wahl[hidden]{display:none}
+  .gg-ende .gg-tr-wahl input{width:1.2rem;height:1.2rem;margin:0;flex:none;accent-color:#5a3a5e}
   .gg-ende .gg-ja{background:#b4542d;color:#fff;border:0}
   .gg-fertig-knoepfe{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;padding:1rem 1.2rem}
   .gg-fertig-knoepfe a{text-decoration:none;display:inline-flex;align-items:center}
@@ -184,15 +199,75 @@
       ${faellig ? `<button type="button" data-gg="gegossen">${T.gegossen}</button>` : ""}</div>` };
   }
 
+  // ---------- Nach der Ernte: Trocknen und Fermentieren ----------
+  function trockenAufgaben(tr) {
+    const L = EN ? "drying-calculator.html" : "trocknungs-rechner.html", TB = T.tagebuchLink, liste = [];
+    const add = (id, de, en, tde, ten, x) => liste.push({ id, titel: EN ? en : de, text: EN ? ten : tde, ...(x || {}) });
+    if (!tr.glas) {
+      const n = tageZwischen(tr.start, heute);
+      if (n <= 1) add("aufhaengen", "Zweige aufhängen", "Hang the branches",
+        "Große Blätter ab, Zweige kopfüber an eine Schnur oder auf ein Netz. Dunkel, 15 bis 20 °C, 55 bis 62 % Luftfeuchte. Ein leichter Luftzug im Raum, aber nicht direkt auf die Blüten.",
+        "Remove big fan leaves, hang branches upside down on a line or lay them on a net. Dark, 15 to 20 °C (60–68 °F), 55 to 62 % humidity. Gentle air movement in the room, not blowing on the buds.", { link: L, einmal: true });
+      add("klima", "Klima prüfen", "Check the climate",
+        "Temperatur und Luftfeuchte ablesen. Über 65 %: Entfeuchter oder Abluft an. Unter 50 %: es trocknet zu schnell, Luftzug verringern.",
+        "Read temperature and humidity. Above 65 %: run a dehumidifier or exhaust. Below 50 %: it dries too fast, reduce airflow.", { taeglich: true });
+      add("schimmel", "Auf Schimmel schauen", "Look for mould",
+        "Grauer Flaum oder muffiger Geruch? Betroffene Blüten sofort wegwerfen und Luftfeuchte senken.",
+        "Grey fuzz or a musty smell? Throw affected buds away right away and lower the humidity.", { taeglich: true, link: EN ? "diagnosis.html" : "diagnose-grauschimmel.html" });
+      if (n >= 5) add("stieltest", "Stiel-Test", "Stem test",
+        "Einen kleinen Stiel biegen. Knackt er, sind die Blüten bereit fürs Glas: Knopf unten antippen. Biegt er sich noch, ein, zwei Tage warten.",
+        "Bend a small stem. If it snaps, the buds are ready for jars: tap the button below. If it still bends, wait a day or two.", { taeglich: true });
+      if (n >= 14) add("langsam", "Dauert es lange?", "Taking long?",
+        "Nach zwei Wochen sollten die Stiele knacken. Wenn nicht: Luftfeuchte prüfen, sie ist dann meist zu hoch.",
+        "After two weeks the stems should snap. If not, check the humidity, it's usually too high.");
+      return { titel: T.trTitel, tag: T.trTag(n), unter: T.trUnter, schritt: n <= 1 ? 0 : 1, liste };
+    }
+    const g = tageZwischen(tr.glas, heute);
+    if (g <= 1) add("glas", "Ins Glas füllen", "Fill the jars",
+      "Blüten vom Stiel schneiden und locker in Gläser füllen, nur zu drei Vierteln. Kühl und dunkel stellen. Ein kleines Hygrometer im Glas zeigt am besten, ob es passt: 58 bis 62 %.",
+      "Cut the buds off the stems and fill jars loosely, only three quarters full. Keep them cool and dark. A small hygrometer in the jar shows best if it's right: 58 to 62 %.", { einmal: true });
+    if (g < 7) add("lueften1", "Gläser lüften", "Burp the jars",
+      "Heute zweimal für 10 bis 15 Minuten öffnen. Riecht es nach Heu oder Ammoniak oder fühlt es sich feucht an: Deckel ein bis zwei Stunden offen lassen.",
+      "Open twice today for 10 to 15 minutes. If it smells like hay or ammonia or feels moist, leave the lid off for one to two hours.", { taeglich: true });
+    else if (g < 14) add("lueften2", "Gläser lüften", "Burp the jars",
+      "Einmal am Tag für ein paar Minuten öffnen.", "Open once a day for a few minutes.", { taeglich: true });
+    else if (g < 28 && g % 3 === 0) add("lueften3", "Gläser kurz lüften", "Burp the jars briefly",
+      "Ab jetzt reicht alle paar Tage ein kurzer Blick und ein paar Minuten offen.", "From now on a quick check and a few minutes open every few days is enough.");
+    if (g >= 7) add("wiegen", "Ertrag wiegen", "Weigh your harvest",
+      "Jetzt ist es trocken genug zum Wiegen. Trag das Gewicht im Tagebuch ein, dann siehst du beim nächsten Grow den Vergleich.",
+      "It's dry enough to weigh now. Note the weight in your diary to compare with your next grow.", { einmal: true, link: TB });
+    return { titel: T.fermTitel, tag: T.glasTag(g), unter: T.fermUnter, schritt: g <= 1 ? 2 : 3, liste, fertig: g >= 28 };
+  }
+
+  function trockenKarte(s) {
+    const tr = s.trocknung, r = trockenAufgaben(tr), erl = tr.erledigt || {};
+    const ok = a => erl[a.id] === heute || (a.einmal && erl[a.id]);
+    const liste = r.liste.filter(a => !(a.einmal && erl[a.id] && erl[a.id] !== heute));
+    spiegeln(null, liste.filter(a => !ok(a)).length);
+    const schritte = T.trSchritte.map((n, i) => i === r.schritt ? `<b>${n}</b>` : n).join("<span>·</span>");
+    const pin = [6, 30, 60, 85][r.schritt];
+    karte.className = "gg";
+    karte.innerHTML = `<div class="gg-kopf" style="background:#5a3a5e"><small>${sicher(s.name || "")}${s.name ? " · " : ""}${r.titel}</small><h2>${r.fertig ? T.trFertigTitel : sicher(r.tag)}</h2><p>${r.fertig ? T.trFertigText : r.unter}</p>
+        <div class="gg-zeit"><span style="width:35%;background:#8a8f80"></span><span style="width:65%;background:#c9a227"></span><i class="gg-pin" style="left:calc(${pin}% - 2px);box-shadow:0 0 0 2px #5a3a5e"></i></div>
+        <div class="gg-leg">${schritte}</div></div>
+      <ul class="gg-liste">${liste.map(a => `<li class="${ok(a) ? "gg-ok" : ""}"><input type="checkbox" data-tid="${a.id}"${ok(a) ? " checked" : ""} aria-label="${sicher(a.titel)} ${T.fertig}">
+        <div><b>${sicher(a.titel)}</b>${a.taeglich ? `<span class="gg-tag">${T.taeglich}</span>` : ""}<p>${sicher(a.text)}${a.link ? ` <a href="${a.link}">${T.zurRechner} →</a>` : ""}</p></div></li>`).join("")}</ul>
+      <div class="gg-fuss">${!tr.glas ? `<button type="button" data-gg="insGlas">${T.trInsGlas}</button>` : (tageZwischen(tr.glas, heute) <= 2 ? `<button type="button" class="gg-klein" data-gg="trZurueck">${T.trZurueck}</button>` : "")}
+        ${r.fertig ? `<a class="teilen-knopf" href="${T.neuLink}" style="text-decoration:none">${T.neuStarten}</a>` : ""}
+        <a class="gg-klein" href="${T.tagebuchLink}" style="color:var(--muted);font-size:.85rem">${T.tagebuch}</a><button type="button" class="gg-klein" data-gg="trAus">${T.trBeenden}</button></div>
+      <p class="gg-hinweis">${T.hinweis}</p>`;
+  }
+
   function zeichne() {
     const s = lesen();
     if (s && s.giessAlle && giessAusTagebuch(s)) schreiben(s);
+    if (s && s.beendet && s.trocknung && !s.trocknung.aus) { trockenKarte(s); return; }
     if (s && s.beendet) {
       spiegeln(null, 0);
       karte.className = "gg";
       const d = new Date(s.beendet + "T12:00:00").toLocaleDateString(EN ? "en-GB" : "de-DE");
       karte.innerHTML = `<div class="gg-kopf"><small>Grow-Guide</small><h2>${T.beendetTitel(s.grund)}</h2><p>${T.beendetText(sicher(s.name || ""), d, s.grund)}</p></div>
-        <div class="gg-fertig-knoepfe"><a class="teilen-knopf" href="${T.neuLink}">${T.neuStarten}</a><a class="zuruecksetzen" href="${T.tagebuchLink}">${T.tagebuch}</a>
+        <div class="gg-fertig-knoepfe">${s.grund !== "abbruch" && (!s.trocknung || s.trocknung.aus) ? `<button type="button" data-gg="trStart">${T.trStarten}</button>` : ""}<a class="teilen-knopf" href="${T.neuLink}">${T.neuStarten}</a><a class="zuruecksetzen" href="${T.tagebuchLink}">${T.tagebuch}</a>
         ${window.GROW_PROFIL && GROW_PROFIL.rueckgaengig && s.vorher ? `<button type="button" class="gg-klein" data-gg="rueck" style="background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer">${T.rueck}</button>` : ""}</div>`;
       return;
     }
@@ -237,6 +312,7 @@
         ${window.GROW_PROFIL && GROW_PROFIL.beenden ? `<button type="button" class="gg-klein" data-gg="ende">${T.beenden}</button>` : ""}</div>
       <div class="gg-ende" id="ggEnde" hidden role="group" aria-labelledby="ggEndeTitel"><h3 id="ggEndeTitel">${T.beendenFrage}</h3><p>${T.beendenText}</p>
         <div class="gg-wahl"><label><input type="radio" name="ggGrund" value="ernte" checked> ${T.ernte}</label><label><input type="radio" name="ggGrund" value="abbruch"> ${T.abbruch}</label></div>
+        <label class="gg-tr-wahl" id="ggTrWahl"><input type="checkbox" id="ggTrocknen" checked> ${T.trBegleiten}</label>
         <div class="gg-knoepfe"><button type="button" class="gg-ja" data-gg="endeJa">${T.beendenJa}</button><button type="button" class="zuruecksetzen" data-gg="endeNein">${T.beendenNein}</button></div></div>
       <div id="ggEinst" hidden>${formular(s)}<div class="gg-fuss"><button type="button" data-gg="speichern">${T.speichern}</button></div></div>
       ${pushHtml()}${T.mailLink ? `<a class="gg-mail" href="${T.mailLink}">${T.mail} →</a>` : ""}
@@ -244,6 +320,13 @@
   }
 
   karte.addEventListener("change", e => {
+    if (e.target.name === "ggGrund") { const w = document.getElementById("ggTrWahl"); if (w) w.hidden = e.target.value === "abbruch"; return; }
+    if (e.target.dataset.tid) {
+      const s = lesen(); if (!s || !s.trocknung) return;
+      const erl = s.trocknung.erledigt = s.trocknung.erledigt || {};
+      if (e.target.checked) erl[e.target.dataset.tid] = heute; else delete erl[e.target.dataset.tid];
+      schreiben(s); zeichne(); return;
+    }
     if (e.target.id === "ggTyp") { const f = document.getElementById("ggBluetefeld"); if (f) f.hidden = e.target.value !== "photo"; return; }
     if (!e.target.dataset.id) return;
     const s = lesen(); if (!s) return;
@@ -263,7 +346,16 @@
     else if (k === "aus") { schreiben({ ...(s || {}), an: false }); zeichne(); }
     else if (k === "ende") { const el = document.getElementById("ggEnde"); el.hidden = !el.hidden; if (!el.hidden) el.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
     else if (k === "endeNein") { document.getElementById("ggEnde").hidden = true; }
-    else if (k === "endeJa" && window.GROW_PROFIL) { const r = karte.querySelector('input[name="ggGrund"]:checked'); GROW_PROFIL.beenden(r ? r.value : "ernte"); zeichne(); karte.scrollIntoView({ block: "start", behavior: "smooth" }); }
+    else if (k === "endeJa" && window.GROW_PROFIL) {
+      const r = karte.querySelector('input[name="ggGrund"]:checked'), grund = r ? r.value : "ernte", tr = document.getElementById("ggTrocknen");
+      GROW_PROFIL.beenden(grund);
+      if (grund === "ernte" && tr && tr.checked) { const n = lesen(); n.trocknung = { start: heute, glas: null, erledigt: {} }; schreiben(n); }
+      zeichne(); karte.scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+    else if (k === "trStart" && s) { s.trocknung = { start: heute, glas: null, erledigt: {} }; schreiben(s); zeichne(); }
+    else if (k === "insGlas" && s && s.trocknung) { s.trocknung.glas = heute; schreiben(s); zeichne(); }
+    else if (k === "trZurueck" && s && s.trocknung) { s.trocknung.glas = null; schreiben(s); zeichne(); }
+    else if (k === "trAus" && s && s.trocknung) { s.trocknung.aus = heute; schreiben(s); zeichne(); }
     else if (k === "rueck" && window.GROW_PROFIL) { GROW_PROFIL.rueckgaengig(); zeichne(); }
     else if (k === "wieder") { schreiben({ ...(s || {}), an: true }); zeichne(); }
   });
