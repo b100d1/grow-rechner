@@ -65,7 +65,9 @@
 
     const box = document.createElement("section");
     box.className = "ms-box"; box.id = "meineStartseite";
-    const ziel = document.getElementById("willkommen") || main.firstChild;
+    // Noch keine eigenen Kacheln: Bereich unten statt oben, damit neue Besucher zuerst die Rechner sehen
+    const leerStart = !lesen().kacheln.length;
+    const ziel = leerStart ? (main.querySelector(".n-klappe") || null) : (document.getElementById("willkommen") || main.firstChild);
     main.insertBefore(box, ziel);
 
     function zeichnen() {

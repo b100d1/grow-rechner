@@ -209,6 +209,16 @@ function zeichne(r) {
     ? (EN ? "⚠️ Very little space per plant. Fewer, bigger plants usually yield just as much with less work."
           : "⚠️ Sehr wenig Platz pro Pflanze. Weniger, größere Pflanzen bringen meist genauso viel Ertrag, bei weniger Arbeit.")
     : (EN ? "✅ Good amount of space per plant." : "✅ Gute Aufteilung, jede Pflanze hat genug Platz.");
+
+  // Übergabe an den Grow-Assistenten: Zelt, Lampe (Mitte der Empfehlung), Sorte und Medium vorausfüllen
+  const start = document.getElementById("setupStart");
+  if (start) {
+    const b = Math.round(r.bedarf.b), t = Math.round(r.bedarf.t), h = Math.round(r.bedarf.h);
+    const zelt = [60, 80, 100, 120].includes(b) && b === t ? `${b}x${t}` : "eigene";
+    const q = new URLSearchParams({ neu: "", ort: "indoor", typ: r.auto ? "auto" : "photo", zelt, breite: b, tiefe: t, hoehe: h,
+      watt: Math.round((r.wMin + r.wMax) / 2 / 10) * 10, medium: r.bedarf.coco ? "coco" : "erde" });
+    start.href = (EN ? "start-grow.html?" : "grow-starten.html?") + q.toString();
+  }
 }
 
 // Haken setzen (nur gespeichert, wenn „Werte merken“ aktiv ist)

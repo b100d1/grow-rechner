@@ -54,6 +54,10 @@
     // Ohne Grow nur EIN Weg: der Assistent. Das Kurz-Formular des Grow-Guides und die Erinnerungen erst auf Wunsch zeigen.
     platz.hidden = true;
     const er = document.getElementById("ggErinnern"); if (er) er.hidden = true;
+    // Reiter „Heute / Plan & Termine“ erst zeigen, wenn es einen Plan gibt (auch alter Plan aus dem Erntezeit-Rechner)
+    const basis = location.pathname.replace(/(en\/)?[^/]*$/, "");
+    const altPlan = ["erntezeit-rechner.html", "en/harvest-calculator.html"].some(x => { try { return localStorage.getItem("grow-rechner:" + basis + x + ":an") === "1"; } catch (e) { return false; } });
+    const reiter = document.querySelector(".cockpit-reiter"); if (reiter && !altPlan) reiter.style.display = "none";
     platz.addEventListener("click", e => { if (e.target.dataset && e.target.dataset.gg === "los") { karte.remove(); if (er) er.hidden = false; } });
   } else return;
 

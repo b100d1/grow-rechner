@@ -40,7 +40,7 @@ DE = dict(
     quelle="startseite_quelle_de.html", ziel="index.html", pre="",
     dach="Kostenlos · ohne Anmeldung · direkt am Handy", h1a="Dein Grow.", h1b="Alles berechnet.",
     unter="Rechner, Pläne und Wissen für den legalen Eigenanbau. Vom ersten Zelt bis zur Ernte.",
-    suche="Was willst du berechnen? z. B. Dünger, Lüfter, VPD", suche_label="Rechner suchen",
+    suche="Suchen: Dünger, Lüfter, gelbe Blätter …", suche_label="Rechner suchen",
     schnell=[("grow-starten.html", "🚀", "Grow starten"), ("diagnose.html", "🔍", "Pflanze krank?"), ("duenger-rechner.html", "🧪", "Dünger in ml"), ("setup-planer.html", "🛒", "Was brauche ich?")],
     neu_wort="Neu", neu=[("gelbtafel-zaehler.html", "Gelbtafel-Zähler: KI zählt Schädlinge"), ("zelt-wetter.html", "Zelt-Wetterbericht"), ("stretch-rechner.html", "Stretch-Rechner"), ("topf-waage.html", "Topf-Waage: gießen nach Gewicht"), ("zelt-lautstaerke.html", "Wie laut ist mein Zelt?"), ("fernblick.html", "Fernblick mit „Frag dein Zelt“"), ("lichtleck-scanner.html", "Lichtleck-Scanner"), ("geruchs-ampel.html", "Geruchs-Ampel"), ("vereins-leitstand.html", "Vereins-Leitstand"), ("zeltwaechter.html", "Zeltwächter: altes Handy bewacht dein Zelt"), ("trichom-check.html", "Trichom-Check per Foto"), ("strompreis-lichtplan.html", "Strompreis-Lichtplan"), ("sprachsteuerung.html", "Sprachsteuerung"), ("klima-live.html", "Live-Klima per Bluetooth"), ("tagebuch.html#abzeichenKarte", "Grow-Abzeichen")],
     bereiche="Bereiche",
@@ -107,7 +107,7 @@ EN = dict(
     quelle="startseite_quelle_en.html", ziel="en/index.html", pre="../",
     dach="Free · no sign-up · right on your phone", h1a="Your grow.", h1b="Fully calculated.",
     unter="Calculators, plans and know-how for growing at home. From your first tent to harvest.",
-    suche="What do you want to calculate? e.g. nutrients, fan, VPD", suche_label="Search calculators",
+    suche="Search: nutrients, fan, yellow leaves …", suche_label="Search calculators",
     schnell=[("start-grow.html", "🚀", "Start your grow"), ("diagnosis.html", "🔍", "Plant problem?"), ("nutrient-calculator.html", "🧪", "Nutrients in ml"), ("setup-planner.html", "🛒", "What do I need?")],
     neu_wort="New", neu=[("sticky-trap-counter.html", "Sticky trap counter: AI counts pests"), ("tent-weather.html", "Tent weather forecast"), ("stretch-calculator.html", "Stretch calculator"), ("pot-weight.html", "Pot weight: water by weight"), ("tent-noise.html", "How loud is my tent?"), ("remote-view.html", "Remote view with “Ask your tent”"), ("light-leak-scanner.html", "Light leak scanner"), ("smell-forecast.html", "Smell forecast"), ("tent-guard.html", "Tent guard: an old phone watches your tent"), ("trichome-check.html", "Trichome check by photo"), ("electricity-price-light-schedule.html", "Light schedule by power price"), ("voice-assistant.html", "Voice assistant"), ("live-climate.html", "Live climate via Bluetooth"), ("diary.html#abzeichenKarte", "Grow badges")],
     bereiche="Sections",
@@ -243,7 +243,7 @@ def bauen(L):
 {klappen}
   </main>
 
-''' + fuss + skripte + f'''  <script src="{p}start-neu.js?v=4"></script>
+''' + fuss + skripte + f'''  <script src="{p}start-neu.js?v=5"></script>
 </body>
 </html>
 '''

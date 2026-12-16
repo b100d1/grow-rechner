@@ -27,6 +27,17 @@
     b.classList.add("teilen-wa");
     leiste.insertBefore(b, leiste.querySelector(".teilen-info"));
     leiste.insertBefore(knopf(T.fb, () => facebook(ergebnisUrl())), leiste.querySelector(".teilen-info"));
+    // Nur „Ergebnis teilen“ bleibt ein großer Knopf, die übrigen sind schlicht (weniger Ablenkung vom Ergebnis)
+    leiste.querySelectorAll(".teilen-knopf").forEach((b, i) => { if (i) b.classList.add("teilen-neben"); });
+    stil();
+  }
+  function stil() {
+    if (document.getElementById("teilenNebenStil")) return;
+    const st = document.createElement("style"); st.id = "teilenNebenStil";
+    st.textContent = `.teilen-knopf.teilen-neben{background:transparent;color:var(--accent);border:1px solid var(--border);box-shadow:none;font-size:.88rem;padding:.45rem .85rem}
+      .teilen-knopf.teilen-neben:hover{border-color:var(--accent);background:rgba(155,225,93,.08)}
+      .teilen-seite{padding-top:1rem;padding-bottom:1rem}.teilen-seite p{font-size:.95rem}`;
+    document.head.appendChild(st);
   }
 
   function seite() {
@@ -43,6 +54,7 @@
       knopf(T.fb, () => facebook(seitenUrl())),
       knopf(T.tg, () => oeffne("https://t.me/share/url?url=" + encodeURIComponent(seitenUrl()) + "&text=" + encodeURIComponent(titel()))),
       knopf(T.kopie, async () => { try { await navigator.clipboard.writeText(seitenUrl()); info.textContent = T.ok; } catch (e) { prompt("", seitenUrl()); } setTimeout(() => info.textContent = "", 3000); }));
+    l.querySelectorAll(".teilen-knopf").forEach(b => b.classList.add("teilen-neben")); stil();
     const vor = main.querySelector(".passt-dazu") || main.querySelector(".faq");
     vor ? main.insertBefore(box, vor) : main.appendChild(box);
   }
