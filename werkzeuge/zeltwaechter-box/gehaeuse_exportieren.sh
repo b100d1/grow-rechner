@@ -5,7 +5,8 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 Q=werkzeuge/zeltwaechter-box/gehaeuse.scad
 mkdir -p box
-for t in unterteil deckel kapsel kapseldeckel; do
+rm -f box/zeltwaechter-box-*.stl
+for t in box boxdeckel sensorkopf sensordeckel haltering haken; do
   openscad -q -D "teil=\"$t\"" -o "box/zeltwaechter-box-$t.stl" "$Q"
 done
 for r in 16 19 22 25; do

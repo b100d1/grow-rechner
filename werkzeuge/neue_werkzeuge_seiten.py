@@ -116,7 +116,7 @@ def waechter_inhalt(en):
         <li>{t("Bildschirmhelligkeit ganz runter. Der Wächter macht den Bildschirm schwarz, damit das Display selbst kein Licht abgibt.", "Turn screen brightness all the way down. The guard turns the screen black so the display itself doesn't leak light.")}</li>
         <li>{t("Für Meldungen auf dein eigenes Handy: kostenlose App <strong>ntfy</strong> installieren und das Thema unten abonnieren.", "For alerts on your own phone: install the free <strong>ntfy</strong> app and subscribe to the topic below.")}</li>
       </ol>
-      <p class="ideal" style="text-align:left;margin-bottom:0">📦 {t("Kein altes Handy übrig? Die <a href='zeltwaechter-box.html'>Zeltwächter-Box</a> zum Selberbauen (etwa 15 €) misst Temperatur, Luftfeuchte und Licht und macht Fotos für deinen Fernblick.", "No spare old phone? The DIY <a href='tent-guard-box.html'>tent guard box</a> (about €15) measures temperature, humidity and light and takes photos for your remote view.")}</p>
+      <p class="ideal" style="text-align:left;margin-bottom:0">📦 {t("Kein altes Handy übrig? Die <a href='zeltwaechter-box.html'>Zeltwächter-Box</a> zum Selberstecken (ohne Löten) misst Temperatur, Luftfeuchte und Licht und macht Fotos für deinen Fernblick.", "No spare old phone? The DIY <a href='tent-guard-box.html'>tent guard box</a> (no soldering) measures temperature, humidity and light and takes photos for your remote view.")}</p>
     </section>
 
     <section class="card" id="zeltWaechter">
