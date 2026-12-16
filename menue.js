@@ -177,7 +177,7 @@
   const ich = [...document.scripts].find(s => /menue\.js/.test(s.src));
   if (!ich || document.querySelector('script[src*="teilen-extra.js"]')) return;
   const s = document.createElement("script");
-  s.src = ich.src.replace(/menue\.js(\?.*)?$/, "teilen-extra.js?v=3"); s.defer = true;
+  s.src = ich.src.replace(/menue\.js(\?.*)?$/, "teilen-extra.js?v=4"); s.defer = true;
   document.body.appendChild(s);
   // Rechner-Layout: zweispaltig am PC, Ergebnis-Leiste auf dem Handy
   const r = document.createElement("script");

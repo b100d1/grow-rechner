@@ -34,8 +34,8 @@
   function stil() {
     if (document.getElementById("teilenNebenStil")) return;
     const st = document.createElement("style"); st.id = "teilenNebenStil";
-    st.textContent = `.teilen-knopf.teilen-neben{background:transparent;color:var(--accent);border:1px solid var(--border);box-shadow:none;font-size:.88rem;padding:.45rem .85rem}
-      .teilen-knopf.teilen-neben:hover{border-color:var(--accent);background:rgba(155,225,93,.08)}
+    st.textContent = `:root .teilen-knopf.teilen-neben.teilen-neben{background:transparent;color:var(--accent);border:1px solid var(--border);box-shadow:none;font-size:.88rem;padding:.45rem .85rem}
+      :root .teilen-knopf.teilen-neben.teilen-neben:hover{border-color:var(--accent);background:rgba(155,225,93,.08)}
       .teilen-seite{padding-top:1rem;padding-bottom:1rem}.teilen-seite p{font-size:.95rem}`;
     document.head.appendChild(st);
   }
