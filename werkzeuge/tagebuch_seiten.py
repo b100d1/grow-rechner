@@ -171,7 +171,7 @@ def seite(s):
       </p>
     </section>
 
-    <section class="card nur-grow" id="ctrlKarte" data-reiter="technik">
+    <section class="card nur-grow" id="ctrlKarte" data-reiter="technik" data-profi>
       <h2>{s["k_ctrl"]}</h2>
       <p class="ideal" style="margin-top:0">{s["ctrl_p"]}</p>
       <p style="margin:0"><label class="zuruecksetzen tb-fotoknopf">{s["ctrl_knopf"]}<input id="ctrlDatei" type="file" accept=".csv,text/csv,text/plain" hidden></label></p>
@@ -388,7 +388,7 @@ def seite(s):
   <script src="{p}lockout.js?v=1"></script>
   <script src="{p}tagebuch-reiter.js?v=1"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="{p}menue.js?v=37"></script>
+  <script src="{p}menue.js?v=38"></script>
 </body>
 </html>
 '''
