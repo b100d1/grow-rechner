@@ -30,11 +30,21 @@
   function neuerGrow() {
     p = { ...STANDARD };
     if (alt) ["ort", "zelt", "breite", "tiefe", "hoehe", "watt", "medium", "bewaesserung", "duenger", "duengerName", "plz", "giessAlle", "push", "waechter"].forEach(k => { if (alt[k] != null) p[k] = alt[k]; });
+    vonUrl(p);
     modus = "neu"; schritt = 0;
+  }
+  // Vorausfüllen aus dem Link, z. B. vom Setup-Planer: ?ort=indoor&typ=auto&zelt=80x80&breite=80&tiefe=80&hoehe=160&watt=240&medium=erde
+  const URL_FELDER = ["ort", "typ", "zelt", "medium", "breite", "tiefe", "hoehe", "watt"];
+  const ausUrl = URL_FELDER.some(k => q.has(k));
+  function vonUrl(z) {
+    const w = { ort: ["indoor", "outdoor"], typ: ["photo", "auto"], zelt: ["60x60", "80x80", "100x100", "120x120", "eigene"], medium: ["erde", "coco", "hydro"] };
+    Object.keys(w).forEach(k => { if (w[k].includes(q.get(k))) z[k] = q.get(k); });
+    ["breite", "tiefe", "hoehe", "watt"].forEach(k => { const v = parseFloat(q.get(k)); if (v > 0 && v < 2000) z[k] = v; });
+    if (z.medium === "hydro") z.bewaesserung = "kanne";
   }
   function aendern() { p = { ...STANDARD, ...alt, _stand: "laeuft" }; modus = "aendern"; schritt = 0; }
 
-  try {
+  if (!ausUrl) try {
     const e = JSON.parse(sessionStorage.getItem(ENTWURF));
     if (e && e.p && Date.now() - e.zeit < 6 * 3600e3) { p = e.p; modus = e.modus; schritt = e.schritt || 0; }
   } catch (x) {}

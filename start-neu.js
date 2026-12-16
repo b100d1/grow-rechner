@@ -12,12 +12,21 @@
     href: a.getAttribute("href"), name: a.querySelector("b").textContent, text: a.querySelector(".n-text").textContent,
     such: (a.textContent + " " + (EXTRA[a.getAttribute("href")] || "")).toLowerCase()
   }));
+  // Auch Ratgeber-Artikel und Diagnose-Stichwörter der Startseite finden (z. B. „gelbe Blätter“, „Spinnmilben“)
+  const bekannt = new Set(alle.map(x => x.href));
+  document.querySelectorAll(".n-artikel:not(.n-alle), .n-chips a").forEach(a => {
+    const href = a.getAttribute("href"); if (!href || bekannt.has(href)) return; bekannt.add(href);
+    const name = (a.querySelector("b") || a).textContent.trim(), art = a.classList.contains("n-artikel");
+    alle.push({ href, name, text: art ? (EN ? "Guide" : "Ratgeber") : (EN ? "Diagnosis" : "Diagnose"), such: (a.textContent + (art ? "" : " diagnose diagnosis")).toLowerCase() });
+  });
+  // Einfache Wortstämme: „gelbe“ findet „gelb“, „Blättern“ findet „Blätter“
+  const stamm = w => w.length > 4 ? w.replace(/(en|er|e|n|s)$/, "") : w;
   const sicher = s => String(s).replace(/[&<>"']/g, z => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[z]));
   let wahl = 0, treffer = [];
   function zeigen() {
     const q = feld.value.trim().toLowerCase();
     if (!q) { box.hidden = true; return; }
-    treffer = alle.filter(x => q.split(/\s+/).every(w => x.such.includes(w))).slice(0, 6);
+    treffer = alle.filter(x => q.split(/\s+/).every(w => x.such.includes(w) || x.such.includes(stamm(w)))).slice(0, 6);
     wahl = 0;
     box.innerHTML = treffer.length ? treffer.map((x, i) => `<a href="${x.href}"${i === 0 ? ' class="aktiv"' : ""}><span><b>${sicher(x.name)}</b><small>${sicher(x.text)}</small></span></a>`).join("")
       : (EN ? `<p class="leer">No calculator found. Try "nutrients", "fan" or "humidity", or ask the AI:</p>` : `<p class="leer">Kein Rechner gefunden. Probier „Dünger“, „Lüfter“ oder „Luftfeuchte“, oder frag die KI:</p>`);

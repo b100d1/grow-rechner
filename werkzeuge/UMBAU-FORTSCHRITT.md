@@ -34,3 +34,12 @@ am Donnerstag 17.12. hier weitermachen (Erinnerung eingeplant).
 | Karte „Im Zelt gerade“ oben im Cockpit: Temperatur, Luftfeuchte, VPD, Licht mit „passt / zu hoch / zu niedrig“ je Phase, ein Rat, letztes Foto (Kamera 1 + 2), letzte Meldung, Profi: Min/Max 24 Std. Quelle: Fernblick-Worker (eigener Fernblick oder zuletzt geöffneter Fernblick-Link). Ohne Wächter: letzte Tagebuch-Werte + Link einfügen | zelt-jetzt.js, heute_seite.py | ✅ |
 | Wächter schickt das Fernblick-Foto alle 10 statt 60 Minuten (Worker erlaubt ab 9 Min.), Texte + Datenschutz angepasst | zeltwaechter.js, neue_werkzeuge_seiten.py, datenschutz.html, en/privacy.html | ✅ |
 | Extras (Daniel: „Erledige alles“): Ins Tagebuch übernehmen (Werte + Foto), Licht-Check nach Phase (Lichtstunden aus dem Fernblick), 24-Std.-Kurve (Profi), Wachstum im Vergleich (ein Foto pro Tag in IndexedDB grow-rechner-zeltfotos, daneben vor ~7 Tagen), Zeltwerte der letzten 12 Std. in der Morgen-Nachricht (sw.js liest /zelt-kennung.json aus dem Guide-Cache). Wächter schickt das Fernblick-Foto jetzt eigenständig alle 10 Min. | zelt-jetzt.js, sw.js, zeltwaechter.js, waechter-tagebuch.js | ✅ |
+
+## Runde 3 (16.12.): Seite für Besucher rundum verbessern
+- Setup-Planer: Knopf „Mit diesem Setup Grow starten“ füllt den Assistenten vor (grow-starten.html?ort=…&zelt=…&watt=…). grow-assistent.js liest die URL (vonUrl), Entwurf wird dann übersprungen.
+- Startseite: leere „Meine Startseite“ steht für neue Besucher unten statt oben. Suche findet jetzt auch Ratgeber und Diagnose-Chips, einfacher Wortstamm. Kürzerer Platzhalter.
+- Cockpit ohne Grow: Reiter ausgeblendet (außer alter Erntezeit-Plan).
+- Dünger-Rechner: Gießwasser-Karte direkt nach dem Ergebnis.
+- Teilen: nur der erste Knopf grün, Rest dezent (teilen-neben).
+- menue.js v40, CACHE v123.
+- Ideen für später: doppelte „Passende Rechner“/„Passt dazu“ zusammenlegen, Ratgeber-Übersicht nach Themen mit Diagnose-Links.
