@@ -14,13 +14,18 @@
   const t = (de, en) => (EN ? en : de);
   const lies = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   const s = lies("grow-rechner:guide"), p = lies("grow-rechner:profil") || {};
-  if (!s || !s.an || !s.start || s.beendet) return;            // ohne laufenden Grow nichts zeigen (beendet: siehe „Grow beenden“)
+  if (!s || !s.start) return;
+  // Beendeter Grow („Grow beenden“): nur während der geführten Trocknung (guide.trocknung, GROWGUIDE.trocknung) weiter zeigen
+  const trocknet = !!(s.beendet && s.trocknung && !s.trocknung.aus && GROWGUIDE.trocknung);
+  if (s.beendet ? !trocknet : !s.an) return;
 
   const heute = (() => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); })();
   const tageZwischen = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5);
   const tage = tageZwischen(s.start, heute);
   if (tage < 0) return;
-  const r = GROWGUIDE.tag({ tage, auto: s.auto, outdoor: !!s.outdoor, startDatum: s.start, bluete: s.bluete ? tageZwischen(s.start, s.bluete) : null, medium: s.medium, lang: EN ? "en" : "de" });
+  const r = trocknet
+    ? { phase: { k: "trocknen", name: GROWGUIDE.trocknung({ start: s.trocknung.start, glas: s.trocknung.glas, heute, lang: EN ? "en" : "de" }).tagText } }
+    : GROWGUIDE.tag({ tage, auto: s.auto, outdoor: !!s.outdoor, startDatum: s.start, bluete: s.bluete ? tageZwischen(s.start, s.bluete) : null, medium: s.medium, lang: EN ? "en" : "de" });
   const phase = r.phase.k, indoor = !s.outdoor;
 
   // Seitennamen DE / EN
@@ -36,7 +41,7 @@
 
   const SCHNELL = [
     ["📝", t("Eintrag", "Log entry"), L("tagebuch")],
-    ["🧪", t("Dünger heute", "Feed today"), L("duenger")],
+    trocknet ? null : ["🧪", t("Dünger heute", "Feed today"), L("duenger")],
     ["🔍", t("Problem?", "Problem?"), L("diagnose")],
     ["📅", t("Termine", "Dates"), L("meingrow")],
     indoor && p.waechter ? ["📱", t("Zeltwächter", "Tent guard"), L("waechter")] : null,
@@ -64,7 +69,7 @@
     stretch: ["duenger", indoor ? "stretch" : "waage", "vpd", "gelb"],
     bluete: ["duenger", "vpd", "gelb", "ernte"],
     reife: ["trichom", "ernte", "duenger", "trocknen"],
-    trocknen: ["trocknen", "trichom"],
+    trocknen: trocknet ? ["trocknen"] : ["trocknen", "trichom"],
   };
   const liste = (JE_PHASE[phase] || []).map(k => W[k]).filter(Boolean);
 

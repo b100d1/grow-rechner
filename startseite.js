@@ -67,8 +67,12 @@ document.addEventListener("DOMContentLoaded", function () {
   const g = lies("grow-rechner:guide"), profil = lies("grow-rechner:profil") || {};
   let tag = null, ernte = null, phase = "";
 
-  if (g && g.beendet) return;                                     // beendeter Grow: kein Banner
-  if (g && g.an && g.start && window.GROWGUIDE) {
+  let trockenText = null;                                         // beendeter Grow: Banner nur während der geführten Trocknung
+  if (g && g.beendet) {
+    if (!(g.trocknung && !g.trocknung.aus && window.GROWGUIDE && GROWGUIDE.trocknung)) return;
+    trockenText = GROWGUIDE.trocknung({ start: g.trocknung.start, glas: g.trocknung.glas, heute: [heute.getFullYear(), String(heute.getMonth() + 1).padStart(2, "0"), String(heute.getDate()).padStart(2, "0")].join("-"), lang: EN ? "en" : "de" }).tagText;
+    tag = 0; ernte = 1; phase = trockenText;
+  } else if (g && g.an && g.start && window.GROWGUIDE) {
     tag = tageSeit(g.start);
     const r = GROWGUIDE.tag({ tage: Math.max(0, tag), auto: g.auto, outdoor: !!g.outdoor, startDatum: g.start, bluete: g.bluete ? tageSeit(g.start) - tageSeit(g.bluete) : null, medium: g.medium, lang: EN ? "en" : "de" });
     phase = r.phase.name; ernte = r.phasen[r.phasen.length - 1].von;
@@ -91,11 +95,11 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   if (tag == null || tag > ernte + 30) return;                     // alter Grow: nicht mehr anzeigen
 
-  const text = tag < 0 ? (EN ? `starts in <b>${-tag} days</b>` : `startet in <b>${-tag} Tagen</b>`)
+  const text = trockenText ? `<b>${trockenText}</b>` : tag < 0 ? (EN ? `starts in <b>${-tag} days</b>` : `startet in <b>${-tag} Tagen</b>`)
     : tag >= ernte ? (EN ? `Day <b>${tag}</b> · harvest time 🎉` : `Tag <b>${tag}</b> · Erntezeit 🎉`)
     : (EN ? `Day <b>${tag}</b> · ${phase} · about ${ernte - tag} days to harvest` : `Tag <b>${tag}</b> · ${phase} · noch ca. ${ernte - tag} Tage bis zur Ernte`);
   const ziel = EN ? "today.html" : "heute.html";
-  const name = String(profil.name || (EN ? "Your grow" : "Dein Grow")).replace(/[<>&"]/g, "");
+  const name = String(profil.name || (g && g.name) || (EN ? "Your grow" : "Dein Grow")).replace(/[<>&"]/g, "");
   const banner = document.createElement("a");
   banner.className = "n-cockpit";
   banner.href = ziel;
