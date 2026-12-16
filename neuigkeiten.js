@@ -28,10 +28,10 @@
     ["📲", "NFC-Sticker am Topf", "Handy dran, „Gegossen“ tippen, fertig.", "tagebuch.html#nfcKarte"],
   ];
 
-  let gesehen = null, warSchonDa = false;   // grow-rechner:modus zählt nicht, das setzt menue.js schon beim ersten Besuch
+  let gesehen = null, warSchonDa = false;   // nur echte Spuren zählen (Grow, Tagebuch, Plan, Willkommen gesehen), nicht Schlüssel, die Rechner schon beim ersten Laden setzen (zuletzt, bewaesserung, modus)
   try {
     gesehen = Number(localStorage.getItem(KEY)) || 0;
-    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("grow-rechner:") && k !== KEY && k !== "grow-rechner:modus") { warSchonDa = true; break; } }
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^grow-rechner:(tagebuch2|tagebuch|guide|profil|willkommen)$|^grow-rechner:\/.*:an$/.test(k || "")) { warSchonDa = true; break; } }
   } catch (e) { return; }
   const merken = () => { try { localStorage.setItem(KEY, String(STAND)); } catch (e) {} };
   if (gesehen >= STAND) return;

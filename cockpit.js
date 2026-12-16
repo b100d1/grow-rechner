@@ -3,7 +3,8 @@
 // Ergänzt den Grow-Guide um:
 //   • Schnellzugriff: die häufigsten Handgriffe mit einem Tipp (Tagebuch, Dünger, Diagnose, Termine, Angaben)
 //   • „Passt gerade“: die Werkzeuge, die in der aktuellen Phase wirklich helfen, mit einem Satz warum
-// Liest grow-rechner:guide und grow-rechner:profil, braucht grow-guide-kern.js (GROWGUIDE). Schreibt nichts.
+// Liest grow-rechner:guide und grow-rechner:profil, braucht grow-guide-kern.js (GROWGUIDE).
+// Schreibt nur bei „📷 Foto von heute“ (Tagebuch-Eintrag) und beim Schließen der Einführung (grow-rechner:cockpit-tour).
 // Steht unter dem Grow-Guide (#ggPlatz), damit die Aufgaben von heute oben bleiben.
 // ============================================================
 // Erinnerungen (Push + App-Symbol) stehen zugeklappt in <details id="ggErinnern">:
@@ -88,10 +89,71 @@
   karte.id = "cockpit";
   karte.innerHTML = `
     <h2 style="margin-top:0">⚡ ${t("Schnellzugriff", "Quick access")}</h2>
-    <div class="ck-schnell">${SCHNELL.map(([sym, name, href]) => `<a href="${href}"><span aria-hidden="true">${sym}</span>${name}</a>`).join("")}</div>
+    <div class="ck-schnell"><label class="ck-foto"><input type="file" accept="image/*" capture="environment" hidden><span aria-hidden="true">📷</span>${t("Foto von heute", "Today's photo")}</label>${SCHNELL.map(([sym, name, href]) => `<a href="${href}"><span aria-hidden="true">${sym}</span>${name}</a>`).join("")}</div>
+    <p class="ck-info" role="status" hidden></p>
     <h2 class="ck-unter">🧰 ${t("Passt gerade", "Useful right now")} <small>${r.phase.name}</small></h2>
     <ul class="ck-werkzeuge">${liste.map(([sym, name, warum, ziel]) => `<li><a href="${L(ziel)}"><span aria-hidden="true">${sym}</span><b>${name}</b><small>${warum}</small></a></li>`).join("")}</ul>`;
   platz.parentNode.insertBefore(karte, platz.nextSibling);
+  // Der Schnellzugriff ersetzt die feste Linkliste „Direkt ausrechnen“ am Seitenende (bleibt für Besucher ohne Grow)
+  const listeAus = () => { const l = document.querySelector("main > section.card.passende"); if (l) l.hidden = true; };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", listeAus); else listeAus();
+
+  // ---------- 📷 Foto von heute: Kamera auf, Foto als Tagebuch-Eintrag speichern (gleiche Daten wie tagebuch.js) ----------
+  const fotoInput = karte.querySelector(".ck-foto input"), info = karte.querySelector(".ck-info");
+  const zeigeInfo = html => { info.innerHTML = html; info.hidden = false; };
+  const verkleinern = datei => new Promise((ok, f) => {
+    const img = new Image();
+    img.onload = () => { const sk = Math.min(1, 1200 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+      c.width = Math.round(img.width * sk); c.height = Math.round(img.height * sk); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(b => b ? ok(b) : f(new Error("Bild")), "image/jpeg", 0.8); URL.revokeObjectURL(img.src); };
+    img.onerror = f; img.src = URL.createObjectURL(datei);
+  });
+  const fotoDb = () => new Promise((ok, nein) => {
+    if (!window.indexedDB) return nein(new Error("idb"));
+    const q = indexedDB.open("grow-rechner-fotos", 1);
+    q.onupgradeneeded = () => { if (!q.result.objectStoreNames.contains("fotos")) q.result.createObjectStore("fotos"); };
+    q.onsuccess = () => ok(q.result); q.onerror = () => nein(q.error);
+  });
+  fotoInput.addEventListener("change", async () => {
+    const datei = fotoInput.files[0]; if (!datei) return;
+    const D = lies("grow-rechner:tagebuch2");
+    let aktiv = null; try { aktiv = localStorage.getItem("grow-rechner:tagebuch2-aktiv"); } catch (e) {}
+    const g = D && Array.isArray(D.grows) ? (D.grows.find(x => x.id === aktiv) || D.grows[D.grows.length - 1]) : null;
+    if (!g) { zeigeInfo(t(`Du hast noch keinen Grow im <a href="${L("tagebuch")}">Tagebuch</a>. Leg dort zuerst einen an.`, `You have no grow in the <a href="${L("tagebuch")}">diary</a> yet. Create one there first.`)); fotoInput.value = ""; return; }
+    zeigeInfo(t("Foto wird gespeichert …", "Saving photo …"));
+    D.eintraege = Array.isArray(D.eintraege) ? D.eintraege : [];
+    const eid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const e = { id: eid, grow: g.id, datum: heute, temp: null, rf: null, vpd: null, versatz: 2, ec: null, ph: null, ppfd: null, wasser: null, notiz: t("📷 Foto aus dem Cockpit", "📷 Photo from the cockpit") };
+    try {
+      const blob = await verkleinern(datei), db = await fotoDb();
+      await new Promise((ok, f) => { const tx = db.transaction("fotos", "readwrite"); tx.objectStore("fotos").put(blob, "f-" + eid); tx.oncomplete = ok; tx.onerror = () => f(tx.error); });
+      e.foto = "f-" + eid;
+    } catch (err) { zeigeInfo(t("Das Foto konnte nicht gespeichert werden. Versuch es im Tagebuch.", "The photo could not be saved. Try it in the diary.")); fotoInput.value = ""; return; }
+    D.eintraege.push(e);
+    try { localStorage.setItem("grow-rechner:tagebuch2", JSON.stringify(D)); }
+    catch (err) { zeigeInfo(t("Speichern nicht möglich. Ist der Speicher voll?", "Could not save. Is storage full?")); fotoInput.value = ""; return; }
+    const name = String(g.name || "").replace(/[<>&"]/g, "");
+    zeigeInfo(t(`✅ Foto bei „${name}“ im Tagebuch gespeichert. <a href="${L("tagebuch")}">Ansehen →</a>`, `✅ Photo saved to “${name}” in your diary. <a href="${L("tagebuch")}">View →</a>`));
+    fotoInput.value = "";
+  });
+
+  // ---------- Kurze Einführung beim ersten Öffnen (einmal, dann nie wieder) ----------
+  const TOUR = "grow-rechner:cockpit-tour";
+  let gesehen = false; try { gesehen = !!localStorage.getItem(TOUR); } catch (e) { gesehen = true; }
+  if (!gesehen && !trocknet) {
+    const tour = document.createElement("section");
+    tour.className = "card ck-tour"; tour.id = "ckTour";
+    tour.innerHTML = `<h2 style="margin-top:0">👋 ${t("So funktioniert dein Cockpit", "How your cockpit works")}</h2>
+      <ol>
+        <li><b>${t("Heute", "Today")}:</b> ${t("Hier stehen die Aufgaben für heute. Abhaken, fertig.", "Your tasks for today. Tick them off, done.")}</li>
+        <li><b>${t("Plan &amp; Termine", "Plan &amp; dates")}:</b> ${t("Alle Termine und die Düngung für den ganzen Grow.", "All dates and feeding for the whole grow.")}</li>
+        <li><b>${t("Schnellzugriff", "Quick access")}:</b> ${t("Mit „📷 Foto von heute“ landet ein Foto mit einem Fingertipp im Tagebuch.", "“📷 Today's photo” puts a photo in your diary with one tap.")}</li>
+      </ol>
+      <button type="button" class="ck-tour-ok">${t("Verstanden", "Got it")}</button>`;
+    const reiter = document.querySelector(".cockpit-reiter");
+    (reiter || platz).parentNode.insertBefore(tour, reiter ? reiter.nextSibling : platz);
+    tour.querySelector(".ck-tour-ok").addEventListener("click", () => { try { localStorage.setItem(TOUR, "1"); } catch (e) {} tour.remove(); });
+  }
   // Aufgaben von heute zuerst: Grow-Zwilling und Ernte-Countdown kommen unter den Schnellzugriff
   let nach = karte;
   for (const el of [document.querySelector(".zw-box"), document.getElementById("countdown")]) {
@@ -105,6 +167,9 @@
     .ck-unter{margin:1.4rem 0 .6rem}.ck-unter small{font-size:.8rem;font-weight:400;color:var(--muted);margin-left:.4rem}
     .ck-werkzeuge{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.5rem}
     .ck-werkzeuge a{display:grid;grid-template-columns:auto 1fr;column-gap:.6rem;align-items:center;padding:.65rem .8rem;border:1px solid var(--border);border-radius:14px;text-decoration:none;color:var(--text)}
-    .ck-werkzeuge a:hover{border-color:var(--accent)}.ck-werkzeuge span{grid-row:span 2;font-size:1.4rem}.ck-werkzeuge small{color:var(--muted);font-size:.8rem}`;
+    .ck-werkzeuge a:hover{border-color:var(--accent)}.ck-werkzeuge span{grid-row:span 2;font-size:1.4rem}.ck-werkzeuge small{color:var(--muted);font-size:.8rem}
+    .ck-schnell .ck-foto{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.75rem .3rem;border:1px solid var(--accent);border-radius:14px;color:var(--text);font-size:.88rem;font-weight:600;text-align:center;cursor:pointer;background:rgba(155,225,93,.08)}
+    .ck-info{margin:.7rem 0 0;font-size:.92rem}
+    .ck-tour{border:1px solid var(--accent)}.ck-tour ol{margin:.4rem 0 .9rem;padding-left:1.3rem}.ck-tour li{margin:.35rem 0}`;
   document.head.appendChild(stil);
 })();
