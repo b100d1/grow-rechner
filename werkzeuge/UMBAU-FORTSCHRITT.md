@@ -48,3 +48,11 @@ am Donnerstag 17.12. hier weitermachen (Erinnerung eingeplant).
 - „Passende Rechner“ und „Passt dazu“ sind auf 135 Seiten eine Karte: nachbearbeiten.py hängt die Liste als „Mehr zum Thema“ in die vorhandene Karte (ohne doppelte Links). Seiten ohne eigene Karte behalten „Passt dazu“.
 - Ratgeber-Übersicht (ratgeber.html, en/guides.html) nach Themen geordnet, oben „Problem an der Pflanze?“ mit 12 Diagnose-Chips. Gruppen in werkzeuge/ratgeber_gruppen.py.
 - CACHE v124.
+
+## Runde 5 (16.12.): Cockpit und Tagebuch
+- Teilen-Knöpfe im dunklen Modus wieder lesbar (Spezifität in teilen-extra.js, v4).
+- Cockpit mit Grow: feste Liste „Direkt ausrechnen“ wird ausgeblendet (Schnellzugriff + „Passt gerade“ reichen). Ohne Grow bleibt sie.
+- „Grow beenden/löschen“ in grow-guide.js jetzt zugeklappt (<details id="ggVerwalten">), bei #ggPlatz offen.
+- Einführung beim ersten Cockpit-Besuch (grow-rechner:cockpit-tour).
+- Schnellzugriff „📷 Foto von heute“: Kamera, Foto als Tagebuch-Eintrag (tagebuch2 + IndexedDB grow-rechner-fotos).
+- grow-guide.js v10, cockpit.js v3, CACHE v126.

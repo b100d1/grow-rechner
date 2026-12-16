@@ -37,7 +37,7 @@
     trInsGlas: "🫙 Stems snap: into the jars", trZurueck: "Back to drying", trBeenden: "Stop drying guide", trFertigTitel: "Cured and ready 🎉",
     trFertigText: "Four weeks in the jar are done. From now on just store cool and dark. Up to 8 weeks of curing often makes the taste even smoother.",
     trSchritte: ["Hang", "Dry", "Jar", "Cure"],
-    verwalten: "Your grow", verwaltenText: "Harvested or want to stop? End the grow here. Your diary stays saved.",
+    verwalten: "Your grow", verwaltenZu: "⚙️ End or delete grow", verwaltenText: "Harvested or want to stop? End the grow here. Your diary stays saved.",
     loeschen: "🗑 Delete grow", loeschenFrage: "Delete this grow for good?", loeschenText: n => `The grow, its ${n} diary entr${n === 1 ? "y" : "ies"} and all photos will be deleted. This cannot be undone. If you only want to stop, use “End grow” instead.`,
     loeschenJa: "Yes, delete everything", geloeschtTitel: "Grow deleted", geloeschtText: n => `${n ? "“" + n + "”" : "Your grow"} has been deleted.`
   } : {
@@ -62,7 +62,7 @@
     trInsGlas: "🫙 Stiele knacken: ab ins Glas", trZurueck: "Zurück zum Trocknen", trBeenden: "Begleitung beenden", trFertigTitel: "Fertig fermentiert 🎉",
     trFertigText: "Vier Wochen im Glas sind geschafft. Ab jetzt reicht es, kühl und dunkel zu lagern. Bis zu 8 Wochen Fermentieren macht den Geschmack oft noch runder.",
     trSchritte: ["Aufhängen", "Trocknen", "Ins Glas", "Fermentieren"],
-    verwalten: "Dein Grow", verwaltenText: "Geerntet oder willst du aufhören? Hier beendest du den Grow. Dein Tagebuch bleibt gespeichert.",
+    verwalten: "Dein Grow", verwaltenZu: "⚙️ Grow beenden oder löschen", verwaltenText: "Geerntet oder willst du aufhören? Hier beendest du den Grow. Dein Tagebuch bleibt gespeichert.",
     loeschen: "🗑 Grow löschen", loeschenFrage: "Grow wirklich ganz löschen?", loeschenText: n => `Der Grow, ${n === 1 ? "sein Eintrag" : "seine " + n + " Einträge"} im Tagebuch und alle Fotos werden gelöscht. Das kann man nicht rückgängig machen. Willst du nur aufhören, nimm lieber „Grow beenden“.`,
     loeschenJa: "Ja, alles löschen", geloeschtTitel: "Grow gelöscht", geloeschtText: n => `${n ? "„" + n + "“" : "Dein Grow"} wurde gelöscht.`
   };
@@ -140,8 +140,8 @@
   .gg-ende .gg-tr-wahl[hidden]{display:none}
   .gg-ende .gg-tr-wahl input{width:1.2rem;height:1.2rem;margin:0;flex:none;accent-color:#5a3a5e}
   .gg-ende .gg-ja{background:#b4542d;color:#fff;border:0}
-  .gg-verwalten{margin:.2rem 1.2rem 1rem;padding:.9rem 1rem;border-radius:14px;border:1px solid var(--border,#e0d6c2);background:var(--card2,rgba(255,255,255,.03))}
-  .gg-verwalten h3{margin:0 0 .25rem;font-size:1.05rem} .gg-verwalten p{margin:0 0 .7rem;font-size:.9rem;color:var(--muted,#5d6559)}
+  .gg-verwalten{margin:.2rem 1.2rem 1rem;padding:.6rem 1rem;border-radius:14px;border:1px solid var(--border,#e0d6c2);background:var(--card2,rgba(255,255,255,.03))}
+  .gg-verwalten summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--muted,#5d6559)} .gg-verwalten[open] summary{margin-bottom:.5rem} .gg-verwalten h3{margin:0 0 .25rem;font-size:1.05rem} .gg-verwalten p{margin:0 0 .7rem;font-size:.9rem;color:var(--muted,#5d6559)}
   .gg-verwalten .gg-knoepfe{display:flex;flex-wrap:wrap;gap:.5rem}
   .gg-ende-knopf,.gg-loesch-knopf{font:inherit;font-weight:700;font-size:.95rem;padding:.6rem 1rem;border-radius:999px;cursor:pointer}
   .gg-ende-knopf{background:#b4542d;color:#fff;border:0}
@@ -294,8 +294,8 @@
       <div class="gg-fuss">${!s.auto && !s.outdoor && !s.bluete && r.tage >= 21 ? `<button type="button" data-gg="umgestellt">${T.umgestellt}</button>` : ""}
         <button type="button" class="gg-klein" data-gg="einst">${T.einst}</button><button type="button" class="gg-klein" data-gg="aus">${T.aus}</button>
 </div>
-      ${window.GROW_PROFIL && GROW_PROFIL.beenden ? `<div class="gg-verwalten" id="ggVerwalten"><h3>${T.verwalten}</h3><p>${T.verwaltenText}</p>
-        <div class="gg-knoepfe"><button type="button" class="gg-ende-knopf" data-gg="ende">${T.beenden}</button><button type="button" class="gg-loesch-knopf" data-gg="loesch">${T.loeschen}</button></div></div>` : ""}
+      ${window.GROW_PROFIL && GROW_PROFIL.beenden ? `<details class="gg-verwalten" id="ggVerwalten"${location.hash === "#ggPlatz" ? " open" : ""}><summary>${T.verwaltenZu}</summary><p>${T.verwaltenText}</p>
+        <div class="gg-knoepfe"><button type="button" class="gg-ende-knopf" data-gg="ende">${T.beenden}</button><button type="button" class="gg-loesch-knopf" data-gg="loesch">${T.loeschen}</button></div></details>` : ""}
       <div class="gg-ende" id="ggEnde" hidden role="group" aria-labelledby="ggEndeTitel"><h3 id="ggEndeTitel">${T.beendenFrage}</h3><p>${T.beendenText}</p>
         <div class="gg-wahl"><label><input type="radio" name="ggGrund" value="ernte" checked> ${T.ernte}</label><label><input type="radio" name="ggGrund" value="abbruch"> ${T.abbruch}</label></div>
         <label class="gg-tr-wahl" id="ggTrWahl"><input type="checkbox" id="ggTrocknen" checked> ${T.trBegleiten}</label>
