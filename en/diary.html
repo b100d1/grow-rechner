@@ -43,7 +43,7 @@
       <p style="margin-bottom:0"><button type="button" class="teilen-knopf" id="ersterGrow">+ Create first grow</button></p>
     </section>
 
-    <section class="card nur-grow">
+    <section class="card nur-grow" data-reiter="technik">
       <h2>Your grow <small class="ideal" id="growStand" style="font-size:.9rem;font-weight:600"></small></h2>
       <div class="eingaben">
         <div><label for="gName">Name</label><input id="gName" type="text" maxlength="60"></div>
@@ -63,7 +63,7 @@
       <p style="margin:1rem 0 0"><button type="button" class="zuruecksetzen" id="gLoeschen">🗑 Delete grow</button></p>
     </section>
 
-    <section class="card nur-grow">
+    <section class="card nur-grow" data-reiter="heute">
       <h2>New entry <small class="ideal" id="ePhase" style="font-size:.9rem;font-weight:600"></small></h2>
       <div class="eingaben">
         <div><label for="eDatum">Date</label><input id="eDatum" type="date"></div>
@@ -84,7 +84,7 @@
       </p>
     </section>
 
-    <section class="card nur-grow" id="ctrlKarte">
+    <section class="card nur-grow" id="ctrlKarte" data-reiter="technik">
       <h2>📥 Sensor data from your controller</h2>
       <p class="ideal" style="margin-top:0">Got a controller with an app, e.g. VIVOSUN GrowHub? Export the sensor data as a CSV file and upload it here. It becomes daily values for temperature, humidity and VPD in your grow, with minimum and maximum. The file stays on your device.</p>
       <p style="margin:0"><label class="zuruecksetzen tb-fotoknopf">📥 Choose CSV file<input id="ctrlDatei" type="file" accept=".csv,text/csv,text/plain" hidden></label></p>
@@ -95,7 +95,7 @@
       </div>
     </section>
 
-    <section class="card nur-grow">
+    <section class="card nur-grow" data-reiter="verlauf">
       <h2>Trend</h2>
       <div class="segment" id="messTabs" role="group"></div>
       <div style="margin:.8rem 0"><label for="vergleich">Compare with</label><select id="vergleich" class="kein-segment"></select></div>
@@ -104,12 +104,12 @@
       <style>.tb-vergleich{width:100%;border-collapse:collapse;margin-top:.9rem;font-size:.92rem}.tb-vergleich th,.tb-vergleich td{padding:.4rem .5rem;border-bottom:1px solid var(--border);text-align:right}.tb-vergleich th:first-child,.tb-vergleich td:first-child{text-align:left;color:var(--muted)}.tb-vergleich th{font-size:.85rem}.tb-besser{color:var(--accent);font-weight:700}</style>
     </section>
 
-    <section class="card nur-grow">
+    <section class="card nur-grow" data-reiter="verlauf">
       <h2>Entries <small class="ideal" style="font-size:.9rem">(<span id="anzahl">0</span>)</small></h2>
       <div id="liste"></div>
     </section>
 
-    <section class="card" id="genetikKarte">
+    <section class="card" id="genetikKarte" data-reiter="auswertung">
       <h2>Strain library & family tree</h2>
       <p class="ideal" style="margin-top:0">Add your strains, selected phenos, mother plants and your own crosses. Later you can see across several generations where a strain comes from and which grows came out of it.</p>
       <div class="gen-lex">
@@ -171,7 +171,7 @@
       </div>
     </section>
 
-    <section class="card nur-grow ergebnis" id="teilenKarte">
+    <section class="card nur-grow ergebnis" id="teilenKarte" data-reiter="auswertung">
       <h2>Share your grow</h2>
       <p class="ideal" style="margin-top:0">Show your grow in your story, a group chat or your club: as an image or as a link where anyone can view trends, values and family tree. No sign-up.</p>
       <p style="display:flex;gap:1.2rem;flex-wrap:wrap;margin:.4rem 0 .8rem">
@@ -190,7 +190,7 @@
       <p class="ideal" style="font-size:.85rem;margin-bottom:0">The data lives only inside the link, nothing is stored on a server. Photos are not part of the link, only of the image. Anyone with the link can see the grow.</p>
     </section>
 
-    <section class="card" id="abzeichenKarte">
+    <section class="card" id="abzeichenKarte" data-reiter="auswertung">
       <h2>🏅 Your badges <small id="azZahl" style="font-size:.9rem;color:var(--muted)"></small></h2>
       <p class="ideal" style="margin-top:0">Badges for good grow habits. Tap an unlocked badge to get it as a story image.</p>
       <p id="azNeu" hidden role="status" style="margin:.2rem 0 .8rem;padding:.6rem .8rem;border-radius:12px;background:rgba(155,225,93,.15);border:1px solid var(--accent)"></p>
@@ -205,24 +205,24 @@
       </style>
     </section>
 
-    <section class="card" id="lockoutKarte" hidden></section>
+    <section class="card" id="lockoutKarte" data-reiter="heute" hidden></section>
 
-    <section class="card" id="nfcKarte" hidden></section>
+    <section class="card" id="nfcKarte" data-reiter="technik" hidden></section>
 
-    <section class="card" id="waechterKarte" hidden>
+    <section class="card" id="waechterKarte" data-reiter="technik" hidden>
       <h2>📡 Readings from the tent guard</h2>
       <p class="ideal" style="margin-top:0">Your tent guard sends readings and a photo to your remote view. Here they become a diary entry: average temperature, humidity, VPD and the latest photo of the day.</p>
       <p style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:0"><button type="button" class="teilen-knopf" id="wtJetzt">Add today</button><span class="teilen-info" id="wtInfo" aria-live="polite"></span></p>
       <label class="merken" style="margin:.7rem 0 0"><input type="checkbox" id="wtAuto" checked> Automatically once a day when I open the diary</label>
     </section>
 
-    <section class="card nur-grow" id="growBerichtKarte">
+    <section class="card nur-grow" id="growBerichtKarte" data-reiter="auswertung">
       <h2>📄 Grow report as PDF</h2>
       <p class="ideal" style="margin-top:0">Your whole grow on a few pages: key numbers, curves, the best photos, badges and notes. To keep, share or show at your club.</p>
       <p style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:0"><button type="button" class="teilen-knopf" id="gbStart">Create report</button><span class="teilen-info" id="gbInfo" aria-live="polite"></span></p>
     </section>
 
-    <section class="card nur-grow" id="growJahrKarte" style="background:linear-gradient(160deg,rgba(155,225,93,.12),rgba(177,151,252,.10)),var(--card)">
+    <section class="card nur-grow" id="growJahrKarte" data-reiter="auswertung" style="background:linear-gradient(160deg,rgba(155,225,93,.12),rgba(177,151,252,.10)),var(--card)">
       <h2>🎁 Your grow year <span id="gjJahr"></span></h2>
       <p class="ideal" style="margin-top:0">Your year in the grow diary as story images and a short video: grows, days tracked, favourite strain, climate and your busiest month. Ready to share.</p>
       <p style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:.4rem">
@@ -242,7 +242,7 @@
       <style>#gjBilder img{width:100%;border-radius:10px;display:block}</style>
     </section>
 
-    <section class="card nur-grow" id="zeitrafferKarte">
+    <section class="card nur-grow" id="zeitrafferKarte" data-reiter="verlauf">
       <h2>🎬 Time-lapse of your grow</h2>
       <p class="ideal" style="margin-top:0">All photos of this grow become a short video in story format, with day and week in the picture. Created right on your phone, nothing is uploaded.</p>
       <p style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:.4rem">
@@ -260,7 +260,7 @@
       </div>
     </section>
 
-    <section class="card">
+    <section class="card" data-reiter="technik">
       <h2>Back up & transfer</h2>
       <p class="ideal" style="margin-top:0">Your data lives only in this browser. Make a backup now and then, especially before switching phones or clearing your browser data.</p>
       <p style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
@@ -350,6 +350,7 @@
   <script src="../waechter-tagebuch.js?v=1"></script>
   <script src="../sprach-eintrag.js?v=1"></script>
   <script src="../lockout.js?v=1"></script>
+  <script src="../tagebuch-reiter.js?v=1"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
   <script src="../menue.js?v=37"></script>
 </body>
