@@ -130,7 +130,7 @@ def seite(s):
       <p style="margin-bottom:0"><button type="button" class="teilen-knopf" id="ersterGrow">{s["leer_k"]}</button></p>
     </section>
 
-    <section class="card nur-grow">
+    <section class="card nur-grow" data-reiter="technik">
       <h2>{s["k_grow"]} <small class="ideal" id="growStand" style="font-size:.9rem;font-weight:600"></small></h2>
       <div class="eingaben">
         <div><label for="gName">{s["l_name"]}</label><input id="gName" type="text" maxlength="60"></div>
@@ -150,7 +150,7 @@ def seite(s):
       <p style="margin:1rem 0 0"><button type="button" class="zuruecksetzen" id="gLoeschen">🗑 {s["loeschen"]}</button></p>
     </section>
 
-    <section class="card nur-grow">
+    <section class="card nur-grow" data-reiter="heute">
       <h2>{s["k_eintrag"]} <small class="ideal" id="ePhase" style="font-size:.9rem;font-weight:600"></small></h2>
       <div class="eingaben">
         <div><label for="eDatum">{s["l_datum"]}</label><input id="eDatum" type="date"></div>
@@ -171,7 +171,7 @@ def seite(s):
       </p>
     </section>
 
-    <section class="card nur-grow" id="ctrlKarte">
+    <section class="card nur-grow" id="ctrlKarte" data-reiter="technik" data-profi>
       <h2>{s["k_ctrl"]}</h2>
       <p class="ideal" style="margin-top:0">{s["ctrl_p"]}</p>
       <p style="margin:0"><label class="zuruecksetzen tb-fotoknopf">{s["ctrl_knopf"]}<input id="ctrlDatei" type="file" accept=".csv,text/csv,text/plain" hidden></label></p>
@@ -182,7 +182,7 @@ def seite(s):
       </div>
     </section>
 
-    <section class="card nur-grow">
+    <section class="card nur-grow" data-reiter="verlauf">
       <h2>{s["k_verlauf"]}</h2>
       <div class="segment" id="messTabs" role="group"></div>
       <div style="margin:.8rem 0"><label for="vergleich">{s["l_vergleich"]}</label><select id="vergleich" class="kein-segment"></select></div>
@@ -191,12 +191,12 @@ def seite(s):
       <style>.tb-vergleich{{width:100%;border-collapse:collapse;margin-top:.9rem;font-size:.92rem}}.tb-vergleich th,.tb-vergleich td{{padding:.4rem .5rem;border-bottom:1px solid var(--border);text-align:right}}.tb-vergleich th:first-child,.tb-vergleich td:first-child{{text-align:left;color:var(--muted)}}.tb-vergleich th{{font-size:.85rem}}.tb-besser{{color:var(--accent);font-weight:700}}</style>
     </section>
 
-    <section class="card nur-grow">
+    <section class="card nur-grow" data-reiter="verlauf">
       <h2>{s["k_liste"]} <small class="ideal" style="font-size:.9rem">(<span id="anzahl">0</span>)</small></h2>
       <div id="liste"></div>
     </section>
 
-    <section class="card" id="genetikKarte">
+    <section class="card" id="genetikKarte" data-reiter="auswertung">
       <h2>{s["k_gen"]}</h2>
       <p class="ideal" style="margin-top:0">{s["gen_p"]}</p>
       <div class="gen-lex">
@@ -258,7 +258,7 @@ def seite(s):
       </div>
     </section>
 
-    <section class="card nur-grow ergebnis" id="teilenKarte">
+    <section class="card nur-grow ergebnis" id="teilenKarte" data-reiter="auswertung">
       <h2>{s["tl_h"]}</h2>
       <p class="ideal" style="margin-top:0">{s["tl_p"]}</p>
       <p style="display:flex;gap:1.2rem;flex-wrap:wrap;margin:.4rem 0 .8rem">
@@ -277,7 +277,7 @@ def seite(s):
       <p class="ideal" style="font-size:.85rem;margin-bottom:0">{s["tl_hinweis"]}</p>
     </section>
 
-    <section class="card" id="abzeichenKarte">
+    <section class="card" id="abzeichenKarte" data-reiter="auswertung">
       <h2>🏅 {"Your badges" if en else "Deine Abzeichen"} <small id="azZahl" style="font-size:.9rem;color:var(--muted)"></small></h2>
       <p class="ideal" style="margin-top:0">{"Badges for good grow habits. Tap an unlocked badge to get it as a story image." if en else "Abzeichen für gute Grow-Gewohnheiten. Tipp auf ein erreichtes Abzeichen, dann bekommst du es als Story-Bild."}</p>
       <p id="azNeu" hidden role="status" style="margin:.2rem 0 .8rem;padding:.6rem .8rem;border-radius:12px;background:rgba(155,225,93,.15);border:1px solid var(--accent)"></p>
@@ -292,24 +292,24 @@ def seite(s):
       </style>
     </section>
 
-    <section class="card" id="lockoutKarte" hidden></section>
+    <section class="card" id="lockoutKarte" data-reiter="heute" hidden></section>
 
-    <section class="card" id="nfcKarte" hidden></section>
+    <section class="card" id="nfcKarte" data-reiter="technik" hidden></section>
 
-    <section class="card" id="waechterKarte" hidden>
+    <section class="card" id="waechterKarte" data-reiter="technik" hidden>
       <h2>📡 {"Readings from the tent guard" if en else "Werte vom Zeltwächter"}</h2>
       <p class="ideal" style="margin-top:0">{"Your tent guard sends readings and a photo to your remote view. Here they become a diary entry: average temperature, humidity, VPD and the latest photo of the day." if en else "Dein Zeltwächter schickt Werte und Foto an deinen Fernblick. Hier wird daraus ein Tagebuch-Eintrag: Durchschnitt von Temperatur, Luftfeuchte, VPD und das letzte Foto des Tages."}</p>
       <p style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:0"><button type="button" class="teilen-knopf" id="wtJetzt">{"Add today" if en else "Heute übernehmen"}</button><span class="teilen-info" id="wtInfo" aria-live="polite"></span></p>
       <label class="merken" style="margin:.7rem 0 0"><input type="checkbox" id="wtAuto" checked> {"Automatically once a day when I open the diary" if en else "Automatisch einmal am Tag, wenn ich das Tagebuch öffne"}</label>
     </section>
 
-    <section class="card nur-grow" id="growBerichtKarte">
+    <section class="card nur-grow" id="growBerichtKarte" data-reiter="auswertung">
       <h2>📄 {"Grow report as PDF" if en else "Grow-Bericht als PDF"}</h2>
       <p class="ideal" style="margin-top:0">{"Your whole grow on a few pages: key numbers, curves, the best photos, badges and notes. To keep, share or show at your club." if en else "Dein ganzer Grow auf wenigen Seiten: Eckdaten, Kurven, die besten Fotos, Abzeichen und Notizen. Zum Aufheben, Teilen oder für den Verein."}</p>
       <p style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:0"><button type="button" class="teilen-knopf" id="gbStart">{"Create report" if en else "Bericht erstellen"}</button><span class="teilen-info" id="gbInfo" aria-live="polite"></span></p>
     </section>
 
-    <section class="card nur-grow" id="growJahrKarte" style="background:linear-gradient(160deg,rgba(155,225,93,.12),rgba(177,151,252,.10)),var(--card)">
+    <section class="card nur-grow" id="growJahrKarte" data-reiter="auswertung" style="background:linear-gradient(160deg,rgba(155,225,93,.12),rgba(177,151,252,.10)),var(--card)">
       <h2>🎁 {"Your grow year" if en else "Dein Grow-Jahr"} <span id="gjJahr"></span></h2>
       <p class="ideal" style="margin-top:0">{"Your year in the grow diary as story images and a short video: grows, days tracked, favourite strain, climate and your busiest month. Ready to share." if en else "Dein Jahr im Grow-Tagebuch als Story-Bilder und kurzes Video: Grows, dokumentierte Tage, Lieblingssorte, Klima und dein aktivster Monat. Fertig zum Teilen."}</p>
       <p style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:.4rem">
@@ -329,7 +329,7 @@ def seite(s):
       <style>#gjBilder img{{width:100%;border-radius:10px;display:block}}</style>
     </section>
 
-    <section class="card nur-grow" id="zeitrafferKarte">
+    <section class="card nur-grow" id="zeitrafferKarte" data-reiter="verlauf">
       <h2>🎬 {"Time-lapse of your grow" if en else "Zeitraffer von deinem Grow"}</h2>
       <p class="ideal" style="margin-top:0">{"All photos of this grow become a short video in story format, with day and week in the picture. Created right on your phone, nothing is uploaded." if en else "Aus allen Fotos dieses Grows wird ein kurzes Video im Story-Format, mit Tag und Woche im Bild. Entsteht direkt auf deinem Handy, nichts wird hochgeladen."}</p>
       <p style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:.4rem">
@@ -347,7 +347,7 @@ def seite(s):
       </div>
     </section>
 
-    <section class="card">
+    <section class="card" data-reiter="technik">
       <h2>{s["k_sicher"]}</h2>
       <p class="ideal" style="margin-top:0">{s["sicher_p"]}</p>
       <p style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
@@ -386,8 +386,9 @@ def seite(s):
   <script src="{p}waechter-tagebuch.js?v=1"></script>
   <script src="{p}sprach-eintrag.js?v=1"></script>
   <script src="{p}lockout.js?v=1"></script>
+  <script src="{p}tagebuch-reiter.js?v=1"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="{p}menue.js?v=37"></script>
+  <script src="{p}menue.js?v=38"></script>
 </body>
 </html>
 '''

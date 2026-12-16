@@ -34,7 +34,7 @@
   </nav>
   <header>
     <h1>Grow starten</h1>
-    <p>Ein paar einfache Fragen, eine pro Bildschirm. Danach ist alles für deinen Grow eingerichtet.</p>
+    <p>Ein paar einfache Fragen, eine pro Bildschirm, in 4 Abschnitten: Pflanze, Ausstattung, Start und Hilfen. Danach ist alles für deinen Grow eingerichtet.</p>
   </header>
 
   <main>
@@ -53,27 +53,42 @@
       .ga-hilfe{color:var(--muted);font-size:.88rem;margin:.8rem 0 0;text-align:left}
       .ga-check{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.6rem 0;padding:.8rem 1rem;border:1px solid var(--border);border-radius:14px}
       .ga-fuss{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:1.4rem}
-      .ga-liste{list-style:none;padding:0;margin:0}.ga-liste li{display:flex;gap:.7rem;padding:.55rem 0;border-bottom:1px solid var(--border)}.ga-liste span{width:1.6rem;text-align:center}
+      .ga-liste{list-style:none;padding:0;margin:0}.ga-liste li{display:flex;align-items:center;gap:.7rem;padding:.55rem 0;border-bottom:1px solid var(--border)}.ga-liste span{width:1.6rem;text-align:center;flex:none}
+      .ga-liste li>div{flex:1;min-width:0}.ga-liste small{display:block;color:var(--muted);font-size:.78rem}
+      .ga-aendern{background:none;border:1px solid var(--border);border-radius:10px;color:var(--accent);font:inherit;font-size:.85rem;padding:.3rem .7rem;cursor:pointer;flex:none}
+      .ga-abschnitte{display:flex;gap:.3rem;list-style:none;padding:0;margin:0 0 .7rem}
+      .ga-abschnitte li{flex:1;min-width:0}
+      .ga-abschnitte li>span,.ga-abschnitte li>button{display:flex;flex-direction:column;align-items:center;gap:.1rem;width:100%;padding:.35rem .1rem;border-radius:12px;font:inherit;font-size:.75rem;color:var(--muted);background:none;border:1px solid transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .ga-abschnitte li>button{cursor:pointer}.ga-abschnitte li>button:hover{border-color:var(--border)}
+      .ga-abschnitte i{font-style:normal;font-size:1rem}
+      .ga-abschnitte li.fertig>*{color:var(--accent)}
+      .ga-abschnitte li.jetzt>*{color:var(--text);font-weight:700;border-color:var(--accent);background:rgba(155,225,93,.08)}
+      .ga-modus{margin:0 0 .7rem;font-size:.9rem;color:var(--muted)}
+      .ga-warn{color:#f1c36b}
+      .ga-fehler{margin:.9rem 0 0;padding:.6rem .9rem;border-radius:12px;background:rgba(241,195,107,.12);border:1px solid rgba(241,195,107,.5);color:#f1c36b}
+      .ga-abbrechen{text-align:center;margin:1rem 0 0}.ga-abbrechen button{background:none;border:0;color:var(--muted);font:inherit;font-size:.85rem;text-decoration:underline;cursor:pointer}
+      .ga-titel:focus{outline:none}
+      @media (max-width:420px){.ga-raster.ga-3{grid-template-columns:repeat(2,1fr)}.ga-abschnitte li>span,.ga-abschnitte li>button{font-size:.68rem}}
     </style>
     <section class="card" id="assistent"><p class="ideal">Lädt …</p></section>
     <section class="card">
       <h2 style="margin-top:0">Was passiert danach?</h2>
-      <p style="margin-top:0">Du landest in deinem <a href='heute.html'>Cockpit</a>: Tag, Phase, Aufgaben für heute und genau die Werkzeuge, die gerade passen. Dein Grow steht im <a href='tagebuch.html'>Tagebuch</a>, und der <a href='duenger-rechner.html'>Dünger-Rechner</a> kennt deinen Dünger und deine Woche.</p>
+      <p style="margin-top:0">Du landest in deinem <a href='heute.html'>Cockpit</a>: Tag, Phase, deine Aufgaben für heute und die Werkzeuge, die jetzt passen. Dein Grow steht im <a href='tagebuch.html'>Tagebuch</a>, und der <a href='duenger-rechner.html'>Dünger-Rechner</a> kennt deinen Dünger und deine Woche.</p>
       <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">Kein Konto nötig. Alles bleibt nur auf diesem Gerät.</p>
     </section>
     <script src="duenger-vorlagen.js?v=6"></script>
-    <script src="grow-profil.js?v=1"></script>
-    <script src="grow-assistent.js?v=1"></script>
+    <script src="grow-profil.js?v=2"></script>
+    <script src="grow-assistent.js?v=2"></script>
 
     <section class="card passende">
       <h2>Direkt ausrechnen</h2>
-      <ol class="fehler-liste"><li><div><b><a href="heute.html">Cockpit</a></b><span>Dein Grow auf einen Blick.</span></div></li><li><div><b><a href="tagebuch.html">Grow-Tagebuch</a></b><span>Werte und Fotos festhalten.</span></div></li><li><div><b><a href="setup-planer.html">Setup-Planer</a></b><span>Was du für dein Zelt brauchst.</span></div></li></ol>
+      <ol class="fehler-liste"><li><div><b><a href="heute.html">Cockpit</a></b><span>Dein Grow heute auf einen Blick.</span></div></li><li><div><b><a href="tagebuch.html">Grow-Tagebuch</a></b><span>Werte und Fotos festhalten.</span></div></li><li><div><b><a href="setup-planer.html">Setup-Planer</a></b><span>Was du für dein Zelt brauchst.</span></div></li></ol>
     </section>
 
     <section class="card faq">
       <h2>Häufige Fragen</h2>
       <details><summary>Brauche ich ein Konto?</summary><p>Nein. Alles wird nur auf deinem Gerät gespeichert.</p></details>
-      <details><summary>Kann ich die Angaben später ändern?</summary><p>Ja. Im Cockpit kannst du den Assistenten jederzeit wieder öffnen und deine Angaben ändern.</p></details>
+      <details><summary>Kann ich die Angaben später ändern?</summary><p>Ja. Öffne „Grow starten“ wieder und wähle „Angaben ändern“. Den Knopf „Angaben / neu“ findest du auch im Cockpit.</p></details>
       <details><summary>Was passiert mit meinem alten Grow?</summary><p>Er bleibt im Tagebuch erhalten. Ein neuer Grow wird zusätzlich angelegt.</p></details>
     </section>
     <script type="application/ld+json">
@@ -94,7 +109,7 @@
       "name": "Kann ich die Angaben später ändern?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. Im Cockpit kannst du den Assistenten jederzeit wieder öffnen und deine Angaben ändern."
+        "text": "Ja. Öffne „Grow starten“ wieder und wähle „Angaben ändern“. Den Knopf „Angaben / neu“ findest du auch im Cockpit."
       }
     },
     {
@@ -124,7 +139,7 @@
     <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
   </footer>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
-  <script src="menue.js?v=37"></script>
+  <script src="menue.js?v=38"></script>
   <script src="ui.js"></script>
 </body>
 </html>

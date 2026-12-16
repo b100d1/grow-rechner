@@ -54,40 +54,64 @@
   });
 })();
 
-// ---------- Willkommen zurück: aktueller Grow-Tag (nur wenn der Besucher seinen Plan gespeichert hat) ----------
-(function () {
-  const ziel = document.getElementById("willkommen");
-  if (!ziel) return;
+// ---------- Willkommen zurück: Banner zum Cockpit (mit Grow) ----------
+// Quelle: Grow-Guide (grow-rechner:guide, vom Grow-Assistenten angelegt), sonst der gemerkte Erntezeit-Rechner.
+// Steht oben im Startbereich (.n-held), auf alten Seiten in #willkommen. Der erste Schnellknopf wird zu „Mein Cockpit“.
+document.addEventListener("DOMContentLoaded", function () {
+  const held = document.querySelector(".n-held"), alt = document.getElementById("willkommen");
+  if (!held && !alt) return;
   const EN = document.documentElement.lang === "en";
-  let roh = null;
-  try {
-    const basis = location.pathname.replace(/(en\/)?[^/]*$/, "");
-    for (const pfad of [basis + "erntezeit-rechner.html", basis + "en/harvest-calculator.html"]) {
-      if (localStorage.getItem("grow-rechner:" + pfad + ":an") === "1" && (roh = localStorage.getItem("grow-rechner:" + pfad))) break;
-    }
-  } catch (e) { return; }
-  if (!roh) return;
-  const q = new URLSearchParams(roh), k = q.get("keimdatum");
-  if (!k) return;
-  const [j, m, t] = k.split("-").map(Number);
-  const h = new Date();
-  const tag = Math.round((new Date(h.getFullYear(), h.getMonth(), h.getDate()) - new Date(j, m - 1, t)) / 86400000);
-  const auto = q.get("typ") === "auto";
-  const veg = auto ? 28 : (parseInt(q.get("wachstum")) || 5) * 7;
-  const ernte = auto ? (parseInt(q.get("gesamt")) || 11) * 7 : veg + (parseInt(q.get("bluete")) || 9) * 7;
-  if (tag > ernte + 30) return;                                   // alter Grow: nicht mehr anzeigen
+  const lies = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  const heute = new Date(); heute.setHours(12, 0, 0, 0);
+  const tageSeit = s => Math.round((heute - new Date(s + "T12:00:00")) / 86400000);
+  const g = lies("grow-rechner:guide"), profil = lies("grow-rechner:profil") || {};
+  let tag = null, ernte = null, phase = "";
 
-  let text;
-  if (tag < 0) text = EN ? `Your grow starts in <b>${-tag} days</b>.` : `Dein Grow startet in <b>${-tag} Tagen</b>.`;
-  else if (tag >= ernte) text = EN ? `Day <b>${tag}</b> · harvest time is here! 🎉` : `Tag <b>${tag}</b> · Erntezeit ist da! 🎉`;
-  else {
-    const phase = tag < veg ? (EN ? "veg" : "Wachstum") : (EN ? "flower" : "Blüte");
-    const woche = tag < veg ? Math.floor(tag / 7) + 1 : Math.floor((tag - veg) / 7) + 1;
-    text = EN ? `Day <b>${tag}</b> · ${phase}, week ${woche} · about <b>${ernte - tag} days</b> to harvest`
-              : `Tag <b>${tag}</b> · ${phase}, Woche ${woche} · noch ca. <b>${ernte - tag} Tage</b> bis zur Ernte`;
+  let trockenText = null;                                         // beendeter Grow: Banner nur während der geführten Trocknung
+  if (g && g.beendet) {
+    if (!(g.trocknung && !g.trocknung.aus && window.GROWGUIDE && GROWGUIDE.trocknung)) return;
+    trockenText = GROWGUIDE.trocknung({ start: g.trocknung.start, glas: g.trocknung.glas, heute: [heute.getFullYear(), String(heute.getMonth() + 1).padStart(2, "0"), String(heute.getDate()).padStart(2, "0")].join("-"), lang: EN ? "en" : "de" }).tagText;
+    tag = 0; ernte = 1; phase = trockenText;
+  } else if (g && g.an && g.start && window.GROWGUIDE) {
+    tag = tageSeit(g.start);
+    const r = GROWGUIDE.tag({ tage: Math.max(0, tag), auto: g.auto, outdoor: !!g.outdoor, startDatum: g.start, bluete: g.bluete ? tageSeit(g.start) - tageSeit(g.bluete) : null, medium: g.medium, lang: EN ? "en" : "de" });
+    phase = r.phase.name; ernte = r.phasen[r.phasen.length - 1].von;
+  } else {
+    let roh = null;
+    try {
+      const basis = location.pathname.replace(/(en\/)?[^/]*$/, "");
+      for (const pfad of [basis + "erntezeit-rechner.html", basis + "en/harvest-calculator.html"]) {
+        if (localStorage.getItem("grow-rechner:" + pfad + ":an") === "1" && (roh = localStorage.getItem("grow-rechner:" + pfad))) break;
+      }
+    } catch (e) { return; }
+    if (!roh) return;
+    const q = new URLSearchParams(roh), k = q.get("keimdatum");
+    if (!k) return;
+    tag = tageSeit(k);
+    const auto = q.get("typ") === "auto";
+    const veg = auto ? 28 : (parseInt(q.get("wachstum")) || 5) * 7;
+    ernte = auto ? (parseInt(q.get("gesamt")) || 11) * 7 : veg + (parseInt(q.get("bluete")) || 9) * 7;
+    phase = tag < veg ? (EN ? "Veg" : "Wachstum") : (EN ? "Flower" : "Blüte");
   }
-  ziel.className = "card willkommen";
-  ziel.innerHTML = `<div><span>${EN ? "Welcome back! Your grow:" : "Willkommen zurück! Dein Grow:"}</span><p>${text}</p></div>` +
-    `<a class="teilen-knopf" href="${EN ? "my-grow.html" : "mein-grow.html"}">${EN ? "Today's plan →" : "Heute im Grow →"}</a>`;
-})();
+  if (tag == null || tag > ernte + 30) return;                     // alter Grow: nicht mehr anzeigen
 
+  const text = trockenText ? `<b>${trockenText}</b>` : tag < 0 ? (EN ? `starts in <b>${-tag} days</b>` : `startet in <b>${-tag} Tagen</b>`)
+    : tag >= ernte ? (EN ? `Day <b>${tag}</b> · harvest time 🎉` : `Tag <b>${tag}</b> · Erntezeit 🎉`)
+    : (EN ? `Day <b>${tag}</b> · ${phase} · about ${ernte - tag} days to harvest` : `Tag <b>${tag}</b> · ${phase} · noch ca. ${ernte - tag} Tage bis zur Ernte`);
+  const ziel = EN ? "today.html" : "heute.html";
+  const name = String(profil.name || (g && g.name) || (EN ? "Your grow" : "Dein Grow")).replace(/[<>&"]/g, "");
+  const banner = document.createElement("a");
+  banner.className = "n-cockpit";
+  banner.href = ziel;
+  banner.innerHTML = `<span class="n-cockpit-sym" aria-hidden="true">🌱</span><span><small>${EN ? "Welcome back" : "Willkommen zurück"} · ${name}</small><b>${text}</b></span><em>${EN ? "Cockpit →" : "Cockpit →"}</em>`;
+  if (held) {
+    held.appendChild(banner);
+    const erster = held.querySelector(".n-schnell a");
+    if (erster) { erster.href = ziel; erster.innerHTML = `<span>🌱</span>${EN ? "My cockpit" : "Mein Cockpit"}`; }
+  } else { alt.className = "card willkommen"; alt.appendChild(banner); }
+  const stil = document.createElement("style");
+  stil.textContent = `.n-cockpit{position:relative;display:flex;align-items:center;gap:.8rem;margin-top:1.1rem;padding:.9rem 1rem;border-radius:18px;border:1px solid var(--accent);background:rgba(155,225,93,.08);color:var(--text);text-decoration:none}
+    .n-cockpit:hover{background:rgba(155,225,93,.14)}.n-cockpit-sym{font-size:1.8rem}.n-cockpit>span:nth-child(2){flex:1;min-width:0}
+    .n-cockpit small{display:block;color:var(--muted);font-size:.8rem}.n-cockpit b{font-weight:600;color:var(--text)}.n-cockpit b b{font-weight:800}.n-cockpit em{font-style:normal;font-weight:700;color:var(--accent);white-space:nowrap}`;
+  document.head.appendChild(stil);
+});

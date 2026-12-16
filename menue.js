@@ -2,7 +2,7 @@
 // GROW-RECHNER – Hauptmenü mit aufklappbarer Rechner-Übersicht (DE + EN)
 // ============================================================
 // Baut die Kopfleiste auf jeder Seite einheitlich auf:
-//   [Rechner ▾] [Mein Grow] [Ratgeber] [EN/DE]
+//   [Rechner ▾] [Cockpit] [Ratgeber] [EN/DE]
 // „Rechner ▾“ öffnet eine Übersicht aller Rechner, nach Themen sortiert.
 // Ohne JavaScript bleiben die Links aus dem HTML stehen.
 // ============================================================
@@ -35,13 +35,13 @@
   const GRUPPEN = EN ? [
     ["duenger", "Feeding & watering", [["Nutrient calculator", en("nutrient-calculator.html")], ["Feeding charts", en("feeding-charts.html")], ["DWC calculator", en("dwc-calculator.html")], ["Watering calculator", en("watering-calculator.html")], ["Pot weight", en("pot-weight.html")], ["Water & EC mixing", en("ec-calculator.html")]]],
     ["klima", "Climate & light", [["VPD calculator", en("vpd-calculator.html")], ["VPD chart", en("vpd-chart.html")], ["Heating & cooling", en("heating-cooling-calculator.html")], ["Tent weather forecast", en("tent-weather.html")], ["Light calculator", en("light-calculator.html")], ["Stretch calculator", en("stretch-calculator.html")], ["Light meter (phone)", en("light-meter.html")], ["Live climate (Bluetooth)", en("live-climate.html")], ["Light leak scanner", en("light-leak-scanner.html")], ["Tent noise meter", en("tent-noise.html")], ["Tent & fan calculator", en("grow-tent-calculator.html")]]],
-    ["planung", "Planning & harvest", [["🚀 Start your grow (assistant)", en("start-grow.html")], ["Setup planner", en("setup-planner.html")], ["Tent sizes", en("grow-tent-sizes.html")], ["Harvest calculator", en("harvest-calculator.html")], ["Smell forecast (outdoor)", en("smell-forecast.html")], ["Yield calculator", en("yield-calculator.html")], ["Drying calculator", en("drying-calculator.html")], ["Trichome check (AI)", en("trichome-check.html")], ["Tent guard (old phone)", en("tent-guard.html")], ["Remote view (tent from anywhere)", en("remote-view.html")], ["My Grow", en("my-grow.html")], ["Grow Guide today", en("today.html")], ["Grow diary", en("diary.html")], ["Strain library", en("strains.html")], ["Cross planner", en("cross-planner.html")]]],
+    ["planung", "Planning & harvest", [["🚀 Start your grow (assistant)", en("start-grow.html")], ["Setup planner", en("setup-planner.html")], ["Tent sizes", en("grow-tent-sizes.html")], ["Harvest calculator", en("harvest-calculator.html")], ["Smell forecast (outdoor)", en("smell-forecast.html")], ["Yield calculator", en("yield-calculator.html")], ["Drying calculator", en("drying-calculator.html")], ["Trichome check (AI)", en("trichome-check.html")], ["Tent guard (old phone)", en("tent-guard.html")], ["Remote view (tent from anywhere)", en("remote-view.html")], ["Cockpit", en("today.html")], ["My Grow", en("my-grow.html")], ["Grow diary", en("diary.html")], ["Strain library", en("strains.html")], ["Cross planner", en("cross-planner.html")]]],
     ["kosten", "Costs", [["Electricity cost", en("electricity-cost-calculator.html")], ["Light schedule by power price", en("electricity-price-light-schedule.html")], ["Grow cost", en("grow-cost-calculator.html")]]],
     ["hilfe", "Help", [["Ask the Grow Calculator (AI)", en("ask.html")], ["Voice assistant", en("voice-assistant.html")], ["Deficiency diagnosis", en("diagnosis.html")], ["Sticky trap counter (AI)", en("sticky-trap-counter.html")], ["Guides", en("guides.html")]]]
   ] : [
     ["duenger", "Düngen & Gießen", [["Dünger-Rechner", de("duenger-rechner.html")], ["Düngeschemata (Tabellen)", de("duengeschemata.html")], ["DWC-Rechner", de("dwc-rechner.html")], ["Gieß-Rechner", de("giess-rechner.html")], ["Topf-Waage", de("topf-waage.html")], ["EC-Mischrechner", de("ec-rechner.html")]]],
     ["klima", "Klima & Licht", [["VPD-Rechner", de("vpd-rechner.html")], ["VPD-Tabelle", de("vpd-tabelle.html")], ["Heizung & Kühlung", de("klima-rechner.html")], ["Zelt-Wetterbericht", de("zelt-wetter.html")], ["Licht-Rechner", de("licht-rechner.html")], ["Stretch-Rechner", de("stretch-rechner.html")], ["Licht messen (Handy)", de("licht-messen.html")], ["Live-Klima (Bluetooth)", de("klima-live.html")], ["Lichtleck-Scanner", de("lichtleck-scanner.html")], ["Wie laut ist mein Zelt?", de("zelt-lautstaerke.html")], ["Abluft & Zelt", de("zelt-rechner.html")]]],
-    ["planung", "Planung & Ernte", [["🚀 Grow starten (Assistent)", de("grow-starten.html")], ["Setup-Planer", de("setup-planer.html")], ["Zeltgrößen", de("growzelt-groessen.html")], ["Erntezeit-Rechner", de("erntezeit-rechner.html")], ["Outdoor-Kalender", de("outdoor-kalender.html")], ["Geruchs-Ampel (Outdoor)", de("geruchs-ampel.html")], ["Ertrags-Rechner", de("ertrags-rechner.html")], ["Trocknungs-Rechner", de("trocknungs-rechner.html")], ["Trichom-Check (KI)", de("trichom-check.html")], ["Zeltwächter (altes Handy)", de("zeltwaechter.html")], ["Fernblick (Zelt von überall)", de("fernblick.html")], ["Mein Grow", de("mein-grow.html")], ["Grow-Guide heute", de("heute.html")], ["Grow-Tagebuch", de("tagebuch.html")], ["Grow-Plan per Mail", de("newsletter.html")], ["Sorten-Lexikon", de("sorten.html")], ["Kreuzungs-Planer", de("kreuzung.html")]]],
+    ["planung", "Planung & Ernte", [["🚀 Grow starten (Assistent)", de("grow-starten.html")], ["Setup-Planer", de("setup-planer.html")], ["Zeltgrößen", de("growzelt-groessen.html")], ["Erntezeit-Rechner", de("erntezeit-rechner.html")], ["Outdoor-Kalender", de("outdoor-kalender.html")], ["Geruchs-Ampel (Outdoor)", de("geruchs-ampel.html")], ["Ertrags-Rechner", de("ertrags-rechner.html")], ["Trocknungs-Rechner", de("trocknungs-rechner.html")], ["Trichom-Check (KI)", de("trichom-check.html")], ["Zeltwächter (altes Handy)", de("zeltwaechter.html")], ["Fernblick (Zelt von überall)", de("fernblick.html")], ["Cockpit", de("heute.html")], ["Mein Grow", de("mein-grow.html")], ["Grow-Tagebuch", de("tagebuch.html")], ["Grow-Plan per Mail", de("newsletter.html")], ["Sorten-Lexikon", de("sorten.html")], ["Kreuzungs-Planer", de("kreuzung.html")]]],
     ["kosten", "Kosten", [["Stromkosten-Rechner", de("stromkosten-rechner.html")], ["Strompreis-Lichtplan", de("strompreis-lichtplan.html")], ["Grow-Kosten-Rechner", de("kosten-rechner.html")]]],
     ["hilfe", "Hilfe", [["Frag den Grow-Rechner (KI)", de("frage.html")], ["Sprachsteuerung", de("sprachsteuerung.html")], ["Mangel-Diagnose", de("diagnose.html")], ["Gelbtafel-Zähler (KI)", de("gelbtafel-zaehler.html")], ["Ratgeber", de("ratgeber.html")]]],
     ["verein", "Für Anbauvereine", [["Infos für Vereine", de("fuer-vereine.html")], ["Vereins-Planer", de("verein.html")], ["Abgabebuch (KCanG)", de("verein-abgabebuch.html")], ["Vereins-Leitstand", de("vereins-leitstand.html")], ["Widgets für eure Website", de("einbetten.html")]]]
@@ -68,8 +68,8 @@
   // Sprachlink aus dem HTML übernehmen (zeigt auf die passende Seite in der anderen Sprache)
   const sprache = nav.querySelector(".sprache-link");
   const mehr = EN
-    ? [["My Grow", en("my-grow.html")], ["Guides", en("guides.html")]]
-    : [["Mein Grow", de("mein-grow.html")], ["Ratgeber", de("ratgeber.html")]];
+    ? [["Cockpit", en("today.html")], ["Guides", en("guides.html")]]
+    : [["Cockpit", de("heute.html")], ["Ratgeber", de("ratgeber.html")]];
 
   nav.innerHTML = `<button type="button" class="menue-knopf" aria-expanded="false" aria-controls="menue-panel">${EN ? "Calculators" : "Rechner"}<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>` +
     mehr.map(([t, h]) => `<a href="${h}"${h.endsWith(hier) ? ' aria-current="page"' : ""}>${t}</a>`).join("");
@@ -113,6 +113,48 @@
       ${links.map(([t, h]) => `<a href="${h}"${h.split("/").pop() === hier ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</div>`).join("")}</div>
     <div class="menue-fuss"><a class="menue-alle" href="${EN ? en("") || "./" : de("") || "./"}">${EN ? "All calculators on the start page →" : "Alle Rechner auf der Startseite →"}</a><a href="${EN ? en("about.html") : de("ueber-mich.html")}">${EN ? "About" : "Über mich"}</a></div>`;
 
+  // ---------- Einfach / Profi ----------
+  // „Einfach“ blendet Spezial-Werkzeuge im Menü und in den Kachel-Reihen der Startseite aus (die Suche findet sie weiter).
+  // Neue Besucher starten mit „Einfach“, wer schon Daten im Browser hat, mit „Profi“ (dann ändert sich für ihn nichts).
+  const PROFI = ["duengeschemata", "feeding-charts", "dwc-rechner", "dwc-calculator", "ec-rechner", "ec-calculator", "topf-waage", "pot-weight",
+    "vpd-tabelle", "vpd-chart", "licht-messen", "light-meter", "klima-live", "live-climate", "lichtleck-scanner", "light-leak-scanner", "zelt-lautstaerke", "tent-noise",
+    "geruchs-ampel", "smell-forecast", "strompreis-lichtplan", "electricity-price-light-schedule", "sprachsteuerung", "voice-assistant", "fernblick", "remote-view",
+    "kreuzung", "cross-planner", "einbetten", "vereins-leitstand", "zelt-wetter", "tent-weather", "gelbtafel-zaehler", "sticky-trap-counter", "ertrags-rechner", "yield-calculator"];
+  const istProfi = h => PROFI.includes(String(h || "").split(/[?#]/)[0].split("/").pop().replace(/\.html$/, ""));
+  const MODUS_KEY = "grow-rechner:modus";
+  let modus = null;
+  try {
+    modus = localStorage.getItem(MODUS_KEY);
+    if (modus !== "einfach" && modus !== "profi") {
+      let schonDa = false;
+      for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^grow-rechner:(tagebuch2|guide|profil|neu-gesehen)$|^grow-rechner:\/.*:an$/.test(k || "")) { schonDa = true; break; } }
+      modus = schonDa ? "profi" : "einfach";
+      localStorage.setItem(MODUS_KEY, modus);
+    }
+  } catch (e) { modus = "profi"; }
+  const modusStil = document.createElement("style");
+  modusStil.textContent = `html[data-modus="einfach"] [data-profi]{display:none!important}
+    .modus-schalter{display:inline-flex;align-items:center;gap:.15rem;padding:.2rem;border-radius:999px;border:1px solid var(--border);background:var(--card);font-size:.82rem;flex:none}
+    .modus-schalter button{font:inherit;font-weight:600;border:0;background:none;color:var(--muted);padding:.3rem .75rem;border-radius:999px;cursor:pointer}
+    .modus-schalter button[aria-pressed="true"]{background:var(--accent);color:#10200f}
+    .modus-info{font-size:.82rem;color:var(--muted)}`;
+  document.head.appendChild(modusStil);
+  const schalterHtml = () => `<span class="modus-schalter" role="group" aria-label="${EN ? "View" : "Ansicht"}"><button type="button" data-modus="einfach" aria-pressed="${modus === "einfach"}">${EN ? "Simple" : "Einfach"}</button><button type="button" data-modus="profi" aria-pressed="${modus === "profi"}">Profi</button></span>`;
+  function modusSetzen(m, merken) {
+    modus = m; document.documentElement.dataset.modus = m;
+    document.querySelectorAll(".modus-schalter button").forEach(b => b.setAttribute("aria-pressed", b.dataset.modus === m));
+    const versteckt = panel.querySelectorAll("[data-profi]").length;
+    panel.querySelectorAll(".modus-info").forEach(x => { x.textContent = m === "einfach" ? (EN ? `${versteckt} special tools hidden` : `${versteckt} Spezial-Werkzeuge ausgeblendet`) : (EN ? "All tools shown" : "Alle Werkzeuge sichtbar"); });
+    if (merken) try { localStorage.setItem(MODUS_KEY, m); } catch (e) {}
+  }
+  panel.querySelectorAll(".menue-gruppe a").forEach(a => { if (istProfi(a.getAttribute("href")) && a.getAttribute("aria-current") !== "page") a.dataset.profi = ""; });
+  panel.querySelector(".menue-fuss").insertAdjacentHTML("afterbegin", `<span style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;width:100%">${schalterHtml()}<span class="modus-info"></span></span>`);
+  document.querySelectorAll(".n-reihe:not([hidden]) .n-kachel").forEach(a => { if (istProfi(a.getAttribute("href"))) a.dataset.profi = ""; });
+  const sprung = document.querySelector(".n-sprung");
+  if (sprung) sprung.insertAdjacentHTML("beforeend", schalterHtml());
+  document.addEventListener("click", e => { const b = e.target.closest(".modus-schalter button"); if (b) { e.stopPropagation(); modusSetzen(b.dataset.modus, true); } }, true);
+  modusSetzen(modus, false);
+
   // Startseite: „Zuletzt benutzt“ über den Kacheln
   const kacheln = document.querySelector("main .kacheln");
   if (kacheln && /^(index\.html)?$/.test(location.pathname.split("/").pop()) && zuletztLinks.length) {
@@ -141,13 +183,13 @@
   const r = document.createElement("script");
   r.src = ich.src.replace(/menue\.js(\?.*)?$/, "rechner-layout.js?v=1"); r.defer = true;
   const w = document.createElement("script");
-  w.src = ich.src.replace(/menue\.js(\?.*)?$/, "wegweiser.js?v=5"); w.defer = true; document.head.appendChild(w);
+  w.src = ich.src.replace(/menue\.js(\?.*)?$/, "wegweiser.js?v=6"); w.defer = true; document.head.appendChild(w);
   const a = document.createElement("script");
   a.src = ich.src.replace(/menue\.js(\?.*)?$/, "animationen.js?v=2"); a.defer = true; document.head.appendChild(a);
   document.body.appendChild(r);
   // Einmaliger Hinweis „Neu seit deinem letzten Besuch“
   const n = document.createElement("script");
-  n.src = ich.src.replace(/menue\.js(\?.*)?$/, "neuigkeiten.js?v=7"); n.defer = true; document.head.appendChild(n);
+  n.src = ich.src.replace(/menue\.js(\?.*)?$/, "neuigkeiten.js?v=8"); n.defer = true; document.head.appendChild(n);
   // Meine Startseite: Kacheln auf der Startseite, Stern auf den Rechner-Seiten
   if (window.__msName || document.body.classList.contains("neu-start")) {
     const m = document.createElement("script");

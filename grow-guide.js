@@ -27,7 +27,16 @@
     push: "📲 Every morning as a push notification on your phone", pushLink: "today.html#ggPush",
     giessen: "Watering reminder", giessAus: "off", giessAlle: n => n === 1 ? "every day" : `every ${n} days`,
     giessHeute: "💧 Watering day today", giessNaechst: (tag, n) => `💧 Next watering: ${tag} (in ${n} day${n === 1 ? "" : "s"})`,
-    giessZuletzt: d => `last watered ${d}`, gegossen: "Watered ✓", giessPush: "Also in your morning push notification."
+    giessZuletzt: d => `last watered ${d}`, gegossen: "Watered ✓", giessPush: "Also in your morning push notification.",
+    beenden: "🏁 End grow", beendenFrage: "End this grow?", beendenText: "Your diary entries and photos stay saved. The daily grow tasks and the watering reminder stop.",
+    ernte: "🌾 Harvested", abbruch: "✖ Cancelled", beendenJa: "Yes, end grow", beendenNein: "Keep going",
+    beendetTitel: g => g === "abbruch" ? "Grow cancelled" : "Grow finished 🎉",
+    beendetText: (n, d, g) => `${n ? "“" + n + "” " : "Your grow "}${g === "abbruch" ? "was cancelled" : "was harvested"} on ${d}. Your diary stays saved.`,
+    neuStarten: "🌱 Start a new grow", neuLink: "start-grow.html?neu", tagebuch: "Open diary", tagebuchLink: "diary.html", rueck: "Undo",
+    trBegleiten: "🌬️ Then guide me through drying and curing", trStarten: "🌬️ Guide me through drying", trLink: "drying-calculator.html",
+    trInsGlas: "🫙 Stems snap: into the jars", trZurueck: "Back to drying", trBeenden: "Stop drying guide", trFertigTitel: "Cured and ready 🎉",
+    trFertigText: "Four weeks in the jar are done. From now on just store cool and dark. Up to 8 weeks of curing often makes the taste even smoother.",
+    trSchritte: ["Hang", "Dry", "Jar", "Cure"]
   } : {
     teaserTitel: "🌱 Neu: Dein täglicher Grow-Guide",
     teaserText: "Keimdatum eintragen und jeden Tag sehen, was ansteht: toppen, herunterbinden, entlauben, Trichome prüfen. Mit Zeitstrahl über deinen ganzen Grow.",
@@ -40,7 +49,16 @@
     push: "📲 Jeden Morgen als Push-Nachricht aufs Handy, ohne E-Mail", pushLink: "heute.html#ggPush",
     giessen: "Gieß-Erinnerung", giessAus: "aus", giessAlle: n => n === 1 ? "jeden Tag" : `alle ${n} Tage`,
     giessHeute: "💧 Heute ist Gießtag", giessNaechst: (tag, n) => `💧 Nächstes Gießen: ${tag} (in ${n} Tag${n === 1 ? "" : "en"})`,
-    giessZuletzt: d => `zuletzt gegossen am ${d}`, gegossen: "Gegossen ✓", giessPush: "Steht auch in deiner Push-Nachricht am Morgen."
+    giessZuletzt: d => `zuletzt gegossen am ${d}`, gegossen: "Gegossen ✓", giessPush: "Steht auch in deiner Push-Nachricht am Morgen.",
+    beenden: "🏁 Grow beenden", beendenFrage: "Diesen Grow beenden?", beendenText: "Deine Einträge und Fotos im Tagebuch bleiben gespeichert. Die Aufgaben für den Grow und die Gieß-Erinnerung hören auf.",
+    ernte: "🌾 Geerntet", abbruch: "✖ Abgebrochen", beendenJa: "Ja, Grow beenden", beendenNein: "Doch nicht",
+    beendetTitel: g => g === "abbruch" ? "Grow abgebrochen" : "Grow geschafft 🎉",
+    beendetText: (n, d, g) => `${n ? "„" + n + "“" : "Dein Grow"} wurde am ${d} ${g === "abbruch" ? "abgebrochen" : "beendet und geerntet"}. Dein Tagebuch bleibt gespeichert.`,
+    neuStarten: "🌱 Neuen Grow starten", neuLink: "grow-starten.html?neu", tagebuch: "Tagebuch ansehen", tagebuchLink: "tagebuch.html", rueck: "Rückgängig",
+    trBegleiten: "🌬️ Danach Schritt für Schritt durchs Trocknen und Fermentieren führen", trStarten: "🌬️ Durchs Trocknen führen", trLink: "trocknungs-rechner.html",
+    trInsGlas: "🫙 Stiele knacken: ab ins Glas", trZurueck: "Zurück zum Trocknen", trBeenden: "Begleitung beenden", trFertigTitel: "Fertig fermentiert 🎉",
+    trFertigText: "Vier Wochen im Glas sind geschafft. Ab jetzt reicht es, kühl und dunkel zu lagern. Bis zu 8 Wochen Fermentieren macht den Geschmack oft noch runder.",
+    trSchritte: ["Aufhängen", "Trocknen", "Ins Glas", "Fermentieren"]
   };
 
   const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -67,7 +85,8 @@
       const D = JSON.parse(localStorage.getItem("grow-rechner:tagebuch2"));
       if (!D || !D.grows || !D.grows.length) return null;
       const aktiv = localStorage.getItem("grow-rechner:tagebuch2-aktiv");
-      const g = D.grows.find(x => x.id === aktiv) || D.grows.slice().sort((a, b) => (b.start || "").localeCompare(a.start || ""))[0];
+      const laufend = D.grows.filter(x => !x.ende);
+      const g = laufend.find(x => x.id === aktiv) || laufend.sort((a, b) => (b.start || "").localeCompare(a.start || ""))[0];
       if (!g || !g.start) return null;
       const d = new Date(g.start + "T12:00:00");
       if (Number.isFinite(g.bluete)) d.setDate(d.getDate() + g.bluete);
@@ -105,6 +124,19 @@
   .gg-form label{font-size:.85rem;font-weight:700;display:block;margin-bottom:.25rem}
   .gg-hinweis{font-size:.78rem;color:var(--muted,#5d6559);padding:0 1.2rem 1rem;margin:0}
   .gg-alle{padding:.6rem 1.2rem;margin:0;font-weight:600;color:#2f5e3b}
+  .gg-ende{margin:0 1.2rem 1rem;padding:.9rem 1rem;border-radius:14px;border:1px solid #b4542d;background:rgba(180,84,45,.08)}
+  .gg-ende h3{margin:0 0 .3rem;font-size:1.05rem} .gg-ende p{margin:0 0 .7rem;font-size:.9rem;color:var(--muted,#5d6559)}
+  .gg-ende .gg-wahl{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .8rem}
+  .gg-ende .gg-wahl label{display:inline-flex;flex-direction:row;align-items:center;gap:.45rem;margin:0;padding:.5rem .9rem;border:1px solid var(--border,#e0d6c2);border-radius:999px;cursor:pointer;font-weight:600;font-size:.95rem;white-space:nowrap}
+  .gg-ende .gg-wahl input{width:auto;height:auto;margin:0;accent-color:#b4542d}
+  .gg-ende .gg-knoepfe{display:flex;flex-wrap:wrap;gap:.5rem}
+  .gg-ende .gg-tr-wahl{display:flex;align-items:center;gap:.5rem;margin:0 0 .9rem;font-size:.92rem;font-weight:600;cursor:pointer}
+  .gg-ende .gg-tr-wahl[hidden]{display:none}
+  .gg-ende .gg-tr-wahl input{width:1.2rem;height:1.2rem;margin:0;flex:none;accent-color:#5a3a5e}
+  .gg-ende .gg-ja{background:#b4542d;color:#fff;border:0}
+  .gg-fertig-knoepfe{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;padding:1rem 1.2rem}
+  .gg-fertig-knoepfe a{text-decoration:none;display:inline-flex;align-items:center}
+  .gg-fertig-knoepfe a.zuruecksetzen{padding:.6rem 1rem;border:1px solid var(--border,#e0d6c2);border-radius:999px;font-size:.95rem}
   `;
   document.head.appendChild(css);
 
@@ -163,9 +195,38 @@
       ${faellig ? `<button type="button" data-gg="gegossen">${T.gegossen}</button>` : ""}</div>` };
   }
 
+  function trockenKarte(s) {
+    const tr = s.trocknung, r = GROWGUIDE.trocknung({ start: tr.start, glas: tr.glas, heute, lang: EN ? "en" : "de" }), erl = tr.erledigt || {};
+    const ok = a => erl[a.id] === heute || (a.einmal && erl[a.id]);
+    const liste = r.aufgaben.filter(a => !(a.einmal && erl[a.id] && erl[a.id] !== heute));
+    spiegeln(s, liste.filter(a => !ok(a)).length);   // Push-Nachricht am Morgen nennt dann die Trocken-Aufgaben
+    const schritte = T.trSchritte.map((n, i) => i === r.schritt ? `<b>${n}</b>` : n).join("<span>·</span>");
+    const pin = [6, 30, 60, 85][r.schritt];
+    karte.className = "gg";
+    karte.innerHTML = `<div class="gg-kopf" style="background:#5a3a5e"><small>${sicher(s.name || "")}${s.name ? " · " : ""}${r.titel}</small><h2>${r.fertig ? T.trFertigTitel : sicher(r.tagText)}</h2><p>${r.fertig ? T.trFertigText : r.unter}</p>
+        <div class="gg-zeit"><span style="width:35%;background:#8a8f80"></span><span style="width:65%;background:#c9a227"></span><i class="gg-pin" style="left:calc(${pin}% - 2px);box-shadow:0 0 0 2px #5a3a5e"></i></div>
+        <div class="gg-leg">${schritte}</div></div>
+      <ul class="gg-liste">${liste.map(a => `<li class="${ok(a) ? "gg-ok" : ""}"><input type="checkbox" data-tid="${a.id}"${ok(a) ? " checked" : ""} aria-label="${sicher(a.titel)} ${T.fertig}">
+        <div><b>${sicher(a.titel)}</b>${a.taeglich ? `<span class="gg-tag">${T.taeglich}</span>` : ""}<p>${sicher(a.text)}${a.link ? ` <a href="${a.link}">${T.zurRechner} →</a>` : ""}</p></div></li>`).join("")}</ul>
+      <div class="gg-fuss">${!tr.glas ? `<button type="button" data-gg="insGlas">${T.trInsGlas}</button>` : (tageZwischen(tr.glas, heute) <= 2 ? `<button type="button" class="gg-klein" data-gg="trZurueck">${T.trZurueck}</button>` : "")}
+        ${r.fertig ? `<a class="teilen-knopf" href="${T.neuLink}" style="text-decoration:none">${T.neuStarten}</a>` : ""}
+        <a class="gg-klein" href="${T.tagebuchLink}" style="color:var(--muted);font-size:.85rem">${T.tagebuch}</a><button type="button" class="gg-klein" data-gg="trAus">${T.trBeenden}</button></div>
+      <p class="gg-hinweis">${T.hinweis}</p>`;
+  }
+
   function zeichne() {
     const s = lesen();
     if (s && s.giessAlle && giessAusTagebuch(s)) schreiben(s);
+    if (s && s.beendet && s.trocknung && !s.trocknung.aus) { trockenKarte(s); return; }
+    if (s && s.beendet) {
+      spiegeln(null, 0);
+      karte.className = "gg";
+      const d = new Date(s.beendet + "T12:00:00").toLocaleDateString(EN ? "en-GB" : "de-DE");
+      karte.innerHTML = `<div class="gg-kopf"><small>Grow-Guide</small><h2>${T.beendetTitel(s.grund)}</h2><p>${T.beendetText(sicher(s.name || ""), d, s.grund)}</p></div>
+        <div class="gg-fertig-knoepfe">${s.grund !== "abbruch" && (!s.trocknung || s.trocknung.aus) ? `<button type="button" data-gg="trStart">${T.trStarten}</button>` : ""}<a class="teilen-knopf" href="${T.neuLink}">${T.neuStarten}</a><a class="zuruecksetzen" href="${T.tagebuchLink}">${T.tagebuch}</a>
+        ${window.GROW_PROFIL && GROW_PROFIL.rueckgaengig && s.vorher ? `<button type="button" class="gg-klein" data-gg="rueck" style="background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer">${T.rueck}</button>` : ""}</div>`;
+      return;
+    }
     if (s && s.an === false) {
       spiegeln(null, 0);
       karte.className = "";
@@ -203,13 +264,25 @@
       ${alleFertig ? `<p class="gg-alle">${T.alleFertig}</p>` : ""}
       <ul class="gg-liste">${liste}</ul>
       <div class="gg-fuss">${!s.auto && !s.outdoor && !s.bluete && r.tage >= 21 ? `<button type="button" data-gg="umgestellt">${T.umgestellt}</button>` : ""}
-        <button type="button" class="gg-klein" data-gg="einst">${T.einst}</button><button type="button" class="gg-klein" data-gg="aus">${T.aus}</button></div>
+        <button type="button" class="gg-klein" data-gg="einst">${T.einst}</button><button type="button" class="gg-klein" data-gg="aus">${T.aus}</button>
+        ${window.GROW_PROFIL && GROW_PROFIL.beenden ? `<button type="button" class="gg-klein" data-gg="ende">${T.beenden}</button>` : ""}</div>
+      <div class="gg-ende" id="ggEnde" hidden role="group" aria-labelledby="ggEndeTitel"><h3 id="ggEndeTitel">${T.beendenFrage}</h3><p>${T.beendenText}</p>
+        <div class="gg-wahl"><label><input type="radio" name="ggGrund" value="ernte" checked> ${T.ernte}</label><label><input type="radio" name="ggGrund" value="abbruch"> ${T.abbruch}</label></div>
+        <label class="gg-tr-wahl" id="ggTrWahl"><input type="checkbox" id="ggTrocknen" checked> ${T.trBegleiten}</label>
+        <div class="gg-knoepfe"><button type="button" class="gg-ja" data-gg="endeJa">${T.beendenJa}</button><button type="button" class="zuruecksetzen" data-gg="endeNein">${T.beendenNein}</button></div></div>
       <div id="ggEinst" hidden>${formular(s)}<div class="gg-fuss"><button type="button" data-gg="speichern">${T.speichern}</button></div></div>
       ${pushHtml()}${T.mailLink ? `<a class="gg-mail" href="${T.mailLink}">${T.mail} →</a>` : ""}
       <p class="gg-hinweis">${T.hinweis}</p>`;
   }
 
   karte.addEventListener("change", e => {
+    if (e.target.name === "ggGrund") { const w = document.getElementById("ggTrWahl"); if (w) w.hidden = e.target.value === "abbruch"; return; }
+    if (e.target.dataset.tid) {
+      const s = lesen(); if (!s || !s.trocknung) return;
+      const erl = s.trocknung.erledigt = s.trocknung.erledigt || {};
+      if (e.target.checked) erl[e.target.dataset.tid] = heute; else delete erl[e.target.dataset.tid];
+      schreiben(s); zeichne(); return;
+    }
     if (e.target.id === "ggTyp") { const f = document.getElementById("ggBluetefeld"); if (f) f.hidden = e.target.value !== "photo"; return; }
     if (!e.target.dataset.id) return;
     const s = lesen(); if (!s) return;
@@ -227,6 +300,19 @@
     else if (k === "oeffnen") { document.getElementById("ggEinrichten").hidden = false; document.getElementById("ggTeaserFuss").hidden = true; }
     else if (k === "einst") { const el = document.getElementById("ggEinst"); el.hidden = !el.hidden; }
     else if (k === "aus") { schreiben({ ...(s || {}), an: false }); zeichne(); }
+    else if (k === "ende") { const el = document.getElementById("ggEnde"); el.hidden = !el.hidden; if (!el.hidden) el.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+    else if (k === "endeNein") { document.getElementById("ggEnde").hidden = true; }
+    else if (k === "endeJa" && window.GROW_PROFIL) {
+      const r = karte.querySelector('input[name="ggGrund"]:checked'), grund = r ? r.value : "ernte", tr = document.getElementById("ggTrocknen");
+      GROW_PROFIL.beenden(grund);
+      if (grund === "ernte" && tr && tr.checked) { const n = lesen(); n.trocknung = { start: heute, glas: null, erledigt: {} }; schreiben(n); }
+      zeichne(); karte.scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+    else if (k === "trStart" && s) { s.trocknung = { start: heute, glas: null, erledigt: {} }; schreiben(s); zeichne(); }
+    else if (k === "insGlas" && s && s.trocknung) { s.trocknung.glas = heute; schreiben(s); zeichne(); }
+    else if (k === "trZurueck" && s && s.trocknung) { s.trocknung.glas = null; schreiben(s); zeichne(); }
+    else if (k === "trAus" && s && s.trocknung) { s.trocknung.aus = heute; schreiben(s); zeichne(); }
+    else if (k === "rueck" && window.GROW_PROFIL) { GROW_PROFIL.rueckgaengig(); zeichne(); }
     else if (k === "wieder") { schreiben({ ...(s || {}), an: true }); zeichne(); }
   });
   zeichne();

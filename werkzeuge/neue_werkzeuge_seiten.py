@@ -594,8 +594,24 @@ ASSISTENT_STIL = """
       .ga-hilfe{color:var(--muted);font-size:.88rem;margin:.8rem 0 0;text-align:left}
       .ga-check{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.6rem 0;padding:.8rem 1rem;border:1px solid var(--border);border-radius:14px}
       .ga-fuss{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:1.4rem}
-      .ga-liste{list-style:none;padding:0;margin:0}.ga-liste li{display:flex;gap:.7rem;padding:.55rem 0;border-bottom:1px solid var(--border)}.ga-liste span{width:1.6rem;text-align:center}
+      .ga-liste{list-style:none;padding:0;margin:0}.ga-liste li{display:flex;align-items:center;gap:.7rem;padding:.55rem 0;border-bottom:1px solid var(--border)}.ga-liste span{width:1.6rem;text-align:center;flex:none}
+      .ga-liste li>div{flex:1;min-width:0}.ga-liste small{display:block;color:var(--muted);font-size:.78rem}
+      .ga-aendern{background:none;border:1px solid var(--border);border-radius:10px;color:var(--accent);font:inherit;font-size:.85rem;padding:.3rem .7rem;cursor:pointer;flex:none}
+      .ga-abschnitte{display:flex;gap:.3rem;list-style:none;padding:0;margin:0 0 .7rem}
+      .ga-abschnitte li{flex:1;min-width:0}
+      .ga-abschnitte li>span,.ga-abschnitte li>button{display:flex;flex-direction:column;align-items:center;gap:.1rem;width:100%;padding:.35rem .1rem;border-radius:12px;font:inherit;font-size:.75rem;color:var(--muted);background:none;border:1px solid transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .ga-abschnitte li>button{cursor:pointer}.ga-abschnitte li>button:hover{border-color:var(--border)}
+      .ga-abschnitte i{font-style:normal;font-size:1rem}
+      .ga-abschnitte li.fertig>*{color:var(--accent)}
+      .ga-abschnitte li.jetzt>*{color:var(--text);font-weight:700;border-color:var(--accent);background:rgba(155,225,93,.08)}
+      .ga-modus{margin:0 0 .7rem;font-size:.9rem;color:var(--muted)}
+      .ga-warn{color:#f1c36b}
+      .ga-fehler{margin:.9rem 0 0;padding:.6rem .9rem;border-radius:12px;background:rgba(241,195,107,.12);border:1px solid rgba(241,195,107,.5);color:#f1c36b}
+      .ga-abbrechen{text-align:center;margin:1rem 0 0}.ga-abbrechen button{background:none;border:0;color:var(--muted);font:inherit;font-size:.85rem;text-decoration:underline;cursor:pointer}
+      .ga-titel:focus{outline:none}
+      @media (max-width:420px){.ga-raster.ga-3{grid-template-columns:repeat(2,1fr)}.ga-abschnitte li>span,.ga-abschnitte li>button{font-size:.68rem}}
     </style>"""
+
 
 def assistent_inhalt(en):
     t = lambda de, e: e if en else de
@@ -604,12 +620,12 @@ def assistent_inhalt(en):
     <section class="card" id="assistent"><p class="ideal">{t("Lädt …", "Loading …")}</p></section>
     <section class="card">
       <h2 style="margin-top:0">{t("Was passiert danach?", "What happens next?")}</h2>
-      <p style="margin-top:0">{t("Du landest in deinem <a href=\'heute.html\'>Cockpit</a>: Tag, Phase, Aufgaben für heute und genau die Werkzeuge, die gerade passen. Dein Grow steht im <a href=\'tagebuch.html\'>Tagebuch</a>, und der <a href=\'duenger-rechner.html\'>Dünger-Rechner</a> kennt deinen Dünger und deine Woche.", "You land in your <a href=\'today.html\'>cockpit</a>: day, phase, today's tasks and exactly the tools that fit right now. Your grow is in the <a href=\'diary.html\'>diary</a>, and the <a href=\'nutrient-calculator.html\'>nutrient calculator</a> knows your nutrients and your week.")}</p>
+      <p style="margin-top:0">{t("Du landest in deinem <a href=\'heute.html\'>Cockpit</a>: Tag, Phase, deine Aufgaben für heute und die Werkzeuge, die jetzt passen. Dein Grow steht im <a href=\'tagebuch.html\'>Tagebuch</a>, und der <a href=\'duenger-rechner.html\'>Dünger-Rechner</a> kennt deinen Dünger und deine Woche.", "You land in your <a href=\'today.html\'>cockpit</a>: day, phase, your tasks for today and the tools that fit right now. Your grow is in the <a href=\'diary.html\'>diary</a>, and the <a href=\'nutrient-calculator.html\'>nutrient calculator</a> knows your nutrients and your week.")}</p>
       <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">{t("Kein Konto nötig. Alles bleibt nur auf diesem Gerät.", "No account needed. Everything stays on this device only.")}</p>
     </section>
     <script src="{p}duenger-vorlagen.js?v=6"></script>
-    <script src="{p}grow-profil.js?v=1"></script>
-    <script src="{p}grow-assistent.js?v=1"></script>"""
+    <script src="{p}grow-profil.js?v=2"></script>
+    <script src="{p}grow-assistent.js?v=2"></script>"""
 
 
 # ---------------------------------------------------------------- Vereins-Leitstand (nur DE)
@@ -905,20 +921,20 @@ SEITEN = [
     dict(datei="grow-starten.html", lang="de", gegenstueck="en/start-grow.html", bild="setup-planer", og_typ="website",
          titel="Grow starten: In 2 Minuten alles eingerichtet",
          beschreibung="Neuen Grow anlegen mit ein paar einfachen Fragen: Zelt, Lampe, Medium, Dünger, Startdatum. Danach sind Tagebuch, Grow-Guide, Dünger-Plan und alle Rechner passend eingerichtet. Kostenlos, ohne Anmeldung.",
-         h1="Grow starten", intro="Ein paar einfache Fragen, eine pro Bildschirm. Danach ist alles für deinen Grow eingerichtet.",
+         h1="Grow starten", intro="Ein paar einfache Fragen, eine pro Bildschirm, in 4 Abschnitten: Pflanze, Ausstattung, Start und Hilfen. Danach ist alles für deinen Grow eingerichtet.",
          inhalt=assistent_inhalt(False),
-         links=[("heute.html", "Cockpit", "Dein Grow auf einen Blick."), ("tagebuch.html", "Grow-Tagebuch", "Werte und Fotos festhalten."), ("setup-planer.html", "Setup-Planer", "Was du für dein Zelt brauchst.")],
+         links=[("heute.html", "Cockpit", "Dein Grow heute auf einen Blick."), ("tagebuch.html", "Grow-Tagebuch", "Werte und Fotos festhalten."), ("setup-planer.html", "Setup-Planer", "Was du für dein Zelt brauchst.")],
          faq=[("Brauche ich ein Konto?", "Nein. Alles wird nur auf deinem Gerät gespeichert."),
-              ("Kann ich die Angaben später ändern?", "Ja. Im Cockpit kannst du den Assistenten jederzeit wieder öffnen und deine Angaben ändern."),
+              ("Kann ich die Angaben später ändern?", "Ja. Öffne „Grow starten“ wieder und wähle „Angaben ändern“. Den Knopf „Angaben / neu“ findest du auch im Cockpit."),
               ("Was passiert mit meinem alten Grow?", "Er bleibt im Tagebuch erhalten. Ein neuer Grow wird zusätzlich angelegt.")]),
     dict(datei="en/start-grow.html", lang="en", gegenstueck="grow-starten.html", bild="en-setup-planner", og_typ="website",
          titel="Start Your Grow: Everything Set Up in 2 Minutes",
          beschreibung="Set up a new grow with a few simple questions: tent, light, medium, nutrients, start date. Then the diary, grow guide, feeding plan and all calculators are set up to match. Free, no sign-up.",
-         h1="Start your grow", intro="A few simple questions, one per screen. Then everything is set up for your grow.",
+         h1="Start your grow", intro="A few simple questions, one per screen, in 4 sections: plant, equipment, start and helpers. Then everything is set up for your grow.",
          inhalt=assistent_inhalt(True),
-         links=[("today.html", "Cockpit", "Your grow at a glance."), ("diary.html", "Grow diary", "Track readings and photos."), ("setup-planner.html", "Setup planner", "What you need for your tent.")],
+         links=[("today.html", "Cockpit", "Your grow today at a glance."), ("diary.html", "Grow diary", "Track readings and photos."), ("setup-planner.html", "Setup planner", "What you need for your tent.")],
          faq=[("Do I need an account?", "No. Everything is stored on your device only."),
-              ("Can I change my answers later?", "Yes. You can reopen the assistant in the cockpit any time and change your answers."),
+              ("Can I change my answers later?", "Yes. Open “Start your grow” again and pick “Change details”. You'll also find the “Details / new” button in the cockpit."),
               ("What happens to my old grow?", "It stays in the diary. A new grow is added.")]),
     dict(datei="vereins-leitstand.html", lang="de", bild="verein", og_typ="website",
          titel="Vereins-Leitstand: Alle Zelte live auf einem Bildschirm",

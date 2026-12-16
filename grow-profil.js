@@ -62,5 +62,38 @@
     return p;
   }
 
-  window.GROW_PROFIL = { laden, uebertragen, HOEHE, WATT };
+  // Grow beenden (grund: "ernte" = geerntet, "abbruch" = abgebrochen).
+  // Tagebuch-Einträge bleiben erhalten, der Grow bekommt ein Enddatum. Guide und Profil werden geleert,
+  // damit Cockpit, Push und Rechner nicht mehr mit dem alten Grow weiterzählen. Der alte Stand wird
+  // unter grow-rechner:guide.vorher aufgehoben, damit rueckgaengig() ihn zurückholen kann.
+  function beenden(grund) {
+    const guide = lies("grow-rechner:guide"), profil = laden();
+    const D = lies("grow-rechner:tagebuch2");
+    const aktiv = (profil && profil.growId) || localStorage.getItem("grow-rechner:tagebuch2-aktiv");
+    let growId = null;
+    if (D && Array.isArray(D.grows)) {
+      const g = D.grows.find(x => x.id === aktiv);
+      if (g) { g.ende = heute(); g.endeGrund = grund === "abbruch" ? "abbruch" : "ernte"; growId = g.id; schreib("grow-rechner:tagebuch2", D); }
+    }
+    schreib("grow-rechner:guide", { an: false, beendet: heute(), grund: grund === "abbruch" ? "abbruch" : "ernte",
+      name: (D && D.grows && (D.grows.find(x => x.id === growId) || {}).name) || (profil && profil.name) || "",
+      vorher: { guide: guide && guide.start ? guide : null, profil, growId } });
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    try { if ("clearAppBadge" in navigator) navigator.clearAppBadge().catch(() => {}); } catch (e) {}
+    return true;
+  }
+
+  function rueckgaengig() {
+    const s = lies("grow-rechner:guide");
+    if (!s || !s.beendet || !s.vorher) return false;
+    const v = s.vorher;
+    if (v.guide) schreib("grow-rechner:guide", v.guide); else { try { localStorage.removeItem("grow-rechner:guide"); } catch (e) {} }
+    if (v.profil) schreib(KEY, v.profil);
+    const D = lies("grow-rechner:tagebuch2");
+    const g = D && Array.isArray(D.grows) && D.grows.find(x => x.id === v.growId);
+    if (g) { delete g.ende; delete g.endeGrund; schreib("grow-rechner:tagebuch2", D); schreib("grow-rechner:tagebuch2-aktiv", g.id); }
+    return true;
+  }
+
+  window.GROW_PROFIL = { laden, uebertragen, beenden, rueckgaengig, HOEHE, WATT };
 })();

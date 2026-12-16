@@ -8,6 +8,7 @@
 (function () {
   "use strict";
   if (window.top !== window.self) return;                       // nicht in Widgets/iframes
+  if (document.getElementById("assistent")) return;            // nicht mitten im Grow-Assistenten, kommt beim nächsten Seitenaufruf
   const STAND = 9;
   const KEY = "grow-rechner:neu-gesehen";
   const EN = document.documentElement.lang === "en";
