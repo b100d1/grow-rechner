@@ -39,6 +39,18 @@
 
   <main>
     <section class="card ergebnis">
+      <nav class="wo-leiste" aria-label="Wochen" data-key="canna-terra"><a href="duengeschema-canna-terra-woche-1.html" data-index="0" title="Bewurzelung (Tag 1–5, 18 h Licht)">🌱1</a><a href="duengeschema-canna-terra-woche-2.html" data-index="1" title="Wachstum I (Tag 6–25, 18 h Licht)">🌱2</a><a href="duengeschema-canna-terra-woche-3.html" data-index="2" title="Wachstum II – Woche 1 (12 h Licht)">🌸1</a><a href="duengeschema-canna-terra-woche-4.html" data-index="3" title="Wachstum II – Woche 2 (12 h Licht)">🌸2</a><a href="duengeschema-canna-terra-woche-5.html" data-index="4" title="Blüte I – Woche 3">🌸3</a><a href="duengeschema-canna-terra-woche-6.html" data-index="5" title="Blüte I – Woche 4">🌸4</a><a href="duengeschema-canna-terra-woche-7.html" data-index="6" title="Blüte I – Woche 5">🌸5</a><a href="duengeschema-canna-terra-woche-8.html" data-index="7" title="Blüte II – Woche 6" aria-current="page">🌸6</a><a href="duengeschema-canna-terra-woche-9.html" data-index="8" title="Blüte III – Woche 7">🌸7</a><a href="duengeschema-canna-terra-woche-10.html" data-index="9" title="Blüte IV – Woche 8">🌸8</a><a href="duengeschema-canna-terra-woche-11.html" data-index="10" title="Blüte IV – Woche 9 · Reifung">💧</a></nav>
+      <p class="wo-legende">🌱 Wachstum · 🌸 Blüte · 💧 Spülen<span class="wo-deine" hidden> · <b>●</b> deine Woche</span></p>
+      <style>.wo-leiste{display:flex;gap:.35rem;overflow-x:auto;padding:.2rem 0 .4rem;margin:0 0 .2rem;scrollbar-width:thin}
+      .wo-leiste a{flex:none;min-width:2.9rem;padding:.4rem .5rem;border-radius:10px;border:1px solid var(--border);text-align:center;text-decoration:none;color:var(--text);font-weight:700;font-size:.9rem}
+      .wo-leiste a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#0d1a10}
+      .wo-leiste a.wo-meine{box-shadow:0 0 0 2px var(--accent) inset}.wo-legende{margin:0 0 1rem;font-size:.8rem;color:var(--muted)}.wo-legende b{color:var(--accent)}</style>
+      <script>(function(){try{if(!localStorage.getItem("grow-rechner:guide"))return;}catch(e){return;}
+        var s=document.createElement("script");s.src="duenger-vorlagen.js?v=7";s.onload=function(){
+        var n=document.querySelector(".wo-leiste");if(!n||typeof growPlanWoche!=="function")return;
+        var w=growPlanWoche(n.dataset.key,growPlanLesen());if(!w||w.vorbei||w.index==null)return;
+        var a=n.querySelector('[data-index="'+w.index+'"]');if(!a)return;a.classList.add("wo-meine");a.title+=" (deine Woche)";
+        document.querySelector(".wo-deine").hidden=false;};document.head.appendChild(s);})();</script>
       <h2 style="margin-top:0">So viel kommt ins Wasser</h2>
       <div class="tabelle-wrapper"><table class="info-tabelle"><tr><th>Dünger</th><th>1 L</th><th>5 L</th><th>10 L</th><th>20 L</th></tr><tr><td><strong>Terra Flores</strong><br><small>ml</small></td><td>5,7–7,6</td><td>28,5–38</td><td>57–76</td><td>114–152</td></tr><tr><td><strong>Rhizotonic</strong><br><small>ml</small></td><td>0,5</td><td>2,5</td><td>5</td><td>10</td></tr><tr><td><strong>Cannazym</strong><br><small>ml</small></td><td>2,5</td><td>12,5</td><td>25</td><td>50</td></tr><tr><td><strong>Cannaboost</strong> <small>(optional)</small><br><small>ml</small></td><td>2–4</td><td>10–20</td><td>20–40</td><td>40–80</td></tr><tr><td><strong>PK 13/14</strong><br><small>ml</small></td><td>1,5</td><td>7,5</td><td>15</td><td>30</td></tr><tr><td><strong>CANNA Calmag Agent</strong> <small>(optional)</small><br><small>ml</small></td><td>0–0,7</td><td>0–3,5</td><td>0–7</td><td>0–14</td></tr></table></div>
       <p style="margin-bottom:0">Zielwerte laut Schema: EC <strong>2,1 – 2,5</strong> mS/cm · pH <strong>5,8 – 6,2</strong></p>
@@ -109,7 +121,7 @@
     <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
   </footer>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
-  <script src="menue.js?v=38"></script>
+  <script src="menue.js?v=39"></script>
   <script src="ui.js"></script>
 </body>
 </html>

@@ -28,10 +28,10 @@
     ["📲", "NFC-Sticker am Topf", "Handy dran, „Gegossen“ tippen, fertig.", "tagebuch.html#nfcKarte"],
   ];
 
-  let gesehen = null, warSchonDa = false;
+  let gesehen = null, warSchonDa = false;   // grow-rechner:modus zählt nicht, das setzt menue.js schon beim ersten Besuch
   try {
     gesehen = Number(localStorage.getItem(KEY)) || 0;
-    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("grow-rechner:") && k !== KEY) { warSchonDa = true; break; } }
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("grow-rechner:") && k !== KEY && k !== "grow-rechner:modus") { warSchonDa = true; break; } }
   } catch (e) { return; }
   const merken = () => { try { localStorage.setItem(KEY, String(STAND)); } catch (e) {} };
   if (gesehen >= STAND) return;

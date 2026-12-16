@@ -10,8 +10,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Grow – Overview &amp; Grow Diary | Grow Calculator</title>
-  <meta name="description" content="Your grow at a glance: current day and stage, today's nutrient dose, watering amount, climate, upcoming dates and a simple grow diary – stored only on your device.">
+  <title>My Grow: plan &amp; dates | Grow Calculator</title>
+  <meta name="description" content="Part of your cockpit: upcoming dates, today's nutrient dose, watering amount and climate for your running grow, stored only on your device.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://grow-rechner.com/en/my-grow.html">
   <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/my-grow.html">
@@ -23,16 +23,20 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <meta name="theme-color" content="#2f5e3b">
   <script src="../einheiten.js?v=1"></script>
+<style>.cockpit-reiter{display:flex;gap:.4rem;margin:.9rem 0 0;padding:.3rem;border-radius:999px;background:var(--card2,#18261c);border:1px solid var(--border);width:max-content;max-width:100%}
+.cockpit-reiter a{padding:.45rem 1rem;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem}
+.cockpit-reiter a[aria-current="page"]{background:var(--accent);color:#0d1a10}</style>
 </head>
 
 <body>
   <nav class="kopfleiste" aria-label="Main">
     <a class="marke" href="./"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span>Grow Calculator</span></a>
-    <div class="nav-links sprache"><a href="setup-planner.html">Setup Planner</a><a href="my-grow.html">My Grow</a><a href="diagnosis.html">Diagnosis</a><a class="sprache-link" href="../mein-grow.html" hreflang="de" lang="de">Deutsch</a></div>
+    <div class="nav-links sprache"><a href="setup-planner.html">Setup Planner</a><a href="today.html">Cockpit</a><a href="diagnosis.html">Diagnosis</a><a class="sprache-link" href="../mein-grow.html" hreflang="de" lang="de">Deutsch</a></div>
   </nav>
   <header>
-    <h1>My Grow</h1>
-    <p>Your grow at a glance: day, stage, today's feeding, watering amount and upcoming dates.</p>
+    <h1>Plan &amp; dates</h1>
+    <p>Part of your cockpit: upcoming dates, today's feeding, watering and climate. Today's tasks are under “Today”.</p>
+    <nav class="cockpit-reiter" aria-label="Cockpit"><a href="today.html">Today</a><a href="my-grow.html" aria-current="page">Plan &amp; dates</a></nav>
   </header>
 
   <main>
@@ -44,11 +48,9 @@
       <div class="ideal" id="ernteText" style="margin-top:0"></div>
     </section>
 
-    <!-- Aufgaben für die aktuelle Woche (wochenaufgaben.js) -->
-    <section class="card" id="aufgabenKarte" hidden></section>
 
     <section class="card" id="einrichten" hidden>
-      <h2>How to set up “My Grow”</h2>
+      <h2>No grow running yet</h2>
       <p style="margin-top:0">Answer a few simple questions about tent, light, nutrients and start. Then you'll see your status, tasks and today's nutrient dose here every day.</p>
       <p><a class="teilen-knopf" href="start-grow.html">🚀 Start your grow (2 minutes)</a></p>
       <p class="ideal" style="margin-top:0">No gear yet? The <a href="setup-planner.html"><strong>Setup Planner</strong></a> puts together the complete shopping list for your tent.</p>
@@ -75,26 +77,10 @@
       <p class="ideal" id="giessKlimaHinweis"></p>
     </section>
 
-    <section class="card" id="tagebuch">
+    <section class="card">
       <h2>Grow diary</h2>
-      <p class="ideal" style="margin-top:0"><strong>New:</strong> the <a href="diary.html">Grow diary 2.0</a> with several grows, targets per strain, trend charts and photos. Your entries from here are imported automatically.</p>
-      <div class="eingaben">
-        <div><label for="tbDatum">Date</label><input id="tbDatum" type="date"></div>
-        <div><label for="tbWasser">Watered <small class="u-vol">(liters, optional)</small></label><input id="tbWasser" type="number" step="0.1" inputmode="decimal"></div>
-        <div><label for="tbEc">EC <small>(optional)</small></label><input id="tbEc" type="number" step="0.1" inputmode="decimal"></div>
-        <div><label for="tbPh">pH <small>(optional)</small></label><input id="tbPh" type="number" step="0.1" inputmode="decimal"></div>
-      </div>
-      <div style="margin-top:1rem">
-        <label for="tbText">Note</label>
-        <textarea id="tbText" rows="3" placeholder="e.g. flipped to 12/12, first pistils, tied down plant 2 …"></textarea>
-      </div>
-      <p style="margin-bottom:0"><button type="button" class="teilen-knopf" id="tbSpeichern">+ Save entry</button> <span class="teilen-info" id="tbInfo"></span></p>
-      <div id="tbListe" style="margin-top:1.2rem"></div>
-      <div class="merken-leiste" style="justify-content:flex-start">
-        <button type="button" class="zuruecksetzen" id="tbExport">⬇️ Export as file</button>
-        <button type="button" class="zuruecksetzen" id="tbLoeschen">🗑️ Delete all entries</button>
-      </div>
-      <p class="ideal" style="font-size:.85rem">🔒 Your entries are stored <strong>only on this device</strong> in your browser and are never sent anywhere. If you clear your browser data they're gone, so export them now and then as a backup.</p>
+      <p style="margin-top:0">Log watering, EC, pH, photos and notes in the <a href="diary.html">grow diary</a>. Older entries from this page are already in there.</p>
+      <p style="margin-bottom:0"><a class="teilen-knopf" style="display:inline-block;text-decoration:none" href="diary.html">📓 Open grow diary</a></p>
     </section>
   </main>
 
@@ -104,7 +90,7 @@
     <br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
   </footer>
 
-  <script src="../duenger-vorlagen.js?v=6"></script>
+  <script src="../duenger-vorlagen.js?v=7"></script>
   <script>
     const GAL = 3.785;
     const num = (v, d = 1) => v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -134,7 +120,7 @@
     // ---------- 1. Status & dates ----------
     const plan = growPlanLesen();
     const harvestS = saved("harvest-calculator.html", "erntezeit-rechner.html");
-    const isAuto = harvestS && harvestS.q.get("typ") === "auto";
+    const isAuto = plan && plan.auto !== undefined ? plan.auto : !!(harvestS && harvestS.q.get("typ") === "auto");
 
     if (!plan) {
       document.getElementById("tag").textContent = "No grow yet";
@@ -190,6 +176,10 @@
         // Own nutrients: dose is per liter or per gallon, matching the saved amount
         const strength = parseFloat(q.get("staerke")) || 0;
         const list = (q.get("duenger") || "").split("|").filter(Boolean).map(t => { const [n, ml] = t.split("~"); return { n, ml: parseFloat(ml) || 0 }; });
+        if (!list.length || !strength) {
+          el.innerHTML = '<p class="ideal" style="margin-top:0">Enter your nutrients once in the <a href="nutrient-calculator.html">nutrient calculator</a> and turn on “Remember values”. Then today\'s amount shows up here.</p>';
+          return;
+        }
         el.innerHTML = `<p class="ideal" style="margin-top:0">Your own nutrients · ${amount} ${unit} · ${strength} % strength (last saved)</p>` +
           list.map(d => `<div class="balken-kopf" style="padding:.55rem 0;border-bottom:1px solid var(--border)"><span>${safe(d.n)}</span><span><b style="font-size:1.3rem">${num(d.ml * amount * strength / 100)}</b> ml</span></div>`).join("") +
           '<p style="margin-bottom:0"><a href="nutrient-calculator.html">Adjust in the nutrient calculator →</a></p>';
@@ -232,69 +222,10 @@
       document.getElementById("giessKlimaHinweis").innerHTML = notes.join(" · ");
     })();
 
-    // ---------- 4. Diary (shared with the German page) ----------
-    const TB_KEY = "grow-rechner:tagebuch";
-    const nutrientS = saved("nutrient-calculator.html", null), wateringS = saved("watering-calculator.html", null);
-    const diaryUnit = isImperial(nutrientS) || isImperial(wateringS) || (!nutrientS && !wateringS && usEinheiten()) ? "gal" : "l";
-    document.querySelector(".u-vol").textContent = diaryUnit === "gal" ? "(gallons, optional)" : "(liters, optional)";
-    const load = () => { try { return JSON.parse(localStorage.getItem(TB_KEY) || "[]"); } catch (e) { return []; } };
-    const store = list => { try { localStorage.setItem(TB_KEY, JSON.stringify(list)); return true; } catch (e) { return false; } };
-    const val = id => document.getElementById(id).value.trim();
-
-    function draw() {
-      const list = load().sort((a, b) => b.datum.localeCompare(a.datum) || b.id - a.id);
-      document.getElementById("tbListe").innerHTML = list.length ? list.map(e => {
-        const [y, m, d] = e.datum.split("-").map(Number);
-        const vals = [e.wasser !== "" ? `🚿 ${num(parseFloat(e.wasser))} ${e.einheit === "gal" ? "gal" : "L"}` : "", e.ec !== "" ? `EC ${num(parseFloat(e.ec))}` : "", e.ph !== "" ? `pH ${num(parseFloat(e.ph))}` : ""].filter(Boolean).join(" · ");
-        return `<div class="schritt" style="border-left-color:var(--accent)">
-          <div class="schritt-kopf"><b>${shortDate(new Date(y, m - 1, d))}${e.tag !== null && e.tag !== undefined ? ` · day ${e.tag}` : ""}</b>
-            <button type="button" class="zuruecksetzen" data-loeschen="${e.id}" aria-label="Delete entry">✕</button></div>
-          ${vals ? `<div class="schritt-info">${vals}</div>` : ""}
-          ${e.text ? `<div style="white-space:pre-wrap">${safe(e.text)}</div>` : ""}
-        </div>`;
-      }).join("") : '<p class="ideal">No entries yet. Note down when you watered, fed or flipped, for example.</p>';
-    }
-
-    document.getElementById("tbDatum").value = asText(today);
-    document.getElementById("tbSpeichern").addEventListener("click", () => {
-      const date = val("tbDatum") || asText(today);
-      const e = { id: Date.now(), datum: date, wasser: val("tbWasser"), einheit: diaryUnit, ec: val("tbEc"), ph: val("tbPh"), text: val("tbText") };
-      if (!e.wasser && !e.ec && !e.ph && !e.text) { document.getElementById("tbInfo").textContent = "Please fill in at least one field."; return; }
-      if (plan) { const [y, m, d] = date.split("-").map(Number); e.tag = plan.tage - Math.round((today - new Date(y, m - 1, d)) / DAY); } else e.tag = null;
-      const list = load(); list.push(e);
-      if (!store(list)) { document.getElementById("tbInfo").textContent = "⚠️ Couldn't save (browser storage blocked?)."; return; }
-      for (const id of ["tbWasser", "tbEc", "tbPh", "tbText"]) document.getElementById(id).value = "";
-      document.getElementById("tbInfo").textContent = "✓ Saved";
-      setTimeout(() => document.getElementById("tbInfo").textContent = "", 2500);
-      draw();
-    });
-    document.getElementById("tbListe").addEventListener("click", e => {
-      const id = e.target.dataset.loeschen; if (!id) return;
-      if (!confirm("Delete this entry?")) return;
-      store(load().filter(x => String(x.id) !== id)); draw();
-    });
-    document.getElementById("tbLoeschen").addEventListener("click", () => {
-      if (!load().length || !confirm("Really delete all diary entries? This can't be undone.")) return;
-      try { localStorage.removeItem(TB_KEY); } catch (e) {}
-      draw();
-    });
-    document.getElementById("tbExport").addEventListener("click", () => {
-      const list = load().sort((a, b) => a.datum.localeCompare(b.datum) || a.id - b.id);
-      if (!list.length) return;
-      const f = t => `"${String(t ?? "").replace(/"/g, '""')}"`;
-      const csv = ["Date,Day,Watered,Unit,EC,pH,Note", ...list.map(e => [e.datum, e.tag ?? "", e.wasser, e.wasser !== "" ? (e.einheit === "gal" ? "gal" : "L") : "", e.ec, e.ph, e.text].map(f).join(","))].join("\r\n");
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
-      a.download = `grow-diary-${asText(today)}.csv`;
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    });
-    draw();
   </script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
-  <script src="../wochenaufgaben.js?v=4"></script>
   <script src="../grow-karte.js?v=1"></script>
-  <script src="../menue.js?v=38"></script>
+  <script src="../menue.js?v=39"></script>
   <script src="../ui.js"></script>
 </body>
 </html>

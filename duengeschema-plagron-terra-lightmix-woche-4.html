@@ -39,6 +39,18 @@
 
   <main>
     <section class="card ergebnis">
+      <nav class="wo-leiste" aria-label="Wochen" data-key="plagron-terra-lightmix"><a href="duengeschema-plagron-terra-lightmix-woche-1.html" data-index="0" title="Woche 1 · Wachstum">🌱1</a><a href="duengeschema-plagron-terra-lightmix-woche-2.html" data-index="1" title="Woche 2 · Wachstum">🌱2</a><a href="duengeschema-plagron-terra-lightmix-woche-3.html" data-index="2" title="Woche 3 · Blüte">🌸1</a><a href="duengeschema-plagron-terra-lightmix-woche-4.html" data-index="3" title="Woche 4 · Blüte" aria-current="page">🌸2</a><a href="duengeschema-plagron-terra-lightmix-woche-5.html" data-index="4" title="Woche 5 · Blüte">🌸3</a><a href="duengeschema-plagron-terra-lightmix-woche-6.html" data-index="5" title="Woche 6 · Blüte">🌸4</a><a href="duengeschema-plagron-terra-lightmix-woche-7.html" data-index="6" title="Woche 7 · Blüte">🌸5</a><a href="duengeschema-plagron-terra-lightmix-woche-8.html" data-index="7" title="Woche 8 · Blüte">🌸6</a><a href="duengeschema-plagron-terra-lightmix-woche-9.html" data-index="8" title="Woche 9 · Blüte">🌸7</a><a href="duengeschema-plagron-terra-lightmix-woche-10.html" data-index="9" title="Woche 10 · Blüte">🌸8</a></nav>
+      <p class="wo-legende">🌱 Wachstum · 🌸 Blüte<span class="wo-deine" hidden> · <b>●</b> deine Woche</span></p>
+      <style>.wo-leiste{display:flex;gap:.35rem;overflow-x:auto;padding:.2rem 0 .4rem;margin:0 0 .2rem;scrollbar-width:thin}
+      .wo-leiste a{flex:none;min-width:2.9rem;padding:.4rem .5rem;border-radius:10px;border:1px solid var(--border);text-align:center;text-decoration:none;color:var(--text);font-weight:700;font-size:.9rem}
+      .wo-leiste a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#0d1a10}
+      .wo-leiste a.wo-meine{box-shadow:0 0 0 2px var(--accent) inset}.wo-legende{margin:0 0 1rem;font-size:.8rem;color:var(--muted)}.wo-legende b{color:var(--accent)}</style>
+      <script>(function(){try{if(!localStorage.getItem("grow-rechner:guide"))return;}catch(e){return;}
+        var s=document.createElement("script");s.src="duenger-vorlagen.js?v=7";s.onload=function(){
+        var n=document.querySelector(".wo-leiste");if(!n||typeof growPlanWoche!=="function")return;
+        var w=growPlanWoche(n.dataset.key,growPlanLesen());if(!w||w.vorbei||w.index==null)return;
+        var a=n.querySelector('[data-index="'+w.index+'"]');if(!a)return;a.classList.add("wo-meine");a.title+=" (deine Woche)";
+        document.querySelector(".wo-deine").hidden=false;};document.head.appendChild(s);})();</script>
       <h2 style="margin-top:0">So viel kommt ins Wasser</h2>
       <div class="tabelle-wrapper"><table class="info-tabelle"><tr><th>Dünger</th><th>1 L</th><th>5 L</th><th>10 L</th><th>20 L</th></tr><tr><td><strong>Terra Bloom</strong><br><small>ml</small></td><td>5</td><td>25</td><td>50</td><td>100</td></tr><tr><td><strong>Power Roots</strong> <small>(optional)</small><br><small>ml</small></td><td>1</td><td>5</td><td>10</td><td>20</td></tr><tr><td><strong>Pure Zym</strong> <small>(optional)</small><br><small>ml</small></td><td>1</td><td>5</td><td>10</td><td>20</td></tr><tr><td><strong>Sugar Royal</strong> <small>(optional)</small><br><small>ml</small></td><td>1</td><td>5</td><td>10</td><td>20</td></tr><tr><td><strong>Power Buds</strong> <small>(optional)</small><br><small>ml</small></td><td>1</td><td>5</td><td>10</td><td>20</td></tr></table></div>
       <p style="margin-bottom:0">Zielwerte laut Schema: EC <strong>1,6</strong> mS/cm · pH <strong>5,5 – 6,5</strong></p>
@@ -109,7 +121,7 @@
     <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
   </footer>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
-  <script src="menue.js?v=38"></script>
+  <script src="menue.js?v=39"></script>
   <script src="ui.js"></script>
 </body>
 </html>

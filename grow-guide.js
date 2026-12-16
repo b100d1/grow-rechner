@@ -36,7 +36,10 @@
     trBegleiten: "🌬️ Then guide me through drying and curing", trStarten: "🌬️ Guide me through drying", trLink: "drying-calculator.html",
     trInsGlas: "🫙 Stems snap: into the jars", trZurueck: "Back to drying", trBeenden: "Stop drying guide", trFertigTitel: "Cured and ready 🎉",
     trFertigText: "Four weeks in the jar are done. From now on just store cool and dark. Up to 8 weeks of curing often makes the taste even smoother.",
-    trSchritte: ["Hang", "Dry", "Jar", "Cure"]
+    trSchritte: ["Hang", "Dry", "Jar", "Cure"],
+    verwalten: "Your grow", verwaltenText: "Harvested or want to stop? End the grow here. Your diary stays saved.",
+    loeschen: "🗑 Delete grow", loeschenFrage: "Delete this grow for good?", loeschenText: n => `The grow, its ${n} diary entr${n === 1 ? "y" : "ies"} and all photos will be deleted. This cannot be undone. If you only want to stop, use “End grow” instead.`,
+    loeschenJa: "Yes, delete everything", geloeschtTitel: "Grow deleted", geloeschtText: n => `${n ? "“" + n + "”" : "Your grow"} has been deleted.`
   } : {
     teaserTitel: "🌱 Neu: Dein täglicher Grow-Guide",
     teaserText: "Keimdatum eintragen und jeden Tag sehen, was ansteht: toppen, herunterbinden, entlauben, Trichome prüfen. Mit Zeitstrahl über deinen ganzen Grow.",
@@ -58,7 +61,10 @@
     trBegleiten: "🌬️ Danach Schritt für Schritt durchs Trocknen und Fermentieren führen", trStarten: "🌬️ Durchs Trocknen führen", trLink: "trocknungs-rechner.html",
     trInsGlas: "🫙 Stiele knacken: ab ins Glas", trZurueck: "Zurück zum Trocknen", trBeenden: "Begleitung beenden", trFertigTitel: "Fertig fermentiert 🎉",
     trFertigText: "Vier Wochen im Glas sind geschafft. Ab jetzt reicht es, kühl und dunkel zu lagern. Bis zu 8 Wochen Fermentieren macht den Geschmack oft noch runder.",
-    trSchritte: ["Aufhängen", "Trocknen", "Ins Glas", "Fermentieren"]
+    trSchritte: ["Aufhängen", "Trocknen", "Ins Glas", "Fermentieren"],
+    verwalten: "Dein Grow", verwaltenText: "Geerntet oder willst du aufhören? Hier beendest du den Grow. Dein Tagebuch bleibt gespeichert.",
+    loeschen: "🗑 Grow löschen", loeschenFrage: "Grow wirklich ganz löschen?", loeschenText: n => `Der Grow, ${n === 1 ? "sein Eintrag" : "seine " + n + " Einträge"} im Tagebuch und alle Fotos werden gelöscht. Das kann man nicht rückgängig machen. Willst du nur aufhören, nimm lieber „Grow beenden“.`,
+    loeschenJa: "Ja, alles löschen", geloeschtTitel: "Grow gelöscht", geloeschtText: n => `${n ? "„" + n + "“" : "Dein Grow"} wurde gelöscht.`
   };
 
   const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -134,6 +140,13 @@
   .gg-ende .gg-tr-wahl[hidden]{display:none}
   .gg-ende .gg-tr-wahl input{width:1.2rem;height:1.2rem;margin:0;flex:none;accent-color:#5a3a5e}
   .gg-ende .gg-ja{background:#b4542d;color:#fff;border:0}
+  .gg-verwalten{margin:.2rem 1.2rem 1rem;padding:.9rem 1rem;border-radius:14px;border:1px solid var(--border,#e0d6c2);background:var(--card2,rgba(255,255,255,.03))}
+  .gg-verwalten h3{margin:0 0 .25rem;font-size:1.05rem} .gg-verwalten p{margin:0 0 .7rem;font-size:.9rem;color:var(--muted,#5d6559)}
+  .gg-verwalten .gg-knoepfe{display:flex;flex-wrap:wrap;gap:.5rem}
+  .gg-ende-knopf,.gg-loesch-knopf{font:inherit;font-weight:700;font-size:.95rem;padding:.6rem 1rem;border-radius:999px;cursor:pointer}
+  .gg-ende-knopf{background:#b4542d;color:#fff;border:0}
+  .gg-loesch-knopf{background:none;color:#e07a5f;border:1px solid #e07a5f}
+  .gg-loesch{border-color:#e07a5f;background:rgba(224,122,95,.10)}
   .gg-fertig-knoepfe{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;padding:1rem 1.2rem}
   .gg-fertig-knoepfe a{text-decoration:none;display:inline-flex;align-items:center}
   .gg-fertig-knoepfe a.zuruecksetzen{padding:.6rem 1rem;border:1px solid var(--border,#e0d6c2);border-radius:999px;font-size:.95rem}
@@ -214,10 +227,25 @@
       <p class="gg-hinweis">${T.hinweis}</p>`;
   }
 
+  function eintraegeZahl() {
+    try {
+      const D = JSON.parse(localStorage.getItem("grow-rechner:tagebuch2")), p = JSON.parse(localStorage.getItem("grow-rechner:profil") || "null");
+      const aktiv = (p && p.growId) || localStorage.getItem("grow-rechner:tagebuch2-aktiv");
+      return ((D && D.eintraege) || []).filter(e => e.grow === aktiv).length;
+    } catch (e) { return 0; }
+  }
+
   function zeichne() {
     const s = lesen();
     if (s && s.giessAlle && giessAusTagebuch(s)) schreiben(s);
     if (s && s.beendet && s.trocknung && !s.trocknung.aus) { trockenKarte(s); return; }
+    if (s && s.geloescht) {
+      spiegeln(null, 0);
+      karte.className = "gg";
+      karte.innerHTML = `<div class="gg-kopf"><small>Grow-Guide</small><h2>${T.geloeschtTitel}</h2><p>${T.geloeschtText(sicher(s.name || ""))}</p></div>
+        <div class="gg-fertig-knoepfe"><a class="teilen-knopf" href="${T.neuLink}">${T.neuStarten}</a><a class="zuruecksetzen" href="${T.tagebuchLink}">${T.tagebuch}</a></div>`;
+      return;
+    }
     if (s && s.beendet) {
       spiegeln(null, 0);
       karte.className = "gg";
@@ -265,11 +293,15 @@
       <ul class="gg-liste">${liste}</ul>
       <div class="gg-fuss">${!s.auto && !s.outdoor && !s.bluete && r.tage >= 21 ? `<button type="button" data-gg="umgestellt">${T.umgestellt}</button>` : ""}
         <button type="button" class="gg-klein" data-gg="einst">${T.einst}</button><button type="button" class="gg-klein" data-gg="aus">${T.aus}</button>
-        ${window.GROW_PROFIL && GROW_PROFIL.beenden ? `<button type="button" class="gg-klein" data-gg="ende">${T.beenden}</button>` : ""}</div>
+</div>
+      ${window.GROW_PROFIL && GROW_PROFIL.beenden ? `<div class="gg-verwalten" id="ggVerwalten"><h3>${T.verwalten}</h3><p>${T.verwaltenText}</p>
+        <div class="gg-knoepfe"><button type="button" class="gg-ende-knopf" data-gg="ende">${T.beenden}</button><button type="button" class="gg-loesch-knopf" data-gg="loesch">${T.loeschen}</button></div></div>` : ""}
       <div class="gg-ende" id="ggEnde" hidden role="group" aria-labelledby="ggEndeTitel"><h3 id="ggEndeTitel">${T.beendenFrage}</h3><p>${T.beendenText}</p>
         <div class="gg-wahl"><label><input type="radio" name="ggGrund" value="ernte" checked> ${T.ernte}</label><label><input type="radio" name="ggGrund" value="abbruch"> ${T.abbruch}</label></div>
         <label class="gg-tr-wahl" id="ggTrWahl"><input type="checkbox" id="ggTrocknen" checked> ${T.trBegleiten}</label>
         <div class="gg-knoepfe"><button type="button" class="gg-ja" data-gg="endeJa">${T.beendenJa}</button><button type="button" class="zuruecksetzen" data-gg="endeNein">${T.beendenNein}</button></div></div>
+      <div class="gg-ende gg-loesch" id="ggLoesch" hidden role="group" aria-labelledby="ggLoeschTitel"><h3 id="ggLoeschTitel">${T.loeschenFrage}</h3><p>${T.loeschenText(eintraegeZahl())}</p>
+        <div class="gg-knoepfe"><button type="button" class="gg-ja" data-gg="loeschJa">${T.loeschenJa}</button><button type="button" class="zuruecksetzen" data-gg="loeschNein">${T.beendenNein}</button></div></div>
       <div id="ggEinst" hidden>${formular(s)}<div class="gg-fuss"><button type="button" data-gg="speichern">${T.speichern}</button></div></div>
       ${pushHtml()}${T.mailLink ? `<a class="gg-mail" href="${T.mailLink}">${T.mail} →</a>` : ""}
       <p class="gg-hinweis">${T.hinweis}</p>`;
@@ -300,8 +332,11 @@
     else if (k === "oeffnen") { document.getElementById("ggEinrichten").hidden = false; document.getElementById("ggTeaserFuss").hidden = true; }
     else if (k === "einst") { const el = document.getElementById("ggEinst"); el.hidden = !el.hidden; }
     else if (k === "aus") { schreiben({ ...(s || {}), an: false }); zeichne(); }
-    else if (k === "ende") { const el = document.getElementById("ggEnde"); el.hidden = !el.hidden; if (!el.hidden) el.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+    else if (k === "ende") { const el = document.getElementById("ggEnde"); document.getElementById("ggLoesch").hidden = true; el.hidden = !el.hidden; if (!el.hidden) el.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
     else if (k === "endeNein") { document.getElementById("ggEnde").hidden = true; }
+    else if (k === "loesch") { const el = document.getElementById("ggLoesch"); document.getElementById("ggEnde").hidden = true; el.hidden = !el.hidden; if (!el.hidden) el.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+    else if (k === "loeschNein") { document.getElementById("ggLoesch").hidden = true; }
+    else if (k === "loeschJa" && window.GROW_PROFIL && GROW_PROFIL.loeschen) { e.target.disabled = true; GROW_PROFIL.loeschen().then(() => { zeichne(); karte.scrollIntoView({ block: "start", behavior: "smooth" }); }); }
     else if (k === "endeJa" && window.GROW_PROFIL) {
       const r = karte.querySelector('input[name="ggGrund"]:checked'), grund = r ? r.value : "ernte", tr = document.getElementById("ggTrocknen");
       GROW_PROFIL.beenden(grund);

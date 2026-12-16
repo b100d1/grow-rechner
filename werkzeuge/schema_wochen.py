@@ -114,8 +114,33 @@ def seite_woche(key, v, i, wochen, lang):
                 T("Das sind die Angaben des Herstellers. Viele Grower starten mit 50 bis 75 % davon und steigern nur, wenn die Pflanze gesund aussieht. Im Dünger-Rechner stellst du die Stärke in Prozent ein.",
                   "These are the manufacturer's figures. Many growers start at 50 to 75 % and increase only if the plant looks healthy. In the nutrient calculator you can set the strength in percent.")))
 
+    # Wochen-Leiste oben: alle Wochen des Schemas auf einen Tipp, die aktuelle hervorgehoben.
+    # Mit laufendem Grow markiert ein kleines Skript zusätzlich „deine Woche“ (duenger-vorlagen.js: growPlanLesen/growPlanWoche).
+    SYM = {"veg": "🌱", "bluete": "🌸", "spuelen": "💧"}
+    zaehler, chips = {}, []
+    for j in wochen:
+        ty = v["wochen"][j].get("typ", "bluete"); zaehler[ty] = zaehler.get(ty, 0) + 1
+        nr = wochen.index(j) + 1
+        ziel = datei(key, nr, en).replace("en/", "")
+        akt = ' aria-current="page"' if j == i else ""
+        chips.append(f'<a href="{ziel}" data-index="{j}" title="{E(L(v["wochen"][j], lang))}"{akt}>{SYM.get(ty, "🌸")}{zaehler[ty] if ty != "spuelen" else ""}</a>')
+    p = "../" if en else ""
+    leiste = f'''<nav class="wo-leiste" aria-label="{T("Wochen", "Weeks")}" data-key="{key}">{"".join(chips)}</nav>
+      <p class="wo-legende">🌱 {T("Wachstum", "Veg")} · 🌸 {T("Blüte", "Flower")}{" · 💧 " + T("Spülen", "Flush") if "spuelen" in zaehler else ""}<span class="wo-deine" hidden> · <b>●</b> {T("deine Woche", "your week")}</span></p>
+      <style>.wo-leiste{{display:flex;gap:.35rem;overflow-x:auto;padding:.2rem 0 .4rem;margin:0 0 .2rem;scrollbar-width:thin}}
+      .wo-leiste a{{flex:none;min-width:2.9rem;padding:.4rem .5rem;border-radius:10px;border:1px solid var(--border);text-align:center;text-decoration:none;color:var(--text);font-weight:700;font-size:.9rem}}
+      .wo-leiste a[aria-current="page"]{{background:var(--accent);border-color:var(--accent);color:#0d1a10}}
+      .wo-leiste a.wo-meine{{box-shadow:0 0 0 2px var(--accent) inset}}.wo-legende{{margin:0 0 1rem;font-size:.8rem;color:var(--muted)}}.wo-legende b{{color:var(--accent)}}</style>
+      <script>(function(){{try{{if(!localStorage.getItem("grow-rechner:guide"))return;}}catch(e){{return;}}
+        var s=document.createElement("script");s.src="{p}duenger-vorlagen.js?v=7";s.onload=function(){{
+        var n=document.querySelector(".wo-leiste");if(!n||typeof growPlanWoche!=="function")return;
+        var w=growPlanWoche(n.dataset.key,growPlanLesen());if(!w||w.vorbei||w.index==null)return;
+        var a=n.querySelector('[data-index="'+w.index+'"]');if(!a)return;a.classList.add("wo-meine");a.title+=" ({T("deine Woche", "your week")})";
+        document.querySelector(".wo-deine").hidden=false;}};document.head.appendChild(s);}})();</script>'''
+
     inhalt = f'''
     <section class="card ergebnis">
+      {leiste}
       <h2 style="margin-top:0">{T("So viel kommt ins Wasser", "How much goes into the water")}</h2>
       {tab}
       {werte_html}

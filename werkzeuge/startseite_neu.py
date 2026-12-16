@@ -80,7 +80,7 @@ DE = dict(
         ("begleiten", "🌱", "Dein Grow & Genetik", "Begleiten, festhalten, verstehen", [
             ("grow-starten.html", "Grow starten", "In 2 Minuten alles eingerichtet"),
             ("heute.html", "Cockpit", "Aufgaben für heute und passende Werkzeuge"),
-            ("mein-grow.html", "Mein Grow", "Termine und Düngung für den ganzen Grow"),
+            ("mein-grow.html", "Plan & Termine", "Termine und Düngung für den ganzen Grow"),
             ("tagebuch.html", "Grow-Tagebuch", "Werte, Fotos, Controller-Daten"),
             ("zeltwaechter.html", "Zeltwächter", "Altes Handy bewacht Licht und Lüfter"),
             ("fernblick.html", "Fernblick", "Dein Zelt von überall live sehen"),
@@ -146,7 +146,7 @@ EN = dict(
         ("begleiten", "🌱", "Your grow & genetics", "Track, log, understand", [
             ("start-grow.html", "Start your grow", "Set everything up in 2 minutes"),
             ("today.html", "Cockpit", "Today's tasks and the right tools"),
-            ("my-grow.html", "My Grow", "Dates and feeding for the whole grow"),
+            ("my-grow.html", "Plan & dates", "Dates and feeding for the whole grow"),
             ("diary.html", "Grow Diary", "Values, photos, controller data"),
             ("tent-guard.html", "Tent guard", "An old phone watches light and fan"),
             ("remote-view.html", "Remote view", "See your tent live from anywhere"),
@@ -231,7 +231,6 @@ def bauen(L):
     <nav class="n-neu" aria-label="{L["neu_wort"]}"><b>{L["neu_wort"]}</b>{"".join(f'<a href="{h}">{t}</a>' for h, t in L["neu"])}</nav>
 
     <div id="willkommen"></div>
-    <div id="ggPlatz"></div>
 
     <nav class="n-sprung" aria-label="{L["bereiche"]}">{sprung}</nav>
 
