@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<!-- GROW-RECHNER – Info-Seite (erzeugt mit werkzeuge/infoseiten.py – dort ändern) -->
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zeltwächter-Box: Growzelt überwachen für 15 € (ESP32 zum Selberbauen)</title>
+  <meta name="description" content="Zeltwächter-Box zum Selberbauen: ESP32-CAM mit Klima- und Lichtsensor misst Temperatur, Luftfeuchte und Licht, macht Fotos und schickt alles an deinen Fernblick. Software direkt im Browser aufspielen, Gehäuse zum 3D-Drucken.">
+  <link rel="canonical" href="https://grow-rechner.com/zeltwaechter-box.html">
+  <link rel="alternate" hreflang="de" href="https://grow-rechner.com/zeltwaechter-box.html">
+  <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/tent-guard-box.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Grow-Rechner">
+  <meta property="og:title" content="Zeltwächter-Box: Growzelt überwachen für 15 € (ESP32 zum Selberbauen)">
+  <meta property="og:description" content="Zeltwächter-Box zum Selberbauen: ESP32-CAM mit Klima- und Lichtsensor misst Temperatur, Luftfeuchte und Licht, macht Fotos und schickt alles an deinen Fernblick. Software direkt im Browser aufspielen, Gehäuse zum 3D-Drucken.">
+  <meta property="og:url" content="https://grow-rechner.com/zeltwaechter-box.html">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/s/zeltwaechter-box.jpg?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2f5e3b">
+</head>
+
+<body>
+  <nav class="kopfleiste" aria-label="Hauptmenü">
+    <a class="marke" href="./"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span>Grow-Rechner</span></a>
+    <div class="nav-links sprache"><a href="setup-planer.html">Setup-Planer</a><a href="mein-grow.html">Mein Grow</a><a href="diagnose.html">Diagnose</a><a href="ratgeber.html">Ratgeber</a><a class="sprache-link" href="en/tent-guard-box.html" hreflang="en" lang="en">English</a></div>
+  </nav>
+  <header>
+    <h1>Zeltwächter-Box</h1>
+    <p>Kein altes Handy übrig? Für etwa 15 € baust du eine kleine Box, die Temperatur, Luftfeuchte und Licht misst und Fotos macht. Die Software spielst du direkt hier im Browser auf.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 style="margin-top:0">Was die Box kann</h2>
+      <img src="bilder/zeltwaechter-box.jpg" width="1000" height="700" alt="Zeltwächter-Box: Kasten mit Kamera an der Zeltstange und Sensor-Kapsel am Kabel" style="width:100%;height:auto;border-radius:12px;background:#f7f7f7">
+      <ul>
+        <li>Misst <strong>Temperatur, Luftfeuchte und Lichtstärke</strong> und schickt sie alle 5 Minuten an deinen <a href='fernblick.html'>Fernblick</a>. Dort und im Cockpit siehst du sie von überall.</li>
+        <li>Macht alle 10 Minuten ein <strong>Foto</strong>, solange das Licht an ist. In der Dunkelphase bleibt die Kamera aus, und die Box hat keine leuchtende LED.</li>
+        <li>Kostet etwa 15 € und läuft am USB-Netzteil, ohne Handy, ohne App, ohne Konto.</li>
+        <li>Der <a href='zeltwaechter.html'>Zeltwächter auf dem alten Handy</a> funktioniert weiter wie bisher. Du kannst beides gleichzeitig nutzen.</li>
+      </ul>
+      <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">Neu und noch in der Testphase. Die Alarme per ntfy und die Lichtleck-Erkennung mit Kamera hat bisher nur der Handy-Wächter.</p>
+    </section>
+
+    <section class="card">
+      <h2>1. Einkaufsliste</h2>
+      <table style="width:100%;border-collapse:collapse"><tbody><tr><td style="text-align:left"><strong>ESP32-CAM mit USB-Adapter „ESP32-CAM-MB“</strong><br><small style="color:var(--muted)">Das Herz der Box: WLAN und Kamera. Der Adapter liefert Strom über USB und spielt die Software auf. Bei Händlern aus China oft schon für 5 €.</small></td><td style="white-space:nowrap;text-align:right">etwa 8 bis 12 €</td></tr><tr><td style="text-align:left"><strong>Klima-Sensor SHT30 oder SHT31 (alternativ AHT20)</strong><br><small style="color:var(--muted)">Misst Temperatur und Luftfeuchte. Der SHT30 ist bei hoher Luftfeuchte genauer, der AHT20 ist billiger. SHT40 geht auch.</small></td><td style="white-space:nowrap;text-align:right">etwa 2 bis 5 €</td></tr><tr><td style="text-align:left"><strong>Lichtsensor BH1750 (Modul „GY-302“)</strong><br><small style="color:var(--muted)">Misst die Lichtstärke in Lux. Daran erkennt die Box, ob die Lampe an ist, und auch kleines Restlicht in der Dunkelphase.</small></td><td style="white-space:nowrap;text-align:right">etwa 2 bis 3 €</td></tr><tr><td style="text-align:left"><strong>Jumper-Kabel Buchse-Buchse, 30 cm oder länger</strong><br><small style="color:var(--muted)">Vier Leitungen von der Box zu den Sensoren. Für mehr Abstand gehen auch normale Litzen.</small></td><td style="white-space:nowrap;text-align:right">etwa 2 €</td></tr><tr><td style="text-align:left"><strong>USB-Netzteil (5 V, 1 A) und Micro-USB-Kabel</strong><br><small style="color:var(--muted)">Ein altes Handy-Ladegerät reicht. Das Kabel muss Daten können, sonst klappt das Aufspielen nicht.</small></td><td style="white-space:nowrap;text-align:right">meist vorhanden</td></tr></tbody>
+        <tfoot><tr><td style="text-align:left;padding-top:.6rem"><strong>Zusammen</strong></td><td style="text-align:right;padding-top:.6rem"><strong>etwa 15 €</strong></td></tr></tfoot></table>
+      <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">Die Teile gibt es in jedem Elektronik-Shop und auf den großen Marktplätzen, einfach nach den Namen suchen. Viele Sensoren kommen mit losen Stiftleisten, die musst du einmal anlöten. Wer nicht löten will, sucht nach „vorgelötet“. Ohne Kamera geht auch ein normales ESP32-Board (etwa 5 €), dann kommen die Sensoren an GPIO 21 (SDA) und 22 (SCL).</p>
+    </section>
+
+    <section class="card">
+      <h2>2. Verkabeln</h2>
+      <p style="margin-top:0">Beide Sensoren hängen an denselben vier Leitungen. Am einfachsten verbindest du an der Kapsel die Sensoren untereinander und führst nur ein Kabel zur Box.</p>
+      <svg viewBox="0 0 560 270" role="img" aria-label="Anschlussplan: 3V3 an VCC, GND an GND, IO14 an SDA, IO15 an SCL, bei beiden Sensoren" style="width:100%;max-width:560px;height:auto;color:var(--text);margin:.4rem 0">
+      <rect x="12" y="50" width="122" height="150" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+      <text x="16" y="40" font-size="14" font-weight="700" fill="currentColor">ESP32-CAM</text>
+      <rect x="366" y="28" width="180" height="94" rx="8" fill="none" stroke="currentColor" stroke-width="2"/>
+      <text x="430" y="72" font-size="12" font-weight="700" fill="currentColor"><tspan x="430">Klima-Sensor</tspan><tspan x="430" dy="16" font-weight="400">SHT30 / AHT20</tspan></text>
+      <rect x="366" y="158" width="180" height="94" rx="8" fill="none" stroke="currentColor" stroke-width="2"/>
+      <text x="430" y="202" font-size="12" font-weight="700" fill="currentColor"><tspan x="430">Lichtsensor</tspan><tspan x="430" dy="16" font-weight="400">BH1750 / GY-302</tspan></text>
+      <path d="M134 80 H290 M290 46 V176 M290 46 H366 M290 176 H366" stroke="#e05252" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="290" cy="80" r="4" fill="#e05252"/><circle cx="134" cy="80" r="5" fill="#e05252"/><text x="24" y="85" font-size="14" fill="currentColor">3V3</text><circle cx="366" cy="46" r="4.5" fill="#e05252"/><text x="376" y="51" font-size="13" fill="currentColor">VCC</text><circle cx="366" cy="176" r="4.5" fill="#e05252"/><text x="376" y="181" font-size="13" fill="currentColor">VCC</text><path d="M134 112 H268 M268 66 V196 M268 66 H366 M268 196 H366" stroke="#8a8a8a" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="268" cy="112" r="4" fill="#8a8a8a"/><circle cx="134" cy="112" r="5" fill="#8a8a8a"/><text x="24" y="117" font-size="14" fill="currentColor">GND</text><circle cx="366" cy="66" r="4.5" fill="#8a8a8a"/><text x="376" y="71" font-size="13" fill="currentColor">GND</text><circle cx="366" cy="196" r="4.5" fill="#8a8a8a"/><text x="376" y="201" font-size="13" fill="currentColor">GND</text><path d="M134 144 H246 M246 86 V216 M246 86 H366 M246 216 H366" stroke="#3b82f6" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="246" cy="144" r="4" fill="#3b82f6"/><circle cx="134" cy="144" r="5" fill="#3b82f6"/><text x="24" y="149" font-size="14" fill="currentColor">IO14</text><circle cx="366" cy="86" r="4.5" fill="#3b82f6"/><text x="376" y="91" font-size="13" fill="currentColor">SDA</text><circle cx="366" cy="216" r="4.5" fill="#3b82f6"/><text x="376" y="221" font-size="13" fill="currentColor">SDA</text><path d="M134 176 H224 M224 106 V236 M224 106 H366 M224 236 H366" stroke="#e0a84f" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="224" cy="176" r="4" fill="#e0a84f"/><circle cx="134" cy="176" r="5" fill="#e0a84f"/><text x="24" y="181" font-size="14" fill="currentColor">IO15</text><circle cx="366" cy="106" r="4.5" fill="#e0a84f"/><text x="376" y="111" font-size="13" fill="currentColor">SCL</text><circle cx="366" cy="236" r="4.5" fill="#e0a84f"/><text x="376" y="241" font-size="13" fill="currentColor">SCL</text>
+    </svg>
+      <ul>
+        <li><strong>3V3</strong> der ESP32-CAM an <strong>VCC</strong> (oder VIN) beider Sensoren. Nicht an 5V.</li>
+        <li><strong>GND</strong> an GND, <strong>IO14</strong> an SDA, <strong>IO15</strong> an SCL.</li>
+        <li>Die ESP32-CAM wird warm. Deshalb sitzt der Klima-Sensor in der eigenen Kapsel, mindestens 20 cm von der Box entfernt, auf Höhe der Pflanzenspitzen. Der Lichtsensor zeigt nach oben zur Lampe.</li>
+        <li>Die Box erkennt die Sensoren von selbst. Fehlt einer, läuft sie ohne ihn weiter.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. Gehäuse drucken</h2>
+      <p style="margin-top:0">Alle Teile drucken ohne Stützen. Am besten <strong>PETG</strong>, das hält Wärme und Feuchte im Zelt besser aus als PLA. 0,2 mm Schichthöhe, 3 Wände, 20 % Füllung.</p>
+      <ul><li><a href="box/zeltwaechter-box-unterteil.stl" download>Kasten</a></li><li><a href="box/zeltwaechter-box-deckel.stl" download>Deckel mit Kamerafenster</a></li><li><a href="box/zeltwaechter-box-kapsel.stl" download>Sensor-Kapsel</a></li><li><a href="box/zeltwaechter-box-kapseldeckel.stl" download>Kapsel-Deckel mit Lichtfenster</a></li>
+        <li>Klemme für die Zeltstange, passend zum Durchmesser: <a href="box/zeltwaechter-box-klemme-16.stl" download>16 mm</a> · <a href="box/zeltwaechter-box-klemme-19.stl" download>19 mm</a> · <a href="box/zeltwaechter-box-klemme-22.stl" download>22 mm</a> · <a href="box/zeltwaechter-box-klemme-25.stl" download>25 mm</a></li></ul>
+      <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">Die Klemme wird unten in den Kasten geschoben und auf die Stange geklipst. Statt Klemme gehen auch zwei Kabelbinder durch die Schlitze im Boden. Die Deckel klemmen von selbst. Die Vorlage für OpenSCAD liegt im <a href='https://github.com/b100d1/grow-rechner/tree/main/werkzeuge/zeltwaechter-box' rel='noopener'>Quellcode</a>, dort kannst du die Maße anpassen.</p>
+    </section>
+
+    <section class="card" id="zbEinrichten">
+      <h2>4. Software aufspielen und koppeln</h2>
+      <p style="margin-top:0">Box per USB-Kabel an den Computer (Chrome oder Edge) oder an ein Android-Handy mit Chrome stecken. Dann WLAN eintragen und auf den Knopf drücken. Die Box bekommt die Software und deine Einstellungen in einem Rutsch.</p>
+      <p class="ideal" id="zbBrowser" hidden style="text-align:left;color:#e0a84f;margin-top:0"></p>
+      <div style="padding:.8rem;border:1px solid var(--border);border-radius:12px;margin-bottom:1rem">
+        <b>🌍 Dein Fernblick</b>
+        <p class="ideal" id="zbFernInfo" style="text-align:left;font-size:.88rem;margin:.3rem 0 .5rem"></p>
+        <p style="margin:0;display:flex;gap:.5rem;flex-wrap:wrap"><button type="button" class="zuruecksetzen" id="zbFernAn" hidden>Fernblick einschalten</button><a class="zuruecksetzen" id="zbFernLink" hidden target="_blank" rel="noopener">Fernblick öffnen</a></p>
+      </div>
+      <div class="eingaben">
+        <div><label for="zbSsid">WLAN-Name</label><input id="zbSsid" type="text" autocomplete="off" autocapitalize="none" maxlength="32"></div>
+        <div><label for="zbPass">WLAN-Passwort</label><input id="zbPass" type="password" autocomplete="off" maxlength="64"></div>
+        <div><label for="zbKam">Kamera</label><select id="zbKam"><option value="1">1 (nur die Box)</option><option value="2">2 (ein Handy-Wächter läuft auch)</option></select></div>
+      </div>
+      <p class="ideal" style="text-align:left;font-size:.82rem;margin:.4rem 0 0">Die Box kann nur 2,4-GHz-WLAN. Das Passwort geht nur per Kabel an die Box und wird nirgends sonst gespeichert.</p>
+      <p style="margin:1rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap">
+        <button type="button" class="teilen-knopf" id="zbFlash">⚡ Box anschließen und Software aufspielen</button>
+        <button type="button" class="zuruecksetzen" id="zbNurEinst">Nur Einstellungen senden</button>
+        <button type="button" class="zuruecksetzen" id="zbTrennen" hidden>Trennen</button>
+      </p>
+      <div id="zbFortschritt" hidden style="margin-top:.8rem;height:10px;border-radius:5px;background:var(--border);overflow:hidden"><div style="height:100%;width:0;background:#2f8f4e;transition:width .2s"></div></div>
+      <p class="ideal" id="zbStatus" aria-live="polite" style="text-align:left;margin:.8rem 0 0"></p>
+      <div id="zbLive" hidden style="margin-top:.8rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.5rem"></div>
+      <details style="margin-top:1rem"><summary>Ohne Kabel: WLAN später ändern</summary>
+        <p>Findet die Box dein WLAN nicht, öffnet sie nach 30 Sekunden ein eigenes WLAN namens <strong>Zeltwaechter-Box</strong>. Verbinde dich mit dem Handy, es öffnet sich eine Seite (sonst <strong>192.168.4.1</strong> aufrufen). Dort WLAN und diesen Kopplungscode eintragen:</p>
+        <div style="display:flex;gap:.5rem"><input id="zbCode" type="text" readonly style="flex:1;font-size:.85rem" aria-label="Kopplungscode"><button type="button" class="zuruecksetzen" id="zbCodeKopieren">Kopieren</button></div>
+        <p class="ideal" style="text-align:left;font-size:.8rem;margin:.4rem 0 0">Der Code enthält den Schreib-Schlüssel deines Fernblicks. Nicht weitergeben.</p>
+        <p>Im WLAN zeigt die Box unter <strong>http://zeltwaechter-box.local</strong> (oder ihrer IP-Adresse) die Werte und ein Live-Bild, praktisch zum Ausrichten der Kamera.</p>
+      </details>
+      <p class="ideal" style="text-align:left;font-size:.8rem;margin:.8rem 0 0">Box-Software Version 1.0. Die Box schickt nur Temperatur, Luftfeuchte, Lichtstärke und das Foto an deinen privaten Fernblick, gelöscht nach 3 Tagen. <a href='datenschutz.html#zeltwaechter'>Datenschutz</a></p>
+    </section>
+
+    <section class="card">
+      <h2>5. Ins Zelt hängen</h2>
+      <ol style="margin-bottom:0">
+        <li>Kasten mit der Klemme an eine Eckstange, etwas über den Pflanzen, das Kamerafenster zu den Pflanzen.</li>
+        <li>Sensor-Kapsel an einer Schnur oder einem Kabelbinder auf Höhe der Pflanzenspitzen aufhängen, nicht direkt in den Luftstrom des Ventilators.</li>
+        <li>USB-Netzteil außerhalb des Zelts einstecken und das Kabel durch eine Kabeldurchführung führen.</li>
+        <li>Nach ein paar Minuten erscheinen die Werte im <a href='fernblick.html'>Fernblick</a> und im Cockpit.</li>
+      </ol>
+    </section>
+    <script src="zeltwaechter-box.js?v=1"></script>
+
+    <section class="card passende">
+      <h2>Direkt ausrechnen</h2>
+      <ol class="fehler-liste"><li><div><b><a href="zeltwaechter.html">Zeltwächter</a></b><span>Die Handy-Variante mit Alarmen und Zeitraffer.</span></div></li><li><div><b><a href="fernblick.html">Fernblick</a></b><span>Dein Zelt von überall sehen.</span></div></li><li><div><b><a href="vpd-rechner.html">VPD-Rechner</a></b><span>Zielwerte für jede Phase.</span></div></li></ol>
+      <!-- PASST-DAZU -->
+      <h3 class="passt-zwischen" style="margin:1.4rem 0 .4rem;font-size:1.05rem">Mehr zum Thema</h3>
+      <ol class="fehler-liste"><li><div><b><a href="diagnose.html">Mangel-Diagnose</a></b><span>Kostenlose Mangel-Diagnose: Symptome wie gelbe Blätter, braune Spitzen, Flecken oder hängende Blätter …</span></div></li><li><div><b><a href="duenger-rechner.html">Dünger-Rechner</a></b><span>Wie viel ml Dünger in die Gießkanne? Herstellerschemata von CANNA, BioBizz, Plagron, Athena, Hesi &amp; Co. für …</span></div></li><li><div><b><a href="dwc-rechner.html">DWC-Rechner</a></b><span>DWC-Rechner: Dünger für deinen Tank, pH-Korrektur, Nachfüllen nach EC und Wassertemperatur-Check. Mit …</span></div></li><li><div><b><a href="ec-rechner.html">Wasser- &amp; EC-Mischrechner</a></b><span>Kostenloser EC-Mischrechner für den Eigenanbau: Wie viel Leitungs- und Osmosewasser für deinen Ziel-EC? Mit …</span></div></li></ol>
+      <!-- /PASST-DAZU -->
+    </section>
+
+    <section class="card faq">
+      <h2>Häufige Fragen</h2>
+      <details><summary>Muss ich programmieren können?</summary><p>Nein. Die Software spielst du auf dieser Seite mit einem Klick auf. Du brauchst nur Chrome oder Edge am Computer oder Chrome auf einem Android-Handy und ein USB-Kabel.</p></details>
+      <details><summary>Muss ich löten?</summary><p>Nur wenn die Stiftleisten an den Sensoren lose beiliegen. Es gibt die Module auch vorgelötet, dann steckst du alles mit Jumper-Kabeln zusammen.</p></details>
+      <details><summary>Geht das auch ohne 3D-Drucker?</summary><p>Ja. Eine kleine Abzweigdose aus dem Baumarkt mit ein paar Löchern tut es auch. Wichtig ist nur, dass der Klima-Sensor nicht direkt an der warmen Box sitzt und Luft bekommt.</p></details>
+      <details><summary>Stört die Box die Dunkelphase?</summary><p>Nein. Blitz-LED und rote LED der ESP32-CAM bleiben immer aus, und im Dunkeln macht die Box keine Fotos. Leuchtet am USB-Adapter eine kleine Betriebs-LED, kleb sie mit einem Stück Isolierband ab.</p></details>
+      <details><summary>Kann ich Box und Handy zusammen nutzen?</summary><p>Ja. Beide schicken an denselben Fernblick. Stell die Box dann auf Kamera 2, damit sich die Fotos nicht gegenseitig überschreiben.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Muss ich programmieren können?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Die Software spielst du auf dieser Seite mit einem Klick auf. Du brauchst nur Chrome oder Edge am Computer oder Chrome auf einem Android-Handy und ein USB-Kabel."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Muss ich löten?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nur wenn die Stiftleisten an den Sensoren lose beiliegen. Es gibt die Module auch vorgelötet, dann steckst du alles mit Jumper-Kabeln zusammen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Geht das auch ohne 3D-Drucker?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Eine kleine Abzweigdose aus dem Baumarkt mit ein paar Löchern tut es auch. Wichtig ist nur, dass der Klima-Sensor nicht direkt an der warmen Box sitzt und Luft bekommt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Stört die Box die Dunkelphase?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Blitz-LED und rote LED der ESP32-CAM bleiben immer aus, und im Dunkeln macht die Box keine Fotos. Leuchtet am USB-Adapter eine kleine Betriebs-LED, kleb sie mit einem Stück Isolierband ab."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich Box und Handy zusammen nutzen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Beide schicken an denselben Fernblick. Stell die Box dann auf Kamera 2, damit sich die Fotos nicht gegenseitig überschreiben."
+      }
+    }
+  ]
+}
+    </script>
+
+  </main>
+
+  <footer>
+    <a href="./">← Alle Rechner</a> · <a href="ratgeber.html">Alle Ratgeber</a> · <a href="ueber-mich.html">Über mich</a><br><br>
+    Grow-Rechner – Informationen für den legalen Eigenanbau gemäß Konsumcannabisgesetz (KCanG), ab 18 Jahren.<br>
+    Alle Angaben ohne Gewähr.
+    <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
+  </footer>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
+  <script src="menue.js?v=43"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

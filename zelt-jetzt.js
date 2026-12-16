@@ -169,7 +169,8 @@
     h += `<div class="zj-werte">`;
     if (mitKlima) h += werteHtml(mitKlima.temp, mitKlima.rh, licht);
     const lc = lichtCheck(w);
-    h += kachel("💡 " + t("Licht", "Light"), licht == null ? "–" : licht ? t("an", "on") : t("aus", "off"), lc ? "hoch" : "ok", lichtStunden(w));
+    const lux = letzt && letzt.lux != null ? " · " + Math.round(letzt.lux).toLocaleString(EN ? "en-GB" : "de-DE") + " lx" : "";   // nur von der Zeltwächter-Box
+    h += kachel("💡 " + t("Licht", "Light"), licht == null ? "–" : (licht ? t("an", "on") : t("aus", "off")) + lux, lc ? "hoch" : "ok", lichtStunden(w));
     h += `</div>`;
     if (mitKlima) { const r = rat(mitKlima.temp, mitKlima.rh, vpd(mitKlima.temp, mitKlima.rh), licht); if (r) h += `<p class="zj-rat ${r[0] === "rot" ? "rot" : ""}">${r[1]}</p>`; }
     else if (letzt) h += `<p class="zj-klein">${t("Temperatur und Luftfeuchte kommen, sobald am Wächter ein Bluetooth-Klima-Sensor verbunden ist.", "Temperature and humidity appear once a Bluetooth climate sensor is connected to the guard.")} <a href="${WAECHTER}">${t("So geht's", "How to")}</a></p>`;

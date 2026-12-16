@@ -116,6 +116,7 @@ def waechter_inhalt(en):
         <li>{t("Bildschirmhelligkeit ganz runter. Der Wächter macht den Bildschirm schwarz, damit das Display selbst kein Licht abgibt.", "Turn screen brightness all the way down. The guard turns the screen black so the display itself doesn't leak light.")}</li>
         <li>{t("Für Meldungen auf dein eigenes Handy: kostenlose App <strong>ntfy</strong> installieren und das Thema unten abonnieren.", "For alerts on your own phone: install the free <strong>ntfy</strong> app and subscribe to the topic below.")}</li>
       </ol>
+      <p class="ideal" style="text-align:left;margin-bottom:0">📦 {t("Kein altes Handy übrig? Die <a href='zeltwaechter-box.html'>Zeltwächter-Box</a> zum Selberbauen (etwa 15 €) misst Temperatur, Luftfeuchte und Licht und macht Fotos für deinen Fernblick.", "No spare old phone? The DIY <a href='tent-guard-box.html'>tent guard box</a> (about €15) measures temperature, humidity and light and takes photos for your remote view.")}</p>
     </section>
 
     <section class="card" id="zeltWaechter">
@@ -337,7 +338,7 @@ def fern_inhalt(en):
       <style>.fb-k{{margin:0;padding:.9rem;text-align:center;border-radius:14px}}.fb-k span{{display:block;color:var(--muted);font-size:.85rem}}.fb-k b{{display:block;font-size:1.7rem;line-height:1.2;white-space:nowrap}}</style>
     </section>
     <script src="{p}einheiten.js?v=1"></script>
-    <script src="{p}fernblick.js?v=3"></script>'''
+    <script src="{p}fernblick.js?v=4"></script>'''
 
 
 # ---------------------------------------------------------------- Geruchs-Ampel
@@ -778,7 +779,7 @@ SEITEN = [
          h1="Fernblick", intro="Wie geht es deinem Zelt gerade? Hier siehst du Licht, Temperatur, Luftfeuchte und VPD live, auch wenn du nicht zu Hause bist.",
          inhalt=fern_inhalt(False),
          links=[("zeltwaechter.html", "Zeltwächter", "Altes Handy bewacht Licht, Lüfter und Klima."), ("klima-live.html", "Live-Klima", "Bluetooth-Thermometer direkt am Handy."), ("vpd-rechner.html", "VPD-Rechner", "Zielwerte für jede Phase.")],
-         faq=[("Was brauche ich für den Fernblick?", "Ein altes Handy im oder am Zelt mit WLAN und Ladekabel, darauf läuft der Zeltwächter. Für Temperatur und Luftfeuchte zusätzlich ein Bluetooth-Thermometer wie das Xiaomi LYWSD03MMC. Ohne Thermometer siehst du nur, ob das Licht an ist."),
+         faq=[("Was brauche ich für den Fernblick?", "Ein altes Handy im oder am Zelt mit WLAN und Ladekabel, darauf läuft der Zeltwächter. Für Temperatur und Luftfeuchte zusätzlich ein Bluetooth-Thermometer wie das Xiaomi LYWSD03MMC. Ohne Thermometer siehst du nur, ob das Licht an ist. Ohne Handy geht es mit der <a href='zeltwaechter-box.html'>Zeltwächter-Box</a> zum Selberbauen."),
               ("Wer kann meinen Fernblick sehen?", "Nur wer den Link kennt. Er enthält eine lange Zufallskennung. Teile ihn nicht öffentlich. Im Zeltwächter kannst du jederzeit einen neuen Link erstellen, dann zeigt der alte nichts mehr."),
               ("Wie lange werden die Werte gespeichert?", "Höchstens 3 Tage, danach werden sie automatisch gelöscht. Es werden keine Namen, Fotos oder Konten gespeichert."),
               ("Was heißt „Zeltwächter sendet nicht mehr“?", "Seit mehr als 15 Minuten kamen keine Werte an. Meist ist das WLAN weg, der Akku leer, der Browser geschlossen oder der Strom im Zelt ausgefallen.")]),
@@ -788,7 +789,7 @@ SEITEN = [
          h1="Remote view", intro="How is your tent doing right now? See light, temperature, humidity and VPD live, even when you're away.",
          inhalt=fern_inhalt(True),
          links=[("tent-guard.html", "Tent guard", "An old phone watches light, fan and climate."), ("live-climate.html", "Live climate", "Bluetooth thermometer on your phone."), ("vpd-calculator.html", "VPD calculator", "Targets for every stage.")],
-         faq=[("What do I need for remote view?", "An old phone in or next to the tent with Wi-Fi and a charger, running the tent guard. For temperature and humidity also a Bluetooth thermometer like the Xiaomi LYWSD03MMC. Without it you only see whether the light is on."),
+         faq=[("What do I need for remote view?", "An old phone in or next to the tent with Wi-Fi and a charger, running the tent guard. For temperature and humidity also a Bluetooth thermometer like the Xiaomi LYWSD03MMC. Without it you only see whether the light is on. Without a phone, build the DIY <a href='tent-guard-box.html'>tent guard box</a>."),
               ("Who can see my remote view?", "Only people who know the link. It contains a long random ID. Don't share it publicly. In the tent guard you can create a new link anytime; the old one then shows nothing."),
               ("How long are readings stored?", "At most 3 days, then they're deleted automatically. No names, photos or accounts are stored."),
               ("What does “tent guard stopped sending” mean?", "No readings for more than 15 minutes. Usually Wi-Fi is down, the battery is empty, the browser was closed or the power in the tent went out.")]),
