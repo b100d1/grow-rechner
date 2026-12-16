@@ -3,7 +3,7 @@
 // ?willkommen=1          → „Dein Grow ist angelegt“ mit allem, was eingerichtet wurde, und nächsten Schritten
 // ?willkommen=geaendert  → „Angaben gespeichert“
 // &push=1 / &waechter=1  → Knopf zu Push bzw. Zeltwächter
-// Ohne Parameter: kleine Leiste mit „Angaben ändern“ / „Neuer Grow“, oder ohne Grow ein Start-Hinweis.
+// Ohne Parameter und ohne Grow: Start-Hinweis. Mit Grow übernimmt cockpit.js (Schnellzugriff „Angaben / neu“).
 // Liest nur grow-rechner:profil und grow-rechner:guide (localStorage), schreibt nichts.
 // ============================================================
 (function () {
@@ -29,7 +29,7 @@
   if (w && p) {
     const indoor = p.ort !== "outdoor", name = esc(p.name || t("Mein Grow", "My grow"));
     const eingerichtet = [
-      ["📅", t("Grow-Guide mit Zeitplan", "Grow guide with schedule"), t("gleich hier unten", "right below")],
+      ["📅", t("Grow-Guide mit Zeitplan", "Grow guide with schedule"), t("hier im Cockpit", "here in the cockpit")],
       ["📒", `<a href="${L.tagebuch}">${t("Grow-Tagebuch", "Grow diary")}</a>`, name],
       ["🧪", `<a href="${L.duenger}">${t("Dünger-Rechner", "Nutrient calculator")}</a>`, p.duenger && p.duenger !== "eigene" ? esc(p.duengerName || p.duenger) : t("eigener Dünger", "own nutrients")],
       indoor ? ["💡", `<a href="${L.licht}">${t("Licht", "Light")}</a>, <a href="${L.zelt}">${t("Abluft", "Exhaust")}</a>, <a href="${L.stretch}">Stretch</a>`, t("mit deinem Zelt", "with your tent")] : null,
@@ -46,10 +46,6 @@
       ${naechste.length ? `<h3 class="gw-unter">${t("Noch ein Schritt", "One more step")}</h3><p class="gw-knoepfe">${naechste.join(" ")}</p>` : ""}
       <p class="gw-fuss"><a href="${L.start}?aendern">✏️ ${t("Angaben ändern", "Change details")}</a><button type="button" class="zuruecksetzen" data-gw="zu">${t("Alles klar", "Got it")}</button></p>`;
     try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
-  } else if (p) {
-    karte.classList.add("gw-schmal");
-    karte.innerHTML = `<span>🌱 <b>${esc(p.name || t("Mein Grow", "My grow"))}</b></span>
-      <span><a href="${L.start}?aendern">✏️ ${t("Angaben ändern", "Change details")}</a> · <a href="${L.start}?neu">➕ ${t("Neuer Grow", "New grow")}</a></span>`;
   } else if (!guide || !guide.an) {
     karte.innerHTML = `<h2 style="margin-top:0">🚀 ${t("Neu hier? In 2 Minuten eingerichtet", "New here? Set up in 2 minutes")}</h2>
       <p style="margin-top:0">${t("Beantworte ein paar einfache Fragen zu Zelt, Lampe, Dünger und Start. Danach sind Grow-Guide, Tagebuch und alle Rechner passend eingerichtet.", "Answer a few simple questions about tent, light, nutrients and start. Then the grow guide, diary and all calculators are set up to match.")}</p>
@@ -62,8 +58,7 @@
   stil.textContent = `.gw-karte{border-color:var(--accent)}.gw-liste{list-style:none;padding:0;margin:0}
     .gw-liste li{display:flex;align-items:baseline;gap:.6rem;padding:.45rem 0;border-bottom:1px solid var(--border);flex-wrap:wrap}.gw-liste small{color:var(--muted);margin-left:auto}
     .gw-unter{margin:1.1rem 0 .5rem;font-size:1.05rem}.gw-knoepfe{display:flex;gap:.5rem;flex-wrap:wrap;margin:0}
-    .gw-fuss{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin:1.1rem 0 0;flex-wrap:wrap}
-    .gw-schmal{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;padding-top:.8rem;padding-bottom:.8rem;border-color:var(--border)}`;
+    .gw-fuss{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin:1.1rem 0 0;flex-wrap:wrap}`;
   document.head.appendChild(stil);
   karte.addEventListener("click", e => {
     const k = e.target.closest("[data-gw]"); if (!k) return;

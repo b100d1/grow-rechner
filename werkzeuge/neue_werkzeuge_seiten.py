@@ -620,7 +620,7 @@ def assistent_inhalt(en):
     <section class="card" id="assistent"><p class="ideal">{t("Lädt …", "Loading …")}</p></section>
     <section class="card">
       <h2 style="margin-top:0">{t("Was passiert danach?", "What happens next?")}</h2>
-      <p style="margin-top:0">{t("Du landest auf <a href=\'heute.html\'>Grow-Guide heute</a>: Tag, Phase, deine Aufgaben für heute und die Werkzeuge, die jetzt passen. Dein Grow steht im <a href=\'tagebuch.html\'>Tagebuch</a>, und der <a href=\'duenger-rechner.html\'>Dünger-Rechner</a> kennt deinen Dünger und deine Woche.", "You land on <a href=\'today.html\'>Grow Guide today</a>: day, phase, your tasks for today and the tools that fit right now. Your grow is in the <a href=\'diary.html\'>diary</a>, and the <a href=\'nutrient-calculator.html\'>nutrient calculator</a> knows your nutrients and your week.")}</p>
+      <p style="margin-top:0">{t("Du landest in deinem <a href=\'heute.html\'>Cockpit</a>: Tag, Phase, deine Aufgaben für heute und die Werkzeuge, die jetzt passen. Dein Grow steht im <a href=\'tagebuch.html\'>Tagebuch</a>, und der <a href=\'duenger-rechner.html\'>Dünger-Rechner</a> kennt deinen Dünger und deine Woche.", "You land in your <a href=\'today.html\'>cockpit</a>: day, phase, your tasks for today and the tools that fit right now. Your grow is in the <a href=\'diary.html\'>diary</a>, and the <a href=\'nutrient-calculator.html\'>nutrient calculator</a> knows your nutrients and your week.")}</p>
       <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">{t("Kein Konto nötig. Alles bleibt nur auf diesem Gerät.", "No account needed. Everything stays on this device only.")}</p>
     </section>
     <script src="{p}duenger-vorlagen.js?v=6"></script>
@@ -923,18 +923,18 @@ SEITEN = [
          beschreibung="Neuen Grow anlegen mit ein paar einfachen Fragen: Zelt, Lampe, Medium, Dünger, Startdatum. Danach sind Tagebuch, Grow-Guide, Dünger-Plan und alle Rechner passend eingerichtet. Kostenlos, ohne Anmeldung.",
          h1="Grow starten", intro="Ein paar einfache Fragen, eine pro Bildschirm, in 4 Abschnitten: Pflanze, Ausstattung, Start und Hilfen. Danach ist alles für deinen Grow eingerichtet.",
          inhalt=assistent_inhalt(False),
-         links=[("heute.html", "Grow-Guide heute", "Deine Aufgaben für heute."), ("tagebuch.html", "Grow-Tagebuch", "Werte und Fotos festhalten."), ("setup-planer.html", "Setup-Planer", "Was du für dein Zelt brauchst.")],
+         links=[("heute.html", "Cockpit", "Dein Grow heute auf einen Blick."), ("tagebuch.html", "Grow-Tagebuch", "Werte und Fotos festhalten."), ("setup-planer.html", "Setup-Planer", "Was du für dein Zelt brauchst.")],
          faq=[("Brauche ich ein Konto?", "Nein. Alles wird nur auf deinem Gerät gespeichert."),
-              ("Kann ich die Angaben später ändern?", "Ja. Öffne „Grow starten“ wieder und wähle „Angaben ändern“. Den Link findest du auch auf „Grow-Guide heute“ und „Mein Grow“."),
+              ("Kann ich die Angaben später ändern?", "Ja. Öffne „Grow starten“ wieder und wähle „Angaben ändern“. Den Knopf „Angaben / neu“ findest du auch im Cockpit."),
               ("Was passiert mit meinem alten Grow?", "Er bleibt im Tagebuch erhalten. Ein neuer Grow wird zusätzlich angelegt.")]),
     dict(datei="en/start-grow.html", lang="en", gegenstueck="grow-starten.html", bild="en-setup-planner", og_typ="website",
          titel="Start Your Grow: Everything Set Up in 2 Minutes",
          beschreibung="Set up a new grow with a few simple questions: tent, light, medium, nutrients, start date. Then the diary, grow guide, feeding plan and all calculators are set up to match. Free, no sign-up.",
          h1="Start your grow", intro="A few simple questions, one per screen, in 4 sections: plant, equipment, start and helpers. Then everything is set up for your grow.",
          inhalt=assistent_inhalt(True),
-         links=[("today.html", "Grow Guide today", "Your tasks for today."), ("diary.html", "Grow diary", "Track readings and photos."), ("setup-planner.html", "Setup planner", "What you need for your tent.")],
+         links=[("today.html", "Cockpit", "Your grow today at a glance."), ("diary.html", "Grow diary", "Track readings and photos."), ("setup-planner.html", "Setup planner", "What you need for your tent.")],
          faq=[("Do I need an account?", "No. Everything is stored on your device only."),
-              ("Can I change my answers later?", "Yes. Open “Start your grow” again and pick “Change details”. You'll also find the link on “Grow Guide today” and “My Grow”."),
+              ("Can I change my answers later?", "Yes. Open “Start your grow” again and pick “Change details”. You'll also find the “Details / new” button in the cockpit."),
               ("What happens to my old grow?", "It stays in the diary. A new grow is added.")]),
     dict(datei="vereins-leitstand.html", lang="de", bild="verein", og_typ="website",
          titel="Vereins-Leitstand: Alle Zelte live auf einem Bildschirm",

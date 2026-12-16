@@ -2,7 +2,7 @@
 // GROW-RECHNER – Hauptmenü mit aufklappbarer Rechner-Übersicht (DE + EN)
 // ============================================================
 // Baut die Kopfleiste auf jeder Seite einheitlich auf:
-//   [Rechner ▾] [Mein Grow] [Ratgeber] [EN/DE]
+//   [Rechner ▾] [Cockpit] [Ratgeber] [EN/DE]
 // „Rechner ▾“ öffnet eine Übersicht aller Rechner, nach Themen sortiert.
 // Ohne JavaScript bleiben die Links aus dem HTML stehen.
 // ============================================================
@@ -68,8 +68,8 @@
   // Sprachlink aus dem HTML übernehmen (zeigt auf die passende Seite in der anderen Sprache)
   const sprache = nav.querySelector(".sprache-link");
   const mehr = EN
-    ? [["My Grow", en("my-grow.html")], ["Guides", en("guides.html")]]
-    : [["Mein Grow", de("mein-grow.html")], ["Ratgeber", de("ratgeber.html")]];
+    ? [["Cockpit", en("today.html")], ["Guides", en("guides.html")]]
+    : [["Cockpit", de("heute.html")], ["Ratgeber", de("ratgeber.html")]];
 
   nav.innerHTML = `<button type="button" class="menue-knopf" aria-expanded="false" aria-controls="menue-panel">${EN ? "Calculators" : "Rechner"}<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>` +
     mehr.map(([t, h]) => `<a href="${h}"${h.endsWith(hier) ? ' aria-current="page"' : ""}>${t}</a>`).join("");
@@ -141,7 +141,7 @@
   const r = document.createElement("script");
   r.src = ich.src.replace(/menue\.js(\?.*)?$/, "rechner-layout.js?v=1"); r.defer = true;
   const w = document.createElement("script");
-  w.src = ich.src.replace(/menue\.js(\?.*)?$/, "wegweiser.js?v=5"); w.defer = true; document.head.appendChild(w);
+  w.src = ich.src.replace(/menue\.js(\?.*)?$/, "wegweiser.js?v=6"); w.defer = true; document.head.appendChild(w);
   const a = document.createElement("script");
   a.src = ich.src.replace(/menue\.js(\?.*)?$/, "animationen.js?v=2"); a.defer = true; document.head.appendChild(a);
   document.body.appendChild(r);

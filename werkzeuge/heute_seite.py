@@ -33,25 +33,26 @@ def inhalt(en):
   <script src="{p}ernte-countdown.js?v=1"></script>
   <script src="{p}grow-zwilling.js?v=1"></script>
     <script src="{p}guide-push.js?v=2"></script>
-    <script src="{p}grow-willkommen.js?v=1"></script>'''
+    <script src="{p}grow-willkommen.js?v=3"></script>
+    <script src="{p}cockpit.js?v=1"></script>'''
 
 
 SEITEN = [
     dict(datei="heute.html", lang="de", gegenstueck="en/today.html", bild="index", og_typ="website",
-         titel="Grow-Guide heute: Deine Aufgaben für jeden Tag",
+         titel="Grow-Cockpit: Deine Aufgaben für heute und die passenden Werkzeuge",
          beschreibung="Was steht heute in deinem Grow an? Keimdatum eintragen und jeden Tag die passenden Aufgaben sehen, mit Zeitstrahl. Auf Wunsch jeden Morgen als Push-Nachricht aufs Handy, ohne E-Mail.",
-         h1="Grow-Guide heute", intro="Was heute in deinem Grow ansteht, indoor oder outdoor, photoperiodisch oder Autoflower. Mit Zeitstrahl und Skizzen. Auf Wunsch meldet sich dein Handy jeden Morgen von selbst.",
+         h1="Cockpit", intro="Dein Grow auf einen Blick: Tag, Phase, was heute ansteht und die Werkzeuge, die gerade passen. Auf Wunsch meldet sich dein Handy jeden Morgen von selbst.",
          inhalt=inhalt(False),
-         links=[("mein-grow.html", "Mein Grow", "Dein Grow auf einen Blick."), ("tagebuch.html", "Grow-Tagebuch", "Werte und Fotos festhalten."), ("duenger-rechner.html", "Dünger-Rechner", "Die Düngermenge für diese Woche.")],
+         links=[("mein-grow.html", "Mein Grow", "Termine und Düngung für den ganzen Grow."), ("tagebuch.html", "Grow-Tagebuch", "Werte und Fotos festhalten."), ("duenger-rechner.html", "Dünger-Rechner", "Die Düngermenge für diese Woche.")],
          faq=[("Kostet die Push-Nachricht etwas?", "Nein. Sie ist kostenlos und braucht keine Anmeldung und keine E-Mail-Adresse."),
               ("Welche Daten werden gespeichert?", "Dein Grow bleibt auf deinem Handy. Unser Server kennt nur die anonyme Push-Adresse deines Browsers und die Uhrzeit. Die Nachricht selbst baut dein Handy aus deinen Grow-Daten zusammen."),
               ("Warum kommt auf dem iPhone keine Nachricht?", "Auf dem iPhone gehen Push-Nachrichten nur, wenn die Seite als Symbol auf dem Home-Bildschirm liegt (ab iOS 16.4). Erst das Symbol anlegen, dann die Seite über das Symbol öffnen und die Nachricht einschalten.")]),
     dict(datei="en/today.html", lang="en", gegenstueck="heute.html", bild="en-index", og_typ="website",
-         titel="Grow Guide Today: Your Tasks for Every Day",
+         titel="Grow Cockpit: Your Tasks for Today and the Right Tools",
          beschreibung="What's due in your grow today? Enter your germination date and see the right tasks every day, with a timeline. Optional daily push notification on your phone, no email needed.",
-         h1="Grow Guide today", intro="What's due in your grow today, indoor or outdoor, photoperiod or autoflower. With a timeline and sketches. If you like, your phone reminds you every morning.",
+         h1="Cockpit", intro="Your grow at a glance: day, phase, what's due today and the tools that fit right now. If you like, your phone reminds you every morning.",
          inhalt=inhalt(True),
-         links=[("my-grow.html", "My Grow", "Your grow at a glance."), ("diary.html", "Grow diary", "Track readings and photos."), ("nutrient-calculator.html", "Nutrient calculator", "This week's nutrient amounts.")],
+         links=[("my-grow.html", "My Grow", "Dates and feeding for the whole grow."), ("diary.html", "Grow diary", "Track readings and photos."), ("nutrient-calculator.html", "Nutrient calculator", "This week's nutrient amounts.")],
          faq=[("Does the push notification cost anything?", "No. It's free, with no sign-up and no email address."),
               ("What data is stored?", "Your grow stays on your phone. Our server only knows your browser's anonymous push address and the time. Your phone builds the message itself from your grow data."),
               ("Why don't I get notifications on my iPhone?", "On iPhone, push notifications only work when the site is on your home screen (iOS 16.4 or later). Add the icon first, open the site from the icon and then turn notifications on.")]),

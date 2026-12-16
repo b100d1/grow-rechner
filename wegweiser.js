@@ -14,12 +14,12 @@
   const SPALTEN = EN ? [
     ["Calculators", [["Nutrient calculator", "nutrient-calculator.html"], ["VPD calculator", "vpd-calculator.html"], ["Light calculator", "light-calculator.html"], ["Setup planner", "setup-planner.html"], ["Harvest calculator", "harvest-calculator.html"]]],
     ["Knowledge", [["Ask the AI", "ask.html"], ["Guides", "guides.html"], ["Feeding charts", "feeding-charts.html"], ["Deficiency diagnosis", "diagnosis.html"], ["Strain library", "strains.html"]]],
-    ["My grow", [["My Grow", "my-grow.html"], ["Grow Guide today", "today.html"], ["Grow diary", "diary.html"], ["Cross planner", "cross-planner.html"]]],
+    ["My grow", [["Cockpit", "today.html"], ["Start your grow", "start-grow.html"], ["My Grow", "my-grow.html"], ["Grow diary", "diary.html"], ["Cross planner", "cross-planner.html"]]],
     ["Grow-Rechner", [["All calculators", ""], ["About", "about.html"]]]
   ] : [
     ["Rechner", [["Dünger-Rechner", "duenger-rechner.html"], ["VPD-Rechner", "vpd-rechner.html"], ["Licht-Rechner", "licht-rechner.html"], ["Setup-Planer", "setup-planer.html"], ["Erntezeit-Rechner", "erntezeit-rechner.html"]]],
     ["Wissen", [["Frag die KI", "frage.html"], ["Ratgeber", "ratgeber.html"], ["Düngeschemata", "duengeschemata.html"], ["Mangel-Diagnose", "diagnose.html"], ["Sorten-Lexikon", "sorten.html"]]],
-    ["Mein Grow", [["Mein Grow", "mein-grow.html"], ["Grow-Guide heute", "heute.html"], ["Grow-Tagebuch", "tagebuch.html"], ["Grow-Plan per Mail", "newsletter.html"], ["Für Anbauvereine", "fuer-vereine.html"]]],
+    ["Mein Grow", [["Cockpit", "heute.html"], ["Grow starten", "grow-starten.html"], ["Mein Grow", "mein-grow.html"], ["Grow-Tagebuch", "tagebuch.html"], ["Grow-Plan per Mail", "newsletter.html"], ["Für Anbauvereine", "fuer-vereine.html"]]],
     ["Grow-Rechner", [["Alle Rechner", ""], ["Über mich", "ueber-mich.html"]]]
   ];
   const fuss = document.querySelector("body > footer, footer");
@@ -57,7 +57,7 @@
   const PUNKTE = [
     ["start", EN ? "Start" : "Start", u("")],
     ["rechner", EN ? "Calculators" : "Rechner", null],
-    ["grow", EN ? "My Grow" : "Mein Grow", u(EN ? "my-grow.html" : "mein-grow.html")],
+    ["grow", "Cockpit", u(EN ? "today.html" : "heute.html")],
     ["diagnose", EN ? "Diagnosis" : "Diagnose", u(EN ? "diagnosis.html" : "diagnose.html")]
   ];
   const svg = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
