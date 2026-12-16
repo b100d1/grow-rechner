@@ -29,7 +29,8 @@ def inhalt(en):
       <p class="ideal" style="text-align:left;margin-bottom:0">{t("Tipp: Hältst du das Symbol lange gedrückt, kommst du über „Grow-Guide heute“ direkt hierher.", "Tip: long-press the icon and pick “Grow Guide today” to jump straight here.")}</p>
     </section>
     <script src="{p}grow-guide-kern.js?v=2"></script>
-    <script src="{p}grow-guide.js?v=7"></script>
+    <script src="{p}grow-profil.js?v=2"></script>
+    <script src="{p}grow-guide.js?v=8"></script>
   <script src="{p}ernte-countdown.js?v=1"></script>
   <script src="{p}grow-zwilling.js?v=1"></script>
     <script src="{p}guide-push.js?v=2"></script>'''
