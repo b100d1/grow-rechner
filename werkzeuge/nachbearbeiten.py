@@ -12,9 +12,9 @@ OHNE_BILDER = "--ohne-bilder" in sys.argv
 
 # Themen je Seite (Muster auf den Pfad ohne .html)
 THEMEN = [
-    ("klima", r"^(en/)?(vpd-rechner|klima-rechner|ratgeber-luftfeuchtigkeit|ratgeber-growzelt-keller-winter|ratgeber-luftentfeuchter-growzelt|diagnose-(grauschimmel|echter-mehltau|hitzestress)|vpd-calculator|heating-cooling-calculator|guide-humidity|diagnosis-(bud-rot|powdery-mildew|heat-stress))$"),
+    ("klima", r"^(en/)?(vpd-rechner|klima-rechner|ratgeber-luftfeuchtigkeit|ratgeber-growzelt-keller-winter|ratgeber-luftentfeuchter-growzelt|diagnose-(grauschimmel|echter-mehltau|hitzestress)|vpd-calculator|heating-cooling-calculator|guide-humidity|guide-grow-tent-basement-winter|guide-dehumidifier-grow-tent|diagnosis-(bud-rot|powdery-mildew|heat-stress))$"),
     ("licht", r"^(en/)?(licht-rechner|ratgeber-led-watt-growzelt|diagnose-lichtstress|stromkosten-rechner|light-calculator|guide-led-watts-grow-tent|diagnosis-light-burn|electricity-cost-calculator|growzelt-\d.*|grow-tent-\d.*|growzelt-groessen|grow-tent-sizes)$"),
-    ("abluft", r"^(en/)?(zelt-rechner|ratgeber-rohrluefter-growzelt|ratgeber-luftentfeuchter-growzelt|grow-tent-calculator|growzelt-\d.*|grow-tent-\d.*|growzelt-groessen|grow-tent-sizes)$"),
+    ("abluft", r"^(en/)?(zelt-rechner|ratgeber-rohrluefter-growzelt|ratgeber-luftentfeuchter-growzelt|grow-tent-calculator|guide-inline-fan-grow-tent|guide-dehumidifier-grow-tent|growzelt-\d.*|grow-tent-\d.*|growzelt-groessen|grow-tent-sizes)$"),
     ("duenger", r"^(en/)?(duenger-rechner|duengeschema.*|ec-rechner|ratgeber-ph-wert|dwc-rechner|nutrient-calculator|feeding-chart.*|ec-calculator|guide-ph|dwc-calculator|diagnose-(stickstoff.*|magnesiummangel|calciummangel|kaliummangel|eisenmangel|phosphormangel|ueberduengung|ph-wert-falsch)|diagnosis-(nitrogen.*|magnesium-deficiency|calcium-deficiency|potassium-deficiency|iron-deficiency|phosphorus-deficiency|nutrient-burn|ph-lockout))$"),
     ("mangel", r"^(en/)?(diagnose.*|ratgeber-gelbe-blaetter|diagnosis.*|guide-yellow-leaves)$"),
     ("giessen", r"^(en/)?(giess-rechner|dwc-rechner|diagnose-(staunaesse|trauermuecken)|watering-calculator|dwc-calculator|diagnosis-(overwatering|fungus-gnats))$"),

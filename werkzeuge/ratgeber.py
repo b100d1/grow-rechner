@@ -24,7 +24,10 @@ EN_GEGEN = {"ratgeber.html": "en/guides.html", "ratgeber-led-watt-growzelt.html"
             "ratgeber-wann-ernten.html": "en/guide-when-to-harvest.html",
             "ratgeber-bluetezeit.html": "en/guide-flowering-time.html",
             "ratgeber-growzelt-komplettset.html": "en/guide-grow-tent-kit.html",
-            "ratgeber-strom-sparen.html": "en/guide-saving-electricity.html"}
+            "ratgeber-strom-sparen.html": "en/guide-saving-electricity.html",
+            "ratgeber-growzelt-keller-winter.html": "en/guide-grow-tent-basement-winter.html",
+            "ratgeber-rohrluefter-growzelt.html": "en/guide-inline-fan-grow-tent.html",
+            "ratgeber-luftentfeuchter-growzelt.html": "en/guide-dehumidifier-grow-tent.html"}
 
 def kopf(datei, titel, beschreibung, bild):
     url = f"https://grow-rechner.com/{datei}"

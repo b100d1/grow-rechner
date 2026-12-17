@@ -119,6 +119,9 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [When to harvest?](https://grow-rechner.com/en/guide-when-to-harvest.html): Reading trichomes for the right harvest time, flowering times and common mistakes.
 - [How long does flowering take?](https://grow-rechner.com/en/guide-flowering-time.html): Flowering time for autoflowers and photoperiod strains, week by week.
 - [Grow tent kit: what should be included?](https://grow-rechner.com/en/guide-grow-tent-kit.html): Checklist of all parts, matching LED and fan for 2×2 to 4×4 ft tents, rough costs.
+- [Grow tent in a basement in winter](https://grow-rechner.com/en/guide-grow-tent-basement-winter.html): right temperatures with lights on and off, heater wattage, insulation and humidity.
+- [Which inline fan for which grow tent](https://grow-rechner.com/en/guide-inline-fan-grow-tent.html): chart with CFM and duct size for 2×2 to 8×4 ft tents.
+- [Dehumidifier for a grow tent](https://grow-rechner.com/en/guide-dehumidifier-grow-tent.html): when you need one and which size.
 - [Saving electricity when growing](https://grow-rechner.com/en/guide-saving-electricity.html): Example calculation for light and fan and 7 tips that really help.
 - [Grow tent sizes compared](https://grow-rechner.com/en/grow-tent-sizes.html): Plants, LED watts, fan and cost for 60×60 to 240×120 cm, one page per size (e.g. https://grow-rechner.com/en/grow-tent-80x80.html).
 - [VPD chart](https://grow-rechner.com/en/vpd-chart.html): VPD for 18–32 °C and 30–85 % RH, one page per temperature (e.g. https://grow-rechner.com/en/vpd-24c.html).
