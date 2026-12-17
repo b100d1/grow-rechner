@@ -28,7 +28,7 @@ THEMEN = [
 FAMILIE = [r"^(en/)?(sorte|strain)-", r"^(en/)?(duengeschema|feeding-chart)-", r"^(en/)?(diagnose|diagnosis)-", r"^(en/)?(growzelt|grow-tent)-\d"]
 RECHNER = r"^(en/)?(.*-rechner|kreuzung|cross-planner|setup-planer|diagnose|.*-calculator|setup-planner|diagnosis|tagebuch|diary|mein-grow|my-grow|outdoor-kalender|sorten|strains|verein)$"
 RATGEBER = r"^(en/)?(ratgeber-.*|guide-.*|growzelt-groessen|grow-tent-sizes)$"
-AUSLASSEN = r"^(en/)?(index|impressum|datenschutz|privacy|404|newsletter-bestaetigen|newsletter-danke|grow-ansehen|shared-grow|beispiel-verein|einbetten|googled.*|about|ueber-mich)$"
+AUSLASSEN = r"^(en/)?(index|impressum|datenschutz|privacy|404|newsletter-bestaetigen|newsletter-danke|grow-ansehen|shared-grow|beispiel-verein|einbetten|googled.*|about|ueber-mich|datensicherung|backup)$"
 
 MARK_A, MARK_E = "<!-- PASST-DAZU -->", "<!-- /PASST-DAZU -->"
 klar = lambda t: html.unescape(re.sub(r"<[^>]+>", "", t or "")).strip()

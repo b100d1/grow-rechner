@@ -372,6 +372,8 @@
       if (!neu || !Array.isArray(neu.grows) || !Array.isArray(neu.eintraege)) throw new Error("Format");
       if (!confirm(t(`Sicherung mit ${neu.grows.length} Grows und ${neu.eintraege.length} Einträgen laden? Grows mit gleicher Kennung werden ersetzt, alle anderen bleiben.`,
                      `Load backup with ${neu.grows.length} grows and ${neu.eintraege.length} entries? Grows with the same ID are replaced, all others stay.`))) return;
+      // Jetzigen Stand vorher merken (Rückgängig auf der Seite Datensicherung, datensicherung.js)
+      if (window.GR_SICHERUNG) { try { await window.GR_SICHERUNG.schnappschuss("vor-import"); } catch (x) {} }
       const ids = new Set(neu.grows.map(g => String(g.id)));
       D.grows = D.grows.filter(g => !ids.has(g.id)).concat(neu.grows.map(g => ({ ...neuerGrow(), ...g, id: String(g.id) })));
       D.eintraege = D.eintraege.filter(e => !ids.has(e.grow)).concat(neu.eintraege.map(e => ({ ...e, id: String(e.id), grow: String(e.grow) })));

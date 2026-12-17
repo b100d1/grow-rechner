@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!-- GROW-RECHNER – Info-Seite (erzeugt mit werkzeuge/infoseiten.py – dort ändern) -->
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Datensicherung: Grow-Daten sichern und wiederherstellen</title>
+  <meta name="description" content="Sichere deinen Grow, dein Tagebuch mit Fotos und alle Einstellungen als Datei und hol sie auf einem neuen Handy zurück. Mit Vorschau vor dem Wiederherstellen und automatischer Sicherung. Ohne Konto, alles bleibt bei dir.">
+  <link rel="canonical" href="https://grow-rechner.com/datensicherung.html">
+  <link rel="alternate" hreflang="de" href="https://grow-rechner.com/datensicherung.html">
+  <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/backup.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Grow-Rechner">
+  <meta property="og:title" content="Datensicherung: Grow-Daten sichern und wiederherstellen">
+  <meta property="og:description" content="Sichere deinen Grow, dein Tagebuch mit Fotos und alle Einstellungen als Datei und hol sie auf einem neuen Handy zurück. Mit Vorschau vor dem Wiederherstellen und automatischer Sicherung. Ohne Konto, alles bleibt bei dir.">
+  <meta property="og:url" content="https://grow-rechner.com/datensicherung.html">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/s/datensicherung.jpg?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2f5e3b">
+</head>
+
+<body>
+  <nav class="kopfleiste" aria-label="Hauptmenü">
+    <a class="marke" href="./"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span>Grow-Rechner</span></a>
+    <div class="nav-links sprache"><a href="setup-planer.html">Setup-Planer</a><a href="mein-grow.html">Mein Grow</a><a href="diagnose.html">Diagnose</a><a href="ratgeber.html">Ratgeber</a><a class="sprache-link" href="en/backup.html" hreflang="en" lang="en">English</a></div>
+  </nav>
+  <header>
+    <h1>Datensicherung</h1>
+    <p>Deine Grow-Daten liegen nur in diesem Browser. Hier sicherst du sie als Datei und holst sie zurück, zum Beispiel nach einem Handywechsel.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 style="margin-top:0">💾 Sicherung herunterladen</h2>
+      <p style="margin-top:0">Das ist gerade in diesem Browser gespeichert:</p>
+      <div id="dsGeraet"><p class="ideal" style="text-align:left">Wird geladen …</p></div>
+      <p style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.9rem 0 0">
+        <button type="button" class="teilen-knopf" id="dsSichern">⬇ Sicherung herunterladen</button>
+        <label style="font-size:.95rem;display:inline-flex;gap:.4rem;align-items:center;margin:0;font-weight:400"><input type="checkbox" id="dsMitFotos" checked style="width:auto;margin:0"> mit Fotos</label>
+      </p>
+      <p id="dsSichernInfo" aria-live="polite" style="margin:.5rem 0 0"></p>
+      <p class="ideal" style="text-align:left;margin:.6rem 0 0">Enthalten: laufender Grow mit Plan und Aufgaben, Tagebuch mit Fotos, Profil, Dünger-Vorrat, Abgabebuch, Vereinsdaten und deine Einstellungen. Nicht enthalten: Zeltwächter-Bilder und Zeitraffer.</p>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0">⬆ Sicherung wiederherstellen</h2>
+      <p style="margin-top:0">Wähle eine Sicherungsdatei. Du siehst erst eine Vorschau, bevor etwas geändert wird. Auch alte Sicherungen aus dem Tagebuch funktionieren.</p>
+      <label class="teilen-knopf ds-datei-knopf">📂 Datei auswählen<input id="dsDatei" type="file" accept="application/json,.json" hidden></label>
+      <div id="dsVorschau" hidden style="margin-top:1rem">
+        <div id="dsVergleich"></div>
+        <fieldset id="dsModusWahl" class="ds-modus">
+          <legend>Was soll passieren?</legend>
+          <label><input type="radio" name="dsModus" id="dsModusErgaenzen" value="ergaenzen" checked> <span><b>Ergänzen (empfohlen)</b><br><small>Nichts auf diesem Gerät wird überschrieben. Was fehlt, kommt aus der Datei dazu, z. B. Grows und Einträge.</small></span></label>
+          <label><input type="radio" name="dsModus" id="dsModusErsetzen" value="ersetzen"> <span><b>Ersetzen</b><br><small>Deine Grow-Daten sind danach genau wie in der Datei.</small></span></label>
+        </fieldset>
+        <p id="dsWarnung" class="ds-warnung" hidden>⚠ Beim Ersetzen gehen Änderungen verloren, die nach dem Datum der Sicherung gemacht wurden. Der jetzige Stand wird vorher gemerkt, du kannst es rückgängig machen.</p>
+        <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0 0">
+          <button type="button" class="teilen-knopf" id="dsWiederherstellen">Sicherung übernehmen</button>
+          <button type="button" id="dsAbbrechen">Abbrechen</button>
+        </p>
+      </div>
+      <div id="dsErgebnis" aria-live="polite" style="margin-top:.8rem"></div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0">🕒 Automatische Sicherung auf diesem Gerät</h2>
+      <p style="margin-top:0">Einmal am Tag merkt sich der Grow-Rechner deinen Stand, die letzten 7 Tage bleiben. Das hilft, wenn du aus Versehen etwas gelöscht hast. Es hilft nicht, wenn der Browser alles löscht. Dafür brauchst du die Datei oben.</p>
+      <div id="dsStaende"></div>
+      <p id="dsStandInfo" aria-live="polite" style="margin:.5rem 0 0"></p>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0">🔒 Speicher in diesem Browser</h2>
+      <div id="dsSpeicher"></div>
+    </section>
+    <style>.ds-liste{margin:.2rem 0 0;padding-left:1.2rem}.ds-liste li{margin:.25rem 0}
+      .ds-tabelle-rahmen{overflow-x:auto}.ds-tabelle{width:100%;border-collapse:collapse;font-size:.95rem}.ds-tabelle th,.ds-tabelle td{padding:.4rem .5rem;border:0;border-bottom:1px solid var(--border);text-align:left;color:var(--text);font-weight:400}.ds-tabelle tbody th{font-weight:600}.ds-tabelle thead th{font-size:.85rem;color:var(--muted)}
+      .ds-modus{border:1px solid var(--border);border-radius:12px;padding:.6rem .9rem;margin:.9rem 0 0}.ds-modus legend{font-weight:700;padding:0 .3rem}.ds-modus label{display:flex;gap:.6rem;align-items:flex-start;margin:.45rem 0;cursor:pointer}.ds-modus input{margin-top:.3rem;flex:none;width:auto}.ds-modus label{font-weight:400}
+      .ds-warnung{margin:.7rem 0 0;padding:.6rem .8rem;border-radius:10px;border:1px solid #d9a21b;background:rgba(217,162,27,.10)}
+      .ds-fehler{margin:0;padding:.6rem .8rem;border-radius:10px;border:1px solid #e5533d;background:rgba(229,83,61,.10)}
+      .ds-ok{margin:0;padding:.7rem .9rem;border-radius:10px;border:1px solid var(--accent);background:rgba(155,225,93,.10)}.ds-link-knopf{display:inline-block;padding:.45rem .9rem;text-decoration:none}
+      .ds-staende{list-style:none;padding:0;margin:0}.ds-staende li{display:flex;justify-content:space-between;gap:.6rem;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--border)}.ds-staende li:last-child{border-bottom:0}
+      .ds-datei-knopf{display:inline-block;padding:.55rem 1rem;border:1px solid var(--accent);cursor:pointer;margin:0;font-weight:600}
+      .ds-art{font-size:.8rem;color:var(--muted)}.ds-aktionen{display:flex;gap:.4rem;flex:none}</style>
+    <script src="datensicherung-seite.js?v=1"></script>
+
+    <section class="card passende">
+      <h2>Direkt ausrechnen</h2>
+      <ol class="fehler-liste"><li><div><b><a href="heute.html">Cockpit</a></b><span>Dein Grow heute auf einen Blick.</span></div></li><li><div><b><a href="tagebuch.html">Grow-Tagebuch</a></b><span>Werte und Fotos festhalten.</span></div></li><li><div><b><a href="datenschutz.html">Datenschutz</a></b><span>Was gespeichert wird und was nicht.</span></div></li></ol>
+    </section>
+
+    <section class="card faq">
+      <h2>Häufige Fragen</h2>
+      <details><summary>Wo sind meine Grow-Daten gespeichert?</summary><p>Nur in deinem Browser auf diesem Gerät. Es gibt kein Konto und keinen Server mit deinen Daten. Deshalb ist eine Sicherungsdatei wichtig.</p></details>
+      <details><summary>Wie bekomme ich meine Daten auf ein neues Handy?</summary><p>Lade auf dem alten Gerät eine Sicherung mit Fotos herunter, schick dir die Datei zum Beispiel per Mail oder leg sie in deine Cloud. Öffne dann auf dem neuen Handy diese Seite und wähle die Datei unter „Sicherung wiederherstellen“.</p></details>
+      <details><summary>Wird beim Wiederherstellen etwas überschrieben?</summary><p>Nur wenn du „Ersetzen“ wählst. Mit „Ergänzen“ bleibt alles auf dem Gerät, und es kommt nur dazu, was fehlt. In beiden Fällen merkt sich die Seite vorher deinen Stand, damit du es rückgängig machen kannst.</p></details>
+      <details><summary>Wie oft sollte ich sichern?</summary><p>Am besten alle ein bis zwei Wochen und immer vor einem Handywechsel. Im Cockpit erinnert dich die Seite, wenn die letzte Sicherung älter als 14 Tage ist.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wo sind meine Grow-Daten gespeichert?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nur in deinem Browser auf diesem Gerät. Es gibt kein Konto und keinen Server mit deinen Daten. Deshalb ist eine Sicherungsdatei wichtig."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie bekomme ich meine Daten auf ein neues Handy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lade auf dem alten Gerät eine Sicherung mit Fotos herunter, schick dir die Datei zum Beispiel per Mail oder leg sie in deine Cloud. Öffne dann auf dem neuen Handy diese Seite und wähle die Datei unter „Sicherung wiederherstellen“."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wird beim Wiederherstellen etwas überschrieben?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nur wenn du „Ersetzen“ wählst. Mit „Ergänzen“ bleibt alles auf dem Gerät, und es kommt nur dazu, was fehlt. In beiden Fällen merkt sich die Seite vorher deinen Stand, damit du es rückgängig machen kannst."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie oft sollte ich sichern?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Am besten alle ein bis zwei Wochen und immer vor einem Handywechsel. Im Cockpit erinnert dich die Seite, wenn die letzte Sicherung älter als 14 Tage ist."
+      }
+    }
+  ]
+}
+    </script>
+
+  </main>
+
+  <footer>
+    <a href="./">← Alle Rechner</a> · <a href="ratgeber.html">Alle Ratgeber</a> · <a href="ueber-mich.html">Über mich</a><br><br>
+    Grow-Rechner – Informationen für den legalen Eigenanbau gemäß Konsumcannabisgesetz (KCanG), ab 18 Jahren.<br>
+    Alle Angaben ohne Gewähr.
+    <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
+  </footer>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
+  <script src="menue.js?v=44"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
