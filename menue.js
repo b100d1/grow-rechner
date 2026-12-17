@@ -189,7 +189,7 @@
   document.body.appendChild(r);
   // Einmaliger Hinweis „Neu seit deinem letzten Besuch“
   const n = document.createElement("script");
-  n.src = ich.src.replace(/menue\.js(\?.*)?$/, "neuigkeiten.js?v=11"); n.defer = true; document.head.appendChild(n);
+  n.src = ich.src.replace(/menue\.js(\?.*)?$/, "neuigkeiten.js?v=12"); n.defer = true; document.head.appendChild(n);
   // Willkommen beim allerersten Besuch: was die Seite kann, in 3 Schritten
   const wk = document.createElement("script");
   wk.src = ich.src.replace(/menue\.js(\?.*)?$/, "willkommen-tour.js?v=1"); wk.defer = true; document.head.appendChild(wk);

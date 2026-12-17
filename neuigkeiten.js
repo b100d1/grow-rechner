@@ -9,10 +9,11 @@
   "use strict";
   if (window.top !== window.self) return;                       // nicht in Widgets/iframes
   if (document.getElementById("assistent")) return;            // nicht mitten im Grow-Assistenten, kommt beim nächsten Seitenaufruf
-  const STAND = 10;
+  const STAND = 11;
   const KEY = "grow-rechner:neu-gesehen";
   const EN = document.documentElement.lang === "en";
   const LISTE = EN ? [
+    ["🌱", "New plant view in the cockpit", "Your plant at a glance: photo, day, phase, harvest and latest values.", "today.html"],
     ["⚠️", "Early warning in the cockpit", "Your diary values drift off? You'll see it before the plant does.", "today.html"],
     ["⚖️", "Harvest scale", "Grams per watt and per m², compared with your other grows.", "diary.html#ernteKarte"],
     ["🧳", "Vacation check", "Can your plants stay alone? With checklist and a note for your helper.", "vacation-check.html"],
@@ -25,6 +26,7 @@
     ["📏", "Stretch calculator", "Will the plant still fit under the light in flower?", "stretch-calculator.html"],
     ["🔊", "How loud is my tent?", "Measure with your phone, compare with a fridge.", "tent-noise.html"],
   ] : [
+    ["🌱", "Neue Pflanzen-Ansicht im Cockpit", "Deine Pflanze auf einen Blick: Foto, Tag, Phase, Ernte und letzte Werte.", "heute.html"],
     ["⚠️", "Frühwarnung im Cockpit", "Laufen deine Tagebuch-Werte weg, siehst du es, bevor die Pflanze es zeigt.", "heute.html"],
     ["⚖️", "Ernte-Waage", "Gramm pro Watt und pro m², im Vergleich mit deinen anderen Grows.", "tagebuch.html#ernteKarte"],
     ["🧳", "Urlaubs-Check", "Können die Pflanzen allein bleiben? Mit Checkliste und Zettel für die Vertretung.", "urlaubs-check.html"],

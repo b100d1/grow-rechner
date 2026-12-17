@@ -155,6 +155,10 @@
     const letzt = w[w.length - 1];
     const mitKlima = [...w].reverse().find(x => x.temp != null && x.rh != null);
     const licht = letzt && letzt.licht != null ? letzt.licht : null;
+    if (mitKlima) { // für die Status-Karte im Cockpit (cockpit-pflanze.js)
+      window.ZELT_LIVE = { temp: mitKlima.temp, rh: mitKlima.rh, licht, zeit: mitKlima.t };
+      document.dispatchEvent(new CustomEvent("zelt:live", { detail: window.ZELT_LIVE }));
+    }
 
     let stand;
     if (!letzt) stand = `<span class="zj-stand alt">⏳ ${d.da === false ? t("Noch keine Werte. Läuft der Zeltwächter mit Fernblick?", "No readings yet. Is the tent guard running with remote view?") : t("Seit 24 Stunden keine Werte.", "No readings for 24 hours.")}</span>`;

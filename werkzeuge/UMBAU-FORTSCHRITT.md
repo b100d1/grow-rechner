@@ -66,3 +66,8 @@ am Donnerstag 17.12. hier weitermachen (Erinnerung eingeplant).
 - Neue Seite Urlaubs-Check (urlaubs-check.html / en/vacation-check.html, urlaubs-check.js), in Sitemap, llms.txt, Startseiten.
 - Training-Helfer gab es schon (Tagesaufgaben toppen, lst-auto, entlauben mit Skizze).
 - neuigkeiten.js STAND 10, menue.js v43, CACHE v130.
+
+## Runde 7: Pflanzen-Ansicht im Cockpit (17.12.)
+- cockpit-pflanze.js: Knopfleiste, Pflanzenkarte (Name, Foto, Tag/Phase/Ernte, Phasenbalken), „Aktueller Status“, „Nächste Aktion“.
+- Status-Karte mit Umschalter „Live-Sensor“ / „Eingetragen“ (Key grow-rechner:status-quelle). Live kommt vom Zeltwächter (zelt-jetzt.js meldet Event zelt:live / window.ZELT_LIVE) oder direkt per Bluetooth-Thermometer (ble-sensor.js wird bei Bedarf geladen).
+- neuigkeiten STAND 11, menue.js v44, CACHE v131.

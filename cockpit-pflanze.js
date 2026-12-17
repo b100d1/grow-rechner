@@ -26,8 +26,8 @@
   const zahl = (w, st) => w.toLocaleString(EN ? "en-GB" : "de-DE", { minimumFractionDigits: st, maximumFractionDigits: st });
   const datum = d => new Date(d + "T12:00:00").toLocaleDateString(EN ? "en-GB" : "de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
   const kurzDatum = d => d.toLocaleDateString(EN ? "en-GB" : "de-DE", { day: "numeric", month: "short" });
-  const L = n => (EN ? { tagebuch: "diary.html", start: "start-grow.html?aendern", licht: "light-meter.html", duenger: "nutrient-calculator.html", klima: "vpd-calculator.html" }
-    : { tagebuch: "tagebuch.html", start: "grow-starten.html?aendern", licht: "licht-messen.html", duenger: "duenger-rechner.html", klima: "vpd-rechner.html" })[n];
+  const L = n => (EN ? { tagebuch: "diary.html", start: "start-grow.html?aendern", licht: "light-meter.html", duenger: "nutrient-calculator.html", klima: "vpd-calculator.html", waechter: "tent-guard.html" }
+    : { tagebuch: "tagebuch.html", start: "grow-starten.html?aendern", licht: "licht-messen.html", duenger: "duenger-rechner.html", klima: "vpd-rechner.html", waechter: "zeltwaechter.html" })[n];
 
   // ---------- Daten ----------
   const D = lies("grow-rechner:tagebuch2");
@@ -76,7 +76,7 @@
       <div class="cp-drei">
         <div><small>${t("Tag", "Day")}</small><b>${tage + 1}</b><i>${t("Woche", "Week")} ${r.woche}</i></div>
         <div><small>${t("Phase", "Phase")}</small><b>${sicher(r.phase.name)}</b></div>
-        <div><small>${t("Ernte", "Harvest")}</small><b>${bisErnte ? t(`ca. ${bisErnte} Tage`, `approx. ${bisErnte} days`) : t("jetzt", "now")}</b><i>${kurzDatum(ernteTag)}${s.bluete || s.auto ? "" : t(" (geplant)", " (planned)")}</i></div>
+        <div><small>${t("Ernte", "Harvest")}</small><b>${bisErnte ? t(`ca. ${bisErnte} Tage`, `~${bisErnte} days`) : t("jetzt", "now")}</b><i>${kurzDatum(ernteTag)}${s.bluete || s.auto ? "" : t(" (geplant)", " (planned)")}</i></div>
       </div>
       <div class="cp-zeit">${r.phasen.map(ph => `<span style="flex:${ph.bis - ph.von}" class="${ph.k === r.phase.k ? "cp-jetzt" : tage >= ph.bis ? "cp-vorbei" : ""}"></span>`).join("")}</div>
       <p class="cp-keim">${svg("keim", "cp-mini")} ${t("Keimung", "Germination")}: ${datum(s.start)}${s.bluete ? ` · ${t("Blüte seit", "Flowering since")} ${datum(s.bluete)}` : ""}</p>
@@ -90,14 +90,71 @@
   const offen = (() => { const erl = s.erledigt || {}; return r.aufgaben.filter(a => !(erl[a.id] === heute || (a.einmal && erl[a.id])))[0] || null; })();
   const status = document.createElement("section");
   status.className = "cp-status";
-  status.innerHTML = `
+  // Quelle: „live“ (Zeltwächter über Fernblick oder Bluetooth-Thermometer) oder „tagebuch“ (selbst eingetragen).
+  // Gemerkt in grow-rechner:status-quelle; ohne Wahl: live, sobald Live-Werte da sind.
+  const QKEY = "grow-rechner:status-quelle";
+  let wahl = null; try { wahl = localStorage.getItem(QKEY); } catch (e) {}
+  let live = null, bleStatus = "", ble = null;
+  const svp = x => 0.6108 * Math.exp(17.27 * x / (x + 237.3));
+  const vpdW = (tc, rh) => Math.max(0, svp(tc - 2) - svp(tc) * rh / 100);
+  const vorMin = ms => { const m = Math.round((Date.now() - ms) / 60e3); return m <= 0 ? t("gerade eben", "just now") : m < 90 ? t(`vor ${m} Min.`, `${m} min ago`) : t(`vor ${Math.round(m / 60)} Std.`, `${Math.round(m / 60)} h ago`); };
+  const quelle = () => wahl || (live ? "live" : "tagebuch");
+  const knopf = (href, text) => `<a class="cp-mess" href="${href}">${text}</a>`;
+  function malen() {
+    const q = quelle(), tb = t("aus dem Tagebuch", "from your diary");
+    const vonTb = e => e ? `${vor(e.datum)}${q === "live" ? " · " + tb : ""}` : "";
+    const z = (sym, titel, inhalt, unter, kn) => `<li><span class="cp-sym" aria-hidden="true">${sym}</span><div><small>${titel}</small><b>${inhalt}</b>${unter ? `<i>${unter}</i>` : ""}</div>${kn}</li>`;
+    const leer = `<span class="cp-punkt"></span>${t("Keine Daten", "No data")}`;
+    let klima, licht;
+    if (q === "live") {
+      if (live) {
+        const quelleName = live.von === "ble" ? t("Bluetooth", "Bluetooth") : t("Zeltwächter", "Tent guard");
+        const alt = Date.now() - live.zeit > 15 * 60e3;
+        klima = z("🌡️", t("Klima", "Climate"), `${zahl(live.temp, 1)} °C · ${zahl(live.rh, 0)} % · VPD ${zahl(vpdW(live.temp, live.rh), 2)}`,
+          `<span class="cp-live${alt ? " alt" : ""}"></span>${alt ? "" : "Live · "}${quelleName} · ${vorMin(live.zeit)}`, knopf(L("klima"), "VPD"));
+        licht = live.licht != null
+          ? z("☀️", t("Licht", "Light"), live.licht ? t("Lampe an", "Light on") : t("Lampe aus", "Light off"), (li ? `PPFD ${zahl(li.ppfd, 0)} · ` : "") + vonTb(li) , knopf(L("licht"), "✦ " + t("Messen", "Measure")))
+          : z("☀️", t("Licht", "Light"), li ? `PPFD ${zahl(li.ppfd, 0)}` : leer, vonTb(li), knopf(L("licht"), "✦ " + t("Messen", "Measure")));
+      } else {
+        klima = z("🌡️", t("Klima", "Climate"), bleStatus ? sicher(bleStatus) : `<span class="cp-punkt"></span>${t("Kein Live-Sensor verbunden", "No live sensor connected")}`,
+          `<a href="${L("waechter")}">${t("Zeltwächter einrichten", "Set up tent guard")}</a>`, `<button type="button" class="cp-mess" data-cpq="ble">🔵 ${t("Verbinden", "Connect")}</button>`);
+        licht = z("☀️", t("Licht", "Light"), li ? `PPFD ${zahl(li.ppfd, 0)}` : leer, vonTb(li), knopf(L("licht"), "✦ " + t("Messen", "Measure")));
+      }
+    } else {
+      klima = z("🌡️", t("Klima", "Climate"), kl ? wert(kl, [["temp", "", 1, " °C"], ["rf", "", 0, " %"]]) : leer, vonTb(kl), knopf(kl ? L("klima") : L("tagebuch"), kl ? "VPD" : t("Eintragen", "Add")));
+      licht = z("☀️", t("Licht", "Light"), li ? `PPFD ${zahl(li.ppfd, 0)}` : leer, vonTb(li), knopf(L("licht"), "✦ " + t("Messen", "Measure")));
+    }
+    const wasser = z("💧", t("Wasser & Nährstoffe", "Water & nutrients"), wa ? wert(wa, [["wasser", "", 1, " l"], ["ec", "EC", 1, ""], ["ph", "pH", 1, ""]]) : leer, vonTb(wa), knopf(wa ? L("duenger") : L("tagebuch"), wa ? t("Dünger", "Feed") : t("Eintragen", "Add")));
+    const unter = q === "live" ? (live ? t("Live vom Sensor im Zelt", "Live from the sensor in your tent") : t("Verbinde einen Sensor für Live-Werte", "Connect a sensor for live readings"))
+      : (kl || li || wa ? t("Letzte Werte aus deinem Tagebuch", "Latest values from your diary") : t("Noch keine Messdaten", "No readings yet"));
+    status.innerHTML = `
     <div class="cp-kopf"><span class="cp-puls" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span>
-      <div><h3>${t("Aktueller Status", "Current status")}</h3><small>${kl || li || wa ? t("Letzte Werte aus deinem Tagebuch", "Latest values from your diary") : t("Noch keine Messdaten", "No readings yet")}</small></div></div>
-    <ul>
-      ${zeile("🌡️", t("Klima", "Climate"), kl, [["temp", "", 1, " °C"], ["rf", "", 0, " %"]], `<a class="cp-mess" href="${kl ? L("klima") : L("tagebuch")}">${kl ? t("VPD", "VPD") : t("Eintragen", "Add")}</a>`)}
-      ${zeile("☀️", t("Licht", "Light"), li, [["ppfd", "PPFD", 0, ""]], `<a class="cp-mess" href="${L("licht")}">✦ ${t("Messen", "Measure")}</a>`)}
-      ${zeile("💧", t("Wasser & Nährstoffe", "Water & nutrients"), wa, [["wasser", "", 1, " l"], ["ec", "EC", 1, ""], ["ph", "pH", 1, ""]], `<a class="cp-mess" href="${wa ? L("duenger") : L("tagebuch")}">${wa ? t("Dünger", "Feed") : t("Eintragen", "Add")}</a>`)}
-    </ul>`;
+      <div><h3>${t("Aktueller Status", "Current status")}</h3><small>${unter}</small></div></div>
+    <div class="cp-quelle" role="group" aria-label="${t("Welche Werte zeigen?", "Which values to show?")}">
+      <button type="button" data-cpq="live" aria-pressed="${q === "live"}">📡 ${t("Live-Sensor", "Live sensor")}</button>
+      <button type="button" data-cpq="tagebuch" aria-pressed="${q === "tagebuch"}">✍️ ${t("Eingetragen", "My entries")}</button>
+    </div>
+    <ul>${klima}${licht}${wasser}</ul>`;
+  }
+  malen();
+  status.addEventListener("click", async e => {
+    const b = e.target.closest("[data-cpq]"); if (!b) return;
+    const k = b.dataset.cpq;
+    if (k === "live" || k === "tagebuch") { wahl = k; try { localStorage.setItem(QKEY, k); } catch (x) {} malen(); return; }
+    if (k === "ble") {
+      if (!window.BLE_SENSOR) await new Promise(ok => { const sc = document.createElement("script"); sc.src = (EN ? "../" : "") + "ble-sensor.js?v=1"; sc.onload = sc.onerror = ok; document.head.appendChild(sc); });
+      if (!window.BLE_SENSOR) return;
+      if (ble) ble.trennen();
+      ble = await window.BLE_SENSOR.verbinden({ en: EN,
+        beiWert: (temp, rh) => { live = { von: "ble", temp, rh, licht: live && live.von === "fern" ? live.licht : null, zeit: Date.now() }; bleStatus = ""; malen(); },
+        beiStatus: (text, ok) => { if (!ok && !live) { bleStatus = text; malen(); } } });
+    }
+  });
+  // Live-Werte vom Zeltwächter (zelt-jetzt.js meldet sie, sobald es sie geholt hat). Bluetooth hat Vorrang.
+  const fernNehmen = d => { if (!d || d.temp == null || (live && live.von === "ble")) return; live = { von: "fern", temp: d.temp, rh: d.rh, licht: d.licht, zeit: d.zeit }; malen(); };
+  document.addEventListener("zelt:live", e => fernNehmen(e.detail));
+  fernNehmen(window.ZELT_LIVE);
+  setInterval(() => { if (live && quelle() === "live") malen(); }, 60e3);
   const aktion = document.createElement("a");
   aktion.className = "cp-aktion"; aktion.href = "#ggPlatz";
   aktion.innerHTML = `<span class="cp-sym" aria-hidden="true">📅</span><div><small>${t("Nächste Aktion", "Next action")}</small><b>${offen ? sicher(offen.titel) : t("Für heute ist alles erledigt", "All done for today")}</b></div><span aria-hidden="true">›</span>`;
@@ -138,7 +195,7 @@
   st.textContent = `
     .cp-an .gg-kopf{display:none}
     .cp-wrap{position:relative;margin:0 0 1rem}
-    .cp-leiste{display:flex;justify-content:flex-end;gap:.15rem;margin:0 0 .7rem auto;width:max-content;padding:.3rem .5rem;border-radius:999px;background:var(--card2,#18261c);border:1px solid var(--border)}
+    .cp-leiste{display:flex;justify-content:flex-end;gap:.15rem;margin:0 0 .7rem auto;width:max-content;padding:.3rem .5rem;border-radius:999px;background:var(--card,#18261c);border:1px solid var(--border)}
     .cp-leiste a,.cp-leiste button{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;border:0;background:transparent;color:var(--text);cursor:pointer;padding:0}
     .cp-leiste a:hover,.cp-leiste button:hover{background:rgba(155,225,93,.12);color:var(--accent)}
     .cp-leiste svg{width:22px;height:22px}
@@ -167,9 +224,16 @@
     .cp-status li:last-child{border-bottom:0;padding-bottom:0}
     .cp-sym{font-size:1.15rem;text-align:center}
     .cp-status small,.cp-aktion small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-    .cp-status b{display:block;font-size:1rem;margin-top:.1rem}.cp-status i{font-style:normal;font-size:.78rem;color:var(--muted)}
+    .cp-status b{display:block;font-size:1rem;margin-top:.1rem}.cp-status i{display:block;font-style:normal;font-size:.78rem;line-height:1.4;margin-top:.15rem;color:var(--muted)}
     .cp-punkt{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--muted);margin:0 .45rem .15rem 0}
     .cp-mess{font-size:.82rem;font-weight:700;color:var(--accent);text-decoration:none;padding:.35rem .75rem;border-radius:999px;background:rgba(155,225,93,.12);white-space:nowrap}
+    .cp-quelle{display:grid;grid-template-columns:1fr 1fr;gap:.3rem;margin:.8rem 0 .2rem;padding:.25rem;border-radius:999px;background:rgba(155,225,93,.08);border:1px solid var(--border)}
+    .cp-quelle button{border:0;border-radius:999px;padding:.5rem .4rem;font:inherit;font-size:.85rem;font-weight:700;background:transparent;color:var(--muted);cursor:pointer}
+    .cp-quelle button[aria-pressed="true"]{background:var(--accent);color:#0d1a10}
+    :root[data-theme="light"] .cp-quelle button[aria-pressed="true"]{color:#fff}
+    .cp-status i a{color:var(--accent)}
+    button.cp-mess{border:0;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
+    .cp-live{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4cd964;box-shadow:0 0 6px #4cd964;margin:0 .4rem .1rem 0}.cp-live.alt{background:#e0a84f;box-shadow:none}
     .cp-aktion{display:grid;grid-template-columns:1.8rem 1fr auto;gap:.6rem;align-items:center;padding:.85rem 1.1rem;margin:0 0 1.4rem;border-radius:18px;background:var(--card,#131d16);border:1px solid var(--border);color:var(--text);text-decoration:none}
     .cp-aktion b{display:block;margin-top:.1rem}.cp-aktion>span:last-child{font-size:1.4rem;color:var(--muted)}
     .cp-ueber{margin:0 0 .6rem;font-size:1.2rem}
