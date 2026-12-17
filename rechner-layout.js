@@ -96,26 +96,55 @@
   main.addEventListener("click", e => { if (e.target.closest(".segment button, .segment-knopf") && eingaben.some(k => k.contains(e.target))) { benutzt = true; setTimeout(aktualisieren, 60); } });
   leiste.addEventListener("click", () => { ergebnis.scrollIntoView({ behavior: "smooth", block: "start" }); leiste.hidden = true; });
 
-  // ---------- 3. Lange Erklärtexte unter dem Ergebnis zuklappen ----------
-  // Nur reine Textkarten (keine Eingaben, Tabellen, Grafiken, keine per Skript gefüllten Bereiche).
-  // FAQ, Passt dazu, Empfehlungen und Newsletter bleiben, wie sie sind. Der Text bleibt im HTML (für Suchmaschinen).
-  const AUSNAHMEN = ".faq, .passende, .passt-dazu, .nl-hinweis, [data-newsletter], #empfehlungen, .ergebnis, .teilen-box, [hidden]";
+  // ---------- 3. Ordnung unter dem Ergebnis ----------
+  // Statt vieler loser Karten zwei aufgeräumte Bereiche mit aufklappbaren Punkten:
+  //   🧰 Mehr Werkzeuge  = Zusatz-Werkzeuge mit Eingaben (z. B. Gießwasser, Dünger-Vorrat)
+  //   📚 Gut zu wissen   = Erklärtexte und Häufige Fragen
+  // Ausrüstung (Anzeige), Newsletter, Passende Rechner und Teilen bleiben eigene Karten am Ende.
+  // Karten werden nur verschoben (gleiche Elemente, IDs bleiben), Texte bleiben im HTML.
+  const BLEIBT = ".passende, .passt-dazu, .nl-hinweis, [data-newsletter], #empfehlungen, .empfehlungen, .ergebnis, .teilen-box, .rl-gruppe";
   const stil = document.createElement("style");
-  stil.textContent = `.rl-zu > .rl-weg{display:none!important}.rl-mehr{display:inline-flex;align-items:center;gap:.3rem;margin:.6rem 0 0;padding:.45rem .9rem;border-radius:999px;border:1px solid var(--border);background:none;color:var(--accent);font:inherit;font-weight:600;cursor:pointer}`;
+  stil.textContent = `.rl-gruppe>h2{margin:0 0 .3rem}.rl-gruppe>.rl-unter{margin:0 0 .8rem;color:var(--muted);font-size:.9rem}
+    .rl-akk{border-top:1px solid var(--border)}.rl-akk:last-child{border-bottom:1px solid var(--border)}
+    .rl-akk>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.6rem;padding:.95rem .2rem;font-weight:700;font-size:1.02rem}
+    .rl-akk>summary::-webkit-details-marker{display:none}
+    .rl-akk>summary::after{content:"";margin-left:auto;width:.55rem;height:.55rem;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);transition:transform .2s;flex:none}
+    .rl-akk[open]>summary::after{transform:rotate(-135deg)}
+    .rl-akk>.rl-inhalt{padding:0 .2rem 1rem}.rl-akk>.rl-inhalt>:first-child{margin-top:0}
+    .rl-akk>.rl-inhalt .card{background:none;border:0;box-shadow:none;padding:0;margin:0}`;
   document.head.appendChild(stil);
+  const werkzeuge = [], wissen = [];
   for (let el = ergebnis.nextElementSibling; el; el = el.nextElementSibling) {
-    if (!el.matches("section.card") || el.matches(AUSNAHMEN)) continue;
-    if (el.querySelector("input, select, textarea, button, canvas, table, svg, iframe, img, [id]")) continue;
-    if (el.innerText.length < 500) continue;
-    const kinder = [...el.children];
-    const erstesP = kinder.findIndex((k, i) => i > 0 && k.matches("p, ul, ol"));
-    if (erstesP < 0 || erstesP >= kinder.length - 1) continue;
-    kinder.slice(erstesP + 1).forEach(k => k.classList.add("rl-weg"));
-    el.classList.add("rl-zu");
-    const knopf = document.createElement("button");
-    knopf.type = "button"; knopf.className = "rl-mehr"; knopf.setAttribute("aria-expanded", "false");
-    knopf.textContent = EN ? "Read more ▾" : "Mehr erfahren ▾";
-    knopf.addEventListener("click", () => { el.classList.remove("rl-zu"); knopf.remove(); });
-    el.appendChild(knopf);
+    if (!el.matches("section.card") || el.matches(BLEIBT) || el.hidden) continue;
+    const h = el.querySelector(":scope > h2, :scope > h3");
+    if (!h) continue;
+    if (el.matches(".faq")) wissen.push(el);
+    else if (el.querySelector("input, select, textarea, button:not(.rl-mehr)")) werkzeuge.push(el);
+    else wissen.push(el);
   }
+  function gruppe(liste, titel, unter, offenWenn) {
+    if (liste.length < 2) return;   // eine einzelne Karte bleibt, wie sie ist
+    const g = document.createElement("section");
+    g.className = "card rl-gruppe";
+    g.innerHTML = `<h2>${titel}</h2><p class="rl-unter">${unter}</p>`;
+    liste[0].before(g);
+    for (const karte of liste) {
+      const h = karte.querySelector(":scope > h2, :scope > h3");
+      const d = document.createElement("details");
+      d.className = "rl-akk";
+      if (karte.id) d.dataset.von = karte.id;
+      const s = document.createElement("summary");
+      s.innerHTML = h.innerHTML;
+      const inhalt = document.createElement("div");
+      inhalt.className = "rl-inhalt";
+      h.remove();
+      inhalt.append(karte);   // Karte selbst wandert mit (Skripte und IDs bleiben gültig)
+      d.append(s, inhalt);
+      if (offenWenn && offenWenn(karte)) d.open = true;
+      g.appendChild(d);
+    }
+  }
+  const genutzt = k => { try { return k.id && Object.keys(localStorage).some(x => x.toLowerCase().includes(k.id.replace(/Karte$/, "").toLowerCase())); } catch (e) { return false; } };
+  gruppe(werkzeuge, EN ? "🧰 More tools" : "🧰 Mehr Werkzeuge", EN ? "Extras for this calculator. Tap to open." : "Extras zu diesem Rechner. Antippen zum Aufklappen.", genutzt);
+  gruppe(wissen, EN ? "📚 Good to know" : "📚 Gut zu wissen", EN ? "Explanations and common questions." : "Erklärungen und häufige Fragen.");
 })();

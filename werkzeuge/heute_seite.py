@@ -53,7 +53,8 @@ def inhalt(en):
     <script src="{p}cockpit-extras.js?v=1"></script>
     <script src="{p}cockpit-pflanze.js?v=2"></script>
     {'<script src="../einheiten.js?v=1"></script>' if en else ''}
-    <script src="{p}zelt-jetzt.js?v=3"></script>'''
+    <script src="{p}zelt-jetzt.js?v=3"></script>
+    <script src="{p}cockpit-ordnung.js?v=1"></script>'''
 
 
 SEITEN = [

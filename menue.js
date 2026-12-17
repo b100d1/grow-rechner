@@ -181,7 +181,7 @@
   document.body.appendChild(s);
   // Rechner-Layout: zweispaltig am PC, Ergebnis-Leiste auf dem Handy
   const r = document.createElement("script");
-  r.src = ich.src.replace(/menue\.js(\?.*)?$/, "rechner-layout.js?v=2"); r.defer = true;
+  r.src = ich.src.replace(/menue\.js(\?.*)?$/, "rechner-layout.js?v=3"); r.defer = true;
   const w = document.createElement("script");
   w.src = ich.src.replace(/menue\.js(\?.*)?$/, "wegweiser.js?v=7"); w.defer = true; document.head.appendChild(w);
   const a = document.createElement("script");

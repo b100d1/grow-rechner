@@ -114,3 +114,10 @@ body.neu-start .gg-mail { background: var(--card2); }
 body.neu-start .gg-liste .gg-skizze { background: #e9f2ea; }
 .n-reihe[hidden] { display: none; }
 body.neu-start header.n-held { max-width: none; margin: 0; text-align: left; background: none; border: 0; border-radius: 0; }
+
+/* Am meisten genutzt + Alle Werkzeuge mit Reitern */
+.n-top .n-kachel { border-color: rgba(155,225,93,.35); }
+.n-alle-titel { margin: 2.2rem 0 .2rem; font-size: 1.5rem; }
+.n-sprung a.n-aktiv { background: var(--accent); border-color: var(--accent); color: #0b120d; }
+.n-reiter-an .n-gruppe.n-aus { display: none; }
+@media (min-width: 1000px) { .n-top .n-reihe { grid-template-columns: repeat(6, 1fr); } }

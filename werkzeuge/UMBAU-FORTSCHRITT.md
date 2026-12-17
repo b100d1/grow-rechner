@@ -77,3 +77,8 @@ am Donnerstag 17.12. hier weitermachen (Erinnerung eingeplant).
 - cockpit-pflanze.js: Knopfleiste, Pflanzenkarte (Name, Foto, Tag/Phase/Ernte, Phasenbalken), „Aktueller Status“, „Nächste Aktion“.
 - Status-Karte mit Umschalter „Live-Sensor“ / „Eingetragen“ (Key grow-rechner:status-quelle). Live kommt vom Zeltwächter (zelt-jetzt.js meldet Event zelt:live / window.ZELT_LIVE) oder direkt per Bluetooth-Thermometer (ble-sensor.js wird bei Bedarf geladen).
 - neuigkeiten STAND 11, menue.js v44, CACHE v132.
+
+## 17.12.: Seite übersichtlicher („nicht so zusammengewürfelt“)
+- Rechner (rechner-layout.js v3): unter dem Ergebnis nur noch 2 Bereiche mit Aufklappern: 🧰 Mehr Werkzeuge (Karten mit Eingaben) und 📚 Gut zu wissen (Text + FAQ). Ausrüstung, Newsletter, Passende Rechner, Teilen bleiben.
+- Cockpit (cockpit-ordnung.js, läuft zuletzt): feste Reihenfolge Pflanze, Heute zu tun, EIN Klima-Block, Schnellzugriff + Passt gerade, Zwilling + Countdown nebeneinander, Erinnerungen. „Nächste Aktion“ entfällt, Symbolleiste beschriftet, Überschriften einheitlich.
+- Startseite: „⭐ Am meisten genutzt“ (6 Rechner), darunter „🧰 Alle Werkzeuge“ mit Reitern (ein Bereich sichtbar, gemerkt in grow-rechner:start-reiter), „Dein Grow & Genetik“ aufgeteilt in Grow begleiten, Genetik, Für Vereine (nur DE). start-neu.js v6, css v3. PC-Höhe 4364 → 2899 px.
