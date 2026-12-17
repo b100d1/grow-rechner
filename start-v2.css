@@ -1,0 +1,140 @@
+/* ============================================================
+   GROW-RECHNER – Startseite v2: ruhiger, mobil zuerst
+   Ein Raster für alle Abstände (8er-Schritte), eine Überschriften-Stufe pro Bereich,
+   keine angeschnittenen Querscroll-Reihen, ein klarer Haupt-Knopf pro Karte.
+   Nutzt die Farben aus style.css (--bg, --card, --border, --text, --muted, --accent).
+   ============================================================ */
+.s2 { --r: 18px; --luft: 2.5rem; }
+.s2 .s2-held, .s2 .s2-main { max-width: 680px; margin-inline: auto; padding-inline: 16px; box-sizing: border-box; }
+
+/* ---------- Kopf ---------- */
+.s2-held { position: relative; padding-top: 1.75rem; padding-bottom: .5rem; }
+.s2-glow { position: absolute; inset: -40px -10% auto; height: 260px; pointer-events: none; z-index: -1;
+  background: radial-gradient(60% 70% at 20% 30%, rgba(155,225,93,.16), transparent 70%); }
+.s2-held h1 { font-family: var(--serif, "Fraunces", Georgia, serif); font-size: clamp(2rem, 8.5vw, 2.75rem); line-height: 1.05; letter-spacing: -.02em; margin: 0; }
+.s2-held h1 span { display: block; background: linear-gradient(90deg, #9be15d, #d7f5a8 55%, #b197fc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.s2-unter { margin: .75rem 0 1.25rem; color: var(--muted); font-size: 1rem; line-height: 1.5; max-width: 34ch; }
+
+.s2-suche { position: relative; }
+.s2-suche > svg { position: absolute; left: 1rem; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+.s2-suche input { width: 100%; box-sizing: border-box; height: 52px; padding: 0 1rem 0 2.9rem; border-radius: 16px; border: 1px solid var(--border); background: var(--card); color: var(--text); font: inherit; font-size: 1rem; }
+.s2-suche input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(155,225,93,.18); }
+.s2-treffer { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 30; max-height: 60vh; overflow: auto; border-radius: 16px; border: 1px solid var(--border); background: var(--card); box-shadow: 0 18px 40px rgba(0,0,0,.45); padding: .35rem; }
+.s2-treffer a { display: block; padding: .7rem .8rem; border-radius: 12px; color: var(--text); text-decoration: none; }
+.s2-treffer a b { display: block; font-weight: 700; }
+.s2-treffer a small { color: var(--muted); }
+.s2-treffer a:hover, .s2-treffer a.aktiv { background: rgba(155,225,93,.1); }
+
+.s2-schnell { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-top: .75rem; }
+.s2-schnell a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; min-height: 72px; padding: .6rem .3rem; border-radius: 14px; border: 1px solid var(--border); background: var(--card); color: var(--text); text-decoration: none; font-size: .85rem; font-weight: 600; text-align: center; line-height: 1.2; }
+.s2-schnell a span { font-size: 1.35rem; }
+.s2-schnell a:active, .s2-schnell a:hover { border-color: var(--accent); }
+
+/* ---------- Bereiche ---------- */
+.s2-main { padding-bottom: 1rem; }
+.s2-block { margin-top: var(--luft); }
+.s2-kopfzeile { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: .9rem; }
+.s2-kopfzeile h2 { margin: 0; font-family: var(--serif, "Fraunces", Georgia, serif); font-size: 1.35rem; line-height: 1.2; letter-spacing: -.01em; }
+.s2-kopfzeile p { flex-basis: 100%; margin: .2rem 0 0; color: var(--muted); font-size: .9rem; }
+.s2-kopfzeile a { color: var(--accent); font-weight: 600; text-decoration: none; font-size: .95rem; }
+
+.s2-knopf { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 48px; padding: 0 1.2rem; border-radius: 14px; background: var(--accent); color: #0b120d !important; font-weight: 700; text-decoration: none; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.s2-knopf.s2-leise { background: transparent; color: var(--accent) !important; border: 1px solid var(--border); }
+.s2-voll { width: 100%; box-sizing: border-box; }
+
+/* ---------- Dein Bereich (Grow + Favoriten) ---------- */
+.s2-du { margin-top: 1.5rem; display: grid; gap: .75rem; }
+.s2-start, .s2-grow, .s2-fav { border-radius: var(--r); border: 1px solid var(--border); background: var(--card); padding: 1.1rem; }
+.s2-start { display: grid; gap: 1rem; border-color: rgba(155,225,93,.4); background: linear-gradient(160deg, rgba(155,225,93,.1), var(--card) 60%); }
+.s2-start b { font-size: 1.1rem; }
+.s2-start p { margin: .35rem 0 0; color: var(--muted); font-size: .95rem; line-height: 1.5; }
+.s2-grow { border-color: rgba(155,225,93,.45); background: linear-gradient(160deg, rgba(155,225,93,.12), var(--card) 65%); }
+.s2-grow-kopf { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-size: .8rem; color: var(--muted); font-weight: 600; letter-spacing: .02em; }
+.s2-grow-tag { margin: .35rem 0 .2rem; font-family: var(--serif, "Fraunces", Georgia, serif); font-size: 1.55rem; line-height: 1.15; }
+.s2-grow-tag span { color: var(--accent); }
+.s2-grow-ernte { color: var(--muted); font-size: .92rem; }
+.s2-balken { height: 8px; border-radius: 4px; background: rgba(255,255,255,.08); overflow: hidden; margin: .8rem 0; }
+.s2-balken i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #9be15d, #d7f5a8); }
+.s2-heute { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+.s2-heute span { padding: .3rem .7rem; border-radius: 999px; font-size: .85rem; font-weight: 600; background: rgba(255,255,255,.06); border: 1px solid var(--border); }
+.s2-heute .s2-wichtig { background: rgba(106,168,255,.14); border-color: rgba(106,168,255,.45); }
+.s2-fav-kopf { display: flex; justify-content: space-between; align-items: center; margin-bottom: .7rem; }
+.s2-fav-kopf b { font-size: 1rem; }
+.s2-fav-kopf button { background: none; border: 0; color: var(--accent); font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; padding: .2rem; }
+.s2-fav-liste { display: flex; flex-wrap: wrap; gap: .5rem; }
+.s2-fav-liste a { position: relative; display: inline-flex; align-items: center; gap: .4rem; min-height: 40px; padding: 0 .9rem; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,.03); color: var(--text); text-decoration: none; font-size: .92rem; font-weight: 600; }
+.s2-fav-liste a .s2-weg { display: none; margin-left: .2rem; color: var(--muted); }
+.s2-fav.s2-bearbeiten .s2-fav-liste a .s2-weg { display: inline; }
+.s2-fav.s2-bearbeiten .s2-fav-liste a { border-style: dashed; }
+
+/* ---------- Karten im Raster (keine angeschnittenen Reihen) ---------- */
+.s2-raster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.s2-karte { display: flex; flex-direction: column; gap: .35rem; min-height: 116px; padding: .95rem; border-radius: 16px; border: 1px solid var(--border); background: var(--card); color: var(--text) !important; text-decoration: none; }
+.s2-karte:hover { border-color: var(--accent); }
+.s2-karte b { font-size: .98rem; line-height: 1.25; }
+.s2-karte .n-text { color: var(--muted); font-size: .82rem; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.s2-sym { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 10px; background: rgba(155,225,93,.1); color: var(--accent); }
+.s2-sym svg { width: 20px; height: 20px; }
+
+/* ---------- Alle Werkzeuge: Themen zum Aufklappen ---------- */
+.s2-themen { border-radius: var(--r); border: 1px solid var(--border); background: var(--card); overflow: hidden; }
+.s2-thema + .s2-thema { border-top: 1px solid var(--border); }
+.s2-thema > summary { list-style: none; display: flex; align-items: center; gap: .8rem; padding: 1rem 1.1rem; cursor: pointer; min-height: 64px; box-sizing: border-box; }
+.s2-thema > summary::-webkit-details-marker { display: none; }
+.s2-emo { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 12px; background: rgba(255,255,255,.05); font-size: 1.25rem; }
+.s2-zt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .15rem; }
+.s2-zt b { font-size: 1rem; line-height: 1.25; }
+.s2-zt small, .s2-zt .n-text { color: var(--muted); font-size: .84rem; line-height: 1.35; }
+.s2-plus { position: relative; width: 14px; height: 14px; flex: none; }
+.s2-plus::before, .s2-plus::after { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; border-radius: 2px; background: var(--accent); transition: transform .2s; }
+.s2-plus::after { transform: rotate(90deg); }
+.s2-thema[open] .s2-plus::after { transform: rotate(0); }
+.s2-thema[open] > summary { background: rgba(155,225,93,.05); }
+.s2-thema-inhalt { padding: .3rem .6rem .9rem; }
+.s2-liste { list-style: none; margin: 0; padding: 0; }
+.s2-zeile, .s2-diagnose { display: flex; align-items: center; gap: .8rem; padding: .7rem .5rem; border-radius: 12px; color: var(--text) !important; text-decoration: none; }
+.s2-zeile:hover, .s2-diagnose:hover { background: rgba(255,255,255,.04); }
+.s2-pfeil { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.s2-diagnose { border: 1px solid rgba(241,195,107,.4); background: rgba(241,195,107,.06); margin: .3rem .3rem .6rem; padding: .85rem; }
+.s2-chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0 .3rem; }
+.s2-chips a { padding: .4rem .75rem; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); text-decoration: none; font-size: .85rem; }
+.s2-text { padding: 0 1.1rem 1rem; color: var(--text); font-size: .95rem; line-height: 1.6; }
+
+/* ---------- Neu & Ratgeber: ruhige Listen ---------- */
+.s2-neu, .s2-artikel { list-style: none; margin: 0; padding: 0; border-radius: var(--r); border: 1px solid var(--border); background: var(--card); overflow: hidden; }
+.s2-neu li + li, .s2-artikel li + li { border-top: 1px solid var(--border); }
+.s2-neu-zeile { display: flex; align-items: center; gap: .8rem; padding: .95rem 1.1rem; color: var(--text) !important; text-decoration: none; font-size: .95rem; }
+.s2-punkt { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(155,225,93,.15); flex: none; }
+.s2-neu-zeile span:nth-child(2) { flex: 1; }
+.s2-artikel .n-artikel { display: grid; grid-template-columns: 1fr auto; column-gap: .8rem; align-items: center; padding: .95rem 1.1rem; color: var(--text) !important; text-decoration: none; }
+.s2-artikel .n-artikel small { grid-column: 1; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--violett, #b197fc); }
+.s2-artikel .n-artikel b { grid-column: 1; font-size: .98rem; line-height: 1.3; }
+.s2-artikel .n-artikel .s2-pfeil { grid-column: 2; grid-row: 1 / span 2; }
+
+/* ---------- Newsletter: Text oben, Knopf darunter ---------- */
+.s2-nl { margin-top: var(--luft); padding: 1.25rem 1.1rem; border-radius: var(--r); border: 1px solid var(--border); background: linear-gradient(160deg, rgba(177,151,252,.1), var(--card) 60%); }
+.s2-nl-kopf { display: flex; align-items: center; gap: .6rem; font-size: 1.1rem; }
+.s2-nl-kopf span { font-size: 1.5rem; }
+.s2-nl p { margin: .5rem 0 1rem; color: var(--muted); font-size: .95rem; line-height: 1.5; }
+
+/* ---------- Kopfleiste: „Cockpit“ steht auf dem Handy schon unten in der App-Leiste ---------- */
+@media (max-width: 699px) { .s2 .kopfleiste .nav-links a[href$="heute.html"], .s2 .kopfleiste .nav-links a[href$="today.html"] { display: none; } }
+
+/* ---------- Größere Bildschirme ---------- */
+@media (min-width: 700px) {
+  .s2 .s2-held, .s2 .s2-main { max-width: 1040px; }
+  .s2-raster { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .s2-du { grid-template-columns: 1.3fr 1fr; align-items: start; }
+  .s2-start { grid-template-columns: 1fr auto; align-items: center; }
+  .s2-start .s2-voll { width: auto; }
+  .s2-schnell { max-width: 520px; }
+  .s2-nl { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 1.5rem; }
+  .s2-nl p { margin-bottom: 0; } .s2-nl .s2-voll { width: auto; grid-row: 1 / span 2; grid-column: 2; }
+}
+@media (min-width: 1000px) {
+  .s2-raster { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .s2-themen { display: grid; grid-template-columns: 1fr 1fr; }
+  .s2-thema + .s2-thema { border-top: 0; }
+  .s2-thema { border-bottom: 1px solid var(--border); }
+  .s2-thema:nth-child(odd) { border-right: 1px solid var(--border); }
+}

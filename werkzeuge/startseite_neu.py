@@ -266,5 +266,122 @@ def bauen(L):
     print("geschrieben:", L["ziel"])
 
 
-for sprache in (DE, EN):
-    bauen(sprache)
+
+# ---------------------------------------------------------------- Startseite v2 (ruhiger, mobil zuerst)
+def bauen_v2(L, ziel):
+    """Neue Startseite: Kopf mit Suche + 3 Schnellaufgaben, persönlicher Bereich (Grow + Favoriten),
+    Beliebte Rechner als 2er-Raster, Alle Werkzeuge als aufklappbare Themen, Neu, Ratgeber, Newsletter, Über uns."""
+    src = (ROOT / "werkzeuge" / L["quelle"]).read_text(encoding="utf-8")
+    kopf = src[:src.index("</head>")]
+    kopf = re.sub(r'\s*<link rel="stylesheet" href="(\.\./)?start-neu\.css[^"]*">', "", kopf)
+    if ziel != L["ziel"]:
+        kopf = kopf.replace("<head>", '<head>\n  <meta name="robots" content="noindex">', 1)
+    nav = re.search(r'  <nav class="kopfleiste".*?</nav>\n', src, re.S).group(0)
+    fuss = re.search(r'  <footer>.*?</footer>\n', src, re.S).group(0)
+    ende_fuss = src.index("</footer>") + len("</footer>\n")
+    skripte = src[ende_fuss:src.index("</body>")]
+    skripte = re.sub(r'\s*<script src="(\.\./)?(start-neu|startseite)\.js[^"]*"></script>', "", skripte)
+    symbol = {m.group(1): m.group(2) for m in re.finditer(r'<a class="kachel[^"]*" href="([^"]+)">\s*<div class="symbol">(.*?)</div>', src, re.S)}
+    for neu, alt in L["extra_symbole"].items():
+        symbol[neu] = symbol.get(alt, "")
+    symbol["kreuzung.html"] = symbol["cross-planner.html"] = KREUZ_SVG
+    for href, k in NEU_ZUORDNUNG.items():
+        symbol.setdefault(href, NEU_SYMBOLE[k])
+    def abschnitt(titel):
+        m = re.search(r'    <section class="card"[^>]*>\s*<h2>' + re.escape(titel) + r'.*?</section>\n', src, re.S)
+        return re.sub(r'^\s*<section class="card"[^>]*>\s*<h2>.*?</h2>', "", m.group(0), flags=re.S).replace("</section>", "").strip()
+    en = L is EN
+    t = lambda de, e: e if en else de
+    PFEIL = '<svg class="s2-pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>'
+    karte = lambda h, n, tx: f'<a class="s2-karte n-kachel" href="{h}"><span class="s2-sym">{symbol.get(h, "")}</span><b>{n}</b><span class="n-text">{tx}</span></a>'
+    zeile = lambda h, n, tx: f'<li><a class="s2-zeile n-kachel" href="{h}"><span class="s2-sym">{symbol.get(h, "")}</span><span class="s2-zt"><b>{n}</b><span class="n-text">{tx}</span></span>{PFEIL}</a></li>'
+    alle_k = {h: (n, tx) for _, _, _, _, liste in L["gruppen"] for h, n, tx in liste}
+
+    schnell = [x for x in L["schnell"] if not x[0].startswith(("grow-starten", "start-grow"))][:3]
+    beliebt = "".join(karte(h, *alle_k[h]) for h in L["top"] if h in alle_k)
+    d = L["diagnose"]
+    themen = []
+    for k, emo, titel, unter, liste in L["gruppen"]:
+        if k == "probleme":
+            inhalt = f'''<a class="s2-diagnose n-kachel" href="{d[0]}"><span class="s2-sym">📸</span><span class="s2-zt"><b>{d[1]}</b><span class="n-text">{d[2]}</span></span>{PFEIL}</a>
+            <div class="s2-chips n-chips">{"".join(f'<a href="{h}">{tx}</a>' for h, tx in d[4])}</div>'''
+            anzahl = t("Diagnose + 6 Mängel", "Diagnosis + 6 issues")
+        else:
+            inhalt = f'<ul class="s2-liste">{"".join(zeile(*x) for x in liste)}</ul>'
+            anzahl = f'{len(liste)} {t("Werkzeuge", "tools") if len(liste) != 1 else t("Werkzeug", "tool")}'
+        themen.append(f'''<details class="s2-thema" id="g-{k}"><summary><span class="s2-emo" aria-hidden="true">{emo}</span><span class="s2-zt"><b>{titel}</b><small>{unter} · {anzahl}</small></span><span class="s2-plus" aria-hidden="true"></span></summary>
+          <div class="s2-thema-inhalt">{inhalt}</div></details>''')
+    rt, ru, artikel, (alle_href, alle_text) = L["ratgeber"]
+    neu = "".join(f'<li><a class="s2-neu-zeile" href="{h}"><span class="s2-punkt" aria-hidden="true"></span><span>{tx}</span>{PFEIL}</a></li>' for h, tx in L["neu"][:4])
+    nl = ""
+    if L["nl"]:
+        nl = f'''    <section class="s2-nl" data-newsletter hidden>
+      <div class="s2-nl-kopf"><span aria-hidden="true">📬</span><b>{t("Grow-Plan per Mail", "Grow plan by email")}</b></div>
+      <p>{t("Jeden Montag die Düngermengen der Woche, auf Wunsch jeden Morgen der Grow-Guide. Kostenlos, jederzeit abbestellbar.", "Every Monday the week's nutrient amounts.")}</p>
+      <a class="s2-knopf s2-voll" href="newsletter.html">{t("Kostenlos anmelden", "Sign up free")}</a>
+    </section>'''
+    ueber = "".join(f'''<details class="s2-thema s2-ueber"><summary><span class="s2-zt"><b>{tl}</b></span><span class="s2-plus" aria-hidden="true"></span></summary>
+          <div class="s2-thema-inhalt s2-text">{abschnitt(q)}</div></details>''' for tl, q in L["klappen"])
+    p = L["pre"]
+    seite = kopf + f'''  <link rel="stylesheet" href="{p}start-v2.css?v=1">
+</head>
+<body class="neu-start s2">
+''' + nav + f'''
+  <header class="s2-held">
+    <div class="s2-glow" aria-hidden="true"></div>
+    <h1>{L["h1a"]} <span>{L["h1b"]}</span></h1>
+    <p class="s2-unter">{L["unter"]}</p>
+    <div class="s2-suche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></svg><input type="search" id="s2Suche" placeholder="{L["suche"]}" aria-label="{L["suche_label"]}" autocomplete="off"><div class="s2-treffer" id="s2Treffer" hidden></div></div>
+    <nav class="s2-schnell" aria-label="{t("Schnell starten", "Quick start")}">{"".join(f'<a href="{h}"><span aria-hidden="true">{e}</span>{tx}</a>' for h, e, tx in schnell)}</nav>
+  </header>
+
+  <main class="s2-main">
+    <section class="s2-du" id="s2Du" aria-label="{t("Dein Bereich", "Your space")}">
+      <div class="s2-start">
+        <div><b>{t("Starte deinen Grow", "Start your grow")}</b><p>{t("Ein paar kurze Fragen, danach kennt jeder Rechner dein Setup und du siehst jeden Tag, was ansteht.", "A few short questions, then every calculator knows your setup and you see what's due each day.")}</p></div>
+        <a class="s2-knopf s2-voll" href="{t("grow-starten.html", "start-grow.html")}">🚀 {t("Grow starten", "Start your grow")}</a>
+      </div>
+    </section>
+
+    <section class="s2-block" id="s2Beliebt">
+      <div class="s2-kopfzeile"><h2>{t("Beliebte Rechner", "Popular calculators")}</h2></div>
+      <div class="s2-raster">{beliebt}</div>
+    </section>
+
+    <section class="s2-block" id="g-alle">
+      <div class="s2-kopfzeile"><h2>{L["alle_titel"]}</h2><p>{t("Nach Thema sortiert, antippen zum Aufklappen", "Sorted by topic, tap to open")}</p></div>
+      <div class="s2-themen">{"".join(themen)}</div>
+    </section>
+
+    <section class="s2-block" id="s2Neu">
+      <div class="s2-kopfzeile"><h2>✨ {t("Neu dabei", "New")}</h2></div>
+      <ul class="s2-neu">{neu}</ul>
+    </section>
+
+    <section class="s2-block" id="g-ratgeber">
+      <div class="s2-kopfzeile"><h2>{rt}</h2><a href="{alle_href}">{t("Alle", "All")} →</a></div>
+      <ul class="s2-artikel">{"".join(f'<li><a class="n-artikel" href="{h}"><small>{k}</small><b>{tx}</b>{PFEIL}</a></li>' for h, k, tx in artikel)}</ul>
+    </section>
+
+{nl}
+
+    <section class="s2-block">
+      <div class="s2-kopfzeile"><h2>{t("Über Grow-Rechner", "About Grow Calculator")}</h2></div>
+      <div class="s2-themen">{ueber}</div>
+    </section>
+  </main>
+
+''' + fuss + skripte + f'''  <script src="{p}start-v2.js?v=1"></script>
+</body>
+</html>
+'''
+    (ROOT / ziel).write_text(seite, encoding="utf-8")
+    print("geschrieben:", ziel)
+
+if __name__ == "__main__":
+    import sys as _sys
+    if "--vorschau" in _sys.argv:
+        bauen_v2(DE, "start-vorschau.html")
+    else:
+        for sprache in (DE, EN):
+            bauen(sprache)
