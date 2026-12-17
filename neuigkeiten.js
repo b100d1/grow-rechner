@@ -9,10 +9,12 @@
   "use strict";
   if (window.top !== window.self) return;                       // nicht in Widgets/iframes
   if (document.getElementById("assistent")) return;            // nicht mitten im Grow-Assistenten, kommt beim nächsten Seitenaufruf
-  const STAND = 12;
+  const STAND = 13;
   const KEY = "grow-rechner:neu-gesehen";
   const EN = document.documentElement.lang === "en";
   const LISTE = EN ? [
+    ["🧭", "New navigation", "On your phone everything is in the bar at the bottom: Home, Calculators, My grow, Diagnosis and More.", "calculators.html"],
+    ["⚙️", "My area", "Light or dark, simple or pro, your stored data and the backup in one place.", "my-area.html"],
     ["✎", "Edit diary entries", "Fix a typo or a value without deleting the entry.", "diary.html"],
     ["💾", "Save calculations", "Save a result, open it again later or add it to your diary.", "nutrient-calculator.html"],
     ["📝", "Your own tasks in the cockpit", "Add, edit and repeat your own reminders. Done tasks move out of the way.", "today.html"],
@@ -30,6 +32,8 @@
     ["📏", "Stretch calculator", "Will the plant still fit under the light in flower?", "stretch-calculator.html"],
     ["🔊", "How loud is my tent?", "Measure with your phone, compare with a fridge.", "tent-noise.html"],
   ] : [
+    ["🧭", "Neue Navigation", "Am Handy ist jetzt alles in der Leiste unten: Home, Rechner, Mein Grow, Diagnose und Mehr.", "rechner.html"],
+    ["⚙️", "Mein Bereich", "Hell oder dunkel, Einfach oder Profi, deine gespeicherten Daten und die Sicherung an einem Ort.", "mein-bereich.html"],
     ["✎", "Tagebuch-Einträge ändern", "Tippfehler oder falschen Wert korrigieren, ohne den Eintrag zu löschen.", "tagebuch.html"],
     ["💾", "Berechnungen speichern", "Ergebnis merken, später wieder öffnen oder ins Tagebuch übernehmen.", "duenger-rechner.html"],
     ["📝", "Eigene Aufgaben im Cockpit", "Eigene Erinnerungen anlegen, ändern und wiederholen. Erledigtes rutscht aus dem Weg.", "heute.html"],

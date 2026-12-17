@@ -23,35 +23,25 @@
   const de = p => (imEn ? "../" : "") + p;
   const en = p => (imEn ? "" : "en/") + p;
 
-  const ICON = {
-    duenger: '<path d="M9 3h6"/><path d="M10 3v6.5L4.6 18.6A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.4-2.4L14 9.5V3"/>',
-    klima: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
-    planung: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
-    kosten: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
-    hilfe: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/>',
-    verein: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M14.5 14.4c.8-.6 1.6-.9 2.5-.9 2.2 0 3.7 1.5 4 4"/>'
-  };
 
-  const GRUPPEN = EN ? [
-    ["duenger", "Feeding & watering", [["Nutrient calculator", en("nutrient-calculator.html")], ["Feeding charts", en("feeding-charts.html")], ["DWC calculator", en("dwc-calculator.html")], ["Watering calculator", en("watering-calculator.html")], ["Pot weight", en("pot-weight.html")], ["Water & EC mixing", en("ec-calculator.html")]]],
-    ["klima", "Climate & light", [["VPD calculator", en("vpd-calculator.html")], ["VPD chart", en("vpd-chart.html")], ["Heating & cooling", en("heating-cooling-calculator.html")], ["Tent weather forecast", en("tent-weather.html")], ["Light calculator", en("light-calculator.html")], ["Stretch calculator", en("stretch-calculator.html")], ["Light meter (phone)", en("light-meter.html")], ["Live climate (Bluetooth)", en("live-climate.html")], ["Light leak scanner", en("light-leak-scanner.html")], ["Tent noise meter", en("tent-noise.html")], ["Tent & fan calculator", en("grow-tent-calculator.html")]]],
-    ["planung", "Planning & harvest", [["🚀 Start your grow (assistant)", en("start-grow.html")], ["Setup planner", en("setup-planner.html")], ["Tent sizes", en("grow-tent-sizes.html")], ["Harvest calculator", en("harvest-calculator.html")], ["Smell forecast (outdoor)", en("smell-forecast.html")], ["Yield calculator", en("yield-calculator.html")], ["Drying calculator", en("drying-calculator.html")], ["Trichome check (AI)", en("trichome-check.html")], ["Tent guard (old phone)", en("tent-guard.html")], ["Remote view (tent from anywhere)", en("remote-view.html")], ["Cockpit", en("today.html")], ["My Grow", en("my-grow.html")], ["Grow diary", en("diary.html")], ["Backup", en("backup.html")], ["Strain library", en("strains.html")], ["Cross planner", en("cross-planner.html")]]],
-    ["kosten", "Costs", [["Electricity cost", en("electricity-cost-calculator.html")], ["Light schedule by power price", en("electricity-price-light-schedule.html")], ["Grow cost", en("grow-cost-calculator.html")]]],
-    ["hilfe", "Help", [["Ask the Grow Calculator (AI)", en("ask.html")], ["Voice assistant", en("voice-assistant.html")], ["Deficiency diagnosis", en("diagnosis.html")], ["Sticky trap counter (AI)", en("sticky-trap-counter.html")], ["Guides", en("guides.html")]]]
-  ] : [
-    ["duenger", "Düngen & Gießen", [["Dünger-Rechner", de("duenger-rechner.html")], ["Düngeschemata (Tabellen)", de("duengeschemata.html")], ["DWC-Rechner", de("dwc-rechner.html")], ["Gieß-Rechner", de("giess-rechner.html")], ["Topf-Waage", de("topf-waage.html")], ["EC-Mischrechner", de("ec-rechner.html")]]],
-    ["klima", "Klima & Licht", [["VPD-Rechner", de("vpd-rechner.html")], ["VPD-Tabelle", de("vpd-tabelle.html")], ["Heizung & Kühlung", de("klima-rechner.html")], ["Zelt-Wetterbericht", de("zelt-wetter.html")], ["Licht-Rechner", de("licht-rechner.html")], ["Stretch-Rechner", de("stretch-rechner.html")], ["Licht messen (Handy)", de("licht-messen.html")], ["Live-Klima (Bluetooth)", de("klima-live.html")], ["Lichtleck-Scanner", de("lichtleck-scanner.html")], ["Wie laut ist mein Zelt?", de("zelt-lautstaerke.html")], ["Abluft & Zelt", de("zelt-rechner.html")]]],
-    ["planung", "Planung & Ernte", [["🚀 Grow starten (Assistent)", de("grow-starten.html")], ["Setup-Planer", de("setup-planer.html")], ["Zeltgrößen", de("growzelt-groessen.html")], ["Erntezeit-Rechner", de("erntezeit-rechner.html")], ["Outdoor-Kalender", de("outdoor-kalender.html")], ["Geruchs-Ampel (Outdoor)", de("geruchs-ampel.html")], ["Ertrags-Rechner", de("ertrags-rechner.html")], ["Trocknungs-Rechner", de("trocknungs-rechner.html")], ["Trichom-Check (KI)", de("trichom-check.html")], ["Zeltwächter (altes Handy)", de("zeltwaechter.html")], ["Fernblick (Zelt von überall)", de("fernblick.html")], ["Cockpit", de("heute.html")], ["Mein Grow", de("mein-grow.html")], ["Grow-Tagebuch", de("tagebuch.html")], ["Datensicherung", de("datensicherung.html")], ["Grow-Plan per Mail", de("newsletter.html")], ["Sorten-Lexikon", de("sorten.html")], ["Kreuzungs-Planer", de("kreuzung.html")]]],
-    ["kosten", "Kosten", [["Stromkosten-Rechner", de("stromkosten-rechner.html")], ["Strompreis-Lichtplan", de("strompreis-lichtplan.html")], ["Grow-Kosten-Rechner", de("kosten-rechner.html")]]],
-    ["hilfe", "Hilfe", [["Frag den Grow-Rechner (KI)", de("frage.html")], ["Sprachsteuerung", de("sprachsteuerung.html")], ["Mangel-Diagnose", de("diagnose.html")], ["Gelbtafel-Zähler (KI)", de("gelbtafel-zaehler.html")], ["Ratgeber", de("ratgeber.html")]]],
-    ["verein", "Für Anbauvereine", [["Infos für Vereine", de("fuer-vereine.html")], ["Vereins-Planer", de("verein.html")], ["Abgabebuch (KCanG)", de("verein-abgabebuch.html")], ["Vereins-Leitstand", de("vereins-leitstand.html")], ["Widgets für eure Website", de("einbetten.html")]]]
-  ];
+// BEREICHE-START (erzeugt von werkzeuge/bereiche.py, nicht von Hand ändern)
+const GR_NAV = {"icons":{"rechner":"<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2\"/>","naehrstoffe":"<path d=\"M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z\"/>","klima":"<path d=\"M10 4.5a2 2 0 0 1 4 0v9.3a4 4 0 1 1-4 0z\"/><path d=\"M12 16.5v-6\"/>","licht":"<path d=\"M9 18h6M10 21.5h4\"/><path d=\"M12 2.5a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V15h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 2.5z\"/>","zelt":"<path d=\"M3 20 12 4l9 16z\"/><path d=\"M12 4v16M8.5 20 12 13l3.5 7\"/>","kosten":"<path d=\"M13 2 4 14h7l-1 8 9-12h-7z\"/>","zeit":"<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/>","planung":"<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/>","ernte":"<path d=\"M6 3v6a6 6 0 0 0 12 0V3\"/><path d=\"M12 15v6M8 21h8\"/>","grow":"<path d=\"M12 21v-9\"/><path d=\"M12 14c-4.5.2-7.3-2.6-7.6-7.1 4.5-.2 7.3 2.7 7.6 7.1z\"/><path d=\"M12 12c.7-4.8 4.2-7.4 8.7-7.2-.3 4.8-3.7 7.4-8.7 7.2z\"/>","diagnose":"<circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"m20 20-4.4-4.4\"/>","tagebuch":"<path d=\"M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5z\"/><path d=\"M5 20.5A1.5 1.5 0 0 0 6.5 22H19v-3M9 7h6M9 11h6\"/>","wissen":"<path d=\"M2.5 6.5C5 5 8.5 5 12 7c3.5-2 7-2 9.5-.5v12c-2.5-1.5-6-1.5-9.5.5-3.5-2-7-2-9.5-.5z\"/><path d=\"M12 7v12\"/>","verein":"<circle cx=\"9\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5\"/><path d=\"M14.5 14.4c.8-.6 1.6-.9 2.5-.9 2.2 0 3.7 1.5 4 4\"/>","konto":"<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c.8-4 4-6 8-6s7.2 2 8 6\"/>"},"de":{"kategorien":[["naehrstoffe","💧","Wasser & Nährstoffe",[["Dünger-Rechner","duenger-rechner.html",0],["Gieß-Rechner","giess-rechner.html",0],["Düngeschemata","duengeschemata.html",1],["EC-Mischrechner","ec-rechner.html",1],["DWC-Rechner","dwc-rechner.html",1],["Topf-Waage","topf-waage.html",1],["Urlaubs-Check","urlaubs-check.html",0]]],["klima","🌡️","Klima & VPD",[["VPD-Rechner","vpd-rechner.html",0],["VPD-Tabelle","vpd-tabelle.html",1],["Heizung & Kühlung","klima-rechner.html",0],["Zelt-Wetterbericht","zelt-wetter.html",1],["Live-Klima (Bluetooth)","klima-live.html",1]]],["licht","💡","Licht & Beleuchtung",[["Licht-Rechner","licht-rechner.html",0],["Stretch-Rechner","stretch-rechner.html",0],["Licht messen (Handy)","licht-messen.html",1],["Lichtleck-Scanner","lichtleck-scanner.html",1]]],["zelt","⛺","Zelt & Ausstattung",[["Setup-Planer","setup-planer.html",0],["Abluft & Zelt","zelt-rechner.html",0],["Zeltgrößen","growzelt-groessen.html",0],["Wie laut ist mein Zelt?","zelt-lautstaerke.html",1],["Geruchs-Ampel","geruchs-ampel.html",1]]],["kosten","⚡","Strom & Kosten",[["Stromkosten-Rechner","stromkosten-rechner.html",0],["Grow-Kosten-Rechner","kosten-rechner.html",0],["Strompreis-Lichtplan","strompreis-lichtplan.html",1]]],["zeit","📅","Zeit & Planung",[["Grow starten (Assistent)","grow-starten.html",0],["Erntezeit-Rechner","erntezeit-rechner.html",0],["Plan & Termine","mein-grow.html",0],["Outdoor-Kalender","outdoor-kalender.html",0]]],["ernte","✂️","Ernte & Auswertung",[["Trichom-Check (KI)","trichom-check.html",0],["Ertrags-Rechner","ertrags-rechner.html",1],["Trocknungs-Rechner","trocknungs-rechner.html",0]]]],"bereiche":[["grow","grow","Mein Grow","heute.html","Cockpit, Aufgaben und Fotos",[["Cockpit","heute.html"],["Tagebuch","tagebuch.html"],["Plan & Termine","mein-grow.html"],["Grow starten","grow-starten.html"],["Zeltwächter","zeltwaechter.html"],["Fernblick","fernblick.html"]]],["setup","zelt","Setup planen","setup-planer.html","Zelt, Licht, Abluft, Kosten",[["Setup-Planer","setup-planer.html"],["Zeltgrößen","growzelt-groessen.html"],["Abluft & Umluft","zelt-rechner.html"],["Beleuchtung","licht-rechner.html"],["Stromverbrauch","stromkosten-rechner.html"],["Setup-Kosten","kosten-rechner.html"]]],["diagnose","diagnose","Diagnose","diagnose.html","Symptome, Mängel, Schädlinge",[["Symptomfinder","diagnose.html"],["Gelbtafel-Zähler (KI)","gelbtafel-zaehler.html"],["Gelbe Blätter","ratgeber-gelbe-blaetter.html"],["Frag die KI","frage.html"]]],["planung","planung","Planung","mein-grow.html","Kalender, Termine, Erinnerungen",[["Plan & Termine","mein-grow.html"],["Erinnerungen","heute.html#ggPush"],["Erntezeit","erntezeit-rechner.html"],["Urlaubs-Check","urlaubs-check.html"],["Outdoor-Kalender","outdoor-kalender.html"],["Grow-Plan per Mail","newsletter.html"]]],["tagebuch","tagebuch","Tagebuch","tagebuch.html","Einträge, Fotos, Messwerte",[["Einträge & Fotos","tagebuch.html"],["Datensicherung","datensicherung.html"]]],["ernte","ernte","Ernte","erntezeit-rechner.html","Prognose, Trocknung, Ertrag",[["Ernteprognose","erntezeit-rechner.html"],["Trichom-Check","trichom-check.html"],["Trocknung","trocknungs-rechner.html"],["Ertrag","ertrags-rechner.html"]]],["wissen","wissen","Wissen","ratgeber.html","Ratgeber, Lexikon, KI",[["Ratgeber","ratgeber.html"],["Düngeschemata","duengeschemata.html"],["Sorten-Lexikon","sorten.html"],["Kreuzungs-Planer","kreuzung.html"],["Frag die KI","frage.html"],["Sprachsteuerung","sprachsteuerung.html"]]],["verein","verein","Für Anbauvereine","fuer-vereine.html","Planer, Abgabebuch, Leitstand",[["Infos für Vereine","fuer-vereine.html"],["Vereins-Planer","verein.html"],["Abgabebuch (KCanG)","verein-abgabebuch.html"],["Vereins-Leitstand","vereins-leitstand.html"],["Widgets für eure Website","einbetten.html"]]],["konto","konto","Mein Bereich","mein-bereich.html","Einstellungen, Daten, Datenschutz",[["Einstellungen","mein-bereich.html"],["Datensicherung","datensicherung.html"],["Datenschutz","datenschutz.html"],["Über mich","ueber-mich.html"]]]]},"en":{"kategorien":[["naehrstoffe","💧","Water & nutrients",[["Nutrient Calculator","nutrient-calculator.html",0],["Watering Calculator","watering-calculator.html",0],["Feeding charts","feeding-charts.html",1],["EC Mixing","ec-calculator.html",1],["DWC Calculator","dwc-calculator.html",1],["Pot weight","pot-weight.html",1],["Vacation check","vacation-check.html",0]]],["klima","🌡️","Climate & VPD",[["VPD Calculator","vpd-calculator.html",0],["VPD chart","vpd-chart.html",1],["Heating & cooling","heating-cooling-calculator.html",0],["Tent weather forecast","tent-weather.html",1],["Live climate (Bluetooth)","live-climate.html",1]]],["licht","💡","Light",[["Light Calculator","light-calculator.html",0],["Stretch calculator","stretch-calculator.html",0],["Light meter (phone)","light-meter.html",1],["Light leak scanner","light-leak-scanner.html",1]]],["zelt","⛺","Tent & equipment",[["Setup Planner","setup-planner.html",0],["Exhaust & tent","grow-tent-calculator.html",0],["Tent sizes","grow-tent-sizes.html",0],["How loud is my tent?","tent-noise.html",1],["Smell forecast","smell-forecast.html",1]]],["kosten","⚡","Power & costs",[["Electricity cost","electricity-cost-calculator.html",0],["Grow cost","grow-cost-calculator.html",0],["Power price light schedule","electricity-price-light-schedule.html",1]]],["zeit","📅","Time & planning",[["Start your grow (assistant)","start-grow.html",0],["Harvest Calculator","harvest-calculator.html",0],["Plan & dates","my-grow.html",0]]],["ernte","✂️","Harvest & results",[["Trichome check (AI)","trichome-check.html",0],["Yield Calculator","yield-calculator.html",1],["Drying Calculator","drying-calculator.html",0]]]],"bereiche":[["grow","grow","My grow","today.html","Cockpit, tasks and photos",[["Cockpit","today.html"],["Diary","diary.html"],["Plan & dates","my-grow.html"],["Start a grow","start-grow.html"],["Tent guard","tent-guard.html"],["Remote view","remote-view.html"]]],["setup","zelt","Plan your setup","setup-planner.html","Tent, light, exhaust, costs",[["Setup planner","setup-planner.html"],["Tent sizes","grow-tent-sizes.html"],["Exhaust & air flow","grow-tent-calculator.html"],["Lighting","light-calculator.html"],["Power use","electricity-cost-calculator.html"],["Setup costs","grow-cost-calculator.html"]]],["diagnose","diagnose","Diagnosis","diagnosis.html","Symptoms, deficiencies, pests",[["Symptom finder","diagnosis.html"],["Sticky trap counter (AI)","sticky-trap-counter.html"],["Yellow leaves","guide-yellow-leaves.html"],["Ask the AI","ask.html"]]],["planung","planung","Planning","my-grow.html","Calendar, dates, reminders",[["Plan & dates","my-grow.html"],["Reminders","today.html#ggPush"],["Harvest date","harvest-calculator.html"],["Vacation check","vacation-check.html"]]],["tagebuch","tagebuch","Diary","diary.html","Entries, photos, readings",[["Entries & photos","diary.html"],["Backup","backup.html"]]],["ernte","ernte","Harvest","harvest-calculator.html","Forecast, drying, yield",[["Harvest forecast","harvest-calculator.html"],["Trichome check","trichome-check.html"],["Drying","drying-calculator.html"],["Yield","yield-calculator.html"]]],["wissen","wissen","Knowledge","guides.html","Guides, library, AI",[["Guides","guides.html"],["Feeding charts","feeding-charts.html"],["Strain library","strains.html"],["Cross planner","cross-planner.html"],["Ask the AI","ask.html"],["Voice assistant","voice-assistant.html"]]],["konto","konto","My area","my-area.html","Settings, data, privacy",[["Settings","my-area.html"],["Backup","backup.html"],["Privacy","privacy.html"],["About","about.html"]]]]}};
+// BEREICHE-ENDE
+  const ICON = GR_NAV.icons;
+  window.GR_ICON = ICON;
+  const NAV = GR_NAV[EN ? "en" : "de"];
+  window.GR_NAV = NAV;
+  const pfad = h => (EN ? en(h) : de(h));
+  // Rechner-Gruppen fürs Menü „Rechner ▾“: [Symbol, Titel, [[Name, Link, profi]]]
+  const GRUPPEN = NAV.kategorien.map(([k, , titel, links]) => [k, titel, links.map(([n, h, pr]) => [n, pfad(h), pr])]);
+  // Bereiche fürs Menü „Mehr“: [key, Name, Ziel, Text, [[Name, Link]]]
+  const BEREICHE = NAV.bereiche.map(([k, , name, ziel, text, links]) => [k, name, pfad(ziel), text, links.map(([n, h]) => [n, pfad(h)])]);
 
   const hier = location.pathname.split("/").pop() || "index.html";
 
   // ---------- Zuletzt benutzt (nur in diesem Browser) ----------
   const SPEICHER = "grow-rechner:zuletzt";
-  const alleLinks = GRUPPEN.flatMap(([, , l]) => l);
+  const alleLinks = GRUPPEN.flatMap(([, , l]) => l).concat(BEREICHE.filter(([k]) => k !== "konto").flatMap(([, , , , l]) => l).filter(([, h]) => !h.includes("#")));
   let zuletzt = [];
   try { zuletzt = JSON.parse(localStorage.getItem(SPEICHER)) || []; } catch (e) { zuletzt = []; }
   const aktuell = alleLinks.find(([, h]) => h.split("/").pop() === hier && !/ratgeber|einbetten/.test(h));
@@ -67,12 +57,16 @@
 
   // Sprachlink aus dem HTML übernehmen (zeigt auf die passende Seite in der anderen Sprache)
   const sprache = nav.querySelector(".sprache-link");
-  const mehr = EN
-    ? [["Cockpit", en("today.html")], ["Guides", en("guides.html")]]
-    : [["Cockpit", de("heute.html")], ["Ratgeber", de("ratgeber.html")]];
-
-  nav.innerHTML = `<button type="button" class="menue-knopf" aria-expanded="false" aria-controls="menue-panel">${EN ? "Calculators" : "Rechner"}<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>` +
-    mehr.map(([t, h]) => `<a href="${h}"${h.endsWith(hier) ? ' aria-current="page"' : ""}>${t}</a>`).join("");
+  const PFEIL = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  const istHier = h => h.split("#")[0].split("/").pop() === hier;
+  const kopfLinks = [
+    [EN ? "My grow" : "Mein Grow", pfad(EN ? "today.html" : "heute.html")],
+    [EN ? "Diagnosis" : "Diagnose", pfad(EN ? "diagnosis.html" : "diagnose.html")],
+    [EN ? "Knowledge" : "Wissen", pfad(EN ? "guides.html" : "ratgeber.html")]
+  ];
+  nav.innerHTML = `<button type="button" class="menue-knopf" aria-expanded="false" aria-controls="menue-panel">${EN ? "Calculators" : "Rechner"}${PFEIL}</button>` +
+    kopfLinks.map(([t, h]) => `<a class="kopf-link" href="${h}"${istHier(h) ? ' aria-current="page"' : ""}>${t}</a>`).join("") +
+    `<button type="button" class="mehr-knopf" aria-expanded="false" aria-controls="bereiche-panel">${EN ? "More" : "Mehr"}${PFEIL}</button>`;
   if (sprache) { sprache.textContent = EN ? "DE" : "EN"; sprache.title = EN ? "Deutsch" : "English"; nav.appendChild(sprache); }
 
   // Schalter Hell/Dunkel
@@ -109,9 +103,24 @@
   panel.hidden = true;
   const zuletztHtml = zuletztLinks.length ? `<div class="menue-zuletzt"><span>${EN ? "Recently used:" : "Zuletzt benutzt:"}</span>${zuletztLinks.map(([t, h]) => `<a href="${h}">${t}</a>`).join("")}</div>` : "";
   panel.innerHTML = zuletztHtml + `<div class="menue-gruppen">${GRUPPEN.map(([ic, titel, links]) => `
-    <div class="menue-gruppe${ic === "verein" ? " menue-verein" : ""}"><p class="menue-titel">${svg(ICON[ic])}${titel}</p>
-      ${links.map(([t, h]) => `<a href="${h}"${h.split("/").pop() === hier ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</div>`).join("")}</div>
-    <div class="menue-fuss"><a class="menue-alle" href="${EN ? en("") || "./" : de("") || "./"}">${EN ? "All calculators on the start page →" : "Alle Rechner auf der Startseite →"}</a><a href="${EN ? en("about.html") : de("ueber-mich.html")}">${EN ? "About" : "Über mich"}</a></div>`;
+    <div class="menue-gruppe"><p class="menue-titel">${svg(ICON[ic])}${titel}</p>
+      ${links.map(([t, h, pr]) => `<a href="${h}"${istHier(h) ? ' aria-current="page"' : ""}${pr && !istHier(h) ? " data-profi" : ""}>${t}</a>`).join("")}</div>`).join("")}</div>
+    <div class="menue-fuss"><a class="menue-alle" href="${pfad(EN ? "calculators.html" : "rechner.html")}">${EN ? "All calculators at a glance →" : "Alle Rechner im Überblick →"}</a><a href="${pfad(EN ? "about.html" : "ueber-mich.html")}">${EN ? "About" : "Über mich"}</a></div>`;
+
+  // ---------- Bereiche („Mehr“): am PC aufklappbar unter der Kopfleiste, am Handy als Blatt über der unteren Leiste ----------
+  const bereichePanel = document.createElement("div");
+  bereichePanel.id = "bereiche-panel";
+  bereichePanel.className = "bereiche-panel";
+  bereichePanel.hidden = true;
+  bereichePanel.setAttribute("role", "dialog");
+  bereichePanel.setAttribute("aria-label", EN ? "All sections" : "Alle Bereiche");
+  bereichePanel.innerHTML = `<div class="bp-kopf"><b>${EN ? "All sections" : "Alle Bereiche"}</b><button type="button" class="bp-zu" aria-label="${EN ? "Close" : "Schließen"}">✕</button></div>
+    <div class="bp-raster">${BEREICHE.map(([k, name, ziel, text, links]) => `<section class="bp-bereich">
+      <a class="bp-titel" href="${ziel}"${istHier(ziel) ? ' aria-current="page"' : ""}><span class="bp-sym">${svg(ICON[k === "setup" ? "zelt" : k] || ICON.grow)}</span><span><b>${name}</b><small>${text}</small></span></a>
+      <div class="bp-links">${links.map(([t, h]) => `<a href="${h}"${istHier(h) && !h.includes("#") ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</div></section>`).join("")}
+      <section class="bp-bereich bp-rechner"><a class="bp-titel" href="${pfad(EN ? "calculators.html" : "rechner.html")}"><span class="bp-sym">${svg('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>')}</span><span><b>${EN ? "All calculators" : "Alle Rechner"}</b><small>${EN ? "Sorted into 7 topics" : "In 7 Themen sortiert"}</small></span></a></section>
+    </div>`;
+  window.GR_BEREICHE_OEFFNEN = null;   // wird unten gesetzt, die untere Leiste (wegweiser.js) ruft es auf
 
   // ---------- Einfach / Profi ----------
   // „Einfach“ blendet Spezial-Werkzeuge im Menü und in den Kachel-Reihen der Startseite aus (die Suche findet sie weiter).
@@ -165,11 +174,35 @@
   }
   leiste.appendChild(panel);
 
+  leiste.appendChild(bereichePanel);
+
   const knopf = nav.querySelector(".menue-knopf");
-  const oeffnen = auf => { panel.hidden = !auf; knopf.setAttribute("aria-expanded", auf); leiste.classList.toggle("menue-offen", auf); };
+  const mehrKnopf = nav.querySelector(".mehr-knopf");
+  const bereicheAuf = auf => {
+    if (auf && !panel.hidden) oeffnen(false);
+    bereichePanel.hidden = !auf; mehrKnopf.setAttribute("aria-expanded", auf);
+    document.documentElement.classList.toggle("bereiche-offen", auf);
+    const unten = document.querySelector('.app-leiste [data-k="mehr"]');
+    if (unten) unten.setAttribute("aria-expanded", auf);
+    if (auf) { const z = bereichePanel.querySelector(".bp-zu"); if (z && getComputedStyle(z).display !== "none") z.focus({ preventScroll: true }); }
+  };
+  const oeffnen = auf => {
+    if (auf && !bereichePanel.hidden) bereicheAuf(false);
+    panel.hidden = !auf; knopf.setAttribute("aria-expanded", auf); leiste.classList.toggle("menue-offen", auf);
+  };
+  window.GR_BEREICHE_OEFFNEN = () => bereicheAuf(bereichePanel.hidden);
   knopf.addEventListener("click", e => { e.stopPropagation(); oeffnen(panel.hidden); });
-  document.addEventListener("click", e => { if (!panel.hidden && !panel.contains(e.target)) oeffnen(false); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) { oeffnen(false); knopf.focus(); } });
+  mehrKnopf.addEventListener("click", e => { e.stopPropagation(); bereicheAuf(bereichePanel.hidden); });
+  bereichePanel.querySelector(".bp-zu").addEventListener("click", () => bereicheAuf(false));
+  document.addEventListener("click", e => {
+    if (!panel.hidden && !panel.contains(e.target)) oeffnen(false);
+    if (!bereichePanel.hidden && !bereichePanel.contains(e.target) && !e.target.closest('.app-leiste [data-k="mehr"]')) bereicheAuf(false);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    if (!panel.hidden) { oeffnen(false); knopf.focus(); }
+    if (!bereichePanel.hidden) { bereicheAuf(false); const u = document.querySelector('.app-leiste [data-k="mehr"]'); (u && u.offsetParent ? u : mehrKnopf).focus(); }
+  });
 })();
 
 // Teilen per WhatsApp & Co. auf jeder Seite nachladen (teilen-extra.js liegt neben menue.js)
@@ -189,7 +222,7 @@
   document.body.appendChild(r);
   // Einmaliger Hinweis „Neu seit deinem letzten Besuch“
   const n = document.createElement("script");
-  n.src = ich.src.replace(/menue\.js(\?.*)?$/, "neuigkeiten.js?v=13"); n.defer = true; document.head.appendChild(n);
+  n.src = ich.src.replace(/menue\.js(\?.*)?$/, "neuigkeiten.js?v=14"); n.defer = true; document.head.appendChild(n);
   // Datensicherung: tägliche Sicherung auf dem Gerät, Erinnerung im Cockpit (datensicherung.js)
   const ds = document.createElement("script");
   ds.src = ich.src.replace(/menue\.js(\?.*)?$/, "datensicherung.js?v=1"); ds.defer = true; document.head.appendChild(ds);

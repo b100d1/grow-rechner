@@ -6,6 +6,8 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 
 ## Rechner (Deutsch)
 
+- [Alle Rechner im Überblick](https://grow-rechner.com/rechner.html): alle Rechner und Werkzeuge in 7 Themen (Wasser und Nährstoffe, Klima und VPD, Licht, Zelt und Ausstattung, Strom und Kosten, Zeit und Planung, Ernte und Auswertung), mit Filter.
+- [Mein Bereich](https://grow-rechner.com/mein-bereich.html): Einstellungen (Hell/Dunkel, Einfach/Profi), Überblick über die gespeicherten Daten, Datensicherung, Benachrichtigungen und Datenschutz. Ohne Konto.
 - [Dünger-Rechner](https://grow-rechner.com/duenger-rechner.html): Wie viel ml Dünger in die Gießkanne? Fertige Herstellerschemata pro Woche oder eigene Dünger, für Erde, Coco und Hydro.
 - [Düngeschemata als Tabelle](https://grow-rechner.com/duengeschemata.html): Alle Herstellerschemata (CANNA, BioBizz, Plagron, Athena, Terra Aquatica TriPart, Hesi, Advanced Nutrients, DutchPro) Woche für Woche in ml pro Liter mit EC und pH, je eine eigene Seite. Zusätzlich jede Woche als eigene Seite mit Mengen für 5, 10 und 20 Liter (z. B. https://grow-rechner.com/duengeschema-biobizz-allmix-woche-5.html).
 - [DWC-Rechner](https://grow-rechner.com/dwc-rechner.html): Was muss in den DWC-Tank? Dünger für die Tankgröße, pH-Korrektur mit pH-Plus/Minus, Nachfüllen nach EC, Wassertemperatur-Check.
@@ -75,6 +77,8 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [VPD calculator](https://grow-rechner.com/en/vpd-calculator.html): vapor pressure deficit in °C or °F with target ranges.
 - [Light calculator (PPFD/DLI)](https://grow-rechner.com/en/light-calculator.html)
 - [Light meter (phone)](https://grow-rechner.com/en/light-meter.html): estimate PPFD with the phone camera from a photo of white paper, multiple spots, uniformity, DLI, optional calibration. The photo stays on the device.
+- [All calculators](https://grow-rechner.com/en/calculators.html): every calculator and tool in 7 topics (water and nutrients, climate and VPD, light, tent and equipment, power and costs, time and planning, harvest and results), with a filter.
+- [My area](https://grow-rechner.com/en/my-area.html): settings (light/dark, simple/pro), overview of stored data, backup, notifications and privacy. No account.
 - [Electricity price light schedule](https://grow-rechner.com/en/electricity-price-light-schedule.html): day-ahead power prices for European markets, cheapest lights-on window and monthly savings with a dynamic tariff.
 - [Trichome check](https://grow-rechner.com/en/trichome-check.html): photo through a loupe, AI estimates clear/milky/amber trichome share and days to harvest, 3 checks per day.
 - [Tent guard](https://grow-rechner.com/en/tent-guard.html): an old phone in the tent detects light leaks in the dark period, checks the timer, notices fan failure via microphone, builds a time-lapse, alerts via ntfy.
