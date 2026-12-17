@@ -87,3 +87,7 @@ am Donnerstag 17.12. hier weitermachen (Erinnerung eingeplant).
 - Fehler behoben: rechner-layout.js (v4) gruppiert keine Karten mit data-reiter mehr (vorher landeten Karten aller Reiter in „Mehr Werkzeuge“ auf jedem Reiter).
 - Formular: zwei Spalten, Reihenfolge Datum/Wasser, Temp/RF, EC/pH, VPD als Zeile, Blatt-Temperatur + PPFD zugeklappt (≈ 1356 → 966 px).
 - tagebuch-ordnung.js: Verlauf zeigt 5 Einträge + „Ältere anzeigen“, Genetik-Bibliothek und Abzeichen zugeklappt, Grow-teilen-Häkchen linksbündig.
+
+## 17.12.: Neue Startseite v2 live (Daniel: „Ja los“)
+- startseite_neu.py baut jetzt bauen_v2 (alte Version mit --alt). start-v2.css v2 / start-v2.js v1, Vorschau-Seite gelöscht, CACHE v135.
+- Aufbau: Kopf (Suche + 3 Schnellaufgaben), Dein Bereich (Grow-Karte mit einem Cockpit-Knopf oder Start-Karte, Favoriten), Beliebte Rechner (2er-Raster, ohne Favoriten), Alle Werkzeuge (Themen zum Aufklappen), Neu dabei, Ratgeber, Newsletter, Über Grow-Rechner.

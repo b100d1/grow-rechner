@@ -323,7 +323,7 @@ def bauen_v2(L, ziel):
     ueber = "".join(f'''<details class="s2-thema s2-ueber"><summary><span class="s2-zt"><b>{tl}</b></span><span class="s2-plus" aria-hidden="true"></span></summary>
           <div class="s2-thema-inhalt s2-text">{abschnitt(q)}</div></details>''' for tl, q in L["klappen"])
     p = L["pre"]
-    seite = kopf + f'''  <link rel="stylesheet" href="{p}start-v2.css?v=1">
+    seite = kopf + f'''  <link rel="stylesheet" href="{p}start-v2.css?v=2">
 </head>
 <body class="neu-start s2">
 ''' + nav + f'''
@@ -380,8 +380,9 @@ def bauen_v2(L, ziel):
 
 if __name__ == "__main__":
     import sys as _sys
-    if "--vorschau" in _sys.argv:
-        bauen_v2(DE, "start-vorschau.html")
-    else:
+    if "--alt" in _sys.argv:          # alte Startseite (Kachel-Reihen), nur zum Vergleich
         for sprache in (DE, EN):
             bauen(sprache)
+    else:                              # aktuelle Startseite (v2, ruhiger, mobil zuerst)
+        for sprache in (DE, EN):
+            bauen_v2(sprache, sprache["ziel"])
