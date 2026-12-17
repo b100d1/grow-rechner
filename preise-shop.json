@@ -1,6 +1,6 @@
 {
  "quelle": "grow-shop24",
- "stand": "2026-12-14",
+ "stand": "2026-12-16",
  "preise": {
   "Advanced Nutrients pH Perfect Bloom|ml": {
    "pro": 10.58,
@@ -45,18 +45,18 @@
    "link": "https://www.grow-shop24.de/Athena-Pro-Bloom-454kg?ref=growrechner"
   },
   "Athena Pro Core|g": {
-   "pro": 15.86,
-   "preis": 179.9,
-   "gebinde": "Athena Pro Core, 11,34kg",
+   "pro": 20.9,
+   "preis": 94.9,
+   "gebinde": "Athena Pro Core, 4,54kg",
    "verfuegbar": true,
-   "link": "https://www.grow-shop24.de/Athena-Pro-Core-1134kg?ref=growrechner"
+   "link": "https://www.grow-shop24.de/Athena-Pro-Core-454kg?ref=growrechner"
   },
   "Athena Pro Core|ml": {
-   "pro": 3.58,
-   "preis": 179.9,
-   "gebinde": "Athena Pro Core, 11,34kg",
+   "pro": 4.72,
+   "preis": 94.9,
+   "gebinde": "Athena Pro Core, 4,54kg",
    "verfuegbar": true,
-   "link": "https://www.grow-shop24.de/Athena-Pro-Core-1134kg?ref=growrechner"
+   "link": "https://www.grow-shop24.de/Athena-Pro-Core-454kg?ref=growrechner"
   },
   "Athena Pro Grow|g": {
    "pro": 20.9,
