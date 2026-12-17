@@ -47,3 +47,19 @@ Neue IndexedDB-Datenbanken sind **nicht** automatisch dabei.
 - Erledigt: einmalige verschwinden in „Heute erledigt“, ab morgen in „Erledigte Aufgaben“ (Zurückholen/Löschen). Grow-Guide-Aufgaben, die heute abgehakt sind, stehen zugeklappt unter „Heute erledigt“.
 - grow-guide.js: legt `<div id="ggEigene">` an, ruft `EIGENE_AUFGABEN.zeichnen()`, zählt offene eigene Aufgaben im App-Symbol mit, `window.GROW_GUIDE_NEU` zeichnet neu.
 - Noch nicht: eigene Aufgaben in der Morgen-Push-Nachricht und in „Nächste Aktion“ der Pflanzen-Ansicht (PR 13).
+
+# Gespeicherte Berechnungen (seit 17.12.2026)
+- `berechnungen.js` wird von `rechner-layout.js` auf jeder Rechnerseite nachgeladen (erkennt Ergebnis-Karte + Eingabe-Karten, setzt `window.__RL = { ergebnis, eingaben, kurz }`).
+- Leiste in der Ergebnis-Karte: Speichern (mit Name), Gespeichert (Liste mit Öffnen, Umbenennen, Löschen), Ins Tagebuch (Notiz-Eintrag im aktiven Grow von `tagebuch2`).
+- Daten: `grow-rechner:berechnungen` = Liste `{ id, seite, titel, name, werte, kurz, zeit }`, höchstens 100, ist in der Datensicherung (Muster `WICHTIG`).
+- `?berechnung=<id>` öffnet einen Stand. Werte werden zweimal mit input/change-Ereignissen gesetzt, weil ui.js Segmentknöpfe und abhängige Felder nachzieht.
+- Cockpit (heute.html / en/today.html): Karte „Gespeicherte Berechnungen“, nur Rechner der gleichen Sprache, höchstens 6.
+
+# Tagebuch-Einträge bearbeiten (seit 17.12.2026)
+- tagebuch.js (v16): ✎ an jedem Eintrag füllt das Formular, Speichern ersetzt den Eintrag an gleicher Stelle. `id`, Foto und Zusatzdaten (z. B. `ernte`) bleiben, ein neues Foto ersetzt das alte.
+
+# SEO-Änderungen (17.12.2026)
+- `werkzeuge/schema_wochen.py`: Titel und Beschreibungen der Düngeschema-Wochen sind jetzt eindeutig (wiederholte Phasen bekommen „(Schritt n)“). Titel bis 65 Zeichen, sonst kürzere Variante.
+- 3 neue englische Ratgeber in `werkzeuge/infoseiten_inhalt.py` (Keller im Winter, Abluft, Luftentfeuchter), hreflang über `EN_GEGEN` in `werkzeuge/ratgeber.py`.
+- Bewusst gelassen: lange Beschreibungen (über 170 Zeichen) auf ca. 590 Seiten, erst mit Search-Console-Zahlen entscheiden. Outdoor-Kalender hat noch keine englische Version.
+- Nach dem Merge IndexNow lokal: neue Seiten plus geänderte Düngeschema-Seiten.
