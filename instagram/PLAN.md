@@ -56,7 +56,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-16 | Beitrag | Wie viel Licht braucht deine Pflanze? PPFD & DLI | instagram/21-ppfd | geplant |
 | 2026-12-22 | Reel | 12 Uhr: Kurz-Reel 3 PPFD-Stufen (verschoben vom 16.12.) | druck/reel-kurz-licht.mp4 | geplant |
 | 2026-12-16 | Story | 19 Uhr: Neu 2/6 Trichom-Check. Link-Sticker → grow-rechner.com/trichom-check.html | instagram/story-neu-2-trichom-check.jpg | geplant |
-| 2026-12-17 | Reel | 12 Uhr: 12 neue Funktionen (Ernte-Countdown, Trichom-Check, Grow-Vergleich, Sprachsteuerung) | druck/reel-neue-funktionen.mp4 | geplant |
+| 2026-12-17 | Reel | 12 Uhr: 12 neue Funktionen (Ernte-Countdown, Trichom-Check, Grow-Vergleich, Sprachsteuerung) | druck/reel-neue-funktionen.mp4 | erinnert |
 | 2026-12-17 | Beitrag | Was kostet eine Growbox? (vom 15.12. verschoben) | instagram/09-was-kostet-growbox | geplant |
 | 2026-12-14 | Reel | Zeltwächter im neuen Look (vorgezogen vom 17.12.) | druck/reel-zeltwaechter.mp4 | gepostet |
 | 2026-12-18 | Reel | 12 Uhr: Zeltwächter Anleitung, 38,5 s (Aufbau-Skizze, 5 Schritte, Fernblick) | druck/reel-zeltwaechter-anleitung.mp4 | geplant |
