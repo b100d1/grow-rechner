@@ -213,7 +213,9 @@
         <button type="button" class="ga-wahl" data-start="neu"><span class="ga-sym" aria-hidden="true">🌱</span><b>${t("Neuen Grow anlegen", "Set up a new grow")}</b>
           <small>${t("Deine Ausstattung ist schon eingetragen", "Your equipment is already filled in")}</small></button>
         <button type="button" class="ga-wahl" data-start="aendern"><span class="ga-sym" aria-hidden="true">✏️</span><b>${t("Angaben ändern", "Change details")}</b>
-          <small>${esc(alt.name || t("Mein Grow", "My grow"))}${tag > 0 ? " · " + t("Tag", "day") + " " + tag : ""}</small></button></div>
+          <small>${esc(alt.name || t("Mein Grow", "My grow"))}${tag > 0 ? " · " + t("Tag", "day") + " " + tag : ""}</small></button>
+        <a class="ga-wahl" href="${EN ? "today.html" : "heute.html"}#ggVerwalten" style="text-decoration:none"><span class="ga-sym" aria-hidden="true">🏁</span><b>${t("Grow beenden", "End grow")}</b>
+          <small>${t("Geerntet oder abgebrochen", "Harvested or cancelled")}</small></a></div>
       <p class="ga-hilfe">${t("Dein bisheriger Grow bleibt im Tagebuch, auch wenn du einen neuen anlegst.", "Your current grow stays in the diary, even if you set up a new one.")}</p>`;
     nachZeichnen();
   }

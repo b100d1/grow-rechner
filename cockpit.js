@@ -57,6 +57,7 @@
     ["📅", t("Termine", "Dates"), L("meingrow")],
     indoor && p.waechter ? ["📱", t("Zeltwächter", "Tent guard"), L("waechter")] : null,
     ["✏️", t("Angaben / neu", "Details / new"), L("start")],
+    trocknet ? null : ["🏁", t("Beenden", "End grow"), "#ggVerwalten"],
   ].filter(Boolean);
 
   // Werkzeuge je Phase: [Symbol, Name, warum jetzt, Seite]

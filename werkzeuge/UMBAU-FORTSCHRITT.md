@@ -66,3 +66,9 @@ am Donnerstag 17.12. hier weitermachen (Erinnerung eingeplant).
 - Neue Seite Urlaubs-Check (urlaubs-check.html / en/vacation-check.html, urlaubs-check.js), in Sitemap, llms.txt, Startseiten.
 - Training-Helfer gab es schon (Tagesaufgaben toppen, lst-auto, entlauben mit Skizze).
 - neuigkeiten.js STAND 10, menue.js v43, CACHE v130.
+
+## 17.12.: „Grow beenden“ leichter finden (Daniel hat es nicht gefunden)
+- Cockpit: Kachel „🏁 Beenden“ im Schnellzugriff, öffnet #ggVerwalten.
+- heute.html#ggVerwalten klappt den Bereich auf und scrollt hin (grow-guide.js v11).
+- Tagebuch: „🏁 Grow beenden“ und „✏️ Angaben ändern“ direkt unter der Grow-Auswahl (vorher nur im Reiter Technik).
+- Assistent: dritte Wahl „🏁 Grow beenden“ (grow-assistent.js v5). cockpit.js v4, CACHE v131.

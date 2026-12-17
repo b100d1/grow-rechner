@@ -123,6 +123,7 @@ def seite(s):
 
   <main>
     <div class="tb-grows" id="growListe"></div>
+    <p class="nur-grow" style="margin:-.3rem 0 1rem;font-size:.9rem;display:flex;gap:1rem;flex-wrap:wrap"><a href="{"today.html" if en else "heute.html"}#ggVerwalten">🏁 {"End grow" if en else "Grow beenden"}</a><a href="{"start-grow.html" if en else "grow-starten.html"}?aendern">✏️ {"Change details" if en else "Angaben ändern"}</a></p>
 
     <section class="card" id="leer" hidden>
       <h2>{s["leer_h"]}</h2>
@@ -147,7 +148,7 @@ def seite(s):
         <div id="zielFelder"><div class="tabelle-wrapper"><table class="info-tabelle tb-zieltabelle">{zielkopf}{ziele}</table></div>
         <p class="ideal" id="zielInfo" style="font-size:.85rem"></p></div>
       </details>
-      <p style="margin:1rem 0 0"><button type="button" class="zuruecksetzen" id="gLoeschen">🗑 {s["loeschen"]}</button></p>
+      <p style="margin:1rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center"><a class="teilen-knopf" href="{"today.html" if en else "heute.html"}#ggVerwalten">🏁 {"End grow (harvested or cancelled)" if en else "Grow beenden (geerntet oder abgebrochen)"}</a> <button type="button" class="zuruecksetzen" id="gLoeschen">🗑 {s["loeschen"]}</button></p>
     </section>
 
     <section class="card nur-grow" data-reiter="heute">
