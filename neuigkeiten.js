@@ -13,6 +13,7 @@
   const KEY = "grow-rechner:neu-gesehen";
   const EN = document.documentElement.lang === "en";
   const LISTE = EN ? [
+    ["✎", "Edit diary entries", "Fix a typo or a value without deleting the entry.", "diary.html"],
     ["💾", "Save calculations", "Save a result, open it again later or add it to your diary.", "nutrient-calculator.html"],
     ["📝", "Your own tasks in the cockpit", "Add, edit and repeat your own reminders. Done tasks move out of the way.", "today.html"],
     ["💾", "Backup for everything", "Save your grow, diary photos and settings as a file and get them back on a new phone.", "backup.html"],
@@ -28,6 +29,7 @@
     ["📏", "Stretch calculator", "Will the plant still fit under the light in flower?", "stretch-calculator.html"],
     ["🔊", "How loud is my tent?", "Measure with your phone, compare with a fridge.", "tent-noise.html"],
   ] : [
+    ["✎", "Tagebuch-Einträge ändern", "Tippfehler oder falschen Wert korrigieren, ohne den Eintrag zu löschen.", "tagebuch.html"],
     ["💾", "Berechnungen speichern", "Ergebnis merken, später wieder öffnen oder ins Tagebuch übernehmen.", "duenger-rechner.html"],
     ["📝", "Eigene Aufgaben im Cockpit", "Eigene Erinnerungen anlegen, ändern und wiederholen. Erledigtes rutscht aus dem Weg.", "heute.html"],
     ["💾", "Datensicherung für alles", "Grow, Tagebuch mit Fotos und Einstellungen als Datei sichern und aufs neue Handy holen.", "datensicherung.html"],
