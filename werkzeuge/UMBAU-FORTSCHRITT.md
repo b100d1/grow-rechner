@@ -82,3 +82,8 @@ am Donnerstag 17.12. hier weitermachen (Erinnerung eingeplant).
 - Rechner (rechner-layout.js v3): unter dem Ergebnis nur noch 2 Bereiche mit Aufklappern: 🧰 Mehr Werkzeuge (Karten mit Eingaben) und 📚 Gut zu wissen (Text + FAQ). Ausrüstung, Newsletter, Passende Rechner, Teilen bleiben.
 - Cockpit (cockpit-ordnung.js, läuft zuletzt): feste Reihenfolge Pflanze, Heute zu tun, EIN Klima-Block, Schnellzugriff + Passt gerade, Zwilling + Countdown nebeneinander, Erinnerungen. „Nächste Aktion“ entfällt, Symbolleiste beschriftet, Überschriften einheitlich.
 - Startseite: „⭐ Am meisten genutzt“ (6 Rechner), darunter „🧰 Alle Werkzeuge“ mit Reitern (ein Bereich sichtbar, gemerkt in grow-rechner:start-reiter), „Dein Grow & Genetik“ aufgeteilt in Grow begleiten, Genetik, Für Vereine (nur DE). start-neu.js v6, css v3. PC-Höhe 4364 → 2899 px.
+
+## 17.12.: Tagebuch übersichtlicher
+- Fehler behoben: rechner-layout.js (v4) gruppiert keine Karten mit data-reiter mehr (vorher landeten Karten aller Reiter in „Mehr Werkzeuge“ auf jedem Reiter).
+- Formular: zwei Spalten, Reihenfolge Datum/Wasser, Temp/RF, EC/pH, VPD als Zeile, Blatt-Temperatur + PPFD zugeklappt (≈ 1356 → 966 px).
+- tagebuch-ordnung.js: Verlauf zeigt 5 Einträge + „Ältere anzeigen“, Genetik-Bibliothek und Abzeichen zugeklappt, Grow-teilen-Häkchen linksbündig.

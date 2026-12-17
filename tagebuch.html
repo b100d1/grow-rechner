@@ -66,18 +66,21 @@
 
     <section class="card nur-grow" data-reiter="heute">
       <h2>Neuer Eintrag <small class="ideal" id="ePhase" style="font-size:.9rem;font-weight:600"></small></h2>
-      <div class="eingaben">
+      <div class="eingaben tb-form">
         <div><label for="eDatum">Datum</label><input id="eDatum" type="date"></div>
+        <div><label for="eWasser">Gegossen (Liter)</label><input id="eWasser" type="number" step="0.1" inputmode="decimal"></div>
         <div><label for="eTemp">Temperatur (°C)</label><input id="eTemp" type="number" step="0.1" inputmode="decimal"></div>
         <div><label for="eRf">Luftfeuchte (%)</label><input id="eRf" type="number" step="1" inputmode="decimal"></div>
-        <div><label for="eVersatz">Blatt kühler um (°C)</label><input id="eVersatz" type="number" step="0.5" value="2" inputmode="decimal"></div>
-        <div><label>VPD</label><div class="tb-vpd" id="eVpd">–</div></div>
         <div><label for="eEc">EC (mS/cm)</label><input id="eEc" type="number" step="0.1" inputmode="decimal"></div>
         <div><label for="ePh">pH</label><input id="ePh" type="number" step="0.1" inputmode="decimal"></div>
-        <div><label for="ePpfd">PPFD (µmol/m²/s)</label><input id="ePpfd" type="number" step="10" inputmode="decimal"></div>
-        <div><label for="eWasser">Gegossen (Liter)</label><input id="eWasser" type="number" step="0.1" inputmode="decimal"></div>
-        <div id="ePflanzeBox" hidden><label for="ePflanze">Pflanze</label><select id="ePflanze" class="kein-segment"></select></div>
-        <div style="grid-column:1 / -1"><label for="eNotiz">Notiz</label><textarea id="eNotiz" rows="3" maxlength="2000" placeholder="z. B. auf 12/12 umgestellt, Pflanze 2 hochgebunden, leichte Krallen an den Blättern …"></textarea></div>
+        <div class="tb-voll"><span class="tb-vpd-zeile">VPD: <b class="tb-vpd" id="eVpd">–</b></span></div>
+        <div id="ePflanzeBox" class="tb-voll" hidden><label for="ePflanze">Pflanze</label><select id="ePflanze" class="kein-segment"></select></div>
+        <div class="tb-voll"><label for="eNotiz">Notiz</label><textarea id="eNotiz" rows="3" maxlength="2000" placeholder="z. B. auf 12/12 umgestellt, Pflanze 2 hochgebunden, leichte Krallen an den Blättern …"></textarea></div>
+        <details class="tb-voll tb-mehr"><summary>Mehr Werte: Blatt-Temperatur, PPFD</summary>
+          <div class="tb-form" style="margin-top:.7rem">
+            <div><label for="eVersatz">Blatt kühler um (°C)</label><input id="eVersatz" type="number" step="0.5" value="2" inputmode="decimal"></div>
+            <div><label for="ePpfd">PPFD (µmol/m²/s)</label><input id="ePpfd" type="number" step="10" inputmode="decimal"></div>
+          </div></details>
       </div>
       <div id="eCheck" class="tb-check"></div>
       <p style="margin:1rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
@@ -358,8 +361,9 @@
   <script src="waechter-tagebuch.js?v=2"></script>
   <script src="sprach-eintrag.js?v=1"></script>
   <script src="lockout.js?v=1"></script>
+  <script src="tagebuch-ordnung.js?v=1"></script>
   <script src="tagebuch-reiter.js?v=1"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
-  <script src="menue.js?v=45"></script>
+  <script src="menue.js?v=46"></script>
 </body>
 </html>

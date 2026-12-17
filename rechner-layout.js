@@ -115,7 +115,7 @@
   document.head.appendChild(stil);
   const werkzeuge = [], wissen = [];
   for (let el = ergebnis.nextElementSibling; el; el = el.nextElementSibling) {
-    if (!el.matches("section.card") || el.matches(BLEIBT) || el.hidden) continue;
+    if (!el.matches("section.card") || el.matches(BLEIBT) || el.hidden || el.hasAttribute("data-reiter")) continue;   // Reiter-Seiten (Tagebuch): Reiter-Karten bleiben, wo sie sind
     const h = el.querySelector(":scope > h2, :scope > h3");
     if (!h) continue;
     if (el.matches(".faq")) wissen.push(el);
