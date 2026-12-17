@@ -45,6 +45,7 @@ def inhalt(en):
     <script src="{p}grow-guide-kern.js?v=3"></script>
     <script src="{p}grow-profil.js?v=3"></script>
     <script src="{p}eigene-aufgaben.js?v=1"></script>
+    <script src="{p}berechnungen.js?v=1"></script>
     <script src="{p}grow-guide.js?v=11"></script>
   <script src="{p}ernte-countdown.js?v=1"></script>
   <script src="{p}grow-zwilling.js?v=1"></script>

@@ -118,4 +118,12 @@
     knopf.addEventListener("click", () => { el.classList.remove("rl-zu"); knopf.remove(); });
     el.appendChild(knopf);
   }
+
+  // ---------- 4. Berechnungen speichern (berechnungen.js) ----------
+  window.__RL = { ergebnis, eingaben, kurz };
+  const ich = [...document.scripts].find(x => /rechner-layout\.js/.test(x.src));
+  if (ich && !document.querySelector('script[src*="berechnungen.js"]')) {
+    const b = document.createElement("script");
+    b.src = ich.src.replace(/rechner-layout\.js(\?.*)?$/, "berechnungen.js?v=1"); b.defer = true; document.head.appendChild(b);
+  }
 })();

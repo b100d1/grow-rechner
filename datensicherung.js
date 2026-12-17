@@ -29,7 +29,7 @@
   const t = (de, en) => (EN ? en : de);
   const META = "grow-rechner:sicherung";
   const FORMAT = "grow-rechner-sicherung";
-  const WICHTIG = /^grow-rechner:(tagebuch2|tagebuch|guide|profil|vorrat|aufgaben|abgabebuch|verein|plan-beendet|waechter-tagebuch|gelbtafel|topfwaage|outdoor[\w-]*)$/;
+  const WICHTIG = /^grow-rechner:(tagebuch2|tagebuch|guide|profil|vorrat|aufgaben|berechnungen|abgabebuch|verein|plan-beendet|waechter-tagebuch|gelbtafel|topfwaage|outdoor[\w-]*)$/;
   const AUTO_BEHALTEN = 7, IMPORT_BEHALTEN = 5;
   const heuteISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
   const sicher = s => String(s ?? "").replace(/[&<>"']/g, z => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[z]));
