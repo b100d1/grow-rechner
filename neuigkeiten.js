@@ -9,7 +9,7 @@
   "use strict";
   if (window.top !== window.self) return;                       // nicht in Widgets/iframes
   if (document.getElementById("assistent")) return;            // nicht mitten im Grow-Assistenten, kommt beim nächsten Seitenaufruf
-  const STAND = 11;
+  const STAND = 12;
   const KEY = "grow-rechner:neu-gesehen";
   const EN = document.documentElement.lang === "en";
   const LISTE = EN ? [
@@ -17,6 +17,7 @@
     ["💾", "Save calculations", "Save a result, open it again later or add it to your diary.", "nutrient-calculator.html"],
     ["📝", "Your own tasks in the cockpit", "Add, edit and repeat your own reminders. Done tasks move out of the way.", "today.html"],
     ["💾", "Backup for everything", "Save your grow, diary photos and settings as a file and get them back on a new phone.", "backup.html"],
+    ["🌱", "New plant view in the cockpit", "Your plant at a glance: photo, day, phase, harvest and latest values.", "today.html"],
     ["⚠️", "Early warning in the cockpit", "Your diary values drift off? You'll see it before the plant does.", "today.html"],
     ["⚖️", "Harvest scale", "Grams per watt and per m², compared with your other grows.", "diary.html#ernteKarte"],
     ["🧳", "Vacation check", "Can your plants stay alone? With checklist and a note for your helper.", "vacation-check.html"],
@@ -33,6 +34,7 @@
     ["💾", "Berechnungen speichern", "Ergebnis merken, später wieder öffnen oder ins Tagebuch übernehmen.", "duenger-rechner.html"],
     ["📝", "Eigene Aufgaben im Cockpit", "Eigene Erinnerungen anlegen, ändern und wiederholen. Erledigtes rutscht aus dem Weg.", "heute.html"],
     ["💾", "Datensicherung für alles", "Grow, Tagebuch mit Fotos und Einstellungen als Datei sichern und aufs neue Handy holen.", "datensicherung.html"],
+    ["🌱", "Neue Pflanzen-Ansicht im Cockpit", "Deine Pflanze auf einen Blick: Foto, Tag, Phase, Ernte und letzte Werte.", "heute.html"],
     ["⚠️", "Frühwarnung im Cockpit", "Laufen deine Tagebuch-Werte weg, siehst du es, bevor die Pflanze es zeigt.", "heute.html"],
     ["⚖️", "Ernte-Waage", "Gramm pro Watt und pro m², im Vergleich mit deinen anderen Grows.", "tagebuch.html#ernteKarte"],
     ["🧳", "Urlaubs-Check", "Können die Pflanzen allein bleiben? Mit Checkliste und Zettel für die Vertretung.", "urlaubs-check.html"],

@@ -123,6 +123,7 @@ def seite(s):
 
   <main>
     <div class="tb-grows" id="growListe"></div>
+    <p class="nur-grow" style="margin:-.3rem 0 1rem;font-size:.9rem;display:flex;gap:1rem;flex-wrap:wrap"><a href="{"today.html" if en else "heute.html"}#ggVerwalten">🏁 {"End grow" if en else "Grow beenden"}</a><a href="{"start-grow.html" if en else "grow-starten.html"}?aendern">✏️ {"Change details" if en else "Angaben ändern"}</a></p>
 
     <section class="card" id="leer" hidden>
       <h2>{s["leer_h"]}</h2>
@@ -147,23 +148,26 @@ def seite(s):
         <div id="zielFelder"><div class="tabelle-wrapper"><table class="info-tabelle tb-zieltabelle">{zielkopf}{ziele}</table></div>
         <p class="ideal" id="zielInfo" style="font-size:.85rem"></p></div>
       </details>
-      <p style="margin:1rem 0 0"><button type="button" class="zuruecksetzen" id="gLoeschen">🗑 {s["loeschen"]}</button></p>
+      <p style="margin:1rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center"><a class="teilen-knopf" href="{"today.html" if en else "heute.html"}#ggVerwalten">🏁 {"End grow (harvested or cancelled)" if en else "Grow beenden (geerntet oder abgebrochen)"}</a> <button type="button" class="zuruecksetzen" id="gLoeschen">🗑 {s["loeschen"]}</button></p>
     </section>
 
     <section class="card nur-grow" data-reiter="heute">
       <h2>{s["k_eintrag"]} <small class="ideal" id="ePhase" style="font-size:.9rem;font-weight:600"></small></h2>
-      <div class="eingaben">
+      <div class="eingaben tb-form">
         <div><label for="eDatum">{s["l_datum"]}</label><input id="eDatum" type="date"></div>
+        <div><label for="eWasser">{s["l_wasser"]}</label><input id="eWasser" type="number" step="0.1" inputmode="decimal"></div>
         <div><label for="eTemp">{s["l_temp"]}</label><input id="eTemp" type="number" step="0.1" inputmode="decimal"></div>
         <div><label for="eRf">{s["l_rf"]}</label><input id="eRf" type="number" step="1" inputmode="decimal"></div>
-        <div><label for="eVersatz">{s["l_versatz"]}</label><input id="eVersatz" type="number" step="0.5" value="2" inputmode="decimal"></div>
-        <div><label>{s["l_vpd"]}</label><div class="tb-vpd" id="eVpd">–</div></div>
         <div><label for="eEc">{s["l_ec"]}</label><input id="eEc" type="number" step="0.1" inputmode="decimal"></div>
         <div><label for="ePh">{s["l_ph"]}</label><input id="ePh" type="number" step="0.1" inputmode="decimal"></div>
-        <div><label for="ePpfd">{s["l_ppfd"]}</label><input id="ePpfd" type="number" step="10" inputmode="decimal"></div>
-        <div><label for="eWasser">{s["l_wasser"]}</label><input id="eWasser" type="number" step="0.1" inputmode="decimal"></div>
-        <div id="ePflanzeBox" hidden><label for="ePflanze">{"Plant" if en else "Pflanze"}</label><select id="ePflanze" class="kein-segment"></select></div>
-        <div style="grid-column:1 / -1"><label for="eNotiz">{s["l_eintragnotiz"]}</label><textarea id="eNotiz" rows="3" maxlength="2000" placeholder="{s["ph_notiz"]}"></textarea></div>
+        <div class="tb-voll"><span class="tb-vpd-zeile">{s["l_vpd"]}: <b class="tb-vpd" id="eVpd">–</b></span></div>
+        <div id="ePflanzeBox" class="tb-voll" hidden><label for="ePflanze">{"Plant" if en else "Pflanze"}</label><select id="ePflanze" class="kein-segment"></select></div>
+        <div class="tb-voll"><label for="eNotiz">{s["l_eintragnotiz"]}</label><textarea id="eNotiz" rows="3" maxlength="2000" placeholder="{s["ph_notiz"]}"></textarea></div>
+        <details class="tb-voll tb-mehr"><summary>{"More values: leaf temperature, PPFD" if en else "Mehr Werte: Blatt-Temperatur, PPFD"}</summary>
+          <div class="tb-form" style="margin-top:.7rem">
+            <div><label for="eVersatz">{s["l_versatz"]}</label><input id="eVersatz" type="number" step="0.5" value="2" inputmode="decimal"></div>
+            <div><label for="ePpfd">{s["l_ppfd"]}</label><input id="ePpfd" type="number" step="10" inputmode="decimal"></div>
+          </div></details>
       </div>
       <div id="eCheck" class="tb-check"></div>
       <p style="margin:1rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
@@ -393,9 +397,10 @@ def seite(s):
   <script src="{p}waechter-tagebuch.js?v=2"></script>
   <script src="{p}sprach-eintrag.js?v=1"></script>
   <script src="{p}lockout.js?v=1"></script>
+  <script src="{p}tagebuch-ordnung.js?v=1"></script>
   <script src="{p}tagebuch-reiter.js?v=1"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="{p}menue.js?v=44"></script>
+  <script src="{p}menue.js?v=47"></script>
 </body>
 </html>
 '''

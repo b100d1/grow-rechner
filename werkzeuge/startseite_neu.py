@@ -46,7 +46,8 @@ DE = dict(
     suche="Suchen: Dünger, Lüfter, gelbe Blätter …", suche_label="Rechner suchen",
     schnell=[("grow-starten.html", "🚀", "Grow starten"), ("diagnose.html", "🔍", "Pflanze krank?"), ("duenger-rechner.html", "🧪", "Dünger in ml"), ("setup-planer.html", "🛒", "Was brauche ich?")],
     neu_wort="Neu", neu=[("urlaubs-check.html", "Urlaubs-Check: Pflanzen allein lassen"), ("gelbtafel-zaehler.html", "Gelbtafel-Zähler: KI zählt Schädlinge"), ("zelt-wetter.html", "Zelt-Wetterbericht"), ("stretch-rechner.html", "Stretch-Rechner"), ("topf-waage.html", "Topf-Waage: gießen nach Gewicht"), ("zelt-lautstaerke.html", "Wie laut ist mein Zelt?"), ("fernblick.html", "Fernblick mit „Frag dein Zelt“"), ("lichtleck-scanner.html", "Lichtleck-Scanner"), ("geruchs-ampel.html", "Geruchs-Ampel"), ("vereins-leitstand.html", "Vereins-Leitstand"), ("zeltwaechter.html", "Zeltwächter: altes Handy bewacht dein Zelt"), ("trichom-check.html", "Trichom-Check per Foto"), ("strompreis-lichtplan.html", "Strompreis-Lichtplan"), ("sprachsteuerung.html", "Sprachsteuerung"), ("klima-live.html", "Live-Klima per Bluetooth"), ("tagebuch.html#abzeichenKarte", "Grow-Abzeichen")],
-    bereiche="Bereiche",
+    bereiche="Bereiche", top_titel="Am meisten genutzt", top_unter="Die Rechner, die fast jeder braucht", alle_titel="Alle Werkzeuge", alle_wort="Alle",
+    top=["duenger-rechner.html", "vpd-rechner.html", "licht-rechner.html", "giess-rechner.html", "erntezeit-rechner.html", "setup-planer.html"],
     gruppen=[
         ("planen", "🛒", "Planen", "Bevor die erste Pflanze steht", [
             ("setup-planer.html", "Setup-Planer", "Komplette Einkaufsliste fürs Zelt"),
@@ -81,7 +82,7 @@ DE = dict(
             ("ertrags-rechner.html", "Ertrags-Rechner", "Was ist realistisch?"),
             ("trichom-check.html", "Trichom-Check", "Foto durch die Lupe, KI schätzt die Reife"),
             ("trocknungs-rechner.html", "Trocknungs-Rechner", "Trocknen und Fermentieren")]),
-        ("begleiten", "🌱", "Dein Grow & Genetik", "Begleiten, festhalten, verstehen", [
+        ("begleiten", "🌱", "Grow begleiten", "Festhalten, erinnern, überwachen", [
             ("grow-starten.html", "Grow starten", "In 2 Minuten alles eingerichtet"),
             ("heute.html", "Cockpit", "Aufgaben für heute und passende Werkzeuge"),
             ("mein-grow.html", "Plan & Termine", "Termine und Düngung für den ganzen Grow"),
@@ -89,10 +90,12 @@ DE = dict(
             ("datensicherung.html", "Datensicherung", "Daten sichern und aufs neue Handy holen"),
             ("zeltwaechter.html", "Zeltwächter", "Altes Handy bewacht Licht und Lüfter"),
             ("fernblick.html", "Fernblick", "Dein Zelt von überall live sehen"),
-            ("sprachsteuerung.html", "Sprachsteuerung", "Fragen ohne Hände im Zelt"),
+            ("sprachsteuerung.html", "Sprachsteuerung", "Fragen ohne Hände im Zelt")]),
+        ("genetik", "🧬", "Genetik", "Sorten und Kreuzungen verstehen", [
             ("sorten.html", "Sorten-Lexikon", "Über 130 Sorten mit Stammbaum"),
-            ("kreuzung.html", "Kreuzungs-Planer", "Was steckt in einer Kreuzung?"),
-            ("verein.html", "Vereins-Planer", "Für Anbauvereine"),
+            ("kreuzung.html", "Kreuzungs-Planer", "Was steckt in einer Kreuzung?")]),
+        ("verein", "🏛", "Für Vereine", "Viele Zelte im Griff", [
+            ("verein.html", "Vereins-Planer", "Düngepläne für alle Zelte"),
             ("vereins-leitstand.html", "Vereins-Leitstand", "Alle Zelte live auf einem Bildschirm")]),
     ],
     diagnose=("diagnose.html", "Foto hochladen, Ursache finden", "Gelbe Blätter, braune Spitzen, Flecken, Schimmel? Die Diagnose zeigt mögliche Ursachen mit Lösung.", "Zur Diagnose →",
@@ -115,7 +118,8 @@ EN = dict(
     suche="Search: nutrients, fan, yellow leaves …", suche_label="Search calculators",
     schnell=[("start-grow.html", "🚀", "Start your grow"), ("diagnosis.html", "🔍", "Plant problem?"), ("nutrient-calculator.html", "🧪", "Nutrients in ml"), ("setup-planner.html", "🛒", "What do I need?")],
     neu_wort="New", neu=[("vacation-check.html", "Vacation check: leaving your plants alone"), ("sticky-trap-counter.html", "Sticky trap counter: AI counts pests"), ("tent-weather.html", "Tent weather forecast"), ("stretch-calculator.html", "Stretch calculator"), ("pot-weight.html", "Pot weight: water by weight"), ("tent-noise.html", "How loud is my tent?"), ("remote-view.html", "Remote view with “Ask your tent”"), ("light-leak-scanner.html", "Light leak scanner"), ("smell-forecast.html", "Smell forecast"), ("tent-guard.html", "Tent guard: an old phone watches your tent"), ("trichome-check.html", "Trichome check by photo"), ("electricity-price-light-schedule.html", "Light schedule by power price"), ("voice-assistant.html", "Voice assistant"), ("live-climate.html", "Live climate via Bluetooth"), ("diary.html#abzeichenKarte", "Grow badges")],
-    bereiche="Sections",
+    bereiche="Sections", top_titel="Most used", top_unter="The calculators almost everyone needs", alle_titel="All tools", alle_wort="All",
+    top=["nutrient-calculator.html", "vpd-calculator.html", "light-calculator.html", "watering-calculator.html", "harvest-calculator.html", "setup-planner.html"],
     gruppen=[
         ("planen", "🛒", "Plan", "Before the first plant goes in", [
             ("setup-planner.html", "Setup Planner", "Complete shopping list for your tent"),
@@ -149,7 +153,7 @@ EN = dict(
             ("trichome-check.html", "Trichome check", "Photo through a loupe, AI estimates ripeness"),
             ("smell-forecast.html", "Smell forecast", "Will the smell drift to the neighbours?"),
             ("drying-calculator.html", "Drying Calculator", "Drying and curing")]),
-        ("begleiten", "🌱", "Your grow & genetics", "Track, log, understand", [
+        ("begleiten", "🌱", "Grow companion", "Track, remind, monitor", [
             ("start-grow.html", "Start your grow", "Set everything up in 2 minutes"),
             ("today.html", "Cockpit", "Today's tasks and the right tools"),
             ("my-grow.html", "Plan & dates", "Dates and feeding for the whole grow"),
@@ -157,7 +161,8 @@ EN = dict(
             ("backup.html", "Backup", "Save your data and move it to a new phone"),
             ("tent-guard.html", "Tent guard", "An old phone watches light and fan"),
             ("remote-view.html", "Remote view", "See your tent live from anywhere"),
-            ("voice-assistant.html", "Voice assistant", "Hands-free answers in the tent"),
+            ("voice-assistant.html", "Voice assistant", "Hands-free answers in the tent")]),
+        ("genetik", "🧬", "Genetics", "Understand strains and crosses", [
             ("strains.html", "Strain Library", "130+ strains with family trees"),
             ("cross-planner.html", "Cross Planner", "What's in a cross?")]),
     ],
@@ -219,9 +224,15 @@ def bauen(L):
       <div class="n-klappe-inhalt">{abschnitt(q)}</div>
     </details>''' for t, q in L["klappen"])
 
-    sprung = "".join(f'<a href="#g-{k}">{emo} {t}</a>' for k, emo, t, _, _ in L["gruppen"])
+    sprung = f'<a href="#g-alle" class="n-alle-reiter">{L["alle_wort"]}</a>' + "".join(f'<a href="#g-{k}">{emo} {t}</a>' for k, emo, t, _, _ in L["gruppen"])
+    alle_k = {h: (n, tx) for _, _, _, _, liste in L["gruppen"] for h, n, tx in liste}
+    top = f'''    <section class="n-gruppe n-top" id="g-top">
+      <div class="n-gruppe-kopf"><h2><span aria-hidden="true">⭐</span> {L["top_titel"]}</h2><p>{L["top_unter"]}</p></div>
+      <div class="n-reihe">{"".join(kachel(h, *alle_k[h]) for h in L["top"] if h in alle_k)}</div>
+    </section>
+    <h2 class="n-alle-titel" id="g-alle">🧰 {L["alle_titel"]}</h2>'''
     p = L["pre"]
-    seite = kopf + f'''  <link rel="stylesheet" href="{p}start-neu.css?v=2">
+    seite = kopf + f'''  <link rel="stylesheet" href="{p}start-neu.css?v=3">
 </head>
 <body class="neu-start">
 ''' + nav + f'''
@@ -239,6 +250,7 @@ def bauen(L):
 
     <div id="willkommen"></div>
 
+{top}
     <nav class="n-sprung" aria-label="{L["bereiche"]}">{sprung}</nav>
 
 {gruppen}
@@ -250,7 +262,7 @@ def bauen(L):
 {klappen}
   </main>
 
-''' + fuss + skripte + f'''  <script src="{p}start-neu.js?v=5"></script>
+''' + fuss + skripte + f'''  <script src="{p}start-neu.js?v=6"></script>
 </body>
 </html>
 '''
@@ -258,5 +270,123 @@ def bauen(L):
     print("geschrieben:", L["ziel"])
 
 
-for sprache in (DE, EN):
-    bauen(sprache)
+
+# ---------------------------------------------------------------- Startseite v2 (ruhiger, mobil zuerst)
+def bauen_v2(L, ziel):
+    """Neue Startseite: Kopf mit Suche + 3 Schnellaufgaben, persönlicher Bereich (Grow + Favoriten),
+    Beliebte Rechner als 2er-Raster, Alle Werkzeuge als aufklappbare Themen, Neu, Ratgeber, Newsletter, Über uns."""
+    src = (ROOT / "werkzeuge" / L["quelle"]).read_text(encoding="utf-8")
+    kopf = src[:src.index("</head>")]
+    kopf = re.sub(r'\s*<link rel="stylesheet" href="(\.\./)?start-neu\.css[^"]*">', "", kopf)
+    if ziel != L["ziel"]:
+        kopf = kopf.replace("<head>", '<head>\n  <meta name="robots" content="noindex">', 1)
+    nav = re.search(r'  <nav class="kopfleiste".*?</nav>\n', src, re.S).group(0)
+    fuss = re.search(r'  <footer>.*?</footer>\n', src, re.S).group(0)
+    ende_fuss = src.index("</footer>") + len("</footer>\n")
+    skripte = src[ende_fuss:src.index("</body>")]
+    skripte = re.sub(r'\s*<script src="(\.\./)?(start-neu|startseite)\.js[^"]*"></script>', "", skripte)
+    symbol = {m.group(1): m.group(2) for m in re.finditer(r'<a class="kachel[^"]*" href="([^"]+)">\s*<div class="symbol">(.*?)</div>', src, re.S)}
+    for neu, alt in L["extra_symbole"].items():
+        symbol[neu] = symbol.get(alt, "")
+    symbol["kreuzung.html"] = symbol["cross-planner.html"] = KREUZ_SVG
+    for href, k in NEU_ZUORDNUNG.items():
+        symbol.setdefault(href, NEU_SYMBOLE[k])
+    def abschnitt(titel):
+        m = re.search(r'    <section class="card"[^>]*>\s*<h2>' + re.escape(titel) + r'.*?</section>\n', src, re.S)
+        return re.sub(r'^\s*<section class="card"[^>]*>\s*<h2>.*?</h2>', "", m.group(0), flags=re.S).replace("</section>", "").strip()
+    en = L is EN
+    t = lambda de, e: e if en else de
+    PFEIL = '<svg class="s2-pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>'
+    karte = lambda h, n, tx: f'<a class="s2-karte n-kachel" href="{h}"><span class="s2-sym">{symbol.get(h, "")}</span><b>{n}</b><span class="n-text">{tx}</span></a>'
+    zeile = lambda h, n, tx: f'<li><a class="s2-zeile n-kachel" href="{h}"><span class="s2-sym">{symbol.get(h, "")}</span><span class="s2-zt"><b>{n}</b><span class="n-text">{tx}</span></span>{PFEIL}</a></li>'
+    alle_k = {h: (n, tx) for _, _, _, _, liste in L["gruppen"] for h, n, tx in liste}
+
+    schnell = [x for x in L["schnell"] if not x[0].startswith(("grow-starten", "start-grow"))][:3]
+    beliebt = "".join(karte(h, *alle_k[h]) for h in L["top"] if h in alle_k)
+    d = L["diagnose"]
+    themen = []
+    for k, emo, titel, unter, liste in L["gruppen"]:
+        if k == "probleme":
+            inhalt = f'''<a class="s2-diagnose n-kachel" href="{d[0]}"><span class="s2-sym">📸</span><span class="s2-zt"><b>{d[1]}</b><span class="n-text">{d[2]}</span></span>{PFEIL}</a>
+            <div class="s2-chips n-chips">{"".join(f'<a href="{h}">{tx}</a>' for h, tx in d[4])}</div>'''
+            anzahl = t("Diagnose + 6 Mängel", "Diagnosis + 6 issues")
+        else:
+            inhalt = f'<ul class="s2-liste">{"".join(zeile(*x) for x in liste)}</ul>'
+            anzahl = f'{len(liste)} {t("Werkzeuge", "tools") if len(liste) != 1 else t("Werkzeug", "tool")}'
+        themen.append(f'''<details class="s2-thema" id="g-{k}"><summary><span class="s2-emo" aria-hidden="true">{emo}</span><span class="s2-zt"><b>{titel}</b><small>{unter} · {anzahl}</small></span><span class="s2-plus" aria-hidden="true"></span></summary>
+          <div class="s2-thema-inhalt">{inhalt}</div></details>''')
+    rt, ru, artikel, (alle_href, alle_text) = L["ratgeber"]
+    neu = "".join(f'<li><a class="s2-neu-zeile" href="{h}"><span class="s2-punkt" aria-hidden="true"></span><span>{tx}</span>{PFEIL}</a></li>' for h, tx in L["neu"][:4])
+    nl = ""
+    if L["nl"]:
+        nl = f'''    <section class="s2-nl" data-newsletter hidden>
+      <div class="s2-nl-kopf"><span aria-hidden="true">📬</span><b>{t("Grow-Plan per Mail", "Grow plan by email")}</b></div>
+      <p>{t("Jeden Montag die Düngermengen der Woche, auf Wunsch jeden Morgen der Grow-Guide. Kostenlos, jederzeit abbestellbar.", "Every Monday the week's nutrient amounts.")}</p>
+      <a class="s2-knopf s2-voll" href="newsletter.html">{t("Kostenlos anmelden", "Sign up free")}</a>
+    </section>'''
+    ueber = "".join(f'''<details class="s2-thema s2-ueber"><summary><span class="s2-zt"><b>{tl}</b></span><span class="s2-plus" aria-hidden="true"></span></summary>
+          <div class="s2-thema-inhalt s2-text">{abschnitt(q)}</div></details>''' for tl, q in L["klappen"])
+    p = L["pre"]
+    seite = kopf + f'''  <link rel="stylesheet" href="{p}start-v2.css?v=2">
+</head>
+<body class="neu-start s2">
+''' + nav + f'''
+  <header class="s2-held">
+    <div class="s2-glow" aria-hidden="true"></div>
+    <h1>{L["h1a"]} <span>{L["h1b"]}</span></h1>
+    <p class="s2-unter">{L["unter"]}</p>
+    <div class="s2-suche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></svg><input type="search" id="s2Suche" placeholder="{L["suche"]}" aria-label="{L["suche_label"]}" autocomplete="off"><div class="s2-treffer" id="s2Treffer" hidden></div></div>
+    <nav class="s2-schnell" aria-label="{t("Schnell starten", "Quick start")}">{"".join(f'<a href="{h}"><span aria-hidden="true">{e}</span>{tx}</a>' for h, e, tx in schnell)}</nav>
+  </header>
+
+  <main class="s2-main">
+    <section class="s2-du" id="s2Du" aria-label="{t("Dein Bereich", "Your space")}">
+      <div class="s2-start">
+        <div><b>{t("Starte deinen Grow", "Start your grow")}</b><p>{t("Ein paar kurze Fragen, danach kennt jeder Rechner dein Setup und du siehst jeden Tag, was ansteht.", "A few short questions, then every calculator knows your setup and you see what's due each day.")}</p></div>
+        <a class="s2-knopf s2-voll" href="{t("grow-starten.html", "start-grow.html")}">🚀 {t("Grow starten", "Start your grow")}</a>
+      </div>
+    </section>
+
+    <section class="s2-block" id="s2Beliebt">
+      <div class="s2-kopfzeile"><h2>{t("Beliebte Rechner", "Popular calculators")}</h2></div>
+      <div class="s2-raster">{beliebt}</div>
+    </section>
+
+    <section class="s2-block" id="g-alle">
+      <div class="s2-kopfzeile"><h2>{L["alle_titel"]}</h2><p>{t("Nach Thema sortiert, antippen zum Aufklappen", "Sorted by topic, tap to open")}</p></div>
+      <div class="s2-themen">{"".join(themen)}</div>
+    </section>
+
+    <section class="s2-block" id="s2Neu">
+      <div class="s2-kopfzeile"><h2>✨ {t("Neu dabei", "New")}</h2></div>
+      <ul class="s2-neu">{neu}</ul>
+    </section>
+
+    <section class="s2-block" id="g-ratgeber">
+      <div class="s2-kopfzeile"><h2>{rt}</h2><a href="{alle_href}">{t("Alle", "All")} →</a></div>
+      <ul class="s2-artikel">{"".join(f'<li><a class="n-artikel" href="{h}"><small>{k}</small><b>{tx}</b>{PFEIL}</a></li>' for h, k, tx in artikel)}</ul>
+    </section>
+
+{nl}
+
+    <section class="s2-block">
+      <div class="s2-kopfzeile"><h2>{t("Über Grow-Rechner", "About Grow Calculator")}</h2></div>
+      <div class="s2-themen">{ueber}</div>
+    </section>
+  </main>
+
+''' + fuss + skripte + f'''  <script src="{p}start-v2.js?v=1"></script>
+</body>
+</html>
+'''
+    (ROOT / ziel).write_text(seite, encoding="utf-8")
+    print("geschrieben:", ziel)
+
+if __name__ == "__main__":
+    import sys as _sys
+    if "--alt" in _sys.argv:          # alte Startseite (Kachel-Reihen), nur zum Vergleich
+        for sprache in (DE, EN):
+            bauen(sprache)
+    else:                              # aktuelle Startseite (v2, ruhiger, mobil zuerst)
+        for sprache in (DE, EN):
+            bauen_v2(sprache, sprache["ziel"])

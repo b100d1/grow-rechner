@@ -181,7 +181,7 @@
   document.body.appendChild(s);
   // Rechner-Layout: zweispaltig am PC, Ergebnis-Leiste auf dem Handy
   const r = document.createElement("script");
-  r.src = ich.src.replace(/menue\.js(\?.*)?$/, "rechner-layout.js?v=3"); r.defer = true;
+  r.src = ich.src.replace(/menue\.js(\?.*)?$/, "rechner-layout.js?v=5"); r.defer = true;
   const w = document.createElement("script");
   w.src = ich.src.replace(/menue\.js(\?.*)?$/, "wegweiser.js?v=7"); w.defer = true; document.head.appendChild(w);
   const a = document.createElement("script");
@@ -189,7 +189,7 @@
   document.body.appendChild(r);
   // Einmaliger Hinweis „Neu seit deinem letzten Besuch“
   const n = document.createElement("script");
-  n.src = ich.src.replace(/menue\.js(\?.*)?$/, "neuigkeiten.js?v=12"); n.defer = true; document.head.appendChild(n);
+  n.src = ich.src.replace(/menue\.js(\?.*)?$/, "neuigkeiten.js?v=13"); n.defer = true; document.head.appendChild(n);
   // Datensicherung: tägliche Sicherung auf dem Gerät, Erinnerung im Cockpit (datensicherung.js)
   const ds = document.createElement("script");
   ds.src = ich.src.replace(/menue\.js(\?.*)?$/, "datensicherung.js?v=1"); ds.defer = true; document.head.appendChild(ds);

@@ -301,7 +301,7 @@
       <div class="gg-fuss">${!s.auto && !s.outdoor && !s.bluete && r.tage >= 21 ? `<button type="button" data-gg="umgestellt">${T.umgestellt}</button>` : ""}
         <button type="button" class="gg-klein" data-gg="einst">${T.einst}</button><button type="button" class="gg-klein" data-gg="aus">${T.aus}</button>
 </div>
-      ${window.GROW_PROFIL && GROW_PROFIL.beenden ? `<details class="gg-verwalten" id="ggVerwalten"${location.hash === "#ggPlatz" ? " open" : ""}><summary>${T.verwaltenZu}</summary><p>${T.verwaltenText}</p>
+      ${window.GROW_PROFIL && GROW_PROFIL.beenden ? `<details class="gg-verwalten" id="ggVerwalten"${/^#gg(Platz|Verwalten)$/.test(location.hash) ? " open" : ""}><summary>${T.verwaltenZu}</summary><p>${T.verwaltenText}</p>
         <div class="gg-knoepfe"><button type="button" class="gg-ende-knopf" data-gg="ende">${T.beenden}</button><button type="button" class="gg-loesch-knopf" data-gg="loesch">${T.loeschen}</button></div></details>` : ""}
       <div class="gg-ende" id="ggEnde" hidden role="group" aria-labelledby="ggEndeTitel"><h3 id="ggEndeTitel">${T.beendenFrage}</h3><p>${T.beendenText}</p>
         <div class="gg-wahl"><label><input type="radio" name="ggGrund" value="ernte" checked> ${T.ernte}</label><label><input type="radio" name="ggGrund" value="abbruch"> ${T.abbruch}</label></div>
@@ -360,4 +360,11 @@
   });
   window.GROW_GUIDE_NEU = zeichne;   // eigene-aufgaben.js lässt neu zeichnen (Zähler, „alles erledigt“)
   zeichne();
+})();
+
+// „Grow beenden“ direkt ansteuern: heute.html#ggVerwalten (Cockpit-Kachel, Tagebuch, Assistent)
+(function () {
+  const auf = () => { if (location.hash !== "#ggVerwalten") return; const d = document.getElementById("ggVerwalten"); if (!d) return; d.open = true; setTimeout(() => d.scrollIntoView({ block: "center", behavior: "smooth" }), 80); };
+  window.addEventListener("hashchange", auf); window.addEventListener("load", auf);
+  document.addEventListener("click", e => { const a = e.target.closest && e.target.closest('a[href="#ggVerwalten"]'); if (a && location.hash === "#ggVerwalten") { e.preventDefault(); auf(); } });
 })();
