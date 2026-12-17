@@ -39,3 +39,11 @@ Neue IndexedDB-Datenbanken sind **nicht** automatisch dabei.
 
 ## Test
 `/tmp`-Skript mit Playwright (lokaler Server Port 8765): Testdaten anlegen, Auto-Stand, Download mit Foto, alles löschen und wiederherstellen (1:1), Ergänzen, Rückgängig, Ersetzen, kaputte Datei, alte Tagebuch-Sicherung, Erinnerung im Cockpit, EN-Seite. 27 Prüfungen, alle grün.
+
+# Eigene Aufgaben im Cockpit (seit 17.12.2026)
+- `eigene-aufgaben.js` (vor grow-guide.js in heute.html / en/today.html, erzeugt mit `werkzeuge/heute_seite.py`)
+- Daten: `grow-rechner:aufgaben` = `{ v: 1, liste: [{ id, titel, notiz, ab, alle (0 = einmal, sonst Tage), fertig, erledigt: [Daten] }] }`, ist in der Datensicherung (Muster `WICHTIG`)
+- Wiederholte Aufgaben: nächster Termin = letzter Haken + Abstand. Verpasst = bleibt sichtbar mit „seit …“.
+- Erledigt: einmalige verschwinden in „Heute erledigt“, ab morgen in „Erledigte Aufgaben“ (Zurückholen/Löschen). Grow-Guide-Aufgaben, die heute abgehakt sind, stehen zugeklappt unter „Heute erledigt“.
+- grow-guide.js: legt `<div id="ggEigene">` an, ruft `EIGENE_AUFGABEN.zeichnen()`, zählt offene eigene Aufgaben im App-Symbol mit, `window.GROW_GUIDE_NEU` zeichnet neu.
+- Noch nicht: eigene Aufgaben in der Morgen-Push-Nachricht und in „Nächste Aktion“ der Pflanzen-Ansicht (PR 13).
