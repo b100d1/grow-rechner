@@ -51,7 +51,7 @@ Neue IndexedDB-Datenbanken sind **nicht** automatisch dabei.
 # Gespeicherte Berechnungen (seit 17.12.2026)
 - `berechnungen.js` wird von `rechner-layout.js` auf jeder Rechnerseite nachgeladen (erkennt Ergebnis-Karte + Eingabe-Karten, setzt `window.__RL = { ergebnis, eingaben, kurz }`).
 - Leiste in der Ergebnis-Karte: Speichern (mit Name), Gespeichert (Liste mit Öffnen, Umbenennen, Löschen), Ins Tagebuch (Notiz-Eintrag im aktiven Grow von `tagebuch2`).
-- Daten: `grow-rechner:berechnungen` = Liste `{ id, seite, titel, name, werte, kurz, zeit }`, höchstens 100, ist in der Datensicherung (Muster `WICHTIG`).
+- Daten: `grow-rechner:berechnungen` = `{ liste: [{ id, seite, rechner, name, zeit, werte, ergebnis }] }`, höchstens 100, ist in der Datensicherung (Muster `WICHTIG`).
 - `?berechnung=<id>` öffnet einen Stand. Werte werden zweimal mit input/change-Ereignissen gesetzt, weil ui.js Segmentknöpfe und abhängige Felder nachzieht.
 - Cockpit (heute.html / en/today.html): Karte „Gespeicherte Berechnungen“, nur Rechner der gleichen Sprache, höchstens 6.
 
