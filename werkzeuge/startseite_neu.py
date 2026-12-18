@@ -245,6 +245,13 @@ def bauen(L):
     werkzeuge = [{"h": w[i], "n": w[2 + i], "x": w[4 + i]} for _, _, *r in B.KATEGORIEN for w in r[4] if w[i]]
     werkzeuge += [{"h": h, "n": tx, "x": t("Diagnose", "Diagnosis")} for h, tx in d[4]]
     werkzeuge += [{"h": zen if en else zde, "n": nen if en else nde, "x": ten if en else tde} for k, sk, nde, nen, zde, zen, tde, ten, _ in B.BEREICHE if (nen if en else nde)]
+    # Unterseiten der Bereiche (z. B. Grow-Lexikon) auch über die Suche finden
+    schon = {w["h"] for w in werkzeuge}
+    for k, sk, nde, nen, zde, zen, tde, ten, unter in B.BEREICHE:
+        for lde, len_, tde2, ten2 in unter:
+            h = len_ if en else lde
+            if h and h not in schon and (ten2 if en else tde2):
+                werkzeuge.append({"h": h, "n": ten2 if en else tde2, "x": nen if en else nde}); schon.add(h)
     suchdaten = json.dumps(werkzeuge, ensure_ascii=False).replace("</", "<\\/")
     versprechen = "".join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in (
         (t("Kostenlos, ohne Konto", "Free, no account"), t("Alle Rechner, Cockpit und Tagebuch ohne Anmeldung.", "All calculators, cockpit and diary without signing up.")),
@@ -352,6 +359,13 @@ def bauen_v2(L, ziel):
     werkzeuge = [{"h": w[i], "n": w[2 + i], "x": w[4 + i]} for _, _, *r in B.KATEGORIEN for w in r[4] if w[i]]
     werkzeuge += [{"h": h, "n": tx, "x": t("Diagnose", "Diagnosis")} for h, tx in d[4]]
     werkzeuge += [{"h": zen if en else zde, "n": nen if en else nde, "x": ten if en else tde} for k, sk, nde, nen, zde, zen, tde, ten, _ in B.BEREICHE if (nen if en else nde)]
+    # Unterseiten der Bereiche (z. B. Grow-Lexikon) auch über die Suche finden
+    schon = {w["h"] for w in werkzeuge}
+    for k, sk, nde, nen, zde, zen, tde, ten, unter in B.BEREICHE:
+        for lde, len_, tde2, ten2 in unter:
+            h = len_ if en else lde
+            if h and h not in schon and (ten2 if en else tde2):
+                werkzeuge.append({"h": h, "n": ten2 if en else tde2, "x": nen if en else nde}); schon.add(h)
     suchdaten = json.dumps(werkzeuge, ensure_ascii=False).replace("</", "<\\/")
     versprechen = "".join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in (
         (t("Kostenlos, ohne Konto", "Free, no account"), t("Alle Rechner, Cockpit und Tagebuch ohne Anmeldung.", "All calculators, cockpit and diary without signing up.")),
@@ -464,6 +478,13 @@ def bauen_v2(L, ziel):
     werkzeuge = [{"h": w[i], "n": w[2 + i], "x": w[4 + i]} for _, _, *r in B.KATEGORIEN for w in r[4] if w[i]]
     werkzeuge += [{"h": h, "n": tx, "x": t("Diagnose", "Diagnosis")} for h, tx in d[4]]
     werkzeuge += [{"h": zen if en else zde, "n": nen if en else nde, "x": ten if en else tde} for k, sk, nde, nen, zde, zen, tde, ten, _ in B.BEREICHE if (nen if en else nde)]
+    # Unterseiten der Bereiche (z. B. Grow-Lexikon) auch über die Suche finden
+    schon = {w["h"] for w in werkzeuge}
+    for k, sk, nde, nen, zde, zen, tde, ten, unter in B.BEREICHE:
+        for lde, len_, tde2, ten2 in unter:
+            h = len_ if en else lde
+            if h and h not in schon and (ten2 if en else tde2):
+                werkzeuge.append({"h": h, "n": ten2 if en else tde2, "x": nen if en else nde}); schon.add(h)
     suchdaten = json.dumps(werkzeuge, ensure_ascii=False).replace("</", "<\\/")
     versprechen = "".join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in (
         (t("Kostenlos, ohne Konto", "Free, no account"), t("Alle Rechner, Cockpit und Tagebuch ohne Anmeldung.", "All calculators, cockpit and diary without signing up.")),

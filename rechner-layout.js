@@ -148,6 +148,40 @@
   gruppe(werkzeuge, EN ? "🧰 More tools" : "🧰 Mehr Werkzeuge", EN ? "Extras for this calculator. Tap to open." : "Extras zu diesem Rechner. Antippen zum Aufklappen.", genutzt);
   gruppe(wissen, EN ? "📚 Good to know" : "📚 Gut zu wissen", EN ? "Explanations and common questions." : "Erklärungen und häufige Fragen.");
 
+  // ---------- 5. Einheitlicher Rechner-Kopf (Etappe 3) ----------
+  // Über der Überschrift: Pfad „Alle Rechner › Thema“. Unter dem Einleitungstext: die anderen Rechner im selben Thema.
+  // Daten aus window.GR_NAV (werkzeuge/bereiche.py). Nur Darstellung, an den Rechnern selbst ändert sich nichts.
+  (function kopf() {
+    const nav = window.GR_NAV, kopfEl = document.querySelector("body > header");
+    if (!nav || !nav.kategorien || !kopfEl || kopfEl.querySelector(".rl-pfad")) return;
+    const datei = (location.pathname.split("/").pop() || "index.html");
+    const kat = nav.kategorien.find(k => k[3].some(r => r[1] === datei));
+    if (!kat) return;
+    const [key, sym, titel, liste] = kat;
+    const uebersicht = EN ? "calculators.html" : "rechner.html";
+    const esc = x => String(x).replace(/[&<>"]/g, z => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[z]));
+    const pfad = document.createElement("nav");
+    pfad.className = "rl-pfad"; pfad.setAttribute("aria-label", EN ? "You are here" : "Du bist hier");
+    pfad.innerHTML = `<a href="${uebersicht}">${EN ? "All calculators" : "Alle Rechner"}</a><span aria-hidden="true">›</span><a href="${uebersicht}#${esc(key)}">${sym} ${esc(titel)}</a>`;
+    kopfEl.prepend(pfad);
+    const andere = liste.filter(r => r[1] !== datei);
+    if (andere.length) {
+      const chips = document.createElement("div");
+      chips.className = "rl-thema";
+      chips.innerHTML = `<small>${EN ? "Same topic" : "Im selben Thema"}</small>` + andere.map(r => `<a href="${esc(r[1])}">${esc(r[0])}</a>`).join("");
+      kopfEl.appendChild(chips);
+    }
+    const st = document.createElement("style");
+    st.textContent = `.rl-pfad{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;font-size:.82rem;margin:0 0 .5rem;color:var(--muted)}
+      .rl-pfad a{color:var(--muted);text-decoration:none;font-weight:600}.rl-pfad a:hover{color:var(--accent)}
+      .rl-thema{display:flex;gap:.4rem;overflow-x:auto;padding:.2rem 0 .3rem;margin:.6rem 0 0;scrollbar-width:none;align-items:center}
+      .rl-thema::-webkit-scrollbar{display:none}
+      .rl-thema small{flex:none;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:.2rem}
+      .rl-thema a{flex:none;font-size:.82rem;font-weight:600;padding:.35rem .75rem;border-radius:999px;border:1px solid var(--border);color:var(--text);text-decoration:none;white-space:nowrap}
+      .rl-thema a:hover{border-color:var(--accent);color:var(--accent)}`;
+    document.head.appendChild(st);
+  })();
+
   // ---------- 4. Berechnungen speichern (berechnungen.js) ----------
   window.__RL = { ergebnis, eingaben, kurz };
   const ich = [...document.scripts].find(x => /rechner-layout\.js/.test(x.src));

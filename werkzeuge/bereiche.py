@@ -87,8 +87,9 @@ BEREICHE = [
     ("ernte", "ernte", "Ernte", "Harvest", "erntezeit-rechner.html", "harvest-calculator.html", "Prognose, Trocknung, Ertrag", "Forecast, drying, yield", [
         ("erntezeit-rechner.html", "harvest-calculator.html", "Ernteprognose", "Harvest forecast"), ("trichom-check.html", "trichome-check.html", "Trichom-Check", "Trichome check"),
         ("trocknungs-rechner.html", "drying-calculator.html", "Trocknung", "Drying"), ("ertrags-rechner.html", "yield-calculator.html", "Ertrag", "Yield")]),
-    ("wissen", "wissen", "Wissen", "Knowledge", "ratgeber.html", "guides.html", "Ratgeber, Lexikon, KI", "Guides, library, AI", [
-        ("ratgeber.html", "guides.html", "Ratgeber", "Guides"), ("duengeschemata.html", "feeding-charts.html", "Düngeschemata", "Feeding charts"),
+    ("wissen", "wissen", "Wissen", "Knowledge", "ratgeber.html", "guides.html", "Ratgeber, Grow-Lexikon, KI", "Guides, glossary, AI", [
+        ("ratgeber.html", "guides.html", "Ratgeber", "Guides"), ("grow-lexikon.html", "grow-glossary.html", "Grow-Lexikon", "Grow glossary"),
+        ("duengeschemata.html", "feeding-charts.html", "Düngeschemata", "Feeding charts"),
         ("sorten.html", "strains.html", "Sorten-Lexikon", "Strain library"), ("kreuzung.html", "cross-planner.html", "Kreuzungs-Planer", "Cross planner"),
         ("frage.html", "ask.html", "Frag die KI", "Ask the AI"), ("sprachsteuerung.html", "voice-assistant.html", "Sprachsteuerung", "Voice assistant")]),
     ("verein", "verein", "Für Anbauvereine", None, "fuer-vereine.html", None, "Planer, Abgabebuch, Leitstand", None, [
