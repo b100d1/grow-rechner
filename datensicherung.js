@@ -29,7 +29,7 @@
   const t = (de, en) => (EN ? en : de);
   const META = "grow-rechner:sicherung";
   const FORMAT = "grow-rechner-sicherung";
-  const WICHTIG = /^grow-rechner:(tagebuch2|tagebuch|guide|profil|vorrat|aufgaben|berechnungen|abgabebuch|verein|plan-beendet|waechter-tagebuch|gelbtafel|topfwaage|outdoor[\w-]*)$/;
+  const WICHTIG = /^grow-rechner:(tagebuch2|tagebuch|guide|profil|projekte|vorrat|aufgaben|berechnungen|abgabebuch|verein|plan-beendet|waechter-tagebuch|gelbtafel|topfwaage|outdoor[\w-]*)$/;
   const AUTO_BEHALTEN = 7, IMPORT_BEHALTEN = 5;
   const heuteISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
   const sicher = s => String(s ?? "").replace(/[&<>"']/g, z => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[z]));
@@ -125,11 +125,13 @@
   async function standSpeichern(grund, daten) {
     const db = await standDb();
     const zeit = new Date().toISOString();
-    const eintrag = { id: grund === "auto" ? "auto-" + heuteISO() : grund + "-" + zeit, grund, zeit, daten };
+    // „auto“ und „vor-wechsel“ (Projektwechsel im Cockpit) höchstens einmal am Tag, damit sie keine anderen Stände verdrängen
+    const eintrag = { id: grund === "auto" || grund === "vor-wechsel" ? grund + "-" + heuteISO() : grund + "-" + zeit, grund, zeit, daten };
     await new Promise((ok, f) => { const tx = db.transaction("staende", "readwrite"); tx.objectStore("staende").put(eintrag); tx.oncomplete = ok; tx.onerror = () => f(tx.error); });
     // Aufräumen: nur die neuesten behalten
     const alle = await staendeLesen();
-    const weg = [...alle.filter(s => s.grund === "auto").slice(AUTO_BEHALTEN), ...alle.filter(s => s.grund !== "auto").slice(IMPORT_BEHALTEN)];
+    const weg = [...alle.filter(s => s.grund === "auto").slice(AUTO_BEHALTEN), ...alle.filter(s => s.grund === "vor-wechsel").slice(3),
+      ...alle.filter(s => s.grund !== "auto" && s.grund !== "vor-wechsel").slice(IMPORT_BEHALTEN)];
     if (weg.length) await new Promise(ok => { const tx = db.transaction("staende", "readwrite"); weg.forEach(s => tx.objectStore("staende").delete(s.id)); tx.oncomplete = tx.onerror = () => ok(); });
     return eintrag;
   }

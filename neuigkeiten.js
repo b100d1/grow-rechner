@@ -9,10 +9,12 @@
   "use strict";
   if (window.top !== window.self) return;                       // nicht in Widgets/iframes
   if (document.getElementById("assistent")) return;            // nicht mitten im Grow-Assistenten, kommt beim nächsten Seitenaufruf
-  const STAND = 13;
+  const STAND = 14;
   const KEY = "grow-rechner:neu-gesehen";
   const EN = document.documentElement.lang === "en";
   const LISTE = EN ? [
+    ["🌱", "Several grows in the cockpit", "Switch between your grows, open old ones again or archive them. Each grow keeps its own plan, diary and photos.", "today.html#projekte"],
+    ["📅", "Cockpit with dates, entries and photos", "Progress in percent, upcoming dates, your latest entries and photos right in the cockpit.", "today.html"],
     ["🧭", "New navigation", "On your phone everything is in the bar at the bottom: Home, Calculators, My grow, Diagnosis and More.", "calculators.html"],
     ["⚙️", "My area", "Light or dark, simple or pro, your stored data and the backup in one place.", "my-area.html"],
     ["✎", "Edit diary entries", "Fix a typo or a value without deleting the entry.", "diary.html"],
@@ -32,6 +34,8 @@
     ["📏", "Stretch calculator", "Will the plant still fit under the light in flower?", "stretch-calculator.html"],
     ["🔊", "How loud is my tent?", "Measure with your phone, compare with a fridge.", "tent-noise.html"],
   ] : [
+    ["🌱", "Mehrere Grows im Cockpit", "Zwischen deinen Grows wechseln, alte wieder öffnen oder archivieren. Jeder Grow behält Plan, Tagebuch und Fotos.", "heute.html#projekte"],
+    ["📅", "Cockpit mit Terminen, Einträgen und Fotos", "Fortschritt in Prozent, nächste Termine, deine letzten Einträge und Fotos direkt im Cockpit.", "heute.html"],
     ["🧭", "Neue Navigation", "Am Handy ist jetzt alles in der Leiste unten: Home, Rechner, Mein Grow, Diagnose und Mehr.", "rechner.html"],
     ["⚙️", "Mein Bereich", "Hell oder dunkel, Einfach oder Profi, deine gespeicherten Daten und die Sicherung an einem Ort.", "mein-bereich.html"],
     ["✎", "Tagebuch-Einträge ändern", "Tippfehler oder falschen Wert korrigieren, ohne den Eintrag zu löschen.", "tagebuch.html"],

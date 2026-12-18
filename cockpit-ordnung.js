@@ -1,13 +1,15 @@
 // ============================================================
 // GROW-RECHNER – Cockpit aufräumen (heute.html / en/today.html), DE + EN
-// Läuft als letztes Skript und ordnet die Blöcke der anderen Skripte in eine feste Reihenfolge:
-//   1. Pflanzen-Karte (cockpit-pflanze.js)
-//   2. Heute zu tun (Grow-Guide)              – „Nächste Aktion“ entfällt, die Liste folgt direkt
-//   3. Im Zelt: EIN Klima-Block               – Live-Karte (zelt-jetzt.js) wenn ein Wächter sendet,
-//                                               sonst „Aktueller Status“ aus dem Tagebuch
-//   4. Schnellzugriff + Passt gerade (cockpit.js)
-//   5. Zwilling und Countdown nebeneinander
-//   6. Erinnerungen, Teilen, Fragen
+// Läuft als letztes Skript und ordnet die Blöcke der anderen Skripte in eine feste Reihenfolge (Etappe 2):
+//   1. Projekt-Leiste (projekte.js)
+//   2. Kopf: Pflanzen-Karte mit Tag, Phase, Woche, Fortschritt (cockpit-pflanze.js)
+//   3. Klima: EIN Block. Live-Karte (zelt-jetzt.js) wenn ein Wächter sendet, sonst „Aktueller Status“ aus dem Tagebuch
+//   4. Heute zu tun (Grow-Guide)              – „Nächste Aktion“ entfällt, die Liste folgt direkt
+//   5. Nächste Termine (cockpit-verlauf.js), danach Erinnerungen
+//   6. Letzte Einträge, Aktuelle Fotos (cockpit-verlauf.js)
+//   7. Schnellzugriff + Passt gerade (cockpit.js)
+//   8. Zwilling und Countdown nebeneinander
+//   Danach Teilen, Fragen
 // Verschiebt nur vorhandene Elemente (IDs und Skripte bleiben gültig), blendet Doppeltes aus.
 // ============================================================
 (function () {
@@ -19,12 +21,13 @@
   function ordnen() {
     const reiter = $(".cockpit-reiter"), wrap = $(".cp-wrap"), status = $(".cp-status"), aktion = $(".cp-aktion"), ueber = $(".cp-ueber");
     const platz = $("#ggPlatz"), zelt = $("#zeltJetzt"), cockpit = $("#cockpit"), zw = $(".zw-box"), cd = $("#countdown"), erinnern = $("#ggErinnern");
+    const projekte = $("#projekte"), termine = $("#cvTermine"), eintraege = $("#cvEintraege"), fotos = $("#cvFotos");
     if (!platz) return;
     const folge = [];
     if (reiter) folge.push(reiter);
+    if (projekte) folge.push(projekte);
+    const tour = $("#ckTour"); if (tour) folge.push(tour);
     if (wrap) folge.push(wrap);
-    if (ueber) folge.push(ueber);
-    folge.push(platz);
     // Klima nur einmal: echte Wächter-/Fernblick-Daten haben Vorrang
     const zeltOhneQuelle = zelt && !!zelt.querySelector("input");
     if (aktion) { aktion.hidden = true; aktion.style.display = "none"; }
@@ -43,6 +46,12 @@
         }
       }
     }
+    if (ueber) folge.push(ueber);
+    folge.push(platz);
+    if (termine) folge.push(termine);
+    if (erinnern) folge.push(erinnern);
+    if (eintraege) folge.push(eintraege);
+    if (fotos) folge.push(fotos);
     if (cockpit) folge.push(cockpit);
     if (zw || cd) {
       let duo = $(".co-duo");
@@ -50,7 +59,6 @@
       [zw, cd].forEach(x => { if (x && x.parentNode !== duo) duo.appendChild(x); });
       folge.push(duo);
     }
-    if (erinnern) folge.push(erinnern);
     // In dieser Reihenfolge ganz an den Anfang von <main> setzen (Rest wie Teilen und FAQ bleibt dahinter)
     const rest = [...main.children].find(k => !folge.includes(k) && !folge.some(f => f.contains(k)) && k.tagName !== "SCRIPT" && k.tagName !== "STYLE") || null;
     folge.forEach(el => main.insertBefore(el, rest));
@@ -68,7 +76,7 @@
     .cp-leiste{width:auto!important;justify-content:space-between!important;gap:.2rem!important;border-radius:16px!important;padding:.35rem!important}
     .cp-leiste a,.cp-leiste button{width:auto!important;height:auto!important;flex:1;border-radius:12px!important;display:flex!important;flex-direction:column;align-items:center;gap:.15rem;padding:.4rem .2rem!important;font-size:.72rem;font-weight:600;color:var(--muted)!important}
     .cp-leiste a::after,.cp-leiste button::after{content:attr(data-kurz)}
-    main>.cp-wrap,main>.cp-status,main>#ggPlatz,main>#zeltJetzt,main>#cockpit{margin-bottom:1rem}`;
+    main>.cp-wrap,main>.cp-status,main>#ggPlatz,main>#zeltJetzt,main>#cockpit,main>#ggErinnern{margin-bottom:1rem}`;
   document.head.appendChild(stil);
 
   // Symbol-Leiste der Pflanzen-Karte beschriften (vorher nur Symbole)
