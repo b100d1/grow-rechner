@@ -92,6 +92,8 @@ BEREICHE = [
         ("duengeschemata.html", "feeding-charts.html", "Düngeschemata", "Feeding charts"),
         ("sorten.html", "strains.html", "Sorten-Lexikon", "Strain library"), ("kreuzung.html", "cross-planner.html", "Kreuzungs-Planer", "Cross planner"),
         ("frage.html", "ask.html", "Frag die KI", "Ask the AI"), ("sprachsteuerung.html", "voice-assistant.html", "Sprachsteuerung", "Voice assistant")]),
+    ("produkte", "produkte", "Ausrüstung", None, "ausruestung.html", None, "Geräte nach Zeltgröße, mit Preis (Anzeige)", None, [
+        ("ausruestung.html", None, "Ausrüstung vergleichen", None), ("setup-planer.html", None, "Setup-Planer mit Kosten", None)]),
     ("verein", "verein", "Für Anbauvereine", None, "fuer-vereine.html", None, "Planer, Abgabebuch, Leitstand", None, [
         ("fuer-vereine.html", None, "Infos für Vereine", None), ("verein.html", None, "Vereins-Planer", None), ("verein-abgabebuch.html", None, "Abgabebuch (KCanG)", None),
         ("vereins-leitstand.html", None, "Vereins-Leitstand", None), ("einbetten.html", None, "Widgets für eure Website", None)]),
@@ -117,6 +119,7 @@ SYMBOLE = {
     "tagebuch": '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19v-3M9 7h6M9 11h6"/>',
     "wissen": '<path d="M2.5 6.5C5 5 8.5 5 12 7c3.5-2 7-2 9.5-.5v12c-2.5-1.5-6-1.5-9.5.5-3.5-2-7-2-9.5-.5z"/><path d="M12 7v12"/>',
     "verein": '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M14.5 14.4c.8-.6 1.6-.9 2.5-.9 2.2 0 3.7 1.5 4 4"/>',
+    "produkte": '<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
     "konto": '<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6"/>',
 }
 
@@ -312,6 +315,12 @@ def bereich_seite(en):
       <div class="mb-zeile"><div><b>{t("Als App installieren", "Install as app")}</b><span id="mbApp">…</span></div></div>
     </section>
 
+    <section class="card mb-karte" id="kostenlos" aria-labelledby="h-frei">
+      <h2 id="h-frei">{t("Alles kostenlos", "Everything is free")}</h2>
+      <p class="mb-text">{t("Alle Funktionen sind frei nutzbar, ohne Konto und ohne Abo. Grow-Rechner finanziert sich über wenige, gekennzeichnete Partnerlinks.", "All features are free to use, no account and no subscription. Grow Calculator is funded by a few clearly marked partner links.")}</p>
+      <ul class="mb-frei" id="mbFrei"></ul>
+    </section>
+
     <section class="card mb-karte" id="rechtliches" aria-labelledby="h-recht">
       <h2 id="h-recht">{t("Datenschutz und mehr", "Privacy and more")}</h2>
       <nav class="mb-links" aria-labelledby="h-recht">
@@ -321,7 +330,7 @@ def bereich_seite(en):
         {t('<a href="fuer-vereine.html">Für Anbauvereine</a>', "")}
       </nav>
     </section>'''
-    skript = f'  <script src="{p}mein-bereich.js?v=1"></script>\n'
+    skript = f'  <script src="{p}funktionen.js?v=1"></script>\n  <script src="{p}mein-bereich.js?v=2"></script>\n'
     datei, gegen = ("my-area.html", "mein-bereich.html") if en else ("mein-bereich.html", "my-area.html")
     s = seite(en, datei, gegen, t("Mein Bereich: Einstellungen und Daten | Grow-Rechner", "My area: settings and data | Grow Calculator"),
               t("Einstellungen, Datensicherung, Benachrichtigungen und Datenschutz an einem Ort. Ohne Konto, alle Daten bleiben auf deinem Gerät.",
