@@ -66,8 +66,8 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-18 | Beitrag | 5 Zeichen, dass du zu viel gießt | instagram/22-zu-viel-giessen | erinnert |
 | – | Story | Neu 4/6 Meine Startseite (entfällt: Startseite am 17.12. umgebaut, Favoriten jetzt in „Dein Bereich“) | instagram/story-neu-4-meine-startseite.jpg | entfällt |
 | 2026-12-19 | Beitrag | 5 Schritte zum eigenen Steckling (→ Tagebuch: Mutterpflanzen) | instagram/24-stecklinge | geplant |
-| 2026-12-19 | Reel | 12 Uhr: Kurz-Reel Zu viel gegossen? 4 Warnzeichen (passt zum Gieß-Post vom 18.12.) | druck/reel-kurz-giessen.mp4 | geplant |
-| 2026-12-19 | Story | 19 Uhr: Neu 5/6 Sprachsteuerung. Link-Sticker → grow-rechner.com/sprachsteuerung.html | instagram/story-neu-5-sprachsteuerung.jpg | geplant |
+| 2026-12-19 | Reel | 12 Uhr: Kurz-Reel Zu viel gegossen? 4 Warnzeichen (passt zum Gieß-Post vom 18.12.) | druck/reel-kurz-giessen.mp4 | erinnert |
+| 2026-12-19 | Story | 15 Uhr: Neu 5/6 Sprachsteuerung. Link-Sticker → grow-rechner.com/sprachsteuerung.html | instagram/story-neu-5-sprachsteuerung.jpg | erinnert |
 | 2026-12-20 | Beitrag | Der Sonntags-Check fürs Zelt (→ Grow-Tagebuch) | instagram/23-wochencheck | geplant |
 | 2026-12-20 | Story | 19 Uhr: Neu 6/6 Live-Klima per Bluetooth. Link-Sticker → grow-rechner.com/klima-live.html | instagram/story-neu-6-klima-live.jpg | geplant |
 | 2026-12-20 | Reel | 12 Uhr: Kurz-Reel Sonntags-Check, 4 Dinge (passt zum Wochencheck-Post am Abend) | druck/reel-kurz-wochencheck.mp4 | geplant |
