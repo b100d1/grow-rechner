@@ -63,7 +63,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-17 | Beitrag | Altes Handy als Zeltwächter, Anleitung in 8 Folien (statt Growbox-Kosten, die rutscht nach) | instagram/63-zeltwaechter-anleitung | erinnert |
 | 2026-12-18 | Story | 15 Uhr: Zeltwächter Anleitung mit Skizze + Umfrage „Altes Handy übrig?“. Link-Sticker → grow-rechner.com/zeltwaechter.html | instagram/story-zeltwaechter-anleitung.jpg | erinnert |
 | 2026-12-17 | Story | 19 Uhr: Neu 3/6 Gieß-Erinnerung. Link-Sticker → grow-rechner.com/heute.html | instagram/story-neu-3-giess-erinnerung.jpg | geplant |
-| 2026-12-18 | Beitrag | 5 Zeichen, dass du zu viel gießt | instagram/22-zu-viel-giessen | geplant |
+| 2026-12-18 | Beitrag | 5 Zeichen, dass du zu viel gießt | instagram/22-zu-viel-giessen | erinnert |
 | – | Story | Neu 4/6 Meine Startseite (entfällt: Startseite am 17.12. umgebaut, Favoriten jetzt in „Dein Bereich“) | instagram/story-neu-4-meine-startseite.jpg | entfällt |
 | 2026-12-19 | Beitrag | 5 Schritte zum eigenen Steckling (→ Tagebuch: Mutterpflanzen) | instagram/24-stecklinge | geplant |
 | 2026-12-19 | Reel | 12 Uhr: Kurz-Reel Zu viel gegossen? 4 Warnzeichen (passt zum Gieß-Post vom 18.12.) | druck/reel-kurz-giessen.mp4 | geplant |
