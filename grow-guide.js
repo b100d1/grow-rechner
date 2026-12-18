@@ -39,6 +39,8 @@
     trSchritte: ["Hang", "Dry", "Jar", "Cure"],
     verwalten: "Your grow", verwaltenZu: "⚙️ End or delete grow", verwaltenText: "Harvested or want to stop? End the grow here. Your diary stays saved.",
     loeschen: "🗑 Delete grow", loeschenFrage: "Delete this grow for good?", loeschenText: n => `The grow, its ${n} diary entr${n === 1 ? "y" : "ies"} and all photos will be deleted. This cannot be undone. If you only want to stop, use “End grow” instead.`,
+    ohnePlanTitel: n => `${n ? "“" + n + "”" : "This grow"} has no plan yet`, ohnePlanText: "Your diary entries are saved. Create a plan and the cockpit shows tasks, phases and dates for this grow.",
+    ohnePlanLos: "🌱 Create plan", ohnePlanLink: "start-grow.html?neu&projekt=",
     loeschenJa: "Yes, delete everything", geloeschtTitel: "Grow deleted", geloeschtText: n => `${n ? "“" + n + "”" : "Your grow"} has been deleted.`
   } : {
     teaserTitel: "🌱 Neu: Dein täglicher Grow-Guide",
@@ -64,6 +66,8 @@
     trSchritte: ["Aufhängen", "Trocknen", "Ins Glas", "Fermentieren"],
     verwalten: "Dein Grow", verwaltenZu: "⚙️ Grow beenden oder löschen", verwaltenText: "Geerntet oder willst du aufhören? Hier beendest du den Grow. Dein Tagebuch bleibt gespeichert.",
     loeschen: "🗑 Grow löschen", loeschenFrage: "Grow wirklich ganz löschen?", loeschenText: n => `Der Grow, ${n === 1 ? "sein Eintrag" : "seine " + n + " Einträge"} im Tagebuch und alle Fotos werden gelöscht. Das kann man nicht rückgängig machen. Willst du nur aufhören, nimm lieber „Grow beenden“.`,
+    ohnePlanTitel: n => `${n ? "„" + n + "“" : "Dieser Grow"} hat noch keinen Plan`, ohnePlanText: "Deine Tagebuch-Einträge sind gespeichert. Leg einen Plan an, dann zeigt das Cockpit Aufgaben, Phasen und Termine für diesen Grow.",
+    ohnePlanLos: "🌱 Plan anlegen", ohnePlanLink: "grow-starten.html?neu&projekt=",
     loeschenJa: "Ja, alles löschen", geloeschtTitel: "Grow gelöscht", geloeschtText: n => `${n ? "„" + n + "“" : "Dein Grow"} wurde gelöscht.`
   };
 
@@ -254,6 +258,13 @@
       karte.innerHTML = `<div class="gg-kopf"><small>Grow-Guide</small><h2>${T.beendetTitel(s.grund)}</h2><p>${T.beendetText(sicher(s.name || ""), d, s.grund)}</p></div>
         <div class="gg-fertig-knoepfe">${s.grund !== "abbruch" && (!s.trocknung || s.trocknung.aus) ? `<button type="button" data-gg="trStart">${T.trStarten}</button>` : ""}<a class="teilen-knopf" href="${T.neuLink}">${T.neuStarten}</a><a class="zuruecksetzen" href="${T.tagebuchLink}">${T.tagebuch}</a>
         ${window.GROW_PROFIL && GROW_PROFIL.rueckgaengig && s.vorher ? `<button type="button" class="gg-klein" data-gg="rueck" style="background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer">${T.rueck}</button>` : ""}</div>`;
+      return;
+    }
+    if (s && s.ohnePlan) {   // Projekt gewechselt, dieser Tagebuch-Grow hat (noch) keinen Plan
+      spiegeln(null, 0);
+      karte.className = "gg";
+      karte.innerHTML = `<div class="gg-kopf gg-ohneplan"><small>Grow-Guide</small><h2>${T.ohnePlanTitel(sicher(s.name || ""))}</h2><p>${T.ohnePlanText}</p></div>
+        <div class="gg-fertig-knoepfe"><a class="teilen-knopf" href="${T.ohnePlanLink}${encodeURIComponent(s.projekt || "")}">${T.ohnePlanLos}</a><a class="zuruecksetzen" href="${T.tagebuchLink}">${T.tagebuch}</a></div>`;
       return;
     }
     if (s && s.an === false) {

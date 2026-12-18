@@ -4,6 +4,7 @@
 //   • Werkzeugleiste: Angaben ändern, Eintrag, Erinnerungen, Teilen, Beenden/Löschen
 //   • „Aktueller Status“: Klima, Licht, Wasser & Dünger aus dem Tagebuch, mit „Messen“ / „Eintragen“
 //   • „Nächste Aktion“: die nächste offene Aufgabe von heute
+//   • Fortschritt in Prozent bis zur geschätzten Ernte (Tag / Erntetag aus GROWGUIDE)
 // Liest grow-rechner:guide, :profil, :tagebuch2 und die Fotos. Schreibt nichts.
 // Braucht grow-guide-kern.js (GROWGUIDE). Der Kopf des Grow-Guides wird ausgeblendet (steht jetzt hier).
 // ============================================================
@@ -39,6 +40,7 @@
   const genetik = (g && g.genetik) || p.genetik || "";
   const ernteTag = (() => { const d = new Date(s.start + "T12:00:00"); d.setDate(d.getDate() + r.ernte); return d; })();
   const bisErnte = Math.max(0, r.ernte - tage);
+  const prozent = r.ernte > 0 ? Math.max(0, Math.min(100, Math.round(tage / r.ernte * 100))) : 0;
   const vor = d => { const n = tz(d, heute); return n === 0 ? t("heute", "today") : n === 1 ? t("gestern", "yesterday") : t(`vor ${n} Tagen`, `${n} days ago`); };
 
   // ---------- Pflanzen-Karte ----------
@@ -78,6 +80,7 @@
         <div><small>${t("Phase", "Phase")}</small><b>${sicher(r.phase.name)}</b></div>
         <div><small>${t("Ernte", "Harvest")}</small><b>${bisErnte ? t(`ca. ${bisErnte} Tage`, `~${bisErnte} days`) : t("jetzt", "now")}</b><i>${kurzDatum(ernteTag)}${s.bluete || s.auto ? "" : t(" (geplant)", " (planned)")}</i></div>
       </div>
+      <p class="cp-fortschritt"><span>${t("Fortschritt bis zur Ernte", "Progress to harvest")}</span><b>${prozent} %</b><i>${t(`Tag ${tage + 1} von ca. ${r.ernte}`, `Day ${tage + 1} of ~${r.ernte}`)}</i></p>
       <div class="cp-zeit">${r.phasen.map(ph => `<span style="flex:${ph.bis - ph.von}" class="${ph.k === r.phase.k ? "cp-jetzt" : tage >= ph.bis ? "cp-vorbei" : ""}"></span>`).join("")}</div>
       <p class="cp-keim">${svg("keim", "cp-mini")} ${t("Keimung", "Germination")}: ${datum(s.start)}${s.bluete ? ` · ${t("Blüte seit", "Flowering since")} ${datum(s.bluete)}` : ""}</p>
     </section>`;
@@ -212,7 +215,9 @@
     .cp-drei{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:1.1rem;padding-top:.9rem;border-top:1px solid rgba(255,255,255,.1)}
     .cp-drei small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9be15d}
     .cp-drei b{display:block;font-size:1.05rem;margin-top:.2rem}.cp-drei i{display:block;font-style:normal;font-size:.78rem;opacity:.7;margin-top:.1rem}
-    .cp-zeit{display:flex;gap:3px;height:6px;margin:1rem 0 .7rem}.cp-zeit span{border-radius:3px;background:rgba(255,255,255,.14)}
+    .cp-fortschritt{display:flex;align-items:baseline;gap:.5rem;margin:1rem 0 0;font-size:.82rem}
+    .cp-fortschritt span{opacity:.75}.cp-fortschritt b{font-size:1.05rem;color:#9be15d}.cp-fortschritt i{font-style:normal;opacity:.7;margin-left:auto}
+    .cp-zeit{display:flex;gap:3px;height:6px;margin:.45rem 0 .7rem}.cp-zeit span{border-radius:3px;background:rgba(255,255,255,.14)}
     .cp-zeit .cp-vorbei{background:rgba(155,225,93,.55)}.cp-zeit .cp-jetzt{background:#9be15d;box-shadow:0 0 10px rgba(155,225,93,.7)}
     .cp-keim{margin:0;font-size:.82rem;opacity:.75;display:flex;align-items:center;gap:.35rem}.cp-mini{width:15px;height:15px}
     .cp-status{border-radius:20px;padding:1rem 1.1rem;margin:0 0 .8rem;background:var(--card,#131d16);border:1.5px solid rgba(155,225,93,.75);box-shadow:0 0 0 4px rgba(155,225,93,.08),0 0 24px rgba(155,225,93,.15)}

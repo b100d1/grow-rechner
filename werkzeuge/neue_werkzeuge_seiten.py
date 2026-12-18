@@ -550,7 +550,7 @@ def sicherung_inhalt(en):
       .ds-staende{{list-style:none;padding:0;margin:0}}.ds-staende li{{display:flex;justify-content:space-between;gap:.6rem;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--border)}}.ds-staende li:last-child{{border-bottom:0}}
       .ds-datei-knopf{{display:inline-block;padding:.55rem 1rem;border:1px solid var(--accent);cursor:pointer;margin:0;font-weight:600}}
       .ds-art{{font-size:.8rem;color:var(--muted)}}.ds-aktionen{{display:flex;gap:.4rem;flex:none}}</style>
-    <script src="{p}datensicherung-seite.js?v=1"></script>"""
+    <script src="{p}datensicherung-seite.js?v=2"></script>"""
 
 
 # ---------------------------------------------------------------- Wie laut ist mein Zelt?
@@ -728,8 +728,8 @@ def assistent_inhalt(en):
       <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">{t("Kein Konto nötig. Alles bleibt nur auf diesem Gerät.", "No account needed. Everything stays on this device only.")}</p>
     </section>
     <script src="{p}duenger-vorlagen.js?v=7"></script>
-    <script src="{p}grow-profil.js?v=3"></script>
-    <script src="{p}grow-assistent.js?v=5"></script>"""
+    <script src="{p}grow-profil.js?v=4"></script>
+    <script src="{p}grow-assistent.js?v=6"></script>"""
 
 
 # ---------------------------------------------------------------- Vereins-Leitstand (nur DE)

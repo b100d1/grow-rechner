@@ -222,10 +222,10 @@ const GR_NAV = {"icons":{"rechner":"<rect x=\"5\" y=\"3\" width=\"14\" height=\"
   document.body.appendChild(r);
   // Einmaliger Hinweis „Neu seit deinem letzten Besuch“
   const n = document.createElement("script");
-  n.src = ich.src.replace(/menue\.js(\?.*)?$/, "neuigkeiten.js?v=14"); n.defer = true; document.head.appendChild(n);
+  n.src = ich.src.replace(/menue\.js(\?.*)?$/, "neuigkeiten.js?v=15"); n.defer = true; document.head.appendChild(n);
   // Datensicherung: tägliche Sicherung auf dem Gerät, Erinnerung im Cockpit (datensicherung.js)
   const ds = document.createElement("script");
-  ds.src = ich.src.replace(/menue\.js(\?.*)?$/, "datensicherung.js?v=1"); ds.defer = true; document.head.appendChild(ds);
+  ds.src = ich.src.replace(/menue\.js(\?.*)?$/, "datensicherung.js?v=2"); ds.defer = true; document.head.appendChild(ds);
   // Willkommen beim allerersten Besuch: was die Seite kann, in 3 Schritten
   const wk = document.createElement("script");
   wk.src = ich.src.replace(/menue\.js(\?.*)?$/, "willkommen-tour.js?v=1"); wk.defer = true; document.head.appendChild(wk);

@@ -120,7 +120,7 @@
       if (!alle.length) { $("dsStaende").innerHTML = `<p class="ideal" style="text-align:left;margin:0">${t("Noch keine. Sobald du Grow-Daten hast, wird hier einmal am Tag automatisch ein Stand gemerkt.", "None yet. Once you have grow data, a snapshot is saved here automatically once a day.")}</p>`; return; }
       $("dsStaende").innerHTML = `<ul class="ds-staende">${alle.map(s => {
         const z = S.zusammenfassen(s.daten || {});
-        const art = s.grund === "auto" ? t("Automatisch", "Automatic") : t("Vor dem Wiederherstellen", "Before restoring");
+        const art = s.grund === "auto" ? t("Automatisch", "Automatic") : s.grund === "vor-wechsel" ? t("Vor dem Projektwechsel", "Before switching grows") : t("Vor dem Wiederherstellen", "Before restoring");
         return `<li><div><b>${sicher(datumZeit(s.zeit))}</b> <span class="ds-art">${art}</span><br><small>${sicher(t(`${z.grows} Grows, ${z.eintraege} Einträge`, `${z.grows} grows, ${z.eintraege} entries`))}${z.plan ? " · " + sicher(z.plan) : ""}</small></div>
           <div class="ds-aktionen"><button type="button" data-zurueck="${sicher(s.id)}">${t("Zurückholen", "Restore")}</button><button type="button" data-laden="${sicher(s.id)}" aria-label="${t("Herunterladen", "Download")}">⬇</button></div></li>`;
       }).join("")}</ul>`;

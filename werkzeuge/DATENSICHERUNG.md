@@ -63,3 +63,4 @@ Neue IndexedDB-Datenbanken sind **nicht** automatisch dabei.
 - 3 neue englische Ratgeber in `werkzeuge/infoseiten_inhalt.py` (Keller im Winter, Abluft, Luftentfeuchter), hreflang über `EN_GEGEN` in `werkzeuge/ratgeber.py`.
 - Bewusst gelassen: lange Beschreibungen (über 170 Zeichen) auf ca. 590 Seiten, erst mit Search-Console-Zahlen entscheiden. Outdoor-Kalender hat noch keine englische Version.
 - Nach dem Merge IndexNow lokal: neue Seiten plus geänderte Düngeschema-Seiten.
+- Mehrere Projekte (Etappe 2): `grow-rechner:projekte` = `{ v: 1, plaene: { <growId>: { guide, profil, ernte, zeit } } }` hält die Pläne der Grows, die gerade nicht im Cockpit sind. Steht im Muster `WICHTIG`. Vor jedem Projektwechsel entsteht ein Sicherungsstand mit Grund `vor-wechsel`.

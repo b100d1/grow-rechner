@@ -24,6 +24,10 @@
   }
 
   function uebertragen(p) {
+    // Mehrere Projekte: Wird ein ANDERER Grow angelegt als der laufende, den laufenden Plan erst parken
+    // (grow-rechner:projekte), damit er beim Zurückwechseln wieder da ist. Vorher ging er hier verloren.
+    const vorherId = aktiveId();
+    if (vorherId && vorherId !== p.growId) parken();
     const indoor = p.ort !== "outdoor", auto = p.typ === "auto";
     const breite = p.breite || (p.zelt && p.zelt !== "eigene" ? +p.zelt.split("x")[0] : null);
     const tiefe = p.tiefe || (p.zelt && p.zelt !== "eigene" ? +p.zelt.split("x")[1] : null);
@@ -31,7 +35,9 @@
     const watt = p.watt || WATT[p.zelt] || null;
 
     // 1) Grow-Guide
-    const alt = lies("grow-rechner:guide") || {};
+    // Nur einen laufenden Plan fortschreiben; Zustände wie „beendet“, „gelöscht“ oder „ohne Plan“ nicht mitnehmen
+    const roh = lies("grow-rechner:guide") || {};
+    const alt = roh.beendet || roh.geloescht || roh.ohnePlan || (vorherId && vorherId !== p.growId) ? {} : roh;
     schreib("grow-rechner:guide", { ...alt, an: true, start: p.start || heute(), auto, outdoor: !indoor, medium: p.medium || "erde",
       bluete: auto || !indoor ? null : (p.bluete || null), erledigt: alt.start === p.start ? (alt.erledigt || {}) : {},
       giessAlle: +p.giessAlle || 0, giessZuletzt: alt.giessZuletzt || null });
@@ -137,5 +143,74 @@
     return n;
   }
 
-  window.GROW_PROFIL = { laden, uebertragen, beenden, rueckgaengig, loeschen, HOEHE, WATT };
+  // ---------- Mehrere Projekte (Etappe 2) ----------
+  // grow-rechner:projekte = { v: 1, plaene: { <growId>: { guide, profil, ernte, zeit } } }
+  // Hier liegen die Pläne der Grows, die gerade NICHT im Cockpit sind. Der aktive Grow bleibt wie bisher in
+  // grow-rechner:guide / :profil (alle Seiten lesen ihn dort unverändert). Tagebuch-Grows und Einträge bleiben in
+  // grow-rechner:tagebuch2 und werden nie verschoben oder gelöscht.
+  const PKEY = "grow-rechner:projekte";
+  function projekte() { const x = lies(PKEY); return x && x.v && x.plaene && typeof x.plaene === "object" ? x : { v: 1, plaene: {} }; }
+  function aktiveId() {
+    const pr = laden(), s = lies("grow-rechner:guide");
+    return (pr && pr.growId) || (s && s.projekt) || (s && s.vorher && s.vorher.growId) || localStorage.getItem("grow-rechner:tagebuch2-aktiv") || null;
+  }
+  // Aktuellen Plan unter seiner Grow-ID ablegen (Guide, Profil und Erntezeit-Merkwerte). Gibt die ID zurück.
+  function parken() {
+    const s = lies("grow-rechner:guide"), pr = laden(), gid = aktiveId();
+    if (!gid || !s || s.geloescht || s.ohnePlan) return null;
+    const ernte = {};
+    ERNTE_KEYS.forEach(k => { const v = localStorage.getItem(k); if (v != null) ernte[k] = v; });
+    const P = projekte();
+    P.plaene[gid] = { guide: s, profil: pr, ernte, zeit: Date.now() };
+    schreib(PKEY, P);
+    return gid;
+  }
+  // Zu einem anderen Tagebuch-Grow wechseln. Der bisherige Plan wird geparkt, der Ziel-Plan zurückgeholt.
+  // Hat der Ziel-Grow noch keinen Plan, zeigt das Cockpit einen leeren Zustand mit „Plan anlegen“.
+  function wechseln(zielId) {
+    const D = lies("grow-rechner:tagebuch2");
+    const g = D && Array.isArray(D.grows) && D.grows.find(x => x.id === zielId);
+    if (!g) return false;
+    if (zielId === aktiveId() && !(lies("grow-rechner:guide") || {}).ohnePlan) { schreib("grow-rechner:tagebuch2-aktiv", zielId); return true; }
+    parken();
+    const P = projekte(), plan = P.plaene[zielId];
+    ERNTE_KEYS.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+    if (plan && plan.guide) {
+      schreib("grow-rechner:guide", plan.guide);
+      if (plan.profil) schreib(KEY, plan.profil); else { try { localStorage.removeItem(KEY); } catch (e) {} }
+      Object.entries(plan.ernte || {}).forEach(([k, v]) => schreib(k, v));
+      delete P.plaene[zielId];
+      schreib(PKEY, P);
+    } else {
+      // Beendeter Grow ohne geparkten Plan: „Grow geschafft“-Karte (Trocknung starten, Tagebuch), sonst leerer Zustand
+      schreib("grow-rechner:guide", g.ende ? { an: false, beendet: g.ende, grund: g.endeGrund === "abbruch" ? "abbruch" : "ernte", projekt: zielId, name: g.name || "" }
+        : { an: false, ohnePlan: true, projekt: zielId, name: g.name || "" });
+      try { localStorage.removeItem(KEY); } catch (e) {}
+    }
+    schreib("grow-rechner:tagebuch2-aktiv", zielId);
+    try { if ("clearAppBadge" in navigator) navigator.clearAppBadge().catch(() => {}); } catch (e) {}
+    return true;
+  }
+  // Beendete Grows ins Archiv legen (an = true) oder wieder herausholen. Nur eine Markierung, nichts wird gelöscht.
+  function archivieren(gid, an) {
+    const D = lies("grow-rechner:tagebuch2");
+    const g = D && Array.isArray(D.grows) && D.grows.find(x => x.id === gid);
+    if (!g) return false;
+    if (an) g.archiv = heute(); else delete g.archiv;
+    schreib("grow-rechner:tagebuch2", D);
+    return true;
+  }
+  // Alle Grows mit Status für die Projektliste
+  function liste() {
+    const D = lies("grow-rechner:tagebuch2") || {}, P = projekte(), akt = aktiveId();
+    const ein = Array.isArray(D.eintraege) ? D.eintraege : [];
+    return (Array.isArray(D.grows) ? D.grows : []).map(g => {
+      const e = ein.filter(x => x.grow === g.id);
+      return { id: g.id, name: g.name || "", genetik: g.genetik || "", start: g.start || null, ende: g.ende || null, grund: g.endeGrund || null,
+        archiv: !!g.archiv, ernte: g.ernte && typeof g.ernte.trocken === "number" ? g.ernte.trocken : null, eintraege: e.length, fotos: e.filter(x => x.foto).length,
+        letzter: e.reduce((m, x) => (x.datum > m ? x.datum : m), ""), aktiv: g.id === akt, plan: g.id === akt ? !(lies("grow-rechner:guide") || {}).ohnePlan : !!P.plaene[g.id] };
+    });
+  }
+
+  window.GROW_PROFIL = { laden, uebertragen, beenden, rueckgaengig, loeschen, HOEHE, WATT, parken, wechseln, archivieren, liste, aktiveId };
 })();

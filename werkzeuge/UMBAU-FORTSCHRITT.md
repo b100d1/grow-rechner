@@ -107,3 +107,22 @@ Plan und Bestandsaufnahme: Claude Doc „Plattform-Umbau: Bestandsaufnahme und E
   Neu dabei, Wissen & Ratgeber, Über Grow-Rechner mit 3 Versprechen. Die lange Werkzeug-Liste ist weg, die Suche findet alles über `#s2Werkzeuge` (JSON).
 - Keine Daten, Formeln oder Adressen geändert. style.css v33, menue.js v48, start-v2.js/css v2/v3, neuigkeiten STAND 13 (v14), CACHE v137.
 - Baut auf PR 14 (Datensicherung) auf.
+
+## Plattform-Umbau, Etappe 2 (18.12.2026): Grow-Cockpit und mehrere Projekte
+- **Mehrere Projekte (grow-profil.js):** Jeder Grow im Tagebuch (grow-rechner:tagebuch2) ist ein Projekt. Der Grow im Cockpit steht wie bisher in
+  grow-rechner:guide / :profil, damit alle Seiten, Push und Rechner unverändert funktionieren. Pläne der anderen Grows liegen in
+  **grow-rechner:projekte** = `{ v: 1, plaene: { <growId>: { guide, profil, ernte, zeit } } }` (ernte = Erntezeit-Merkwerte).
+  Neue Funktionen: `GROW_PROFIL.parken()`, `wechseln(id)`, `archivieren(id, an)` (setzt nur `grow.archiv`), `liste()`, `aktiveId()`.
+  `uebertragen()` parkt den laufenden Plan, wenn ein ANDERER Grow angelegt wird (vorher ging er bei „Neuer Grow“ verloren) und nimmt
+  keine Zustände wie beendet/gelöscht/ohne Plan mehr in den neuen Plan mit.
+  Ziel ohne Plan: guide = `{ an: false, ohnePlan: true, projekt }` → Grow-Guide zeigt „hat noch keinen Plan“ mit Link
+  `grow-starten.html?neu&projekt=<id>` (Assistent übernimmt Name, Sorte, Start und die Ausstattung des zuletzt geparkten Projekts).
+  Beendeter Grow ohne Plan: guide = `{ an: false, beendet, grund, projekt }` → „Grow geschafft“-Karte.
+- **Sicherheit:** vor jedem Wechsel legt projekte.js über `GR_SICHERUNG.schnappschuss("vor-wechsel")` einen Sicherungsstand an.
+  grow-rechner:projekte ist in WICHTIG (datensicherung.js v2) und damit in Sicherung und Datei. Tagebuch-Grows, Einträge und Fotos werden nie verschoben.
+  Eigene Aufgaben (grow-rechner:aufgaben) gelten für alle Grows.
+- **Cockpit:** projekte.js (Leiste „Projekt“, aufklappbar: Laufend / Abgeschlossen / Archiv, Link heute.html#projekte),
+  cockpit-verlauf.js (Nächste Termine aus Phasen, Ernte, Gießtag, eigene Aufgaben; Letzte Einträge; Aktuelle Fotos; leere Zustände),
+  cockpit-pflanze.js v3 (Fortschritt in Prozent bis zur geschätzten Ernte), cockpit.js v5 (Schnellzugriff: Foto, Eintrag, Messwerte, Termin, Rechner,
+  Dünger, Problem, Angaben, Beenden). cockpit-ordnung.js v2: Projekt, Kopf, Klima, Heute zu tun, Termine, Erinnerungen, Einträge, Fotos, Schnellzugriff, Zwilling/Countdown.
+- Versionen: grow-profil v4, grow-guide v13, grow-assistent v6, menue.js v49, neuigkeiten STAND 14 (v15), CACHE v138. Keine Formel geändert.
