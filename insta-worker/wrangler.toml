@@ -1,0 +1,20 @@
+# Cloudflare Worker "Insta-Planer": veröffentlicht eingeplante Instagram-Posts zur eingestellten Zeit
+name = "grow-rechner-insta"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# Alle 5 Minuten fällige Posts veröffentlichen und den Schlüssel bei Bedarf verlängern
+[triggers]
+crons = ["*/5 * * * *"]
+
+[vars]
+BASIS_URL = "https://grow-rechner-insta.grow-rechner-ki.workers.dev"
+
+[[kv_namespaces]]
+binding = "INSTA"
+id = "5256f401968b4f3d95a65b94c47296eb"
+
+# Secret (NICHT hier eintragen, mit wrangler secret put):
+#   ADMIN_PASSWORT – Passwort für die Verwaltungsseite
+# Der Instagram-Zugangsschlüssel wird auf der Verwaltungsseite eingetragen und liegt im KV.
