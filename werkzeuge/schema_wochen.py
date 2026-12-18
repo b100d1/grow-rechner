@@ -71,8 +71,13 @@ def seite_woche(key, v, i, wochen, lang):
     label = L(v["wochen"][i], lang).replace(" – ", " · ")
     n = wochen.index(i) + 1
     typ = v["wochen"][i].get("typ", "bluete")
-    seite_titel = T(f"{titel} {label}: Dünger in ml", f"{titel} {label}: Feed Chart in ml/L & gal")
-    if len(seite_titel) > 65: seite_titel = T(f"{titel} {label}", f"{titel} {label}")
+    # Seitentitel eindeutig und nicht zu lang: Kommt derselbe Abschnitt (z. B. „Spülen“) mehrmals vor,
+    # steht die Seiten-Nummer dabei. Ist der Titel zu lang, fallen Klammer-Zusätze im Schema-Namen weg.
+    gleiche = [j for j in wochen if L(v["wochen"][j], lang).replace(" – ", " · ") == label]
+    lab = label if len(gleiche) < 2 else T(f"{label} (Schritt {n})", f"{label} (step {n})")
+    kurz_titel = re.sub(r"\s*\([^)]*\)", "", titel).strip()
+    kandidaten = [T(f"{titel} {lab}: Dünger in ml", f"{titel} {lab}: Feed Chart in ml/L & gal"), f"{titel} {lab}", f"{kurz_titel} {lab}"]
+    seite_titel = kandidaten[0] if len(kandidaten[0]) <= 65 else (kandidaten[1] if len(kandidaten[1]) <= 70 else kandidaten[2])
     tab = tabelle(v, i, lang, "hart")
     if v["wasser"]:
         tab = (f'<h3>{T("Leitungswasser (hart)", "Tap water (hard)")}</h3>' + tab +
@@ -158,8 +163,8 @@ def seite_woche(key, v, i, wochen, lang):
     </section>'''
     s = dict(datei=datei(key, n, en), lang=lang, gegenstueck=datei(key, n, not en), bild="en-nutrient-calculator" if en else "duenger-rechner",
              titel=seite_titel,
-             beschreibung=T(f"{titel}, {label}: wie viel ml Dünger pro Liter und für 5, 10 und 20 Liter{', mit EC' if werte else ''}. Mit Tipps für diese Phase und Link zum Dünger-Rechner.",
-                            f"{titel} feed chart, {label}: how many ml of nutrients per liter and per gallon (1 and 5 gal){', with EC' if werte else ''}. With tips for this stage and a link to the nutrient calculator."),
+             beschreibung=T(f"{titel}, {lab}: wie viel ml Dünger pro Liter und für 5, 10 und 20 Liter{', mit EC' if werte else ''}. Mit Tipps für diese Phase und Link zum Dünger-Rechner.",
+                            f"{titel} feed chart, {lab}: how many ml of nutrients per liter and per gallon (1 and 5 gal){', with EC' if werte else ''}. With tips for this stage and a link to the nutrient calculator."),
              h1=f"{E(titel)}: {E(label)}",
              intro=T(f"So viel Dünger gibst du laut {E(marke)}-Schema in dieser Woche, pro Liter und fertig umgerechnet für typische Kannen.",
                      f"This is how much {E(marke)} nutrient the feeding schedule gives for this week, per liter and per gallon."),

@@ -44,6 +44,7 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [Frag den Grow-Rechner](https://grow-rechner.com/frage.html): KI beantwortet Anbau-Fragen kurz mit Richtwerten und verlinkt den passenden Rechner. 10 Fragen pro Tag, ohne Anmeldung.
 - [Grow-Guide heute](https://grow-rechner.com/heute.html): Aufgaben für jeden Tag des Grows (indoor und outdoor, photoperiodisch und Autoflower) mit Zeitstrahl und Skizzen, auf Wunsch als tägliche Push-Nachricht ohne E-Mail. Daten bleiben auf dem Gerät.
 - [Grow-Tagebuch](https://grow-rechner.com/tagebuch.html): Mehrere Grows, eigene Zielwerte pro Genetik, Temperatur/Luftfeuchte/VPD/EC/pH/PPFD als Verlauf, Runs vergleichen, Fotos. Daten bleiben lokal im Browser. Mit Mutterpflanzen, Steckling-Protokoll, Stammbaum eigener Kreuzungen und Zeitraffer-Video aus den Fotos.
+- [Datensicherung](https://grow-rechner.com/datensicherung.html): alle Grow-Daten mit Fotos als Datei sichern und wiederherstellen, mit Vorschau, Ergänzen oder Ersetzen, Rückgängig und täglicher automatischer Sicherung auf dem Gerät. Ohne Konto.
 - [Für Anbauvereinigungen](https://grow-rechner.com/fuer-vereine.html): Überblick aller kostenlosen Werkzeuge für CSCs (Vereins-Planer, Gießpläne, QR-Aufkleber, Widgets, Druckvorlagen) mit Infoblatt als PDF.
 - [Mängel & Probleme](https://grow-rechner.com/diagnose.html#alleMaengel): 16 Seiten zu Nährstoffmängeln (Stickstoff, Magnesium, Calcium, Kalium, Eisen, Phosphor, pH-Blockade, Überdüngung), Staunässe, Licht- und Hitzestress, Spinnmilben, Trauermücken, Mehltau und Grauschimmel: erkennen, Ursachen, Lösung.
 - [Sorten-Lexikon](https://grow-rechner.com/sorten.html): Über 100 Sorten und Landrassen mit Abstammung, Stammbaum, Züchter und Blütezeit; jede Angabe als gesichert, laut Züchter oder umstritten gekennzeichnet.
@@ -104,6 +105,7 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [Ask the Grow Calculator](https://grow-rechner.com/en/ask.html): AI answers growing questions briefly with guideline values and links the right calculator. 10 questions a day, no sign-up.
 - [Grow Guide today](https://grow-rechner.com/en/today.html): daily tasks for your grow (indoor and outdoor, photoperiod and autoflower) with a timeline and sketches, optional daily push notification without email.
 - [Grow diary](https://grow-rechner.com/en/diary.html): several grows, targets per strain, trend charts, run comparison, photos; data stays in the browser; mother plants, clone log, family tree of your own crosses and a time-lapse video from your photos.
+- [Backup](https://grow-rechner.com/en/backup.html): save all grow data with photos as a file and restore it, with a preview, add or replace, undo and a daily automatic backup on the device. No account.
 - [Deficiencies & problems](https://grow-rechner.com/en/diagnosis.html#alleMaengel): 16 pages on nutrient deficiencies, nutrient burn, pH lockout, overwatering, light and heat stress, spider mites, fungus gnats, powdery mildew and bud rot.
 - [Strain library](https://grow-rechner.com/en/strains.html): 100+ strains and landraces with lineage, family tree, breeder and flowering time, each marked as accepted, breeder-stated or disputed.
 - [Cross planner](https://grow-rechner.com/en/cross-planner.html): Cross two strains: family tree, landrace shares, flowering time, F1/F2/backcross and pheno hunting. Deliberately no THC forecast.
@@ -117,6 +119,9 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [When to harvest?](https://grow-rechner.com/en/guide-when-to-harvest.html): Reading trichomes for the right harvest time, flowering times and common mistakes.
 - [How long does flowering take?](https://grow-rechner.com/en/guide-flowering-time.html): Flowering time for autoflowers and photoperiod strains, week by week.
 - [Grow tent kit: what should be included?](https://grow-rechner.com/en/guide-grow-tent-kit.html): Checklist of all parts, matching LED and fan for 2×2 to 4×4 ft tents, rough costs.
+- [Grow tent in a basement in winter](https://grow-rechner.com/en/guide-grow-tent-basement-winter.html): right temperatures with lights on and off, heater wattage, insulation and humidity.
+- [Which inline fan for which grow tent](https://grow-rechner.com/en/guide-inline-fan-grow-tent.html): chart with CFM and duct size for 2×2 to 8×4 ft tents.
+- [Dehumidifier for a grow tent](https://grow-rechner.com/en/guide-dehumidifier-grow-tent.html): when you need one and which size.
 - [Saving electricity when growing](https://grow-rechner.com/en/guide-saving-electricity.html): Example calculation for light and fan and 7 tips that really help.
 - [Grow tent sizes compared](https://grow-rechner.com/en/grow-tent-sizes.html): Plants, LED watts, fan and cost for 60×60 to 240×120 cm, one page per size (e.g. https://grow-rechner.com/en/grow-tent-80x80.html).
 - [VPD chart](https://grow-rechner.com/en/vpd-chart.html): VPD for 18–32 °C and 30–85 % RH, one page per temperature (e.g. https://grow-rechner.com/en/vpd-24c.html).

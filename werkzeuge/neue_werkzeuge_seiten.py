@@ -493,6 +493,66 @@ def urlaub_inhalt(en):
 
 
 
+# ---------------------------------------------------------------- Datensicherung
+def sicherung_inhalt(en):
+    t = lambda de, e: e if en else de
+    p = "../" if en else ""
+    return f"""
+    <section class="card">
+      <h2 style="margin-top:0">💾 {t("Sicherung herunterladen", "Download a backup")}</h2>
+      <p style="margin-top:0">{t("Das ist gerade in diesem Browser gespeichert:", "This is stored in this browser right now:")}</p>
+      <div id="dsGeraet"><p class="ideal" style="text-align:left">{t("Wird geladen …", "Loading …")}</p></div>
+      <p style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.9rem 0 0">
+        <button type="button" class="teilen-knopf" id="dsSichern">⬇ {t("Sicherung herunterladen", "Download backup")}</button>
+        <label style="font-size:.95rem;display:inline-flex;gap:.4rem;align-items:center;margin:0;font-weight:400"><input type="checkbox" id="dsMitFotos" checked style="width:auto;margin:0"> {t("mit Fotos", "with photos")}</label>
+      </p>
+      <p id="dsSichernInfo" aria-live="polite" style="margin:.5rem 0 0"></p>
+      <p class="ideal" style="text-align:left;margin:.6rem 0 0">{t("Enthalten: laufender Grow mit Plan und Aufgaben, Tagebuch mit Fotos, Profil, Dünger-Vorrat, Abgabebuch, Vereinsdaten und deine Einstellungen. Nicht enthalten: Zeltwächter-Bilder und Zeitraffer.", "Included: current grow with plan and tasks, diary with photos, profile, nutrient stock, club data and your settings. Not included: tent guard pictures and time-lapse.")}</p>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0">⬆ {t("Sicherung wiederherstellen", "Restore a backup")}</h2>
+      <p style="margin-top:0">{t("Wähle eine Sicherungsdatei. Du siehst erst eine Vorschau, bevor etwas geändert wird. Auch alte Sicherungen aus dem Tagebuch funktionieren.", "Choose a backup file. You'll see a preview before anything changes. Old diary backups work too.")}</p>
+      <label class="teilen-knopf ds-datei-knopf">📂 {t("Datei auswählen", "Choose file")}<input id="dsDatei" type="file" accept="application/json,.json" hidden></label>
+      <div id="dsVorschau" hidden style="margin-top:1rem">
+        <div id="dsVergleich"></div>
+        <fieldset id="dsModusWahl" class="ds-modus">
+          <legend>{t("Was soll passieren?", "What should happen?")}</legend>
+          <label><input type="radio" name="dsModus" id="dsModusErgaenzen" value="ergaenzen" checked> <span><b>{t("Ergänzen (empfohlen)", "Add (recommended)")}</b><br><small>{t("Nichts auf diesem Gerät wird überschrieben. Was fehlt, kommt aus der Datei dazu, z. B. Grows und Einträge.", "Nothing on this device is overwritten. Whatever is missing is added from the file, e.g. grows and entries.")}</small></span></label>
+          <label><input type="radio" name="dsModus" id="dsModusErsetzen" value="ersetzen"> <span><b>{t("Ersetzen", "Replace")}</b><br><small>{t("Deine Grow-Daten sind danach genau wie in der Datei.", "Afterwards your grow data is exactly as in the file.")}</small></span></label>
+        </fieldset>
+        <p id="dsWarnung" class="ds-warnung" hidden>⚠ {t("Beim Ersetzen gehen Änderungen verloren, die nach dem Datum der Sicherung gemacht wurden. Der jetzige Stand wird vorher gemerkt, du kannst es rückgängig machen.", "Replacing loses changes made after the backup date. The current state is saved first, so you can undo it.")}</p>
+        <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0 0">
+          <button type="button" class="teilen-knopf" id="dsWiederherstellen">{t("Sicherung übernehmen", "Restore backup")}</button>
+          <button type="button" id="dsAbbrechen">{t("Abbrechen", "Cancel")}</button>
+        </p>
+      </div>
+      <div id="dsErgebnis" aria-live="polite" style="margin-top:.8rem"></div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0">🕒 {t("Automatische Sicherung auf diesem Gerät", "Automatic backup on this device")}</h2>
+      <p style="margin-top:0">{t("Einmal am Tag merkt sich der Grow-Rechner deinen Stand, die letzten 7 Tage bleiben. Das hilft, wenn du aus Versehen etwas gelöscht hast. Es hilft nicht, wenn der Browser alles löscht. Dafür brauchst du die Datei oben.", "Once a day the Grow Calculator remembers your data, the last 7 days are kept. This helps if you deleted something by mistake. It doesn't help if the browser deletes everything. For that you need the file above.")}</p>
+      <div id="dsStaende"></div>
+      <p id="dsStandInfo" aria-live="polite" style="margin:.5rem 0 0"></p>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0">🔒 {t("Speicher in diesem Browser", "Storage in this browser")}</h2>
+      <div id="dsSpeicher"></div>
+    </section>
+    <style>.ds-liste{{margin:.2rem 0 0;padding-left:1.2rem}}.ds-liste li{{margin:.25rem 0}}
+      .ds-tabelle-rahmen{{overflow-x:auto}}.ds-tabelle{{width:100%;border-collapse:collapse;font-size:.95rem}}.ds-tabelle th,.ds-tabelle td{{padding:.4rem .5rem;border:0;border-bottom:1px solid var(--border);text-align:left;color:var(--text);font-weight:400}}.ds-tabelle tbody th{{font-weight:600}}.ds-tabelle thead th{{font-size:.85rem;color:var(--muted)}}
+      .ds-modus{{border:1px solid var(--border);border-radius:12px;padding:.6rem .9rem;margin:.9rem 0 0}}.ds-modus legend{{font-weight:700;padding:0 .3rem}}.ds-modus label{{display:flex;gap:.6rem;align-items:flex-start;margin:.45rem 0;cursor:pointer}}.ds-modus input{{margin-top:.3rem;flex:none;width:auto}}.ds-modus label{{font-weight:400}}
+      .ds-warnung{{margin:.7rem 0 0;padding:.6rem .8rem;border-radius:10px;border:1px solid #d9a21b;background:rgba(217,162,27,.10)}}
+      .ds-fehler{{margin:0;padding:.6rem .8rem;border-radius:10px;border:1px solid #e5533d;background:rgba(229,83,61,.10)}}
+      .ds-ok{{margin:0;padding:.7rem .9rem;border-radius:10px;border:1px solid var(--accent);background:rgba(155,225,93,.10)}}.ds-link-knopf{{display:inline-block;padding:.45rem .9rem;text-decoration:none}}
+      .ds-staende{{list-style:none;padding:0;margin:0}}.ds-staende li{{display:flex;justify-content:space-between;gap:.6rem;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--border)}}.ds-staende li:last-child{{border-bottom:0}}
+      .ds-datei-knopf{{display:inline-block;padding:.55rem 1rem;border:1px solid var(--accent);cursor:pointer;margin:0;font-weight:600}}
+      .ds-art{{font-size:.8rem;color:var(--muted)}}.ds-aktionen{{display:flex;gap:.4rem;flex:none}}</style>
+    <script src="{p}datensicherung-seite.js?v=1"></script>"""
+
+
 # ---------------------------------------------------------------- Wie laut ist mein Zelt?
 def laut_inhalt(en):
     t = lambda de, e: e if en else de
@@ -998,6 +1058,26 @@ SEITEN = [
          faq=[("Do I need an account?", "No. Everything is stored on your device only."),
               ("Can I change my answers later?", "Yes. Open “Start your grow” again and pick “Change details”. You'll also find the “Details / new” button in the cockpit."),
               ("What happens to my old grow?", "It stays in the diary. A new grow is added.")]),
+    dict(datei="datensicherung.html", lang="de", gegenstueck="en/backup.html", bild="index", og_typ="website",
+         titel="Datensicherung: Grow-Daten sichern und wiederherstellen",
+         beschreibung="Sichere deinen Grow, dein Tagebuch mit Fotos und alle Einstellungen als Datei und hol sie auf einem neuen Handy zurück. Mit Vorschau vor dem Wiederherstellen und automatischer Sicherung. Ohne Konto, alles bleibt bei dir.",
+         h1="Datensicherung", intro="Deine Grow-Daten liegen nur in diesem Browser. Hier sicherst du sie als Datei und holst sie zurück, zum Beispiel nach einem Handywechsel.",
+         inhalt=sicherung_inhalt(False),
+         links=[("heute.html", "Cockpit", "Dein Grow heute auf einen Blick."), ("tagebuch.html", "Grow-Tagebuch", "Werte und Fotos festhalten."), ("datenschutz.html", "Datenschutz", "Was gespeichert wird und was nicht.")],
+         faq=[("Wo sind meine Grow-Daten gespeichert?", "Nur in deinem Browser auf diesem Gerät. Es gibt kein Konto und keinen Server mit deinen Daten. Deshalb ist eine Sicherungsdatei wichtig."),
+              ("Wie bekomme ich meine Daten auf ein neues Handy?", "Lade auf dem alten Gerät eine Sicherung mit Fotos herunter, schick dir die Datei zum Beispiel per Mail oder leg sie in deine Cloud. Öffne dann auf dem neuen Handy diese Seite und wähle die Datei unter „Sicherung wiederherstellen“."),
+              ("Wird beim Wiederherstellen etwas überschrieben?", "Nur wenn du „Ersetzen“ wählst. Mit „Ergänzen“ bleibt alles auf dem Gerät, und es kommt nur dazu, was fehlt. In beiden Fällen merkt sich die Seite vorher deinen Stand, damit du es rückgängig machen kannst."),
+              ("Wie oft sollte ich sichern?", "Am besten alle ein bis zwei Wochen und immer vor einem Handywechsel. Im Cockpit erinnert dich die Seite, wenn die letzte Sicherung älter als 14 Tage ist.")]),
+    dict(datei="en/backup.html", lang="en", gegenstueck="datensicherung.html", bild="index", og_typ="website",
+         titel="Backup: Save and Restore Your Grow Data",
+         beschreibung="Save your grow, your diary with photos and all settings as a file and restore them on a new phone. With a preview before restoring and automatic backups. No account, everything stays with you.",
+         h1="Backup", intro="Your grow data only lives in this browser. Save it as a file here and restore it, for example after switching phones.",
+         inhalt=sicherung_inhalt(True),
+         links=[("today.html", "Cockpit", "Your grow today at a glance."), ("diary.html", "Grow diary", "Track readings and photos."), ("privacy.html", "Privacy", "What is stored and what isn't.")],
+         faq=[("Where is my grow data stored?", "Only in your browser on this device. There's no account and no server with your data. That's why a backup file matters."),
+              ("How do I move my data to a new phone?", "Download a backup with photos on the old device and send the file to yourself, for example by email or via your cloud. Then open this page on the new phone and choose the file under “Restore a backup”."),
+              ("Does restoring overwrite anything?", "Only if you choose “Replace”. With “Add” everything on the device stays and only what's missing is added. Either way the page saves your current state first, so you can undo it."),
+              ("How often should I back up?", "Ideally every one or two weeks and always before switching phones. The cockpit reminds you when your last backup is older than 14 days.")]),
     dict(datei="vereins-leitstand.html", lang="de", bild="verein", og_typ="website",
          titel="Vereins-Leitstand: Alle Zelte live auf einem Bildschirm",
          beschreibung="Für Anbauvereinigungen: Alle Growzelte mit Zeltwächter und Fernblick auf einem Bildschirm, mit Ampel für Licht, Temperatur, Luftfeuchte und Alarme. Kostenlos, ohne Konto, als Vollbild für den Vereinsraum.",

@@ -20,7 +20,7 @@ S = {
    l_eintragnotiz="Notiz", ph_notiz="z. B. auf 12/12 umgestellt, Pflanze 2 hochgebunden, leichte Krallen an den Blättern …", l_foto="📷 Foto hinzufügen", speichern="+ Eintrag speichern",
    k_verlauf="Verlauf", l_vergleich="Vergleichen mit",
    k_liste="Einträge", k_sicher="Sichern & übertragen",
-   sicher_p="Deine Daten liegen nur in diesem Browser. Mach ab und zu eine Sicherung, vor allem vor einem Handywechsel oder wenn du den Browserverlauf löschst.",
+   sicher_p="Deine Daten liegen nur in diesem Browser. Mach ab und zu eine Sicherung, vor allem vor einem Handywechsel oder wenn du den Browserverlauf löschst. Hier sicherst du nur das Tagebuch. Alles auf einmal, auch Grow-Plan, Vorrat und Einstellungen: <a href=\"datensicherung.html\">Datensicherung</a>.",
    export="⬇ Sicherung herunterladen", export_fotos="mit Fotos (größere Datei)", import_="⬆ Sicherung laden", csv="⬇ Als Tabelle (CSV) exportieren",
    k_ctrl="📥 Messdaten vom Controller", ctrl_p="Du hast einen Controller mit App, z. B. VIVOSUN GrowHub? Exportier die Messdaten als CSV-Datei und lad sie hier hoch. Daraus werden Tageswerte für Temperatur, Luftfeuchte und VPD in deinem Grow, mit Minimum und Maximum. Die Datei bleibt auf deinem Gerät.",
    ctrl_knopf="📥 CSV-Datei wählen", ctrl_sensor="Welcher Sensor hängt im Zelt?", ctrl_ok="Übernehmen",
@@ -46,7 +46,7 @@ S = {
    l_eintragnotiz="Note", ph_notiz="e.g. switched to 12/12, tied down plant 2, slight clawing …", l_foto="📷 Add photo", speichern="+ Save entry",
    k_verlauf="Trend", l_vergleich="Compare with",
    k_liste="Entries", k_sicher="Back up & transfer",
-   sicher_p="Your data lives only in this browser. Make a backup now and then, especially before switching phones or clearing your browser data.",
+   sicher_p="Your data lives only in this browser. Make a backup now and then, especially before switching phones or clearing your browser data. This saves the diary only. Everything at once, including grow plan, stock and settings: <a href=\"backup.html\">Backup</a>.",
    export="⬇ Download backup", export_fotos="include photos (larger file)", import_="⬆ Load backup", csv="⬇ Export as table (CSV)",
    k_ctrl="📥 Sensor data from your controller", ctrl_p="Got a controller with an app, e.g. VIVOSUN GrowHub? Export the sensor data as a CSV file and upload it here. It becomes daily values for temperature, humidity and VPD in your grow, with minimum and maximum. The file stays on your device.",
    ctrl_knopf="📥 Choose CSV file", ctrl_sensor="Which sensor is inside the tent?", ctrl_ok="Import",
@@ -388,7 +388,7 @@ def seite(s):
   <script src="{p}grow-teilen.js?v=1"></script>
   <script src="{p}qrcode.js"></script>
   <script src="{p}nfc-topf.js?v=1"></script>
-  <script src="{p}tagebuch.js?v=15"></script>
+  <script src="{p}tagebuch.js?v=16"></script>
   <script src="{p}tagebuch-extras.js?v=1"></script>
   <script src="{p}zeitraffer.js?v=1"></script>
   <script src="{p}grow-jahr.js?v=1"></script>
@@ -400,7 +400,7 @@ def seite(s):
   <script src="{p}tagebuch-ordnung.js?v=1"></script>
   <script src="{p}tagebuch-reiter.js?v=1"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="{p}menue.js?v=46"></script>
+  <script src="{p}menue.js?v=47"></script>
 </body>
 </html>
 '''

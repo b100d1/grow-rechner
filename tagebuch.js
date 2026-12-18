@@ -263,7 +263,7 @@
       }).join("");
       return `<div class="tb-eintrag" data-id="${e.id}">
         <div class="tb-kopf"><b>${kurz(e.datum)}</b><span>${t("Tag", "Day")} ${tag + 1} · ${phaseVon(g, e.datum) === "bluete" ? t("Blüte", "Flower") : t("Wachstum", "Veg")}${e.pflanze && pname(e.pflanze) ? ` · 🪴 ${sicher(pname(e.pflanze))}` : ""}</span>
-          <button type="button" class="tb-x" data-loeschen="${e.id}" aria-label="${t("Eintrag löschen", "Delete entry")}">✕</button></div>
+          <button type="button" class="tb-x tb-bearb" data-bearbeiten="${e.id}" aria-label="${t("Eintrag ändern", "Edit entry")}" title="${t("Ändern", "Edit")}">✎</button><button type="button" class="tb-x" data-loeschen="${e.id}" aria-label="${t("Eintrag löschen", "Delete entry")}">✕</button></div>
         ${werte ? `<div class="tb-werte">${werte}</div>` : ""}
         ${e.notiz ? `<p class="tb-notiz">${sicher(e.notiz)}</p>` : ""}
         ${e.foto ? `<img class="tb-foto" data-foto="${e.foto}" alt="${t("Foto vom", "Photo from")} ${kurz(e.datum)}" loading="lazy">` : ""}
@@ -310,26 +310,55 @@
   }));
   ["eDatum", "eTemp", "eRf", "eVersatz", "eEc", "ePh", "ePpfd"].forEach(x => $(x).addEventListener("input", liveCheck));
   $("eFoto").addEventListener("change", () => { $("eFotoName").textContent = $("eFoto").files[0] ? $("eFoto").files[0].name : ""; });
+  // ---------- Eintrag ändern ----------
+  // ✎ in der Liste füllt das Formular mit dem Eintrag, „Änderung speichern“ ersetzt ihn (gleiche Kennung, Foto bleibt, außer es wird ein neues gewählt).
+  let bearbeitenId = null;
+  const FELDER = { eDatum: "datum", eTemp: "temp", eRf: "rf", eVersatz: "versatz", eEc: "ec", ePh: "ph", ePpfd: "ppfd", eWasser: "wasser", eNotiz: "notiz" };
+  function bearbeitenStarten(eid) {
+    const e = D.eintraege.find(x => x.id === eid); if (!e) return;
+    bearbeitenId = eid;
+    for (const [feld, k] of Object.entries(FELDER)) $(feld).value = e[k] == null ? (feld === "eVersatz" ? "2" : "") : String(e[k]);
+    if ($("ePflanze")) $("ePflanze").value = e.pflanze || "";
+    $("eFoto").value = ""; $("eFotoName").textContent = e.foto ? t("Foto bleibt. Neues Foto wählen, um es zu ersetzen.", "Photo stays. Choose a new photo to replace it.") : "";
+    $("eSpeichern").textContent = t("✓ Änderung speichern", "✓ Save changes");
+    if (!$("eAbbrechen")) { const b = document.createElement("button"); b.type = "button"; b.id = "eAbbrechen"; b.textContent = t("Abbrechen", "Cancel"); b.style.marginLeft = ".4rem"; b.addEventListener("click", bearbeitenEnde); $("eSpeichern").after(b); }
+    $("eInfo").textContent = t(`Du änderst den Eintrag vom ${kurz(e.datum)}.`, `You're editing the entry from ${kurz(e.datum)}.`);
+    liveCheck();
+    $("eSpeichern").closest("section").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function bearbeitenEnde() {
+    bearbeitenId = null;
+    ["eTemp", "eRf", "eEc", "ePh", "ePpfd", "eWasser", "eNotiz"].forEach(x => $(x).value = "");
+    $("eDatum").value = heuteISO(); $("eFoto").value = ""; $("eFotoName").textContent = "";
+    $("eSpeichern").textContent = t("+ Eintrag speichern", "+ Save entry");
+    if ($("eAbbrechen")) $("eAbbrechen").remove();
+    $("eInfo").textContent = ""; liveCheck();
+  }
   $("eSpeichern").addEventListener("click", async () => {
     const g = grow(); if (!g) return;
-    const e = { id: id(), grow: g.id, datum: $("eDatum").value || heuteISO(), temp: num($("eTemp").value), rf: num($("eRf").value), versatz: num($("eVersatz").value) ?? 2,
+    const alt = bearbeitenId ? D.eintraege.find(x => x.id === bearbeitenId) : null;
+    if (bearbeitenId && !alt) bearbeitenEnde();
+    const e = { id: alt ? alt.id : id(), grow: alt ? alt.grow : g.id, datum: $("eDatum").value || heuteISO(), temp: num($("eTemp").value), rf: num($("eRf").value), versatz: num($("eVersatz").value) ?? 2,
       ec: num($("eEc").value), ph: num($("ePh").value), ppfd: num($("ePpfd").value), wasser: num($("eWasser").value), notiz: $("eNotiz").value.trim().slice(0, 2000) };
     if ($("ePflanze") && $("ePflanze").value) e.pflanze = $("ePflanze").value;   // einzelne Pflanze (tagebuch-extras.js)
     e.vpd = vpdBerechnen(e.temp, e.rf, e.versatz);
     const datei = $("eFoto").files[0];
-    if (!["temp", "rf", "ec", "ph", "ppfd", "wasser"].some(k => e[k] != null) && !e.notiz && !datei) { $("eInfo").textContent = t("Bitte mindestens einen Wert, eine Notiz oder ein Foto eintragen.", "Please enter at least one value, a note or a photo."); return; }
+    if (!["temp", "rf", "ec", "ph", "ppfd", "wasser"].some(k => e[k] != null) && !e.notiz && !datei && !(alt && alt.foto)) { $("eInfo").textContent = t("Bitte mindestens einen Wert, eine Notiz oder ein Foto eintragen.", "Please enter at least one value, a note or a photo."); return; }
+    if (alt) { for (const k of Object.keys(alt)) if (!(k in e) && !["temp", "rf", "versatz", "ec", "ph", "ppfd", "wasser", "notiz", "vpd", "pflanze", "datum"].includes(k)) e[k] = alt[k]; }   // z. B. Foto, Ernte-Daten
     if (datei) {
       try { const b = await verkleinern(datei); e.foto = "f-" + e.id; await fotoSpeichern(e.foto, b); }
-      catch (x) { $("eInfo").textContent = t("Foto konnte nicht gespeichert werden, der Eintrag schon.", "The photo could not be saved, the entry was."); delete e.foto; }
+      catch (x) { $("eInfo").textContent = t("Foto konnte nicht gespeichert werden, der Eintrag schon.", "The photo could not be saved, the entry was."); if (alt && alt.foto) e.foto = alt.foto; else delete e.foto; }
     }
-    D.eintraege.push(e);
+    if (alt) D.eintraege[D.eintraege.indexOf(alt)] = e; else D.eintraege.push(e);
     if (!speichern()) return;
+    if (alt) { bearbeitenEnde(); $("eInfo").textContent = t("✓ Änderung gespeichert", "✓ Changes saved"); setTimeout(() => $("eInfo").textContent = "", 2500); kurveZeichnen(); listeZeichnen(); const z = document.querySelector(`.tb-eintrag[data-id="${e.id}"]`); if (z) z.scrollIntoView({ block: "center" }); return; }
     ["eTemp", "eRf", "eEc", "ePh", "ePpfd", "eWasser", "eNotiz"].forEach(x => $(x).value = "");
     $("eFoto").value = ""; $("eFotoName").textContent = "";
     $("eInfo").textContent = t("✓ Gespeichert", "✓ Saved"); setTimeout(() => $("eInfo").textContent = "", 2500);
     liveCheck(); kurveZeichnen(); listeZeichnen();
   });
   $("liste").addEventListener("click", async ev => {
+    const bb = ev.target.closest("[data-bearbeiten]"); if (bb) { bearbeitenStarten(bb.dataset.bearbeiten); return; }
     const b = ev.target.closest("[data-loeschen]"); if (!b) return;
     if (!confirm(t("Diesen Eintrag löschen?", "Delete this entry?"))) return;
     const e = D.eintraege.find(x => x.id === b.dataset.loeschen);
@@ -372,6 +401,8 @@
       if (!neu || !Array.isArray(neu.grows) || !Array.isArray(neu.eintraege)) throw new Error("Format");
       if (!confirm(t(`Sicherung mit ${neu.grows.length} Grows und ${neu.eintraege.length} Einträgen laden? Grows mit gleicher Kennung werden ersetzt, alle anderen bleiben.`,
                      `Load backup with ${neu.grows.length} grows and ${neu.eintraege.length} entries? Grows with the same ID are replaced, all others stay.`))) return;
+      // Jetzigen Stand vorher merken (Rückgängig auf der Seite Datensicherung, datensicherung.js)
+      if (window.GR_SICHERUNG) { try { await window.GR_SICHERUNG.schnappschuss("vor-import"); } catch (x) {} }
       const ids = new Set(neu.grows.map(g => String(g.id)));
       D.grows = D.grows.filter(g => !ids.has(g.id)).concat(neu.grows.map(g => ({ ...neuerGrow(), ...g, id: String(g.id) })));
       D.eintraege = D.eintraege.filter(e => !ids.has(e.grow)).concat(neu.eintraege.map(e => ({ ...e, id: String(e.id), grow: String(e.grow) })));

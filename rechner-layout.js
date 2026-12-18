@@ -147,4 +147,12 @@
   const genutzt = k => { try { return k.id && Object.keys(localStorage).some(x => x.toLowerCase().includes(k.id.replace(/Karte$/, "").toLowerCase())); } catch (e) { return false; } };
   gruppe(werkzeuge, EN ? "🧰 More tools" : "🧰 Mehr Werkzeuge", EN ? "Extras for this calculator. Tap to open." : "Extras zu diesem Rechner. Antippen zum Aufklappen.", genutzt);
   gruppe(wissen, EN ? "📚 Good to know" : "📚 Gut zu wissen", EN ? "Explanations and common questions." : "Erklärungen und häufige Fragen.");
+
+  // ---------- 4. Berechnungen speichern (berechnungen.js) ----------
+  window.__RL = { ergebnis, eingaben, kurz };
+  const ich = [...document.scripts].find(x => /rechner-layout\.js/.test(x.src));
+  if (ich && !document.querySelector('script[src*="berechnungen.js"]')) {
+    const b = document.createElement("script");
+    b.src = ich.src.replace(/rechner-layout\.js(\?.*)?$/, "berechnungen.js?v=1"); b.defer = true; document.head.appendChild(b);
+  }
 })();

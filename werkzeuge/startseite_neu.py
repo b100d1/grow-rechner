@@ -25,9 +25,11 @@ NEU_SYMBOLE = {
     "stretch": _svg('<path d="M12 21V9"/><path d="M8 13l4-4 4 4"/><path d="M5 3h14"/><path d="M12 21c-3 0-4-2-4-4M12 17c2 0 3-1 3-3"/>'),
     "zeltwetter": _svg('<path d="M7 18a4.5 4.5 0 1 1 .5-9 6 6 0 0 1 11.5 2 3.5 3.5 0 0 1-1 7z"/><path d="M12 13v4M10.5 15.5h3"/>'),
     "gelbtafel": _svg('<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="10" cy="9" r="1.2"/><circle cx="14.5" cy="12.5" r="1.2"/><circle cx="9.5" cy="15.5" r="1.2"/><path d="M12 3V1.5"/>'),
+    "sicherung": _svg('<path d="M12 3v11"/><path d="m7.5 9.5 4.5 4.5 4.5-4.5"/><path d="M4 15v3.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V15"/>'),
     "leitstand": _svg('<rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 16.5v4"/><circle cx="7.5" cy="10" r="1.5"/><circle cx="12" cy="10" r="1.5"/><circle cx="16.5" cy="10" r="1.5"/>'),
 }
 NEU_ZUORDNUNG = {
+    "datensicherung.html": "sicherung", "backup.html": "sicherung",
     "trichom-check.html": "trichom", "trichome-check.html": "trichom", "zeltwaechter.html": "zeltwaechter", "tent-guard.html": "zeltwaechter",
     "fernblick.html": "fernblick", "remote-view.html": "fernblick", "sprachsteuerung.html": "sprache", "voice-assistant.html": "sprache",
     "strompreis-lichtplan.html": "strompreis", "electricity-price-light-schedule.html": "strompreis", "klima-live.html": "klimalive", "live-climate.html": "klimalive",
@@ -85,6 +87,7 @@ DE = dict(
             ("heute.html", "Cockpit", "Aufgaben für heute und passende Werkzeuge"),
             ("mein-grow.html", "Plan & Termine", "Termine und Düngung für den ganzen Grow"),
             ("tagebuch.html", "Grow-Tagebuch", "Werte, Fotos, Controller-Daten"),
+            ("datensicherung.html", "Datensicherung", "Daten sichern und aufs neue Handy holen"),
             ("zeltwaechter.html", "Zeltwächter", "Altes Handy bewacht Licht und Lüfter"),
             ("fernblick.html", "Fernblick", "Dein Zelt von überall live sehen"),
             ("sprachsteuerung.html", "Sprachsteuerung", "Fragen ohne Hände im Zelt")]),
@@ -155,6 +158,7 @@ EN = dict(
             ("today.html", "Cockpit", "Today's tasks and the right tools"),
             ("my-grow.html", "Plan & dates", "Dates and feeding for the whole grow"),
             ("diary.html", "Grow Diary", "Values, photos, controller data"),
+            ("backup.html", "Backup", "Save your data and move it to a new phone"),
             ("tent-guard.html", "Tent guard", "An old phone watches light and fan"),
             ("remote-view.html", "Remote view", "See your tent live from anywhere"),
             ("voice-assistant.html", "Voice assistant", "Hands-free answers in the tent")]),
