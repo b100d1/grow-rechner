@@ -493,6 +493,47 @@ EN_GUIDES.append(dict(
        ("At what humidity do I need a dehumidifier?", "When humidity in flower stays above <strong>55 %</strong> despite the exhaust, in late flower already above 50 %."),
        ("Does the dehumidifier go inside the tent or outside?", "Small units can go inside. Bigger ones often stand outside, and the exhaust pulls in the dried room air. Both work.")]))
 
+EN_GUIDES.append(dict(
+  datei="en/guide-light-cycle.html", lang="en", gegenstueck="ratgeber-lichtzyklus.html", bild="en-light-calculator",
+  titel="Light Cycle Explained: 18/6, 20/4 or 12/12?",
+  beschreibung="Light cycles for growing explained simply: 18/6 and 20/4 in veg, 12/12 to trigger flowering, the autoflower exception, daily light (DLI) and power costs compared.",
+  h1="Light cycle: 18/6, 20/4 or 12/12?",
+  intro="How many hours of light your plant needs in each phase, why darkness matters so much in flower, and what each cycle costs in power.",
+  inhalt='''
+    <section class="card">
+      <h2>The three common cycles</h2>
+      <p>The numbers are hours of light and hours of darkness per day. 18/6 means 18 hours of light and 6 hours dark.</p>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Cycle</th><th>Used for</th><th>Good to know</th></tr>
+        <tr><td><b>18/6</b></td><td>Veg (photoperiod), autoflowers</td><td>The standard. Good growth, and the plant gets a rest every night.</td></tr>
+        <tr><td><b>20/4</b></td><td>Veg, often for autoflowers</td><td>More light per day, but also more power and heat.</td></tr>
+        <tr><td><b>12/12</b></td><td>Flower (photoperiod)</td><td>Triggers flowering. The 12 hours of darkness must be truly dark.</td></tr>
+      </table></div>
+      <h2>Photoperiod or autoflower?</h2>
+      <ul>
+        <li><strong>Photoperiod strains</strong> keep growing as long as they get long days. Flowering only starts when you switch to <strong>12/12</strong>, so you decide when.</li>
+        <li><strong>Autoflowers</strong> flower on their own after a few weeks, no matter how long the light is on. They stay on 18/6 or 20/4 for the whole grow.</li>
+      </ul>
+      <h2>Why darkness matters in flower</h2>
+      <p>Photoperiod plants “count” the darkness. If light keeps getting into the tent in flower, through an open zipper, a status LED or a wrongly set timer, it can stress the plant. In the worst case it forms hermaphrodite flowers. Find gaps with the <a href="light-leak-scanner.html">light leak scanner</a>.</p>
+      <h2>Light and power compared</h2>
+      <p>The daily amount of light is called DLI: PPFD × hours × 0.0036. Example with a 240 W LED and 0.35 € per kWh:</p>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Cycle</th><th>DLI at 500 PPFD</th><th>Light power per day</th></tr>
+        <tr><td>12/12</td><td>approx. 22 mol</td><td>2.9 kWh · approx. 1.01 €</td></tr>
+        <tr><td>18/6</td><td>approx. 32 mol</td><td>4.3 kWh · approx. 1.51 €</td></tr>
+        <tr><td>20/4</td><td>approx. 36 mol</td><td>4.8 kWh · approx. 1.68 €</td></tr>
+      </table></div>
+      <p class="ideal">Example values. In flower the light is usually turned up (often 600 to 900 PPFD) so the shorter days still bring enough light. Work out your own numbers with the <a href="light-calculator.html">light calculator</a> and the costs with the <a href="electricity-cost-calculator.html">electricity cost calculator</a>.</p>
+      <p>Winter tip: run the light phase at night. The lamp then warms the tent when the room is coldest, and with a dynamic tariff power is often cheaper at night.</p>
+    </section>''',
+  links=[("light-calculator.html", "Light calculator", "PPFD and DLI for your light and light hours."),
+         ("electricity-cost-calculator.html", "Electricity cost calculator", "What 18/6 or 12/12 costs at your power price."),
+         ("electricity-price-light-schedule.html", "Electricity price light schedule", "Lights on when power is cheapest.")],
+  faq=[("Is 18/6 or 20/4 better in veg?", "Both work. <strong>18/6</strong> is the standard. <strong>20/4</strong> gives a bit more light per day but costs around 11 % more power for the light and makes more heat."),
+       ("When do I switch to 12/12?", "For photoperiod strains, when the plant has reached about a third to half of the usable height. It often grows a lot more in flower, see the <a href=\'stretch-calculator.html\'>stretch calculator</a>."),
+       ("Do autoflowers need 12/12?", "No. Autoflowers flower on their own and stay on 18/6 or 20/4 for the whole grow. On 12/12 they just get less light.")]))
+
 # Übersicht der englischen Ratgeber
 import sys as _sys, os as _os
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))

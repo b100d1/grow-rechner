@@ -70,6 +70,7 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [Luftentfeuchter fürs Growzelt: welche Größe?](https://grow-rechner.com/ratgeber-luftentfeuchter-growzelt.html)
 - [Growzelt Komplettset: Was muss drin sein?](https://grow-rechner.com/ratgeber-growzelt-komplettset.html): Checkliste aller Teile, passende LED und Lüfter für 60×60 bis 120×120 und grobe Kosten.
 - [Strom sparen beim Growen](https://grow-rechner.com/ratgeber-strom-sparen.html): Beispielrechnung für Lampe und Lüfter und 7 Tipps, die wirklich etwas bringen.
+- [Lichtzyklus: 18/6, 20/4 oder 12/12?](https://grow-rechner.com/ratgeber-lichtzyklus.html): Lichtstunden je Phase, Dunkelphase in der Blüte, Autoflower, DLI und Stromkosten im Vergleich.
 
 ## Calculators (English)
 
@@ -130,6 +131,7 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [Which inline fan for which grow tent](https://grow-rechner.com/en/guide-inline-fan-grow-tent.html): chart with CFM and duct size for 2×2 to 8×4 ft tents.
 - [Dehumidifier for a grow tent](https://grow-rechner.com/en/guide-dehumidifier-grow-tent.html): when you need one and which size.
 - [Saving electricity when growing](https://grow-rechner.com/en/guide-saving-electricity.html): Example calculation for light and fan and 7 tips that really help.
+- [Light cycle: 18/6, 20/4 or 12/12?](https://grow-rechner.com/en/guide-light-cycle.html): light hours per phase, darkness in flower, autoflowers, DLI and power costs compared.
 - [Grow tent sizes compared](https://grow-rechner.com/en/grow-tent-sizes.html): Plants, LED watts, fan and cost for 60×60 to 240×120 cm, one page per size (e.g. https://grow-rechner.com/en/grow-tent-80x80.html).
 - [VPD chart](https://grow-rechner.com/en/vpd-chart.html): VPD for 18–32 °C and 30–85 % RH, one page per temperature (e.g. https://grow-rechner.com/en/vpd-24c.html).
 

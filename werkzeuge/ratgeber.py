@@ -490,6 +490,46 @@ SEITEN = [
     faq=[("Wie viel Strom braucht ein Growzelt?", "Ein <strong>80 × 80 cm</strong> Zelt mit 240-W-LED und EC-Lüfter braucht pro Grow grob <strong>370 kWh</strong>. Bei 0,35 € pro kWh sind das etwa <strong>130 €</strong>."),
          ("Spart eine LED wirklich Strom?", "Ja. Für ein ähnliches Ergebnis braucht eine moderne LED deutlich weniger Watt als eine alte Natriumdampflampe und macht weniger Hitze, damit muss auch die Abluft weniger arbeiten."),
          ("Lohnt sich Nachtstrom fürs Growen?", "Mit einem <strong>dynamischen Tarif</strong> oft ja, weil Strom nachts und mittags billiger sein kann. Mit einem festen Tarif spielt die Uhrzeit keine Rolle für den Preis.")]),
+  dict(datei="ratgeber-lichtzyklus.html", bild="licht-rechner", seite="licht",
+    titel="Lichtzyklus erklärt: 18/6, 20/4 oder 12/12?",
+    h1="Lichtzyklus: 18/6, 20/4 oder 12/12?",
+    intro="Wie viele Stunden Licht deine Pflanze in welcher Phase braucht, warum die Dunkelphase in der Blüte so wichtig ist und was die Zyklen an Strom kosten.",
+    beschreibung="Lichtzyklus beim Growen einfach erklärt: 18/6 und 20/4 im Wachstum, 12/12 für die Blüte, Autoflower-Ausnahme, Lichtmenge (DLI) und Stromkosten im Vergleich.",
+    inhalt='''
+    <section class="card">
+      <h2>Die drei gängigen Zyklen</h2>
+      <p>Die Zahlen bedeuten Stunden Licht und Stunden Dunkelheit pro Tag. 18/6 heißt also 18 Stunden Licht und 6 Stunden dunkel.</p>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Zyklus</th><th>Wofür</th><th>Gut zu wissen</th></tr>
+        <tr><td><b>18/6</b></td><td>Wachstum (photoperiodisch), Autoflower</td><td>Der Standard. Gutes Wachstum, die Pflanze hat jede Nacht eine Pause.</td></tr>
+        <tr><td><b>20/4</b></td><td>Wachstum, oft bei Autoflower</td><td>Mehr Lichtmenge pro Tag, aber auch mehr Strom und Wärme.</td></tr>
+        <tr><td><b>12/12</b></td><td>Blüte (photoperiodisch)</td><td>Löst die Blüte aus. Die 12 Stunden Dunkelheit müssen wirklich dunkel sein.</td></tr>
+      </table></div>
+      <h2>Photoperiodisch oder Autoflower?</h2>
+      <ul>
+        <li><strong>Photoperiodische Sorten</strong> wachsen, solange sie lange Tage bekommen. Erst wenn du auf <strong>12/12</strong> umstellst, beginnt die Blüte. Den Zeitpunkt bestimmst du selbst.</li>
+        <li><strong>Autoflower</strong> blühen nach einigen Wochen von selbst, egal wie lange das Licht brennt. Sie bleiben den ganzen Grow auf 18/6 oder 20/4.</li>
+      </ul>
+      <h2>Warum die Dunkelphase in der Blüte so wichtig ist</h2>
+      <p>Photoperiodische Pflanzen „zählen“ die Dunkelheit. Kommt in der Blüte immer wieder Licht ins Zelt, zum Beispiel durch einen offenen Reißverschluss, eine Status-LED oder eine falsch gestellte Zeitschaltuhr, kann das die Pflanze stressen. Im schlimmsten Fall bildet sie Zwitterblüten. Lichtspalten findest du mit dem <a href="lichtleck-scanner.html">Lichtleck-Scanner</a>.</p>
+      <h2>Lichtmenge und Strom im Vergleich</h2>
+      <p>Die Lichtmenge pro Tag heißt DLI und wird so berechnet: PPFD × Stunden × 0,0036. Beispiel mit einer 240-W-LED und 0,35 € pro kWh:</p>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Zyklus</th><th>DLI bei 500 PPFD</th><th>Strom Lampe pro Tag</th></tr>
+        <tr><td>12/12</td><td>ca. 22 mol</td><td>2,9 kWh · ca. 1,01 €</td></tr>
+        <tr><td>18/6</td><td>ca. 32 mol</td><td>4,3 kWh · ca. 1,51 €</td></tr>
+        <tr><td>20/4</td><td>ca. 36 mol</td><td>4,8 kWh · ca. 1,68 €</td></tr>
+      </table></div>
+      <p class="ideal">Beispielwerte. In der Blüte wird die Lampe meist heller gestellt (oft 600 bis 900 PPFD), damit die kürzeren Tage trotzdem genug Licht bringen. Deine eigenen Werte rechnet der <a href="licht-rechner.html">Licht-Rechner</a> aus, die Kosten der <a href="stromkosten-rechner.html">Stromkosten-Rechner</a>.</p>
+      <p>Tipp für den Winter: Leg die Lichtphase in die Nacht. Dann wärmt die Lampe, wenn es im Raum am kältesten ist, und mit einem dynamischen Stromtarif ist Strom nachts oft günstiger.</p>
+    </section>''',
+    links=[("licht-rechner.html", "Licht-Rechner", "PPFD und DLI für deine Lampe und Lichtstunden."),
+           ("stromkosten-rechner.html", "Stromkosten-Rechner", "Was 18/6 oder 12/12 bei deinem Strompreis kostet."),
+           ("strompreis-lichtplan.html", "Strompreis-Lichtplan", "Licht an, wenn der Strom am billigsten ist.")],
+    faq=[("Ist 18/6 oder 20/4 besser im Wachstum?", "Beides funktioniert. <strong>18/6</strong> ist der Standard. <strong>20/4</strong> bringt etwas mehr Licht pro Tag, kostet aber rund 11 % mehr Strom für die Lampe und macht mehr Wärme."),
+         ("Wann stelle ich auf 12/12 um?", "Bei photoperiodischen Sorten, wenn die Pflanze etwa ein Drittel bis die Hälfte der nutzbaren Höhe erreicht hat. In der Blüte wächst sie oft noch deutlich, das zeigt der <a href=\'stretch-rechner.html\'>Stretch-Rechner</a>."),
+         ("Brauchen Autoflower 12/12?", "Nein. Autoflower blühen von selbst und bleiben den ganzen Grow auf 18/6 oder 20/4. Mit 12/12 bekommen sie nur weniger Licht.")]),
+
 ]
 
 for s in SEITEN:
