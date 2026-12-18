@@ -140,3 +140,12 @@ Plan und Bestandsaufnahme: Claude Doc „Plattform-Umbau: Bestandsaufnahme und E
   Startseiten-Suche (startseite_neu.py nimmt jetzt auch die Unterseiten der Bereiche in #s2Werkzeuge auf). Sitemap, llms.txt, sw.js.
 - Versionen: menue.js v50, neuigkeiten STAND 15 (v16), CACHE v139. IndexNow für grow-lexikon.html, en/grow-glossary.html, ratgeber.html,
   en/guides.html, index.html, en/index.html (Daniel lokal).
+
+## Plattform-Umbau, Etappe 4 (18.12.2026): Produkte und Einnahmen vorbereiten
+- **Ausrüstung vergleichen** (ausruestung.html, nur Deutsch, werkzeuge/ausruestung_seite.py + ausruestung.js): Zeltgröße wählen (aus dem Profil
+  vorgewählt), je Kategorie bis zu 3 lieferbare Produkte aus produkte-shop.json mit Preis, sortierbar. Watt und Abluft mit denselben Formeln wie
+  setup-planer.js, nur zum Filtern. Jede Karte „Anzeige“, Links rel="sponsored nofollow", Hinweistext. Keine Samen, Stecklinge, Konsumzubehör.
+  Neuer Bereich „Ausrüstung“ in bereiche.py (nur DE, Symbol produkte), damit im Mehr-Menü und auf der deutschen Startseite.
+- **funktionen.js:** eine Liste aller Funktionen mit an/frei. Heute alles frei, keine Bezahlschranke. `GR_FUNKTIONEN.an("partnerlinks")` schaltet die
+  Produktübersicht ab. Mein Bereich zeigt „Alles kostenlos“ mit der Liste (mein-bereich.js v2).
+- Versionen: menue.js v51, neuigkeiten STAND 16 (v17), CACHE v140. IndexNow: ausruestung.html, index.html, mein-bereich.html, en/my-area.html.

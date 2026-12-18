@@ -9,7 +9,7 @@
   "use strict";
   if (window.top !== window.self) return;                       // nicht in Widgets/iframes
   if (document.getElementById("assistent")) return;            // nicht mitten im Grow-Assistenten, kommt beim nächsten Seitenaufruf
-  const STAND = 15;
+  const STAND = 16;
   const KEY = "grow-rechner:neu-gesehen";
   const EN = document.documentElement.lang === "en";
   const LISTE = EN ? [
@@ -37,6 +37,7 @@
     ["📏", "Stretch calculator", "Will the plant still fit under the light in flower?", "stretch-calculator.html"],
     ["🔊", "How loud is my tent?", "Measure with your phone, compare with a fridge.", "tent-noise.html"],
   ] : [
+    ["🛍️", "Ausrüstung vergleichen", "Zelt, LED, Abluft und Messgeräte passend zu deiner Zeltgröße, mit aktuellem Preis (Anzeige).", "ausruestung.html"],
     ["🗓️", "Kalender für deinen Grow", "Phasen, Gießtage, deine Aufgaben und die Ernte in der Monatsansicht.", "mein-grow.html"],
     ["📖", "Grow-Lexikon", "VPD, EC, PPFD, Stretch und mehr einfach erklärt, jeweils mit dem passenden Rechner.", "grow-lexikon.html"],
     ["🔎", "Tagebuch durchsuchen", "Jeden Eintrag finden, nach Notiz, Wert oder Datum.", "tagebuch.html"],

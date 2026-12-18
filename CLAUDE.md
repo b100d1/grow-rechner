@@ -4,7 +4,8 @@
 - Partnerlinks und Hilfsmittel (hilfsmittel.js) nur auf deutschen Seiten, immer als „Anzeige“ gekennzeichnet.
 - Keine Werbung für Samen, Stecklinge oder Konsum.
 - Navigation, Rechner-Übersicht (rechner.html) und Mein Bereich kommen aus werkzeuge/bereiche.py (eine Liste für alle Menüs). Neuer Rechner: dort eintragen und bereiche.py + startseite_neu.py laufen lassen.
-- Grow-Lexikon (grow-lexikon.html, en/grow-glossary.html) erzeugt werkzeuge/lexikon_seite.py.
+- Grow-Lexikon (grow-lexikon.html, en/grow-glossary.html) erzeugt werkzeuge/lexikon_seite.py. Ausrüstung vergleichen (ausruestung.html, nur DE, Partnerlinks) erzeugt werkzeuge/ausruestung_seite.py.
+- Funktions-Schalter für spätere Zusatzfunktionen: funktionen.js (heute alles frei, keine Bezahlschranke).
 - Startseiten (index.html, en/index.html) erzeugt werkzeuge/startseite_neu.py; Texte für Setup, Anfängerfehler und „Wer steckt dahinter“ stehen in werkzeuge/startseite_quelle_de.html bzw. _en.html.
 - Seiten werden mit den Python-Skripten in werkzeuge/ erzeugt (z. B. ratgeber.py für DE-Ratgeber, infoseiten.py für EN-Guides und Über-mich). Änderungen im Skript machen, nicht nur im HTML.
 - Bei CSS-Änderungen die Version `style.css?v=` überall erhöhen, bei jeder Veröffentlichung `CACHE` in sw.js hochzählen.

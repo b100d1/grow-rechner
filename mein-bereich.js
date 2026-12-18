@@ -101,4 +101,14 @@
   $("mbApp").textContent = alsApp ? t("Läuft als App. Funktioniert auch offline.", "Running as an app. Works offline too.")
     : ios ? t("Im Teilen-Menü (□↑) „Zum Home-Bildschirm“ wählen. Dann bleiben deine Daten sicherer und alles geht offline.", "In the share menu (□↑) choose “Add to Home Screen”. Your data stays safer and everything works offline.")
     : t("Im Browser-Menü „App installieren“ oder „Zum Startbildschirm“ wählen. Dann geht alles auch offline.", "Choose “Install app” or “Add to Home screen” in the browser menu. Then everything works offline.");
+
+  // ---------- Alles kostenlos (funktionen.js) ----------
+  const frei = document.getElementById("mbFrei");
+  if (frei && window.GR_FUNKTIONEN) {
+    frei.innerHTML = GR_FUNKTIONEN.liste(EN).filter(f => EN ? f.name !== "partnerlinks" : true)
+      .map(f => `<li><span aria-hidden="true">${f.frei ? "✓" : "•"}</span>${f.text.replace(/[&<>]/g, z => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[z]))}</li>`).join("");
+    const st = document.createElement("style");
+    st.textContent = ".mb-frei{list-style:none;margin:.4rem 0 0;padding:0;display:grid;gap:.35rem}.mb-frei li{display:flex;gap:.5rem;font-size:.92rem}.mb-frei span{color:var(--accent);font-weight:700}.mb-text{color:var(--muted);font-size:.92rem;margin:.2rem 0 .4rem}";
+    document.head.appendChild(st);
+  }
 })();
