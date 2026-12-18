@@ -49,7 +49,6 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-15 | Story | 19 Uhr: Neu 1/6 Zeltwächter. Link-Sticker → grow-rechner.com/zeltwaechter.html | instagram/story-neu-1-zeltwaechter.jpg | erinnert |
 | 2026-12-14 | Beitrag | Mittags: Was fehlt euch? Feedback-Aufruf | instagram/62-feedback | gepostet |
 | 2026-12-15 | Reel | Low Budget: Zelt-Kontrolle live für ca. 5 € (früh, vor dem Trocknen-Reel) | druck/reel-budget-kontrolle.mp4 | gepostet |
-| Reserve | Reel | Mehr aus deiner Pflanze rausholen (Klima, Dünger, Licht, Vergleich), dunkler Look | druck/reel-mehr-rausholen.mp4 | bereit |
 | Reserve | Reel | Kurz-Reel Zeltwächter, 4 Punkte (heller Stil) | druck/reel-kurz-zeltwaechter.mp4 | Reserve |
 | Reserve | Reel | Werbe-Reel „Dein Grow. Alles berechnet.“ (alter heller Look) | druck/reel-werbung.mp4 | Reserve |
 | Reserve | Beitrag | Welcher Lüfter passt? (alter Stil, bei Bedarf neu rendern) | instagram/06-abluft | Reserve |
@@ -59,7 +58,8 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-17 | Reel | 12 Uhr: 12 neue Funktionen (Ernte-Countdown, Trichom-Check, Grow-Vergleich, Sprachsteuerung) | druck/reel-neue-funktionen.mp4 | erinnert |
 | Reserve | Beitrag | Was kostet eine Growbox? (am 17.12. gegen Zeltwächter-Anleitung getauscht) | instagram/09-was-kostet-growbox | bereit |
 | 2026-12-14 | Reel | Zeltwächter im neuen Look (vorgezogen vom 17.12.) | druck/reel-zeltwaechter.mp4 | gepostet |
-| 2026-12-18 | Reel | 12 Uhr: Zeltwächter Anleitung, 38,5 s (Aufbau-Skizze, 5 Schritte, Fernblick) | druck/reel-zeltwaechter-anleitung.mp4 | erinnert |
+| – | Reel | Zeltwächter Anleitung, 38,5 s (laut Daniel schon früher gepostet) | druck/reel-zeltwaechter-anleitung.mp4 | gepostet |
+| 2026-12-18 | Reel | 12 Uhr: Mehr aus deiner Pflanze rausholen (statt Zeltwächter-Anleitung, die war schon gepostet) | druck/reel-mehr-rausholen.mp4 | erinnert |
 | 2026-12-17 | Beitrag | Altes Handy als Zeltwächter, Anleitung in 8 Folien (statt Growbox-Kosten, die rutscht nach) | instagram/63-zeltwaechter-anleitung | erinnert |
 | 2026-12-18 | Story | 15 Uhr: Zeltwächter Anleitung mit Skizze + Umfrage „Altes Handy übrig?“. Link-Sticker → grow-rechner.com/zeltwaechter.html | instagram/story-zeltwaechter-anleitung.jpg | erinnert |
 | 2026-12-17 | Story | 19 Uhr: Neu 3/6 Gieß-Erinnerung. Link-Sticker → grow-rechner.com/heute.html | instagram/story-neu-3-giess-erinnerung.jpg | geplant |
