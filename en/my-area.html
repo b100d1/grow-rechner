@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My area: settings and data | Grow Calculator</title>
+  <meta name="description" content="Settings, backup, notifications and privacy in one place. No account, all data stays on your device.">
+  <link rel="canonical" href="https://grow-rechner.com/en/my-area.html">
+  <link rel="alternate" hreflang="de" href="https://grow-rechner.com/mein-bereich.html">
+  <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/my-area.html">
+  <link rel="alternate" hreflang="x-default" href="https://grow-rechner.com/mein-bereich.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Grow-Rechner">
+  <meta property="og:title" content="My area: settings and data | Grow Calculator">
+  <meta property="og:description" content="Settings, backup, notifications and privacy in one place. No account, all data stays on your device.">
+  <meta property="og:url" content="https://grow-rechner.com/en/my-area.html">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/s/en-my-area.jpg?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=33">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#2f5e3b">
+</head>
+<body class="bereich-seite">
+  <nav class="kopfleiste" aria-label="Main">
+    <a class="marke" href="./"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span>Grow Calculator</span></a>
+    <div class="nav-links sprache"><a href="setup-planner.html">Setup Planner</a><a href="my-grow.html">My Grow</a><a href="diagnosis.html">Diagnosis</a><a class="sprache-link" href="../mein-bereich.html" hreflang="de" lang="de">Deutsch</a></div>
+  </nav>
+  <header>
+    <h1>My area</h1>
+    <p>Settings and your data. No account, everything stays on this device.</p>
+  </header>
+
+  <main>
+    <section class="card mb-karte" id="darstellung" aria-labelledby="h-darstellung">
+      <h2 id="h-darstellung">Appearance</h2>
+      <div class="mb-zeile"><div><b>Light or dark</b><span>Applies to every page in this browser.</span></div>
+        <span class="mb-wahl" role="group" aria-label="Colour scheme"><button type="button" data-thema="dark">Dark</button><button type="button" data-thema="light">Light</button></span></div>
+      <div class="mb-zeile"><div><b>Simple or pro</b><span>“Simple” hides special tools in the menu and on the start page. Search still finds them.</span></div>
+        <span class="mb-wahl" role="group" aria-label="View"><button type="button" data-modus="einfach">Simple</button><button type="button" data-modus="profi">Profi</button></span></div>
+      <div class="mb-zeile"><div><b>Language</b><span>All pages exist in German and English.</span></div>
+        <a class="mb-knopf" href="../mein-bereich.html" hreflang="de">Deutsch</a></div>
+    </section>
+
+    <section class="card mb-karte" id="daten" aria-labelledby="h-daten">
+      <h2 id="h-daten">Your data</h2>
+      <p class="mb-text">There is no account. Everything you enter stays in this browser on this device.</p>
+      <ul class="mb-liste" id="mbDaten" aria-live="polite"><li>Counting …</li></ul>
+      <div class="mb-knoepfe" id="mbSichern">
+        <a class="mb-knopf mb-voll" id="mbSicherungLink" href="backup.html">⬇ Create a backup</a>
+        <a class="mb-knopf" href="backup.html#dsDatei">⬆ Restore a backup</a>
+      </div>
+      <p class="mb-klein" id="mbSicherungText">The backup saves everything in one file: grows, diary, plan, tasks and settings, optionally with photos. Use it to move everything to a new device.</p>
+      <p class="mb-klein" id="mbSpeicher"></p>
+    </section>
+
+    <section class="card mb-karte" id="benachrichtigungen" aria-labelledby="h-push">
+      <h2 id="h-push">Notifications</h2>
+      <div class="mb-zeile"><div><b>Morning message</b><span id="mbPush">…</span></div>
+        <a class="mb-knopf" href="today.html#ggPush">Set up</a></div>
+      <div class="mb-zeile"><div><b>Install as app</b><span id="mbApp">…</span></div></div>
+    </section>
+
+    <section class="card mb-karte" id="rechtliches" aria-labelledby="h-recht">
+      <h2 id="h-recht">Privacy and more</h2>
+      <nav class="mb-links" aria-labelledby="h-recht">
+        <a href="privacy.html">Privacy</a>
+        <a href="../impressum.html">Legal notice (German)</a>
+        <a href="about.html">About</a>
+        
+      </nav>
+    </section>
+    <!-- PASST-DAZU -->
+    <section class="card passende passt-dazu">
+      <h2>Related</h2>
+      <ol class="fehler-liste"><li><div><b><a href="cross-planner.html">Cross planner</a></b><span>Cross two strains and see what comes out: the family tree of the cross, landrace shares, flowering time, F1, …</span></div></li><li><div><b><a href="diagnosis.html">Deficiency Diagnosis</a></b><span>Free deficiency diagnosis tool: tick symptoms like yellow leaves, brown tips, spots or drooping and find the …</span></div></li><li><div><b><a href="diary.html">Grow diary</a></b><span>Free grow diary: track several grows, your own targets per strain, temperature, humidity, VPD, EC, pH and …</span></div></li><li><div><b><a href="drying-calculator.html">Drying Time Calculator</a></b><span>Free drying time calculator: how many days your harvest needs to dry, expected dry weight and the right …</span></div></li></ol>
+    </section>
+    <!-- /PASST-DAZU -->
+  </main>
+
+  <footer>
+    <a href="./">← All calculators</a> · <a href="guides.html">All guides</a> · <a href="about.html">About</a><br><br>
+    For adults only. Only grow where home cultivation is legal where you live. All information without guarantee.
+    <br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
+  </footer>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
+  <script src="../menue.js?v=48"></script>
+  <script src="../ui.js"></script>
+  <script src="../mein-bereich.js?v=1"></script>
+</body>
+</html>

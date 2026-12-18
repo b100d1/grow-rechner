@@ -91,3 +91,19 @@ am Donnerstag 17.12. hier weitermachen (Erinnerung eingeplant).
 ## 17.12.: Neue Startseite v2 live (Daniel: „Ja los“)
 - startseite_neu.py baut jetzt bauen_v2 (alte Version mit --alt). start-v2.css v2 / start-v2.js v1, Vorschau-Seite gelöscht, CACHE v135.
 - Aufbau: Kopf (Suche + 3 Schnellaufgaben), Dein Bereich (Grow-Karte mit einem Cockpit-Knopf oder Start-Karte, Favoriten), Beliebte Rechner (2er-Raster, ohne Favoriten), Alle Werkzeuge (Themen zum Aufklappen), Neu dabei, Ratgeber, Newsletter, Über Grow-Rechner.
+
+## Plattform-Umbau, Etappe 1 (17.12.2026): Navigation, Seitenstruktur, Startseite
+Plan und Bestandsaufnahme: Claude Doc „Plattform-Umbau: Bestandsaufnahme und Etappenplan“.
+- **Eine Liste für alles:** `werkzeuge/bereiche.py` hält die 7 Rechner-Themen (KATEGORIEN), die Bereiche (BEREICHE) und die Symbole.
+  Daraus entstehen: Datenblock in menue.js (zwischen `// BEREICHE-START` und `// BEREICHE-ENDE`), rechner.html / en/calculators.html,
+  mein-bereich.html / en/my-area.html und die Startseite (startseite_neu.py importiert bereiche.py). Neuer Rechner: dort eintragen,
+  dann `python3 werkzeuge/bereiche.py && python3 werkzeuge/startseite_neu.py && python3 werkzeuge/nachbearbeiten.py`.
+- **Handy:** feste Leiste unten mit Home · Rechner · Mein Grow · Diagnose · Mehr (wegweiser.js). „Mehr“ öffnet ein Blatt mit allen Bereichen
+  (menue.js, `window.GR_BEREICHE_OEFFNEN`). Kopfleiste am Handy nur Logo, Sprache, Hell/Dunkel. Leiste verschwindet beim Tippen, Inhalt hat Platz nach unten.
+- **PC:** Kopfleiste Rechner ▾ (7 Themen) · Mein Grow · Diagnose · Wissen · Mehr ▾ (Bereiche).
+- **Neue Seiten:** Alle Rechner (Filter, beliebte Rechner, 7 Themen, JSON-LD) und Mein Bereich (Hell/Dunkel, Einfach/Profi, Sprache, Zähler der
+  gespeicherten Daten, Datensicherung, Push-Status, App-Status, Datenschutz). mein-bereich.js liest nur; zählt Fotos nur, wenn die Foto-Datenbank schon existiert.
+- **Startseite:** zwei Einstiege (Mein Grow mit Grow-Karte, Rechner mit 7 Themen-Chips), Beliebte Rechner, „Alles für deinen Grow“ (Bereiche),
+  Neu dabei, Wissen & Ratgeber, Über Grow-Rechner mit 3 Versprechen. Die lange Werkzeug-Liste ist weg, die Suche findet alles über `#s2Werkzeuge` (JSON).
+- Keine Daten, Formeln oder Adressen geändert. style.css v33, menue.js v48, start-v2.js/css v2/v3, neuigkeiten STAND 13 (v14), CACHE v137.
+- Baut auf PR 14 (Datensicherung) auf.

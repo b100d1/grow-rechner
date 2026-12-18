@@ -138,3 +138,29 @@
   .s2-thema { border-bottom: 1px solid var(--border); }
   .s2-thema:nth-child(odd) { border-right: 1px solid var(--border); }
 }
+
+/* ---------- Etappe 1 (17.12.2026): zwei Einstiege, Bereiche, Versprechen ---------- */
+.s2-einstiege { display: grid; gap: .75rem; margin-top: 1.5rem; }
+.s2-einstiege .s2-du { margin-top: 0; }
+@media (min-width: 620px) { .s2-einstiege { grid-template-columns: 1fr 1fr; align-items: stretch; } .s2-einstiege .s2-start, .s2-einstiege .s2-grow { height: 100%; box-sizing: border-box; } }
+.s2-marke { display: flex; align-items: center; gap: .4rem; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: .45rem; }
+.s2-start { align-content: space-between; }
+.s2-start b, .s2-rechner > b { display: block; font-family: var(--serif, "Fraunces", Georgia, serif); font-size: 1.3rem; line-height: 1.2; font-weight: 600; }
+.s2-rechner { display: grid; gap: .8rem; align-content: space-between; border-radius: var(--r); border: 1px solid var(--border); background: var(--card); padding: 1.1rem; }
+.s2-rechner .s2-marke { margin-bottom: -.35rem; }
+.s2-themen-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.s2-themen-chips a { display: inline-flex; align-items: center; gap: .3rem; padding: .4rem .65rem; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--text); text-decoration: none; font-size: .84rem; font-weight: 600; min-height: 36px; box-sizing: border-box; }
+.s2-themen-chips a:hover { border-color: var(--accent); color: var(--accent); }
+.s2-bereiche { display: grid; gap: .5rem; }
+@media (min-width: 620px) { .s2-bereiche { grid-template-columns: 1fr 1fr; } }
+.s2-bereich { display: flex; align-items: center; gap: .8rem; padding: .8rem .9rem; border-radius: 14px; border: 1px solid var(--border); background: var(--card); color: var(--text); text-decoration: none; min-height: 56px; }
+.s2-bereich:hover { border-color: var(--accent); }
+.s2-bereich .s2-sym { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); }
+.s2-bereich .s2-zt { flex: 1; min-width: 0; }
+.s2-bereich b { display: block; }
+.s2-bereich .n-text { display: block; color: var(--muted); font-size: .86rem; }
+.s2-versprechen { list-style: none; padding: 0; margin: 0 0 .9rem; display: grid; gap: .5rem; }
+@media (min-width: 620px) { .s2-versprechen { grid-template-columns: repeat(3, 1fr); } }
+.s2-versprechen li { padding: .85rem .9rem; border-radius: 14px; border: 1px solid var(--border); background: var(--card); }
+.s2-versprechen b { display: block; margin-bottom: .2rem; }
+.s2-versprechen span { color: var(--muted); font-size: .88rem; line-height: 1.4; }

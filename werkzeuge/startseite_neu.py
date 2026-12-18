@@ -3,7 +3,9 @@
 # werkzeuge/startseite_quelle_de.html und werkzeuge/startseite_quelle_en.html (dort Texte dieser Abschnitte ändern).
 # Die Rechner werden nach Grow-Phasen in wischbaren Reihen geordnet. Stil: start-neu.css, Suche: start-neu.js
 # Aufruf: python3 werkzeuge/startseite_neu.py   (danach python3 werkzeuge/nachbearbeiten.py)
-import re, pathlib
+import re, pathlib, sys, json, html as _html
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import bereiche as B
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -231,6 +233,130 @@ def bauen(L):
       <div class="n-reihe">{"".join(kachel(h, *alle_k[h]) for h in L["top"] if h in alle_k)}</div>
     </section>
     <h2 class="n-alle-titel" id="g-alle">🧰 {L["alle_titel"]}</h2>'''
+    # Daten aus werkzeuge/bereiche.py (eine Liste für Menü, Rechner-Übersicht und Startseite)
+    i = 1 if en else 0
+    sym = lambda k: f'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{B.SYMBOLE[k]}</svg>'
+    anzahl = sum(1 for _, _, *r in B.KATEGORIEN for w in r[4] if w[i])
+    rechner_seite = t("rechner.html", "calculators.html")
+    themen_chips = "".join(f'<a href="{rechner_seite}#{k}"><span aria-hidden="true">{emo}</span> {_html.escape(r[i])}</a>' for k, emo, *r in B.KATEGORIEN)
+    bereiche_kacheln = "".join(
+        f'<a class="s2-bereich" href="{zen if en else zde}"><span class="s2-sym">{sym("zelt" if sk == "zelt" else sk)}</span><span class="s2-zt"><b>{_html.escape(nen if en else nde)}</b><span class="n-text">{_html.escape(ten if en else tde)}</span></span>{PFEIL}</a>'
+        for k, sk, nde, nen, zde, zen, tde, ten, _ in B.BEREICHE if k != "grow" and (nen if en else nde))
+    werkzeuge = [{"h": w[i], "n": w[2 + i], "x": w[4 + i]} for _, _, *r in B.KATEGORIEN for w in r[4] if w[i]]
+    werkzeuge += [{"h": h, "n": tx, "x": t("Diagnose", "Diagnosis")} for h, tx in d[4]]
+    werkzeuge += [{"h": zen if en else zde, "n": nen if en else nde, "x": ten if en else tde} for k, sk, nde, nen, zde, zen, tde, ten, _ in B.BEREICHE if (nen if en else nde)]
+    suchdaten = json.dumps(werkzeuge, ensure_ascii=False).replace("</", "<\\/")
+    versprechen = "".join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in (
+        (t("Kostenlos, ohne Konto", "Free, no account"), t("Alle Rechner, Cockpit und Tagebuch ohne Anmeldung.", "All calculators, cockpit and diary without signing up.")),
+        (t("Deine Daten bleiben bei dir", "Your data stays with you"), t("Alles liegt nur in deinem Browser. Mit der Datensicherung nimmst du es mit.", "Everything stays in your browser. Take it with you using the backup.")),
+        (t("Auch offline als App", "Works offline as an app"), t("Auf den Startbildschirm legen, dann klappt es auch ohne Netz im Keller.", "Add it to your home screen and it works without signal in the basement."))))
+    p = L["pre"]
+    seite = kopf + f'''  <link rel="stylesheet" href="{p}start-neu.css?v=3">
+</head>
+<body class="neu-start">
+''' + nav + f'''
+  <header class="n-held">
+    <div class="n-glow" aria-hidden="true"></div>
+    <p class="n-dach">{L["dach"]}</p>
+    <h1>{L["h1a"]}<br><span>{L["h1b"]}</span></h1>
+    <p class="n-unter">{L["unter"]}</p>
+    <div class="n-suche"><input type="search" id="nSuche" placeholder="{L["suche"]}" aria-label="{L["suche_label"]}" autocomplete="off"><div class="n-treffer" id="nTreffer" hidden></div></div>
+    <div class="n-schnell">{"".join(f'<a href="{h}"><span>{e}</span>{t}</a>' for h, e, t in L["schnell"])}</div>
+  </header>
+
+  <main class="n-main">
+    <nav class="n-neu" aria-label="{L["neu_wort"]}"><b>{L["neu_wort"]}</b>{"".join(f'<a href="{h}">{t}</a>' for h, t in L["neu"])}</nav>
+
+    <div id="willkommen"></div>
+
+{top}
+    <nav class="n-sprung" aria-label="{L["bereiche"]}">{sprung}</nav>
+
+{gruppen}
+
+{ratgeber}
+
+{L["nl"]}
+
+{klappen}
+  </main>
+
+''' + fuss + skripte + f'''  <script src="{p}start-neu.js?v=6"></script>
+</body>
+</html>
+'''
+    (ROOT / L["ziel"]).write_text(seite, encoding="utf-8")
+    print("geschrieben:", L["ziel"])
+
+
+
+# ---------------------------------------------------------------- Startseite v2 (ruhiger, mobil zuerst)
+def bauen_v2(L, ziel):
+    """Neue Startseite: Kopf mit Suche + 3 Schnellaufgaben, persönlicher Bereich (Grow + Favoriten),
+    Beliebte Rechner als 2er-Raster, Alle Werkzeuge als aufklappbare Themen, Neu, Ratgeber, Newsletter, Über uns."""
+    src = (ROOT / "werkzeuge" / L["quelle"]).read_text(encoding="utf-8")
+    kopf = src[:src.index("</head>")]
+    kopf = re.sub(r'\s*<link rel="stylesheet" href="(\.\./)?start-neu\.css[^"]*">', "", kopf)
+    if ziel != L["ziel"]:
+        kopf = kopf.replace("<head>", '<head>\n  <meta name="robots" content="noindex">', 1)
+    nav = re.search(r'  <nav class="kopfleiste".*?</nav>\n', src, re.S).group(0)
+    fuss = re.search(r'  <footer>.*?</footer>\n', src, re.S).group(0)
+    ende_fuss = src.index("</footer>") + len("</footer>\n")
+    skripte = src[ende_fuss:src.index("</body>")]
+    skripte = re.sub(r'\s*<script src="(\.\./)?(start-neu|startseite)\.js[^"]*"></script>', "", skripte)
+    symbol = {m.group(1): m.group(2) for m in re.finditer(r'<a class="kachel[^"]*" href="([^"]+)">\s*<div class="symbol">(.*?)</div>', src, re.S)}
+    for neu, alt in L["extra_symbole"].items():
+        symbol[neu] = symbol.get(alt, "")
+    symbol["kreuzung.html"] = symbol["cross-planner.html"] = KREUZ_SVG
+    for href, k in NEU_ZUORDNUNG.items():
+        symbol.setdefault(href, NEU_SYMBOLE[k])
+    def abschnitt(titel):
+        m = re.search(r'    <section class="card"[^>]*>\s*<h2>' + re.escape(titel) + r'.*?</section>\n', src, re.S)
+        return re.sub(r'^\s*<section class="card"[^>]*>\s*<h2>.*?</h2>', "", m.group(0), flags=re.S).replace("</section>", "").strip()
+    en = L is EN
+    t = lambda de, e: e if en else de
+    PFEIL = '<svg class="s2-pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>'
+    karte = lambda h, n, tx: f'<a class="s2-karte n-kachel" href="{h}"><span class="s2-sym">{symbol.get(h, "")}</span><b>{n}</b><span class="n-text">{tx}</span></a>'
+    zeile = lambda h, n, tx: f'<li><a class="s2-zeile n-kachel" href="{h}"><span class="s2-sym">{symbol.get(h, "")}</span><span class="s2-zt"><b>{n}</b><span class="n-text">{tx}</span></span>{PFEIL}</a></li>'
+    alle_k = {h: (n, tx) for _, _, _, _, liste in L["gruppen"] for h, n, tx in liste}
+
+    schnell = [x for x in L["schnell"] if not x[0].startswith(("grow-starten", "start-grow"))][:3]
+    beliebt = "".join(karte(h, *alle_k[h]) for h in L["top"] if h in alle_k)
+    d = L["diagnose"]
+    rt, ru, artikel, (alle_href, alle_text) = L["ratgeber"]
+    ratgeber = f'''    <section class="n-gruppe" id="g-ratgeber">
+      <div class="n-gruppe-kopf"><h2><span aria-hidden="true">📚</span> {rt}</h2><p>{ru}</p></div>
+      <div class="n-reihe n-ratgeber">{"".join(f'<a class="n-artikel" href="{h}"><small>{k}</small><b>{t}</b></a>' for h, k, t in artikel)}<a class="n-artikel n-alle" href="{alle_href}"><b>{alle_text}</b></a></div>
+    </section>'''
+
+    klappen = "\n".join(f'''    <details class="n-klappe"><summary>{t}</summary>
+      <div class="n-klappe-inhalt">{abschnitt(q)}</div>
+    </details>''' for t, q in L["klappen"])
+
+    sprung = f'<a href="#g-alle" class="n-alle-reiter">{L["alle_wort"]}</a>' + "".join(f'<a href="#g-{k}">{emo} {t}</a>' for k, emo, t, _, _ in L["gruppen"])
+    alle_k = {h: (n, tx) for _, _, _, _, liste in L["gruppen"] for h, n, tx in liste}
+    top = f'''    <section class="n-gruppe n-top" id="g-top">
+      <div class="n-gruppe-kopf"><h2><span aria-hidden="true">⭐</span> {L["top_titel"]}</h2><p>{L["top_unter"]}</p></div>
+      <div class="n-reihe">{"".join(kachel(h, *alle_k[h]) for h in L["top"] if h in alle_k)}</div>
+    </section>
+    <h2 class="n-alle-titel" id="g-alle">🧰 {L["alle_titel"]}</h2>'''
+    # Daten aus werkzeuge/bereiche.py (eine Liste für Menü, Rechner-Übersicht und Startseite)
+    i = 1 if en else 0
+    sym = lambda k: f'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{B.SYMBOLE[k]}</svg>'
+    anzahl = sum(1 for _, _, *r in B.KATEGORIEN for w in r[4] if w[i])
+    rechner_seite = t("rechner.html", "calculators.html")
+    themen_chips = "".join(f'<a href="{rechner_seite}#{k}"><span aria-hidden="true">{emo}</span> {_html.escape(r[i])}</a>' for k, emo, *r in B.KATEGORIEN)
+    bereiche_kacheln = "".join(
+        f'<a class="s2-bereich" href="{zen if en else zde}"><span class="s2-sym">{sym("zelt" if sk == "zelt" else sk)}</span><span class="s2-zt"><b>{_html.escape(nen if en else nde)}</b><span class="n-text">{_html.escape(ten if en else tde)}</span></span>{PFEIL}</a>'
+        for k, sk, nde, nen, zde, zen, tde, ten, _ in B.BEREICHE if k != "grow" and (nen if en else nde))
+    werkzeuge = [{"h": w[i], "n": w[2 + i], "x": w[4 + i]} for _, _, *r in B.KATEGORIEN for w in r[4] if w[i]]
+    werkzeuge += [{"h": h, "n": tx, "x": t("Diagnose", "Diagnosis")} for h, tx in d[4]]
+    werkzeuge += [{"h": zen if en else zde, "n": nen if en else nde, "x": ten if en else tde} for k, sk, nde, nen, zde, zen, tde, ten, _ in B.BEREICHE if (nen if en else nde)]
+    suchdaten = json.dumps(werkzeuge, ensure_ascii=False).replace("</", "<\\/")
+    versprechen = "".join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in (
+        (t("Kostenlos, ohne Konto", "Free, no account"), t("Alle Rechner, Cockpit und Tagebuch ohne Anmeldung.", "All calculators, cockpit and diary without signing up.")),
+        (t("Deine Daten bleiben bei dir", "Your data stays with you"), t("Alles liegt nur in deinem Browser. Mit der Datensicherung nimmst du es mit.", "Everything stays in your browser. Take it with you using the backup.")),
+        (t("Auch offline als App", "Works offline as an app"), t("Auf den Startbildschirm legen, dann klappt es auch ohne Netz im Keller.", "Add it to your home screen and it works without signal in the basement."))))
     p = L["pre"]
     seite = kopf + f'''  <link rel="stylesheet" href="{p}start-neu.css?v=3">
 </head>
@@ -326,8 +452,25 @@ def bauen_v2(L, ziel):
     </section>'''
     ueber = "".join(f'''<details class="s2-thema s2-ueber"><summary><span class="s2-zt"><b>{tl}</b></span><span class="s2-plus" aria-hidden="true"></span></summary>
           <div class="s2-thema-inhalt s2-text">{abschnitt(q)}</div></details>''' for tl, q in L["klappen"])
+    # Daten aus werkzeuge/bereiche.py (eine Liste für Menü, Rechner-Übersicht und Startseite)
+    i = 1 if en else 0
+    sym = lambda k: f'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{B.SYMBOLE[k]}</svg>'
+    anzahl = sum(1 for _, _, *r in B.KATEGORIEN for w in r[4] if w[i])
+    rechner_seite = t("rechner.html", "calculators.html")
+    themen_chips = "".join(f'<a href="{rechner_seite}#{k}"><span aria-hidden="true">{emo}</span> {_html.escape(r[i])}</a>' for k, emo, *r in B.KATEGORIEN)
+    bereiche_kacheln = "".join(
+        f'<a class="s2-bereich" href="{zen if en else zde}"><span class="s2-sym">{sym("zelt" if sk == "zelt" else sk)}</span><span class="s2-zt"><b>{_html.escape(nen if en else nde)}</b><span class="n-text">{_html.escape(ten if en else tde)}</span></span>{PFEIL}</a>'
+        for k, sk, nde, nen, zde, zen, tde, ten, _ in B.BEREICHE if k != "grow" and (nen if en else nde))
+    werkzeuge = [{"h": w[i], "n": w[2 + i], "x": w[4 + i]} for _, _, *r in B.KATEGORIEN for w in r[4] if w[i]]
+    werkzeuge += [{"h": h, "n": tx, "x": t("Diagnose", "Diagnosis")} for h, tx in d[4]]
+    werkzeuge += [{"h": zen if en else zde, "n": nen if en else nde, "x": ten if en else tde} for k, sk, nde, nen, zde, zen, tde, ten, _ in B.BEREICHE if (nen if en else nde)]
+    suchdaten = json.dumps(werkzeuge, ensure_ascii=False).replace("</", "<\\/")
+    versprechen = "".join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in (
+        (t("Kostenlos, ohne Konto", "Free, no account"), t("Alle Rechner, Cockpit und Tagebuch ohne Anmeldung.", "All calculators, cockpit and diary without signing up.")),
+        (t("Deine Daten bleiben bei dir", "Your data stays with you"), t("Alles liegt nur in deinem Browser. Mit der Datensicherung nimmst du es mit.", "Everything stays in your browser. Take it with you using the backup.")),
+        (t("Auch offline als App", "Works offline as an app"), t("Auf den Startbildschirm legen, dann klappt es auch ohne Netz im Keller.", "Add it to your home screen and it works without signal in the basement."))))
     p = L["pre"]
-    seite = kopf + f'''  <link rel="stylesheet" href="{p}start-v2.css?v=2">
+    seite = kopf + f'''  <link rel="stylesheet" href="{p}start-v2.css?v=3">
 </head>
 <body class="neu-start s2">
 ''' + nav + f'''
@@ -340,21 +483,29 @@ def bauen_v2(L, ziel):
   </header>
 
   <main class="s2-main">
-    <section class="s2-du" id="s2Du" aria-label="{t("Dein Bereich", "Your space")}">
+    <div class="s2-einstiege">
+    <section class="s2-du" id="s2Du" aria-label="{t("Mein Grow", "My grow")}">
       <div class="s2-start">
-        <div><b>{t("Starte deinen Grow", "Start your grow")}</b><p>{t("Ein paar kurze Fragen, danach kennt jeder Rechner dein Setup und du siehst jeden Tag, was ansteht.", "A few short questions, then every calculator knows your setup and you see what's due each day.")}</p></div>
+        <div><span class="s2-marke">{sym("grow")} {t("Mein Grow", "My grow")}</span><b>{t("Starte deinen Grow", "Start your grow")}</b><p>{t("Ein paar kurze Fragen, danach kennt jeder Rechner dein Setup und du siehst jeden Tag im Cockpit, was ansteht.", "A few short questions, then every calculator knows your setup and the cockpit shows what's due each day.")}</p></div>
         <a class="s2-knopf s2-voll" href="{t("grow-starten.html", "start-grow.html")}">🚀 {t("Grow starten", "Start your grow")}</a>
       </div>
     </section>
+    <section class="s2-rechner" aria-labelledby="s2RechnerTitel">
+      <span class="s2-marke">{sym("rechner")} {t("Rechner", "Calculators")}</span>
+      <b id="s2RechnerTitel">{t(f"{anzahl} Rechner in 7 Themen", f"{anzahl} calculators in 7 topics")}</b>
+      <div class="s2-themen-chips">{themen_chips}</div>
+      <a class="s2-knopf s2-leise s2-voll" href="{t("rechner.html", "calculators.html")}">{t("Alle Rechner ansehen", "See all calculators")} →</a>
+    </section>
+    </div>
 
     <section class="s2-block" id="s2Beliebt">
       <div class="s2-kopfzeile"><h2>{t("Beliebte Rechner", "Popular calculators")}</h2></div>
       <div class="s2-raster">{beliebt}</div>
     </section>
 
-    <section class="s2-block" id="g-alle">
-      <div class="s2-kopfzeile"><h2>{L["alle_titel"]}</h2><p>{t("Nach Thema sortiert, antippen zum Aufklappen", "Sorted by topic, tap to open")}</p></div>
-      <div class="s2-themen">{"".join(themen)}</div>
+    <section class="s2-block" id="s2Bereiche">
+      <div class="s2-kopfzeile"><h2>{t("Alles für deinen Grow", "Everything for your grow")}</h2><p>{t("Die Bereiche der Plattform, vom ersten Zelt bis zur Ernte", "The sections of the platform, from your first tent to harvest")}</p></div>
+      <div class="s2-bereiche">{bereiche_kacheln}</div>
     </section>
 
     <section class="s2-block" id="s2Neu">
@@ -363,7 +514,7 @@ def bauen_v2(L, ziel):
     </section>
 
     <section class="s2-block" id="g-ratgeber">
-      <div class="s2-kopfzeile"><h2>{rt}</h2><a href="{alle_href}">{t("Alle", "All")} →</a></div>
+      <div class="s2-kopfzeile"><h2>{t("Wissen & Ratgeber", "Knowledge & guides")}</h2><a href="{alle_href}">{t("Alle", "All")} →</a></div>
       <ul class="s2-artikel">{"".join(f'<li><a class="n-artikel" href="{h}"><small>{k}</small><b>{tx}</b>{PFEIL}</a></li>' for h, k, tx in artikel)}</ul>
     </section>
 
@@ -371,11 +522,13 @@ def bauen_v2(L, ziel):
 
     <section class="s2-block">
       <div class="s2-kopfzeile"><h2>{t("Über Grow-Rechner", "About Grow Calculator")}</h2></div>
+      <ul class="s2-versprechen">{versprechen}</ul>
       <div class="s2-themen">{ueber}</div>
     </section>
   </main>
 
-''' + fuss + skripte + f'''  <script src="{p}start-v2.js?v=1"></script>
+''' + fuss + skripte + f'''  <script type="application/json" id="s2Werkzeuge">{suchdaten}</script>
+  <script src="{p}start-v2.js?v=2"></script>
 </body>
 </html>
 '''

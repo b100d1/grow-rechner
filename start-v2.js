@@ -4,7 +4,7 @@
 //   2. „Dein Bereich“: laufender Grow als EINE Karte mit EINEM Knopf zum Cockpit,
 //      darunter deine Favoriten (grow-rechner:startseite-de/en, gleicher Speicher wie der ☆ auf den Rechnern).
 //      Favoriten werden aus „Beliebte Rechner“ herausgenommen, damit nichts doppelt steht.
-//   3. Themen: nur eins gleichzeitig offen, das zuletzt geöffnete wird gemerkt.
+//   3. Themen: nur eins gleichzeitig offen, das zuletzt geöffnete wird gemerkt (nur noch „Über Grow-Rechner“).
 // Liest grow-rechner:guide und :profil (wie startseite.js), braucht für den Grow-Status GROWGUIDE.
 // ============================================================
 (function () {
@@ -28,6 +28,8 @@
       const h = a.getAttribute("href"); if (daten.has(h)) return;
       daten.set(h, { h, n: (a.querySelector("b") || a).textContent.trim(), x: (a.querySelector("small") || {}).textContent || t("Ratgeber", "Guide") });
     });
+    // Alle Rechner und Bereiche aus werkzeuge/bereiche.py (stehen nicht mehr alle als Kacheln auf der Startseite)
+    try { JSON.parse(document.getElementById("s2Werkzeuge").textContent).forEach(d => { if (!daten.has(d.h)) daten.set(d.h, d); }); } catch (e) {}
     const alle = [...daten.values()];
     const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     let wahl = -1, treffer = [];

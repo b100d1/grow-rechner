@@ -12,7 +12,7 @@ FOOT = '''  <footer>
   </footer>
   <script src="empfehlungen.js?v=11"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
-  <script src="menue.js?v=47"></script>
+  <script src="menue.js?v=48"></script>
   <script src="ui.js"></script>
 </body>
 </html>
@@ -51,7 +51,7 @@ def kopf(datei, titel, beschreibung, bild):
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="https://grow-rechner.com/vorschau/{bild}.jpg?v=4">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css?v=32">
+  <link rel="stylesheet" href="style.css?v=33">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
