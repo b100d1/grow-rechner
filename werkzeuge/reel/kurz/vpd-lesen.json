@@ -1,0 +1,15 @@
+{
+  "hook": "Passt dein Klima?",
+  "vor": "VPD ablesen in",
+  "zahl": "4",
+  "nach": "Schritten",
+  "hinweis": "Speichern 📌",
+  "hookFarbe": "dunkel",
+  "punkte": [
+    ["Temperatur", "Die Temperatur im Zelt ist die <b>Zeile</b> der Tabelle.", "Am Hygrometer im Zelt ablesen."],
+    ["Luftfeuchte", "Die Luftfeuchte ist die <b>Spalte</b>.", "Beides zur gleichen Zeit ablesen."],
+    ["Farbe prüfen", "Passt die Farbe im Feld zu deiner <b>Phase</b>?", "Tabelle speichern, dann geht's in 5 Sekunden."],
+    ["Gegensteuern", "Zu hoch: Luftfeuchte rauf oder Temperatur runter. Zu niedrig: umgekehrt.", "Kleine Schritte, dann neu messen."]
+  ],
+  "cta": {"titel": "Genauer für dein Blatt", "text": "Der VPD-Rechner rechnet für jede Phase", "icon": "🌡️", "zeile": "kostenlos · ohne Anmeldung"}
+}
