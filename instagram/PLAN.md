@@ -49,7 +49,6 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-15 | Story | 19 Uhr: Neu 1/6 Zeltwächter. Link-Sticker → grow-rechner.com/zeltwaechter.html | instagram/story-neu-1-zeltwaechter.jpg | erinnert |
 | 2026-12-14 | Beitrag | Mittags: Was fehlt euch? Feedback-Aufruf | instagram/62-feedback | gepostet |
 | 2026-12-15 | Reel | Low Budget: Zelt-Kontrolle live für ca. 5 € (früh, vor dem Trocknen-Reel) | druck/reel-budget-kontrolle.mp4 | gepostet |
-| Reserve | Reel | Mehr aus deiner Pflanze rausholen (Klima, Dünger, Licht, Vergleich), dunkler Look | druck/reel-mehr-rausholen.mp4 | bereit |
 | Reserve | Reel | Kurz-Reel Zeltwächter, 4 Punkte (heller Stil) | druck/reel-kurz-zeltwaechter.mp4 | Reserve |
 | Reserve | Reel | Werbe-Reel „Dein Grow. Alles berechnet.“ (alter heller Look) | druck/reel-werbung.mp4 | Reserve |
 | Reserve | Beitrag | Welcher Lüfter passt? (alter Stil, bei Bedarf neu rendern) | instagram/06-abluft | Reserve |
@@ -59,12 +58,13 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-17 | Reel | 12 Uhr: 12 neue Funktionen (Ernte-Countdown, Trichom-Check, Grow-Vergleich, Sprachsteuerung) | druck/reel-neue-funktionen.mp4 | erinnert |
 | Reserve | Beitrag | Was kostet eine Growbox? (am 17.12. gegen Zeltwächter-Anleitung getauscht) | instagram/09-was-kostet-growbox | bereit |
 | 2026-12-14 | Reel | Zeltwächter im neuen Look (vorgezogen vom 17.12.) | druck/reel-zeltwaechter.mp4 | gepostet |
-| 2026-12-18 | Reel | 12 Uhr: Zeltwächter Anleitung, 38,5 s (Aufbau-Skizze, 5 Schritte, Fernblick) | druck/reel-zeltwaechter-anleitung.mp4 | geplant |
+| – | Reel | Zeltwächter Anleitung, 38,5 s (laut Daniel schon früher gepostet) | druck/reel-zeltwaechter-anleitung.mp4 | gepostet |
+| 2026-12-18 | Reel | 12 Uhr: Mehr aus deiner Pflanze rausholen (statt Zeltwächter-Anleitung, die war schon gepostet) | druck/reel-mehr-rausholen.mp4 | erinnert |
 | 2026-12-17 | Beitrag | Altes Handy als Zeltwächter, Anleitung in 8 Folien (statt Growbox-Kosten, die rutscht nach) | instagram/63-zeltwaechter-anleitung | erinnert |
-| 2026-12-14 | Story | Zeltwächter Anleitung mit Skizze. Link-Sticker → grow-rechner.com/zeltwaechter.html | instagram/story-zeltwaechter-anleitung.jpg | bereit |
+| 2026-12-18 | Story | 15 Uhr: Zeltwächter Anleitung mit Skizze + Umfrage „Altes Handy übrig?“. Link-Sticker → grow-rechner.com/zeltwaechter.html | instagram/story-zeltwaechter-anleitung.jpg | erinnert |
 | 2026-12-17 | Story | 19 Uhr: Neu 3/6 Gieß-Erinnerung. Link-Sticker → grow-rechner.com/heute.html | instagram/story-neu-3-giess-erinnerung.jpg | geplant |
-| 2026-12-18 | Beitrag | 5 Zeichen, dass du zu viel gießt | instagram/22-zu-viel-giessen | geplant |
-| 2026-12-18 | Story | 19 Uhr: Neu 4/6 Meine Startseite. Link-Sticker → grow-rechner.com | instagram/story-neu-4-meine-startseite.jpg | geplant |
+| 2026-12-18 | Beitrag | 5 Zeichen, dass du zu viel gießt | instagram/22-zu-viel-giessen | erinnert |
+| – | Story | Neu 4/6 Meine Startseite (entfällt: Startseite am 17.12. umgebaut, Favoriten jetzt in „Dein Bereich“) | instagram/story-neu-4-meine-startseite.jpg | entfällt |
 | 2026-12-19 | Beitrag | 5 Schritte zum eigenen Steckling (→ Tagebuch: Mutterpflanzen) | instagram/24-stecklinge | geplant |
 | 2026-12-19 | Reel | 12 Uhr: Kurz-Reel Zu viel gegossen? 4 Warnzeichen (passt zum Gieß-Post vom 18.12.) | druck/reel-kurz-giessen.mp4 | geplant |
 | 2026-12-19 | Story | 19 Uhr: Neu 5/6 Sprachsteuerung. Link-Sticker → grow-rechner.com/sprachsteuerung.html | instagram/story-neu-5-sprachsteuerung.jpg | geplant |
@@ -75,7 +75,9 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-21 | Reel | 12 Uhr: Kurz-Reel Dünger mischen, richtige Reihenfolge (Vorgeschmack auf den Post am 22.12.) | druck/reel-kurz-duenger-mischen.mp4 | geplant |
 | 2026-12-22 | Beitrag | Dünger mischen: die richtige Reihenfolge | instagram/20-duenger-mischen | geplant |
 | 2026-12-23 | Beitrag | VPD-Tabelle zum Speichern (vom 13.12. verschoben) | instagram/18-vpd-tabelle | geplant |
+| 2026-12-23 | Reel | 12 Uhr: Kurz-Reel VPD ablesen in 4 Schritten (passt zur VPD-Tabelle am Abend) | druck/reel-kurz-vpd-lesen.mp4 | geplant |
 | 2026-12-24 | Beitrag | Zu kalt im Zelt? Wintergrow-Tipps | instagram/31-winter-grow | geplant |
+| 2026-12-24 | Reel | 12 Uhr: Kurz-Reel Zu kalt im Zelt? 4 Tricks (passt zum Winter-Post am Abend) | druck/reel-kurz-winter.mp4 | geplant |
 | 2026-12-25 | Beitrag | Wann ernten? Trichome lesen | instagram/32-trichome-ernte | geplant |
 | 2026-12-25 | Reel | 12 Uhr: Erntereif? Kling-Clip als Hook + Trichom-Check (beim Posten „Mit KI erstellt“ anhaken) | druck/reel-erntereif.mp4 | bereit |
 | 2026-12-26 | Beitrag | Trocknen: die 60/60-Regel | instagram/33-trocknen-60-60 | geplant |

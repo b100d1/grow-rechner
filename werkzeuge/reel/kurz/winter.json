@@ -1,0 +1,15 @@
+{
+  "hook": "Zu kalt im Zelt?",
+  "vor": "Im Winter helfen",
+  "zahl": "4",
+  "nach": "Tricks gegen Kälte",
+  "hinweis": "Speichern 📌",
+  "hookFarbe": "dunkel",
+  "punkte": [
+    ["Licht in die Nacht", "Licht-an-Phase in die Nacht legen. Dann wärmt die <b>Lampe</b>, wenn es am kältesten ist.", "Licht aus nicht unter 18 °C."],
+    ["Lüfter regeln", "Die Abluft saugt <b>kalte Raumluft</b> ins Zelt.", "Temperaturregler statt Dauer-Vollgas."],
+    ["Weg vom Boden", "Der kalte Boden kühlt die Töpfe von unten.", "Töpfe auf Styropor oder Holz stellen."],
+    ["Luftfeuchte prüfen", "Kalte Winterluft ist trocken, im Zelt oft unter <b>40 %</b>.", "Ziel mit Licht: 22–28 °C."]
+  ],
+  "cta": {"titel": "Wie kalt wird's?", "text": "Der Zelt-Wetterbericht schätzt dein Zelt für 3 Tage", "icon": "🌦️", "zeile": "kostenlos · ohne Anmeldung"}
+}
