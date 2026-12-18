@@ -42,6 +42,11 @@ def uebersicht(seiten, lang):
       <p>{"Tap what you see. Or upload a photo and let the diagnosis find the cause." if en else "Tipp an, was du siehst. Oder lade ein Foto hoch, die Diagnose findet die Ursache."}</p>
       <div class="gen-chips" style="margin:.6rem 0 .8rem">{chip_html}</div>
       <a class="teilen-knopf" href="{ziel}">{knopf}</a>
+    </section>
+    <section class="card ratgeber-lexikon">
+      <h2>{"📖 Grow glossary" if en else "📖 Grow-Lexikon"}</h2>
+      <p>{"VPD, EC, PPFD, stretch, trichomes: 31 terms explained simply, each with the matching calculator." if en else "VPD, EC, PPFD, Stretch, Trichome: 31 Begriffe einfach erklärt, jeweils mit dem passenden Rechner."}</p>
+      <a class="teilen-knopf" href="{"grow-glossary.html" if en else "grow-lexikon.html"}">{"Open glossary" if en else "Zum Lexikon"} →</a>
     </section>'''
     benutzt = set()
     for sym, de_t, en_t, dateien in GRUPPEN:

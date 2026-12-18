@@ -1,7 +1,7 @@
 // ============================================================
 // GROW-RECHNER – Grow-Tagebuch übersichtlicher (DE + EN)
 //   • Eintrags-Formular: zwei Spalten auch am Handy, seltene Werte zugeklappt (Stil hier)
-//   • Verlauf: nur die letzten 5 Einträge, ältere per Knopf
+//   • Verlauf: nur die letzten 5 Einträge, ältere per Knopf, Suchfeld ab 3 Einträgen
 //   • Auswertung: große Karten (Genetik-Bibliothek) als aufklappbarer Bereich
 // Verschiebt nichts zwischen den Reitern, IDs bleiben gültig.
 // ============================================================
@@ -31,17 +31,40 @@
     .tb-klappkarte>summary h2{margin:0}
     .tb-klappkarte>summary::after{content:"";width:.55rem;height:.55rem;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);transition:transform .2s;flex:none}
     .tb-klappkarte[open]>summary::after{transform:rotate(-135deg)}
-    .tb-klappkarte[open]>summary{margin-bottom:.8rem}`;
+    .tb-klappkarte[open]>summary{margin-bottom:.8rem}
+    .tb-suche{display:flex;flex-direction:column;gap:.25rem;margin:0 0 .8rem}
+    .tb-suche input{width:100%;box-sizing:border-box}.tb-suche small{color:var(--muted);font-size:.8rem;min-height:1em}`;
   document.head.appendChild(stil);
 
-  // ---------- Verlauf: nur die letzten 5 ----------
+  // ---------- Verlauf: nur die letzten 5, mit Suche (Etappe 3) ----------
+  // Suche filtert die schon gezeichneten Einträge nach ihrem Text (Datum, Werte, Notiz). Nur Anzeige, ändert nichts.
   const liste = document.getElementById("liste");
   const ZEIGEN = 5;
-  let alle = false;
+  let alle = false, suche = "";
+  let feld = null, info = null;
+  function suchfeld() {
+    if (feld || !liste) return;
+    const w = document.createElement("div");
+    w.className = "tb-suche";
+    w.innerHTML = `<input type="search" id="tbSuche" placeholder="${t("🔎 Einträge durchsuchen, z. B. Topping, pH, 12.11.", "🔎 Search entries, e.g. topping, pH, 11/12")}" aria-label="${t("Einträge durchsuchen", "Search entries")}" autocomplete="off"><small role="status"></small>`;
+    liste.before(w);
+    feld = w.querySelector("input"); info = w.querySelector("small");
+    feld.addEventListener("input", () => { suche = feld.value.trim().toLowerCase(); kuerzen(); });
+  }
   function kuerzen() {
     if (!liste) return;
     const e = [...liste.querySelectorAll(":scope > .tb-eintrag")];
     const alt = liste.parentNode.querySelector(".tb-aelter"); if (alt) alt.remove();
+    if (e.length >= 3) suchfeld();
+    if (feld) feld.parentNode.hidden = e.length < 3 && !suche;
+    if (suche) {
+      const woerter = suche.split(/\s+/);
+      let n = 0;
+      e.forEach(x => { const txt = x.innerText.toLowerCase(); const ja = woerter.every(w => txt.includes(w)); x.style.display = ja ? "" : "none"; if (ja) n++; });
+      info.textContent = n ? t(`${n} ${n === 1 ? "Treffer" : "Treffer"}`, `${n} ${n === 1 ? "match" : "matches"}`) : t("Keine Treffer", "No matches");
+      return;
+    }
+    if (info) info.textContent = "";
     e.forEach((x, i) => { x.style.display = !alle && i >= ZEIGEN ? "none" : ""; });
     if (!alle && e.length > ZEIGEN) {
       const k = document.createElement("button");

@@ -9,10 +9,13 @@
   "use strict";
   if (window.top !== window.self) return;                       // nicht in Widgets/iframes
   if (document.getElementById("assistent")) return;            // nicht mitten im Grow-Assistenten, kommt beim nächsten Seitenaufruf
-  const STAND = 14;
+  const STAND = 15;
   const KEY = "grow-rechner:neu-gesehen";
   const EN = document.documentElement.lang === "en";
   const LISTE = EN ? [
+    ["🗓️", "Calendar for your grow", "Phases, watering days, your tasks and harvest in a month view.", "my-grow.html"],
+    ["📖", "Grow glossary", "VPD, EC, PPFD, stretch and more explained simply, each with the matching calculator.", "grow-glossary.html"],
+    ["🔎", "Search your diary", "Find any entry by note, value or date.", "diary.html"],
     ["🌱", "Several grows in the cockpit", "Switch between your grows, open old ones again or archive them. Each grow keeps its own plan, diary and photos.", "today.html#projekte"],
     ["📅", "Cockpit with dates, entries and photos", "Progress in percent, upcoming dates, your latest entries and photos right in the cockpit.", "today.html"],
     ["🧭", "New navigation", "On your phone everything is in the bar at the bottom: Home, Calculators, My grow, Diagnosis and More.", "calculators.html"],
@@ -34,6 +37,9 @@
     ["📏", "Stretch calculator", "Will the plant still fit under the light in flower?", "stretch-calculator.html"],
     ["🔊", "How loud is my tent?", "Measure with your phone, compare with a fridge.", "tent-noise.html"],
   ] : [
+    ["🗓️", "Kalender für deinen Grow", "Phasen, Gießtage, deine Aufgaben und die Ernte in der Monatsansicht.", "mein-grow.html"],
+    ["📖", "Grow-Lexikon", "VPD, EC, PPFD, Stretch und mehr einfach erklärt, jeweils mit dem passenden Rechner.", "grow-lexikon.html"],
+    ["🔎", "Tagebuch durchsuchen", "Jeden Eintrag finden, nach Notiz, Wert oder Datum.", "tagebuch.html"],
     ["🌱", "Mehrere Grows im Cockpit", "Zwischen deinen Grows wechseln, alte wieder öffnen oder archivieren. Jeder Grow behält Plan, Tagebuch und Fotos.", "heute.html#projekte"],
     ["📅", "Cockpit mit Terminen, Einträgen und Fotos", "Fortschritt in Prozent, nächste Termine, deine letzten Einträge und Fotos direkt im Cockpit.", "heute.html"],
     ["🧭", "Neue Navigation", "Am Handy ist jetzt alles in der Leiste unten: Home, Rechner, Mein Grow, Diagnose und Mehr.", "rechner.html"],

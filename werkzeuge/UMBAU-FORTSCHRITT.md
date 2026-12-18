@@ -126,3 +126,17 @@ Plan und Bestandsaufnahme: Claude Doc „Plattform-Umbau: Bestandsaufnahme und E
   cockpit-pflanze.js v3 (Fortschritt in Prozent bis zur geschätzten Ernte), cockpit.js v5 (Schnellzugriff: Foto, Eintrag, Messwerte, Termin, Rechner,
   Dünger, Problem, Angaben, Beenden). cockpit-ordnung.js v2: Projekt, Kopf, Klima, Heute zu tun, Termine, Erinnerungen, Einträge, Fotos, Schnellzugriff, Zwilling/Countdown.
 - Versionen: grow-profil v4, grow-guide v13, grow-assistent v6, menue.js v49, neuigkeiten STAND 14 (v15), CACHE v138. Keine Formel geändert.
+
+## Plattform-Umbau, Etappe 3 (18.12.2026): Rechner, Diagnose, Planung, Wissen
+- **Rechner-Kopf** (rechner-layout.js v6, Abschnitt 5): über der Überschrift „Alle Rechner › Thema“, unter dem Text „Im selben Thema“ mit den
+  anderen Rechnern des Themas. Daten aus GR_NAV (bereiche.py). Nur Darstellung, keine Formel geändert.
+- **Diagnose** (diagnose-tagebuch.js): Knopf „Im Tagebuch notieren“ unter den Ursachen. Schreibt einen Eintrag (Ursachen + Symptome als Notiz)
+  beim aktiven Grow. Ohne Tagebuch-Grow kein Knopf. Die Ergebnis-Leiste am Handy gab es schon (rechner-layout.js).
+- **Planung** (plan-kalender.js auf mein-grow.html / en/my-grow.html): Monatskalender mit Phasenfarbe, Keimung, Phasenwechsel, Ernte,
+  Gießtagen (aus giessAlle/giessZuletzt) und eigenen Aufgaben (auch wiederholte, erledigte mit ✓). Tag antippen zeigt Details. Schreibt nichts.
+- **Tagebuch-Suche** (tagebuch-ordnung.js v2): Suchfeld über dem Verlauf ab 3 Einträgen, filtert nach Text (mehrere Wörter = alle müssen passen).
+- **Grow-Lexikon** (werkzeuge/lexikon_seite.py → grow-lexikon.html / en/grow-glossary.html): 31 Begriffe in 5 Gruppen, jeweils mit Rechner-
+  oder Diagnose-Link, Suchfeld, JSON-LD DefinedTermSet. Verlinkt über bereiche.py (Wissen), Ratgeber-Übersicht (ratgeber_gruppen.py) und die
+  Startseiten-Suche (startseite_neu.py nimmt jetzt auch die Unterseiten der Bereiche in #s2Werkzeuge auf). Sitemap, llms.txt, sw.js.
+- Versionen: menue.js v50, neuigkeiten STAND 15 (v16), CACHE v139. IndexNow für grow-lexikon.html, en/grow-glossary.html, ratgeber.html,
+  en/guides.html, index.html, en/index.html (Daniel lokal).
