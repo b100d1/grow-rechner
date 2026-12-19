@@ -131,7 +131,7 @@ def inhalt(en):
         <li>{t("Nach ein paar Minuten erscheinen die Werte im <a href='" + fern + "'>Fernblick</a> und im Cockpit.", "After a few minutes the readings show up in your <a href='" + fern + "'>remote view</a> and the cockpit.")}</li>
       </ol>
     </section>
-    <script src="{p}zeltwaechter-box.js?v=1"></script>'''
+    <script src="{p}zeltwaechter-box.js?v=2"></script>'''
 
 
 SEITEN = [
