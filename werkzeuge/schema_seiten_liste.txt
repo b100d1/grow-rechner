@@ -68,5 +68,9 @@ duengeschema-plagron-coco.html
 en/feeding-chart-plagron-coco.html
 duengeschema-plagron-hydro.html
 en/feeding-chart-plagron-hydro.html
+duengeschema-biobizz.html
+en/feeding-chart-biobizz.html
+duengeschema-canna.html
+en/feeding-chart-canna.html
 duengeschemata.html
 en/feeding-charts.html

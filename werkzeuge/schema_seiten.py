@@ -274,7 +274,7 @@ def seite(key, v, lang):
     </section>
     <section class="card"><h2>{T("Woche für Woche", "Week by week")}</h2><p class="ideal" style="text-align:left;margin-top:0">{T("Jede Woche einzeln, mit Mengen für 5, 10 und 20 Liter und Tipps zur Phase.", "Each week on its own, in ml per liter and per gallon (1 and 5 gal), with tips for the stage.")}</p><div class="chip-links">{wochen_html}</div></section>
 {shop}
-    {f'<section class="card"><h2>{T(f"Weitere Schemata von {E(marke)}", f"More {E(marke)} charts")}</h2><ul>{gleiche_html}</ul><p style="margin-bottom:0"><a href="{T("duengeschemata.html", "feeding-charts.html")}">{T("Alle Düngeschemata →", "All feeding charts →")}</a></p></section>' if gleiche else f'<p><a href="{T("duengeschemata.html", "feeding-charts.html")}">{T("Alle Düngeschemata →", "All feeding charts →")}</a></p>'}
+    {f'<section class="card"><h2>{T(f"Weitere Schemata von {E(marke)}", f"More {E(marke)} charts")}</h2><ul>{gleiche_html}</ul>{(lambda mk: f'<p><a href="{("feeding-chart-" if en else "duengeschema-") + mk}.html">' + T(f"Alle {E(marke)}-Schemata im Vergleich →", f"All {E(marke)} charts compared →") + '</a></p>' if mk else "")(marke_von(v, lang))}<p style="margin-bottom:0"><a href="{T("duengeschemata.html", "feeding-charts.html")}">{T("Alle Düngeschemata →", "All feeding charts →")}</a></p></section>' if gleiche else f'<p><a href="{T("duengeschemata.html", "feeding-charts.html")}">{T("Alle Düngeschemata →", "All feeding charts →")}</a></p>'}
 
     <section class="card faq">
       <h2>{T("Häufige Fragen", "FAQ")}</h2>{faq_html}
@@ -315,6 +315,153 @@ def seite(key, v, lang):
 </html>
 '''
 
+# ---- Marken-Übersichten (BioBizz, CANNA): Texte in werkzeuge/marken_inhalt.py ----
+import sys as _sys
+_sys.path.insert(0, str(ROOT / "werkzeuge"))
+from marken_inhalt import MARKEN
+
+def spanne(ml):
+    # kleinster bis größter Wert über alle Wochen (hartes Wasser), als Text
+    vals = []
+    for x in ml:
+        x = wert(x, "hart")
+        if isinstance(x, list): vals += [x[0], x[1]]
+        elif isinstance(x, (int, float)) and x: vals.append(x)
+    vals = [v for v in vals if v]
+    if not vals: return None
+    return (min(vals), max(vals))
+
+def marke_seite(mk, m, lang):
+    en = lang == "en"; p = "../" if en else ""
+    T = (lambda de, en_: en_ if en else de)
+    pre = "feeding-chart-" if en else "duengeschema-"
+    datei = f"en/feeding-chart-{mk}.html" if en else f"duengeschema-{mk}.html"
+    url = f"https://grow-rechner.com/{datei}"
+    keys = [k for k in m["wahl"] if k in DATEN]
+    titel = L(m["titel"], lang); desc = L(m["desc"], lang)
+    zt = lambda a, b: zahl(a, lang) if a == b else f"{zahl(a, lang)}–{zahl(b, lang)}"
+    # Karten: welches Schema
+    karten = "".join(f'''
+        <li><a href="{pre}{k}.html"><strong>{E(L(DATEN[k]["titel"], lang))}</strong></a><br><span>{L(m["wahl"][k], lang)}</span>{f' <small>pH {E(DATEN[k]["ph"] if not en else DATEN[k]["ph"].replace(",", "."))}</small>' if DATEN[k]["ph"] else ""}</li>''' for k in keys)
+    # Vergleichstabelle: Produkt × Schema, Spanne ml/l
+    namen = []
+    for k in keys:
+        for pr in DATEN[k]["produkte"]:
+            if pr["name"] not in namen: namen.append(pr["name"])
+    kurz = lambda k: E(L(DATEN[k]["titel"], lang).replace("BioBizz – ", "").replace("CANNA ", "").split(" (")[0])
+    kopf = "".join(f'<th scope="col">{kurz(k)}</th>' for k in keys)
+    zeilen = ""
+    for n in namen:
+        zellen = ""
+        for k in keys:
+            pr = next((x for x in DATEN[k]["produkte"] if x["name"] == n), None)
+            s = spanne(pr["ml"]) if pr else None
+            zellen += f"<td>{zt(*s) if s else '–'}</td>"
+        zeilen += f'<tr><th scope="row">{E(n)}</th>{zellen}</tr>'
+    zeilen += '<tr><th scope="row">pH</th>' + "".join(f'<td>{E((DATEN[k]["ph"] or "–") if not en else (DATEN[k]["ph"] or "–").replace(",", "."))}</td>' for k in keys) + "</tr>"
+    produkte = "".join(f"<li><strong>{E(n)}:</strong> {E(t)}</li>" for n, t in m["produkte"][lang])
+    tipps = "".join(f"<li>{E(t)}</li>" for t in m["tipps"][lang])
+    faq = m["faq"][lang]
+    faq_html = "".join(f"\n      <details><summary>{E(q)}</summary><p>{a}</p></details>" for q, a in faq)
+    strip = lambda t: html.unescape(__import__("re").sub("<[^>]+>", "", t))
+    wochen = "".join(f'<a class="chip-link" href="{pre}{k}.html">{kurz(k)}</a>' for k in keys)
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in faq]},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": T("Grow-Rechner", "Grow Calculator"), "item": "https://grow-rechner.com/" + ("en/" if en else "")},
+            {"@type": "ListItem", "position": 2, "name": T("Düngeschemata", "Feeding charts"), "item": "https://grow-rechner.com/" + ("en/feeding-charts.html" if en else "duengeschemata.html")},
+            {"@type": "ListItem", "position": 3, "name": m["marke"], "item": url}]}]}
+    shop = "" if en else f'\n    <section class="card"><div class="anzeige-kopf"><h2>{E(m["marke"])}-Dünger kaufen</h2><span class="anzeige-label">Anzeige</span></div><p><a class="teilen-knopf" style="display:inline-block;text-decoration:none" href="https://www.grow-shop24.de/?ref=growrechner#fcee/mobile/m=and&q={E(m["marke"])}" target="_blank" rel="sponsored nofollow noopener">Alle {E(m["marke"])}-Dünger bei grow-shop24 *</a></p><p class="werbehinweis">* Affiliate-Link: Wenn du über diesen Link kaufst, erhalten wir eine kleine Provision. Für dich ändert sich am Preis nichts.</p></section>\n'
+    gal = T("", " 1 ml per liter is about 3.8 ml per US gallon.")
+    return datei, f'''<!DOCTYPE html>
+<!-- GROW-RECHNER – Marken-Übersicht (erzeugt mit werkzeuge/schema_seiten.py, Texte in werkzeuge/marken_inhalt.py – dort ändern) -->
+<html lang="{lang}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{E(titel)}</title>
+  <meta name="description" content="{E(desc)}">
+  <link rel="canonical" href="{url}">
+  <link rel="alternate" hreflang="de" href="https://grow-rechner.com/duengeschema-{mk}.html">
+  <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/feeding-chart-{mk}.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="{"en_US" if en else "de_DE"}">
+  <meta property="og:site_name" content="{"Grow Calculator" if en else "Grow-Rechner"}">
+  <meta property="og:title" content="{E(titel)}">
+  <meta property="og:description" content="{E(desc)}">
+  <meta property="og:url" content="{url}">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/{"en-nutrient-calculator" if en else "duenger-rechner"}.jpg?v=4">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="{p}style.css?v=33">
+  <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{p}favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
+  <link rel="manifest" href="{p}manifest.webmanifest">
+  <meta name="theme-color" content="#2f5e3b">
+</head>
+
+<body>
+  <nav class="kopfleiste" aria-label="{T("Hauptmenü", "Main")}">
+    <a class="marke" href="./">{LOGO}<span>{T("Grow-Rechner", "Grow Calculator")}</span></a>
+    <div class="nav-links sprache"><a href="{T("mein-grow.html", "my-grow.html")}">{T("Mein Grow", "My Grow")}</a><a class="sprache-link" href="{T(f"en/feeding-chart-{mk}.html", f"../duengeschema-{mk}.html")}" hreflang="{T("en", "de")}" lang="{T("en", "de")}">{T("English", "Deutsch")}</a></div>
+  </nav>
+  <header>
+    <p class="ideal" style="margin:0 0 .3rem"><a href="{T("duengeschemata.html", "feeding-charts.html")}">{T("Düngeschemata", "Feeding charts")}</a> › {E(m["marke"])}</p>
+    <h1>{E(L(m["h1"], lang))}</h1>
+    <p>{E(L(m["intro"], lang))}</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>{T("Welches Schema brauche ich?", "Which chart do I need?")}</h2>
+      <ul class="schema-liste marken-wahl">{karten}
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>{T("Alle Schemata im Vergleich", "All charts compared")}</h2>
+      <p class="ideal" style="text-align:left;margin-top:0">{T("Kleinste bis größte Menge über den ganzen Grow, in ml pro Liter. Die genauen Mengen für jede Woche stehen im jeweiligen Schema.", "Lowest to highest amount over the whole grow, in ml per liter. Exact amounts for every week are in each chart.")}{gal}</p>
+      <div class="tabelle-wrapper"><table class="schema-tabelle schema-fest"><thead><tr><th scope="col">{T("Dünger", "Nutrient")}</th>{kopf}</tr></thead><tbody>{zeilen}</tbody></table></div>
+      <div class="chip-links" style="margin-top:.8rem">{wochen}</div>
+    </section>
+
+    <section class="card">
+      <h2>{T("Was macht welcher Dünger?", "What does each nutrient do?")}</h2>
+      <ul>{produkte}</ul>
+      <p>{L(m["basis"], lang)}</p>
+    </section>
+
+    <section class="card">
+      <h2>{T("Tipps und typische Fehler", "Tips and common mistakes")}</h2>
+      <ul>{tipps}</ul>
+      <p style="margin-bottom:0"><a class="teilen-knopf" style="display:inline-block;text-decoration:none" href="{T("duenger-rechner.html", "nutrient-calculator.html")}">{T("Mengen im Dünger-Rechner ausrechnen →", "Work out amounts in the nutrient calculator →")}</a></p>
+    </section>
+{shop}
+    <section class="card faq">
+      <h2>{T("Häufige Fragen", "FAQ")}</h2>{faq_html}
+    </section>
+    <p><a href="{T("duengeschemata.html", "feeding-charts.html")}">{T("Alle Düngeschemata →", "All feeding charts →")}</a></p>
+    <script type="application/ld+json">
+{json.dumps(ld, ensure_ascii=False, indent=2)}
+    </script>
+  </main>
+
+  <footer>
+    {T('<a href="./">← Alle Rechner</a> · <a href="duengeschemata.html">Alle Düngeschemata</a><br><br>Grow-Rechner – Informationen für den legalen Eigenanbau gemäß Konsumcannabisgesetz (KCanG), ab 18 Jahren.<br>Alle Angaben ohne Gewähr.<br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="ueber-mich.html">Über mich</a>',
+       '<a href="./">← All calculators</a> · <a href="feeding-charts.html">All feeding charts</a><br><br>For adults only. Only grow where home cultivation is legal where you live. All information without guarantee.<br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a> · <a href="about.html">About</a>')}
+  </footer>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
+  <script src="{p}menue.js?v=51"></script>
+  <script src="{p}ui.js"></script>
+</body>
+</html>
+'''
+
+def marke_von(v, lang):
+    # Schlüssel der Marken-Übersicht zu einem Schema, falls es eine gibt
+    n = L(v["marke"], lang).lower()
+    return next((mk for mk, m in MARKEN.items() if m["marke"].lower() == n), None)
+
 def uebersicht(lang):
     en = lang == "en"; p = "../" if en else ""
     gruppen = {}
@@ -322,7 +469,7 @@ def uebersicht(lang):
         if v["ohneDuenger"]: continue
         gruppen.setdefault(L(v["marke"], lang), []).append((k, v))
     bloecke = "".join(f'''
-      <section class="card"><h2>{E(m)}</h2><ul class="schema-liste">{"".join(f'<li><a href="{("feeding-chart-" if en else "duengeschema-") + k}.html">{E(L(v["titel"], lang))}</a> <small>{E(L(v["medium"], lang))}</small></li>' for k, v in l)}</ul></section>''' for m, l in gruppen.items())
+      <section class="card"><h2>{E(m)}</h2>{(lambda mk: f'<p style="margin-top:0"><a href="{("feeding-chart-" if en else "duengeschema-") + mk}.html">{("All " + E(m) + " charts compared →") if en else ("Alle " + E(m) + "-Schemata im Vergleich →")}</a></p>' if mk else "")(marke_von(l[0][1], lang))}<ul class="schema-liste">{"".join(f'<li><a href="{("feeding-chart-" if en else "duengeschema-") + k}.html">{E(L(v["titel"], lang))}</a> <small>{E(L(v["medium"], lang))}</small></li>' for k, v in l)}</ul></section>''' for m, l in gruppen.items())
     datei = "en/feeding-charts.html" if en else "duengeschemata.html"
     titel = "Feeding Charts of All Major Brands as Tables" if en else "Düngeschemata aller großen Marken als Tabelle"
     desc = ("Feeding charts from CANNA, BioBizz, Plagron, Athena, Terra Aquatica, Hesi, Advanced Nutrients and DutchPro as tables in ml per liter, every week, with converter." if en
@@ -375,6 +522,10 @@ def main():
         if v["ohneDuenger"]: continue
         for lang in ("de", "en"):
             d, inhalt = seite(key, v, lang)
+            (ROOT / d).write_text(inhalt, encoding="utf-8"); dateien.append(d)
+    for mk, m in MARKEN.items():
+        for lang in ("de", "en"):
+            d, inhalt = marke_seite(mk, m, lang)
             (ROOT / d).write_text(inhalt, encoding="utf-8"); dateien.append(d)
     for lang in ("de", "en"):
         d, inhalt = uebersicht(lang)
