@@ -1100,3 +1100,25 @@ Wie warm ist es nachts in deinem Zelt? Schreib KALT 👇
 
 #wintergrow #growzelt #growtips #homegrow #growbox #indoorgarden #growrechner
 ```
+
+### Reel · Mangel trotz Dünger? Oft ist es der pH-Wert (`druck/reel-kurz-ph-wert.mp4`, Di 22.12., 12 Uhr)
+```
+Mangel trotz Dünger? Oft ist es der pH-Wert 🧪 Speichern 📌
+
+Erde 6,0–6,8, Coco 5,6–6,2, Hydro 5,5–6,0. Erst alle Dünger ins Wasser, dann messen, in kleinen Schritten korrigieren und das Messgerät regelmäßig kalibrieren.
+
+Erde, Coco oder Hydro? 👇
+
+#phwert #duenger #growtips #homegrow #growbox #indoorgarden #growrechner
+```
+
+### Reel · Welcher Topf? Richtwerte in 4 Punkten (`druck/reel-kurz-topfgroesse.mp4`, Sa 26.12., 12 Uhr)
+```
+Welcher Topf passt? Die Richtwerte für Erde 🪴 Speichern 📌
+
+Autoflower 8–15 L direkt in den Endtopf, Photoperiode 11–18 L oder groß 18–30 L. Stofftöpfe verzeihen Gießfehler, Plastik hält Wasser länger.
+
+Stoff oder Plastik? 👇
+
+#topfgroesse #growtips #homegrow #growbox #indoorgarden #pflanzenpflege #growrechner
+```

@@ -1,0 +1,15 @@
+{
+  "hook": "Welcher Topf?",
+  "vor": "Die Richtwerte in",
+  "zahl": "4",
+  "nach": "Punkten",
+  "hinweis": "Speichern 📌",
+  "hookFarbe": "dunkel",
+  "punkte": [
+    ["Autoflower", "<b>8–15 L</b>, direkt in den Endtopf.", "Umtopfen kostet sie Tage."],
+    ["Photoperiode", "Kurz <b>11–18 L</b>, groß <b>18–30 L</b>.", "In Coco reicht etwas weniger."],
+    ["Umtopfen", "Klein anfangen: 0,5 L, dann 3 L, dann Endtopf.", "So wächst die Wurzel gleichmäßig."],
+    ["Stoff oder Plastik", "Stoff trocknet schneller und verzeiht Gießfehler.", "Plastik hält Wasser länger."]
+  ],
+  "cta": {"titel": "Wie viel gießen?", "text": "Der Gieß-Rechner rechnet passend zu deinem Topf", "icon": "🪴", "zeile": "kostenlos · ohne Anmeldung"}
+}

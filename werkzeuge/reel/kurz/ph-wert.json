@@ -1,0 +1,15 @@
+{
+  "hook": "Mangel trotz Dünger?",
+  "vor": "Oft ist es der",
+  "zahl": "pH",
+  "nach": "Wert",
+  "hinweis": "Speichern 📌",
+  "hookFarbe": "dunkel",
+  "punkte": [
+    ["Zielwerte", "Erde <b>6,0–6,8</b>, Coco <b>5,6–6,2</b>, Hydro <b>5,5–6,0</b>.", "Daneben sind Nährstoffe gesperrt."],
+    ["Erst Dünger", "Alle Dünger ins Wasser, gut umrühren.", "Dann erst messen."],
+    ["Klein korrigieren", "Mit pH-Minus in kleinen Schritten.", "Nach jedem Schritt neu messen."],
+    ["Gerät kalibrieren", "Ein falsches Messgerät zeigt falsche Werte.", "Regelmäßig kalibrieren."]
+  ],
+  "cta": {"titel": "Welcher pH?", "text": "Zielwerte und Mengen im Dünger-Rechner", "icon": "🧪", "zeile": "kostenlos · ohne Anmeldung"}
+}

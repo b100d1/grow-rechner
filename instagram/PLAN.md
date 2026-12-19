@@ -65,15 +65,16 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-17 | Story | 19 Uhr: Neu 3/6 Gieß-Erinnerung. Link-Sticker → grow-rechner.com/heute.html | instagram/story-neu-3-giess-erinnerung.jpg | geplant |
 | 2026-12-18 | Beitrag | 5 Zeichen, dass du zu viel gießt | instagram/22-zu-viel-giessen | erinnert |
 | – | Story | Neu 4/6 Meine Startseite (entfällt: Startseite am 17.12. umgebaut, Favoriten jetzt in „Dein Bereich“) | instagram/story-neu-4-meine-startseite.jpg | entfällt |
-| 2026-12-19 | Beitrag | 5 Schritte zum eigenen Steckling (→ Tagebuch: Mutterpflanzen) | instagram/24-stecklinge | geplant |
+| 2026-12-19 | Beitrag | 5 Schritte zum eigenen Steckling (→ Tagebuch: Mutterpflanzen) | instagram/24-stecklinge | erinnert |
 | 2026-12-19 | Reel | 12 Uhr: Kurz-Reel Zu viel gegossen? 4 Warnzeichen (passt zum Gieß-Post vom 18.12.) | druck/reel-kurz-giessen.mp4 | erinnert |
 | 2026-12-19 | Story | 15 Uhr: Neu 5/6 Sprachsteuerung. Link-Sticker → grow-rechner.com/sprachsteuerung.html | instagram/story-neu-5-sprachsteuerung.jpg | erinnert |
 | 2026-12-20 | Beitrag | Der Sonntags-Check fürs Zelt (→ Grow-Tagebuch) | instagram/23-wochencheck | geplant |
-| 2026-12-20 | Story | 19 Uhr: Neu 6/6 Live-Klima per Bluetooth. Link-Sticker → grow-rechner.com/klima-live.html | instagram/story-neu-6-klima-live.jpg | geplant |
-| 2026-12-20 | Reel | 12 Uhr: Kurz-Reel Sonntags-Check, 4 Dinge (passt zum Wochencheck-Post am Abend) | druck/reel-kurz-wochencheck.mp4 | geplant |
+| 2026-12-20 | Story | 15 Uhr: Neu 6/6 Live-Klima per Bluetooth. Link-Sticker → grow-rechner.com/klima-live.html | instagram/story-neu-6-klima-live.jpg | erinnert |
+| 2026-12-20 | Reel | 12 Uhr: Kurz-Reel Sonntags-Check, 4 Dinge (passt zum Wochencheck-Post am Abend) | druck/reel-kurz-wochencheck.mp4 | erinnert |
 | 2026-12-21 | Beitrag | Genetik-Serie 3: Woher kommt eigentlich OG Kush? | instagram/15-genetik-og-kush | geplant |
 | 2026-12-21 | Reel | 12 Uhr: Kurz-Reel Dünger mischen, richtige Reihenfolge (Vorgeschmack auf den Post am 22.12.) | druck/reel-kurz-duenger-mischen.mp4 | geplant |
 | 2026-12-22 | Beitrag | Dünger mischen: die richtige Reihenfolge | instagram/20-duenger-mischen | geplant |
+| 2026-12-22 | Reel | 12 Uhr: Kurz-Reel Mangel trotz Dünger? Oft ist es der pH-Wert (passt zum Dünger-Post am Abend) | druck/reel-kurz-ph-wert.mp4 | geplant |
 | 2026-12-23 | Beitrag | VPD-Tabelle zum Speichern (vom 13.12. verschoben) | instagram/18-vpd-tabelle | geplant |
 | 2026-12-23 | Reel | 12 Uhr: Kurz-Reel VPD ablesen in 4 Schritten (passt zur VPD-Tabelle am Abend) | druck/reel-kurz-vpd-lesen.mp4 | geplant |
 | 2026-12-24 | Beitrag | Zu kalt im Zelt? Wintergrow-Tipps | instagram/31-winter-grow | geplant |
@@ -81,6 +82,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-25 | Beitrag | Wann ernten? Trichome lesen | instagram/32-trichome-ernte | geplant |
 | 2026-12-25 | Reel | 12 Uhr: Erntereif? Kling-Clip als Hook + Trichom-Check (beim Posten „Mit KI erstellt“ anhaken) | druck/reel-erntereif.mp4 | bereit |
 | 2026-12-26 | Beitrag | Trocknen: die 60/60-Regel | instagram/33-trocknen-60-60 | geplant |
+| 2026-12-26 | Reel | 12 Uhr: Kurz-Reel Welcher Topf? Richtwerte in 4 Punkten (Vorgeschmack auf den Topfgrößen-Post am 30.12.) | druck/reel-kurz-topfgroesse.mp4 | geplant |
 | 2026-12-27 | Beitrag | Eigenanbau: Was ist erlaubt? | instagram/34-gesetz-eigenanbau | geplant |
 | 2026-12-28 | Beitrag | Genetik-Serie 4: Skunk #1 | instagram/26-genetik-skunk-1 | geplant |
 | 2026-12-29 | Beitrag | Fermentieren im Glas | instagram/35-fermentieren | geplant |
