@@ -117,7 +117,7 @@
       kachel("📷 " + t("Kamera", "Camera"), d.kamera ? t("bereit", "ready") : t("keine", "none")) +
       kachel("📶 WLAN", d.wlan ? "✅ " + sicher(d.ip || "") : d.hotspot ? t("Hotspot offen", "hotspot open") : "…") +
       kachel("🌍 " + t("Fernblick", "Remote view"), d.fernblick === "ok" ? "✅ " + t("sendet", "sending") : d.fernblick === "schluessel" ? "⚠️ " + t("Code falsch", "wrong code") : d.fernblick ? "⚠️ " + sicher(d.fernblick) : "…");
-    if (d.temp == null && !d.lichtsensor && d.klima === "") $("zbLive").insertAdjacentHTML("beforeend", `<p class="ideal" style="grid-column:1/-1;text-align:left;font-size:.85rem;margin:0">${t("Noch kein Sensor erkannt. Kabel prüfen: 3V3, GND, SDA an IO14, SCL an IO15.", "No sensor detected yet. Check the wires: 3V3, GND, SDA to IO14, SCL to IO15.")}</p>`);
+    if (d.temp == null && !d.lichtsensor && d.klima === "") $("zbLive").insertAdjacentHTML("beforeend", `<p class="ideal" style="grid-column:1/-1;text-align:left;font-size:.85rem;margin:0">${t("Noch kein Sensor erkannt. Steckt die Kamera gerade auf dem USB-Adapter, ist das normal: Die Sensoren kommen erst danach dran. Sonst Kabel prüfen: 3V3, GND, Blau an IO14, Gelb an IO15.", "No sensor detected yet. If the camera sits on the USB adapter right now, that is normal: the sensors are attached afterwards. Otherwise check the wires: 3V3, GND, blue to IO14, yellow to IO15.")}</p>`);
   }
 
   async function einstellungenSenden(port, e) {

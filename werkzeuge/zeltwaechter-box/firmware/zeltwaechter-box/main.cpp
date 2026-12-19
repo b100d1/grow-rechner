@@ -32,7 +32,7 @@
 #include "esp_camera.h"
 #include "wurzeln.h"
 
-#define FW_VERSION "1.1"
+#define FW_VERSION "1.2"
 static const char *SERVER = "https://grow-rechner-fern.grow-rechner-ki.workers.dev";
 static const uint32_t WERTE_ALLE = 5 * 60 * 1000UL;     // Messwerte senden
 static const uint32_t FOTO_ALLE = 10 * 60 * 1000UL;     // Foto senden (Server erlaubt ab 9 Min.)
@@ -184,27 +184,43 @@ bool lichtMessen(uint8_t a, float &l) {
   }
   return true;
 }
-void sensorenSuchen() {
-  // ESP32-CAM: 14/15, ESP32 DevKit: 21/22. Der erste Bus mit einem bekannten Sensor gewinnt.
-  // SDA und SCL vertauscht gesteckt ist der häufigste Fehler, darum auch andersherum probieren.
-  // Läuft die Kamera, sind 21/22 Kamera-Leitungen und dürfen nicht angefasst werden.
-  const int busse[][2] = {{14, 15}, {15, 14}, {21, 22}, {22, 21}};
-  for (int i = 0; i < (kamera ? 2 : 4); i++) {
-    const int *b = busse[i];
-    Wire.end();
-    if (!Wire.begin(b[0], b[1], 100000)) continue;
-    klimaTyp = KEIN; klimaAdr = 0; lichtAdr = 0;
-    float t, h;
-    for (uint8_t a : {0x44, 0x45}) {
-      if (!antwortet(a)) continue;
-      if (shtMessen(a, false, t, h)) { klimaTyp = SHT3X; klimaAdr = a; break; }
-      if (shtMessen(a, true, t, h)) { klimaTyp = SHT4X; klimaAdr = a; break; }
-    }
-    if (klimaTyp == KEIN && antwortet(0x38)) { klimaTyp = AHTX0; klimaAdr = 0x38; }
-    for (uint8_t a : {0x23, 0x5C}) if (antwortet(a)) { lichtAdr = a; break; }
-    if (klimaTyp != KEIN || lichtAdr) { sdaPin = b[0]; sclPin = b[1]; return; }
+int busFehler = 0;                                 // wie oft der I2C-Bus gar nicht starten wollte
+String fremdeAdressen;                             // Geräte, die antworten, aber kein bekannter Sensor sind
+bool busProbieren(int sda, int scl) {
+  Wire.end();
+  if (!Wire.begin(sda, scl, 100000)) { busFehler++; return false; }
+  Wire.setTimeOut(20);
+  klimaTyp = KEIN; klimaAdr = 0; lichtAdr = 0;
+  float t, h;
+  for (uint8_t a : {0x44, 0x45}) {
+    if (!antwortet(a)) continue;
+    if (shtMessen(a, true, t, h)) { klimaTyp = SHT4X; klimaAdr = a; break; }
+    if (shtMessen(a, false, t, h)) { klimaTyp = SHT3X; klimaAdr = a; break; }
   }
-  Wire.end(); sdaPin = sclPin = -1;
+  if (klimaTyp == KEIN && antwortet(0x38)) { klimaTyp = AHTX0; klimaAdr = 0x38; }
+  for (uint8_t a : {0x23, 0x5C}) if (antwortet(a)) { lichtAdr = a; break; }
+  if (klimaTyp != KEIN || lichtAdr) { sdaPin = sda; sclPin = scl; return true; }
+  if (fremdeAdressen.length() < 40)                // unbekannte Geräte merken (Hinweis für die Fehlersuche)
+    for (uint8_t a = 0x08; a < 0x78; a++)
+      if (antwortet(a)) fremdeAdressen += " 0x" + String(a, HEX) + " (IO" + sda + "/IO" + scl + ")";
+  return false;
+}
+void sensorenSuchen() {
+  // ESP32-CAM: richtig ist SDA an IO14, SCL an IO15. Kabel landen aber leicht einen Stift daneben
+  // oder vertauscht. Darum alle freien Stifte der Leiste in allen Paaren durchprobieren.
+  // Nicht angefasst werden: IO0 und IO16 (Kamera, Speicher), IO1/IO3 (USB), alles von der Kamera.
+  busFehler = 0; fremdeAdressen = "";
+  bool gefunden = false;
+  if (kamera) {
+    const int stifte[] = {14, 15, 13, 12, 2, 4};
+    if (busProbieren(14, 15) || busProbieren(15, 14)) gefunden = true;
+    for (int a : stifte) for (int b : stifte)
+      if (!gefunden && a != b && !((a == 14 && b == 15) || (a == 15 && b == 14))) gefunden = busProbieren(a, b);
+  } else {
+    gefunden = busProbieren(21, 22) || busProbieren(22, 21) || busProbieren(14, 15) || busProbieren(15, 14);
+  }
+  if (!gefunden) { Wire.end(); sdaPin = sclPin = -1; }
+  if (kamera && sdaPin != 4 && sclPin != 4) { pinMode(4, OUTPUT); digitalWrite(4, LOW); }   // Blitz aus
 }
 const char *klimaName() { return klimaTyp == SHT3X ? "SHT3x" : klimaTyp == SHT4X ? "SHT4x" : klimaTyp == AHTX0 ? "AHT" : ""; }
 void messen() {
@@ -262,13 +278,24 @@ int senden(const String &pfad, const char *typ, const uint8_t *daten, size_t n) 
 }
 String gemeldeteSensoren = "";
 String sensorenText() {
-  if (sdaPin < 0) return cfg.en ? "No sensors found: check the wires to 3V3, GND, IO14 and IO15." : "Keine Sensoren gefunden: Kabel an 3V3, GND, IO14 und IO15 prüfen.";
+  if (sdaPin < 0) {
+    String t = cfg.en ? (kamera ? "No sensors found (searched IO2, IO4, IO12 to IO15). Check the wires to 3V3, GND, IO14 and IO15."
+                                : "No sensors found: check the wires to 3V3, GND, SDA and SCL.")
+                      : (kamera ? "Keine Sensoren gefunden (IO2, IO4, IO12 bis IO15 durchsucht). Kabel an 3V3, GND, IO14 und IO15 prüfen."
+                                : "Keine Sensoren gefunden: Kabel an 3V3, GND, SDA und SCL prüfen.");
+    if (busFehler) t += String(cfg.en ? " I2C start failed " : " I2C-Start fehlgeschlagen: ") + busFehler + "x.";
+    if (fremdeAdressen.length()) t += String(cfg.en ? " Unknown device:" : " Unbekanntes Gerät:") + fremdeAdressen;
+    return t;
+  }
   String n = klimaName();
   if (lichtAdr) n += n.length() ? " + BH1750" : "BH1750";
   String t = (cfg.en ? "Sensors: " : "Sensoren: ") + n;
   if (klimaTyp == KEIN) t += cfg.en ? " (climate sensor missing)" : " (Klima-Sensor fehlt)";
   if (!lichtAdr) t += cfg.en ? " (light sensor missing)" : " (Lichtsensor fehlt)";
-  if (sdaPin == 15) t += cfg.en ? ". SDA and SCL are swapped, it works anyway." : ". SDA und SCL sind vertauscht, geht trotzdem.";
+  if (kamera && sdaPin == 15 && sclPin == 14) t += cfg.en ? ". SDA and SCL are swapped, it works anyway." : ". SDA und SCL sind vertauscht, geht trotzdem.";
+  else if (kamera && !(sdaPin == 14 && sclPin == 15))
+    t += cfg.en ? String(". Found with blue (SDA) on IO") + sdaPin + " and yellow (SCL) on IO" + sclPin + ". Correct is IO14 and IO15, it works anyway."
+                : String(". Gefunden mit Blau (SDA) an IO") + sdaPin + " und Gelb (SCL) an IO" + sclPin + ". Richtig wäre IO14 und IO15, geht aber auch so.";
   return t;
 }
 void werteSenden() {
