@@ -149,6 +149,76 @@ ZUSATZ = {
             ],
         },
     },
+    "canna-aqua": {
+        "titel": {"de": "CANNA Aqua Düngeschema: Vega und Flores in ml pro Liter",
+                  "en": "CANNA Aqua Feeding Chart: Vega & Flores (ml/L + gal)"},
+        "h1": {"de": "CANNA Aqua Düngeschema (Vega und Flores)", "en": "CANNA Aqua feeding chart (Vega & Flores)"},
+        "desc": {"de": "CANNA Aqua Düngeschema für DWC und Umlauf-Systeme: Aqua Vega und Aqua Flores A+B Woche für Woche in ml pro Liter, EC und pH, Tabelle für 10 Liter, Tank-Tipps und typische Fehler.",
+                 "en": "CANNA Aqua feeding chart for DWC and recirculating systems: Aqua Vega and Aqua Flores A+B week by week in ml per liter and per gallon, with EC, pH, reservoir tips and common mistakes."},
+        "text": {
+            "de": """
+    <section class="card">
+      <h2>So düngst du mit CANNA Aqua</h2>
+      <p>CANNA Aqua ist für <strong>Systeme mit Umlauf</strong>: DWC, NFT oder Ebbe-Flut, bei denen die Nährlösung im Tank bleibt und immer wieder an die Wurzeln kommt. Aqua hält den pH dort stabiler als CANNA Hydro. Läuft deine Lösung ab und wird weggegossen, nimm das <a href="duengeschema-canna-hydro.html">Hydro Schema</a>.</p>
+      <ul>
+        <li><strong>Bewurzelung und Wachstum:</strong> Aqua Vega A und B, immer gleich viel von beiden. Dazu Rhizotonic für die Wurzeln, am Anfang 4 ml, danach weniger.</li>
+        <li><strong>Ab 12 Stunden Licht:</strong> erst noch zwei Wochen Aqua Vega (Wachstum II), dann Wechsel auf Aqua Flores A und B.</li>
+        <li><strong>Mitte der Blüte:</strong> eine Woche PK 13/14, etwa 3 bis 4 Wochen vor der Ernte.</li>
+        <li><strong>Letzte Woche:</strong> nur noch Cannazym und Cannaboost, ohne Hauptdünger.</li>
+      </ul>
+      <p>Die EC-Werte im Schema sind Gesamtwerte, gerechnet mit Wasser von EC 0,2. Hat dein Leitungswasser mehr, mischst du bis zum Ziel-EC und nicht stur nach ml.</p>
+    </section>
+{tabelle}
+    <section class="card">
+      <h2>Tank-Tipps für DWC und Umlauf</h2>
+      <ul>
+        <li><strong>Lösung regelmäßig wechseln:</strong> etwa alle 7 Tage den Tank leeren und frisch ansetzen. Dazwischen nur auffüllen.</li>
+        <li><strong>EC beobachten:</strong> Steigt der EC, trinkt die Pflanze mehr Wasser als Nahrung, dann mit Wasser auffüllen. Fällt der EC, frisst sie mehr, dann mit Nährlösung auffüllen.</li>
+        <li><strong>pH jeden Tag messen:</strong> Er wandert im Umlauf. Bereich 5,2 bis 6,2, gut ist ein Pendeln um 5,8.</li>
+        <li><strong>Wassertemperatur 18 bis 22 °C:</strong> Wärmer heißt weniger Sauerstoff und mehr Risiko für faule Wurzeln.</li>
+        <li><strong>Mischen:</strong> erst A, umrühren, dann B, dann die Zusätze, ganz zum Schluss pH einstellen. Der <a href="dwc-rechner.html">DWC-Rechner</a> rechnet die Mengen für deinen Tank aus.</li>
+      </ul>
+    </section>""",
+            "en": """
+    <section class="card">
+      <h2>How to feed with CANNA Aqua</h2>
+      <p>CANNA Aqua is made for <strong>recirculating systems</strong>: DWC, NFT or ebb and flow, where the nutrient solution stays in the reservoir and keeps coming back to the roots. Aqua keeps the pH more stable there than CANNA Hydro. If your solution drains away, use the <a href="feeding-chart-canna-hydro.html">Hydro feed chart</a> instead.</p>
+      <ul>
+        <li><strong>Rooting and veg:</strong> Aqua Vega A and B, always equal parts of both. Add Rhizotonic for the roots, 4 ml per liter at the start, less after that.</li>
+        <li><strong>From 12 hours of light:</strong> two more weeks of Aqua Vega (Veg II), then switch to Aqua Flores A and B.</li>
+        <li><strong>Mid flower:</strong> one week of PK 13/14, about 3 to 4 weeks before harvest.</li>
+        <li><strong>Last week:</strong> only Cannazym and Cannaboost, no base nutrients.</li>
+      </ul>
+      <p>The EC values in the chart are totals, based on water with EC 0.2. If your tap water is higher, mix to the target EC rather than strictly by ml.</p>
+    </section>
+{tabelle}
+    <section class="card">
+      <h2>Reservoir tips for DWC and recirculating</h2>
+      <ul>
+        <li><strong>Change the solution regularly:</strong> empty the reservoir and mix fresh about every 7 days. Only top up in between.</li>
+        <li><strong>Watch the EC:</strong> if EC rises, the plant drinks more water than food, so top up with plain water. If EC drops, it eats more, so top up with nutrient solution.</li>
+        <li><strong>Check pH daily:</strong> it drifts in a recirculating system. Range 5.2 to 6.2, ideally swinging around 5.8.</li>
+        <li><strong>Water temperature 18 to 22 °C (64 to 72 °F):</strong> warmer water holds less oxygen and raises the risk of root rot.</li>
+        <li><strong>Mixing:</strong> A first, stir, then B, then additives, adjust pH at the very end. The <a href="dwc-calculator.html">DWC calculator</a> works out the amounts for your reservoir.</li>
+      </ul>
+    </section>""",
+        },
+        "faq": {
+            "de": [
+                ("CANNA Aqua oder CANNA Hydro?", "Aqua für Systeme mit Umlauf (DWC, NFT, Ebbe-Flut), Hydro für Systeme mit Ablauf, bei denen die Lösung weggegossen wird. Beide nicht mischen."),
+                ("Wie viel CANNA Aqua Vega und Flores pro Liter?", "Aqua Vega A und B je 2,1 bis 3,6 ml pro Liter, Aqua Flores A und B je 2,6 bis 3,8 ml pro Liter. Von A und B immer gleich viel. Genauer ist es, nach dem EC im Schema zu mischen."),
+                ("Wie oft muss ich die Nährlösung wechseln?", "Etwa einmal pro Woche komplett. Dazwischen auffüllen: mit Wasser, wenn der EC steigt, mit Nährlösung, wenn er fällt."),
+                ("Kann ich CANNA Aqua in Erde oder Coco nutzen?", "Nein, dafür gibt es <a href=\"duengeschema-canna-terra.html\">CANNA Terra</a> und <a href=\"duengeschema-canna-coco.html\">CANNA Coco</a>. Alle CANNA-Linien im Vergleich findest du in der <a href=\"duengeschema-canna.html\">CANNA-Übersicht</a>."),
+            ],
+            "en": [
+                ("CANNA Aqua or CANNA Hydro?", "Aqua for recirculating systems (DWC, NFT, ebb and flow), Hydro for run-to-waste where the solution drains away. Don't mix the two."),
+                ("How much CANNA Aqua Vega and Flores per gallon?", "Aqua Vega A and B 2.1 to 3.6 ml per liter each, which is about 8 to 14 ml per gallon. Aqua Flores A and B 2.6 to 3.8 ml per liter each, about 10 to 14 ml per gallon. Always equal parts A and B. Mixing to the EC in the chart is more precise."),
+                ("How often should I change the reservoir?", "About once a week completely. Top up in between: with plain water if EC rises, with nutrient solution if it drops."),
+                ("Can I use CANNA Aqua in soil or coco?", "No, use <a href=\"feeding-chart-canna-terra.html\">CANNA Terra</a> for soil and <a href=\"feeding-chart-canna-coco.html\">CANNA Coco</a> for coco. Every CANNA line is compared in the <a href=\"feeding-chart-canna.html\">CANNA overview</a>."),
+                ("What EC for CANNA Aqua?", "The chart goes from EC 1.4 to 1.8 when rooting up to 2.2 to 2.7 in mid flower, then back down to about 1.6 to 2.0. Those values include base water at EC 0.2."),
+            ],
+        },
+    },
 }
 
 def zusatz_tabelle(key, v, lang):
