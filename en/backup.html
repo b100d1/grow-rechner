@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<!-- GROW-RECHNER – Info-Seite (erzeugt mit werkzeuge/infoseiten.py – dort ändern) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backup: Save and Restore Your Grow Data | Grow Calculator</title>
+  <meta name="description" content="Save your grow, your diary with photos and all settings as a file and restore them on a new phone. With a preview before restoring and automatic backups. No account, everything stays with you.">
+  <link rel="canonical" href="https://grow-rechner.com/en/backup.html">
+  <link rel="alternate" hreflang="de" href="https://grow-rechner.com/datensicherung.html">
+  <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/backup.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Grow Calculator">
+  <meta property="og:title" content="Backup: Save and Restore Your Grow Data">
+  <meta property="og:description" content="Save your grow, your diary with photos and all settings as a file and restore them on a new phone. With a preview before restoring and automatic backups. No account, everything stays with you.">
+  <meta property="og:url" content="https://grow-rechner.com/en/backup.html">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/s/en-backup.jpg?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=33">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#2f5e3b">
+</head>
+
+<body>
+  <nav class="kopfleiste" aria-label="Main">
+    <a class="marke" href="./"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span>Grow Calculator</span></a>
+    <div class="nav-links sprache"><a href="setup-planner.html">Setup Planner</a><a href="my-grow.html">My Grow</a><a href="diagnosis.html">Diagnosis</a><a class="sprache-link" href="../datensicherung.html" hreflang="de" lang="de">Deutsch</a></div>
+  </nav>
+  <header>
+    <h1>Backup</h1>
+    <p>Your grow data only lives in this browser. Save it as a file here and restore it, for example after switching phones.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 style="margin-top:0">💾 Download a backup</h2>
+      <p style="margin-top:0">This is stored in this browser right now:</p>
+      <div id="dsGeraet"><p class="ideal" style="text-align:left">Loading …</p></div>
+      <p style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.9rem 0 0">
+        <button type="button" class="teilen-knopf" id="dsSichern">⬇ Download backup</button>
+        <label style="font-size:.95rem;display:inline-flex;gap:.4rem;align-items:center;margin:0;font-weight:400"><input type="checkbox" id="dsMitFotos" checked style="width:auto;margin:0"> with photos</label>
+      </p>
+      <p id="dsSichernInfo" aria-live="polite" style="margin:.5rem 0 0"></p>
+      <p class="ideal" style="text-align:left;margin:.6rem 0 0">Included: current grow with plan and tasks, diary with photos, profile, nutrient stock, club data and your settings. Not included: tent guard pictures and time-lapse.</p>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0">⬆ Restore a backup</h2>
+      <p style="margin-top:0">Choose a backup file. You'll see a preview before anything changes. Old diary backups work too.</p>
+      <label class="teilen-knopf ds-datei-knopf">📂 Choose file<input id="dsDatei" type="file" accept="application/json,.json" hidden></label>
+      <div id="dsVorschau" hidden style="margin-top:1rem">
+        <div id="dsVergleich"></div>
+        <fieldset id="dsModusWahl" class="ds-modus">
+          <legend>What should happen?</legend>
+          <label><input type="radio" name="dsModus" id="dsModusErgaenzen" value="ergaenzen" checked> <span><b>Add (recommended)</b><br><small>Nothing on this device is overwritten. Whatever is missing is added from the file, e.g. grows and entries.</small></span></label>
+          <label><input type="radio" name="dsModus" id="dsModusErsetzen" value="ersetzen"> <span><b>Replace</b><br><small>Afterwards your grow data is exactly as in the file.</small></span></label>
+        </fieldset>
+        <p id="dsWarnung" class="ds-warnung" hidden>⚠ Replacing loses changes made after the backup date. The current state is saved first, so you can undo it.</p>
+        <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0 0">
+          <button type="button" class="teilen-knopf" id="dsWiederherstellen">Restore backup</button>
+          <button type="button" id="dsAbbrechen">Cancel</button>
+        </p>
+      </div>
+      <div id="dsErgebnis" aria-live="polite" style="margin-top:.8rem"></div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0">🕒 Automatic backup on this device</h2>
+      <p style="margin-top:0">Once a day the Grow Calculator remembers your data, the last 7 days are kept. This helps if you deleted something by mistake. It doesn't help if the browser deletes everything. For that you need the file above.</p>
+      <div id="dsStaende"></div>
+      <p id="dsStandInfo" aria-live="polite" style="margin:.5rem 0 0"></p>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0">🔒 Storage in this browser</h2>
+      <div id="dsSpeicher"></div>
+    </section>
+    <style>.ds-liste{margin:.2rem 0 0;padding-left:1.2rem}.ds-liste li{margin:.25rem 0}
+      .ds-tabelle-rahmen{overflow-x:auto}.ds-tabelle{width:100%;border-collapse:collapse;font-size:.95rem}.ds-tabelle th,.ds-tabelle td{padding:.4rem .5rem;border:0;border-bottom:1px solid var(--border);text-align:left;color:var(--text);font-weight:400}.ds-tabelle tbody th{font-weight:600}.ds-tabelle thead th{font-size:.85rem;color:var(--muted)}
+      .ds-modus{border:1px solid var(--border);border-radius:12px;padding:.6rem .9rem;margin:.9rem 0 0}.ds-modus legend{font-weight:700;padding:0 .3rem}.ds-modus label{display:flex;gap:.6rem;align-items:flex-start;margin:.45rem 0;cursor:pointer}.ds-modus input{margin-top:.3rem;flex:none;width:auto}.ds-modus label{font-weight:400}
+      .ds-warnung{margin:.7rem 0 0;padding:.6rem .8rem;border-radius:10px;border:1px solid #d9a21b;background:rgba(217,162,27,.10)}
+      .ds-fehler{margin:0;padding:.6rem .8rem;border-radius:10px;border:1px solid #e5533d;background:rgba(229,83,61,.10)}
+      .ds-ok{margin:0;padding:.7rem .9rem;border-radius:10px;border:1px solid var(--accent);background:rgba(155,225,93,.10)}.ds-link-knopf{display:inline-block;padding:.45rem .9rem;text-decoration:none}
+      .ds-staende{list-style:none;padding:0;margin:0}.ds-staende li{display:flex;justify-content:space-between;gap:.6rem;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--border)}.ds-staende li:last-child{border-bottom:0}
+      .ds-datei-knopf{display:inline-block;padding:.55rem 1rem;border:1px solid var(--accent);cursor:pointer;margin:0;font-weight:600}
+      .ds-art{font-size:.8rem;color:var(--muted)}.ds-aktionen{display:flex;gap:.4rem;flex:none}</style>
+    <script src="../datensicherung-seite.js?v=2"></script>
+
+    <section class="card passende">
+      <h2>Calculate it</h2>
+      <ol class="fehler-liste"><li><div><b><a href="today.html">Cockpit</a></b><span>Your grow today at a glance.</span></div></li><li><div><b><a href="diary.html">Grow diary</a></b><span>Track readings and photos.</span></div></li><li><div><b><a href="privacy.html">Privacy</a></b><span>What is stored and what isn't.</span></div></li></ol>
+    </section>
+
+    <section class="card faq">
+      <h2>FAQ</h2>
+      <details><summary>Where is my grow data stored?</summary><p>Only in your browser on this device. There's no account and no server with your data. That's why a backup file matters.</p></details>
+      <details><summary>How do I move my data to a new phone?</summary><p>Download a backup with photos on the old device and send the file to yourself, for example by email or via your cloud. Then open this page on the new phone and choose the file under “Restore a backup”.</p></details>
+      <details><summary>Does restoring overwrite anything?</summary><p>Only if you choose “Replace”. With “Add” everything on the device stays and only what's missing is added. Either way the page saves your current state first, so you can undo it.</p></details>
+      <details><summary>How often should I back up?</summary><p>Ideally every one or two weeks and always before switching phones. The cockpit reminds you when your last backup is older than 14 days.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Where is my grow data stored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only in your browser on this device. There's no account and no server with your data. That's why a backup file matters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I move my data to a new phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Download a backup with photos on the old device and send the file to yourself, for example by email or via your cloud. Then open this page on the new phone and choose the file under “Restore a backup”."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does restoring overwrite anything?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if you choose “Replace”. With “Add” everything on the device stays and only what's missing is added. Either way the page saves your current state first, so you can undo it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often should I back up?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ideally every one or two weeks and always before switching phones. The cockpit reminds you when your last backup is older than 14 days."
+      }
+    }
+  ]
+}
+    </script>
+
+  </main>
+
+  <footer>
+    <a href="./">← All calculators</a> · <a href="guides.html">All guides</a> · <a href="about.html">About</a><br><br>
+    For adults only. Only grow where home cultivation is legal where you live. All information without guarantee.
+    <br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
+  </footer>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
+  <script src="../menue.js?v=52"></script>
+  <script src="../ui.js"></script>
+</body>
+</html>

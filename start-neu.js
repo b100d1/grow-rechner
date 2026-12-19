@@ -45,3 +45,27 @@
   });
   document.addEventListener("click", e => { if (!e.target.closest(".n-suche")) box.hidden = true; });
 })();
+
+// ---------- Alle Werkzeuge: Reiter statt Kachelwand ----------
+// Die Sprung-Chips zeigen jeweils nur einen Bereich. „Alle“ zeigt alles. Ohne JavaScript bleibt alles sichtbar.
+(function () {
+  const nav = document.querySelector(".n-sprung");
+  if (!nav) return;
+  const gruppen = [...nav.querySelectorAll('a[href^="#g-"]')].map(a => a.getAttribute("href").slice(1)).filter(id => id !== "g-alle");
+  const KEY = "grow-rechner:start-reiter";
+  function zeigen(id, scrollen) {
+    document.body.classList.add("n-reiter-an");
+    gruppen.forEach(g => { const el = document.getElementById(g); if (el) el.classList.toggle("n-aus", id !== "g-alle" && g !== id); });
+    nav.querySelectorAll('a[href^="#g-"]').forEach(a => a.classList.toggle("n-aktiv", a.getAttribute("href") === "#" + id));
+    try { localStorage.setItem(KEY, id); } catch (e) {}
+    if (scrollen) { const t = document.getElementById("g-alle"); if (t && t.getBoundingClientRect().top < 0) t.scrollIntoView({ behavior: "smooth" }); }
+  }
+  nav.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#g-"]'); if (!a) return;
+    e.preventDefault(); zeigen(a.getAttribute("href").slice(1), true);
+  });
+  let start = gruppen[0];
+  try { const g = localStorage.getItem(KEY); if (g && (g === "g-alle" || gruppen.includes(g))) start = g; } catch (e) {}
+  if (/^#g-/.test(location.hash) && (gruppen.includes(location.hash.slice(1)) || location.hash === "#g-alle")) start = location.hash.slice(1);
+  zeigen(start, false);
+})();

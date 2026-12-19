@@ -380,6 +380,160 @@ EN_GUIDES.append(dict(
        ("Does an LED really save power?", "Yes. For a similar result a modern LED needs far fewer watts than an old HPS lamp and makes less heat, so the exhaust has less work to do."),
        ("Is off-peak power worth it for growing?", "With a <strong>dynamic tariff</strong> often yes, because power can be cheaper at night and around midday. With a fixed tariff the time of day does not change the price.")]))
 
+EN_GUIDES.append(dict(
+  datei="en/guide-grow-tent-basement-winter.html", lang="en", gegenstueck="ratgeber-growzelt-keller-winter.html", bild="en-heating-cooling-calculator",
+  titel="Grow Tent in a Basement: Keeping the Right Temperature in Winter",
+  beschreibung="Grow tent in the basement too cold? The right temperature with lights on and off, the right heater wattage, insulation, exhaust and humidity in winter, explained simply.",
+  h1="Grow tent in a basement: staying warm enough in winter",
+  intro="In winter a basement or garage gets cold quickly, especially at night. Which temperatures are right and what really helps.",
+  inhalt='''
+    <section class="card">
+      <h2>The right temperatures</h2>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Stage</th><th>Lights on</th><th>Lights off</th></tr>
+        <tr><td>Seedling / clone</td><td><strong>22–27 °C (72–81 °F)</strong></td><td>20–24 °C (68–75 °F)</td></tr>
+        <tr><td>Veg</td><td><strong>22–28 °C (72–82 °F)</strong></td><td>18–24 °C (64–75 °F)</td></tr>
+        <tr><td>Flower</td><td><strong>20–26 °C (68–79 °F)</strong></td><td>17–22 °C (63–72 °F)</td></tr>
+      </table></div>
+      <p class="ideal">Measured at plant height, not on the tent floor and not right under the light.</p>
+      <h2>The real problem is the night</h2>
+      <p>While the light is on, it heats the tent. A 240 W LED makes a 2.6×2.6 ft (80×80 cm) tent about 4–6 °C (7–11 °F) warmer than the room, depending on the exhaust. When the light goes off, that heat is gone and the tent cools down almost to room temperature. In a basement at 14 °C (57 °F) that means only around 14–15 °C (57–59 °F) in the tent at night. That is too cold for the plant.</p>
+      <h2>What really helps</h2>
+      <ol class="fehler-liste">
+        <li><div><b>Move the light period into the night</b><span>Run the light when it's coldest, for example from 8 pm to 8 am. The lamp's heat then falls into the cold hours. It costs nothing extra.</span></div></li>
+        <li><div><b>Throttle the exhaust with lights off</b><span>A fan with a controller or speed dial runs only as strong as needed at night. Don't switch it off completely, or humidity rises.</span></div></li>
+        <li><div><b>Separate the tent from the cold floor</b><span>A board of styrofoam, foam insulation or wood under the tent keeps the cold away. Never put pots straight on a cold floor, cold roots slow growth.</span></div></li>
+        <li><div><b>A small heater with a thermostat</b><span>A tent heater or small fan heater only switches on when it gets too cold. For a 2.6×2.6 ft tent in a basement, 100–200 W is usually enough. The heating &amp; cooling calculator works out the exact number.</span></div></li>
+        <li><div><b>Don't water with ice-cold water</b><span>Tap water in a basement is often below 12 °C (54 °F). Let it reach about 18–22 °C (64–72 °F) first, for example overnight in a warm room.</span></div></li>
+      </ol>
+      <h2>Cold often means humid</h2>
+      <p>Cold air holds little water. If the tent cools down a lot at night, humidity quickly climbs above 70 %. In flower that raises the risk of mold. Keep an eye on the values with a thermo-hygrometer with min/max memory. If it stays too humid, a small dehumidifier helps, and it also adds a little heat.</p>
+      <h2>An example</h2>
+      <p>Tent 80×80×160 cm (2.6×2.6×5.2 ft), LED with 240 W real power, basement at 14 °C (57 °F), flower. According to the heating &amp; cooling calculator the tent reaches about 19 °C (66 °F) with lights on and about 14.5 °C (58 °F) with lights off. Both are too cold. A heater of about <strong>200 W</strong> with a thermostat brings the tent into the target range.</p>
+    </section>''',
+  links=[("heating-cooling-calculator.html", "Heating & cooling calculator", "Tent temperature with lights on and off, and the right heater wattage."),
+         ("vpd-calculator.html", "VPD calculator", "Do temperature and humidity match?"),
+         ("electricity-cost-calculator.html", "Electricity cost calculator", "What does the heater cost on top?")],
+  faq=[("How cold can a grow tent get at night?", "In flower it should stay at least about <strong>17 °C (63 °F)</strong> at night, in veg about <strong>18 °C (64 °F)</strong>. Below that the plant grows slower and humidity rises."),
+       ("Which heater for a grow tent in a basement?", "Usually a small tent heater or fan heater with <strong>100–200 W</strong> and a thermostat is enough. In very cold rooms like a garage in winter it can be more."),
+       ("Should I run the light at night in winter?", "Yes, that's the easiest trick. The lamp then heats during the coldest hours, and during the warmer day the light is off.")]))
+
+EN_GUIDES.append(dict(
+  datei="en/guide-inline-fan-grow-tent.html", lang="en", gegenstueck="ratgeber-rohrluefter-growzelt.html", bild="en-grow-tent-calculator",
+  titel="Which Inline Fan for Which Grow Tent? Chart With CFM and Duct Size",
+  beschreibung="Inline fan for your grow tent: chart with the exhaust you need in m³/h and CFM and the matching duct size (4, 5, 6 inch) for 2×2 to 8×4 ft tents. Calculated with a carbon filter, EC or AC fan, noise.",
+  h1="Which inline fan fits my tent?",
+  intro="The right fan size for every common tent size, calculated with a carbon filter, plus what matters when you buy one.",
+  inhalt='''
+    <section class="card">
+      <h2>The chart</h2>
+      <p>Rule of thumb: the air in the tent should be exchanged about <strong>once per minute</strong>. A carbon filter slows the air down, so 30 % is added. The fan recommendation also includes 25 % reserve, so the fan can run quietly at a lower speed.</p>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Tent</th><th>Volume</th><th>Exhaust with filter</th><th>Inline fan</th></tr>
+        <tr><td>60 × 60 × 160 cm (2×2 ft)</td><td>0.58 m³</td><td>approx. 40 m³/h (25 CFM)</td><td><strong>4 inch / 100 mm</strong> (approx. 150 CFM)</td></tr>
+        <tr><td>80 × 80 × 160 cm (2.6×2.6 ft)</td><td>1.02 m³</td><td>approx. 80 m³/h (50 CFM)</td><td><strong>4 inch / 100 mm</strong> (approx. 150 CFM)</td></tr>
+        <tr><td>120 × 60 × 180 cm (4×2 ft)</td><td>1.30 m³</td><td>approx. 100 m³/h (60 CFM)</td><td><strong>4 inch / 100 mm</strong> (approx. 150 CFM)</td></tr>
+        <tr><td>100 × 100 × 200 cm (3.3×3.3 ft)</td><td>2.00 m³</td><td>approx. 160 m³/h (95 CFM)</td><td><strong>4 inch / 100 mm</strong> (approx. 150 CFM)</td></tr>
+        <tr><td>150 × 80 × 200 cm (5×2.6 ft)</td><td>2.40 m³</td><td>approx. 190 m³/h (110 CFM)</td><td><strong>4 inch / 100 mm</strong> (approx. 150 CFM)</td></tr>
+        <tr><td>120 × 120 × 200 cm (4×4 ft)</td><td>2.88 m³</td><td>approx. 220 m³/h (130 CFM)</td><td><strong>5 inch / 125 mm</strong> (approx. 235 CFM)</td></tr>
+        <tr><td>150 × 150 × 200 cm (5×5 ft)</td><td>4.50 m³</td><td>approx. 350 m³/h (205 CFM)</td><td><strong>6 inch / 150 mm</strong> (approx. 350 CFM)</td></tr>
+        <tr><td>240 × 120 × 200 cm (8×4 ft)</td><td>5.76 m³</td><td>approx. 450 m³/h (265 CFM)</td><td><strong>6 inch / 150 mm</strong> (approx. 350 CFM)</td></tr>
+      </table></div>
+      <p class="ideal">Calculated for LED in a room at normal temperature. With an HPS lamp, in a hot attic or with long ducts, go one size up.</p>
+      <h2>What matters when you buy</h2>
+      <ol class="fehler-liste">
+        <li><div><b>EC fan instead of a basic AC fan</b><span>EC fans can be adjusted smoothly, are quieter and use less power. Many come with a controller that regulates by temperature or humidity.</span></div></li>
+        <li><div><b>Filter and fan with the same size</b><span>The carbon filter needs the same diameter as the fan and must handle at least as much air.</span></div></li>
+        <li><div><b>The rating is without resistance</b><span>With a filter and ducting, a fan often moves only 60–70 % of its rated airflow. That's why the chart has reserve.</span></div></li>
+        <li><div><b>Quiet means throttled</b><span>A slightly bigger fan at half speed is usually quieter than a small one at full speed.</span></div></li>
+      </ol>
+    </section>''',
+  links=[("grow-tent-calculator.html", "Tent & fan calculator", "Fan and filter for exactly your tent, with extras for HPS, warm rooms and long ducts."),
+         ("heating-cooling-calculator.html", "Heating & cooling calculator", "How warm does your tent get with this exhaust?"),
+         ("electricity-cost-calculator.html", "Electricity cost calculator", "What does the fan cost running around the clock?")],
+  faq=[("Which inline fan for a 2×2 or 2.6×2.6 ft tent?", "With a carbon filter you need about <strong>50 CFM</strong> (80 m³/h). A <strong>4 inch</strong> inline fan (about 150 CFM rated) is enough, ideally with a speed controller."),
+       ("Which inline fan for a 4×4 ft tent?", "About <strong>130 CFM</strong> (220 m³/h) with a carbon filter. A <strong>5 inch</strong> fan with about 235 CFM has enough reserve."),
+       ("4 inch or 5 inch?", "Up to about 2.5 m³ (88 cu ft) of tent volume, 4 inch is enough. Above that, with an HPS lamp or in a warm room, rather 5 inch, run at lower speed.")]))
+
+EN_GUIDES.append(dict(
+  datei="en/guide-dehumidifier-grow-tent.html", lang="en", gegenstueck="ratgeber-luftentfeuchter-growzelt.html", bild="en-vpd-calculator",
+  titel="Dehumidifier for a Grow Tent: What Size Do I Need?",
+  beschreibung="Dehumidifier for your grow tent: when you need one, which size in liters or pints per day fits your number of plants, and why the rating on the box is much lower in real conditions.",
+  h1="Which dehumidifier for a grow tent?",
+  intro="When you need a dehumidifier, how big it should be and why the number on the box is misleading.",
+  inhalt='''
+    <section class="card">
+      <h2>Do you need one at all?</h2>
+      <p>Almost all the water you give evaporates back into the air through the leaves. As long as the exhaust pulls in dry room air, it carries that moisture out. A dehumidifier is worth it mainly when:</p>
+      <ul>
+        <li>humidity in <strong>late flower</strong> stays above about 55 %,</li>
+        <li>the tent is in a <strong>damp basement</strong> or the room air is already humid,</li>
+        <li>you throttle the exhaust at night so it doesn't get too cold in winter.</li>
+      </ul>
+      <h2>What size?</h2>
+      <p>Rule of thumb: the dehumidifier must pull about as much water out of the air as you water per day. But the rating on the box (e.g. “12 L/day”) is usually measured at 30 °C (86 °F) and 80 % humidity. At 24 °C (75 °F) and 55 %, units often manage only a third to half of that. So: <strong>daily watering amount times 2 to 3</strong>.</p>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Setup in flower</th><th>Water per day (approx.)</th><th>Dehumidifier rating</th></tr>
+        <tr><td>1 plant, 3 gal pot</td><td>0.5–1 L</td><td><strong>from 3 L (6 pints)/day</strong></td></tr>
+        <tr><td>3 plants, 5 gal pots</td><td>2–4 L</td><td><strong>from 10 L (21 pints)/day</strong></td></tr>
+        <tr><td>6 plants or a large room</td><td>5–8 L</td><td><strong>from 20 L (42 pints)/day</strong></td></tr>
+      </table></div>
+      <p class="ideal">Guidelines. How much you really water is worked out by the watering calculator.</p>
+      <h2>What to look for</h2>
+      <ul>
+        <li><strong>Humidistat:</strong> the unit switches itself off at the set humidity.</li>
+        <li><strong>Continuous drain:</strong> a hose connection saves emptying the tank every day.</li>
+        <li><strong>Heat:</strong> a compressor dehumidifier also heats. Handy in winter, less so in summer.</li>
+      </ul>
+    </section>''',
+  links=[("vpd-calculator.html", "VPD calculator", "Is your humidity too high for the stage?"),
+         ("watering-calculator.html", "Watering calculator", "How much water do you give per day?"),
+         ("heating-cooling-calculator.html", "Heating & cooling calculator", "How warm and humid does it get in the tent at night?")],
+  faq=[("How big should a dehumidifier for a grow tent be?", "Rule of thumb: daily watering times 2 to 3, because the box rating is measured at 30 °C and 80 %. For 3 plants in flower, about <strong>10 liters (21 pints) per day</strong> on the box makes sense."),
+       ("At what humidity do I need a dehumidifier?", "When humidity in flower stays above <strong>55 %</strong> despite the exhaust, in late flower already above 50 %."),
+       ("Does the dehumidifier go inside the tent or outside?", "Small units can go inside. Bigger ones often stand outside, and the exhaust pulls in the dried room air. Both work.")]))
+
+EN_GUIDES.append(dict(
+  datei="en/guide-light-cycle.html", lang="en", gegenstueck="ratgeber-lichtzyklus.html", bild="en-light-calculator",
+  titel="Light Cycle Explained: 18/6, 20/4 or 12/12?",
+  beschreibung="Light cycles for growing explained simply: 18/6 and 20/4 in veg, 12/12 to trigger flowering, the autoflower exception, daily light (DLI) and power costs compared.",
+  h1="Light cycle: 18/6, 20/4 or 12/12?",
+  intro="How many hours of light your plant needs in each phase, why darkness matters so much in flower, and what each cycle costs in power.",
+  inhalt='''
+    <section class="card">
+      <h2>The three common cycles</h2>
+      <p>The numbers are hours of light and hours of darkness per day. 18/6 means 18 hours of light and 6 hours dark.</p>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Cycle</th><th>Used for</th><th>Good to know</th></tr>
+        <tr><td><b>18/6</b></td><td>Veg (photoperiod), autoflowers</td><td>The standard. Good growth, and the plant gets a rest every night.</td></tr>
+        <tr><td><b>20/4</b></td><td>Veg, often for autoflowers</td><td>More light per day, but also more power and heat.</td></tr>
+        <tr><td><b>12/12</b></td><td>Flower (photoperiod)</td><td>Triggers flowering. The 12 hours of darkness must be truly dark.</td></tr>
+      </table></div>
+      <h2>Photoperiod or autoflower?</h2>
+      <ul>
+        <li><strong>Photoperiod strains</strong> keep growing as long as they get long days. Flowering only starts when you switch to <strong>12/12</strong>, so you decide when.</li>
+        <li><strong>Autoflowers</strong> flower on their own after a few weeks, no matter how long the light is on. They stay on 18/6 or 20/4 for the whole grow.</li>
+      </ul>
+      <h2>Why darkness matters in flower</h2>
+      <p>Photoperiod plants “count” the darkness. If light keeps getting into the tent in flower, through an open zipper, a status LED or a wrongly set timer, it can stress the plant. In the worst case it forms hermaphrodite flowers. Find gaps with the <a href="light-leak-scanner.html">light leak scanner</a>.</p>
+      <h2>Light and power compared</h2>
+      <p>The daily amount of light is called DLI: PPFD × hours × 0.0036. Example with a 240 W LED and 0.35 € per kWh:</p>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Cycle</th><th>DLI at 500 PPFD</th><th>Light power per day</th></tr>
+        <tr><td>12/12</td><td>approx. 22 mol</td><td>2.9 kWh · approx. 1.01 €</td></tr>
+        <tr><td>18/6</td><td>approx. 32 mol</td><td>4.3 kWh · approx. 1.51 €</td></tr>
+        <tr><td>20/4</td><td>approx. 36 mol</td><td>4.8 kWh · approx. 1.68 €</td></tr>
+      </table></div>
+      <p class="ideal">Example values. In flower the light is usually turned up (often 600 to 900 PPFD) so the shorter days still bring enough light. Work out your own numbers with the <a href="light-calculator.html">light calculator</a> and the costs with the <a href="electricity-cost-calculator.html">electricity cost calculator</a>.</p>
+      <p>Winter tip: run the light phase at night. The lamp then warms the tent when the room is coldest, and with a dynamic tariff power is often cheaper at night.</p>
+    </section>''',
+  links=[("light-calculator.html", "Light calculator", "PPFD and DLI for your light and light hours."),
+         ("electricity-cost-calculator.html", "Electricity cost calculator", "What 18/6 or 12/12 costs at your power price."),
+         ("electricity-price-light-schedule.html", "Electricity price light schedule", "Lights on when power is cheapest.")],
+  faq=[("Is 18/6 or 20/4 better in veg?", "Both work. <strong>18/6</strong> is the standard. <strong>20/4</strong> gives a bit more light per day but costs around 11 % more power for the light and makes more heat."),
+       ("When do I switch to 12/12?", "For photoperiod strains, when the plant has reached about a third to half of the usable height. It often grows a lot more in flower, see the <a href=\'stretch-calculator.html\'>stretch calculator</a>."),
+       ("Do autoflowers need 12/12?", "No. Autoflowers flower on their own and stay on 18/6 or 20/4 for the whole grow. On 12/12 they just get less light.")]))
+
 # Übersicht der englischen Ratgeber
 import sys as _sys, os as _os
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))

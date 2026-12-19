@@ -1078,3 +1078,25 @@ Erntest du nach Trichomen oder nach Gefühl? Kommentiere LUPE 👇
 
 #ernte #trichome #homegrow #growtips #growzelt #indoorgarden #growrechner
 ```
+
+### Reel · VPD ablesen in 4 Schritten (`druck/reel-kurz-vpd-lesen.mp4`, Mi 23.12., 12 Uhr)
+```
+Passt dein Klima? VPD ablesen in 4 Schritten 🌡️ Speichern 📌
+
+Temperatur ist die Zeile, Luftfeuchte die Spalte, Farbe prüfen, gegensteuern. Genauer für dein Blatt: VPD-Rechner auf grow-rechner.com, Link in der Bio 👆
+
+Welcher Wert steht gerade bei dir? Schreib VPD 👇
+
+#vpd #growtips #homegrow #growbox #growzelt #indoorgarden #growrechner
+```
+
+### Reel · Zu kalt im Zelt? 4 Tricks (`druck/reel-kurz-winter.mp4`, Do 24.12., 12 Uhr)
+```
+Zu kalt im Zelt? 4 Tricks für den Winter ❄️ Speichern 📌
+
+Licht in die Nacht legen, Lüfter regeln, Töpfe weg vom kalten Boden, Luftfeuchte im Blick. Wie kalt dein Zelt die nächsten Tage wird, zeigt der Zelt-Wetterbericht auf grow-rechner.com, Link in der Bio 👆
+
+Wie warm ist es nachts in deinem Zelt? Schreib KALT 👇
+
+#wintergrow #growzelt #growtips #homegrow #growbox #indoorgarden #growrechner
+```

@@ -12,9 +12,9 @@ OHNE_BILDER = "--ohne-bilder" in sys.argv
 
 # Themen je Seite (Muster auf den Pfad ohne .html)
 THEMEN = [
-    ("klima", r"^(en/)?(vpd-rechner|klima-rechner|ratgeber-luftfeuchtigkeit|ratgeber-growzelt-keller-winter|ratgeber-luftentfeuchter-growzelt|diagnose-(grauschimmel|echter-mehltau|hitzestress)|vpd-calculator|heating-cooling-calculator|guide-humidity|diagnosis-(bud-rot|powdery-mildew|heat-stress))$"),
+    ("klima", r"^(en/)?(vpd-rechner|klima-rechner|ratgeber-luftfeuchtigkeit|ratgeber-growzelt-keller-winter|ratgeber-luftentfeuchter-growzelt|diagnose-(grauschimmel|echter-mehltau|hitzestress)|vpd-calculator|heating-cooling-calculator|guide-humidity|guide-grow-tent-basement-winter|guide-dehumidifier-grow-tent|diagnosis-(bud-rot|powdery-mildew|heat-stress))$"),
     ("licht", r"^(en/)?(licht-rechner|ratgeber-led-watt-growzelt|diagnose-lichtstress|stromkosten-rechner|light-calculator|guide-led-watts-grow-tent|diagnosis-light-burn|electricity-cost-calculator|growzelt-\d.*|grow-tent-\d.*|growzelt-groessen|grow-tent-sizes)$"),
-    ("abluft", r"^(en/)?(zelt-rechner|ratgeber-rohrluefter-growzelt|ratgeber-luftentfeuchter-growzelt|grow-tent-calculator|growzelt-\d.*|grow-tent-\d.*|growzelt-groessen|grow-tent-sizes)$"),
+    ("abluft", r"^(en/)?(zelt-rechner|ratgeber-rohrluefter-growzelt|ratgeber-luftentfeuchter-growzelt|grow-tent-calculator|guide-inline-fan-grow-tent|guide-dehumidifier-grow-tent|growzelt-\d.*|grow-tent-\d.*|growzelt-groessen|grow-tent-sizes)$"),
     ("duenger", r"^(en/)?(duenger-rechner|duengeschema.*|ec-rechner|ratgeber-ph-wert|dwc-rechner|nutrient-calculator|feeding-chart.*|ec-calculator|guide-ph|dwc-calculator|diagnose-(stickstoff.*|magnesiummangel|calciummangel|kaliummangel|eisenmangel|phosphormangel|ueberduengung|ph-wert-falsch)|diagnosis-(nitrogen.*|magnesium-deficiency|calcium-deficiency|potassium-deficiency|iron-deficiency|phosphorus-deficiency|nutrient-burn|ph-lockout))$"),
     ("mangel", r"^(en/)?(diagnose.*|ratgeber-gelbe-blaetter|diagnosis.*|guide-yellow-leaves)$"),
     ("giessen", r"^(en/)?(giess-rechner|dwc-rechner|diagnose-(staunaesse|trauermuecken)|watering-calculator|dwc-calculator|diagnosis-(overwatering|fungus-gnats))$"),
@@ -28,7 +28,7 @@ THEMEN = [
 FAMILIE = [r"^(en/)?(sorte|strain)-", r"^(en/)?(duengeschema|feeding-chart)-", r"^(en/)?(diagnose|diagnosis)-", r"^(en/)?(growzelt|grow-tent)-\d"]
 RECHNER = r"^(en/)?(.*-rechner|kreuzung|cross-planner|setup-planer|diagnose|.*-calculator|setup-planner|diagnosis|tagebuch|diary|mein-grow|my-grow|outdoor-kalender|sorten|strains|verein)$"
 RATGEBER = r"^(en/)?(ratgeber-.*|guide-.*|growzelt-groessen|grow-tent-sizes)$"
-AUSLASSEN = r"^(en/)?(index|impressum|datenschutz|privacy|404|newsletter-bestaetigen|newsletter-danke|grow-ansehen|shared-grow|beispiel-verein|einbetten|googled.*|about|ueber-mich)$"
+AUSLASSEN = r"^(en/)?(index|impressum|datenschutz|privacy|404|newsletter-bestaetigen|newsletter-danke|grow-ansehen|shared-grow|beispiel-verein|einbetten|googled.*|about|ueber-mich|datensicherung|backup)$"
 
 MARK_A, MARK_E = "<!-- PASST-DAZU -->", "<!-- /PASST-DAZU -->"
 klar = lambda t: html.unescape(re.sub(r"<[^>]+>", "", t or "")).strip()

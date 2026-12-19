@@ -9,10 +9,22 @@
   "use strict";
   if (window.top !== window.self) return;                       // nicht in Widgets/iframes
   if (document.getElementById("assistent")) return;            // nicht mitten im Grow-Assistenten, kommt beim nächsten Seitenaufruf
-  const STAND = 10;
+  const STAND = 16;
   const KEY = "grow-rechner:neu-gesehen";
   const EN = document.documentElement.lang === "en";
   const LISTE = EN ? [
+    ["🗓️", "Calendar for your grow", "Phases, watering days, your tasks and harvest in a month view.", "my-grow.html"],
+    ["📖", "Grow glossary", "VPD, EC, PPFD, stretch and more explained simply, each with the matching calculator.", "grow-glossary.html"],
+    ["🔎", "Search your diary", "Find any entry by note, value or date.", "diary.html"],
+    ["🌱", "Several grows in the cockpit", "Switch between your grows, open old ones again or archive them. Each grow keeps its own plan, diary and photos.", "today.html#projekte"],
+    ["📅", "Cockpit with dates, entries and photos", "Progress in percent, upcoming dates, your latest entries and photos right in the cockpit.", "today.html"],
+    ["🧭", "New navigation", "On your phone everything is in the bar at the bottom: Home, Calculators, My grow, Diagnosis and More.", "calculators.html"],
+    ["⚙️", "My area", "Light or dark, simple or pro, your stored data and the backup in one place.", "my-area.html"],
+    ["✎", "Edit diary entries", "Fix a typo or a value without deleting the entry.", "diary.html"],
+    ["💾", "Save calculations", "Save a result, open it again later or add it to your diary.", "nutrient-calculator.html"],
+    ["📝", "Your own tasks in the cockpit", "Add, edit and repeat your own reminders. Done tasks move out of the way.", "today.html"],
+    ["💾", "Backup for everything", "Save your grow, diary photos and settings as a file and get them back on a new phone.", "backup.html"],
+    ["🌱", "New plant view in the cockpit", "Your plant at a glance: photo, day, phase, harvest and latest values.", "today.html"],
     ["⚠️", "Early warning in the cockpit", "Your diary values drift off? You'll see it before the plant does.", "today.html"],
     ["⚖️", "Harvest scale", "Grams per watt and per m², compared with your other grows.", "diary.html#ernteKarte"],
     ["🧳", "Vacation check", "Can your plants stay alone? With checklist and a note for your helper.", "vacation-check.html"],
@@ -25,6 +37,19 @@
     ["📏", "Stretch calculator", "Will the plant still fit under the light in flower?", "stretch-calculator.html"],
     ["🔊", "How loud is my tent?", "Measure with your phone, compare with a fridge.", "tent-noise.html"],
   ] : [
+    ["🛍️", "Ausrüstung vergleichen", "Zelt, LED, Abluft und Messgeräte passend zu deiner Zeltgröße, mit aktuellem Preis (Anzeige).", "ausruestung.html"],
+    ["🗓️", "Kalender für deinen Grow", "Phasen, Gießtage, deine Aufgaben und die Ernte in der Monatsansicht.", "mein-grow.html"],
+    ["📖", "Grow-Lexikon", "VPD, EC, PPFD, Stretch und mehr einfach erklärt, jeweils mit dem passenden Rechner.", "grow-lexikon.html"],
+    ["🔎", "Tagebuch durchsuchen", "Jeden Eintrag finden, nach Notiz, Wert oder Datum.", "tagebuch.html"],
+    ["🌱", "Mehrere Grows im Cockpit", "Zwischen deinen Grows wechseln, alte wieder öffnen oder archivieren. Jeder Grow behält Plan, Tagebuch und Fotos.", "heute.html#projekte"],
+    ["📅", "Cockpit mit Terminen, Einträgen und Fotos", "Fortschritt in Prozent, nächste Termine, deine letzten Einträge und Fotos direkt im Cockpit.", "heute.html"],
+    ["🧭", "Neue Navigation", "Am Handy ist jetzt alles in der Leiste unten: Home, Rechner, Mein Grow, Diagnose und Mehr.", "rechner.html"],
+    ["⚙️", "Mein Bereich", "Hell oder dunkel, Einfach oder Profi, deine gespeicherten Daten und die Sicherung an einem Ort.", "mein-bereich.html"],
+    ["✎", "Tagebuch-Einträge ändern", "Tippfehler oder falschen Wert korrigieren, ohne den Eintrag zu löschen.", "tagebuch.html"],
+    ["💾", "Berechnungen speichern", "Ergebnis merken, später wieder öffnen oder ins Tagebuch übernehmen.", "duenger-rechner.html"],
+    ["📝", "Eigene Aufgaben im Cockpit", "Eigene Erinnerungen anlegen, ändern und wiederholen. Erledigtes rutscht aus dem Weg.", "heute.html"],
+    ["💾", "Datensicherung für alles", "Grow, Tagebuch mit Fotos und Einstellungen als Datei sichern und aufs neue Handy holen.", "datensicherung.html"],
+    ["🌱", "Neue Pflanzen-Ansicht im Cockpit", "Deine Pflanze auf einen Blick: Foto, Tag, Phase, Ernte und letzte Werte.", "heute.html"],
     ["⚠️", "Frühwarnung im Cockpit", "Laufen deine Tagebuch-Werte weg, siehst du es, bevor die Pflanze es zeigt.", "heute.html"],
     ["⚖️", "Ernte-Waage", "Gramm pro Watt und pro m², im Vergleich mit deinen anderen Grows.", "tagebuch.html#ernteKarte"],
     ["🧳", "Urlaubs-Check", "Können die Pflanzen allein bleiben? Mit Checkliste und Zettel für die Vertretung.", "urlaubs-check.html"],

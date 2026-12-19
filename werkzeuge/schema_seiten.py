@@ -77,6 +77,172 @@ def beispiel_faq(key, v, lang):
                  else "Yes, all amounts are per liter of water. Enter your water amount above and the table converts it for your can or reservoir.")))
     return faq
 
+# Zusatz-Inhalte für einzelne Schemata (eigener Text, mehr FAQ, eigener Titel). Für Seiten, die bei Google anziehen.
+ZUSATZ = {
+    "biobizz-allmix": {
+        "titel": {"de": "BioBizz All-Mix Düngeschema: alle Wochen in ml pro Liter",
+                  "en": "BioBizz All-Mix Feeding Schedule & Chart (ml/L + gal)"},
+        "h1": {"de": "BioBizz All-Mix Düngeschema", "en": "BioBizz All-Mix feeding schedule & chart"},
+        "desc": {"de": "BioBizz All-Mix Düngeschema für vorgedüngte Erde: Bio-Grow, Bio-Bloom und Top-Max Woche für Woche in ml pro Liter, Tabelle für 10 Liter, pH 6,2 bis 6,5 und typische Fehler.",
+                 "en": "BioBizz All-Mix feeding schedule for pre-fertilized soil: Bio-Grow, Bio-Bloom and Top-Max week by week in ml per liter and per gallon, pH 6.2 to 6.5, and common mistakes."},
+        "text": {
+            "de": """
+    <section class="card">
+      <h2>So düngst du in All-Mix</h2>
+      <p>All-Mix ist die <strong>stärker vorgedüngte Erde</strong> von BioBizz. Darin stecken unter anderem Wurmhumus und Guano. Deshalb ist das Schema hier sanfter als bei Light-Mix: <strong>Bio-Grow bleibt die ganze Zeit bei 1 ml pro Liter</strong>, in Light-Mix steigt es auf 2 bis 4 ml. Alg-A-Mic ist im All-Mix-Schema gar nicht vorgesehen.</p>
+      <ul>
+        <li><strong>Woche 1:</strong> nur Root-Juice für die Wurzeln. Die Erde reicht als Nahrung.</li>
+        <li><strong>Woche 2:</strong> Bio-Grow mit 1 ml pro Liter dazu.</li>
+        <li><strong>Ab der Blüte:</strong> Bio-Bloom steigt langsam von 1 auf 4 ml, Top-Max kommt mit 1 ml dazu und geht am Ende auf 4 ml.</li>
+        <li><strong>Letzte Woche:</strong> nur Wasser.</li>
+      </ul>
+      <p>Bei Autoflowern oder einer jungen, schwachen Pflanze lieber mit der Hälfte anfangen. Biologische Dünger wirken langsam: Was du zu viel gibst, bleibt länger in der Erde.</p>
+    </section>
+{tabelle}
+    <section class="card">
+      <h2>Typische Fehler mit All-Mix</h2>
+      <ul>
+        <li><strong>Zu früh düngen:</strong> In frischer All-Mix haben junge Pflanzen genug Nahrung. Dunkelgrüne Blätter mit krallenartig nach unten gebogenen Spitzen zeigen zu viel Stickstoff. Mehr dazu bei <a href="diagnose-stickstoff-ueberschuss.html">Stickstoff-Überschuss</a>.</li>
+        <li><strong>Das Light-Mix-Schema nehmen:</strong> Dann bekommt die Pflanze doppelt so viel Bio-Grow. Braune, trockene Spitzen zeigen <a href="diagnose-ueberduengung.html">Überdüngung</a>.</li>
+        <li><strong>Zu nass halten:</strong> Biologische Erde braucht Luft. Erst gießen, wenn der Topf deutlich leichter ist. Der <a href="giess-rechner.html">Gieß-Rechner</a> hilft bei der Menge.</li>
+        <li><strong>pH vergessen:</strong> Auch bei Bio-Dünger den pH zum Schluss auf 6,2 bis 6,5 bringen. Mehr im <a href="ratgeber-ph-wert.html">Ratgeber pH-Wert</a>.</li>
+        <li><strong>In Autopot oder Hydro nutzen:</strong> Bio-Dünger verstopfen Schläuche und Ventile. Dort nur mineralisch düngen.</li>
+      </ul>
+    </section>""",
+            "en": """
+    <section class="card">
+      <h2>How to feed in All-Mix</h2>
+      <p>All-Mix is BioBizz's <strong>heavier pre-fertilized soil</strong>. It contains worm castings and guano, among other things. That's why its chart is gentler than the Light-Mix one: <strong>Bio-Grow stays at 1 ml per liter the whole time</strong>, while in Light-Mix it climbs to 2 to 4 ml. Alg-A-Mic isn't part of the All-Mix chart at all.</p>
+      <ul>
+        <li><strong>Week 1:</strong> only Root-Juice for the roots. The soil does the feeding.</li>
+        <li><strong>Week 2:</strong> add Bio-Grow at 1 ml per liter (about 3.8 ml per gallon).</li>
+        <li><strong>From flower on:</strong> Bio-Bloom rises slowly from 1 to 4 ml per liter, Top-Max starts at 1 ml and goes up to 4 ml at the end.</li>
+        <li><strong>Last week:</strong> plain water only.</li>
+      </ul>
+      <p>With autoflowers or a young, weak plant, start at half strength. Organic nutrients work slowly: whatever you overfeed stays in the soil longer.</p>
+    </section>
+{tabelle}
+    <section class="card">
+      <h2>Common All-Mix mistakes</h2>
+      <ul>
+        <li><strong>Feeding too early:</strong> fresh All-Mix has enough food for young plants. Dark green leaves with tips clawing down mean too much nitrogen. See <a href="diagnosis-nitrogen-toxicity.html">nitrogen toxicity</a>.</li>
+        <li><strong>Using the Light-Mix chart:</strong> your plant then gets twice the Bio-Grow. Brown, crispy tips are a sign of <a href="diagnosis-nutrient-burn.html">nutrient burn</a>.</li>
+        <li><strong>Keeping it too wet:</strong> organic soil needs air. Water only when the pot feels clearly lighter. The <a href="watering-calculator.html">watering calculator</a> helps with the amount.</li>
+        <li><strong>Skipping pH:</strong> even with organic nutrients, bring the pH to 6.2 to 6.5 at the end. More in the <a href="guide-ph.html">pH guide</a>.</li>
+        <li><strong>Using it in Autopot or hydro:</strong> organic nutrients clog lines and valves. Use mineral nutrients there.</li>
+      </ul>
+    </section>""",
+        },
+        "faq": {
+            "de": [
+                ("Ab wann düngen in BioBizz All-Mix?", "In der ersten Woche nur Root-Juice, ab Woche 2 Bio-Grow mit 1 ml pro Liter. Laut BioBizz erst düngen, wenn die Pflanze 10 bis 15 cm groß ist oder 2 bis 4 Blattpaare hat. Bei Autoflowern ruhig eine Woche länger warten."),
+                ("Was ist der Unterschied zwischen All-Mix und Light-Mix?", "All-Mix ist stärker vorgedüngt. Deshalb bleibt Bio-Grow bei 1 ml pro Liter, in Light-Mix steigt es bis auf 4 ml. Bio-Bloom und Top-Max sind in beiden Schemata gleich. Hier geht es zum <a href=\"duengeschema-biobizz-lightmix.html\">Light-Mix Düngeschema</a>."),
+                ("Brauche ich Fish-Mix, wenn ich Bio-Grow nehme?", "Nein. Fish-Mix kann laut BioBizz Bio-Grow in der Wachstumsphase ersetzen. Spätestens zur Blüte zu Bio-Grow wechseln. Beides zusammen ist nicht nötig."),
+                ("Wie oft düngen in All-Mix?", "Das Schema gilt pro Gießen. In der Erde reicht es oft, jedes zweite Mal mit Dünger zu gießen und dazwischen nur Wasser zu geben. Das ist sicherer als zu viel."),
+            ],
+            "en": [
+                ("When do I start feeding in BioBizz All-Mix?", "Week 1 is Root-Juice only, Bio-Grow at 1 ml per liter (about 3.8 ml per gallon) starts in week 2. BioBizz recommends feeding once the plant is 10 to 15 cm (4 to 6 in) tall or has 2 to 4 sets of leaves. With autoflowers, waiting one more week is fine."),
+                ("All-Mix vs Light-Mix: what's the difference?", "All-Mix is more heavily pre-fertilized. That's why Bio-Grow stays at 1 ml per liter, while in Light-Mix it goes up to 4 ml. Bio-Bloom and Top-Max are the same in both charts. See the <a href=\"feeding-chart-biobizz-lightmix.html\">Light-Mix feeding chart</a>."),
+                ("Do I need Fish-Mix if I use Bio-Grow?", "No. According to BioBizz, Fish-Mix can replace Bio-Grow during veg. Switch to Bio-Grow by flower at the latest. You don't need both."),
+                ("How often should I feed in All-Mix?", "The chart is per watering. In soil it's often enough to feed every second watering and give plain water in between. That's safer than overfeeding."),
+                ("How much is 1 ml per liter in teaspoons per gallon?", "1 ml per liter is about 3.8 ml per gallon, which is roughly 3/4 of a teaspoon per gallon. 4 ml per liter is about 15 ml per gallon, or 1 tablespoon per gallon."),
+            ],
+        },
+    },
+    "canna-aqua": {
+        "titel": {"de": "CANNA Aqua Düngeschema: Vega und Flores in ml pro Liter",
+                  "en": "CANNA Aqua Feeding Chart: Vega & Flores (ml/L + gal)"},
+        "h1": {"de": "CANNA Aqua Düngeschema (Vega und Flores)", "en": "CANNA Aqua feeding chart (Vega & Flores)"},
+        "desc": {"de": "CANNA Aqua Düngeschema für DWC und Umlauf-Systeme: Aqua Vega und Aqua Flores A+B Woche für Woche in ml pro Liter, EC und pH, Tabelle für 10 Liter, Tank-Tipps und typische Fehler.",
+                 "en": "CANNA Aqua feeding chart for DWC and recirculating systems: Aqua Vega and Aqua Flores A+B week by week in ml per liter and per gallon, with EC, pH, reservoir tips and common mistakes."},
+        "text": {
+            "de": """
+    <section class="card">
+      <h2>So düngst du mit CANNA Aqua</h2>
+      <p>CANNA Aqua ist für <strong>Systeme mit Umlauf</strong>: DWC, NFT oder Ebbe-Flut, bei denen die Nährlösung im Tank bleibt und immer wieder an die Wurzeln kommt. Aqua hält den pH dort stabiler als CANNA Hydro. Läuft deine Lösung ab und wird weggegossen, nimm das <a href="duengeschema-canna-hydro.html">Hydro Schema</a>.</p>
+      <ul>
+        <li><strong>Bewurzelung und Wachstum:</strong> Aqua Vega A und B, immer gleich viel von beiden. Dazu Rhizotonic für die Wurzeln, am Anfang 4 ml, danach weniger.</li>
+        <li><strong>Ab 12 Stunden Licht:</strong> erst noch zwei Wochen Aqua Vega (Wachstum II), dann Wechsel auf Aqua Flores A und B.</li>
+        <li><strong>Mitte der Blüte:</strong> eine Woche PK 13/14, etwa 3 bis 4 Wochen vor der Ernte.</li>
+        <li><strong>Letzte Woche:</strong> nur noch Cannazym und Cannaboost, ohne Hauptdünger.</li>
+      </ul>
+      <p>Die EC-Werte im Schema sind Gesamtwerte, gerechnet mit Wasser von EC 0,2. Hat dein Leitungswasser mehr, mischst du bis zum Ziel-EC und nicht stur nach ml.</p>
+    </section>
+{tabelle}
+    <section class="card">
+      <h2>Tank-Tipps für DWC und Umlauf</h2>
+      <ul>
+        <li><strong>Lösung regelmäßig wechseln:</strong> etwa alle 7 Tage den Tank leeren und frisch ansetzen. Dazwischen nur auffüllen.</li>
+        <li><strong>EC beobachten:</strong> Steigt der EC, trinkt die Pflanze mehr Wasser als Nahrung, dann mit Wasser auffüllen. Fällt der EC, frisst sie mehr, dann mit Nährlösung auffüllen.</li>
+        <li><strong>pH jeden Tag messen:</strong> Er wandert im Umlauf. Bereich 5,2 bis 6,2, gut ist ein Pendeln um 5,8.</li>
+        <li><strong>Wassertemperatur 18 bis 22 °C:</strong> Wärmer heißt weniger Sauerstoff und mehr Risiko für faule Wurzeln.</li>
+        <li><strong>Mischen:</strong> erst A, umrühren, dann B, dann die Zusätze, ganz zum Schluss pH einstellen. Der <a href="dwc-rechner.html">DWC-Rechner</a> rechnet die Mengen für deinen Tank aus.</li>
+      </ul>
+    </section>""",
+            "en": """
+    <section class="card">
+      <h2>How to feed with CANNA Aqua</h2>
+      <p>CANNA Aqua is made for <strong>recirculating systems</strong>: DWC, NFT or ebb and flow, where the nutrient solution stays in the reservoir and keeps coming back to the roots. Aqua keeps the pH more stable there than CANNA Hydro. If your solution drains away, use the <a href="feeding-chart-canna-hydro.html">Hydro feed chart</a> instead.</p>
+      <ul>
+        <li><strong>Rooting and veg:</strong> Aqua Vega A and B, always equal parts of both. Add Rhizotonic for the roots, 4 ml per liter at the start, less after that.</li>
+        <li><strong>From 12 hours of light:</strong> two more weeks of Aqua Vega (Veg II), then switch to Aqua Flores A and B.</li>
+        <li><strong>Mid flower:</strong> one week of PK 13/14, about 3 to 4 weeks before harvest.</li>
+        <li><strong>Last week:</strong> only Cannazym and Cannaboost, no base nutrients.</li>
+      </ul>
+      <p>The EC values in the chart are totals, based on water with EC 0.2. If your tap water is higher, mix to the target EC rather than strictly by ml.</p>
+    </section>
+{tabelle}
+    <section class="card">
+      <h2>Reservoir tips for DWC and recirculating</h2>
+      <ul>
+        <li><strong>Change the solution regularly:</strong> empty the reservoir and mix fresh about every 7 days. Only top up in between.</li>
+        <li><strong>Watch the EC:</strong> if EC rises, the plant drinks more water than food, so top up with plain water. If EC drops, it eats more, so top up with nutrient solution.</li>
+        <li><strong>Check pH daily:</strong> it drifts in a recirculating system. Range 5.2 to 6.2, ideally swinging around 5.8.</li>
+        <li><strong>Water temperature 18 to 22 °C (64 to 72 °F):</strong> warmer water holds less oxygen and raises the risk of root rot.</li>
+        <li><strong>Mixing:</strong> A first, stir, then B, then additives, adjust pH at the very end. The <a href="dwc-calculator.html">DWC calculator</a> works out the amounts for your reservoir.</li>
+      </ul>
+    </section>""",
+        },
+        "faq": {
+            "de": [
+                ("CANNA Aqua oder CANNA Hydro?", "Aqua für Systeme mit Umlauf (DWC, NFT, Ebbe-Flut), Hydro für Systeme mit Ablauf, bei denen die Lösung weggegossen wird. Beide nicht mischen."),
+                ("Wie viel CANNA Aqua Vega und Flores pro Liter?", "Aqua Vega A und B je 2,1 bis 3,6 ml pro Liter, Aqua Flores A und B je 2,6 bis 3,8 ml pro Liter. Von A und B immer gleich viel. Genauer ist es, nach dem EC im Schema zu mischen."),
+                ("Wie oft muss ich die Nährlösung wechseln?", "Etwa einmal pro Woche komplett. Dazwischen auffüllen: mit Wasser, wenn der EC steigt, mit Nährlösung, wenn er fällt."),
+                ("Kann ich CANNA Aqua in Erde oder Coco nutzen?", "Nein, dafür gibt es <a href=\"duengeschema-canna-terra.html\">CANNA Terra</a> und <a href=\"duengeschema-canna-coco.html\">CANNA Coco</a>. Alle CANNA-Linien im Vergleich findest du in der <a href=\"duengeschema-canna.html\">CANNA-Übersicht</a>."),
+            ],
+            "en": [
+                ("CANNA Aqua or CANNA Hydro?", "Aqua for recirculating systems (DWC, NFT, ebb and flow), Hydro for run-to-waste where the solution drains away. Don't mix the two."),
+                ("How much CANNA Aqua Vega and Flores per gallon?", "Aqua Vega A and B 2.1 to 3.6 ml per liter each, which is about 8 to 14 ml per gallon. Aqua Flores A and B 2.6 to 3.8 ml per liter each, about 10 to 14 ml per gallon. Always equal parts A and B. Mixing to the EC in the chart is more precise."),
+                ("How often should I change the reservoir?", "About once a week completely. Top up in between: with plain water if EC rises, with nutrient solution if it drops."),
+                ("Can I use CANNA Aqua in soil or coco?", "No, use <a href=\"feeding-chart-canna-terra.html\">CANNA Terra</a> for soil and <a href=\"feeding-chart-canna-coco.html\">CANNA Coco</a> for coco. Every CANNA line is compared in the <a href=\"feeding-chart-canna.html\">CANNA overview</a>."),
+                ("What EC for CANNA Aqua?", "The chart goes from EC 1.4 to 1.8 when rooting up to 2.2 to 2.7 in mid flower, then back down to about 1.6 to 2.0. Those values include base water at EC 0.2."),
+            ],
+        },
+    },
+}
+
+def zusatz_tabelle(key, v, lang):
+    # Fertige Mengen der Hauptdünger: EN pro Gallone, DE für eine 10-Liter-Kanne
+    en = lang == "en"; fak = 3.785 if en else 10
+    haupt = [p for p in v["produkte"] if not p["optional"]]
+    zeilen = ""
+    for i, w in enumerate(v["wochen"]):
+        werte = []
+        for p in haupt:
+            x = wert(p["ml"][i], "hart")
+            if isinstance(x, list): x = (x[0] + x[1]) / 2
+            werte.append(zahl(round(x * fak, 1), lang) if isinstance(x, (int, float)) and x else "–")
+        zeilen += f"<tr><th scope=\"row\">{E(L(w, lang))}</th>" + "".join(f"<td>{z}</td>" for z in werte) + "</tr>"
+    kopf = "".join(f"<th scope=\"col\">{E(p['name'])}</th>" for p in haupt)
+    h2 = "Amounts per gallon (US)" if en else "Fertig gerechnet für eine 10-Liter-Kanne"
+    info = ("ml per 1 US gallon (3.79 liters) of water, main nutrients only. 5 ml is about 1 teaspoon." if en
+            else "ml für 10 Liter Wasser, nur die Hauptdünger. Die Zusätze stehen oben in der großen Tabelle.")
+    return f'''    <section class="card">
+      <h2>{h2}</h2>
+      <p class="ideal" style="text-align:left;margin-top:0">{info}</p>
+      <div class="tabelle-wrapper"><table class="schema-tabelle schema-fest"><thead><tr><th scope="col">{"Week" if en else "Woche"}</th>{kopf}</tr></thead><tbody>{zeilen}</tbody></table></div>
+    </section>'''
+
 def seite(key, v, lang):
     en = lang == "en"; p = "../" if en else ""
     titel = L(v["titel"], lang); marke = L(v["marke"], lang); medium = L(v["medium"], lang)
@@ -91,6 +257,10 @@ def seite(key, v, lang):
         t_seite = f"{titel} Feed Chart"
     desc = (f"Komplettes {titel} Düngeschema als Tabelle: alle Wochen mit ml pro Liter{', EC' if v['ec'] else ''}{' und pH' if v['ph'] else ''}. Mit Umrechner für deine Gießkanne oder deinen Tank."
             if not en else f"{titel} feed chart and feeding schedule: every week in ml per liter and per gallon{', EC' if v['ec'] else ''}{' and pH' if v['ph'] else ''}, with a converter for your watering can or reservoir.")
+    zu = ZUSATZ.get(key, {})
+    if zu:
+        t_seite = L(zu["titel"], lang); desc = L(zu["desc"], lang)
+    zusatz_html = L(zu["text"], lang).replace("{tabelle}", zusatz_tabelle(key, v, lang)) if zu else ""
     wasserwahl = ""
     if v["wasser"]:
         wasserwahl = (f'<div><label for="wasser">{"Wasser" if not en else "Water"}</label><select id="wasser"><option value="hart">{"Leitungswasser (hart)" if not en else "Tap water (hard)"}</option><option value="weich">{"Weich / Osmose" if not en else "Soft / RO"}</option></select></div>')
@@ -104,7 +274,7 @@ def seite(key, v, lang):
     wochen_html = "".join(f'<a class="chip-link" href="{("feeding-chart-%s-week-%d" if en else "duengeschema-%s-woche-%d") % (key, n + 1)}.html">{E(L(v["wochen"][i], lang))}</a>' for n, i in enumerate(mit))
     gleiche_html = "".join(f'<li><a href="{("feeding-chart-" if en else "duengeschema-") + k}.html">{E(L(x["titel"], lang))}</a> <small>({E(L(x["medium"], lang))})</small></li>' for k, x in gleiche)
     rechner = f'{p if not en else ""}{"duenger-rechner.html" if not en else "nutrient-calculator.html"}?vorlage={key}'
-    faq = beispiel_faq(key, v, lang)
+    faq = beispiel_faq(key, v, lang) + (zu["faq"][lang] if zu else [])
     faq_html = "".join(f"\n      <details><summary>{E(q)}</summary><p>{a}</p></details>" for q, a in faq)
     strip = lambda t: html.unescape(__import__("re").sub("<[^>]+>", "", t))
     ld = {"@context": "https://schema.org", "@graph": [
@@ -134,7 +304,7 @@ def seite(key, v, lang):
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="https://grow-rechner.com/vorschau/{"en-nutrient-calculator" if en else "duenger-rechner"}.jpg?v=4">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="{p}style.css?v=32">
+  <link rel="stylesheet" href="{p}style.css?v=33">
   <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
   <link rel="icon" href="{p}favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
@@ -149,7 +319,7 @@ def seite(key, v, lang):
   </nav>
   <header>
     <p class="ideal" style="margin:0 0 .3rem"><a href="{T("duengeschemata.html", "feeding-charts.html")}">{T("Düngeschemata", "Feeding charts")}</a> › {E(marke)}</p>
-    <h1>{E(titel)}: {T("Düngeschema", "feed chart & feeding schedule")}</h1>
+    <h1>{E(L(zu["h1"], lang)) if zu else E(titel) + ": " + T("Düngeschema", "feed chart & feeding schedule")}</h1>
     <p>{T(f"Alle Wochen auf einen Blick, in ml pro Liter{', mit EC' if v['ec'] else ''}. Für {E(medium)}. Trag deine Wassermenge ein, dann rechnet die Tabelle auf deine Kanne oder deinen Tank um.",
           f"Every week at a glance, in ml per liter{', with EC' if v['ec'] else ''}. For {E(medium)}. Enter your water amount in liters (1 gallon = 3.79 liters) and the table converts it for your can or reservoir. Each week also has its own page with amounts per gallon.")}</p>
   </header>
@@ -166,7 +336,7 @@ def seite(key, v, lang):
       <p style="margin-bottom:0"><a class="teilen-knopf" style="display:inline-block;text-decoration:none" href="{rechner}">{T("Mit deiner Woche im Dünger-Rechner öffnen →", "Open in the nutrient calculator →")}</a>
       <button type="button" class="zuruecksetzen" onclick="window.print()">{T("🖨 Tabelle drucken", "🖨 Print chart")}</button></p>
     </section>
-
+{zusatz_html}
     <section class="card">
       <h2>{T("Gut zu wissen", "Good to know")}</h2>
       <ul>{hinweise}<li>{T("Jeden Dünger einzeln ins Wasser geben und umrühren, A und B nie unverdünnt zusammenkippen. pH erst ganz zum Schluss einstellen.", "Add each nutrient separately and stir. Never mix A and B undiluted. Adjust pH last.")}</li></ul>
@@ -174,7 +344,7 @@ def seite(key, v, lang):
     </section>
     <section class="card"><h2>{T("Woche für Woche", "Week by week")}</h2><p class="ideal" style="text-align:left;margin-top:0">{T("Jede Woche einzeln, mit Mengen für 5, 10 und 20 Liter und Tipps zur Phase.", "Each week on its own, in ml per liter and per gallon (1 and 5 gal), with tips for the stage.")}</p><div class="chip-links">{wochen_html}</div></section>
 {shop}
-    {f'<section class="card"><h2>{T(f"Weitere Schemata von {E(marke)}", f"More {E(marke)} charts")}</h2><ul>{gleiche_html}</ul><p style="margin-bottom:0"><a href="{T("duengeschemata.html", "feeding-charts.html")}">{T("Alle Düngeschemata →", "All feeding charts →")}</a></p></section>' if gleiche else f'<p><a href="{T("duengeschemata.html", "feeding-charts.html")}">{T("Alle Düngeschemata →", "All feeding charts →")}</a></p>'}
+    {f'<section class="card"><h2>{T(f"Weitere Schemata von {E(marke)}", f"More {E(marke)} charts")}</h2><ul>{gleiche_html}</ul>{(lambda mk: f'<p><a href="{("feeding-chart-" if en else "duengeschema-") + mk}.html">' + T(f"Alle {E(marke)}-Schemata im Vergleich →", f"All {E(marke)} charts compared →") + '</a></p>' if mk else "")(marke_von(v, lang))}<p style="margin-bottom:0"><a href="{T("duengeschemata.html", "feeding-charts.html")}">{T("Alle Düngeschemata →", "All feeding charts →")}</a></p></section>' if gleiche else f'<p><a href="{T("duengeschemata.html", "feeding-charts.html")}">{T("Alle Düngeschemata →", "All feeding charts →")}</a></p>'}
 
     <section class="card faq">
       <h2>{T("Häufige Fragen", "FAQ")}</h2>{faq_html}
@@ -209,11 +379,158 @@ def seite(key, v, lang):
     }})();
   </script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="{p}menue.js?v=44"></script>
+  <script src="{p}menue.js?v=52"></script>
   <script src="{p}ui.js"></script>
 </body>
 </html>
 '''
+
+# ---- Marken-Übersichten (BioBizz, CANNA): Texte in werkzeuge/marken_inhalt.py ----
+import sys as _sys
+_sys.path.insert(0, str(ROOT / "werkzeuge"))
+from marken_inhalt import MARKEN
+
+def spanne(ml):
+    # kleinster bis größter Wert über alle Wochen (hartes Wasser), als Text
+    vals = []
+    for x in ml:
+        x = wert(x, "hart")
+        if isinstance(x, list): vals += [x[0], x[1]]
+        elif isinstance(x, (int, float)) and x: vals.append(x)
+    vals = [v for v in vals if v]
+    if not vals: return None
+    return (min(vals), max(vals))
+
+def marke_seite(mk, m, lang):
+    en = lang == "en"; p = "../" if en else ""
+    T = (lambda de, en_: en_ if en else de)
+    pre = "feeding-chart-" if en else "duengeschema-"
+    datei = f"en/feeding-chart-{mk}.html" if en else f"duengeschema-{mk}.html"
+    url = f"https://grow-rechner.com/{datei}"
+    keys = [k for k in m["wahl"] if k in DATEN]
+    titel = L(m["titel"], lang); desc = L(m["desc"], lang)
+    zt = lambda a, b: zahl(a, lang) if a == b else f"{zahl(a, lang)}–{zahl(b, lang)}"
+    # Karten: welches Schema
+    karten = "".join(f'''
+        <li><a href="{pre}{k}.html"><strong>{E(L(DATEN[k]["titel"], lang))}</strong></a><br><span>{L(m["wahl"][k], lang)}</span>{f' <small>pH {E(DATEN[k]["ph"] if not en else DATEN[k]["ph"].replace(",", "."))}</small>' if DATEN[k]["ph"] else ""}</li>''' for k in keys)
+    # Vergleichstabelle: Produkt × Schema, Spanne ml/l
+    namen = []
+    for k in keys:
+        for pr in DATEN[k]["produkte"]:
+            if pr["name"] not in namen: namen.append(pr["name"])
+    kurz = lambda k: E(L(DATEN[k]["titel"], lang).replace("BioBizz – ", "").replace("CANNA ", "").split(" (")[0])
+    kopf = "".join(f'<th scope="col">{kurz(k)}</th>' for k in keys)
+    zeilen = ""
+    for n in namen:
+        zellen = ""
+        for k in keys:
+            pr = next((x for x in DATEN[k]["produkte"] if x["name"] == n), None)
+            s = spanne(pr["ml"]) if pr else None
+            zellen += f"<td>{zt(*s) if s else '–'}</td>"
+        zeilen += f'<tr><th scope="row">{E(n)}</th>{zellen}</tr>'
+    zeilen += '<tr><th scope="row">pH</th>' + "".join(f'<td>{E((DATEN[k]["ph"] or "–") if not en else (DATEN[k]["ph"] or "–").replace(",", "."))}</td>' for k in keys) + "</tr>"
+    produkte = "".join(f"<li><strong>{E(n)}:</strong> {E(t)}</li>" for n, t in m["produkte"][lang])
+    tipps = "".join(f"<li>{E(t)}</li>" for t in m["tipps"][lang])
+    faq = m["faq"][lang]
+    faq_html = "".join(f"\n      <details><summary>{E(q)}</summary><p>{a}</p></details>" for q, a in faq)
+    strip = lambda t: html.unescape(__import__("re").sub("<[^>]+>", "", t))
+    wochen = "".join(f'<a class="chip-link" href="{pre}{k}.html">{kurz(k)}</a>' for k in keys)
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in faq]},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": T("Grow-Rechner", "Grow Calculator"), "item": "https://grow-rechner.com/" + ("en/" if en else "")},
+            {"@type": "ListItem", "position": 2, "name": T("Düngeschemata", "Feeding charts"), "item": "https://grow-rechner.com/" + ("en/feeding-charts.html" if en else "duengeschemata.html")},
+            {"@type": "ListItem", "position": 3, "name": m["marke"], "item": url}]}]}
+    shop = "" if en else f'\n    <section class="card"><div class="anzeige-kopf"><h2>{E(m["marke"])}-Dünger kaufen</h2><span class="anzeige-label">Anzeige</span></div><p><a class="teilen-knopf" style="display:inline-block;text-decoration:none" href="https://www.grow-shop24.de/?ref=growrechner#fcee/mobile/m=and&q={E(m["marke"])}" target="_blank" rel="sponsored nofollow noopener">Alle {E(m["marke"])}-Dünger bei grow-shop24 *</a></p><p class="werbehinweis">* Affiliate-Link: Wenn du über diesen Link kaufst, erhalten wir eine kleine Provision. Für dich ändert sich am Preis nichts.</p></section>\n'
+    gal = T("", " 1 ml per liter is about 3.8 ml per US gallon.")
+    return datei, f'''<!DOCTYPE html>
+<!-- GROW-RECHNER – Marken-Übersicht (erzeugt mit werkzeuge/schema_seiten.py, Texte in werkzeuge/marken_inhalt.py – dort ändern) -->
+<html lang="{lang}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{E(titel)}</title>
+  <meta name="description" content="{E(desc)}">
+  <link rel="canonical" href="{url}">
+  <link rel="alternate" hreflang="de" href="https://grow-rechner.com/duengeschema-{mk}.html">
+  <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/feeding-chart-{mk}.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="{"en_US" if en else "de_DE"}">
+  <meta property="og:site_name" content="{"Grow Calculator" if en else "Grow-Rechner"}">
+  <meta property="og:title" content="{E(titel)}">
+  <meta property="og:description" content="{E(desc)}">
+  <meta property="og:url" content="{url}">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/{"en-nutrient-calculator" if en else "duenger-rechner"}.jpg?v=4">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="{p}style.css?v=33">
+  <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{p}favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
+  <link rel="manifest" href="{p}manifest.webmanifest">
+  <meta name="theme-color" content="#2f5e3b">
+</head>
+
+<body>
+  <nav class="kopfleiste" aria-label="{T("Hauptmenü", "Main")}">
+    <a class="marke" href="./">{LOGO}<span>{T("Grow-Rechner", "Grow Calculator")}</span></a>
+    <div class="nav-links sprache"><a href="{T("mein-grow.html", "my-grow.html")}">{T("Mein Grow", "My Grow")}</a><a class="sprache-link" href="{T(f"en/feeding-chart-{mk}.html", f"../duengeschema-{mk}.html")}" hreflang="{T("en", "de")}" lang="{T("en", "de")}">{T("English", "Deutsch")}</a></div>
+  </nav>
+  <header>
+    <p class="ideal" style="margin:0 0 .3rem"><a href="{T("duengeschemata.html", "feeding-charts.html")}">{T("Düngeschemata", "Feeding charts")}</a> › {E(m["marke"])}</p>
+    <h1>{E(L(m["h1"], lang))}</h1>
+    <p>{E(L(m["intro"], lang))}</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>{T("Welches Schema brauche ich?", "Which chart do I need?")}</h2>
+      <ul class="schema-liste marken-wahl">{karten}
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>{T("Alle Schemata im Vergleich", "All charts compared")}</h2>
+      <p class="ideal" style="text-align:left;margin-top:0">{T("Kleinste bis größte Menge über den ganzen Grow, in ml pro Liter. Die genauen Mengen für jede Woche stehen im jeweiligen Schema.", "Lowest to highest amount over the whole grow, in ml per liter. Exact amounts for every week are in each chart.")}{gal}</p>
+      <div class="tabelle-wrapper"><table class="schema-tabelle schema-fest"><thead><tr><th scope="col">{T("Dünger", "Nutrient")}</th>{kopf}</tr></thead><tbody>{zeilen}</tbody></table></div>
+      <div class="chip-links" style="margin-top:.8rem">{wochen}</div>
+    </section>
+
+    <section class="card">
+      <h2>{T("Was macht welcher Dünger?", "What does each nutrient do?")}</h2>
+      <ul>{produkte}</ul>
+      <p>{L(m["basis"], lang)}</p>
+    </section>
+
+    <section class="card">
+      <h2>{T("Tipps und typische Fehler", "Tips and common mistakes")}</h2>
+      <ul>{tipps}</ul>
+      <p style="margin-bottom:0"><a class="teilen-knopf" style="display:inline-block;text-decoration:none" href="{T("duenger-rechner.html", "nutrient-calculator.html")}">{T("Mengen im Dünger-Rechner ausrechnen →", "Work out amounts in the nutrient calculator →")}</a></p>
+    </section>
+{shop}
+    <section class="card faq">
+      <h2>{T("Häufige Fragen", "FAQ")}</h2>{faq_html}
+    </section>
+    <p><a href="{T("duengeschemata.html", "feeding-charts.html")}">{T("Alle Düngeschemata →", "All feeding charts →")}</a></p>
+    <script type="application/ld+json">
+{json.dumps(ld, ensure_ascii=False, indent=2)}
+    </script>
+  </main>
+
+  <footer>
+    {T('<a href="./">← Alle Rechner</a> · <a href="duengeschemata.html">Alle Düngeschemata</a><br><br>Grow-Rechner – Informationen für den legalen Eigenanbau gemäß Konsumcannabisgesetz (KCanG), ab 18 Jahren.<br>Alle Angaben ohne Gewähr.<br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="ueber-mich.html">Über mich</a>',
+       '<a href="./">← All calculators</a> · <a href="feeding-charts.html">All feeding charts</a><br><br>For adults only. Only grow where home cultivation is legal where you live. All information without guarantee.<br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a> · <a href="about.html">About</a>')}
+  </footer>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
+  <script src="{p}menue.js?v=52"></script>
+  <script src="{p}ui.js"></script>
+</body>
+</html>
+'''
+
+def marke_von(v, lang):
+    # Schlüssel der Marken-Übersicht zu einem Schema, falls es eine gibt
+    n = L(v["marke"], lang).lower()
+    return next((mk for mk, m in MARKEN.items() if m["marke"].lower() == n), None)
 
 def uebersicht(lang):
     en = lang == "en"; p = "../" if en else ""
@@ -222,7 +539,7 @@ def uebersicht(lang):
         if v["ohneDuenger"]: continue
         gruppen.setdefault(L(v["marke"], lang), []).append((k, v))
     bloecke = "".join(f'''
-      <section class="card"><h2>{E(m)}</h2><ul class="schema-liste">{"".join(f'<li><a href="{("feeding-chart-" if en else "duengeschema-") + k}.html">{E(L(v["titel"], lang))}</a> <small>{E(L(v["medium"], lang))}</small></li>' for k, v in l)}</ul></section>''' for m, l in gruppen.items())
+      <section class="card"><h2>{E(m)}</h2>{(lambda mk: f'<p style="margin-top:0"><a href="{("feeding-chart-" if en else "duengeschema-") + mk}.html">{("All " + E(m) + " charts compared →") if en else ("Alle " + E(m) + "-Schemata im Vergleich →")}</a></p>' if mk else "")(marke_von(l[0][1], lang))}<ul class="schema-liste">{"".join(f'<li><a href="{("feeding-chart-" if en else "duengeschema-") + k}.html">{E(L(v["titel"], lang))}</a> <small>{E(L(v["medium"], lang))}</small></li>' for k, v in l)}</ul></section>''' for m, l in gruppen.items())
     datei = "en/feeding-charts.html" if en else "duengeschemata.html"
     titel = "Feeding Charts of All Major Brands as Tables" if en else "Düngeschemata aller großen Marken als Tabelle"
     desc = ("Feeding charts from CANNA, BioBizz, Plagron, Athena, Terra Aquatica, Hesi, Advanced Nutrients and DutchPro as tables in ml per liter, every week, with converter." if en
@@ -243,7 +560,7 @@ def uebersicht(lang):
   <meta property="og:description" content="{E(desc)}">
   <meta property="og:url" content="https://grow-rechner.com/{datei}">
   <meta property="og:image" content="https://grow-rechner.com/vorschau/{"en-nutrient-calculator" if en else "duenger-rechner"}.jpg?v=4">
-  <link rel="stylesheet" href="{p}style.css?v=32">
+  <link rel="stylesheet" href="{p}style.css?v=33">
   <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="{p}manifest.webmanifest">
   <meta name="theme-color" content="#2f5e3b">
@@ -263,7 +580,7 @@ def uebersicht(lang):
     {'<a href="./">← All calculators</a><br><br>For adults only. All information without guarantee.<br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a>' if en else '<a href="./">← Alle Rechner</a><br><br>Grow-Rechner – Informationen für den legalen Eigenanbau gemäß KCanG, ab 18 Jahren. Alle Angaben ohne Gewähr.<br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a>'}
   </footer>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="{p}menue.js?v=44"></script>
+  <script src="{p}menue.js?v=52"></script>
   <script src="{p}ui.js"></script>
 </body>
 </html>
@@ -275,6 +592,10 @@ def main():
         if v["ohneDuenger"]: continue
         for lang in ("de", "en"):
             d, inhalt = seite(key, v, lang)
+            (ROOT / d).write_text(inhalt, encoding="utf-8"); dateien.append(d)
+    for mk, m in MARKEN.items():
+        for lang in ("de", "en"):
+            d, inhalt = marke_seite(mk, m, lang)
             (ROOT / d).write_text(inhalt, encoding="utf-8"); dateien.append(d)
     for lang in ("de", "en"):
         d, inhalt = uebersicht(lang)

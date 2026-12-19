@@ -19,7 +19,7 @@
     teaserTitel: "🌱 New: your daily Grow Guide",
     teaserText: "Enter your germination date and see every day what's due: topping, training, defoliating, checking trichomes. With a timeline of your whole grow.",
     start: "Germination date", typ: "Type", photo: "Photoperiod (indoor)", auto: "Autoflower (indoor)", photoOut: "Photoperiod outdoor", autoOut: "Autoflower outdoor", medium: "Medium", erde: "Soil", coco: "Coco", hydro: "Hydro",
-    los: "Start Grow Guide", heute: "Today in your grow", fertig: "done", alleFertig: "✅ All done for today. See you tomorrow!",
+    los: "Start Grow Guide", heute: "Today in your grow", fertig: "done", heuteErledigt: "Done today", alleFertig: "✅ All done for today. See you tomorrow!",
     umgestellt: "🌙 Switched to 12/12 today", einst: "⚙️ Settings", aus: "Hide guide", speichern: "Save", bluete: "Flower start (12/12)",
     mail: "", mailLink: "", zurRechner: "open", taeglich: "every day",
     hinweis: "Guide values for beginners. Every plant is different, so always look at your plant first.", geplant: "planned",
@@ -39,12 +39,14 @@
     trSchritte: ["Hang", "Dry", "Jar", "Cure"],
     verwalten: "Your grow", verwaltenZu: "⚙️ End or delete grow", verwaltenText: "Harvested or want to stop? End the grow here. Your diary stays saved.",
     loeschen: "🗑 Delete grow", loeschenFrage: "Delete this grow for good?", loeschenText: n => `The grow, its ${n} diary entr${n === 1 ? "y" : "ies"} and all photos will be deleted. This cannot be undone. If you only want to stop, use “End grow” instead.`,
+    ohnePlanTitel: n => `${n ? "“" + n + "”" : "This grow"} has no plan yet`, ohnePlanText: "Your diary entries are saved. Create a plan and the cockpit shows tasks, phases and dates for this grow.",
+    ohnePlanLos: "🌱 Create plan", ohnePlanLink: "start-grow.html?neu&projekt=",
     loeschenJa: "Yes, delete everything", geloeschtTitel: "Grow deleted", geloeschtText: n => `${n ? "“" + n + "”" : "Your grow"} has been deleted.`
   } : {
     teaserTitel: "🌱 Neu: Dein täglicher Grow-Guide",
     teaserText: "Keimdatum eintragen und jeden Tag sehen, was ansteht: toppen, herunterbinden, entlauben, Trichome prüfen. Mit Zeitstrahl über deinen ganzen Grow.",
     start: "Keimdatum", typ: "Art", photo: "Photoperiodisch (Indoor)", auto: "Autoflower (Indoor)", photoOut: "Photoperiodisch Outdoor", autoOut: "Autoflower Outdoor", medium: "Medium", erde: "Erde", coco: "Coco", hydro: "Hydro",
-    los: "Grow-Guide starten", heute: "Heute in deinem Grow", fertig: "erledigt", alleFertig: "✅ Alles erledigt für heute. Bis morgen!",
+    los: "Grow-Guide starten", heute: "Heute in deinem Grow", fertig: "erledigt", heuteErledigt: "Heute erledigt", alleFertig: "✅ Alles erledigt für heute. Bis morgen!",
     umgestellt: "🌙 Heute auf 12/12 umgestellt", einst: "⚙️ Einstellungen", aus: "Guide ausblenden", speichern: "Speichern", bluete: "Blütestart (12/12)",
     mail: "📬 Lieber jeden Morgen per Mail? Täglicher Grow-Guide per Mail", mailLink: "newsletter.html", zurRechner: "öffnen", taeglich: "täglich",
     hinweis: "Richtwerte für Einsteiger. Jede Pflanze ist anders, schau immer zuerst auf deine Pflanze.", geplant: "geplant",
@@ -64,6 +66,8 @@
     trSchritte: ["Aufhängen", "Trocknen", "Ins Glas", "Fermentieren"],
     verwalten: "Dein Grow", verwaltenZu: "⚙️ Grow beenden oder löschen", verwaltenText: "Geerntet oder willst du aufhören? Hier beendest du den Grow. Dein Tagebuch bleibt gespeichert.",
     loeschen: "🗑 Grow löschen", loeschenFrage: "Grow wirklich ganz löschen?", loeschenText: n => `Der Grow, ${n === 1 ? "sein Eintrag" : "seine " + n + " Einträge"} im Tagebuch und alle Fotos werden gelöscht. Das kann man nicht rückgängig machen. Willst du nur aufhören, nimm lieber „Grow beenden“.`,
+    ohnePlanTitel: n => `${n ? "„" + n + "“" : "Dieser Grow"} hat noch keinen Plan`, ohnePlanText: "Deine Tagebuch-Einträge sind gespeichert. Leg einen Plan an, dann zeigt das Cockpit Aufgaben, Phasen und Termine für diesen Grow.",
+    ohnePlanLos: "🌱 Plan anlegen", ohnePlanLink: "grow-starten.html?neu&projekt=",
     loeschenJa: "Ja, alles löschen", geloeschtTitel: "Grow gelöscht", geloeschtText: n => `${n ? "„" + n + "“" : "Dein Grow"} wurde gelöscht.`
   };
 
@@ -122,6 +126,7 @@
   .gg-liste .gg-tag{font-size:.7rem;font-weight:700;color:#3b7dd8;margin-left:.4rem;text-transform:uppercase;letter-spacing:.04em}
   .gg-liste .gg-skizze{margin-top:.5rem;background:#f4efe4;border-radius:12px;display:inline-block;padding:.3rem .6rem}
   .gg-liste li.gg-ok b,.gg-liste li.gg-ok p{opacity:.45;text-decoration:line-through}
+  .gg-erledigt{margin:0 1.2rem .3rem;font-size:.92rem}.gg-erledigt summary{cursor:pointer;color:var(--muted,#5d6559);font-weight:600;padding:.4rem 0}.gg-erledigt .gg-liste{padding:0}
   .gg-fuss{padding:.2rem 1.2rem 1.1rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
   .gg-fuss button{font-size:.85rem;padding:.45rem .8rem}
   .gg-fuss .gg-klein{background:none;border:0;color:var(--muted,#5d6559);text-decoration:underline;padding:.2rem;cursor:pointer}
@@ -255,6 +260,13 @@
         ${window.GROW_PROFIL && GROW_PROFIL.rueckgaengig && s.vorher ? `<button type="button" class="gg-klein" data-gg="rueck" style="background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer">${T.rueck}</button>` : ""}</div>`;
       return;
     }
+    if (s && s.ohnePlan) {   // Projekt gewechselt, dieser Tagebuch-Grow hat (noch) keinen Plan
+      spiegeln(null, 0);
+      karte.className = "gg";
+      karte.innerHTML = `<div class="gg-kopf gg-ohneplan"><small>Grow-Guide</small><h2>${T.ohnePlanTitel(sicher(s.name || ""))}</h2><p>${T.ohnePlanText}</p></div>
+        <div class="gg-fertig-knoepfe"><a class="teilen-knopf" href="${T.ohnePlanLink}${encodeURIComponent(s.projekt || "")}">${T.ohnePlanLos}</a><a class="zuruecksetzen" href="${T.tagebuchLink}">${T.tagebuch}</a></div>`;
+      return;
+    }
     if (s && s.an === false) {
       spiegeln(null, 0);
       karte.className = "";
@@ -279,22 +291,28 @@
     const erledigt = s.erledigt || {};
     const aufgaben = r.aufgaben.filter(a => !(a.einmal && erledigt[a.id] && erledigt[a.id] !== heute));
     const ok = a => erledigt[a.id] === heute || (a.einmal && erledigt[a.id]);
-    const liste = aufgaben.map(a => `<li class="${ok(a) ? "gg-ok" : ""}"><input type="checkbox" data-id="${a.id}"${ok(a) ? " checked" : ""} aria-label="${sicher(a.titel)} ${T.fertig}">
+    // Erledigte Aufgaben wandern in „Heute erledigt“ (zugeklappt), offen bleibt nur, was noch zu tun ist
+    const eintrag = a => `<li class="${ok(a) ? "gg-ok" : ""}"><input type="checkbox" data-id="${a.id}"${ok(a) ? " checked" : ""} aria-label="${sicher(a.titel)} ${T.fertig}">
       <div><b>${sicher(a.titel)}</b>${a.taeglich ? `<span class="gg-tag">${T.taeglich}</span>` : ""}<p>${sicher(a.text)}${a.link ? ` <a href="${a.link}">${T.zurRechner} →</a>` : ""}</p>
-      ${a.skizze ? `<div class="gg-skizze">${GROWGUIDE.skizze(a.skizze, EN ? "en" : "de")}</div>` : ""}</div></li>`).join("");
-    const alleFertig = aufgaben.length && aufgaben.every(ok);
+      ${a.skizze ? `<div class="gg-skizze">${GROWGUIDE.skizze(a.skizze, EN ? "en" : "de")}</div>` : ""}</div></li>`;
+    const liste = aufgaben.filter(a => !ok(a)).map(eintrag).join("");
+    const fertigListe = aufgaben.filter(ok);
+    const eigeneOffen = window.EIGENE_AUFGABEN ? EIGENE_AUFGABEN.offen() : 0;
+    const alleFertig = aufgaben.length && aufgaben.every(ok) && !eigeneOffen;
     const giess = giessBlock(s);
-    spiegeln(s, aufgaben.filter(a => !ok(a)).length + (giess.faellig ? 1 : 0));
+    spiegeln(s, aufgaben.filter(a => !ok(a)).length + eigeneOffen + (giess.faellig ? 1 : 0));
     karte.innerHTML = `<div class="gg-kopf"><small>${T.heute}</small><h2>${sicher(r.tagText)}</h2><p>${sicher(r.ernteText)}${s.bluete || s.auto || s.outdoor ? "" : ` (${T.geplant})`}${s.outdoor ? " · 🌤 Outdoor" : ""}</p>
         <div class="gg-zeit">${balken}<i class="gg-pin" style="left:calc(${pin}% - 2px)"></i></div>
         <div class="gg-leg">${leg}</div></div>
       ${giess.html}
       ${alleFertig ? `<p class="gg-alle">${T.alleFertig}</p>` : ""}
-      <ul class="gg-liste">${liste}</ul>
+      ${liste ? `<ul class="gg-liste">${liste}</ul>` : ""}
+      ${fertigListe.length ? `<details class="gg-erledigt"><summary>✓ ${T.heuteErledigt} (${fertigListe.length})</summary><ul class="gg-liste">${fertigListe.map(eintrag).join("")}</ul></details>` : ""}
+      <div id="ggEigene"></div>
       <div class="gg-fuss">${!s.auto && !s.outdoor && !s.bluete && r.tage >= 21 ? `<button type="button" data-gg="umgestellt">${T.umgestellt}</button>` : ""}
         <button type="button" class="gg-klein" data-gg="einst">${T.einst}</button><button type="button" class="gg-klein" data-gg="aus">${T.aus}</button>
 </div>
-      ${window.GROW_PROFIL && GROW_PROFIL.beenden ? `<details class="gg-verwalten" id="ggVerwalten"${location.hash === "#ggPlatz" ? " open" : ""}><summary>${T.verwaltenZu}</summary><p>${T.verwaltenText}</p>
+      ${window.GROW_PROFIL && GROW_PROFIL.beenden ? `<details class="gg-verwalten" id="ggVerwalten"${/^#gg(Platz|Verwalten)$/.test(location.hash) ? " open" : ""}><summary>${T.verwaltenZu}</summary><p>${T.verwaltenText}</p>
         <div class="gg-knoepfe"><button type="button" class="gg-ende-knopf" data-gg="ende">${T.beenden}</button><button type="button" class="gg-loesch-knopf" data-gg="loesch">${T.loeschen}</button></div></details>` : ""}
       <div class="gg-ende" id="ggEnde" hidden role="group" aria-labelledby="ggEndeTitel"><h3 id="ggEndeTitel">${T.beendenFrage}</h3><p>${T.beendenText}</p>
         <div class="gg-wahl"><label><input type="radio" name="ggGrund" value="ernte" checked> ${T.ernte}</label><label><input type="radio" name="ggGrund" value="abbruch"> ${T.abbruch}</label></div>
@@ -305,6 +323,7 @@
       <div id="ggEinst" hidden>${formular(s)}<div class="gg-fuss"><button type="button" data-gg="speichern">${T.speichern}</button></div></div>
       ${pushHtml()}${T.mailLink ? `<a class="gg-mail" href="${T.mailLink}">${T.mail} →</a>` : ""}
       <p class="gg-hinweis">${T.hinweis}</p>`;
+    if (window.EIGENE_AUFGABEN) EIGENE_AUFGABEN.zeichnen();
   }
 
   karte.addEventListener("change", e => {
@@ -350,5 +369,13 @@
     else if (k === "rueck" && window.GROW_PROFIL) { GROW_PROFIL.rueckgaengig(); zeichne(); }
     else if (k === "wieder") { schreiben({ ...(s || {}), an: true }); zeichne(); }
   });
+  window.GROW_GUIDE_NEU = zeichne;   // eigene-aufgaben.js lässt neu zeichnen (Zähler, „alles erledigt“)
   zeichne();
+})();
+
+// „Grow beenden“ direkt ansteuern: heute.html#ggVerwalten (Cockpit-Kachel, Tagebuch, Assistent)
+(function () {
+  const auf = () => { if (location.hash !== "#ggVerwalten") return; const d = document.getElementById("ggVerwalten"); if (!d) return; d.open = true; setTimeout(() => d.scrollIntoView({ block: "center", behavior: "smooth" }), 80); };
+  window.addEventListener("hashchange", auf); window.addEventListener("load", auf);
+  document.addEventListener("click", e => { const a = e.target.closest && e.target.closest('a[href="#ggVerwalten"]'); if (a && location.hash === "#ggVerwalten") { e.preventDefault(); auf(); } });
 })();

@@ -1,7 +1,7 @@
 // ============================================================
 // GROW-RECHNER – Cockpit (heute.html / en/today.html), DE + EN
 // Ergänzt den Grow-Guide um:
-//   • Schnellzugriff: die häufigsten Handgriffe mit einem Tipp (Tagebuch, Dünger, Diagnose, Termine, Angaben)
+//   • Schnellzugriff: die häufigsten Handgriffe mit einem Tipp (Foto, Eintrag, Messwerte, Termin, Rechner, Dünger, Diagnose, Angaben)
 //   • „Passt gerade“: die Werkzeuge, die in der aktuellen Phase wirklich helfen, mit einem Satz warum
 // Liest grow-rechner:guide und grow-rechner:profil, braucht grow-guide-kern.js (GROWGUIDE).
 // Schreibt nur bei „📷 Foto von heute“ (Tagebuch-Eintrag) und beim Schließen der Einführung (grow-rechner:cockpit-tour).
@@ -50,13 +50,17 @@
     ernte: "erntezeit-rechner.html", trocknen: "trocknungs-rechner.html", waage: "topf-waage.html", gelb: "gelbtafel-zaehler.html", wetter: "zelt-wetter.html", waechter: "zeltwaechter.html",
   })[n];
 
+  // Etappe 2: Eintrag, Messwerte, Termin, Rechner direkt erreichbar („Termin“ öffnet das Formular „Eigene Aufgabe“, cockpit-verlauf.js)
   const SCHNELL = [
-    ["📝", t("Eintrag", "Log entry"), L("tagebuch")],
+    ["📝", t("Eintrag", "Log entry"), L("tagebuch") + "#eNotiz"],
+    ["🌡️", t("Messwerte", "Readings"), L("tagebuch") + "#eTemp"],
+    trocknet ? null : ["📌", t("Termin", "Add date"), "#cvTermine", "termin"],
+    ["🧮", t("Rechner", "Calculators"), EN ? "calculators.html" : "rechner.html"],
     trocknet ? null : ["🧪", t("Dünger heute", "Feed today"), L("duenger")],
     ["🔍", t("Problem?", "Problem?"), L("diagnose")],
-    ["📅", t("Termine", "Dates"), L("meingrow")],
     indoor && p.waechter ? ["📱", t("Zeltwächter", "Tent guard"), L("waechter")] : null,
     ["✏️", t("Angaben / neu", "Details / new"), L("start")],
+    trocknet ? null : ["🏁", t("Beenden", "End grow"), "#ggVerwalten"],
   ].filter(Boolean);
 
   // Werkzeuge je Phase: [Symbol, Name, warum jetzt, Seite]
@@ -89,7 +93,7 @@
   karte.id = "cockpit";
   karte.innerHTML = `
     <h2 style="margin-top:0">⚡ ${t("Schnellzugriff", "Quick access")}</h2>
-    <div class="ck-schnell"><label class="ck-foto"><input type="file" accept="image/*" capture="environment" hidden><span aria-hidden="true">📷</span>${t("Foto von heute", "Today's photo")}</label>${SCHNELL.map(([sym, name, href]) => `<a href="${href}"><span aria-hidden="true">${sym}</span>${name}</a>`).join("")}</div>
+    <div class="ck-schnell"><label class="ck-foto"><input type="file" accept="image/*" capture="environment" hidden><span aria-hidden="true">📷</span>${t("Foto von heute", "Today's photo")}</label>${SCHNELL.map(([sym, name, href, cv]) => `<a href="${href}"${cv ? ` data-cv="${cv}"` : ""}><span aria-hidden="true">${sym}</span>${name}</a>`).join("")}</div>
     <p class="ck-info" role="status" hidden></p>
     <h2 class="ck-unter">🧰 ${t("Passt gerade", "Useful right now")} <small>${r.phase.name}</small></h2>
     <ul class="ck-werkzeuge">${liste.map(([sym, name, warum, ziel]) => `<li><a href="${L(ziel)}"><span aria-hidden="true">${sym}</span><b>${name}</b><small>${warum}</small></a></li>`).join("")}</ul>`;

@@ -20,7 +20,7 @@ S = {
    l_eintragnotiz="Notiz", ph_notiz="z. B. auf 12/12 umgestellt, Pflanze 2 hochgebunden, leichte Krallen an den Blättern …", l_foto="📷 Foto hinzufügen", speichern="+ Eintrag speichern",
    k_verlauf="Verlauf", l_vergleich="Vergleichen mit",
    k_liste="Einträge", k_sicher="Sichern & übertragen",
-   sicher_p="Deine Daten liegen nur in diesem Browser. Mach ab und zu eine Sicherung, vor allem vor einem Handywechsel oder wenn du den Browserverlauf löschst.",
+   sicher_p="Deine Daten liegen nur in diesem Browser. Mach ab und zu eine Sicherung, vor allem vor einem Handywechsel oder wenn du den Browserverlauf löschst. Hier sicherst du nur das Tagebuch. Alles auf einmal, auch Grow-Plan, Vorrat und Einstellungen: <a href=\"datensicherung.html\">Datensicherung</a>.",
    export="⬇ Sicherung herunterladen", export_fotos="mit Fotos (größere Datei)", import_="⬆ Sicherung laden", csv="⬇ Als Tabelle (CSV) exportieren",
    k_ctrl="📥 Messdaten vom Controller", ctrl_p="Du hast einen Controller mit App, z. B. VIVOSUN GrowHub? Exportier die Messdaten als CSV-Datei und lad sie hier hoch. Daraus werden Tageswerte für Temperatur, Luftfeuchte und VPD in deinem Grow, mit Minimum und Maximum. Die Datei bleibt auf deinem Gerät.",
    ctrl_knopf="📥 CSV-Datei wählen", ctrl_sensor="Welcher Sensor hängt im Zelt?", ctrl_ok="Übernehmen",
@@ -46,7 +46,7 @@ S = {
    l_eintragnotiz="Note", ph_notiz="e.g. switched to 12/12, tied down plant 2, slight clawing …", l_foto="📷 Add photo", speichern="+ Save entry",
    k_verlauf="Trend", l_vergleich="Compare with",
    k_liste="Entries", k_sicher="Back up & transfer",
-   sicher_p="Your data lives only in this browser. Make a backup now and then, especially before switching phones or clearing your browser data.",
+   sicher_p="Your data lives only in this browser. Make a backup now and then, especially before switching phones or clearing your browser data. This saves the diary only. Everything at once, including grow plan, stock and settings: <a href=\"backup.html\">Backup</a>.",
    export="⬇ Download backup", export_fotos="include photos (larger file)", import_="⬆ Load backup", csv="⬇ Export as table (CSV)",
    k_ctrl="📥 Sensor data from your controller", ctrl_p="Got a controller with an app, e.g. VIVOSUN GrowHub? Export the sensor data as a CSV file and upload it here. It becomes daily values for temperature, humidity and VPD in your grow, with minimum and maximum. The file stays on your device.",
    ctrl_knopf="📥 Choose CSV file", ctrl_sensor="Which sensor is inside the tent?", ctrl_ok="Import",
@@ -104,7 +104,7 @@ def seite(s):
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="https://grow-rechner.com/vorschau/{"en-index" if en else "index"}.jpg?v=4">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="{p}style.css?v=32">
+  <link rel="stylesheet" href="{p}style.css?v=33">
   <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
   <link rel="icon" href="{p}favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
@@ -123,6 +123,7 @@ def seite(s):
 
   <main>
     <div class="tb-grows" id="growListe"></div>
+    <p class="nur-grow" style="margin:-.3rem 0 1rem;font-size:.9rem;display:flex;gap:1rem;flex-wrap:wrap"><a href="{"today.html" if en else "heute.html"}#ggVerwalten">🏁 {"End grow" if en else "Grow beenden"}</a><a href="{"start-grow.html" if en else "grow-starten.html"}?aendern">✏️ {"Change details" if en else "Angaben ändern"}</a></p>
 
     <section class="card" id="leer" hidden>
       <h2>{s["leer_h"]}</h2>
@@ -147,23 +148,26 @@ def seite(s):
         <div id="zielFelder"><div class="tabelle-wrapper"><table class="info-tabelle tb-zieltabelle">{zielkopf}{ziele}</table></div>
         <p class="ideal" id="zielInfo" style="font-size:.85rem"></p></div>
       </details>
-      <p style="margin:1rem 0 0"><button type="button" class="zuruecksetzen" id="gLoeschen">🗑 {s["loeschen"]}</button></p>
+      <p style="margin:1rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center"><a class="teilen-knopf" href="{"today.html" if en else "heute.html"}#ggVerwalten">🏁 {"End grow (harvested or cancelled)" if en else "Grow beenden (geerntet oder abgebrochen)"}</a> <button type="button" class="zuruecksetzen" id="gLoeschen">🗑 {s["loeschen"]}</button></p>
     </section>
 
     <section class="card nur-grow" data-reiter="heute">
       <h2>{s["k_eintrag"]} <small class="ideal" id="ePhase" style="font-size:.9rem;font-weight:600"></small></h2>
-      <div class="eingaben">
+      <div class="eingaben tb-form">
         <div><label for="eDatum">{s["l_datum"]}</label><input id="eDatum" type="date"></div>
+        <div><label for="eWasser">{s["l_wasser"]}</label><input id="eWasser" type="number" step="0.1" inputmode="decimal"></div>
         <div><label for="eTemp">{s["l_temp"]}</label><input id="eTemp" type="number" step="0.1" inputmode="decimal"></div>
         <div><label for="eRf">{s["l_rf"]}</label><input id="eRf" type="number" step="1" inputmode="decimal"></div>
-        <div><label for="eVersatz">{s["l_versatz"]}</label><input id="eVersatz" type="number" step="0.5" value="2" inputmode="decimal"></div>
-        <div><label>{s["l_vpd"]}</label><div class="tb-vpd" id="eVpd">–</div></div>
         <div><label for="eEc">{s["l_ec"]}</label><input id="eEc" type="number" step="0.1" inputmode="decimal"></div>
         <div><label for="ePh">{s["l_ph"]}</label><input id="ePh" type="number" step="0.1" inputmode="decimal"></div>
-        <div><label for="ePpfd">{s["l_ppfd"]}</label><input id="ePpfd" type="number" step="10" inputmode="decimal"></div>
-        <div><label for="eWasser">{s["l_wasser"]}</label><input id="eWasser" type="number" step="0.1" inputmode="decimal"></div>
-        <div id="ePflanzeBox" hidden><label for="ePflanze">{"Plant" if en else "Pflanze"}</label><select id="ePflanze" class="kein-segment"></select></div>
-        <div style="grid-column:1 / -1"><label for="eNotiz">{s["l_eintragnotiz"]}</label><textarea id="eNotiz" rows="3" maxlength="2000" placeholder="{s["ph_notiz"]}"></textarea></div>
+        <div class="tb-voll"><span class="tb-vpd-zeile">{s["l_vpd"]}: <b class="tb-vpd" id="eVpd">–</b></span></div>
+        <div id="ePflanzeBox" class="tb-voll" hidden><label for="ePflanze">{"Plant" if en else "Pflanze"}</label><select id="ePflanze" class="kein-segment"></select></div>
+        <div class="tb-voll"><label for="eNotiz">{s["l_eintragnotiz"]}</label><textarea id="eNotiz" rows="3" maxlength="2000" placeholder="{s["ph_notiz"]}"></textarea></div>
+        <details class="tb-voll tb-mehr"><summary>{"More values: leaf temperature, PPFD" if en else "Mehr Werte: Blatt-Temperatur, PPFD"}</summary>
+          <div class="tb-form" style="margin-top:.7rem">
+            <div><label for="eVersatz">{s["l_versatz"]}</label><input id="eVersatz" type="number" step="0.5" value="2" inputmode="decimal"></div>
+            <div><label for="ePpfd">{s["l_ppfd"]}</label><input id="ePpfd" type="number" step="10" inputmode="decimal"></div>
+          </div></details>
       </div>
       <div id="eCheck" class="tb-check"></div>
       <p style="margin:1rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
@@ -384,7 +388,7 @@ def seite(s):
   <script src="{p}grow-teilen.js?v=1"></script>
   <script src="{p}qrcode.js"></script>
   <script src="{p}nfc-topf.js?v=1"></script>
-  <script src="{p}tagebuch.js?v=15"></script>
+  <script src="{p}tagebuch.js?v=16"></script>
   <script src="{p}tagebuch-extras.js?v=1"></script>
   <script src="{p}zeitraffer.js?v=1"></script>
   <script src="{p}grow-jahr.js?v=1"></script>
@@ -393,9 +397,10 @@ def seite(s):
   <script src="{p}waechter-tagebuch.js?v=2"></script>
   <script src="{p}sprach-eintrag.js?v=1"></script>
   <script src="{p}lockout.js?v=1"></script>
+  <script src="{p}tagebuch-ordnung.js?v=2"></script>
   <script src="{p}tagebuch-reiter.js?v=1"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="{p}menue.js?v=44"></script>
+  <script src="{p}menue.js?v=52"></script>
 </body>
 </html>
 '''

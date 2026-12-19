@@ -29,13 +29,21 @@
   // Neuer Grow: Ausstattung vom letzten Grow übernehmen, Grow-Daten frisch
   function neuerGrow() {
     p = { ...STANDARD };
-    if (alt) ["ort", "zelt", "breite", "tiefe", "hoehe", "watt", "medium", "bewaesserung", "duenger", "duengerName", "plz", "giessAlle", "push", "waechter"].forEach(k => { if (alt[k] != null) p[k] = alt[k]; });
+    // Ausstattung: vom aktiven Grow, sonst vom zuletzt geparkten Projekt (grow-rechner:projekte)
+    let vorlage = alt;
+    if (!vorlage) try {
+      const P = JSON.parse(localStorage.getItem("grow-rechner:projekte") || "null");
+      const pl = P && P.plaene ? Object.values(P.plaene).filter(x => x && x.profil).sort((a, b) => (b.zeit || 0) - (a.zeit || 0))[0] : null;
+      vorlage = pl ? pl.profil : null;
+    } catch (e) {}
+    if (vorlage) ["ort", "zelt", "breite", "tiefe", "hoehe", "watt", "medium", "bewaesserung", "duenger", "duengerName", "plz", "giessAlle", "push", "waechter"].forEach(k => { if (vorlage[k] != null) p[k] = vorlage[k]; });
     vonUrl(p);
+    projektAusUrl(p);
     modus = "neu"; schritt = 0;
   }
   // Vorausfüllen aus dem Link, z. B. vom Setup-Planer: ?ort=indoor&typ=auto&zelt=80x80&breite=80&tiefe=80&hoehe=160&watt=240&medium=erde
   const URL_FELDER = ["ort", "typ", "zelt", "medium", "breite", "tiefe", "hoehe", "watt", "start"];
-  const ausUrl = URL_FELDER.some(k => q.has(k));
+  const ausUrl = URL_FELDER.some(k => q.has(k)) || q.has("projekt");
   function vonUrl(z) {
     const w = { ort: ["indoor", "outdoor"], typ: ["photo", "auto"], zelt: ["60x60", "80x80", "100x100", "120x120", "eigene"], medium: ["erde", "coco", "hydro"] };
     Object.keys(w).forEach(k => { if (w[k].includes(q.get(k))) z[k] = q.get(k); });
@@ -46,6 +54,18 @@
     if (/^\d{4}-\d{2}-\d{2}$/.test(st || "") && st <= heute() && (new Date(heute()) - new Date(st)) / 864e5 < 300) {
       z.start = st; z._stand = st === heute() ? "heute" : "laeuft";
     }
+  }
+  // Plan für einen schon vorhandenen Tagebuch-Grow anlegen (Cockpit „Plan anlegen“): ?neu&projekt=<growId>
+  function projektAusUrl(z) {
+    const gid = q.get("projekt"); if (!gid) return;
+    try {
+      const D = JSON.parse(localStorage.getItem("grow-rechner:tagebuch2") || "null");
+      const g = D && Array.isArray(D.grows) && D.grows.find(x => x.id === gid && !x.ende);
+      if (!g) return;
+      z.growId = g.id; if (g.name) z.name = g.name; if (g.genetik) z.genetik = g.genetik;
+      if (["erde", "coco", "hydro"].includes(g.medium)) z.medium = g.medium;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(g.start || "") && g.start <= heute()) { z.start = g.start; z._stand = g.start === heute() ? "heute" : "laeuft"; }
+    } catch (e) {}
   }
   function aendern() { p = { ...STANDARD, ...alt, _stand: "laeuft" }; modus = "aendern"; schritt = 0; }
 
@@ -213,7 +233,9 @@
         <button type="button" class="ga-wahl" data-start="neu"><span class="ga-sym" aria-hidden="true">🌱</span><b>${t("Neuen Grow anlegen", "Set up a new grow")}</b>
           <small>${t("Deine Ausstattung ist schon eingetragen", "Your equipment is already filled in")}</small></button>
         <button type="button" class="ga-wahl" data-start="aendern"><span class="ga-sym" aria-hidden="true">✏️</span><b>${t("Angaben ändern", "Change details")}</b>
-          <small>${esc(alt.name || t("Mein Grow", "My grow"))}${tag > 0 ? " · " + t("Tag", "day") + " " + tag : ""}</small></button></div>
+          <small>${esc(alt.name || t("Mein Grow", "My grow"))}${tag > 0 ? " · " + t("Tag", "day") + " " + tag : ""}</small></button>
+        <a class="ga-wahl" href="${EN ? "today.html" : "heute.html"}#ggVerwalten" style="text-decoration:none"><span class="ga-sym" aria-hidden="true">🏁</span><b>${t("Grow beenden", "End grow")}</b>
+          <small>${t("Geerntet oder abgebrochen", "Harvested or cancelled")}</small></a></div>
       <p class="ga-hilfe">${t("Dein bisheriger Grow bleibt im Tagebuch, auch wenn du einen neuen anlegst.", "Your current grow stays in the diary, even if you set up a new one.")}</p>`;
     nachZeichnen();
   }

@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=32">
+  <link rel="stylesheet" href="style.css?v=33">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -36,6 +36,7 @@
 
   <main>
     <div class="tb-grows" id="growListe"></div>
+    <p class="nur-grow" style="margin:-.3rem 0 1rem;font-size:.9rem;display:flex;gap:1rem;flex-wrap:wrap"><a href="heute.html#ggVerwalten">🏁 Grow beenden</a><a href="grow-starten.html?aendern">✏️ Angaben ändern</a></p>
 
     <section class="card" id="leer" hidden>
       <h2>Noch kein Grow angelegt</h2>
@@ -60,23 +61,26 @@
         <div id="zielFelder"><div class="tabelle-wrapper"><table class="info-tabelle tb-zieltabelle"><tr><th></th><th>Wachstum</th><th>Blüte</th></tr><tr><th>EC</th><td><input type="number" step="any" inputmode="decimal" data-ziel="veg.ec.0" placeholder="von" aria-label="EC Wachstum von"><input type="number" step="any" inputmode="decimal" data-ziel="veg.ec.1" placeholder="bis" aria-label="EC Wachstum bis"></td><td><input type="number" step="any" inputmode="decimal" data-ziel="bluete.ec.0" placeholder="von" aria-label="EC Blüte von"><input type="number" step="any" inputmode="decimal" data-ziel="bluete.ec.1" placeholder="bis" aria-label="EC Blüte bis"></td></tr><tr><th>pH</th><td><input type="number" step="any" inputmode="decimal" data-ziel="veg.ph.0" placeholder="von" aria-label="pH Wachstum von"><input type="number" step="any" inputmode="decimal" data-ziel="veg.ph.1" placeholder="bis" aria-label="pH Wachstum bis"></td><td><input type="number" step="any" inputmode="decimal" data-ziel="bluete.ph.0" placeholder="von" aria-label="pH Blüte von"><input type="number" step="any" inputmode="decimal" data-ziel="bluete.ph.1" placeholder="bis" aria-label="pH Blüte bis"></td></tr><tr><th>VPD (kPa)</th><td><input type="number" step="any" inputmode="decimal" data-ziel="veg.vpd.0" placeholder="von" aria-label="VPD (kPa) Wachstum von"><input type="number" step="any" inputmode="decimal" data-ziel="veg.vpd.1" placeholder="bis" aria-label="VPD (kPa) Wachstum bis"></td><td><input type="number" step="any" inputmode="decimal" data-ziel="bluete.vpd.0" placeholder="von" aria-label="VPD (kPa) Blüte von"><input type="number" step="any" inputmode="decimal" data-ziel="bluete.vpd.1" placeholder="bis" aria-label="VPD (kPa) Blüte bis"></td></tr><tr><th>PPFD</th><td><input type="number" step="any" inputmode="decimal" data-ziel="veg.ppfd.0" placeholder="von" aria-label="PPFD Wachstum von"><input type="number" step="any" inputmode="decimal" data-ziel="veg.ppfd.1" placeholder="bis" aria-label="PPFD Wachstum bis"></td><td><input type="number" step="any" inputmode="decimal" data-ziel="bluete.ppfd.0" placeholder="von" aria-label="PPFD Blüte von"><input type="number" step="any" inputmode="decimal" data-ziel="bluete.ppfd.1" placeholder="bis" aria-label="PPFD Blüte bis"></td></tr><tr><th>Temp (°C)</th><td><input type="number" step="any" inputmode="decimal" data-ziel="veg.temp.0" placeholder="von" aria-label="Temp (°C) Wachstum von"><input type="number" step="any" inputmode="decimal" data-ziel="veg.temp.1" placeholder="bis" aria-label="Temp (°C) Wachstum bis"></td><td><input type="number" step="any" inputmode="decimal" data-ziel="bluete.temp.0" placeholder="von" aria-label="Temp (°C) Blüte von"><input type="number" step="any" inputmode="decimal" data-ziel="bluete.temp.1" placeholder="bis" aria-label="Temp (°C) Blüte bis"></td></tr><tr><th>Luftfeuchte (%)</th><td><input type="number" step="any" inputmode="decimal" data-ziel="veg.rf.0" placeholder="von" aria-label="Luftfeuchte (%) Wachstum von"><input type="number" step="any" inputmode="decimal" data-ziel="veg.rf.1" placeholder="bis" aria-label="Luftfeuchte (%) Wachstum bis"></td><td><input type="number" step="any" inputmode="decimal" data-ziel="bluete.rf.0" placeholder="von" aria-label="Luftfeuchte (%) Blüte von"><input type="number" step="any" inputmode="decimal" data-ziel="bluete.rf.1" placeholder="bis" aria-label="Luftfeuchte (%) Blüte bis"></td></tr></table></div>
         <p class="ideal" id="zielInfo" style="font-size:.85rem"></p></div>
       </details>
-      <p style="margin:1rem 0 0"><button type="button" class="zuruecksetzen" id="gLoeschen">🗑 Grow löschen</button></p>
+      <p style="margin:1rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center"><a class="teilen-knopf" href="heute.html#ggVerwalten">🏁 Grow beenden (geerntet oder abgebrochen)</a> <button type="button" class="zuruecksetzen" id="gLoeschen">🗑 Grow löschen</button></p>
     </section>
 
     <section class="card nur-grow" data-reiter="heute">
       <h2>Neuer Eintrag <small class="ideal" id="ePhase" style="font-size:.9rem;font-weight:600"></small></h2>
-      <div class="eingaben">
+      <div class="eingaben tb-form">
         <div><label for="eDatum">Datum</label><input id="eDatum" type="date"></div>
+        <div><label for="eWasser">Gegossen (Liter)</label><input id="eWasser" type="number" step="0.1" inputmode="decimal"></div>
         <div><label for="eTemp">Temperatur (°C)</label><input id="eTemp" type="number" step="0.1" inputmode="decimal"></div>
         <div><label for="eRf">Luftfeuchte (%)</label><input id="eRf" type="number" step="1" inputmode="decimal"></div>
-        <div><label for="eVersatz">Blatt kühler um (°C)</label><input id="eVersatz" type="number" step="0.5" value="2" inputmode="decimal"></div>
-        <div><label>VPD</label><div class="tb-vpd" id="eVpd">–</div></div>
         <div><label for="eEc">EC (mS/cm)</label><input id="eEc" type="number" step="0.1" inputmode="decimal"></div>
         <div><label for="ePh">pH</label><input id="ePh" type="number" step="0.1" inputmode="decimal"></div>
-        <div><label for="ePpfd">PPFD (µmol/m²/s)</label><input id="ePpfd" type="number" step="10" inputmode="decimal"></div>
-        <div><label for="eWasser">Gegossen (Liter)</label><input id="eWasser" type="number" step="0.1" inputmode="decimal"></div>
-        <div id="ePflanzeBox" hidden><label for="ePflanze">Pflanze</label><select id="ePflanze" class="kein-segment"></select></div>
-        <div style="grid-column:1 / -1"><label for="eNotiz">Notiz</label><textarea id="eNotiz" rows="3" maxlength="2000" placeholder="z. B. auf 12/12 umgestellt, Pflanze 2 hochgebunden, leichte Krallen an den Blättern …"></textarea></div>
+        <div class="tb-voll"><span class="tb-vpd-zeile">VPD: <b class="tb-vpd" id="eVpd">–</b></span></div>
+        <div id="ePflanzeBox" class="tb-voll" hidden><label for="ePflanze">Pflanze</label><select id="ePflanze" class="kein-segment"></select></div>
+        <div class="tb-voll"><label for="eNotiz">Notiz</label><textarea id="eNotiz" rows="3" maxlength="2000" placeholder="z. B. auf 12/12 umgestellt, Pflanze 2 hochgebunden, leichte Krallen an den Blättern …"></textarea></div>
+        <details class="tb-voll tb-mehr"><summary>Mehr Werte: Blatt-Temperatur, PPFD</summary>
+          <div class="tb-form" style="margin-top:.7rem">
+            <div><label for="eVersatz">Blatt kühler um (°C)</label><input id="eVersatz" type="number" step="0.5" value="2" inputmode="decimal"></div>
+            <div><label for="ePpfd">PPFD (µmol/m²/s)</label><input id="ePpfd" type="number" step="10" inputmode="decimal"></div>
+          </div></details>
       </div>
       <div id="eCheck" class="tb-check"></div>
       <p style="margin:1rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
@@ -268,7 +272,7 @@
 
     <section class="card" data-reiter="technik">
       <h2>Sichern & übertragen</h2>
-      <p class="ideal" style="margin-top:0">Deine Daten liegen nur in diesem Browser. Mach ab und zu eine Sicherung, vor allem vor einem Handywechsel oder wenn du den Browserverlauf löschst.</p>
+      <p class="ideal" style="margin-top:0">Deine Daten liegen nur in diesem Browser. Mach ab und zu eine Sicherung, vor allem vor einem Handywechsel oder wenn du den Browserverlauf löschst. Hier sicherst du nur das Tagebuch. Alles auf einmal, auch Grow-Plan, Vorrat und Einstellungen: <a href="datensicherung.html">Datensicherung</a>.</p>
       <p style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
         <button type="button" class="teilen-knopf" id="export">⬇ Sicherung herunterladen</button>
         <label style="font-size:.9rem"><input type="checkbox" id="exportFotos"> mit Fotos (größere Datei)</label>
@@ -348,7 +352,7 @@
   <script src="grow-teilen.js?v=1"></script>
   <script src="qrcode.js"></script>
   <script src="nfc-topf.js?v=1"></script>
-  <script src="tagebuch.js?v=15"></script>
+  <script src="tagebuch.js?v=16"></script>
   <script src="tagebuch-extras.js?v=1"></script>
   <script src="zeitraffer.js?v=1"></script>
   <script src="grow-jahr.js?v=1"></script>
@@ -357,8 +361,9 @@
   <script src="waechter-tagebuch.js?v=2"></script>
   <script src="sprach-eintrag.js?v=1"></script>
   <script src="lockout.js?v=1"></script>
+  <script src="tagebuch-ordnung.js?v=2"></script>
   <script src="tagebuch-reiter.js?v=1"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
-  <script src="menue.js?v=44"></script>
+  <script src="menue.js?v=52"></script>
 </body>
 </html>

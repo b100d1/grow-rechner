@@ -43,16 +43,22 @@ def inhalt(en):
     </div>
     </details>
     <script src="{p}grow-guide-kern.js?v=3"></script>
-    <script src="{p}grow-profil.js?v=3"></script>
-    <script src="{p}grow-guide.js?v=10"></script>
+    <script src="{p}grow-profil.js?v=4"></script>
+    <script src="{p}eigene-aufgaben.js?v=1"></script>
+    <script src="{p}berechnungen.js?v=1"></script>
+    <script src="{p}grow-guide.js?v=13"></script>
   <script src="{p}ernte-countdown.js?v=1"></script>
   <script src="{p}grow-zwilling.js?v=1"></script>
     <script src="{p}guide-push.js?v=3"></script>
-    <script src="{p}grow-willkommen.js?v=6"></script>
-    <script src="{p}cockpit.js?v=3"></script>
+    <script src="{p}grow-willkommen.js?v=7"></script>
+    <script src="{p}cockpit.js?v=5"></script>
     <script src="{p}cockpit-extras.js?v=1"></script>
+    <script src="{p}cockpit-pflanze.js?v=3"></script>
+    <script src="{p}cockpit-verlauf.js?v=1"></script>
     {'<script src="../einheiten.js?v=1"></script>' if en else ''}
-    <script src="{p}zelt-jetzt.js?v=3"></script>'''
+    <script src="{p}zelt-jetzt.js?v=4"></script>
+    <script src="{p}projekte.js?v=1"></script>
+    <script src="{p}cockpit-ordnung.js?v=2"></script>'''
 
 
 SEITEN = [

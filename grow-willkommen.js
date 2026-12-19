@@ -46,7 +46,7 @@
       ${naechste.length ? `<h3 class="gw-unter">${t("Noch ein Schritt", "One more step")}</h3><p class="gw-knoepfe">${naechste.join(" ")}</p>` : ""}
       <p class="gw-fuss"><a href="${L.start}?aendern">✏️ ${t("Angaben ändern", "Change details")}</a><button type="button" class="zuruecksetzen" data-gw="zu">${t("Alles klar", "Got it")}</button></p>`;
     try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
-  } else if (!guide || (!guide.an && !guide.beendet && !guide.geloescht)) {   // nach „Grow beenden/löschen“ zeigt grow-guide.js seine eigene Karte
+  } else if (!guide || (!guide.an && !guide.beendet && !guide.geloescht && !guide.ohnePlan)) {   // nach „Grow beenden/löschen“ und bei Projekt ohne Plan zeigt grow-guide.js seine eigene Karte
     karte.innerHTML = `<h2 style="margin-top:0">🚀 ${t("Neu hier? In 2 Minuten eingerichtet", "New here? Set up in 2 minutes")}</h2>
       <p style="margin-top:0">${t("Beantworte ein paar einfache Fragen zu Zelt, Lampe, Dünger und Start. Danach sind Grow-Guide, Tagebuch und alle Rechner passend eingerichtet.", "Answer a few simple questions about tent, light, nutrients and start. Then the grow guide, diary and all calculators are set up to match.")}</p>
       <p style="margin-bottom:0"><a class="teilen-knopf" href="${L.start}">${t("Grow starten", "Start your grow")} →</a></p>
