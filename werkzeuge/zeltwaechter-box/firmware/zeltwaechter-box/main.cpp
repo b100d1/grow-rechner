@@ -32,7 +32,7 @@
 #include "esp_camera.h"
 #include "wurzeln.h"
 
-#define FW_VERSION "1.0"
+#define FW_VERSION "1.1"
 static const char *SERVER = "https://grow-rechner-fern.grow-rechner-ki.workers.dev";
 static const uint32_t WERTE_ALLE = 5 * 60 * 1000UL;     // Messwerte senden
 static const uint32_t FOTO_ALLE = 10 * 60 * 1000UL;     // Foto senden (Server erlaubt ab 9 Min.)
@@ -186,9 +186,10 @@ bool lichtMessen(uint8_t a, float &l) {
 }
 void sensorenSuchen() {
   // ESP32-CAM: 14/15, ESP32 DevKit: 21/22. Der erste Bus mit einem bekannten Sensor gewinnt.
+  // SDA und SCL vertauscht gesteckt ist der häufigste Fehler, darum auch andersherum probieren.
   // Läuft die Kamera, sind 21/22 Kamera-Leitungen und dürfen nicht angefasst werden.
-  const int busse[][2] = {{14, 15}, {21, 22}};
-  for (int i = 0; i < (kamera ? 1 : 2); i++) {
+  const int busse[][2] = {{14, 15}, {15, 14}, {21, 22}, {22, 21}};
+  for (int i = 0; i < (kamera ? 2 : 4); i++) {
     const int *b = busse[i];
     Wire.end();
     if (!Wire.begin(b[0], b[1], 100000)) continue;
@@ -259,15 +260,31 @@ int senden(const String &pfad, const char *typ, const uint8_t *daten, size_t n) 
   http.end();
   return code;
 }
+String gemeldeteSensoren = "";
+String sensorenText() {
+  if (sdaPin < 0) return cfg.en ? "No sensors found: check the wires to 3V3, GND, IO14 and IO15." : "Keine Sensoren gefunden: Kabel an 3V3, GND, IO14 und IO15 prüfen.";
+  String n = klimaName();
+  if (lichtAdr) n += n.length() ? " + BH1750" : "BH1750";
+  String t = (cfg.en ? "Sensors: " : "Sensoren: ") + n;
+  if (klimaTyp == KEIN) t += cfg.en ? " (climate sensor missing)" : " (Klima-Sensor fehlt)";
+  if (!lichtAdr) t += cfg.en ? " (light sensor missing)" : " (Lichtsensor fehlt)";
+  if (sdaPin == 15) t += cfg.en ? ". SDA and SCL are swapped, it works anyway." : ". SDA und SCL sind vertauscht, geht trotzdem.";
+  return t;
+}
 void werteSenden() {
   String j = "{\"id\":" + jsonText(cfg.id) + ",\"key\":" + jsonText(cfg.key) +
              ",\"temp\":" + zahl(temp, 1) + ",\"rh\":" + zahl(rh, 1) + ",\"lux\":" + zahl(lux, 0) +
              ",\"licht\":" + (isnan(lux) ? "null" : (lux >= LICHT_AN_LUX ? "true" : "false")) +
              ",\"fw\":\"" FW_VERSION "\"";
-  if (startMeldung) j += String(",\"meldung\":") + jsonText(cfg.en ? "Box started (power was off or restart)" : "Box gestartet (Strom war weg oder Neustart)");
+  // Welche Sensoren die Box gefunden hat, steht als Meldung im Fernblick: beim Start und wenn es sich ändert
+  String sens = sensorenText();
+  String meldung = "";
+  if (startMeldung) meldung = String(cfg.en ? "Box started (power was off or restart). " : "Box gestartet (Strom war weg oder Neustart). ") + sens;
+  else if (sens != gemeldeteSensoren) meldung = sens;
+  if (meldung.length()) j += String(",\"meldung\":") + jsonText(meldung);
   j += "}";
   int code = senden("/geraet", "application/json", (const uint8_t *)j.c_str(), j.length());
-  if (code == 200 || code == 429) { startMeldung = false; letzterErfolg = millis(); fehlerInFolge = 0; status = "ok"; }
+  if (code == 200 || code == 429) { startMeldung = false; gemeldeteSensoren = sens; letzterErfolg = millis(); fehlerInFolge = 0; status = "ok"; }
   else if (code == 403 || code == 400) { fehlerInFolge = 0; status = "schluessel"; }   // falscher Kopplungscode: Neustart hilft nicht
   else { fehlerInFolge++; status = "fehler " + String(code); }
 }
