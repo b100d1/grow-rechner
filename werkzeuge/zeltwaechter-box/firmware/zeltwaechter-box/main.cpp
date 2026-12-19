@@ -32,7 +32,7 @@
 #include "esp_camera.h"
 #include "wurzeln.h"
 
-#define FW_VERSION "1.2"
+#define FW_VERSION "1.3"
 static const char *SERVER = "https://grow-rechner-fern.grow-rechner-ki.workers.dev";
 static const uint32_t WERTE_ALLE = 5 * 60 * 1000UL;     // Messwerte senden
 static const uint32_t FOTO_ALLE = 10 * 60 * 1000UL;     // Foto senden (Server erlaubt ab 9 Min.)
@@ -188,6 +188,10 @@ int busFehler = 0;                                 // wie oft der I2C-Bus gar ni
 String fremdeAdressen;                             // Geräte, die antworten, aber kein bekannter Sensor sind
 bool busProbieren(int sda, int scl) {
   Wire.end();
+  // Ohne Sensor-Widerstände zieht nichts die Leitungen hoch. Liegt ein Stift auf LOW (z. B. IO4 am Blitz),
+  // hängt dort kein Sensor: überspringen, sonst wartet jede Abfrage bis zum Timeout und die Box reagiert nicht.
+  pinMode(sda, INPUT_PULLUP); pinMode(scl, INPUT_PULLUP); delay(2);
+  if (digitalRead(sda) == LOW || digitalRead(scl) == LOW) return false;
   if (!Wire.begin(sda, scl, 100000)) { busFehler++; return false; }
   Wire.setTimeOut(20);
   klimaTyp = KEIN; klimaAdr = 0; lichtAdr = 0;
@@ -205,26 +209,26 @@ bool busProbieren(int sda, int scl) {
       if (antwortet(a)) fremdeAdressen += " 0x" + String(a, HEX) + " (IO" + sda + "/IO" + scl + ")";
   return false;
 }
-void sensorenSuchen() {
+void sensorenSuchen(bool ueberall) {
   // ESP32-CAM: richtig ist SDA an IO14, SCL an IO15. Kabel landen aber leicht einen Stift daneben
   // oder vertauscht. Darum alle freien Stifte der Leiste in allen Paaren durchprobieren.
-  // Nicht angefasst werden: IO0 und IO16 (Kamera, Speicher), IO1/IO3 (USB), alles von der Kamera.
+  // Nicht angefasst werden: IO4 (Blitz), IO0 und IO16 (Kamera, Speicher), IO1/IO3 (USB), alles von der Kamera.
   busFehler = 0; fremdeAdressen = "";
   bool gefunden = false;
   if (kamera) {
-    const int stifte[] = {14, 15, 13, 12, 2, 4};
+    const int stifte[] = {14, 15, 13, 12, 2};      // IO4 ist der Blitz: nie anfassen
     if (busProbieren(14, 15) || busProbieren(15, 14)) gefunden = true;
-    for (int a : stifte) for (int b : stifte)
+    if (ueberall) for (int a : stifte) for (int b : stifte)
       if (!gefunden && a != b && !((a == 14 && b == 15) || (a == 15 && b == 14))) gefunden = busProbieren(a, b);
   } else {
     gefunden = busProbieren(21, 22) || busProbieren(22, 21) || busProbieren(14, 15) || busProbieren(15, 14);
   }
   if (!gefunden) { Wire.end(); sdaPin = sclPin = -1; }
-  if (kamera && sdaPin != 4 && sclPin != 4) { pinMode(4, OUTPUT); digitalWrite(4, LOW); }   // Blitz aus
+  if (kamera) { pinMode(4, OUTPUT); digitalWrite(4, LOW); }   // Blitz sicher aus
 }
 const char *klimaName() { return klimaTyp == SHT3X ? "SHT3x" : klimaTyp == SHT4X ? "SHT4x" : klimaTyp == AHTX0 ? "AHT" : ""; }
 void messen() {
-  if (sdaPin < 0) sensorenSuchen();                 // Sensor erst später angesteckt?
+  if (sdaPin < 0) sensorenSuchen(false);                 // Sensor erst später angesteckt?
   float t, h, l;
   bool ok = false;
   if (klimaTyp == SHT3X || klimaTyp == SHT4X) ok = shtMessen(klimaAdr, klimaTyp == SHT4X, t, h);
@@ -279,9 +283,9 @@ int senden(const String &pfad, const char *typ, const uint8_t *daten, size_t n) 
 String gemeldeteSensoren = "";
 String sensorenText() {
   if (sdaPin < 0) {
-    String t = cfg.en ? (kamera ? "No sensors found (searched IO2, IO4, IO12 to IO15). Check the wires to 3V3, GND, IO14 and IO15."
+    String t = cfg.en ? (kamera ? "No sensors found (searched IO2, IO12 to IO15). Check the wires to 3V3, GND, IO14 and IO15."
                                 : "No sensors found: check the wires to 3V3, GND, SDA and SCL.")
-                      : (kamera ? "Keine Sensoren gefunden (IO2, IO4, IO12 bis IO15 durchsucht). Kabel an 3V3, GND, IO14 und IO15 prüfen."
+                      : (kamera ? "Keine Sensoren gefunden (IO2, IO12 bis IO15 durchsucht). Kabel an 3V3, GND, IO14 und IO15 prüfen."
                                 : "Keine Sensoren gefunden: Kabel an 3V3, GND, SDA und SCL prüfen.");
     if (busFehler) t += String(cfg.en ? " I2C start failed " : " I2C-Start fehlgeschlagen: ") + busFehler + "x.";
     if (fremdeAdressen.length()) t += String(cfg.en ? " Unknown device:" : " Unbekanntes Gerät:") + fremdeAdressen;
@@ -450,7 +454,7 @@ void setup() {
   ladeEinstellungen();
   kamera = kameraStarten();
   digitalWrite(4, LOW);
-  sensorenSuchen();
+  sensorenSuchen(true);                            // beim Start alle Stifte, später nur IO14/IO15
   messen();
   WiFi.persistent(false);
   WiFi.setHostname("zeltwaechter-box");
