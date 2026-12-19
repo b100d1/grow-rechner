@@ -28,11 +28,10 @@
 #include <Preferences.h>
 #include <HTTPClient.h>
 #include <NetworkClientSecure.h>
-#include <Wire.h>
 #include "esp_camera.h"
 #include "wurzeln.h"
 
-#define FW_VERSION "1.3"
+#define FW_VERSION "1.4"
 static const char *SERVER = "https://grow-rechner-fern.grow-rechner-ki.workers.dev";
 static const uint32_t WERTE_ALLE = 5 * 60 * 1000UL;     // Messwerte senden
 static const uint32_t FOTO_ALLE = 10 * 60 * 1000UL;     // Foto senden (Server erlaubt ab 9 Min.)
@@ -120,21 +119,60 @@ int sdaPin = -1, sclPin = -1;
 float temp = NAN, rh = NAN, lux = NAN;
 uint32_t letzteMessung = 0;
 
-bool antwortet(uint8_t a) { Wire.beginTransmission(a); return Wire.endTransmission() == 0; }
+// ---------- I2C per Hand (Software-I2C) ----------
+// Bewusst ohne den I2C-Treiber des ESP32: Der läuft auf der ESP32-CAM neben dem Kamera-Treiber nicht
+// zuverlässig. Die Sensoren sind langsam, ~50 kHz von Hand reichen dicke. Die Platinen haben eigene Pull-ups.
+int bSda = -1, bScl = -1;
+inline void losLassen(int p) { pinMode(p, INPUT_PULLUP); }
+inline void ziehen(int p) { digitalWrite(p, LOW); pinMode(p, OUTPUT); }
+inline void warte() { delayMicroseconds(5); }
+void sclLos() { losLassen(bScl); for (int i = 0; i < 2000 && !digitalRead(bScl); i++) delayMicroseconds(1); }  // Clock-Stretching
+void i2cStart() { losLassen(bSda); sclLos(); warte(); ziehen(bSda); warte(); ziehen(bScl); warte(); }
+void i2cStop() { ziehen(bSda); warte(); sclLos(); warte(); losLassen(bSda); warte(); }
+bool i2cByteSenden(uint8_t b) {
+  for (int i = 7; i >= 0; i--) {
+    if ((b >> i) & 1) losLassen(bSda); else ziehen(bSda);
+    warte(); sclLos(); warte(); ziehen(bScl);
+  }
+  losLassen(bSda); warte(); sclLos(); warte();
+  bool ack = digitalRead(bSda) == LOW;
+  ziehen(bScl); warte();
+  return ack;
+}
+uint8_t i2cByteLesen(bool weiter) {
+  uint8_t b = 0;
+  losLassen(bSda);
+  for (int i = 0; i < 8; i++) { warte(); sclLos(); warte(); b = (b << 1) | (digitalRead(bSda) ? 1 : 0); ziehen(bScl); }
+  if (weiter) ziehen(bSda); else losLassen(bSda);   // ACK = weiterlesen, NACK = letztes Byte
+  warte(); sclLos(); warte(); ziehen(bScl); losLassen(bSda); warte();
+  return b;
+}
+bool i2cSchreiben(uint8_t a, const uint8_t *d, int n) {
+  if (bSda < 0) return false;
+  i2cStart();
+  bool ok = i2cByteSenden(a << 1);
+  for (int i = 0; ok && i < n; i++) ok = i2cByteSenden(d[i]);
+  i2cStop();
+  return ok;
+}
+bool antwortet(uint8_t a) { return i2cSchreiben(a, nullptr, 0); }
 uint8_t crc8(const uint8_t *d, int n) {          // Sensirion-CRC (Polynom 0x31, Start 0xFF)
   uint8_t c = 0xFF;
   for (int i = 0; i < n; i++) { c ^= d[i]; for (int b = 0; b < 8; b++) c = (c & 0x80) ? (c << 1) ^ 0x31 : (c << 1); }
   return c;
 }
 bool lese(uint8_t a, uint8_t *buf, int n) {
-  if (Wire.requestFrom(a, (uint8_t)n) != n) return false;
-  for (int i = 0; i < n; i++) buf[i] = Wire.read();
-  return true;
+  if (bSda < 0) return false;
+  i2cStart();
+  bool ok = i2cByteSenden((a << 1) | 1);
+  for (int i = 0; ok && i < n; i++) buf[i] = i2cByteLesen(i < n - 1);
+  i2cStop();
+  return ok;
 }
 bool schreibe(uint8_t a, std::initializer_list<uint8_t> bytes) {
-  Wire.beginTransmission(a);
-  for (uint8_t b : bytes) Wire.write(b);
-  return Wire.endTransmission() == 0;
+  uint8_t d[4]; int n = 0;
+  for (uint8_t b : bytes) if (n < 4) d[n++] = b;
+  return i2cSchreiben(a, d, n);
 }
 bool shtMessen(uint8_t a, bool sht4, float &t, float &h) {
   if (sht4 ? !schreibe(a, {0xFD}) : !schreibe(a, {0x24, 0x00})) return false;
@@ -184,16 +222,19 @@ bool lichtMessen(uint8_t a, float &l) {
   }
   return true;
 }
-int busFehler = 0;                                 // wie oft der I2C-Bus gar nicht starten wollte
+int busFehler = 0;                                 // wie oft eine Leitung auf LOW lag
+String tiefeStifte;                                // Stifte, die auf LOW liegen (Kurzschluss?)
 String fremdeAdressen;                             // Geräte, die antworten, aber kein bekannter Sensor sind
 bool busProbieren(int sda, int scl) {
-  Wire.end();
-  // Ohne Sensor-Widerstände zieht nichts die Leitungen hoch. Liegt ein Stift auf LOW (z. B. IO4 am Blitz),
-  // hängt dort kein Sensor: überspringen, sonst wartet jede Abfrage bis zum Timeout und die Box reagiert nicht.
+  // Liegt ein Stift dauerhaft auf LOW, kann dort kein Sensor hängen (I2C-Leitungen ruhen auf HIGH).
   pinMode(sda, INPUT_PULLUP); pinMode(scl, INPUT_PULLUP); delay(2);
-  if (digitalRead(sda) == LOW || digitalRead(scl) == LOW) return false;
-  if (!Wire.begin(sda, scl, 100000)) { busFehler++; return false; }
-  Wire.setTimeOut(20);
+  if (digitalRead(sda) == LOW || digitalRead(scl) == LOW) {
+    busFehler++;                                   // merken: Hinweis auf Kurzschluss nach GND
+    if (tiefeStifte.indexOf("IO" + String(sda) + " ") < 0 && digitalRead(sda) == LOW) tiefeStifte += "IO" + String(sda) + " ";
+    if (tiefeStifte.indexOf("IO" + String(scl) + " ") < 0 && digitalRead(scl) == LOW) tiefeStifte += "IO" + String(scl) + " ";
+    return false;
+  }
+  bSda = sda; bScl = scl;
   klimaTyp = KEIN; klimaAdr = 0; lichtAdr = 0;
   float t, h;
   for (uint8_t a : {0x44, 0x45}) {
@@ -213,7 +254,7 @@ void sensorenSuchen(bool ueberall) {
   // ESP32-CAM: richtig ist SDA an IO14, SCL an IO15. Kabel landen aber leicht einen Stift daneben
   // oder vertauscht. Darum alle freien Stifte der Leiste in allen Paaren durchprobieren.
   // Nicht angefasst werden: IO4 (Blitz), IO0 und IO16 (Kamera, Speicher), IO1/IO3 (USB), alles von der Kamera.
-  busFehler = 0; fremdeAdressen = "";
+  busFehler = 0; fremdeAdressen = ""; tiefeStifte = "";
   bool gefunden = false;
   if (kamera) {
     const int stifte[] = {14, 15, 13, 12, 2};      // IO4 ist der Blitz: nie anfassen
@@ -223,7 +264,7 @@ void sensorenSuchen(bool ueberall) {
   } else {
     gefunden = busProbieren(21, 22) || busProbieren(22, 21) || busProbieren(14, 15) || busProbieren(15, 14);
   }
-  if (!gefunden) { Wire.end(); sdaPin = sclPin = -1; }
+  if (!gefunden) { bSda = bScl = -1; sdaPin = sclPin = -1; }
   if (kamera) { pinMode(4, OUTPUT); digitalWrite(4, LOW); }   // Blitz sicher aus
 }
 const char *klimaName() { return klimaTyp == SHT3X ? "SHT3x" : klimaTyp == SHT4X ? "SHT4x" : klimaTyp == AHTX0 ? "AHT" : ""; }
@@ -287,7 +328,7 @@ String sensorenText() {
                                 : "No sensors found: check the wires to 3V3, GND, SDA and SCL.")
                       : (kamera ? "Keine Sensoren gefunden (IO2, IO12 bis IO15 durchsucht). Kabel an 3V3, GND, IO14 und IO15 prüfen."
                                 : "Keine Sensoren gefunden: Kabel an 3V3, GND, SDA und SCL prüfen.");
-    if (busFehler) t += String(cfg.en ? " I2C start failed " : " I2C-Start fehlgeschlagen: ") + busFehler + "x.";
+    if (tiefeStifte.length()) t += String(cfg.en ? " Stuck LOW: " : " Liegt auf LOW: ") + tiefeStifte;
     if (fremdeAdressen.length()) t += String(cfg.en ? " Unknown device:" : " Unbekanntes Gerät:") + fremdeAdressen;
     return t;
   }
