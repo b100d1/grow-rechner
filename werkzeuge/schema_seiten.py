@@ -77,6 +77,102 @@ def beispiel_faq(key, v, lang):
                  else "Yes, all amounts are per liter of water. Enter your water amount above and the table converts it for your can or reservoir.")))
     return faq
 
+# Zusatz-Inhalte für einzelne Schemata (eigener Text, mehr FAQ, eigener Titel). Für Seiten, die bei Google anziehen.
+ZUSATZ = {
+    "biobizz-allmix": {
+        "titel": {"de": "BioBizz All-Mix Düngeschema: alle Wochen in ml pro Liter",
+                  "en": "BioBizz All-Mix Feeding Schedule & Chart (ml/L + gal)"},
+        "h1": {"de": "BioBizz All-Mix Düngeschema", "en": "BioBizz All-Mix feeding schedule & chart"},
+        "desc": {"de": "BioBizz All-Mix Düngeschema für vorgedüngte Erde: Bio-Grow, Bio-Bloom und Top-Max Woche für Woche in ml pro Liter, Tabelle für 10 Liter, pH 6,2 bis 6,5 und typische Fehler.",
+                 "en": "BioBizz All-Mix feeding schedule for pre-fertilized soil: Bio-Grow, Bio-Bloom and Top-Max week by week in ml per liter and per gallon, pH 6.2 to 6.5, and common mistakes."},
+        "text": {
+            "de": """
+    <section class="card">
+      <h2>So düngst du in All-Mix</h2>
+      <p>All-Mix ist die <strong>stärker vorgedüngte Erde</strong> von BioBizz. Darin stecken unter anderem Wurmhumus und Guano. Deshalb ist das Schema hier sanfter als bei Light-Mix: <strong>Bio-Grow bleibt die ganze Zeit bei 1 ml pro Liter</strong>, in Light-Mix steigt es auf 2 bis 4 ml. Alg-A-Mic ist im All-Mix-Schema gar nicht vorgesehen.</p>
+      <ul>
+        <li><strong>Woche 1:</strong> nur Root-Juice für die Wurzeln. Die Erde reicht als Nahrung.</li>
+        <li><strong>Woche 2:</strong> Bio-Grow mit 1 ml pro Liter dazu.</li>
+        <li><strong>Ab der Blüte:</strong> Bio-Bloom steigt langsam von 1 auf 4 ml, Top-Max kommt mit 1 ml dazu und geht am Ende auf 4 ml.</li>
+        <li><strong>Letzte Woche:</strong> nur Wasser.</li>
+      </ul>
+      <p>Bei Autoflowern oder einer jungen, schwachen Pflanze lieber mit der Hälfte anfangen. Biologische Dünger wirken langsam: Was du zu viel gibst, bleibt länger in der Erde.</p>
+    </section>
+{tabelle}
+    <section class="card">
+      <h2>Typische Fehler mit All-Mix</h2>
+      <ul>
+        <li><strong>Zu früh düngen:</strong> In frischer All-Mix haben junge Pflanzen genug Nahrung. Dunkelgrüne Blätter mit krallenartig nach unten gebogenen Spitzen zeigen zu viel Stickstoff. Mehr dazu bei <a href="diagnose-stickstoff-ueberschuss.html">Stickstoff-Überschuss</a>.</li>
+        <li><strong>Das Light-Mix-Schema nehmen:</strong> Dann bekommt die Pflanze doppelt so viel Bio-Grow. Braune, trockene Spitzen zeigen <a href="diagnose-ueberduengung.html">Überdüngung</a>.</li>
+        <li><strong>Zu nass halten:</strong> Biologische Erde braucht Luft. Erst gießen, wenn der Topf deutlich leichter ist. Der <a href="giess-rechner.html">Gieß-Rechner</a> hilft bei der Menge.</li>
+        <li><strong>pH vergessen:</strong> Auch bei Bio-Dünger den pH zum Schluss auf 6,2 bis 6,5 bringen. Mehr im <a href="ratgeber-ph-wert.html">Ratgeber pH-Wert</a>.</li>
+        <li><strong>In Autopot oder Hydro nutzen:</strong> Bio-Dünger verstopfen Schläuche und Ventile. Dort nur mineralisch düngen.</li>
+      </ul>
+    </section>""",
+            "en": """
+    <section class="card">
+      <h2>How to feed in All-Mix</h2>
+      <p>All-Mix is BioBizz's <strong>heavier pre-fertilized soil</strong>. It contains worm castings and guano, among other things. That's why its chart is gentler than the Light-Mix one: <strong>Bio-Grow stays at 1 ml per liter the whole time</strong>, while in Light-Mix it climbs to 2 to 4 ml. Alg-A-Mic isn't part of the All-Mix chart at all.</p>
+      <ul>
+        <li><strong>Week 1:</strong> only Root-Juice for the roots. The soil does the feeding.</li>
+        <li><strong>Week 2:</strong> add Bio-Grow at 1 ml per liter (about 3.8 ml per gallon).</li>
+        <li><strong>From flower on:</strong> Bio-Bloom rises slowly from 1 to 4 ml per liter, Top-Max starts at 1 ml and goes up to 4 ml at the end.</li>
+        <li><strong>Last week:</strong> plain water only.</li>
+      </ul>
+      <p>With autoflowers or a young, weak plant, start at half strength. Organic nutrients work slowly: whatever you overfeed stays in the soil longer.</p>
+    </section>
+{tabelle}
+    <section class="card">
+      <h2>Common All-Mix mistakes</h2>
+      <ul>
+        <li><strong>Feeding too early:</strong> fresh All-Mix has enough food for young plants. Dark green leaves with tips clawing down mean too much nitrogen. See <a href="diagnosis-nitrogen-toxicity.html">nitrogen toxicity</a>.</li>
+        <li><strong>Using the Light-Mix chart:</strong> your plant then gets twice the Bio-Grow. Brown, crispy tips are a sign of <a href="diagnosis-nutrient-burn.html">nutrient burn</a>.</li>
+        <li><strong>Keeping it too wet:</strong> organic soil needs air. Water only when the pot feels clearly lighter. The <a href="watering-calculator.html">watering calculator</a> helps with the amount.</li>
+        <li><strong>Skipping pH:</strong> even with organic nutrients, bring the pH to 6.2 to 6.5 at the end. More in the <a href="guide-ph.html">pH guide</a>.</li>
+        <li><strong>Using it in Autopot or hydro:</strong> organic nutrients clog lines and valves. Use mineral nutrients there.</li>
+      </ul>
+    </section>""",
+        },
+        "faq": {
+            "de": [
+                ("Ab wann düngen in BioBizz All-Mix?", "In der ersten Woche nur Root-Juice, ab Woche 2 Bio-Grow mit 1 ml pro Liter. Laut BioBizz erst düngen, wenn die Pflanze 10 bis 15 cm groß ist oder 2 bis 4 Blattpaare hat. Bei Autoflowern ruhig eine Woche länger warten."),
+                ("Was ist der Unterschied zwischen All-Mix und Light-Mix?", "All-Mix ist stärker vorgedüngt. Deshalb bleibt Bio-Grow bei 1 ml pro Liter, in Light-Mix steigt es bis auf 4 ml. Bio-Bloom und Top-Max sind in beiden Schemata gleich. Hier geht es zum <a href=\"duengeschema-biobizz-lightmix.html\">Light-Mix Düngeschema</a>."),
+                ("Brauche ich Fish-Mix, wenn ich Bio-Grow nehme?", "Nein. Fish-Mix kann laut BioBizz Bio-Grow in der Wachstumsphase ersetzen. Spätestens zur Blüte zu Bio-Grow wechseln. Beides zusammen ist nicht nötig."),
+                ("Wie oft düngen in All-Mix?", "Das Schema gilt pro Gießen. In der Erde reicht es oft, jedes zweite Mal mit Dünger zu gießen und dazwischen nur Wasser zu geben. Das ist sicherer als zu viel."),
+            ],
+            "en": [
+                ("When do I start feeding in BioBizz All-Mix?", "Week 1 is Root-Juice only, Bio-Grow at 1 ml per liter (about 3.8 ml per gallon) starts in week 2. BioBizz recommends feeding once the plant is 10 to 15 cm (4 to 6 in) tall or has 2 to 4 sets of leaves. With autoflowers, waiting one more week is fine."),
+                ("All-Mix vs Light-Mix: what's the difference?", "All-Mix is more heavily pre-fertilized. That's why Bio-Grow stays at 1 ml per liter, while in Light-Mix it goes up to 4 ml. Bio-Bloom and Top-Max are the same in both charts. See the <a href=\"feeding-chart-biobizz-lightmix.html\">Light-Mix feeding chart</a>."),
+                ("Do I need Fish-Mix if I use Bio-Grow?", "No. According to BioBizz, Fish-Mix can replace Bio-Grow during veg. Switch to Bio-Grow by flower at the latest. You don't need both."),
+                ("How often should I feed in All-Mix?", "The chart is per watering. In soil it's often enough to feed every second watering and give plain water in between. That's safer than overfeeding."),
+                ("How much is 1 ml per liter in teaspoons per gallon?", "1 ml per liter is about 3.8 ml per gallon, which is roughly 3/4 of a teaspoon per gallon. 4 ml per liter is about 15 ml per gallon, or 1 tablespoon per gallon."),
+            ],
+        },
+    },
+}
+
+def zusatz_tabelle(key, v, lang):
+    # Fertige Mengen der Hauptdünger: EN pro Gallone, DE für eine 10-Liter-Kanne
+    en = lang == "en"; fak = 3.785 if en else 10
+    haupt = [p for p in v["produkte"] if not p["optional"]]
+    zeilen = ""
+    for i, w in enumerate(v["wochen"]):
+        werte = []
+        for p in haupt:
+            x = wert(p["ml"][i], "hart")
+            if isinstance(x, list): x = (x[0] + x[1]) / 2
+            werte.append(zahl(round(x * fak, 1), lang) if isinstance(x, (int, float)) and x else "–")
+        zeilen += f"<tr><th scope=\"row\">{E(L(w, lang))}</th>" + "".join(f"<td>{z}</td>" for z in werte) + "</tr>"
+    kopf = "".join(f"<th scope=\"col\">{E(p['name'])}</th>" for p in haupt)
+    h2 = "Amounts per gallon (US)" if en else "Fertig gerechnet für eine 10-Liter-Kanne"
+    info = ("ml per 1 US gallon (3.79 liters) of water, main nutrients only. 5 ml is about 1 teaspoon." if en
+            else "ml für 10 Liter Wasser, nur die Hauptdünger. Die Zusätze stehen oben in der großen Tabelle.")
+    return f'''    <section class="card">
+      <h2>{h2}</h2>
+      <p class="ideal" style="text-align:left;margin-top:0">{info}</p>
+      <div class="tabelle-wrapper"><table class="schema-tabelle schema-fest"><thead><tr><th scope="col">{"Week" if en else "Woche"}</th>{kopf}</tr></thead><tbody>{zeilen}</tbody></table></div>
+    </section>'''
+
 def seite(key, v, lang):
     en = lang == "en"; p = "../" if en else ""
     titel = L(v["titel"], lang); marke = L(v["marke"], lang); medium = L(v["medium"], lang)
@@ -91,6 +187,10 @@ def seite(key, v, lang):
         t_seite = f"{titel} Feed Chart"
     desc = (f"Komplettes {titel} Düngeschema als Tabelle: alle Wochen mit ml pro Liter{', EC' if v['ec'] else ''}{' und pH' if v['ph'] else ''}. Mit Umrechner für deine Gießkanne oder deinen Tank."
             if not en else f"{titel} feed chart and feeding schedule: every week in ml per liter and per gallon{', EC' if v['ec'] else ''}{' and pH' if v['ph'] else ''}, with a converter for your watering can or reservoir.")
+    zu = ZUSATZ.get(key, {})
+    if zu:
+        t_seite = L(zu["titel"], lang); desc = L(zu["desc"], lang)
+    zusatz_html = L(zu["text"], lang).replace("{tabelle}", zusatz_tabelle(key, v, lang)) if zu else ""
     wasserwahl = ""
     if v["wasser"]:
         wasserwahl = (f'<div><label for="wasser">{"Wasser" if not en else "Water"}</label><select id="wasser"><option value="hart">{"Leitungswasser (hart)" if not en else "Tap water (hard)"}</option><option value="weich">{"Weich / Osmose" if not en else "Soft / RO"}</option></select></div>')
@@ -104,7 +204,7 @@ def seite(key, v, lang):
     wochen_html = "".join(f'<a class="chip-link" href="{("feeding-chart-%s-week-%d" if en else "duengeschema-%s-woche-%d") % (key, n + 1)}.html">{E(L(v["wochen"][i], lang))}</a>' for n, i in enumerate(mit))
     gleiche_html = "".join(f'<li><a href="{("feeding-chart-" if en else "duengeschema-") + k}.html">{E(L(x["titel"], lang))}</a> <small>({E(L(x["medium"], lang))})</small></li>' for k, x in gleiche)
     rechner = f'{p if not en else ""}{"duenger-rechner.html" if not en else "nutrient-calculator.html"}?vorlage={key}'
-    faq = beispiel_faq(key, v, lang)
+    faq = beispiel_faq(key, v, lang) + (zu["faq"][lang] if zu else [])
     faq_html = "".join(f"\n      <details><summary>{E(q)}</summary><p>{a}</p></details>" for q, a in faq)
     strip = lambda t: html.unescape(__import__("re").sub("<[^>]+>", "", t))
     ld = {"@context": "https://schema.org", "@graph": [
@@ -149,7 +249,7 @@ def seite(key, v, lang):
   </nav>
   <header>
     <p class="ideal" style="margin:0 0 .3rem"><a href="{T("duengeschemata.html", "feeding-charts.html")}">{T("Düngeschemata", "Feeding charts")}</a> › {E(marke)}</p>
-    <h1>{E(titel)}: {T("Düngeschema", "feed chart & feeding schedule")}</h1>
+    <h1>{E(L(zu["h1"], lang)) if zu else E(titel) + ": " + T("Düngeschema", "feed chart & feeding schedule")}</h1>
     <p>{T(f"Alle Wochen auf einen Blick, in ml pro Liter{', mit EC' if v['ec'] else ''}. Für {E(medium)}. Trag deine Wassermenge ein, dann rechnet die Tabelle auf deine Kanne oder deinen Tank um.",
           f"Every week at a glance, in ml per liter{', with EC' if v['ec'] else ''}. For {E(medium)}. Enter your water amount in liters (1 gallon = 3.79 liters) and the table converts it for your can or reservoir. Each week also has its own page with amounts per gallon.")}</p>
   </header>
@@ -166,7 +266,7 @@ def seite(key, v, lang):
       <p style="margin-bottom:0"><a class="teilen-knopf" style="display:inline-block;text-decoration:none" href="{rechner}">{T("Mit deiner Woche im Dünger-Rechner öffnen →", "Open in the nutrient calculator →")}</a>
       <button type="button" class="zuruecksetzen" onclick="window.print()">{T("🖨 Tabelle drucken", "🖨 Print chart")}</button></p>
     </section>
-
+{zusatz_html}
     <section class="card">
       <h2>{T("Gut zu wissen", "Good to know")}</h2>
       <ul>{hinweise}<li>{T("Jeden Dünger einzeln ins Wasser geben und umrühren, A und B nie unverdünnt zusammenkippen. pH erst ganz zum Schluss einstellen.", "Add each nutrient separately and stir. Never mix A and B undiluted. Adjust pH last.")}</li></ul>
