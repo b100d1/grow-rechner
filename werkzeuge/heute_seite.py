@@ -56,7 +56,7 @@ def inhalt(en):
     <script src="{p}cockpit-pflanze.js?v=3"></script>
     <script src="{p}cockpit-verlauf.js?v=1"></script>
     {'<script src="../einheiten.js?v=1"></script>' if en else ''}
-    <script src="{p}zelt-jetzt.js?v=3"></script>
+    <script src="{p}zelt-jetzt.js?v=4"></script>
     <script src="{p}projekte.js?v=1"></script>
     <script src="{p}cockpit-ordnung.js?v=2"></script>'''
 

@@ -48,7 +48,9 @@
         : `🟢 ${t("Live", "Live")} · ${min <= 0 ? t("gerade eben", "just now") : t(`vor ${min} Min.`, `${min} min ago`)}`;
     }
     const mitKlima = [...w].reverse().find(x => x.temp != null && x.rh != null);
-    $("fbLicht").textContent = letzt && letzt.licht != null ? (letzt.licht ? "💡 " + t("an", "on") : "🌙 " + t("aus", "off")) : "–";
+    // Lichtstärke kommt nur von der Zeltwächter-Box (Lichtsensor BH1750)
+    const lux = letzt && letzt.lux != null ? " · " + Math.round(letzt.lux).toLocaleString(EN ? "en-GB" : "de-DE") + " lx" : "";
+    $("fbLicht").textContent = letzt && letzt.licht != null ? (letzt.licht ? "💡 " + t("an", "on") : "🌙 " + t("aus", "off")) + lux : "–";
     $("fbTemp").textContent = mitKlima ? temp(mitKlima.temp) : "–";
     $("fbRh").textContent = mitKlima ? fmt(mitKlima.rh, 0) + " %" : "–";
     $("fbVpd").textContent = mitKlima ? fmt(Math.max(0, svp(mitKlima.temp - 2) - svp(mitKlima.temp) * mitKlima.rh / 100), 2) + " kPa" : "–";

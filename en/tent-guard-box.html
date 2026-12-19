@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<!-- GROW-RECHNER – Info-Seite (erzeugt mit werkzeuge/infoseiten.py – dort ändern) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tent Guard Box: DIY Grow Tent Monitor from €20 (ESP32, no soldering)</title>
+  <meta name="description" content="Build your own tent guard box: an ESP32-CAM with climate and light sensors measures temperature, humidity and light, takes photos and sends everything to your remote view. Install the software right in your browser, Everything plugs together, 3D-printable case.">
+  <link rel="canonical" href="https://grow-rechner.com/en/tent-guard-box.html">
+  <link rel="alternate" hreflang="de" href="https://grow-rechner.com/zeltwaechter-box.html">
+  <link rel="alternate" hreflang="en" href="https://grow-rechner.com/en/tent-guard-box.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Grow Calculator">
+  <meta property="og:title" content="Tent Guard Box: DIY Grow Tent Monitor from €20 (ESP32, no soldering)">
+  <meta property="og:description" content="Build your own tent guard box: an ESP32-CAM with climate and light sensors measures temperature, humidity and light, takes photos and sends everything to your remote view. Install the software right in your browser, Everything plugs together, 3D-printable case.">
+  <meta property="og:url" content="https://grow-rechner.com/en/tent-guard-box.html">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/s/en-tent-guard-box.jpg?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=33">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#2f5e3b">
+</head>
+
+<body>
+  <nav class="kopfleiste" aria-label="Main">
+    <a class="marke" href="./"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span>Grow Calculator</span></a>
+    <div class="nav-links sprache"><a href="setup-planner.html">Setup Planner</a><a href="my-grow.html">My Grow</a><a href="diagnosis.html">Diagnosis</a><a class="sprache-link" href="../zeltwaechter-box.html" hreflang="de" lang="de">Deutsch</a></div>
+  </nav>
+  <header>
+    <h1>Tent guard box</h1>
+    <p>No spare old phone? For about €20 to €30 you can plug together a small box, no soldering, that measures temperature, humidity and light and takes photos. You install the software right here in your browser.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 style="margin-top:0">What the box does</h2>
+      <img src="../bilder/zeltwaechter-box.jpg" width="1000" height="700" alt="Tent guard box: camera box and sensor head with light dome, both clipped to the tent pole" style="width:100%;height:auto;border-radius:12px;background:#f7f7f7">
+      <ul>
+        <li>Measures <strong>temperature, humidity and light</strong> and sends them to your <a href='remote-view.html'>remote view</a> every 5 minutes. You see them there and in the cockpit, from anywhere.</li>
+        <li>Takes a <strong>photo</strong> every 10 minutes while the light is on. In the dark period the camera stays off, and the box has no glowing LED.</li>
+        <li>Costs about €20 to €30, just plugs together and runs on a USB charger, no phone, no app, no account.</li>
+        <li>The <a href='tent-guard.html'>tent guard on an old phone</a> keeps working as before. You can use both at the same time.</li>
+      </ul>
+      <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">New and still being tested. Alerts via ntfy and camera-based light leak detection are only in the phone guard so far.</p>
+    </section>
+
+    <section class="card">
+      <h2>1. Shopping list</h2>
+      <table style="width:100%;border-collapse:collapse"><tbody><tr><td style="text-align:left"><strong>ESP32-CAM with “ESP32-CAM-MB” USB adapter</strong><br><small style="color:var(--muted)">The heart of the box: Wi-Fi and camera. The adapter installs the software and then supplies power. Camera OV2640 or OV3660, both work.</small></td><td style="white-space:nowrap;text-align:right">about €8 to €13</td></tr><tr><td style="text-align:left"><strong>Climate sensor SHT41 with Qwiic port (also “Stemma QT”)</strong><br><small style="color:var(--muted)">Measures temperature and humidity, accurate even at high humidity. The two small white sockets matter: then you don't have to solder anything. SHT30, SHT40 and AHT20 work too.</small></td><td style="white-space:nowrap;text-align:right">about €4 to €7</td></tr><tr><td style="text-align:left"><strong>Light sensor BH1750 with dome and cable</strong><br><small style="color:var(--muted)">Measures light in lux. The box uses it to know whether the lamp is on, and it also sees faint light in the dark period. The dome catches light from all sides.</small></td><td style="white-space:nowrap;text-align:right">about €3 to €4</td></tr><tr><td style="text-align:left"><strong>Qwiic cables with pins on one end (cable kit)</strong><br><small style="color:var(--muted)">Two of them: one from the camera to the climate sensor, one from the climate sensor to the light sensor.</small></td><td style="white-space:nowrap;text-align:right">about €3 to €5</td></tr><tr><td style="text-align:left"><strong>Jumper wires, set with female-female and male-female</strong><br><small style="color:var(--muted)">Connect everything without soldering. For more distance, plug two wires end to end.</small></td><td style="white-space:nowrap;text-align:right">about €3</td></tr><tr><td style="text-align:left"><strong>USB power supply (5 V, 1 A) and micro-USB data cable</strong><br><small style="color:var(--muted)">An old phone charger is fine. The cable must carry data, or installing won't work. 2 to 3 m length is handy.</small></td><td style="white-space:nowrap;text-align:right">usually at home</td></tr></tbody>
+        <tfoot><tr><td style="text-align:left;padding-top:.6rem"><strong>Total</strong></td><td style="text-align:right;padding-top:.6rem"><strong>about €20 to €30</strong></td></tr></tfoot></table>
+      <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">You can get the parts at any electronics shop and the big marketplaces, just search for the names. From Chinese sellers everything together is about €15. Without a camera a plain ESP32 board (about €5) works too, then the sensors go to GPIO 21 (SDA) and 22 (SCL).</p>
+    </section>
+
+    <section class="card">
+      <h2>2. Plug it together, no soldering</h2>
+      <p style="margin-top:0">When the camera sits on the USB adapter, its pins are covered. So you install the software first (step 4) and then pull the camera off. From then on the adapter only supplies power.</p>
+      <a href="../bilder/zeltwaechter-box-steckplan-en.jpg" target="_blank" rel="noopener"><img src="../bilder/zeltwaechter-box-steckplan-en.jpg" width="1400" height="1080" loading="lazy" alt="Wiring: USB adapter 5V and GND to the camera, climate sensor via Qwiic cable to 3V3, GND, IO14 and IO15, light sensor on the climate sensor's second Qwiic port" style="width:100%;height:auto;border-radius:12px;background:#fafaf7;margin:.4rem 0"></a>
+      <ol>
+        <li><strong>Power:</strong> two male-female wires from the adapter to the camera, <strong>5V</strong> to 5V and <strong>GND</strong> to GND. On the adapter, use the sockets those exact pins were plugged into before.</li>
+        <li><strong>Climate sensor:</strong> plug the Qwiic cable into the SHT41 and connect the pins on the other end to the camera with female-female wires: red to <strong>3V3</strong>, black to <strong>GND</strong>, blue to <strong>IO14</strong>, yellow to <strong>IO15</strong>. Never to 5V.</li>
+        <li><strong>Light sensor:</strong> second Qwiic cable into the free socket on the SHT41. Its pins plug straight into the light dome's cable: red to VCC, black to GND, blue to SDA, yellow to SCL. Leave ADDR free.</li>
+        <li>The pin names are printed small on the back of the camera. Go by the names, not just the picture. Plug everything in first, then connect USB.</li>
+        <li>The camera gets warm. That's why the sensors sit in their own sensor head, at least 20 cm away from the box. The box detects the sensors by itself, if one is missing it keeps working without it.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>3. Print the case</h2>
+      <p style="margin-top:0">All parts print without supports. <strong>PETG</strong> is best, it handles the heat and humidity in the tent better than PLA. 0.2 mm layers, 3 walls, 20 % infill.</p>
+      <ul><li><a href="../box/zeltwaechter-box-box.stl" download>Box for adapter and camera</a></li><li><a href="../box/zeltwaechter-box-boxdeckel.stl" download>Box lid with camera window</a></li><li><a href="../box/zeltwaechter-box-sensorkopf.stl" download>Sensor head for the climate sensor</a></li><li><a href="../box/zeltwaechter-box-sensordeckel.stl" download>Sensor head lid with hole for the light dome</a></li><li><a href="../box/zeltwaechter-box-haltering.stl" download>Retaining ring, holds the dome in the lid</a></li><li><a href="../box/zeltwaechter-box-haken.stl" download>Hook instead of a clip, for hanging</a></li>
+        <li>Clip for the tent pole, by diameter (best print two): <a href="../box/zeltwaechter-box-klemme-16.stl" download>16 mm</a> · <a href="../box/zeltwaechter-box-klemme-19.stl" download>19 mm</a> · <a href="../box/zeltwaechter-box-klemme-22.stl" download>22 mm</a> · <a href="../box/zeltwaechter-box-klemme-25.stl" download>25 mm</a></li>
+        <li>Angled clip for the box, tilted 30 degrees: on an upright pole the camera looks down at the plants: <a href="../box/zeltwaechter-box-klemme-schraeg-16.stl" download>16 mm</a> · <a href="../box/zeltwaechter-box-klemme-schraeg-19.stl" download>19 mm</a> · <a href="../box/zeltwaechter-box-klemme-schraeg-22.stl" download>22 mm</a> · <a href="../box/zeltwaechter-box-klemme-schraeg-25.stl" download>25 mm</a></li></ul>
+      <p class="ideal" style="text-align:left;font-size:.85rem;margin-bottom:0">The box and the sensor head have the same rail underneath. Every clip and the hook fit both: just slide it in from the side until it clicks in the middle. That way you swap the clip when you change tents. In the box, press the camera onto the two supports from above until it clicks. Push the light dome through the sensor head lid from below and press the retaining ring in after it. The OpenSCAD source is in the <a href='https://github.com/b100d1/grow-rechner/tree/main/werkzeuge/zeltwaechter-box' rel='noopener'>source code</a>, where you can change the sizes.</p>
+    </section>
+
+    <section class="card" id="zbEinrichten">
+      <h2>4. Install the software and pair</h2>
+      <p style="margin-top:0">Put the camera on the USB adapter and connect it to a computer (Chrome or Edge) or an Android phone with Chrome via USB. Enter your Wi-Fi and press the button. The box gets the software and your settings in one go. Then unplug USB and put it together as in step 2.</p>
+      <p class="ideal" id="zbBrowser" hidden style="text-align:left;color:#e0a84f;margin-top:0"></p>
+      <div style="padding:.8rem;border:1px solid var(--border);border-radius:12px;margin-bottom:1rem">
+        <b>🌍 Your remote view</b>
+        <p class="ideal" id="zbFernInfo" style="text-align:left;font-size:.88rem;margin:.3rem 0 .5rem"></p>
+        <p style="margin:0;display:flex;gap:.5rem;flex-wrap:wrap"><button type="button" class="zuruecksetzen" id="zbFernAn" hidden>Turn on remote view</button><a class="zuruecksetzen" id="zbFernLink" hidden target="_blank" rel="noopener">Open remote view</a></p>
+      </div>
+      <div class="eingaben">
+        <div><label for="zbSsid">Wi-Fi name</label><input id="zbSsid" type="text" autocomplete="off" autocapitalize="none" maxlength="32"></div>
+        <div><label for="zbPass">Wi-Fi password</label><input id="zbPass" type="password" autocomplete="off" maxlength="64"></div>
+        <div><label for="zbKam">Camera</label><select id="zbKam"><option value="1">1 (box only)</option><option value="2">2 (a phone guard runs too)</option></select></div>
+      </div>
+      <p class="ideal" style="text-align:left;font-size:.82rem;margin:.4rem 0 0">The box only supports 2.4 GHz Wi-Fi. The password goes to the box over the cable only and is not stored anywhere else.</p>
+      <p style="margin:1rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap">
+        <button type="button" class="teilen-knopf" id="zbFlash">⚡ Connect box and install software</button>
+        <button type="button" class="zuruecksetzen" id="zbNurEinst">Send settings only</button>
+        <button type="button" class="zuruecksetzen" id="zbTrennen" hidden>Disconnect</button>
+      </p>
+      <div id="zbFortschritt" hidden style="margin-top:.8rem;height:10px;border-radius:5px;background:var(--border);overflow:hidden"><div style="height:100%;width:0;background:#2f8f4e;transition:width .2s"></div></div>
+      <p class="ideal" id="zbStatus" aria-live="polite" style="text-align:left;margin:.8rem 0 0"></p>
+      <div id="zbLive" hidden style="margin-top:.8rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.5rem"></div>
+      <details style="margin-top:1rem"><summary>Without a cable: change Wi-Fi later</summary>
+        <p>If the box can't find your Wi-Fi, after 30 seconds it opens its own Wi-Fi called <strong>Zeltwaechter-Box</strong>. Connect with your phone and a page opens (otherwise go to <strong>192.168.4.1</strong>). Enter your Wi-Fi and this pairing code:</p>
+        <div style="display:flex;gap:.5rem"><input id="zbCode" type="text" readonly style="flex:1;font-size:.85rem" aria-label="Pairing code"><button type="button" class="zuruecksetzen" id="zbCodeKopieren">Copy</button></div>
+        <p class="ideal" style="text-align:left;font-size:.8rem;margin:.4rem 0 0">The code contains your remote view's write key. Don't share it.</p>
+        <p>On your Wi-Fi the box shows its readings and a live picture at <strong>http://zeltwaechter-box.local</strong> (or its IP address), handy for aiming the camera.</p>
+      </details>
+      <p class="ideal" style="text-align:left;font-size:.8rem;margin:.8rem 0 0">Box software version 1.0. The box only sends temperature, humidity, light and the photo to your private remote view, deleted after 3 days. <a href='privacy.html#tent-guard'>Privacy</a></p>
+    </section>
+
+    <section class="card">
+      <h2>5. Hang it in the tent</h2>
+      <ol style="margin-bottom:0">
+        <li>Clip the box to a corner pole with the angled clip, about 40 to 80 cm from the plants and a bit above them, camera window facing the plants. If the camera looks up instead of down, slide the clip in the other way round.</li>
+        <li>Attach the sensor head with a clip or the hook at canopy height, dome facing up to the lamp, not directly in the fan's airflow.</li>
+        <li>Plug the USB charger in outside the tent and run the cable through a cable port.</li>
+        <li>After a few minutes the readings show up in your <a href='remote-view.html'>remote view</a> and the cockpit.</li>
+      </ol>
+    </section>
+    <script src="../zeltwaechter-box.js?v=1"></script>
+
+    <section class="card passende">
+      <h2>Calculate it</h2>
+      <ol class="fehler-liste"><li><div><b><a href="tent-guard.html">Tent guard</a></b><span>The phone version with alerts and time-lapse.</span></div></li><li><div><b><a href="remote-view.html">Remote view</a></b><span>See your tent from anywhere.</span></div></li><li><div><b><a href="vpd-calculator.html">VPD calculator</a></b><span>Targets for every stage.</span></div></li></ol>
+      <!-- PASST-DAZU -->
+      <h3 class="passt-zwischen" style="margin:1.4rem 0 .4rem;font-size:1.05rem">More on this topic</h3>
+      <ol class="fehler-liste"><li><div><b><a href="cross-planner.html">Cross planner</a></b><span>Cross two strains and see what comes out: the family tree of the cross, landrace shares, flowering time, F1, …</span></div></li><li><div><b><a href="diagnosis.html">Deficiency Diagnosis</a></b><span>Free deficiency diagnosis tool: tick symptoms like yellow leaves, brown tips, spots or drooping and find the …</span></div></li><li><div><b><a href="diary.html">Grow diary</a></b><span>Free grow diary: track several grows, your own targets per strain, temperature, humidity, VPD, EC, pH and …</span></div></li><li><div><b><a href="drying-calculator.html">Drying Time Calculator</a></b><span>Free drying time calculator: how many days your harvest needs to dry, expected dry weight and the right …</span></div></li></ol>
+      <!-- /PASST-DAZU -->
+    </section>
+
+    <section class="card faq">
+      <h2>FAQ</h2>
+      <details><summary>Do I need to know how to code?</summary><p>No. You install the software on this page with one click. All you need is Chrome or Edge on a computer, or Chrome on an Android phone, and a USB cable.</p></details>
+      <details><summary>Do I need to solder?</summary><p>No. With Qwiic sensors, Qwiic cables and jumper wires everything just plugs together. You don't need the included pin headers.</p></details>
+      <details><summary>Does it work without a 3D printer?</summary><p>Yes. A small junction box from the hardware store with a few holes does the job. Just make sure the climate sensor doesn't sit right next to the warm box and gets air.</p></details>
+      <details><summary>Does the box disturb the dark period?</summary><p>No. The flash LED and red LED of the ESP32-CAM always stay off, and the box takes no photos in the dark. If the USB adapter has a small power LED, cover it with a piece of electrical tape.</p></details>
+      <details><summary>Can I use the box and a phone together?</summary><p>Yes. Both send to the same remote view. Set the box to camera 2 so the photos don't overwrite each other.</p></details>
+    </section>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need to know how to code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. You install the software on this page with one click. All you need is Chrome or Edge on a computer, or Chrome on an Android phone, and a USB cable."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to solder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. With Qwiic sensors, Qwiic cables and jumper wires everything just plugs together. You don't need the included pin headers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work without a 3D printer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A small junction box from the hardware store with a few holes does the job. Just make sure the climate sensor doesn't sit right next to the warm box and gets air."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the box disturb the dark period?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The flash LED and red LED of the ESP32-CAM always stay off, and the box takes no photos in the dark. If the USB adapter has a small power LED, cover it with a piece of electrical tape."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use the box and a phone together?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Both send to the same remote view. Set the box to camera 2 so the photos don't overwrite each other."
+      }
+    }
+  ]
+}
+    </script>
+
+  </main>
+
+  <footer>
+    <a href="./">← All calculators</a> · <a href="guides.html">All guides</a> · <a href="about.html">About</a><br><br>
+    For adults only. Only grow where home cultivation is legal where you live. All information without guarantee.
+    <br><br><a href="../impressum.html">Imprint</a> (German) · <a href="privacy.html">Privacy policy</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
+  </footer>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
+  <script src="../menue.js?v=52"></script>
+  <script src="../ui.js"></script>
+</body>
+</html>
