@@ -1122,3 +1122,14 @@ Stoff oder Plastik? 👇
 
 #topfgroesse #growtips #homegrow #growbox #indoorgarden #pflanzenpflege #growrechner
 ```
+
+### Reel · Fermentieren im Glas, 4 Schritte (`druck/reel-kurz-fermentieren.mp4`, So 27.12., 12 Uhr)
+```
+Fermentieren im Glas: 58–62 % sind das Ziel 🫙 Speichern 📌
+
+Gläser zu drei Vierteln füllen, Hygrometer rein, in Woche 1 zwei bis drei Mal am Tag lüften. Riecht es nach Heu, wurde zu schnell getrocknet. Ammoniak heißt zu feucht.
+
+Wie lange lässt du fermentieren? 👇
+
+#fermentieren #ernte #trocknen #homegrow #growtips #indoorgarden #growrechner
+```

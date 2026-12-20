@@ -1,0 +1,15 @@
+{
+  "hook": "Fermentieren im Glas?",
+  "vor": "Das Ziel im Glas:",
+  "zahl": "62 %",
+  "nach": "Luftfeuchte",
+  "hinweis": "Speichern 📌",
+  "hookFarbe": "dunkel",
+  "punkte": [
+    ["Glas füllen", "Nur zu <b>drei Vierteln</b> füllen.", "Ein kleines Hygrometer mit rein."],
+    ["Zielwert", "<b>58–62 %</b> im Glas sind perfekt.", "Über 65 %: Glas offen lassen."],
+    ["Lüften", "Woche 1: 2–3 Mal am Tag 10–15 Minuten öffnen.", "Ab Woche 2 seltener."],
+    ["Geruch prüfen", "Heu: zu schnell getrocknet. Ammoniak: zu feucht.", "Kühl und dunkel lagern."]
+  ],
+  "cta": {"titel": "Vorher richtig trocknen", "text": "Der Trocknungs-Rechner sagt dir, wie lange", "icon": "🫙", "zeile": "kostenlos · ohne Anmeldung"}
+}
