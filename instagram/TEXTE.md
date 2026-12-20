@@ -864,6 +864,8 @@ Zu viel oder zu wenig Licht? Merk dir die 3 PPFD-Stufen 💡 Speichern 📌
 
 Was schafft deine Lampe? Licht-Rechner auf grow-rechner.com, Link in der Bio 👆
 
+Schreib LICHT und ich schick dir den Rechner 👇
+
 #growlicht #ledgrow #growtips #homegrow #growzelt #indoorgarden #growrechner
 ```
 

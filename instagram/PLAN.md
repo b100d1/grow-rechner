@@ -11,6 +11,7 @@ Profilraster: Instagram zeigt vom Titelbild nur die Mitte (ca. 810 × 1080 px, j
 Statistik 12.11.–12.12. (150 Follower): 5 Reels, 393 Aufrufe (~80 pro Reel), 138 Likes, 0 Kommentare, 7 Mal geteilt, 2 Mal gespeichert. Reels erreichen fast nur Follower.
   Daraus seit 13.12.: Jede Bildunterschrift endet mit einer Frage, die man mit einem Wort beantworten kann (z. B. „Erde, Coco oder Hydro? 👇“), oder mit einem Kommentar-Wort („Schreib LICHT und ich schick dir den Link“) und Daniel beantwortet die Kommentare per DM.
   Reels: In der ersten Sekunde eine Frage oder Zahl im Bild, Länge unter 15 s, Wissens-Karussells mit „Zum Speichern 📌“. Für Reichweite: Collab-Beiträge mit anderen Accounts (z. B. Eric/ericedengrow, wenn er zusagt).
+Google Kalender (seit 20.12.): Jeder Eintrag steht als Termin „📸 Insta …“ in Daniels Kalender (Beitrag 18:30, Reel 12:00, Story 15:00, Text zum Kopieren in der Beschreibung). Bis 12.01. eingetragen, der tägliche Check trägt Neues nach.
 Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cannabis, „Anzeige“ bei Partnerlinks.
 | Datum | Typ | Inhalt | Dateien | Status |
 |---|---|---|---|---|
