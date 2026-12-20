@@ -1101,7 +1101,7 @@ Wie warm ist es nachts in deinem Zelt? Schreib KALT 👇
 #wintergrow #growzelt #growtips #homegrow #growbox #indoorgarden #growrechner
 ```
 
-### Reel · Mangel trotz Dünger? Oft ist es der pH-Wert (`druck/reel-kurz-ph-wert.mp4`, Di 22.12., 12 Uhr)
+### Reel · Mangel trotz Dünger? Oft ist es der pH-Wert (`druck/reel-kurz-ph-wert.mp4`, Mo 28.12., 12 Uhr)
 ```
 Mangel trotz Dünger? Oft ist es der pH-Wert 🧪 Speichern 📌
 

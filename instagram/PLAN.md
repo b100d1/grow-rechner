@@ -74,7 +74,6 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-21 | Beitrag | Genetik-Serie 3: Woher kommt eigentlich OG Kush? | instagram/15-genetik-og-kush | geplant |
 | 2026-12-21 | Reel | 12 Uhr: Kurz-Reel Dünger mischen, richtige Reihenfolge (Vorgeschmack auf den Post am 22.12.) | druck/reel-kurz-duenger-mischen.mp4 | erinnert |
 | 2026-12-22 | Beitrag | Dünger mischen: die richtige Reihenfolge | instagram/20-duenger-mischen | geplant |
-| 2026-12-22 | Reel | 12 Uhr: Kurz-Reel Mangel trotz Dünger? Oft ist es der pH-Wert (passt zum Dünger-Post am Abend) | druck/reel-kurz-ph-wert.mp4 | geplant |
 | 2026-12-23 | Beitrag | VPD-Tabelle zum Speichern (vom 13.12. verschoben) | instagram/18-vpd-tabelle | geplant |
 | 2026-12-23 | Reel | 12 Uhr: Kurz-Reel VPD ablesen in 4 Schritten (passt zur VPD-Tabelle am Abend) | druck/reel-kurz-vpd-lesen.mp4 | geplant |
 | 2026-12-24 | Beitrag | Zu kalt im Zelt? Wintergrow-Tipps | instagram/31-winter-grow | geplant |
@@ -86,6 +85,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-27 | Beitrag | Eigenanbau: Was ist erlaubt? | instagram/34-gesetz-eigenanbau | geplant |
 | 2026-12-27 | Reel | 12 Uhr: Kurz-Reel Fermentieren im Glas, 4 Schritte (Vorgeschmack auf den Post am 29.12.) | druck/reel-kurz-fermentieren.mp4 | geplant |
 | 2026-12-28 | Beitrag | Genetik-Serie 4: Skunk #1 | instagram/26-genetik-skunk-1 | geplant |
+| 2026-12-28 | Reel | 12 Uhr: Kurz-Reel Mangel trotz Dünger? Oft ist es der pH-Wert (vom 22.12. verschoben, dort lief schon PPFD) | druck/reel-kurz-ph-wert.mp4 | geplant |
 | 2026-12-29 | Beitrag | Fermentieren im Glas | instagram/35-fermentieren | geplant |
 | 2026-12-30 | Beitrag | Welche Topfgröße? | instagram/36-topfgroesse | geplant |
 | 2026-12-31 | Beitrag | 5 Vorsätze für 2027 | instagram/37-vorsaetze-2027 | geplant |
