@@ -12,6 +12,8 @@ Statistik 12.11.–12.12. (150 Follower): 5 Reels, 393 Aufrufe (~80 pro Reel), 1
   Daraus seit 13.12.: Jede Bildunterschrift endet mit einer Frage, die man mit einem Wort beantworten kann (z. B. „Erde, Coco oder Hydro? 👇“), oder mit einem Kommentar-Wort („Schreib LICHT und ich schick dir den Link“) und Daniel beantwortet die Kommentare per DM.
   Reels: In der ersten Sekunde eine Frage oder Zahl im Bild, Länge unter 15 s, Wissens-Karussells mit „Zum Speichern 📌“. Für Reichweite: Collab-Beiträge mit anderen Accounts (z. B. Eric/ericedengrow, wenn er zusagt).
 Google Kalender (seit 20.12.): Jeder Eintrag steht als Termin „📸 Insta …“ in Daniels Kalender (Beitrag 18:30, Reel 12:00, Story 15:00, Text zum Kopieren in der Beschreibung). Bis 12.01. eingetragen, der tägliche Check trägt Neues nach.
+Statistik 20.11.–19.12. (238 Follower, +236 netto): 3.243 Aufrufe (27 % Nicht-Follower), 623 Betrachter, 349 Profilaufrufe. Stories 1,1 Tsd., Beiträge 1 Tsd., Reels 991 (Reels mit dem größten Anteil Nicht-Follower). Top: Karussell Kostenlose Rechner 274, Kurz-Reel Zu viel gegossen 245 (nach 1 Tag!), Reel Zu feucht/trocken 140. Zielgruppe 92 % Männer, 35–44 J. 49 %, 25–34 J. 28 %, DE 57 %, USA 14 %.
+  Daraus seit 20.12.: Kurz-Reels mittags beibehalten (bringen neue Leute). Dienstags und freitags Beitrag um 17 Uhr (Follower dort 15–18 Uhr am aktivsten), sonst 18:30. Feiertage bleiben 18:30.
 Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cannabis, „Anzeige“ bei Partnerlinks.
 | Datum | Typ | Inhalt | Dateien | Status |
 |---|---|---|---|---|
