@@ -1,0 +1,44 @@
+Zeitraum 13.12.–19.12.2026 (Vorwoche 06.12.–12.12.)
+Besuche: 81 (-55 %, Vorwoche 180)
+Seitenaufrufe: 303 (-8 %, Vorwoche 330)
+(ohne 9 Bot-Besuche, Browser „Unknown“, schon herausgerechnet)
+
+Top-Seiten (Aufrufe):
+     97  /
+     47  /heute.html
+     30  /mein-grow.html
+     17  /fernblick.html
+      8  /zeltwaechter.html
+      8  /duenger-rechner.html
+      7  /grow-starten.html
+      7  /licht-messen.html
+      6  /tagebuch.html
+      6  /zeltwaechter-box.html
+      5  /erntezeit-rechner.html
+      5  /vpd-rechner.html
+      4  /klima-live.html
+      4  /setup-planer.html
+      4  /frage.html
+
+Herkunft (Besuche):
+     58  (direkt / unbekannt)
+     12  www.facebook.com
+      4  www.google.com
+      3  l.instagram.com
+      1  com.google.android.googlequicksearchbox
+      1  www.ui-deref.de
+      1  lm.facebook.com
+      1  com.google.android.gm
+      0  grow-rechner.com
+
+Länder (Besuche):
+     56  DE
+     13  US
+      4  IE
+      2  SE
+      2  BD
+      1  MX
+
+Geräte (Besuche):
+     54  mobile
+     27  desktop
