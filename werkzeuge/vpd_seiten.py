@@ -169,6 +169,7 @@ def uebersicht(lang):
       <div class="tabelle-wrapper"><table class="info-tabelle">{kopf}{zeilen}</table></div>
       {legende(lang)}
       <p>{"Tipp: Auf eine Temperatur tippen, dann siehst du die passende Luftfeuchte für jede Phase." if de else "Tip: tap a temperature to see the right humidity for every stage."}</p>
+      <p style="margin-bottom:0"><button type="button" class="teilen-knopf" onclick="window.print()">{"🖨 Drucken oder als PDF speichern" if de else "🖨 Print or save as PDF"}</button> <small class="ideal">{"Im Druckfenster „Als PDF speichern“ wählen. Zum Aufhängen am Zelt." if de else "Choose “Save as PDF” in the print dialog. Hang it next to your tent."}</small></p>
     </section>'''
     if de:
         return dict(datei="vpd-tabelle.html", lang="de", gegenstueck="en/vpd-chart.html", bild="vpd-rechner",

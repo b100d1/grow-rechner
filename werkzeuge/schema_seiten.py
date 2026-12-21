@@ -390,7 +390,7 @@ def seite(key, v, lang):
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="https://grow-rechner.com/vorschau/{"en-nutrient-calculator" if en else "duenger-rechner"}.jpg?v=4">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="{p}style.css?v=34">
+  <link rel="stylesheet" href="{p}style.css?v=35">
   <style>.schema-tabelle tr.jetzt td {{ background: rgba(155,225,93,.18); }} .schema-tabelle tr.jetzt td.woche {{ font-weight: 700; box-shadow: inset 4px 0 0 #9be15d; }}</style>
   <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
   <link rel="icon" href="{p}favicon-32.png" sizes="32x32" type="image/png">
@@ -423,7 +423,7 @@ def seite(key, v, lang):
       {tab_hart}{tab_weich}
       {f'<p class="ideal"><strong>{T("Ziel-pH", "Target pH")}: {E(v["ph"] if not en else v["ph"].replace(",", "."))}</strong></p>' if v["ph"] else ""}
       <p style="margin-bottom:0"><a class="teilen-knopf" style="display:inline-block;text-decoration:none" href="{rechner}">{T("Mit deiner Woche im Dünger-Rechner öffnen →", "Open in the nutrient calculator →")}</a>
-      <button type="button" class="zuruecksetzen" onclick="window.print()">{T("🖨 Tabelle drucken", "🖨 Print chart")}</button></p>
+      <button type="button" class="zuruecksetzen" onclick="window.print()">{T("🖨 Drucken / als PDF", "🖨 Print / save as PDF")}</button></p>
     </section>
 {zusatz_html}
     <section class="card">
@@ -589,7 +589,7 @@ def marke_seite(mk, m, lang):
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="https://grow-rechner.com/vorschau/{"en-nutrient-calculator" if en else "duenger-rechner"}.jpg?v=4">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="{p}style.css?v=34">
+  <link rel="stylesheet" href="{p}style.css?v=35">
   <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
   <link rel="icon" href="{p}favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
@@ -687,7 +687,7 @@ def uebersicht(lang):
   <meta property="og:description" content="{E(desc)}">
   <meta property="og:url" content="https://grow-rechner.com/{datei}">
   <meta property="og:image" content="https://grow-rechner.com/vorschau/{"en-nutrient-calculator" if en else "duenger-rechner"}.jpg?v=4">
-  <link rel="stylesheet" href="{p}style.css?v=34">
+  <link rel="stylesheet" href="{p}style.css?v=35">
   <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="{p}manifest.webmanifest">
   <meta name="theme-color" content="#2f5e3b">
