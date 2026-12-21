@@ -34,8 +34,8 @@
 "s/en-feeding-chart-canna-terra.jpg": "471d0f35647fb4873b364b5a25efadcc786513a1",
 "s/duengeschema-biocanna.jpg": "4b5203b35e10e3c602c3bcfd967e178bf62708a7",
 "s/en-feeding-chart-biocanna.jpg": "614efc7d923a328c47559a69d94209dce52da18a",
-"s/duengeschema-canna-coco.jpg": "43a21574fb11d0baeb20c04bd4c342264d719406",
-"s/en-feeding-chart-canna-coco.jpg": "7e673e62c97c01070110146c678203fcc415ed54",
+"s/duengeschema-canna-coco.jpg": "fb3671432f3c0a66522afd62b308b1a0689dcfa3",
+"s/en-feeding-chart-canna-coco.jpg": "62fb8e42d674d067e371fa7f8c3e143becb24931",
 "s/duengeschema-canna-hydro.jpg": "1654e957a5556ba37e5dbe03c7c6c4387aea4dd2",
 "s/en-feeding-chart-canna-hydro.jpg": "98886691b625e6dde9b68fe3ea1c6cd27c19918c",
 "s/duengeschema-canna-aqua.jpg": "485ee29f1149520471ff606d395fbb06b32f7e70",
@@ -1249,5 +1249,9 @@
 "s/duengeschema-canna.jpg": "831a8261f997e5f60a4edccb1851fc8a663bbaca",
 "s/en-feeding-chart-canna.jpg": "a00f9bf3200e42240f22b12e7849be3589c2994b",
 "s/zeltwaechter-box.jpg": "758930c706ea12659851c73dd9d24072e8c1258d",
-"s/en-tent-guard-box.jpg": "7fd24d96bd76c1e4e13175245ec62f8d5b990151"
+"s/en-tent-guard-box.jpg": "7fd24d96bd76c1e4e13175245ec62f8d5b990151",
+"s/duengeschema-plagron.jpg": "d344a10ffa0e8d051344f9c87db7bfbb6c5e0d36",
+"s/en-feeding-chart-plagron.jpg": "fba7a952a8f6a58118a9450045572d7b17587b82",
+"s/duengeschema-athena.jpg": "734d45f947275b012133ba4f92608547374ff033",
+"s/en-feeding-chart-athena.jpg": "b9883da6fd9b5d719e8d14bf0eda644ff462744e"
 }

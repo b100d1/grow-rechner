@@ -219,6 +219,66 @@ ZUSATZ = {
             ],
         },
     },
+    "canna-coco": {
+        "titel": {"de": "CANNA Coco A+B Düngeschema: alle Wochen in ml pro Liter",
+                  "en": "CANNA Coco A & B Feed Chart (ml/L + gal)"},
+        "h1": {"de": "CANNA Coco A+B Düngeschema", "en": "CANNA Coco A & B feed chart"},
+        "desc": {"de": "CANNA Coco A+B Düngeschema: Coco A und B, Rhizotonic, Cannazym und PK 13/14 Woche für Woche in ml pro Liter, mit EC, pH 5,5 bis 6,2, Tabelle für 10 Liter und Coco-Tipps.",
+                 "en": "CANNA Coco A & B feed chart: Coco A and B, Rhizotonic, Cannazym and PK 13/14 week by week in ml per liter and per gallon, with EC, pH 5.5 to 6.2 and coco tips."},
+        "text": {
+            "de": """
+    <section class="card">
+      <h2>So düngst du mit CANNA Coco</h2>
+      <p>CANNA Coco A und B laufen <strong>den ganzen Grow lang</strong>, von der Bewurzelung bis zur Reife. Es gibt kein Wechsel auf einen Blütedünger. Von A und B nimmst du immer gleich viel, und zwar jeden für sich ins Wasser.</p>
+      <ul>
+        <li><strong>Bewurzelung:</strong> Coco A+B schwach, dazu 4 ml Rhizotonic.</li>
+        <li><strong>Wachstum und Blüte:</strong> A+B steigen leicht, Cannazym hält das Coco sauber, Cannaboost ist optional.</li>
+        <li><strong>Mitte der Blüte:</strong> eine Woche PK 13/14, etwa 3 bis 4 Wochen vor der Ernte.</li>
+      </ul>
+      <p>Die EC-Werte im Schema sind Gesamtwerte mit Wasser von EC 0,4. Coco ist in der Regel schon mit Calcium und Magnesium gepuffert. Bei weichem oder Osmosewasser hilft der Calmag Agent.</p>
+    </section>
+{tabelle}
+    <section class="card">
+      <h2>Coco-Tipps</h2>
+      <ul>
+        <li><strong>Öfter gießen, nie austrocknen lassen:</strong> Coco hält weniger Wasser als Erde. Lieber täglich kleinere Mengen.</li>
+        <li><strong>Jedes Mal mit Dünger gießen:</strong> In Coco gibt es keine Nahrung im Substrat, auch nicht „jedes zweite Mal Wasser“ wie in Erde.</li>
+        <li><strong>Etwas Ablauf:</strong> 10 bis 20 % Ablauf verhindern, dass sich Salze ansammeln.</li>
+        <li><strong>pH 5,5 bis 6,2</strong>, ganz zum Schluss einstellen. Mehr im <a href="ratgeber-ph-wert.html">Ratgeber pH-Wert</a>.</li>
+      </ul>
+    </section>""",
+            "en": """
+    <section class="card">
+      <h2>How to feed with CANNA Coco</h2>
+      <p>CANNA Coco A and B run <strong>through the whole grow</strong>, from rooting to ripening. There's no switch to a bloom nutrient. Always use equal parts A and B, each added to the water on its own.</p>
+      <ul>
+        <li><strong>Rooting:</strong> Coco A+B at a low dose plus 4 ml Rhizotonic per liter.</li>
+        <li><strong>Veg and flower:</strong> A+B rise slightly, Cannazym keeps the coco clean, Cannaboost is optional.</li>
+        <li><strong>Mid flower:</strong> one week of PK 13/14, about 3 to 4 weeks before harvest.</li>
+      </ul>
+      <p>The EC values in the chart are totals with base water at EC 0.4. Coco is usually pre-buffered with calcium and magnesium. With soft or RO water, Calmag Agent helps.</p>
+    </section>
+{tabelle}
+    <section class="card">
+      <h2>Coco tips</h2>
+      <ul>
+        <li><strong>Water more often, never let it dry out:</strong> coco holds less water than soil. Smaller amounts daily are better.</li>
+        <li><strong>Feed every watering:</strong> coco has no food in it, so no “plain water every other time” like in soil.</li>
+        <li><strong>Some runoff:</strong> 10 to 20 % runoff keeps salts from building up.</li>
+        <li><strong>pH 5.5 to 6.2</strong>, adjusted at the very end. More in the <a href="guide-ph.html">pH guide</a>.</li>
+      </ul>
+    </section>""",
+        },
+        "faq": {
+            "de": [("Brauche ich bei CANNA Coco einen Blütedünger?", "Nein. Coco A+B ist für den ganzen Grow gemacht. In der Blüte kommen nur Zusätze wie PK 13/14 oder Cannaboost dazu."),
+                   ("Wie oft düngen in Coco?", "Bei jedem Gießen. Coco hat selbst keine Nährstoffe, deshalb immer mit Dünger gießen und auf etwas Ablauf achten."),
+                   ("Kann ich CANNA Coco in Erde nutzen?", "Besser nicht, für Erde ist <a href=\"duengeschema-canna-terra.html\">CANNA Terra</a> gemacht. Alle CANNA-Linien im Vergleich in der <a href=\"duengeschema-canna.html\">CANNA-Übersicht</a>.")],
+            "en": [("Do I need a bloom nutrient with CANNA Coco?", "No. Coco A+B is made for the whole grow. In flower you only add boosters like PK 13/14 or Cannaboost."),
+                   ("How often should I feed in coco?", "Every watering. Coco has no nutrients of its own, so always feed and aim for some runoff."),
+                   ("Can I use CANNA Coco in soil?", "Better not, <a href=\"feeding-chart-canna-terra.html\">CANNA Terra</a> is made for soil. Every CANNA line is compared in the <a href=\"feeding-chart-canna.html\">CANNA overview</a>."),
+                   ("How much CANNA Coco A and B per gallon?", "2.6 to 3.7 ml per liter each, which is about 10 to 14 ml per gallon of A and the same of B.")],
+        },
+    },
 }
 
 def zusatz_tabelle(key, v, lang):
@@ -490,7 +550,7 @@ def marke_seite(mk, m, lang):
 
     <section class="card">
       <h2>{T("Alle Schemata im Vergleich", "All charts compared")}</h2>
-      <p class="ideal" style="text-align:left;margin-top:0">{T("Kleinste bis größte Menge über den ganzen Grow, in ml pro Liter. Die genauen Mengen für jede Woche stehen im jeweiligen Schema.", "Lowest to highest amount over the whole grow, in ml per liter. Exact amounts for every week are in each chart.")}{gal}</p>
+      <p class="ideal" style="text-align:left;margin-top:0">{T("Kleinste bis größte Menge über den ganzen Grow, pro Liter (ml, bei Pulver g). Die genauen Mengen für jede Woche stehen im jeweiligen Schema.", "Lowest to highest amount over the whole grow, per liter (ml, g for powder). Exact amounts for every week are in each chart.")}{gal}</p>
       <div class="tabelle-wrapper"><table class="schema-tabelle schema-fest"><thead><tr><th scope="col">{T("Dünger", "Nutrient")}</th>{kopf}</tr></thead><tbody>{zeilen}</tbody></table></div>
       <div class="chip-links" style="margin-top:.8rem">{wochen}</div>
     </section>

@@ -72,5 +72,9 @@ duengeschema-biobizz.html
 en/feeding-chart-biobizz.html
 duengeschema-canna.html
 en/feeding-chart-canna.html
+duengeschema-plagron.html
+en/feeding-chart-plagron.html
+duengeschema-athena.html
+en/feeding-chart-athena.html
 duengeschemata.html
 en/feeding-charts.html
