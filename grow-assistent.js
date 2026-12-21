@@ -42,13 +42,16 @@
     modus = "neu"; schritt = 0;
   }
   // Vorausfüllen aus dem Link, z. B. vom Setup-Planer: ?ort=indoor&typ=auto&zelt=80x80&breite=80&tiefe=80&hoehe=160&watt=240&medium=erde
-  const URL_FELDER = ["ort", "typ", "zelt", "medium", "breite", "tiefe", "hoehe", "watt", "start"];
+  const URL_FELDER = ["ort", "typ", "zelt", "medium", "breite", "tiefe", "hoehe", "watt", "start", "sorte"];
   const ausUrl = URL_FELDER.some(k => q.has(k)) || q.has("projekt");
   function vonUrl(z) {
     const w = { ort: ["indoor", "outdoor"], typ: ["photo", "auto"], zelt: ["60x60", "80x80", "100x100", "120x120", "eigene"], medium: ["erde", "coco", "hydro"] };
     Object.keys(w).forEach(k => { if (w[k].includes(q.get(k))) z[k] = q.get(k); });
     ["breite", "tiefe", "hoehe", "watt"].forEach(k => { const v = parseFloat(q.get(k)); if (v > 0 && v < 2000) z[k] = v; });
     if (z.medium === "hydro") z.bewaesserung = "kanne";
+    // Sorte aus dem Sorten-Lexikon (Knopf „Grow mit … starten“)
+    const so = (q.get("sorte") || "").replace(/[<>"&]/g, "").trim().slice(0, 60);
+    if (so) z.genetik = so;
     // Start aus dem Erntezeit-Rechner: nur bis heute und höchstens 300 Tage zurück
     const st = q.get("start");
     if (/^\d{4}-\d{2}-\d{2}$/.test(st || "") && st <= heute() && (new Date(heute()) - new Date(st)) / 864e5 < 300) {

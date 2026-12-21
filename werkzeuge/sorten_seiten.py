@@ -3,6 +3,7 @@
 #   DE: sorte-<id>.html, sorten.html     EN: en/strain-<id>.html, en/strains.html
 #   sorten-daten.js (für die Suche im Grow-Tagebuch)
 # Aufruf aus dem Projektordner: python3 werkzeuge/sorten_seiten.py
+import urllib.parse
 import html, json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from sorten_daten import S
@@ -151,7 +152,9 @@ def planung(i, en):
     <section class="card">
       <h2>{T(en, f"Wann ist {E(n)} fertig?", f"When is {E(n)} ready?")}</h2>
       <p>{T(en, f"<strong>Indoor</strong> blüht {E(n)} etwa {v['b']} Wochen ab der Umstellung auf 12/12.", f"<strong>Indoors</strong>, {E(n)} flowers for about {v['b']} weeks from the switch to 12/12.")}
-      <a href="{rechner}">{T(en, "Im Erntezeit-Rechner mit dieser Blütezeit planen →", "Plan it in the harvest calculator →")}</a></p>
+</p>
+      <p class="sorte-knoepfe" style="display:flex;flex-wrap:wrap;gap:.5rem"><a class="teilen-knopf" style="display:inline-block;text-decoration:none" href="{rechner}">{T(en, "⏱ Erntetermin ausrechnen", "⏱ Work out harvest date")}</a>
+      <a class="zuruecksetzen" style="display:inline-block;text-decoration:none" href="{T(en, "grow-starten.html", "start-grow.html")}?neu&amp;typ=photo&amp;sorte={urllib.parse.quote(n)}">{T(en, f"🚀 Grow mit {E(n)} starten", f"🚀 Start a grow with {E(n)}")}</a></p>
       <h3>{T(en, "Outdoor in Deutschland (Saison 2027)", "Outdoors in Germany (2027 season)")}</h3>
       <div class="tabelle-wrapper"><table class="info-tabelle"><tr><th>{T(en, "Region", "Region")}</th><th>{T(en, "Ernte", "Harvest")}</th><th>{T(en, "vor dem ersten Frost?", "before first frost?")}</th></tr>{zeilen}</table></div>
       <p class="ideal" style="margin-bottom:0">{T(en, f"Grobe Richtwerte: Blütebeginn durch die Tageslänge, plus {w} Wochen Blüte. Wetter und Standort verschieben das um 1–2 Wochen.", f"Rough guide: flowering starts with day length, plus {w} weeks of flower. Weather and location shift it by 1–2 weeks.")}{outdoor_link}</p>

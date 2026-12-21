@@ -739,7 +739,7 @@ def assistent_inhalt(en):
     </section>
     <script src="{p}duenger-vorlagen.js?v=7"></script>
     <script src="{p}grow-profil.js?v=4"></script>
-    <script src="{p}grow-assistent.js?v=6"></script>"""
+    <script src="{p}grow-assistent.js?v=7"></script>"""
 
 
 # ---------------------------------------------------------------- Vereins-Leitstand (nur DE)
