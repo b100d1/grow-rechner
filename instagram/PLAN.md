@@ -74,7 +74,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-20 | Beitrag | Der Sonntags-Check fürs Zelt (→ Grow-Tagebuch) | instagram/23-wochencheck | erinnert |
 | 2026-12-20 | Story | 15 Uhr: Neu 6/6 Live-Klima per Bluetooth. Link-Sticker → grow-rechner.com/klima-live.html | instagram/story-neu-6-klima-live.jpg | erinnert |
 | 2026-12-20 | Reel | 12 Uhr: Kurz-Reel Sonntags-Check, 4 Dinge (passt zum Wochencheck-Post am Abend) | druck/reel-kurz-wochencheck.mp4 | erinnert |
-| 2026-12-21 | Beitrag | Genetik-Serie 3: Woher kommt eigentlich OG Kush? | instagram/15-genetik-og-kush | geplant |
+| 2026-12-21 | Beitrag | Genetik-Serie 3: Woher kommt eigentlich OG Kush? | instagram/15-genetik-og-kush | erinnert |
 | 2026-12-21 | Reel | 12 Uhr: Kurz-Reel Dünger mischen, richtige Reihenfolge (Vorgeschmack auf den Post am 22.12.) | druck/reel-kurz-duenger-mischen.mp4 | erinnert |
 | 2026-12-22 | Beitrag | Dünger mischen: die richtige Reihenfolge | instagram/20-duenger-mischen | geplant |
 | 2026-12-23 | Beitrag | VPD-Tabelle zum Speichern (vom 13.12. verschoben) | instagram/18-vpd-tabelle | geplant |
