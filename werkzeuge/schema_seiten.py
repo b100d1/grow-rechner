@@ -37,6 +37,30 @@ def zelle(x, lang, einheit):
         return f'<td data-v="{x[0]},{x[1]}">{zahl(x[0], lang)}–{zahl(x[1], lang)}</td>'
     return f'<td data-v="{x}">{zahl(x, lang)}</td>'
 
+def wochen_tage(v):
+    # Tag-Spannen je Zeile (0 = Starttag). "Tag a–b" aus dem Text, sonst 7 Tage. None, wenn das Schema keine Wochen hat.
+    import re as _re
+    labels = [L(w, "de") for w in v["wochen"]]
+    wochig = sum(1 for l in labels if "Woche" in l or _re.search(r"Tag \d+", l))
+    if wochig < 0.7 * len(labels): return None
+    out, tag = [], 0
+    for l in labels:
+        m = _re.search(r"Tag (\d+)[–-](\d+)", l)
+        if m: von, bis = int(m.group(1)) - 1, int(m.group(2))
+        else: von, bis = tag, tag + 7
+        out.append((von, bis)); tag = bis
+    return out
+
+def zeilen_info(v, i, lang):
+    teile = []
+    for p in v["produkte"]:
+        x = wert(p["ml"][i], "hart")
+        if isinstance(x, list): t = f"{zahl(x[0], lang)}–{zahl(x[1], lang)}"
+        elif isinstance(x, (int, float)) and x: t = zahl(x, lang)
+        else: continue
+        teile.append(f'{p["name"]} {t} {L(p["einheit"], lang)}/l')
+    return ", ".join(teile) or ("nur Wasser" if lang == "de" else "plain water")
+
 def tabelle(v, lang, wasser):
     produkte = [p for p in v["produkte"]]
     ec = v["ec"]
@@ -46,7 +70,9 @@ def tabelle(v, lang, wasser):
     for i, w in enumerate(v["wochen"]):
         zellen = "".join(zelle(wert(p["ml"][i], wasser), lang, p["einheit"]) for p in produkte)
         ec_z = f'<td>{E(ec[i]) if ec and ec[i] else "–"}</td>' if ec else ""
-        zeilen.append(f'<tr class="typ-{w.get("typ","")}"><td class="woche">{E(L(w, lang))}</td>{zellen}{ec_z}</tr>')
+        tg = wochen_tage(v)
+        attr = f' data-von="{tg[i][0]}" data-bis="{tg[i][1]}" data-info="{E(zeilen_info(v, i, lang))}"' if tg else ""
+        zeilen.append(f'<tr class="typ-{w.get("typ","")}"{attr}><td class="woche">{E(L(w, lang))}</td>{zellen}{ec_z}</tr>')
     ec_k = "<th>EC<br><small>mS/cm</small></th>" if ec else ""
     return f'<div class="tabelle-wrapper"><table class="info-tabelle schema-tabelle" data-wasser="{wasser}"><tr><th>{"Woche / Phase" if lang == "de" else "Week / stage"}</th>{kopf}{ec_k}</tr>{"".join(zeilen)}</table></div>'
 
@@ -365,6 +391,7 @@ def seite(key, v, lang):
   <meta property="og:image" content="https://grow-rechner.com/vorschau/{"en-nutrient-calculator" if en else "duenger-rechner"}.jpg?v=4">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="{p}style.css?v=34">
+  <style>.schema-tabelle tr.jetzt td {{ background: rgba(155,225,93,.18); }} .schema-tabelle tr.jetzt td.woche {{ font-weight: 700; box-shadow: inset 4px 0 0 #9be15d; }}</style>
   <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
   <link rel="icon" href="{p}favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
@@ -389,7 +416,9 @@ def seite(key, v, lang):
       <div class="eingaben schema-steuerung">
         <div><label for="liter">{T("Wassermenge", "Water")} <small>({T("Liter", "liters")})</small></label><input id="liter" type="number" value="1" min="0.5" max="2000" step="0.5"></div>
         {wasserwahl}
+        {f'<div><label for="startdatum">{T("Start (Keimen / Steckling)", "Start date (germination / clone)")}</label><input id="startdatum" type="date"></div>' if wochen_tage(v) else ""}
       </div>
+      {f'<p class="ideal" id="jetztInfo" style="margin:.5rem 0 0;text-align:left" hidden></p><p style="margin:.4rem 0 0"><button type="button" class="zuruecksetzen" id="icsKnopf" hidden>{T("📅 Düngetermine in den Kalender", "📅 Add feeding dates to calendar")}</button></p>' if wochen_tage(v) else ""}
       <p class="ideal" id="einheitInfo" style="margin:.6rem 0 0">{T("Mengen pro 1 Liter Wasser.", "Amounts per 1 liter of water.")}</p>
       {tab_hart}{tab_weich}
       {f'<p class="ideal"><strong>{T("Ziel-pH", "Target pH")}: {E(v["ph"] if not en else v["ph"].replace(",", "."))}</strong></p>' if v["ph"] else ""}
@@ -434,6 +463,44 @@ def seite(key, v, lang):
       }}
       liter.addEventListener("input", rechnen);
       if (wasser) wasser.addEventListener("change", () => document.querySelectorAll(".schema-tabelle").forEach(t => t.closest(".tabelle-wrapper").hidden = t.dataset.wasser !== wasser.value));
+      // Startdatum: aktuelle Woche markieren und Termine als .ics
+      const sd = document.getElementById("startdatum");
+      if (sd) {{
+        const KEY = "grow-rechner:schema-start:{key}";
+        const zeilenAlle = () => [...document.querySelectorAll(".schema-tabelle tr[data-von]")];
+        const tagNr = d => Math.floor((Date.now() - new Date(d + "T00:00:00")) / 864e5);
+        function markieren() {{
+          const d = sd.value, info = document.getElementById("jetztInfo"), ics = document.getElementById("icsKnopf");
+          zeilenAlle().forEach(z => z.classList.remove("jetzt"));
+          try {{ d ? localStorage.setItem(KEY, d) : localStorage.removeItem(KEY); }} catch (e) {{}}
+          if (!d) {{ info.hidden = true; ics.hidden = true; return; }}
+          const t = tagNr(d); let treffer = null;
+          zeilenAlle().forEach(z => {{ if (t >= +z.dataset.von && t < +z.dataset.bis) {{ z.classList.add("jetzt"); treffer = treffer || z; }} }});
+          const erste = document.querySelector(".schema-tabelle tr[data-von]");
+          info.hidden = false; ics.hidden = false;
+          info.textContent = t < 0 ? (EN ? `Starts in ${{-t}} days.` : `Start in ${{-t}} Tagen.`)
+            : treffer ? (EN ? `Today is day ${{t + 1}}: ${{treffer.querySelector(".woche").textContent}} (highlighted).` : `Heute ist Tag ${{t + 1}}: ${{treffer.querySelector(".woche").textContent}} (markiert).`)
+            : (EN ? `Day ${{t + 1}}: the chart is finished.` : `Tag ${{t + 1}}: das Schema ist durch.`);
+        }}
+        function ics() {{
+          const d = sd.value; if (!d) return;
+          const f = x => x.toISOString().slice(0, 10).replace(/-/g, "");
+          const plus = n => {{ const x = new Date(d + "T12:00:00"); x.setDate(x.getDate() + n); return x; }};
+          const BS = String.fromCharCode(92), NL = String.fromCharCode(10), CRLF = String.fromCharCode(13, 10);
+          const esc = s => String(s).split(BS).join(BS + BS).replace(/[;,]/g, m => BS + m).split(NL).join(BS + "n");
+          const titel = document.querySelector("h1").textContent.trim();
+          const gesehen = new Set(); const ev = [];
+          zeilenAlle().forEach((z, i) => {{ if (z.closest(".tabelle-wrapper").hidden || gesehen.has(z.dataset.von)) return; gesehen.add(z.dataset.von);
+            ev.push(["BEGIN:VEVENT", "UID:" + d + "-" + i + "-{key}@grow-rechner.com", "DTSTAMP:" + f(new Date()) + "T000000Z", "DTSTART;VALUE=DATE:" + f(plus(+z.dataset.von)), "DTEND;VALUE=DATE:" + f(plus(+z.dataset.von + 1)),
+              "SUMMARY:" + esc("🌱 " + z.querySelector(".woche").textContent), "DESCRIPTION:" + esc(z.dataset.info + NL + titel + NL + location.href.split("?")[0]), "END:VEVENT"].join(CRLF)); }});
+          const txt = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//grow-rechner.com//Duengeplan//DE", ...ev, "END:VCALENDAR"].join(CRLF);
+          const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], {{ type: "text/calendar" }})); a.download = "duengeplan-{key}.ics"; a.click();
+        }}
+        try {{ const alt = localStorage.getItem(KEY); if (alt) sd.value = alt; }} catch (e) {{}}
+        sd.addEventListener("change", markieren); document.getElementById("icsKnopf").addEventListener("click", ics);
+        if (wasser) wasser.addEventListener("change", markieren);
+        markieren();
+      }}
       const q = new URLSearchParams(location.search).get("liter");
       if (q) {{ liter.value = q; rechnen(); }}
     }})();
