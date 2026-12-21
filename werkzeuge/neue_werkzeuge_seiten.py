@@ -103,6 +103,15 @@ def trichom_inhalt(en):
 
 
 # ---------------------------------------------------------------- Zeltwächter
+# Partnerlink Imou (Awin), nur DE, als Anzeige gekennzeichnet (Daniel, 21.12.)
+IMOU_ANZEIGE = '''
+      <div class="anzeige-box" style="margin-top:1rem;padding:.8rem 1rem;border:1px solid rgba(127,127,127,.3);border-radius:12px">
+        <div class="anzeige-kopf"><strong>📷 Lieber eine fertige Kamera?</strong><span class="anzeige-label">Anzeige</span></div>
+        <p style="margin:.4rem 0">Eine günstige WLAN-Innenkamera zeigt dir das Zelt live aufs Handy, ohne altes Handy. Lichtleck-Alarm, Zeitraffer und Fernblick vom Zeltwächter gibt es damit aber nicht.</p>
+        <p style="margin:0"><a href="https://www.awin1.com/cread.php?awinmid=125816&amp;awinaffid=3172333" target="_blank" rel="sponsored nofollow noopener">WLAN-Kameras bei Imou ansehen *</a></p>
+        <p class="werbehinweis">* Affiliate-Link: Wenn du über diesen Link kaufst, erhalten wir eine kleine Provision. Für dich ändert sich am Preis nichts.</p>
+      </div>'''
+
 def waechter_inhalt(en):
     t = lambda de, e: e if en else de
     p = "../" if en else ""
@@ -116,7 +125,7 @@ def waechter_inhalt(en):
         <li>{t("Bildschirmhelligkeit ganz runter. Der Wächter macht den Bildschirm schwarz, damit das Display selbst kein Licht abgibt.", "Turn screen brightness all the way down. The guard turns the screen black so the display itself doesn't leak light.")}</li>
         <li>{t("Für Meldungen auf dein eigenes Handy: kostenlose App <strong>ntfy</strong> installieren und das Thema unten abonnieren.", "For alerts on your own phone: install the free <strong>ntfy</strong> app and subscribe to the topic below.")}</li>
       </ol>
-      <p class="ideal" style="text-align:left;margin-bottom:0">📦 {t("Kein altes Handy übrig? Die <a href='zeltwaechter-box.html'>Zeltwächter-Box</a> zum Selberstecken (ohne Löten) misst Temperatur, Luftfeuchte und Licht und macht Fotos für deinen Fernblick.", "No spare old phone? The DIY <a href='tent-guard-box.html'>tent guard box</a> (no soldering) measures temperature, humidity and light and takes photos for your remote view.")}</p>
+      <p class="ideal" style="text-align:left;margin-bottom:0">📦 {t("Kein altes Handy übrig? Die <a href='zeltwaechter-box.html'>Zeltwächter-Box</a> zum Selberstecken (ohne Löten) misst Temperatur, Luftfeuchte und Licht und macht Fotos für deinen Fernblick.", "No spare old phone? The DIY <a href='tent-guard-box.html'>tent guard box</a> (no soldering) measures temperature, humidity and light and takes photos for your remote view.")}</p>{"" if en else IMOU_ANZEIGE}
     </section>
 
     <section class="card" id="zeltWaechter">
