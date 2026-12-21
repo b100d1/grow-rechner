@@ -102,8 +102,8 @@ document.addEventListener("DOMContentLoaded", function () {
   if (tag == null || tag > ernte + 30) return;                     // alter Grow: nicht mehr anzeigen
 
   const text = trockenText ? `<b>${trockenText}</b>` : tag < 0 ? (EN ? `starts in <b>${-tag} days</b>` : `startet in <b>${-tag} Tagen</b>`)
-    : tag >= ernte ? (EN ? `Day <b>${tag}</b> · harvest time 🎉` : `Tag <b>${tag}</b> · Erntezeit 🎉`)
-    : (EN ? `Day <b>${tag}</b> · ${phase} · about ${ernte - tag} days to harvest` : `Tag <b>${tag}</b> · ${phase} · noch ca. ${ernte - tag} Tage bis zur Ernte`);
+    : tag >= ernte ? (EN ? `Day <b>${tag + 1}</b> · harvest time 🎉` : `Tag <b>${tag + 1}</b> · Erntezeit 🎉`)
+    : (EN ? `Day <b>${tag + 1}</b> · ${phase} · about ${ernte - tag} days to harvest` : `Tag <b>${tag + 1}</b> · ${phase} · noch ca. ${ernte - tag} Tage bis zur Ernte`);
   const heuteZeile = [giessen ? (EN ? "💧 watering day" : "💧 heute gießen") : "",
     offen ? (EN ? `✅ ${offen} ${offen === 1 ? "task" : "tasks"} today` : `✅ ${offen} ${offen === 1 ? "Aufgabe" : "Aufgaben"} heute`) : offen === 0 ? (EN ? "✅ all done today" : "✅ heute alles erledigt") : ""].filter(Boolean).join(" · ");
   const ziel = EN ? "today.html" : "heute.html";
