@@ -6,6 +6,11 @@
   if (!NEWSLETTER_URL) return;
   document.querySelectorAll("[data-newsletter]").forEach(el => (el.hidden = false));
   document.querySelectorAll("[data-newsletter-aus]").forEach(el => (el.hidden = true));
+  // Hinweis in Rechnern direkt unter das Ergebnis holen (vorher stand er weit unten am Seitenende)
+  const nl = document.querySelector(".nl-hinweis[data-newsletter]");
+  const erg = document.querySelector(".card.ergebnis, #ergebnis");
+  const ziel = erg && (erg.closest(".card") || erg);
+  if (nl && ziel && ziel.parentNode && !ziel.contains(nl)) ziel.after(nl);
   const f = document.getElementById("nlFormular");
   if (f) {
     const i = document.createElement("iframe");
