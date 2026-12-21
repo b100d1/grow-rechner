@@ -1,3 +1,4 @@
 __pycache__/
 newsletter-vorschau/
 .wrangler/
+.claude/settings.local.json
