@@ -31,7 +31,9 @@
     const drin = () => lesen().kacheln.some(k => k.h === datei());
     const anzeigen = () => {
       const ja = drin();
-      knopf.textContent = ja ? "★ " + t("Auf deiner Startseite", "On your home page") : "☆ " + t("Auf meine Startseite", "Add to my home page");
+      knopf.textContent = ja ? "★ " + t("Gemerkt", "Saved") : "☆ " + t("Merken", "Save");
+      knopf.title = ja ? t("Auf deiner Startseite. Nochmal tippen zum Entfernen.", "On your home page. Tap again to remove.") : t("Auf meine Startseite", "Add to my home page");
+      knopf.setAttribute("aria-label", knopf.title);
       knopf.setAttribute("aria-pressed", String(ja));
     };
     knopf.addEventListener("click", () => {
@@ -41,7 +43,7 @@
       schreiben(d); anzeigen();
     });
     anzeigen();
-    h1.insertAdjacentElement("afterend", knopf);
+    h1.parentNode.insertBefore(knopf, h1.parentNode.firstChild); // oben rechts, schiebt nichts nach unten (kein Layout-Sprung)
     stil();
   }
 
@@ -146,7 +148,8 @@
     if (stilDa) return; stilDa = true;
     const s = document.createElement("style");
     s.textContent = `
-      .ms-stern{display:inline-block;margin:.5rem 0 0;padding:.35rem .8rem;border-radius:999px;border:1px solid var(--accent);background:none;color:var(--accent);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+      header:has(> .ms-stern){position:relative}
+      .ms-stern{position:absolute;top:.4rem;right:0;z-index:2;margin:0;padding:.25rem .7rem;border-radius:999px;border:1px solid var(--accent);background:var(--bg,#0b120d);color:var(--accent);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
       .ms-stern[aria-pressed="true"]{background:var(--accent);color:#0b120d}
       .ms-box{margin:0 0 1.6rem}
       .ms-anpassen{background:none;border:1px solid var(--border);color:var(--text);border-radius:999px;padding:.35rem .8rem;font:inherit;font-size:.88rem;cursor:pointer}

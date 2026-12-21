@@ -196,7 +196,7 @@
   // Meine Startseite: Kacheln auf der Startseite, Stern auf den Rechner-Seiten
   if (window.__msName || document.body.classList.contains("neu-start")) {
     const m = document.createElement("script");
-    m.src = ich.src.replace(/menue\.js(\?.*)?$/, "meine-startseite.js?v=2"); m.defer = true;
+    m.src = ich.src.replace(/menue\.js(\?.*)?$/, "meine-startseite.js?v=3"); m.defer = true;
     m.onload = () => { if (window.__msName && window.MEINE_STARTSEITE) window.MEINE_STARTSEITE.stern(window.__msName); };
     document.head.appendChild(m);
   }
