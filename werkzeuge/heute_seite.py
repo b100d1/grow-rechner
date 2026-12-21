@@ -42,7 +42,7 @@ def inhalt(en):
       <p class="ideal" style="text-align:left;margin-bottom:0">{t("Tipp: Hältst du das Symbol lange gedrückt, kommst du über „Grow-Guide heute“ direkt hierher.", "Tip: long-press the icon and pick “Grow Guide today” to jump straight here.")}</p>
     </div>
     </details>
-    <script src="{p}grow-guide-kern.js?v=3"></script>
+    <script src="{p}grow-guide-kern.js?v=4"></script>
     <script src="{p}grow-profil.js?v=4"></script>
     <script src="{p}eigene-aufgaben.js?v=1"></script>
     <script src="{p}berechnungen.js?v=1"></script>

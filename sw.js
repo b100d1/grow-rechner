@@ -6,9 +6,9 @@
 // Wird registriert, wenn die Seite als App installiert ist (siehe ui.js)
 // oder die Grow-Guide-Push-Nachricht eingeschaltet wird (guide-push.js).
 // ============================================================
-importScripts("grow-guide-kern.js?v=3");
+importScripts("grow-guide-kern.js?v=4");
 const GUIDE_CACHE = "grow-rechner-guide";
-const CACHE = "grow-rechner-v149";
+const CACHE = "grow-rechner-v150";
 const DATEIEN = [
   "./", "index.html", "style.css", "fonts/fraunces-latin-wght-normal.woff2", "fonts/source-sans-3-latin-400-normal.woff2", "fonts/source-sans-3-latin-600-normal.woff2", "fonts/source-sans-3-latin-700-normal.woff2", "teilen.js", "ui.js", "empfehlungen.js", "duenger-vorlagen.js", "duenger-auswahl.js", "duenger-kalender.js",
   "vpd-rechner.html", "stromkosten-rechner.html", "duenger-rechner.html", "erntezeit-rechner.html",

@@ -77,7 +77,7 @@ function mail(kontakt, heute = new Date()) {
     <td style="padding:12px 0;border-bottom:1px solid #e0d6c2"><div style="font-weight:bold;font-size:16px">${esc(x.titel)}${x.taeglich ? ' <span style="font-size:11px;color:#3b7dd8;font-weight:bold">TÄGLICH</span>' : ""}</div>
     <div style="font-size:14px;line-height:1.5;color:#3a423a;margin-top:3px">${esc(x.text)}${x.link ? ` <a href="${abs(x.link)}" style="color:#2f5e3b">öffnen →</a>` : ""}</div></td></tr>`).join("");
 
-  const betreff = `🌱 Tag ${r.tage} · ${r.phase.name}: ${r.aufgaben[0] ? r.aufgaben[0].titel : "dein Grow heute"}`;
+  const betreff = `🌱 Tag ${r.tage + 1} · ${r.phase.name}: ${r.aufgaben[0] ? r.aufgaben[0].titel : "dein Grow heute"}`;
   const html = `<!doctype html><html lang="de"><body style="margin:0;background:#f4efe4;font-family:Arial,Helvetica,sans-serif;color:#1e2620">
 <div style="max-width:560px;margin:0 auto;padding:20px 14px">
  <p style="font-size:15px;font-weight:bold;color:#2f5e3b;margin:0 0 14px">🌱 Grow-Rechner · Dein Grow-Guide</p>

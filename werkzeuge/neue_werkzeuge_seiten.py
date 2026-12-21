@@ -212,7 +212,7 @@ def waechter_inhalt(en):
     <div id="zwSchwarz" hidden tabindex="-1" style="position:fixed;inset:0;background:#000;z-index:9999;display:none;align-items:flex-end;justify-content:center;padding-bottom:2rem;cursor:pointer"><span id="zwDunkelText" style="color:#1d2a20;font-size:.9rem">{t("Zeltwächter läuft · Tippen zum Anzeigen", "Tent guard running · tap to show")}</span></div>
     <script src="{p}ble-sensor.js?v=1"></script>
     <script src="{p}qrcode.js"></script>
-    <script src="{p}grow-guide-kern.js?v=2"></script>
+    <script src="{p}grow-guide-kern.js?v=4"></script>
     <script src="{p}zeltwaechter.js?v=10"></script>'''
 
 
@@ -489,7 +489,7 @@ def urlaub_inhalt(en):
       .uc-ernte{{margin:.7rem 0 0;padding:.7rem .9rem;border-radius:12px;border:1px solid #d9a21b}}
       .uc-liste{{list-style:none;padding:0;margin:0}}.uc-liste li{{margin:.45rem 0}}.uc-liste .uc-wann{{margin-top:1rem;font-weight:700;color:var(--accent);font-size:.9rem;text-transform:uppercase;letter-spacing:.05em}}
       .uc-liste label{{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}}.uc-liste input{{margin-top:.25rem;flex:none;width:1.2rem;height:1.2rem}}.uc-liste label span{{flex:1}}</style>
-    <script src="{p}grow-guide-kern.js?v=3"></script>
+    <script src="{p}grow-guide-kern.js?v=4"></script>
     <script src="{p}urlaubs-check.js?v=1"></script>"""
 
 

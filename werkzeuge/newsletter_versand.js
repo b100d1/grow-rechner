@@ -37,7 +37,7 @@ function tippDerWoche(s, z) {
   if (s.inBluete && s.woche <= 2) return "Streckphase: Die Pflanze wächst jetzt noch kräftig in die Höhe. Lampenabstand im Auge behalten und die Luftfeuchte Richtung 50 % senken.";
   if (s.inBluete) return "Blüte: Luftfeuchte bei 45–55 % halten, nachts besonders. Ein Umluft-Ventilator zwischen den Pflanzen beugt Schimmel vor.";
   if (s.tage < 14) return "Die ersten Tage: wenig Licht, wenig Wasser, viel Geduld. Die Wurzeln brauchen jetzt vor allem Luft. Erst gießen, wenn der Topf leichter ist.";
-  return "Wachstum: Jetzt ist die beste Zeit für LST oder Toppen. Luftfeuchte 55–70 %, VPD um 0,8–1,2 kPa.";
+  return z.typ === "photo" ? "Wachstum: Jetzt ist die beste Zeit für LST oder Toppen. Luftfeuchte 55–70 %, VPD um 0,8–1,2 kPa." : "Wachstum: Jetzt ist die beste Zeit für LST, also den Haupttrieb sanft herunterbinden. Autoflower besser nicht toppen, das kostet sie Tage. Luftfeuchte 55–70 %, VPD um 0,8–1,2 kPa.";
 }
 
 function mail(kontakt) {

@@ -128,7 +128,7 @@
   else {
     const ich = [...document.scripts].find(x => /plan-kalender\.js/.test(x.src));
     const sc = document.createElement("script");
-    sc.src = ich ? ich.src.replace(/plan-kalender\.js(\?.*)?$/, "grow-guide-kern.js?v=3") : "grow-guide-kern.js?v=3";
+    sc.src = ich ? ich.src.replace(/plan-kalender\.js(\?.*)?$/, "grow-guide-kern.js?v=4") : "grow-guide-kern.js?v=4";
     sc.onload = sc.onerror = los;
     document.head.appendChild(sc);
   }

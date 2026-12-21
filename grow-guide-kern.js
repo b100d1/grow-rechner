@@ -227,7 +227,7 @@
         : "Measure pH and EC, check leaf undersides for pests and take a photo from the same angle as last week.", { link: L.tagebuch });
 
     const woche = Math.floor(t / 7) + 1;
-    const tagText = en ? `Day ${t} · week ${woche} · ${phase.name}` : `Tag ${t} · Woche ${woche} · ${phase.name}`;
+    const tagText = en ? `Day ${t + 1} · week ${woche} · ${phase.name}` : `Tag ${t + 1} · Woche ${woche} · ${phase.name}`;
     const rest = ernte - t;
     let ernteText = rest > 0 ? (en ? `harvest in approx. ${rest} days` : `Ernte in ca. ${rest} Tagen`) : (en ? "harvest reached" : "Ernte erreicht");
     if (s0 && rest > 0) ernteText += " (" + plusTage(s0, ernte).toLocaleDateString(en ? "en-GB" : "de-DE", { day: "numeric", month: "short" }) + ")";
