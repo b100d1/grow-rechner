@@ -1,0 +1,15 @@
+{
+  "hook": "Auto oder Photo?",
+  "vor": "Der Unterschied in",
+  "zahl": "4",
+  "nach": "Punkten",
+  "hinweis": "Speichern 📌",
+  "hookFarbe": "dunkel",
+  "punkte": [
+    ["Blütestart", "Autoflower blüht nach etwa 4 Wochen <b>von selbst</b>.", "Photoperiode erst bei 12/12."],
+    ["Dauer", "Autoflower: rund <b>10–12 Wochen</b>.", "Photoperiode: meist 4–5 Monate."],
+    ["Größe", "Autoflower bleibt klein. Bei der Photoperiode <b>bestimmst du</b> sie.", "Klein passt in niedrige Zelte."],
+    ["Fehler", "Photoperiode hat Zeit zum <b>Erholen</b>.", "Stecklinge gehen nur bei ihr."]
+  ],
+  "cta": {"titel": "Zeit planen", "text": "Der Erntezeit-Rechner plant beide Typen", "icon": "📅", "zeile": "kostenlos · ohne Anmeldung"}
+}

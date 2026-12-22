@@ -1148,3 +1148,14 @@ Dünger in ml für deine Kanne, VPD auf einen Blick, der Zeltwächter auf deinem
 
 Willst du die Liste mit allen Rechnern? Kommentiere: RECHNER
 ```
+
+### Reel · Autoflower oder Photoperiode? 4 Unterschiede (`druck/reel-kurz-auto-photo.mp4`, Di 29.12., 12 Uhr)
+```
+Autoflower oder Photoperiode? 4 Unterschiede 🤔 Speichern 📌
+
+Blütestart, Dauer, Größe und wie gut sie Fehler wegsteckt. Deinen Zeitplan rechnet der Erntezeit-Rechner auf grow-rechner.com, Link in der Bio 👆
+
+Was growst du gerade? Schreib AUTO oder PHOTO 👇
+
+#autoflower #growtips #homegrow #growbox #growzelt #indoorgarden #growrechner
+```
