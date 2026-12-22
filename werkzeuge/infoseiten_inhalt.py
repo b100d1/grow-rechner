@@ -534,6 +534,58 @@ EN_GUIDES.append(dict(
        ("When do I switch to 12/12?", "For photoperiod strains, when the plant has reached about a third to half of the usable height. It often grows a lot more in flower, see the <a href=\'stretch-calculator.html\'>stretch calculator</a>."),
        ("Do autoflowers need 12/12?", "No. Autoflowers flower on their own and stay on 18/6 or 20/4 for the whole grow. On 12/12 they just get less light.")]))
 
+EN_GUIDES.append(dict(
+  datei="en/guide-autoflower-vs-photoperiod.html", lang="en", gegenstueck="ratgeber-autoflower-oder-photoperiodisch.html", bild="en-harvest-calculator",
+  titel="Autoflower or Photoperiod: Which Suits You?",
+  beschreibung="Autoflower or photoperiod? The difference, grow length, yield, light and how forgiving they are, compared, with a short decision guide for beginners.",
+  h1="Autoflower or photoperiod?",
+  intro="The difference explained simply, pros and cons side by side and a short guide to picking the right type for your next grow.",
+  inhalt='''
+    <section class="card">
+      <h2>The difference in one sentence</h2>
+      <p><strong>Photoperiod plants</strong> only flower when the days get shorter, so indoors after you switch to 12 hours of light. <strong>Autoflowers</strong> start flowering on their own after about 3 to 5 weeks, no matter how long the light is on.</p>
+      <h2>Side by side</h2>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th></th><th>Autoflower</th><th>Photoperiod</th></tr>
+        <tr><td><b>Start of flower</b></td><td>on its own</td><td>you decide with 12/12</td></tr>
+        <tr><td><b>Time from germination</b></td><td>approx. 9 to 12 weeks</td><td>often 12 to 16 weeks</td></tr>
+        <tr><td><b>Light indoors</b></td><td>18/6 or 20/4 to the end</td><td>18/6 in veg, then 12/12</td></tr>
+        <tr><td><b>Yield per area</b></td><td>usually lower, roughly 30 % less</td><td>usually higher</td></tr>
+        <tr><td><b>Recovering from mistakes</b></td><td>hard, the clock keeps ticking</td><td>easier, you can extend veg</td></tr>
+        <tr><td><b>Light leaks in flower</b></td><td>no problem for triggering flower</td><td>can cause trouble, dark must be dark</td></tr>
+      </table></div>
+      <h2>Autoflowers suit you if …</h2>
+      <ul>
+        <li>you want to <strong>harvest sooner</strong>.</li>
+        <li>your tent is <strong>low</strong>. Autoflowers often stay smaller.</li>
+        <li>you want to keep all plants on the <strong>same light cycle</strong>, even at different ages.</li>
+        <li>you cannot get your tent completely dark at night.</li>
+      </ul>
+      <p class="ideal">Important with autoflowers: ideally start in the final pot, do not repot and train only gently. Every break in growth costs yield.</p>
+      <h2>Photoperiod suits you if …</h2>
+      <ul>
+        <li>you want <strong>more yield</strong> per plant, which matters where the number of plants is limited by law.</li>
+        <li>you want to <strong>control the height</strong>, because you choose when flowering starts.</li>
+        <li>you like <strong>training</strong>, such as tying down or topping, and want to give the plant time to recover.</li>
+        <li>you can keep your tent truly dark.</li>
+      </ul>
+      <h2>What about power?</h2>
+      <p>Autoflowers finish faster but get more light every day. An example for the lamp only, 240 W at full power and 0.35 € per kWh:</p>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Grow</th><th>Run time</th><th>Light power</th></tr>
+        <tr><td>Autoflower</td><td>11 weeks on 18/6</td><td>approx. 333 kWh · approx. 116 €</td></tr>
+        <tr><td>Photoperiod</td><td>5 weeks 18/6 and 9 weeks 12/12</td><td>approx. 333 kWh · approx. 116 €</td></tr>
+      </table></div>
+      <p>In this example the lamp uses the same power, the photoperiod grow just takes 3 weeks longer. Fan and heating keep running during that time. Work out your own numbers with the <a href="electricity-cost-calculator.html">electricity cost calculator</a>.</p>
+      <p>How many weeks flowering takes is covered in <a href="guide-flowering-time.html">flowering time</a>, and everything about light hours in <a href="guide-light-cycle.html">light cycle</a>.</p>
+    </section>''',
+  links=[("harvest-calculator.html", "Harvest calculator", "Estimated harvest date for autoflowers and photoperiod plants."),
+         ("yield-calculator.html", "Yield calculator", "Compare the estimated yield of both types in your tent."),
+         ("light-calculator.html", "Light calculator", "Enough light on 18/6 or 12/12?")],
+  faq=[("Which is better for beginners?", "Both work. <strong>Autoflowers</strong> are quick and simple on light. <strong>Photoperiod</strong> plants forgive mistakes better because you can give them more time before flower."),
+       ("Can I grow both in the same tent?", "Yes, while the photoperiod plant is still in veg both are happy on 18/6. Once you switch to <strong>12/12</strong>, the autoflower gets less light and usually yields less."),
+       ("Are autoflowers weaker?", "Not automatically. That mainly depends on the <strong>strain</strong>, not just on whether it flowers on its own.")]))
+
 # Übersicht der englischen Ratgeber
 import sys as _sys, os as _os
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))

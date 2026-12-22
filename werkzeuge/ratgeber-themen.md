@@ -8,7 +8,7 @@ Reihenfolge darf angepasst werden (Saison, Zahlen aus Cloudflare/Instagram, Wün
 - [x] Growzelt Komplettset: Was muss drin sein und worauf achten? (Bing: "growzelt komplettset" stabil gesucht, kaufnah) → setup-planer, zelt-rechner, Partnerlinks DE → ratgeber-growzelt-komplettset.html, en/guide-grow-tent-kit.html
 - [x] Strom sparen beim Growen (Stromkosten-Rechner legt zu: 14 Aufrufe/Woche, Winter = Heizkosten-Thema) → stromkosten-rechner, kosten-rechner (ratgeber-strom-sparen.html + en/guide-saving-electricity.html, 15.12.)
 - [x] Lichtzyklus erklärt: 18/6, 20/4 und 12/12 → licht-rechner, stromkosten-rechner (ratgeber-lichtzyklus.html + en/guide-light-cycle.html, 18.12.)
-- [ ] Autoflower oder photoperiodisch: Was passt zu dir? → erntezeit-rechner, ertrags-rechner
+- [x] Autoflower oder photoperiodisch: Was passt zu dir? → erntezeit-rechner, ertrags-rechner (ratgeber-autoflower-oder-photoperiodisch.html + en/guide-autoflower-vs-photoperiod.html, 22.12.)
 - [x] Wann ernten? Trichome richtig erkennen → erntezeit-rechner, trocknungs-rechner (ratgeber-wann-ernten.html + en/guide-when-to-harvest.html, 08.12., auf Wunsch von Daniel)
 - [ ] Wurzelfäule im DWC erkennen und verhindern → dwc-rechner (20.12. hoch: Search Console zeigt viele DWC/CANNA-Aqua-Suchen, Aqua-Plan ausgebaut)
 - [ ] EC-Wert einfach erklärt → ec-rechner, duenger-rechner (20.12. hoch: Düngeschema-Suchen sind der größte Block bei Google)

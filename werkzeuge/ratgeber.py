@@ -18,7 +18,9 @@ FOOT = '''  <footer>
 </html>
 '''
 
-EN_GEGEN = {"ratgeber.html": "en/guides.html", "ratgeber-led-watt-growzelt.html": "en/guide-led-watts-grow-tent.html",
+EN_GEGEN = {"ratgeber.html": "en/guides.html",
+            "ratgeber-autoflower-oder-photoperiodisch.html": "en/guide-autoflower-vs-photoperiod.html",
+            "ratgeber-led-watt-growzelt.html": "en/guide-led-watts-grow-tent.html",
             "ratgeber-ph-wert.html": "en/guide-ph.html", "ratgeber-gelbe-blaetter.html": "en/guide-yellow-leaves.html",
             "ratgeber-luftfeuchtigkeit.html": "en/guide-humidity.html",
             "ratgeber-wann-ernten.html": "en/guide-when-to-harvest.html",
@@ -530,6 +532,56 @@ SEITEN = [
          ("Wann stelle ich auf 12/12 um?", "Bei photoperiodischen Sorten, wenn die Pflanze etwa ein Drittel bis die Hälfte der nutzbaren Höhe erreicht hat. In der Blüte wächst sie oft noch deutlich, das zeigt der <a href=\'stretch-rechner.html\'>Stretch-Rechner</a>."),
          ("Brauchen Autoflower 12/12?", "Nein. Autoflower blühen von selbst und bleiben den ganzen Grow auf 18/6 oder 20/4. Mit 12/12 bekommen sie nur weniger Licht.")]),
 
+  dict(datei="ratgeber-autoflower-oder-photoperiodisch.html", bild="erntezeit-rechner", seite="licht",
+    titel="Autoflower oder photoperiodisch: Was passt zu dir?",
+    h1="Autoflower oder photoperiodisch?",
+    intro="Der Unterschied einfach erklärt, die Vor- und Nachteile im Vergleich und eine kurze Entscheidungshilfe für deinen nächsten Grow.",
+    beschreibung="Autoflower oder photoperiodisch? Unterschied, Dauer, Ertrag, Licht und Fehlerverzeihen im Vergleich, mit kurzer Entscheidungshilfe für Anfänger.",
+    inhalt='''
+    <section class="card">
+      <h2>Der Unterschied in einem Satz</h2>
+      <p><strong>Photoperiodische Pflanzen</strong> blühen erst, wenn die Tage kürzer werden, drinnen also nach der Umstellung auf 12 Stunden Licht. <strong>Autoflower</strong> blühen nach etwa 3 bis 5 Wochen von selbst, egal wie lange die Lampe brennt.</p>
+      <h2>Der Vergleich</h2>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th></th><th>Autoflower</th><th>Photoperiodisch</th></tr>
+        <tr><td><b>Start der Blüte</b></td><td>von selbst</td><td>du bestimmst ihn mit 12/12</td></tr>
+        <tr><td><b>Dauer ab Keimung</b></td><td>ca. 9 bis 12 Wochen</td><td>oft 12 bis 16 Wochen</td></tr>
+        <tr><td><b>Licht drinnen</b></td><td>18/6 oder 20/4 bis zum Ende</td><td>18/6 im Wachstum, dann 12/12</td></tr>
+        <tr><td><b>Ertrag pro Fläche</b></td><td>meist niedriger, grob 30 % weniger</td><td>meist höher</td></tr>
+        <tr><td><b>Fehler ausgleichen</b></td><td>schwer, die Uhr läuft weiter</td><td>leichter, das Wachstum lässt sich verlängern</td></tr>
+        <tr><td><b>Lichtlecks in der Blüte</b></td><td>unkritisch für den Blühstart</td><td>können stören, Dunkelheit muss dunkel sein</td></tr>
+      </table></div>
+      <h2>Autoflower passt zu dir, wenn …</h2>
+      <ul>
+        <li>du möglichst <strong>bald ernten</strong> willst.</li>
+        <li>dein Zelt <strong>niedrig</strong> ist. Autoflower bleiben oft kleiner.</li>
+        <li>du alle Pflanzen beim <strong>gleichen Lichtzyklus</strong> lassen willst, auch wenn sie unterschiedlich alt sind.</li>
+        <li>du dein Zelt nachts nicht ganz dunkel bekommst.</li>
+      </ul>
+      <p class="ideal">Wichtig bei Autoflower: am besten gleich in den Endtopf, nicht umtopfen und nur vorsichtig trainieren. Jede Pause beim Wachsen kostet Ertrag.</p>
+      <h2>Photoperiodisch passt zu dir, wenn …</h2>
+      <ul>
+        <li>du <strong>mehr Ertrag</strong> pro Pflanze möchtest. Das zählt, weil du in Deutschland höchstens 3 Pflanzen gleichzeitig haben darfst.</li>
+        <li>du die <strong>Höhe steuern</strong> willst, weil du den Start der Blüte selbst wählst.</li>
+        <li>du gern <strong>trainierst</strong>, also herunterbindest oder schneidest, und der Pflanze Zeit zur Erholung geben willst.</li>
+        <li>du dein Zelt wirklich dunkel bekommst.</li>
+      </ul>
+      <h2>Und der Strom?</h2>
+      <p>Autoflower sind schneller fertig, bekommen aber jeden Tag länger Licht. Ein Rechenbeispiel nur für eine 240-W-Lampe auf voller Leistung bei 0,35 € pro kWh:</p>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Grow</th><th>Laufzeit</th><th>Strom Lampe</th></tr>
+        <tr><td>Autoflower</td><td>11 Wochen mit 18/6</td><td>ca. 333 kWh · ca. 116 €</td></tr>
+        <tr><td>Photoperiodisch</td><td>5 Wochen 18/6 und 9 Wochen 12/12</td><td>ca. 333 kWh · ca. 116 €</td></tr>
+      </table></div>
+      <p>In diesem Beispiel ist der Lampenstrom also gleich, der photoperiodische Grow dauert nur 3 Wochen länger. Lüfter und Heizung laufen in der Zeit mit. Deine Zahlen rechnet der <a href="stromkosten-rechner.html">Stromkosten-Rechner</a> aus.</p>
+      <p>Wie viele Wochen die Blüte dauert, steht im Ratgeber <a href="ratgeber-bluetezeit.html">Blütezeit</a>, alles zu den Lichtstunden unter <a href="ratgeber-lichtzyklus.html">Lichtzyklus</a>.</p>
+    </section>''',
+    links=[("erntezeit-rechner.html", "Erntezeit-Rechner", "Ungefähres Erntedatum für Autoflower und photoperiodische Pflanzen."),
+           ("ertrags-rechner.html", "Ertrags-Rechner", "Vergleiche den geschätzten Ertrag beider Typen in deinem Zelt."),
+           ("licht-rechner.html", "Licht-Rechner", "Genug Licht bei 18/6 oder 12/12?")],
+    faq=[("Was ist besser für Anfänger?", "Beides geht. <strong>Autoflower</strong> sind schnell und einfach beim Licht. <strong>Photoperiodische</strong> Pflanzen verzeihen Fehler besser, weil du ihnen vor der Blüte mehr Zeit geben kannst."),
+         ("Kann ich beide im selben Zelt anbauen?", "Ja, solange die photoperiodische Pflanze noch wächst, passen beide zu 18/6. Stellst du auf <strong>12/12</strong> um, bekommt die Autoflower weniger Licht und bringt meist weniger."),
+         ("Haben Autoflower weniger Wirkstoff?", "Nicht automatisch. Das hängt vor allem von der <strong>Sorte</strong> ab und nicht allein davon, ob sie von selbst blüht.")]),
 ]
 
 for s in SEITEN:

@@ -9,7 +9,7 @@ GRUPPEN = [
     ("💡", "Licht, Lüftung und Ausstattung", "Light, airflow and equipment",
      ["ratgeber-led-watt-growzelt.html", "ratgeber-rohrluefter-growzelt.html", "ratgeber-growzelt-komplettset.html", "ratgeber-strom-sparen.html"]),
     ("🌾", "Blüte und Ernte", "Flowering and harvest",
-     ["ratgeber-bluetezeit.html", "ratgeber-wann-ernten.html"]),
+     ["ratgeber-autoflower-oder-photoperiodisch.html", "ratgeber-bluetezeit.html", "ratgeber-wann-ernten.html"]),
 ]
 
 DIAGNOSE = {

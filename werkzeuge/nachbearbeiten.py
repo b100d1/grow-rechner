@@ -18,7 +18,7 @@ THEMEN = [
     ("duenger", r"^(en/)?(duenger-rechner|duengeschema.*|ec-rechner|ratgeber-ph-wert|dwc-rechner|nutrient-calculator|feeding-chart.*|ec-calculator|guide-ph|dwc-calculator|diagnose-(stickstoff.*|magnesiummangel|calciummangel|kaliummangel|eisenmangel|phosphormangel|ueberduengung|ph-wert-falsch)|diagnosis-(nitrogen.*|magnesium-deficiency|calcium-deficiency|potassium-deficiency|iron-deficiency|phosphorus-deficiency|nutrient-burn|ph-lockout))$"),
     ("mangel", r"^(en/)?(diagnose.*|ratgeber-gelbe-blaetter|diagnosis.*|guide-yellow-leaves)$"),
     ("giessen", r"^(en/)?(giess-rechner|dwc-rechner|diagnose-(staunaesse|trauermuecken)|watering-calculator|dwc-calculator|diagnosis-(overwatering|fungus-gnats))$"),
-    ("ernte", r"^(en/)?(erntezeit-rechner|trocknungs-rechner|ratgeber-wann-ernten|ratgeber-bluetezeit|ertrags-rechner|harvest-calculator|drying-calculator|guide-when-to-harvest|guide-flowering-time|yield-calculator)$"),
+    ("ernte", r"^(en/)?(erntezeit-rechner|trocknungs-rechner|ratgeber-wann-ernten|ratgeber-bluetezeit|ratgeber-autoflower-oder-photoperiodisch|guide-autoflower-vs-photoperiod|ertrags-rechner|harvest-calculator|drying-calculator|guide-when-to-harvest|guide-flowering-time|yield-calculator)$"),
     ("setup", r"^(en/)?(setup-planer|growzelt-.*|kosten-rechner|stromkosten-rechner|zelt-rechner|ratgeber-led-watt-growzelt|setup-planner|grow-tent-.*|grow-cost-calculator|mein-grow|my-grow)$"),
     ("genetik", r"^(en/)?(sorten|sorte-.*|tagebuch|strains|strain-.*|diary|kreuzung|cross-planner)$"),
     ("outdoor", r"^(en/)?(outdoor-kalender|ratgeber-bluetezeit|guide-flowering-time|sorten|strains|erntezeit-rechner|harvest-calculator)$"),
