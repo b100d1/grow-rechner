@@ -328,7 +328,7 @@ Wie viel zahlst du pro kWh? 👇
 #stromkosten #growtips #homegrow #growbox #growzelt #indoorgarden #growrechner
 ```
 
-### 21-ppfd (Mi 16.12.)
+### 21-ppfd (Sa 02.01.)
 ```
 Wie viel Licht braucht deine Pflanze wirklich? 💡
 
@@ -537,7 +537,7 @@ Auto oder Photo, was growst du? 👇
 #autoflower #growtips #homegrow #growbox #indoorgarden #anfänger #growrechner
 ```
 
-### 39-lichtzyklus (Sa 02.01.)
+### 39-lichtzyklus (So 03.01.)
 ```
 Warum 18/6 und 12/12? 💡
 
@@ -550,7 +550,7 @@ Welchen Lichtzyklus fährst du gerade? 👇
 #licht #lichtzyklus #growtips #homegrow #growbox #indoorgarden #growrechner
 ```
 
-### 40-erde-coco-hydro (So 03.01.)
+### 40-erde-coco-hydro (Di 05.01.)
 ```
 Erde, Coco oder Hydro? 🌱
 
@@ -578,7 +578,7 @@ Welche Sorte soll nächste Woche kommen? 👇
 #genetik #pflanzenzucht #stammbaum #growtips #homegrow #growbox #indoorgarden #anbauverein #growrechner
 ```
 
-### 41-calmag (Di 05.01.)
+### 41-calmag (Mi 06.01.)
 ```
 Brauchst du CalMag? 🧪
 
@@ -591,7 +591,7 @@ Nutzt du CalMag? 👇
 #calmag #dünger #growtips #homegrow #growbox #coco #growrechner
 ```
 
-### 42-ph-kalibrieren (Mi 06.01.)
+### 42-ph-kalibrieren (Do 07.01.)
 ```
 Ein falsches pH-Meter ist schlimmer als keins 📏
 
@@ -602,7 +602,7 @@ Wann hast du zuletzt kalibriert? 👇
 #phwert #growtips #homegrow #growbox #hydroponik #indoorgarden #growrechner
 ```
 
-### 43-keimen (Do 07.01.)
+### 43-keimen (Fr 08.01.)
 ```
 3 Methoden zum Keimen 🌱
 
@@ -615,7 +615,7 @@ Welche Methode nutzt du? 👇
 #keimen #growtips #homegrow #growbox #indoorgarden #anfänger #growrechner
 ```
 
-### 44-saemling-fehler (Fr 08.01.)
+### 44-saemling-fehler (Sa 09.01.)
 ```
 4 Fehler bei Sämlingen 🌿
 
@@ -626,7 +626,7 @@ Was ging bei deinem ersten Sämling schief? 👇
 #sämling #growtips #homegrow #growbox #indoorgarden #anfänger #growrechner
 ```
 
-### 45-lst (Sa 09.01.)
+### 45-lst (So 10.01.)
 ```
 Flach statt Weihnachtsbaum 🪢
 
@@ -637,7 +637,7 @@ Bindest du deine Pflanzen runter? 👇
 #lst #training #growtips #homegrow #growbox #indoorgarden #growrechner
 ```
 
-### 46-topping (So 10.01.)
+### 46-topping (Di 12.01.)
 ```
 Aus einer Spitze werden mehrere ✂️
 
@@ -663,7 +663,7 @@ Welche Sorte soll nächste Woche kommen? 👇
 #genetik #pflanzenzucht #stammbaum #growtips #homegrow #growbox #indoorgarden #anbauverein #growrechner
 ```
 
-### 47-tag-nacht-temperatur (Di 12.01.)
+### 47-tag-nacht-temperatur (Mi 13.01.)
 ```
 Wie kalt darf es nachts im Zelt werden? 🌡️
 
@@ -676,7 +676,7 @@ Wie groß ist dein Unterschied? 👇
 #klima #growzelt #growtips #homegrow #growbox #indoorgarden #growrechner
 ```
 
-### 48-spinnmilben (Mi 13.01.)
+### 48-spinnmilben (Do 14.01.)
 ```
 Spinnmilben: winzig, aber schnell 🕷️
 
@@ -687,7 +687,7 @@ Hattest du schon mal Spinnmilben? 👇
 #spinnmilben #schädlinge #growtips #homegrow #growbox #indoorgarden #growrechner
 ```
 
-### 49-trauermuecken (Do 14.01.)
+### 49-trauermuecken (Fr 15.01.)
 ```
 Kleine schwarze Fliegen über der Erde? 🪰
 
@@ -698,7 +698,7 @@ Hattest du schon mal Trauermücken? 👇
 #trauermücken #schädlinge #growtips #homegrow #growbox #indoorgarden #growrechner
 ```
 
-### 50-aktivkohlefilter (Fr 15.01.)
+### 50-aktivkohlefilter (Sa 16.01.)
 ```
 So riecht draußen wirklich nichts 👃
 
@@ -709,7 +709,7 @@ Wie alt ist dein Filter? 👇
 #aktivkohlefilter #abluft #growtips #homegrow #growbox #growzelt #growrechner
 ```
 
-### 51-stretch (Sa 16.01.)
+### 51-stretch (So 17.01.)
 ```
 Plötzlich stößt die Pflanze an die Lampe? 📏
 
@@ -720,7 +720,7 @@ Wie stark hat deine Pflanze gestretcht? 👇
 #stretch #blüte #growtips #homegrow #growbox #growzelt #growrechner
 ```
 
-### 52-entlauben (So 17.01.)
+### 52-entlauben (Di 19.01.)
 ```
 Entlauben: ja oder nein? 🍃
 
@@ -744,7 +744,7 @@ Welche Sorte soll nächste Woche kommen? 👇
 #genetik #pflanzenzucht #stammbaum #growtips #homegrow #growbox #indoorgarden #anbauverein #growrechner
 ```
 
-### 53-ec-wert (Di 19.01.)
+### 53-ec-wert (Mi 20.01.)
 ```
 Wie viel Dünger steckt im Wasser? ⚡
 
@@ -757,7 +757,7 @@ Welchen EC fährst du gerade? 👇
 #ecwert #dünger #growtips #homegrow #hydroponik #growbox #growrechner
 ```
 
-### 54-spuelen (Mi 20.01.)
+### 54-spuelen (Do 21.01.)
 ```
 Spülen vor der Ernte: nötig oder Mythos? 💧
 
@@ -768,7 +768,7 @@ Spülst du vor der Ernte? 👇
 #spülen #ernte #dünger #growtips #homegrow #growbox #growrechner
 ```
 
-### 55-zwitter (Do 21.01.)
+### 55-zwitter (Fr 22.01.)
 ```
 Wenn deine Pflanze plötzlich Pollen bildet ⚠️
 
@@ -779,7 +779,7 @@ Hattest du schon mal einen Zwitter? 👇
 #zwitter #blüte #growtips #homegrow #growbox #indoorgarden #growrechner
 ```
 
-### 56-leitungswasser (Fr 22.01.)
+### 56-leitungswasser (Sa 23.01.)
 ```
 Ist Leitungswasser okay? 🚰
 
@@ -790,7 +790,7 @@ Gießt du mit Leitungswasser? 👇
 #wasser #giessen #growtips #homegrow #growbox #indoorgarden #growrechner
 ```
 
-### 57-wurzeln (Sa 23.01.)
+### 57-wurzeln (So 24.01.)
 ```
 Was unten passiert, siehst du oben 🌱
 
@@ -801,7 +801,7 @@ Wann hast du zuletzt Wurzeln gesehen? 👇
 #wurzeln #hydroponik #growtips #homegrow #growbox #indoorgarden #growrechner
 ```
 
-### 58-ertrag (So 24.01.)
+### 58-ertrag (Di 26.01.)
 ```
 Was ist ein realistischer Ertrag? ⚖️
 
@@ -827,7 +827,7 @@ Welche Sorte soll als Nächstes kommen? 👇
 #genetik #pflanzenzucht #stammbaum #growtips #homegrow #growbox #indoorgarden #anbauverein #growrechner
 ```
 
-### 59-vorziehen-outdoor (Di 26.01.)
+### 59-vorziehen-outdoor (Do 28.01.)
 ```
 Outdoor 2027: jetzt schon planen ☀️
 

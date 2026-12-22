@@ -48,7 +48,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-14 | Beitrag | Genetik-Serie 2: Woher kommt eigentlich Wedding Cake? | instagram/14-genetik-wedding-cake | erinnert |
 | 2026-12-14 | Reel | 12 Uhr: Werbe-Reel NEU im dunklen Look (Klima live, Grow-Guide, Licht messen, KI) | druck/reel-werbung-neu.mp4 | erinnert |
 | 2026-12-15 | Story | 15 Uhr: Teaser „7 °C – Mir ist die Heizung ausgefallen“ + Quiz-Sticker „Was passiert bei 7 °C? Trocknet schneller / Trocknet langsamer (richtig)“ in die freie Fläche | instagram/story-heizung.jpg | erinnert |
-| 2026-12-15 | Beitrag | So lief mein Trocknen wirklich: echte Controller-Daten (→ Grow-Tagebuch, CSV-Import) | instagram/61-trocknen-echte-daten | geplant |
+| 2026-12-15 | Beitrag | So lief mein Trocknen wirklich: echte Controller-Daten (→ Grow-Tagebuch, CSV-Import) | instagram/61-trocknen-echte-daten | gepostet |
 | 2026-12-16 | Reel | 12 Uhr: Kurz-Reel Richtig trocknen, 4 Regeln (verschoben vom 15.12., passt zum Trocknen-Beitrag vom Vorabend) | druck/reel-kurz-trocknen.mp4 | erinnert |
 | 2026-12-15 | Story | 19 Uhr: Neu 1/6 Zeltwächter. Link-Sticker → grow-rechner.com/zeltwaechter.html | instagram/story-neu-1-zeltwaechter.jpg | erinnert |
 | 2026-12-14 | Beitrag | Mittags: Was fehlt euch? Feedback-Aufruf | instagram/62-feedback | gepostet |
@@ -56,9 +56,8 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | Reserve | Reel | Kurz-Reel Zeltwächter, 4 Punkte (heller Stil) | druck/reel-kurz-zeltwaechter.mp4 | Reserve |
 | Reserve | Reel | Werbe-Reel „Dein Grow. Alles berechnet.“ (alter heller Look) | druck/reel-werbung.mp4 | Reserve |
 | Reserve | Beitrag | Welcher Lüfter passt? (alter Stil, bei Bedarf neu rendern) | instagram/06-abluft | Reserve |
-| 2026-12-16 | Beitrag | Wie viel Licht braucht deine Pflanze? PPFD & DLI | instagram/21-ppfd | geplant |
 | 2026-12-22 | Reel | 12 Uhr: Kurz-Reel 3 PPFD-Stufen (verschoben vom 16.12.) | druck/reel-kurz-licht.mp4 | automatisch gepostet https://www.instagram.com/reel/DhP5n8LJsyc/ |
-| 2026-12-16 | Story | 19 Uhr: Neu 2/6 Trichom-Check. Link-Sticker → grow-rechner.com/trichom-check.html | instagram/story-neu-2-trichom-check.jpg | geplant |
+| 2026-12-22 | Story | 19 Uhr: Neu 2/6 Trichom-Check. Link-Sticker → grow-rechner.com/trichom-check.html | instagram/story-neu-2-trichom-check.jpg | erinnert |
 | 2026-12-17 | Reel | 12 Uhr: 12 neue Funktionen (Ernte-Countdown, Trichom-Check, Grow-Vergleich, Sprachsteuerung) | druck/reel-neue-funktionen.mp4 | erinnert |
 | Reserve | Beitrag | Was kostet eine Growbox? (am 17.12. gegen Zeltwächter-Anleitung getauscht) | instagram/09-was-kostet-growbox | bereit |
 | 2026-12-14 | Reel | Zeltwächter im neuen Look (vorgezogen vom 17.12.) | druck/reel-zeltwaechter.mp4 | gepostet |
@@ -66,7 +65,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-18 | Reel | 12 Uhr: Mehr aus deiner Pflanze rausholen (statt Zeltwächter-Anleitung, die war schon gepostet) | druck/reel-mehr-rausholen.mp4 | erinnert |
 | 2026-12-17 | Beitrag | Altes Handy als Zeltwächter, Anleitung in 8 Folien (statt Growbox-Kosten, die rutscht nach) | instagram/63-zeltwaechter-anleitung | erinnert |
 | 2026-12-18 | Story | 15 Uhr: Zeltwächter Anleitung mit Skizze + Umfrage „Altes Handy übrig?“. Link-Sticker → grow-rechner.com/zeltwaechter.html | instagram/story-zeltwaechter-anleitung.jpg | erinnert |
-| 2026-12-17 | Story | 19 Uhr: Neu 3/6 Gieß-Erinnerung. Link-Sticker → grow-rechner.com/heute.html | instagram/story-neu-3-giess-erinnerung.jpg | geplant |
+| 2026-12-23 | Story | 15 Uhr: Neu 3/6 Gieß-Erinnerung. Link-Sticker → grow-rechner.com/heute.html | instagram/story-neu-3-giess-erinnerung.jpg | erinnert |
 | 2026-12-18 | Beitrag | 5 Zeichen, dass du zu viel gießt | instagram/22-zu-viel-giessen | erinnert |
 | – | Story | Neu 4/6 Meine Startseite (entfällt: Startseite am 17.12. umgebaut, Favoriten jetzt in „Dein Bereich“) | instagram/story-neu-4-meine-startseite.jpg | entfällt |
 | 2026-12-19 | Beitrag | 5 Schritte zum eigenen Steckling (→ Tagebuch: Mutterpflanzen) | instagram/24-stecklinge | erinnert |
@@ -95,34 +94,35 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-30 | Beitrag | Welche Topfgröße? | instagram/36-topfgroesse | geplant |
 | 2026-12-31 | Beitrag | 5 Vorsätze für 2027 | instagram/37-vorsaetze-2027 | geplant |
 | 2027-01-01 | Beitrag | Autoflower oder Photoperiode? | instagram/38-auto-oder-photo | geplant |
-| 2027-01-02 | Beitrag | 18/6 und 12/12 erklärt | instagram/39-lichtzyklus | geplant |
-| 2027-01-03 | Beitrag | Erde, Coco oder Hydro? | instagram/40-erde-coco-hydro | geplant |
+| 2027-01-02 | Beitrag | Wie viel Licht braucht deine Pflanze? PPFD & DLI | instagram/21-ppfd | geplant |
+| 2027-01-03 | Beitrag | 18/6 und 12/12 erklärt | instagram/39-lichtzyklus | geplant |
 | 2027-01-04 | Beitrag | Genetik-Serie 5: Northern Lights | instagram/27-genetik-northern-lights | geplant |
-| 2027-01-05 | Beitrag | Brauchst du CalMag? | instagram/41-calmag | geplant |
-| 2027-01-06 | Beitrag | pH-Messgerät kalibrieren | instagram/42-ph-kalibrieren | geplant |
-| 2027-01-07 | Beitrag | 3 Methoden zum Keimen | instagram/43-keimen | geplant |
-| 2027-01-08 | Beitrag | 4 Fehler bei Sämlingen | instagram/44-saemling-fehler | geplant |
-| 2027-01-09 | Beitrag | LST: Pflanze runterbinden | instagram/45-lst | geplant |
-| 2027-01-10 | Beitrag | Topping und FIMming | instagram/46-topping | geplant |
+| 2027-01-05 | Beitrag | Erde, Coco oder Hydro? | instagram/40-erde-coco-hydro | geplant |
+| 2027-01-06 | Beitrag | Brauchst du CalMag? | instagram/41-calmag | geplant |
+| 2027-01-07 | Beitrag | pH-Messgerät kalibrieren | instagram/42-ph-kalibrieren | geplant |
+| 2027-01-08 | Beitrag | 3 Methoden zum Keimen | instagram/43-keimen | geplant |
+| 2027-01-09 | Beitrag | 4 Fehler bei Sämlingen | instagram/44-saemling-fehler | geplant |
+| 2027-01-10 | Beitrag | LST: Pflanze runterbinden | instagram/45-lst | geplant |
 | 2027-01-11 | Beitrag | Genetik-Serie 6: White Widow | instagram/28-genetik-white-widow | geplant |
-| 2027-01-12 | Beitrag | Tag und Nacht im Zelt | instagram/47-tag-nacht-temperatur | geplant |
-| 2027-01-13 | Beitrag | Spinnmilben erkennen | instagram/48-spinnmilben | geplant |
-| 2027-01-14 | Beitrag | Trauermücken loswerden | instagram/49-trauermuecken | geplant |
-| 2027-01-15 | Beitrag | Der Aktivkohlefilter | instagram/50-aktivkohlefilter | geplant |
-| 2027-01-16 | Beitrag | Der Stretch nach dem Umstellen | instagram/51-stretch | geplant |
-| 2027-01-17 | Beitrag | Entlauben: ja oder nein? | instagram/52-entlauben | geplant |
+| 2027-01-12 | Beitrag | Topping und FIMming | instagram/46-topping | geplant |
+| 2027-01-13 | Beitrag | Tag und Nacht im Zelt | instagram/47-tag-nacht-temperatur | geplant |
+| 2027-01-14 | Beitrag | Spinnmilben erkennen | instagram/48-spinnmilben | geplant |
+| 2027-01-15 | Beitrag | Trauermücken loswerden | instagram/49-trauermuecken | geplant |
+| 2027-01-16 | Beitrag | Der Aktivkohlefilter | instagram/50-aktivkohlefilter | geplant |
+| 2027-01-17 | Beitrag | Der Stretch nach dem Umstellen | instagram/51-stretch | geplant |
 | 2027-01-18 | Beitrag | Genetik-Serie 7: Blue Dream | instagram/29-genetik-blue-dream | geplant |
-| 2027-01-19 | Beitrag | Der EC-Wert einfach erklärt | instagram/53-ec-wert | geplant |
-| 2027-01-20 | Beitrag | Spülen vor der Ernte: Mythos? | instagram/54-spuelen | geplant |
-| 2027-01-21 | Beitrag | Zwitter erkennen | instagram/55-zwitter | geplant |
-| 2027-01-22 | Beitrag | Ist Leitungswasser okay? | instagram/56-leitungswasser | geplant |
-| 2027-01-23 | Beitrag | Gesunde Wurzeln erkennen | instagram/57-wurzeln | geplant |
-| 2027-01-24 | Beitrag | Ertrag: Was ist realistisch? | instagram/58-ertrag | geplant |
+| 2027-01-19 | Beitrag | Entlauben: ja oder nein? | instagram/52-entlauben | geplant |
+| 2027-01-20 | Beitrag | Der EC-Wert einfach erklärt | instagram/53-ec-wert | geplant |
+| 2027-01-21 | Beitrag | Spülen vor der Ernte: Mythos? | instagram/54-spuelen | geplant |
+| 2027-01-22 | Beitrag | Zwitter erkennen | instagram/55-zwitter | geplant |
+| 2027-01-23 | Beitrag | Ist Leitungswasser okay? | instagram/56-leitungswasser | geplant |
+| 2027-01-24 | Beitrag | Gesunde Wurzeln erkennen | instagram/57-wurzeln | geplant |
 | 2027-01-25 | Beitrag | Genetik-Serie 8: Amnesia Haze | instagram/30-genetik-amnesia-haze | geplant |
-| 2027-01-26 | Beitrag | Vorziehen für draußen | instagram/59-vorziehen-outdoor | geplant |
 | 2027-01-26 | Story | Umfrage „Growst du dieses Jahr draußen? Ja / Nur drinnen“ + Teaser „Morgen: dein Outdoor-Kalender“ | instagram/story-outdoor.jpg (noch erstellen) | geplant |
+| 2027-01-26 | Beitrag | Ertrag: Was ist realistisch? | instagram/58-ertrag | geplant |
 | 2027-01-27 | Beitrag | Outdoor-Saison 2027 planen: Wann keimen, rausstellen, ernten? Regionen, Frost-Check, Live-Wetterwarnung (→ outdoor-kalender.html) | instagram/25-outdoor-kalender (noch erstellen, Farbe senf #c9a227) | geplant |
 | 2027-01-28 | Story | Link-Sticker → grow-rechner.com/outdoor-kalender.html (Text: „Dein Outdoor-Plan“), Screenshot vom Zeitplan-Balken | instagram/story-outdoor-link.jpg (noch erstellen) | geplant |
+| 2027-01-28 | Beitrag | Vorziehen für draußen | instagram/59-vorziehen-outdoor | geplant |
 
 Wissens-Karussells: node werkzeuge/insta-wissen.js <ordner> (Inhalte im Skript, Themenfarben). Genetik-Serie: jeden Montag eine Sorte. Folien neu: node werkzeuge/insta-stammbaum.js <sorte-id> (Liste SERIE im Skript ergänzen). Farbe lila #5b3f73.
 Texte zu den Beiträgen: instagram/TEXTE.md. Neue Themen-Ideen: Trocknen & Fermentieren (DryFerm, Anzeige),
