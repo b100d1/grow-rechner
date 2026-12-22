@@ -1,0 +1,443 @@
+<!doctype html>
+<!-- Werbe-Reel 3: Kino-Trailer im dunklen Look der Seite (36 s, 100 BPM, 1 Takt = 2,4 s).
+     Screenshots: node werkzeuge/reel/werbung3-shots.js (Server auf Port 8765)
+     Render:      node werkzeuge/reel/render-werbung3.js <frames-ordner> [zeiten]
+     Alles:       bash werkzeuge/reel/mach-werbung3.sh -->
+<meta charset="utf-8">
+<style>
+@font-face{font-family:F;src:url(../../fonts/fraunces-latin-wght-normal.woff2);font-weight:300 900}
+@font-face{font-family:S;src:url(../../fonts/source-sans-3-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:S;src:url(../../fonts/source-sans-3-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:S;src:url(../../fonts/source-sans-3-latin-700-normal.woff2);font-weight:700}
+/* Farben aus style.css (dunkles Design) */
+:root{--bg:#101712;--card:#18221b;--text:#e4eee6;--muted:#9aae9e;--accent:#4cc46a;--border:#2a392e;--band1:#1f5f34;--band2:#143f23;--high:#d9682a;--low:#3b7dd8;--hell:#b9f2c6}
+*{box-sizing:border-box}
+body{margin:0;background:#000}
+#b{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:S;color:var(--text);
+   background:radial-gradient(120% 80% at 50% 35%,#16261b 0%,var(--bg) 45%,#050806 100%)}
+#fx,#korn{position:absolute;inset:0;width:1080px;height:1920px}
+#korn{z-index:20;opacity:.075;mix-blend-mode:overlay;pointer-events:none}
+#welt{position:absolute;inset:0;z-index:2;transform-origin:50% 45%}
+.szene{position:absolute;inset:0;display:none;perspective:2200px;transform-origin:50% 45%}
+.mitte{position:absolute;left:0;right:0;text-align:center}
+.gross{font-family:F;font-weight:800;letter-spacing:-.025em;line-height:1.02;white-space:nowrap}
+.gross span{display:inline-block;will-change:transform,filter,opacity}
+.glanz{background:linear-gradient(100deg,#3fae5c 0%,#4cc46a 30%,#e9ffe9 46%,#b9f2c6 52%,#4cc46a 68%,#2e8b47 100%);background-size:320% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+   filter:drop-shadow(0 0 28px rgba(76,196,106,.35))}
+.chip{display:inline-block;font-weight:700;font-size:36px;letter-spacing:.16em;text-transform:uppercase;color:var(--hell);
+   padding:14px 30px;border-radius:999px;background:rgba(76,196,106,.12);border:2px solid rgba(76,196,106,.35);white-space:nowrap}
+.notiz{position:absolute;left:0;top:0;font-family:S;font-weight:600;color:var(--muted);white-space:nowrap}
+/* Handy */
+.handy{position:absolute;left:50%;top:640px;width:700px;height:1400px;margin-left:-350px;border-radius:92px;background:#050806;padding:18px;
+   border:3px solid #2f4234;box-shadow:0 70px 140px rgba(0,0,0,.7),0 0 0 2px #0b120d,0 0 120px rgba(76,196,106,.20);transform-style:preserve-3d}
+.schirm{position:relative;width:100%;height:100%;border-radius:76px;overflow:hidden;background:var(--bg)}
+.schirm img{position:absolute;left:0;top:0;width:100%;display:block}
+.notch{position:absolute;top:22px;left:50%;width:170px;height:44px;margin-left:-85px;background:#000;border-radius:30px;z-index:3}
+.spiegel{position:absolute;inset:0;border-radius:76px;z-index:2;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.10) 45%,rgba(255,255,255,0) 60%);background-size:300% 100%}
+/* Karussell */
+#ring{position:absolute;left:540px;top:1080px;width:0;height:0;transform-style:preserve-3d}
+.mini{position:absolute;width:330px;height:660px;left:-165px;top:-330px;border-radius:48px;background:#050806;padding:10px;border:2px solid #2f4234;
+   box-shadow:0 0 60px rgba(76,196,106,.22);backface-visibility:hidden}
+.mini div{width:100%;height:100%;border-radius:40px;background-size:100% auto;background-position:top center}
+/* Laufschrift */
+.lauf{position:absolute;left:-400px;white-space:nowrap;font-family:F;font-weight:700;color:var(--accent)}
+.karte{position:absolute;left:90px;right:90px;border-radius:56px;background:rgba(24,34,27,.78);border:2px solid rgba(76,196,106,.30);
+   box-shadow:0 40px 120px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(10px)}
+.haken{display:flex;align-items:center;gap:34px;font-family:F;font-weight:800;font-size:74px;letter-spacing:-.02em;white-space:nowrap}
+.haken i{flex:none;width:92px;height:92px;border-radius:50%;background:var(--accent);color:#0b1a0f;font-style:normal;font-family:S;font-weight:700;font-size:60px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(76,196,106,.5)}
+.pill{display:inline-block;padding:26px 60px;border-radius:999px;background:linear-gradient(180deg,#5bd579,#2e8b47);color:#07130b;font-family:S;font-weight:700;font-size:78px;
+   box-shadow:0 20px 60px rgba(76,196,106,.35),inset 0 2px 0 rgba(255,255,255,.35)}
+#balken1,#balken2{position:absolute;left:0;right:0;height:120px;background:#000;z-index:15}
+#balken1{top:0}#balken2{bottom:0}
+#blitz{position:absolute;inset:0;z-index:16;background:radial-gradient(70% 50% at 50% 45%,#f2fff4,#b9f2c6 50%,rgba(76,196,106,.4));opacity:0;mix-blend-mode:screen}
+#schwarz{position:absolute;inset:0;z-index:17;background:#000;opacity:0}
+#vignette{position:absolute;inset:0;z-index:14;pointer-events:none;background:radial-gradient(85% 65% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.72) 100%)}
+</style>
+<div id="b">
+  <canvas id="fx" width="1080" height="1920"></canvas>
+  <div id="welt">
+
+    <!-- 0: Hook -->
+    <div class="szene" id="s0" data-von="0" data-bis="4.8">
+      <div id="notizen"></div>
+      <div class="mitte gross" id="h1" style="top:640px;font-size:128px">Du rechnest</div>
+      <div class="mitte gross" id="h2" style="top:790px;font-size:128px">beim Growen</div>
+      <div class="mitte gross" id="h3" style="top:960px;font-size:124px"><span class="glanz">noch</span> <span class="glanz">im</span> <span class="glanz">Kopf?</span></div>
+    </div>
+
+    <!-- 1: Wende -->
+    <div class="szene" id="s1" data-von="4.8" data-bis="7.2">
+      <div class="mitte" id="w0" style="top:560px"><svg id="wlogo" viewBox="0 0 32 32" width="150" height="150" style="color:#4cc46a;filter:drop-shadow(0 0 30px rgba(76,196,106,.6))"></svg></div>
+      <div class="mitte gross" id="w1" style="top:780px;font-size:124px">Es geht</div>
+      <div class="mitte gross" id="w2" style="top:930px;font-size:124px"><span class="glanz">auch</span> <span class="glanz">einfacher.</span></div>
+    </div>
+
+    <!-- 2 bis 5: Handy-Schnitte (Bilder aus werbung3-shots.js) -->
+    <div class="szene handyszene" id="s2" data-von="7.2" data-bis="9.6" data-bild="werbung3/duenger.jpg" data-seite="-1">
+      <div class="mitte" style="top:210px"><span class="chip">Dünger-Rechner</span></div>
+      <div class="mitte gross titel" style="top:320px;font-size:108px">Genaue ml für</div>
+      <div class="mitte gross titel" style="top:440px;font-size:108px"><span class="glanz">deine</span> <span class="glanz">Kanne</span></div>
+    </div>
+    <div class="szene handyszene" id="s3" data-von="9.6" data-bis="12" data-bild="werbung3/vpd.jpg" data-seite="1">
+      <div class="mitte" style="top:210px"><span class="chip">VPD-Rechner</span></div>
+      <div class="mitte gross titel" style="top:320px;font-size:108px">Dein Klima</div>
+      <div class="mitte gross titel" style="top:440px;font-size:108px"><span class="glanz">auf</span> <span class="glanz">einen</span> <span class="glanz">Blick</span></div>
+    </div>
+    <div class="szene handyszene" id="s4" data-von="12" data-bis="14.4" data-bild="werbung3/zeltwaechter.jpg" data-seite="-1">
+      <div class="mitte" style="top:210px"><span class="chip">Zeltwächter</span></div>
+      <div class="mitte gross titel" style="top:320px;font-size:108px">Dein altes Handy</div>
+      <div class="mitte gross titel" style="top:440px;font-size:108px"><span class="glanz">passt</span> <span class="glanz">auf</span></div>
+    </div>
+    <div class="szene handyszene" id="s5" data-von="14.4" data-bis="16.8" data-bild="werbung3/tagebuch.jpg" data-seite="1">
+      <div class="mitte" style="top:210px"><span class="chip">Grow-Tagebuch</span></div>
+      <div class="mitte gross titel" style="top:320px;font-size:108px">Jeder Wert</div>
+      <div class="mitte gross titel" style="top:440px;font-size:108px"><span class="glanz">im</span> <span class="glanz">Verlauf</span></div>
+    </div>
+
+    <!-- 6: Karussell, Aufbau zum Drop -->
+    <div class="szene" id="s6" data-von="16.8" data-bis="19.2">
+      <div class="mitte gross" id="k1" style="top:300px;font-size:120px">Alles an</div>
+      <div class="mitte gross" id="k2" style="top:430px;font-size:120px"><span class="glanz">einem</span> <span class="glanz">Ort.</span></div>
+      <div id="ring"></div>
+    </div>
+
+    <!-- 7: Drop / Höhepunkt -->
+    <div class="szene" id="s7" data-von="19.2" data-bis="28.8">
+      <div id="laufband"></div>
+      <div id="dA">
+        <div class="mitte gross" id="a1" style="top:640px;font-size:236px"><span>Über</span> <span class="glanz" id="zahl">30</span></div>
+        <div class="mitte gross" id="a2" style="top:900px;font-size:160px"><span>Rechner.</span></div>
+      </div>
+      <div id="dB"><div class="mitte gross" id="b1" style="top:800px;font-size:172px"><span class="glanz">Kostenlos.</span></div></div>
+      <div id="dC">
+        <div class="mitte gross" id="c1" style="top:640px;font-size:230px"><span>Ohne</span></div>
+        <div class="mitte gross" id="c2" style="top:900px;font-size:150px"><span class="glanz">Anmeldung.</span></div>
+      </div>
+      <div class="karte" id="dD" style="top:560px;padding:70px 70px;display:flex;flex-direction:column;gap:56px">
+        <div class="haken"><i>✓</i><span>Über 30 Rechner</span></div>
+        <div class="haken"><i>✓</i><span>Kostenlos</span></div>
+        <div class="haken"><i>✓</i><span>Ohne Anmeldung</span></div>
+      </div>
+    </div>
+
+    <!-- 8: Schluss -->
+    <div class="szene" id="s8" data-von="28.8" data-bis="36.1">
+      <div class="mitte" id="o0" style="top:440px"><svg id="ologo" viewBox="0 0 32 32" width="300" height="300" style="color:#4cc46a;overflow:visible"></svg></div>
+      <div class="mitte gross" id="o1" style="top:800px;font-size:136px"><span>Grow-Rechner</span></div>
+      <div class="mitte" id="o2" style="top:990px"><span class="pill">grow-rechner.com</span></div>
+      <div class="mitte" id="o3" style="top:1210px;font-family:S;font-weight:700;font-size:62px;color:var(--hell)"><span id="bio">Link in der Bio</span> <span id="pfeil" style="display:inline-block">↑</span></div>
+    </div>
+  </div>
+  <div id="vignette"></div>
+  <div id="balken1"></div><div id="balken2"></div>
+  <div id="blitz"></div><div id="schwarz"></div>
+  <canvas id="korn" width="540" height="960"></canvas>
+</div>
+<script>
+// ---------- Grundlagen ----------
+const BEAT = 0.6, BAR = 2.4, TOTAL = 36;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const eOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const eExpo = x => (x = clamp(x), x === 1 ? 1 : 1 - Math.pow(2, -10 * x));
+const eIO = x => (x = clamp(x), x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const eBack = x => { x = clamp(x); const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const lerp = (a, b, k) => a + (b - a) * k;
+const $ = id => document.getElementById(id);
+// Pseudozufall mit festem Startwert (jedes Bild gleich bei jedem Render)
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+// Schläge in der Musik (Schnitte) -> Blitz, Kamera-Stoß
+const SCHLAEGE = [[0, .35], [4.8, .45], [7.2, .55], [9.6, .55], [12, .55], [14.4, .55], [16.8, .4], [19.2, 1], [21.6, .7], [24, .7], [26.4, .55], [28.8, .8]];
+
+// Logo der Seite
+const LOGO = `<path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="bl" d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path class="bl" d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/>`;
+$("wlogo").innerHTML = LOGO; $("ologo").innerHTML = LOGO;
+
+// Texte in Wörter zerlegen (jedes Wort animiert einzeln)
+document.querySelectorAll(".gross").forEach(el => {
+  if (el.querySelector("span")) return;
+  el.innerHTML = el.textContent.split(" ").map(w => `<span>${w}</span>`).join(" ");
+});
+
+// Rechen-Notizen im Hook (das Chaos im Kopf)
+const NOTIZEN = ["10 L × 2,5 ml = ?", "pH 6,2?", "VPD ≈ ?", "26 °C · 55 %", "EC 1,4?", "Woche 3?", "÷ 4", "ml pro Liter?", "kWh × 0,35 €", "18/6?", "wann gießen?", "1,2 kPa?", "× 7 Tage", "Abluft m³/h?", "Ertrag?", "°C → kPa"];
+const NZ = [];
+NOTIZEN.forEach((txt, i) => {
+  for (let r = 0; r < 2; r++) {
+    const d = document.createElement("div"); d.className = "notiz"; d.textContent = txt; $("notizen").appendChild(d);
+    NZ.push({ d, x: rnd() * 1080, y: 200 + rnd() * 1500, z: rnd(), rot: (rnd() - .5) * 24, v: .5 + rnd(), p: rnd() * 6 });
+  }
+});
+
+// Handy-Szenen aufbauen
+document.querySelectorAll(".handyszene").forEach(s => {
+  const h = document.createElement("div"); h.className = "handy";
+  h.innerHTML = `<div class="schirm"><img src="${s.dataset.bild}"><div class="spiegel"></div><div class="notch"></div></div>`;
+  s.appendChild(h);
+});
+// Karussell
+const BILDER = ["duenger", "vpd", "zeltwaechter", "tagebuch", "duenger", "vpd", "zeltwaechter", "tagebuch"];
+$("ring").innerHTML = BILDER.map(n => `<div class="mini"><div style="background-image:url(werbung3/${n}.jpg)"></div></div>`).join("");
+
+// Laufschrift mit echten Rechner-Namen (aus rechner.html)
+const RECHNER = ["Dünger-Rechner", "VPD-Rechner", "EC-Mischrechner", "Gieß-Rechner", "Licht-Rechner", "DWC-Rechner", "Erntezeit-Rechner", "Ertrags-Rechner", "Trocknungs-Rechner", "Stromkosten-Rechner", "Setup-Planer", "Zeltgrößen", "Abluft & Zelt", "Heizung & Kühlung", "Stretch-Rechner", "Topf-Waage", "Lichtleck-Scanner", "Licht messen", "Zelt-Wetterbericht", "Urlaubs-Check", "Outdoor-Kalender", "Düngeschemata", "VPD-Tabelle", "Trichom-Check", "Geruchs-Ampel", "Grow-Kosten-Rechner", "Strompreis-Lichtplan", "Live-Klima", "Plan & Termine"];
+const LB = [];
+for (let r = 0; r < 9; r++) {
+  const d = document.createElement("div"); d.className = "lauf";
+  const z = r % 3 === 0 ? 1 : r % 3 === 1 ? .6 : .35;
+  const namen = RECHNER.slice(r * 3).concat(RECHNER.slice(0, r * 3));
+  d.textContent = (namen.join("  ·  ") + "  ·  ").repeat(2);
+  d.style.fontSize = (34 + 44 * z) + "px";
+  $("laufband").appendChild(d);
+  LB.push({ d, y: 120 + r * 200, z, dir: r % 2 ? 1 : -1 });
+}
+
+// ---------- Licht und Partikel (Canvas) ----------
+const fx = $("fx"), g = fx.getContext("2d");
+const BOKEH = [], STAUB = [];
+for (let i = 0; i < 46; i++) BOKEH.push({ x: rnd() * 1300 - 110, y: rnd() * 2100 - 90, z: .2 + rnd() * .8, r: 20 + rnd() * 70, p: rnd() * 7, farbe: rnd() < .78 ? [76, 196, 106] : [232, 201, 106] });
+for (let i = 0; i < 170; i++) STAUB.push({ x: rnd() * 1080, y: rnd() * 1920, z: .3 + rnd() * .7, v: 8 + rnd() * 30, p: rnd() * 7 });
+const STOSS = []; // Druckwellen beim Drop
+const FUNKEN = [];
+for (let i = 0; i < 90; i++) { const a = rnd() * Math.PI * 2, v = 500 + rnd() * 1500; FUNKEN.push({ a, v, s: 2 + rnd() * 5, d: .6 + rnd() * 1.2 }); }
+
+// Filmkorn: einige Rauschbilder vorab
+const korn = $("korn"), kg = korn.getContext("2d"), KORN = [];
+for (let k = 0; k < 6; k++) {
+  const im = kg.createImageData(540, 960);
+  for (let i = 0; i < im.data.length; i += 4) { const v = rnd() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+  KORN.push(im);
+}
+
+function licht(t, cam, staerke, strahlen) {
+  g.clearRect(0, 0, 1080, 1920);
+  g.globalCompositeOperation = "lighter";
+  // Lichtstrahlen von oben (wie Scheinwerfer durch Dunst)
+  const qx = 540 + Math.sin(t * .23) * 160 + cam.x * .3, qy = -260;
+  for (let i = 0; i < 7; i++) {
+    const w = .05 + .03 * Math.sin(i * 2.1 + t * .4);
+    const a = Math.PI / 2 + (i - 3) * .17 + Math.sin(t * .31 + i) * .05;
+    const al = strahlen * (.06 + .04 * Math.sin(t * 1.3 + i * 1.7));
+    if (al <= 0) continue;
+    const gr = g.createLinearGradient(qx, qy, qx + Math.cos(a) * 2300, qy + Math.sin(a) * 2300);
+    gr.addColorStop(0, `rgba(185,242,198,${al})`); gr.addColorStop(.6, `rgba(76,196,106,${al * .35})`); gr.addColorStop(1, "rgba(76,196,106,0)");
+    g.fillStyle = gr; g.beginPath(); g.moveTo(qx, qy);
+    g.lineTo(qx + Math.cos(a - w) * 2600, qy + Math.sin(a - w) * 2600);
+    g.lineTo(qx + Math.cos(a + w) * 2600, qy + Math.sin(a + w) * 2600); g.closePath(); g.fill();
+  }
+  // Bokeh mit Parallaxe (vorne bewegt sich mehr als hinten)
+  BOKEH.forEach(b => {
+    const x = b.x + cam.x * b.z * 1.6 + Math.sin(t * .3 + b.p) * 30 * b.z;
+    const y = ((b.y - t * 26 * b.z + cam.y * b.z * 1.6) % 2100 + 2100) % 2100 - 90;
+    const r = b.r * (1 + b.z * .8) * cam.s;
+    const al = staerke * (.05 + .10 * b.z) * (.7 + .3 * Math.sin(t * 1.1 + b.p));
+    const gr = g.createRadialGradient(x, y, 0, x, y, r);
+    gr.addColorStop(0, `rgba(${b.farbe},${al})`); gr.addColorStop(.7, `rgba(${b.farbe},${al * .6})`); gr.addColorStop(1, `rgba(${b.farbe},0)`);
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+  });
+  // Schwebender Staub im Licht
+  STAUB.forEach(s => {
+    const x = (s.x + Math.sin(t * .7 + s.p) * 24 + cam.x * s.z) % 1080;
+    const y = ((s.y - t * s.v + cam.y * s.z) % 1920 + 1920) % 1920;
+    const al = staerke * .5 * s.z * (.5 + .5 * Math.sin(t * 2 + s.p * 3));
+    g.fillStyle = `rgba(220,255,225,${al})`; g.beginPath(); g.arc(x, y, 1.2 + 2.2 * s.z, 0, Math.PI * 2); g.fill();
+  });
+  // Druckwelle + Funken beim Drop und beim Schluss
+  [[19.2, 1], [28.8, .7]].forEach(([t0, st]) => {
+    const d = t - t0; if (d < 0 || d > 1.6) return;
+    for (let w = 0; w < 2; w++) {
+      const dd = d - w * .12; if (dd < 0) continue;
+      const r = 80 + eOut(dd / 1.1) * 1300, al = st * (1 - clamp(dd / 1.1)) * .55;
+      g.strokeStyle = `rgba(185,242,198,${al})`; g.lineWidth = 30 * (1 - clamp(dd / 1.1)) + 2;
+      g.beginPath(); g.arc(540, 900, r, 0, Math.PI * 2); g.stroke();
+    }
+    FUNKEN.forEach(f => {
+      if (d > f.d) return;
+      const k = d / f.d, rr = f.v * eOut(k) * .9;
+      const x = 540 + Math.cos(f.a) * rr, y = 900 + Math.sin(f.a) * rr + 200 * k * k;
+      g.fillStyle = `rgba(220,255,200,${st * (1 - k)})`; g.beginPath(); g.arc(x, y, f.s * (1 - k * .5), 0, Math.PI * 2); g.fill();
+    });
+  });
+  g.globalCompositeOperation = "source-over";
+}
+
+// ---------- Hilfen für Texte ----------
+// Wörter erscheinen nacheinander: unscharf und groß -> scharf
+function woerter(el, t, t0, dauer = .45, abst = .09, von = 1.35) {
+  el.querySelectorAll(":scope > span").forEach((s, i) => {
+    const k = (t - t0 - i * abst) / dauer;
+    const e = eExpo(k);
+    s.style.opacity = clamp(k * 2.2);
+    s.style.filter = `blur(${(1 - e) * 18}px)` + (s.classList.contains("glanz") ? " drop-shadow(0 0 28px rgba(76,196,106,.35))" : "");
+    s.style.transform = `translateY(${(1 - e) * 40}px) scale(${lerp(von, 1, e)})`;
+  });
+}
+function glanz(el, t, t0) { el.querySelectorAll(".glanz").forEach(s => s.style.backgroundPosition = `${100 - clamp((t - t0) / 1.4) * 100}% 0`); }
+// Einschlag: Text knallt von groß und unscharf auf normal
+function knall(el, t, t0, von = 1.8) {
+  const k = (t - t0) / .28, e = eOut(k);
+  el.style.opacity = k <= 0 ? 0 : clamp(k * 3);
+  el.style.filter = `blur(${(1 - e) * 22}px)`;
+  el.style.transform = `scale(${lerp(von, 1, e)})`;
+}
+function raus(el, t, t1, dauer = .22) { // Durch-die-Kamera-Flug am Ende einer Szene
+  const k = clamp((t - (t1 - dauer)) / dauer);
+  if (k <= 0) return 1;
+  el.style.transform += ` scale(${1 + .55 * k * k})`;
+  el.style.filter = (el.style.filter || "") + ` blur(${k * 16}px)`;
+  el.style.opacity = 1 - k;
+  return 1 - k;
+}
+
+// ---------- Ein Bild zeichnen ----------
+window.zeichne = function (t) {
+  // Kamera: weiche Fahrt + Stoß auf jeden Schlag
+  let stoss = 0, flash = 0;
+  SCHLAEGE.forEach(([t0, a]) => { const d = t - t0; if (d >= 0) { stoss += a * Math.exp(-d * 9); flash += a * Math.exp(-d * 12); } });
+  const cam = {
+    x: Math.sin(t * .35) * 40 + Math.sin(t * 37) * stoss * 9,
+    y: Math.cos(t * .27) * 30 + Math.cos(t * 41) * stoss * 9,
+    s: 1 + .035 * stoss
+  };
+  $("welt").style.transform = `translate(${cam.x * .25}px,${cam.y * .25}px) scale(${cam.s}) rotate(${Math.sin(t * 29) * stoss * .5}deg)`;
+
+  // Lichtstärke je Abschnitt
+  const drop = t >= 19.2 && t < 28.8;
+  const staerke = t < 4.8 ? .55 : t < 16.8 ? .8 : t < 19.2 ? .8 + (t - 16.8) * .3 : drop ? 1.25 : 1;
+  const strahlen = t < 4.8 ? .5 + t * .1 : t < 19.2 ? .9 + (t > 16.8 ? (t - 16.8) * .6 : 0) : drop ? 1.6 : 1.4;
+  licht(t, cam, staerke, strahlen);
+
+  // Blitz und Schwarzblende vor dem Drop (Stille in der Musik)
+  $("blitz").style.opacity = clamp(flash * .75);
+  const vorDrop = clamp((t - 18.95) / .1) * (t < 19.2 ? 1 : 0);
+  const ende = clamp((t - 35.2) / .8) * .55;
+  $("schwarz").style.opacity = Math.max(vorDrop, ende, t < .12 ? 1 - t / .12 : 0);
+  // Kino-Balken: offen ab dem Drop
+  const bk = t < 19.2 ? 0 : eOut((t - 19.2) / .5);
+  $("balken1").style.transform = `translateY(${-bk * 130}px)`; $("balken2").style.transform = `translateY(${bk * 130}px)`;
+
+  // Filmkorn
+  kg.putImageData(KORN[Math.floor(t * 30) % KORN.length], 0, 0);
+
+  // Szenen umschalten
+  document.querySelectorAll(".szene").forEach(s => {
+    const an = t >= +s.dataset.von && t < +s.dataset.bis;
+    s.style.display = an ? "block" : "none";
+  });
+  const S = [...document.querySelectorAll(".szene")].find(s => s.style.display === "block");
+  if (!S) return;
+  const v = +S.dataset.von, bis = +S.dataset.bis, lt = t - v;
+  S.style.transform = ""; S.style.filter = ""; S.style.opacity = 1;
+
+  if (S.id === "s0") {
+    woerter($("h1"), t, .02, .4, .08); woerter($("h2"), t, .22, .4, .08); woerter($("h3"), t, .45, .45, .1, 1.6);
+    glanz($("h3"), t, 1.0);
+    // Text drückt langsam auf die Kamera zu, im zweiten Takt etwas zittrig (Kopf raucht)
+    const druck = 1 + lt * .012 + (t > 2.4 ? Math.sin(t * 50) * .002 * (t - 2.4) : 0);
+    ["h1", "h2", "h3"].forEach(id => $(id).style.transform = `scale(${druck})`);
+    NZ.forEach((n, i) => {
+      const z = n.z, schnell = t > 2.4 ? (t - 2.4) * 1.4 : 0;
+      const sc = (.5 + z * .9) * (1 + lt * .05 * (1 + z) + schnell * .12 * z);
+      const x = n.x + cam.x * z * 2 + Math.sin(t * n.v + n.p) * 30 - 540;
+      const y = n.y + cam.y * z * 2 - lt * 20 * n.v * z - 960;
+      const ein = clamp((t - .3 - i * .04) / .5);
+      n.d.style.transform = `translate(${540 + x * (1 + schnell * .15)}px,${960 + y * (1 + schnell * .15)}px) rotate(${n.rot + Math.sin(t + n.p) * 6 + schnell * 30 * (z - .5)}deg) scale(${sc})`;
+      n.d.style.fontSize = (34 + 26 * z) + "px";
+      n.d.style.filter = `blur(${(1 - z) * 5}px)`;
+      n.d.style.opacity = ein * (.1 + .32 * z);
+    });
+    raus(S, t, bis, .26);
+  }
+  if (S.id === "s1") {
+    const kl = eBack((lt - .05) / .5);
+    $("w0").style.opacity = clamp((lt - .05) / .2);
+    $("w0").style.transform = `scale(${lerp(.3, 1, kl)}) rotate(${(1 - eOut((lt - .05) / .6)) * -40}deg)`;
+    woerter($("w1"), t, v + .25, .45, .1); woerter($("w2"), t, v + .5, .5, .12, 1.5);
+    glanz($("w2"), t, v + .9);
+    S.style.transform = `scale(${1 + lt * .025})`;
+    raus(S, t, bis);
+  }
+  if (S.classList.contains("handyszene")) {
+    const seite = +S.dataset.seite, h = S.querySelector(".handy"), img = h.querySelector("img"), sp = h.querySelector(".spiegel");
+    S.querySelectorAll(".titel").forEach((el, i) => { woerter(el, t, v + .08 + i * .14, .4, .07, 1.4); glanz(el, t, v + .5); });
+    const chip = S.querySelector(".chip"); const kc = eBack(lt / .35);
+    chip.style.opacity = clamp(lt / .12); chip.style.transform = `scale(${lerp(.6, 1, kc)})`;
+    // Handy fliegt in 3D ein und dreht sich dann langsam weiter
+    const k = eExpo((lt - .05) / .7), drift = lt / (bis - v);
+    const ry = lerp(48 * seite, -7 * seite, k) + drift * 6 * seite;
+    const rx = lerp(18, 6, k) - drift * 3;
+    const tx = lerp(520 * seite, 0, k), tz = lerp(-900, 0, k) + drift * 90;
+    const ty = lerp(260, 0, k);
+    h.style.transform = `translate3d(${tx + cam.x * .5}px,${ty}px,${tz}px) rotateY(${ry}deg) rotateX(${rx}deg) rotateZ(${seite * -1.5 * (1 - k)}deg)`;
+    h.style.opacity = clamp((lt - .05) / .15);
+    // Kamerafahrt über den Bildschirm (Screenshot rollt langsam nach oben)
+    const pan = Math.max(0, img.naturalHeight * (664 / img.naturalWidth) - 1364);
+    img.style.transform = `translateY(${-pan * eIO((lt - .35) / 1.9)}px)`;
+    sp.style.backgroundPosition = `${lerp(110, -20, clamp(lt / 2.2))}% 0`;
+    raus(S, t, bis, .2);
+  }
+  if (S.id === "s6") {
+    woerter($("k1"), t, v + .05, .4, .08); woerter($("k2"), t, v + .25, .45, .1, 1.5); glanz($("k2"), t, v + .6);
+    const minis = S.querySelectorAll(".mini"), n = minis.length;
+    const k = eExpo(lt / .9);
+    const dreh = lt * 55 + (1 - k) * -120;           // Grad
+    $("ring").style.transform = `translateZ(${lerp(-1400, -520, k) - lt * 60}px) rotateX(${lerp(30, 10, k)}deg) rotateY(${dreh}deg)`;
+    minis.forEach((m, i) => m.style.transform = `rotateY(${i * 360 / n}deg) translateZ(820px)`);
+    // Spannung: Titel bläht sich zum Ende auf
+    const auf = clamp((lt - 1.6) / .55);
+    ["k1", "k2"].forEach(id => $(id).style.transform = `scale(${1 + auf * auf * .25})`);
+    S.style.filter = `brightness(${1 + auf * .6})`;
+  }
+  if (S.id === "s7") {
+    // Laufband mit echten Rechner-Namen (Parallaxe)
+    LB.forEach(l => {
+      const w = l.d.scrollWidth / 2;
+      const x = ((l.dir * (t - 19.2) * (120 + 260 * l.z)) % w + w) % w;
+      l.d.style.transform = `translate(${-x + cam.x * l.z * 2}px,${l.y}px) rotate(-9deg)`;
+      l.d.style.opacity = (.05 + .12 * l.z) * clamp((t - 19.25) / .3) * (t > 26.4 ? 1.4 : 1);
+      l.d.style.filter = `blur(${(1 - l.z) * 4}px)`;
+    });
+    const teile = [["dA", 19.2, 21.6], ["dB", 21.6, 24], ["dC", 24, 26.4], ["dD", 26.4, 28.8]];
+    teile.forEach(([id, a, e]) => {
+      const el = $(id), an = t >= a && t < e;
+      el.style.display = an ? "block" : "none";
+      if (id === "dD") el.style.display = an ? "flex" : "none";
+      if (!an) return;
+      el.style.transform = ""; el.style.filter = "";
+      if (id === "dD") {
+        const kk = eExpo((t - a) / .6);
+        el.style.opacity = clamp((t - a) / .2);
+        el.style.transform = `perspective(1600px) rotateX(${(1 - kk) * 35}deg) translateY(${(1 - kk) * 220}px) scale(${lerp(.8, 1, kk) + (t - a) * .015})`;
+        el.querySelectorAll(".haken").forEach((hk, i) => {
+          const kh = eBack((t - a - .2 - i * .18) / .35);
+          hk.style.opacity = clamp((t - a - .2 - i * .18) / .1);
+          hk.style.transform = `translateX(${(1 - kh) * -120}px)`;
+          hk.querySelector("i").style.transform = `scale(${lerp(.2, 1, kh)})`;
+        });
+        return;
+      }
+      el.style.opacity = 1;
+      knall(el, t, a, 1.9);
+      el.style.transform += ` scale(${1 + (t - a) * .03})`;
+      raus(el, t, e, .18);
+    });
+    // Zähler läuft hoch
+    $("zahl").textContent = Math.round(30 * eOut((t - 19.2) / .7));
+    glanz($("a1"), t, 19.5); glanz($("b1"), t, 21.8); glanz($("c2"), t, 24.2);
+  }
+  if (S.id === "s8") {
+    const kl = eBack((lt - .05) / .7);
+    $("o0").style.opacity = clamp(lt / .2);
+    $("o0").style.transform = `scale(${lerp(.2, 1, kl)}) rotate(${(1 - eOut(lt / .9)) * -90}deg)`;
+    $("ologo").style.filter = `drop-shadow(0 0 ${30 + 20 * Math.sin(lt * 2)}px rgba(76,196,106,.7))`;
+    woerter($("o1"), t, v + .35, .5, .1, 1.3);
+    const kp = eBack((lt - .7) / .45);
+    $("o2").style.opacity = clamp((lt - .7) / .12);
+    $("o2").style.transform = `scale(${lerp(.5, 1, kp) * (1 + .02 * Math.exp(-((t % BEAT) / BEAT) * 5) * (lt > 1.2))})`;
+    const kb = eOut((lt - 1.2) / .5);
+    $("o3").style.opacity = kb; $("o3").style.transform = `translateY(${(1 - kb) * 50}px)`;
+    $("pfeil").style.transform = `translateY(${-Math.abs(Math.sin(lt * Math.PI / BEAT / 2)) * 16}px)`;
+    S.style.transform = `scale(${1 + lt * .008})`;
+  }
+};
+</script>

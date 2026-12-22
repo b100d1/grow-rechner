@@ -1135,3 +1135,16 @@ Wie lange lässt du fermentieren? 👇
 
 #fermentieren #ernte #trocknen #homegrow #growtips #indoorgarden #growrechner
 ```
+
+### Reel · Werbe-Reel 3, Kino-Trailer (`druck/reel-werbung3.mp4`, dunkler Look, Bauskript werkzeuge/reel/mach-werbung3.sh, nicht im PLAN)
+```
+Du rechnest beim Growen noch im Kopf? 🤯
+
+Dünger in ml für deine Kanne, VPD auf einen Blick, der Zeltwächter auf deinem alten Handy und ein Tagebuch mit jedem Wert im Verlauf. Über 30 Rechner auf einer Seite. Kostenlos, ohne Anmeldung, direkt am Handy.
+
+👉 grow-rechner.com, Link in der Bio
+
+#growtips #homegrow #growbox #growzelt #indoorgarden #pflanzenpflege #growrechner
+
+Willst du die Liste mit allen Rechnern? Kommentiere: RECHNER
+```
