@@ -57,7 +57,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | Reserve | Reel | Werbe-Reel „Dein Grow. Alles berechnet.“ (alter heller Look) | druck/reel-werbung.mp4 | Reserve |
 | Reserve | Beitrag | Welcher Lüfter passt? (alter Stil, bei Bedarf neu rendern) | instagram/06-abluft | Reserve |
 | 2026-12-16 | Beitrag | Wie viel Licht braucht deine Pflanze? PPFD & DLI | instagram/21-ppfd | geplant |
-| 2026-12-22 | Reel | 12 Uhr: Kurz-Reel 3 PPFD-Stufen (verschoben vom 16.12.) | druck/reel-kurz-licht.mp4 | geplant |
+| 2026-12-22 | Reel | 12 Uhr: Kurz-Reel 3 PPFD-Stufen (verschoben vom 16.12.) | druck/reel-kurz-licht.mp4 | automatisch gepostet https://www.instagram.com/reel/DhP5n8LJsyc/ |
 | 2026-12-16 | Story | 19 Uhr: Neu 2/6 Trichom-Check. Link-Sticker → grow-rechner.com/trichom-check.html | instagram/story-neu-2-trichom-check.jpg | geplant |
 | 2026-12-17 | Reel | 12 Uhr: 12 neue Funktionen (Ernte-Countdown, Trichom-Check, Grow-Vergleich, Sprachsteuerung) | druck/reel-neue-funktionen.mp4 | erinnert |
 | Reserve | Beitrag | Was kostet eine Growbox? (am 17.12. gegen Zeltwächter-Anleitung getauscht) | instagram/09-was-kostet-growbox | bereit |
