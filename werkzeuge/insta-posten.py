@@ -177,10 +177,33 @@ def warte_fertig(container, minuten=10):
     raise RuntimeError(f"Container {container} nach {minuten} Minuten nicht fertig")
 
 
+def titelbild_ms(pfad):
+    """Zeitpunkt (ms) fürs Reel-Titelbild: das Bild mit dem meisten Inhalt in den ersten 4 Sekunden.
+    Das erste Bild ist bei uns leerer Hintergrund, weil der Titel erst einblendet."""
+    import subprocess, tempfile
+    voll = os.path.join(WURZEL, pfad)
+    best, best_ms = -1, 2000
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            for ms in range(500, 4001, 250):
+                ziel = os.path.join(tmp, f"{ms}.png")
+                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(ms / 1000), "-i", voll,
+                                "-frames:v", "1", "-vf", "scale=270:-1", ziel], check=True, timeout=60)
+                groesse = os.path.getsize(ziel)
+                if groesse > best:
+                    best, best_ms = groesse, ms
+    except Exception as fehler:
+        print(f"Titelbild: ffmpeg ging nicht ({fehler}), nehme 2,0 s")
+    return best_ms
+
+
 def container_anlegen(art, pfade, text):
     if art == "reel":
+        ms = titelbild_ms(pfade[0])
+        print(f"Titelbild bei {ms / 1000:.2f} s")
         c = api(f"{IG_ID}/media", {"media_type": "REELS", "video_url": SEITE + pfade[0],
-                                    "caption": text, "share_to_feed": "true"}, "POST")["id"]
+                                    "caption": text, "share_to_feed": "true",
+                                    "thumb_offset": str(ms)}, "POST")["id"]
         warte_fertig(c)
         return c
     kinder = []
