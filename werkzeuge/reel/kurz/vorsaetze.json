@@ -1,0 +1,15 @@
+{
+  "hook": "Dein Ziel 2027?",
+  "vor": "Fürs Zelt:",
+  "zahl": "4",
+  "nach": "Vorsätze",
+  "hinweis": "Speichern 📌",
+  "hookFarbe": "dunkel",
+  "punkte": [
+    ["Messen statt raten", "<b>pH und EC</b> bei jedem Gießen.", "pH-Meter alle 2–4 Wochen kalibrieren."],
+    ["Nachts schauen", "Min/Max-Hygrometer und <b>nachts</b> nachsehen.", "Nachts wird es oft feuchter als gedacht."],
+    ["Tagebuch führen", "Werte, Dünger und Woche <b>mit Fotos</b>.", "So weißt du, was funktioniert hat."],
+    ["Weniger gießen", "<b>Mehr beobachten.</b>", "Erst gießen, wenn der Topf leicht ist."]
+  ],
+  "cta": {"titel": "Starte das Jahr", "text": "Das Grow-Tagebuch speichert alles nur auf deinem Handy", "icon": "📒", "zeile": "kostenlos · ohne Anmeldung"}
+}

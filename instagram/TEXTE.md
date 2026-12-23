@@ -1159,3 +1159,14 @@ Was growst du gerade? Schreib AUTO oder PHOTO 👇
 
 #autoflower #growtips #homegrow #growbox #growzelt #indoorgarden #growrechner
 ```
+
+### Reel · 4 Vorsätze fürs Zelt 2027 (`druck/reel-kurz-vorsaetze.mp4`, Mi 30.12., 12 Uhr)
+```
+Dein Ziel fürs Zelt 2027? 4 Vorsätze 🎆 Speichern 📌
+
+Messen statt raten, nachts nachschauen, Tagebuch führen und weniger gießen. Das Grow-Tagebuch findest du kostenlos auf grow-rechner.com, Link in der Bio 👆
+
+Welcher Vorsatz ist deiner? Schreib MESSEN oder TAGEBUCH 👇
+
+#neuesjahr #growtips #homegrow #growbox #indoorgarden #growtagebuch #growrechner
+```

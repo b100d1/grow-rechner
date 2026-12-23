@@ -92,6 +92,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-29 | Beitrag | Fermentieren im Glas | instagram/35-fermentieren | geplant |
 | 2026-12-29 | Reel | 12 Uhr: Kurz-Reel Autoflower oder Photoperiode? 4 Unterschiede (Vorgeschmack auf den Post am 01.01.) | druck/reel-kurz-auto-photo.mp4 | geplant |
 | 2026-12-30 | Beitrag | Welche Topfgröße? | instagram/36-topfgroesse | geplant |
+| 2026-12-30 | Reel | 12 Uhr: Kurz-Reel 4 Vorsätze fürs Zelt (Vorgeschmack auf den Post am 31.12.) | druck/reel-kurz-vorsaetze.mp4 | geplant |
 | 2026-12-31 | Beitrag | 5 Vorsätze für 2027 | instagram/37-vorsaetze-2027 | geplant |
 | 2027-01-01 | Beitrag | Autoflower oder Photoperiode? | instagram/38-auto-oder-photo | geplant |
 | 2027-01-02 | Beitrag | Wie viel Licht braucht deine Pflanze? PPFD & DLI | instagram/21-ppfd | geplant |
