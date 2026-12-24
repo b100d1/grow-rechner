@@ -82,7 +82,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-24 | Beitrag | Zu kalt im Zelt? Wintergrow-Tipps | instagram/31-winter-grow | geplant |
 | 2026-12-24 | Reel | 12 Uhr: Kurz-Reel Zu kalt im Zelt? 4 Tricks (passt zum Winter-Post am Abend) | druck/reel-kurz-winter.mp4 | automatisch gepostet https://www.instagram.com/reel/DhVDQJoBrwk/ |
 | 2026-12-25 | Beitrag | Wann ernten? Trichome lesen | instagram/32-trichome-ernte | geplant |
-| 2026-12-25 | Reel | 12 Uhr: Erntereif? Kling-Clip als Hook + Trichom-Check (beim Posten „Mit KI erstellt“ anhaken) | druck/reel-erntereif.mp4 | bereit |
+| 2026-12-25 | Reel | 12 Uhr: Erntereif? Kling-Clip als Hook + Trichom-Check (beim Posten „Mit KI erstellt“ anhaken) | druck/reel-erntereif.mp4 | erinnert |
 | 2026-12-26 | Beitrag | Trocknen: die 60/60-Regel | instagram/33-trocknen-60-60 | geplant |
 | 2026-12-26 | Reel | 12 Uhr: Kurz-Reel Welcher Topf? Richtwerte in 4 Punkten (Vorgeschmack auf den Topfgrößen-Post am 30.12.) | druck/reel-kurz-topfgroesse.mp4 | geplant |
 | 2026-12-27 | Beitrag | Eigenanbau: Was ist erlaubt? | instagram/34-gesetz-eigenanbau | geplant |
@@ -94,6 +94,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-30 | Beitrag | Welche Topfgröße? | instagram/36-topfgroesse | geplant |
 | 2026-12-30 | Reel | 12 Uhr: Kurz-Reel 4 Vorsätze fürs Zelt (Vorgeschmack auf den Post am 31.12.) | druck/reel-kurz-vorsaetze.mp4 | geplant |
 | 2026-12-31 | Beitrag | 5 Vorsätze für 2027 | instagram/37-vorsaetze-2027 | geplant |
+| 2026-12-31 | Reel | 12 Uhr: Kurz-Reel 18/6 oder 12/12? Lichtzyklus in 4 Punkten (Vorgeschmack auf den Post am 03.01.) | druck/reel-kurz-lichtzyklus.mp4 | geplant |
 | 2027-01-01 | Beitrag | Autoflower oder Photoperiode? | instagram/38-auto-oder-photo | geplant |
 | 2027-01-02 | Beitrag | Wie viel Licht braucht deine Pflanze? PPFD & DLI | instagram/21-ppfd | geplant |
 | 2027-01-03 | Beitrag | 18/6 und 12/12 erklärt | instagram/39-lichtzyklus | geplant |

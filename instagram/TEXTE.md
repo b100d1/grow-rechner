@@ -1170,3 +1170,14 @@ Welcher Vorsatz ist deiner? Schreib MESSEN oder TAGEBUCH 👇
 
 #neuesjahr #growtips #homegrow #growbox #indoorgarden #growtagebuch #growrechner
 ```
+
+### Reel · 18/6 oder 12/12? Lichtzyklus in 4 Punkten (`druck/reel-kurz-lichtzyklus.mp4`, Do 31.12., 12 Uhr)
+```
+18/6 oder 12/12? Der Lichtzyklus in 4 Punkten 💡 Speichern 📌
+
+Wachstum, Blüte, Lichtlecks und Autoflower. Wie viel Licht bei dir ankommt, schätzt der Licht-Rechner auf grow-rechner.com, Link in der Bio 👆
+
+Welchen Lichtzyklus fährst du gerade? Schreib LICHT 👇
+
+#lichtzyklus #licht #growtips #homegrow #growbox #indoorgarden #growrechner
+```
