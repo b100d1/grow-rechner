@@ -79,7 +79,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-22 | Beitrag | Dünger mischen: die richtige Reihenfolge | instagram/20-duenger-mischen | automatisch gepostet https://www.instagram.com/p/DhQb_gHj1b0/ |
 | 2026-12-23 | Beitrag | VPD-Tabelle zum Speichern (vom 13.12. verschoben) | instagram/18-vpd-tabelle | automatisch gepostet https://www.instagram.com/p/DhTLEqxD63q/ |
 | 2026-12-23 | Reel | 12 Uhr: Kurz-Reel VPD ablesen in 4 Schritten (passt zur VPD-Tabelle am Abend) | druck/reel-kurz-vpd-lesen.mp4 | automatisch gepostet https://www.instagram.com/reel/DhSedF_MX1s/ |
-| 2026-12-24 | Beitrag | Zu kalt im Zelt? Wintergrow-Tipps | instagram/31-winter-grow | geplant |
+| 2026-12-24 | Beitrag | Zu kalt im Zelt? Wintergrow-Tipps | instagram/31-winter-grow | automatisch gepostet https://www.instagram.com/p/DhVv3NTDzXs/ |
 | 2026-12-24 | Reel | 12 Uhr: Kurz-Reel Zu kalt im Zelt? 4 Tricks (passt zum Winter-Post am Abend) | druck/reel-kurz-winter.mp4 | automatisch gepostet https://www.instagram.com/reel/DhVDQJoBrwk/ |
 | 2026-12-25 | Beitrag | Wann ernten? Trichome lesen | instagram/32-trichome-ernte | geplant |
 | 2026-12-25 | Reel | 12 Uhr: Erntereif? Kling-Clip als Hook + Trichom-Check (beim Posten „Mit KI erstellt“ anhaken) | druck/reel-erntereif.mp4 | erinnert |
