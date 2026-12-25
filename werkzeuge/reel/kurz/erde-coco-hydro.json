@@ -1,0 +1,15 @@
+{
+  "hook": "Erde oder Coco?",
+  "vor": "Die Wahl in",
+  "zahl": "4",
+  "nach": "Punkten",
+  "hinweis": "Speichern 📌",
+  "hookFarbe": "dunkel",
+  "punkte": [
+    ["Erde", "<b>Einfach</b>, puffert Fehler ab.", "pH 6,0–7,0, alle 2–4 Tage gießen."],
+    ["Coco", "Luftig, <b>schnelles Wachstum</b>.", "pH 5,5–6,5, täglich gießen."],
+    ["Coco füttern", "Von Anfang an <b>Dünger</b>.", "Meist auch CalMag."],
+    ["Hydro", "<b>Am schnellsten</b>, aber empfindlich.", "pH 5,5–6,5, Wasser unter 22\u00a0°C."]
+  ],
+  "cta": {"titel": "Wie viel Dünger?", "text": "Der Dünger-Rechner zeigt ml für deine Kanne", "icon": "🧪", "zeile": "kostenlos · ohne Anmeldung"}
+}

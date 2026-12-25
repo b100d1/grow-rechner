@@ -1181,3 +1181,14 @@ Welchen Lichtzyklus fährst du gerade? Schreib LICHT 👇
 
 #lichtzyklus #licht #growtips #homegrow #growbox #indoorgarden #growrechner
 ```
+
+### Reel · Erde oder Coco? Die Wahl in 4 Punkten (`druck/reel-kurz-erde-coco.mp4`, Fr 01.01., 12 Uhr)
+```
+Erde, Coco oder Hydro? Worin deine Pflanze wurzelt, ändert alles 🌱 Speichern 📌
+
+Erde puffert Fehler ab, pH 6,0–7,0. Coco wächst schneller, will täglich Wasser und von Anfang an Dünger, pH 5,5–6,5. Hydro ist am schnellsten, aber am empfindlichsten.
+
+Worin growst du? 👇
+
+#coco #hydro #erde #growtips #homegrow #growbox #indoorgarden #growrechner
+```
