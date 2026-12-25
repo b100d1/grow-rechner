@@ -586,6 +586,56 @@ EN_GUIDES.append(dict(
        ("Can I grow both in the same tent?", "Yes, while the photoperiod plant is still in veg both are happy on 18/6. Once you switch to <strong>12/12</strong>, the autoflower gets less light and usually yields less."),
        ("Are autoflowers weaker?", "Not automatically. That mainly depends on the <strong>strain</strong>, not just on whether it flowers on its own.")]))
 
+EN_GUIDES.append(dict(
+  datei="en/guide-root-rot-dwc.html", lang="en", gegenstueck="ratgeber-wurzelfaeule-dwc.html", bild="en-dwc-calculator",
+  titel="Root Rot in DWC: How to Spot and Prevent It",
+  beschreibung="Root rot in DWC: signs on roots, water and leaves, the most common causes, what to do right away and how to prevent it with a water temperature of 18 to 21 °C.",
+  h1="Root rot in DWC: spot it and prevent it",
+  intro="How to recognize sick roots, why rot develops so fast in a water reservoir and what you can do right away.",
+  inhalt='''
+    <section class="card">
+      <h2>How to spot it</h2>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th></th><th>Healthy</th><th>Signs of rot</th></tr>
+        <tr><td><b>Color</b></td><td>white to cream</td><td>brown or grey</td></tr>
+        <tr><td><b>Feel</b></td><td>firm and springy</td><td>soft, slimy, breaks off easily</td></tr>
+        <tr><td><b>Smell</b></td><td>fresh or neutral</td><td>musty, rotten</td></tr>
+        <tr><td><b>Water</b></td><td>clear, tinted by nutrients</td><td>cloudy, slimy film</td></tr>
+        <tr><td><b>Plant</b></td><td>drinks and grows</td><td>droops, barely drinks, leaves turn yellow</td></tr>
+      </table></div>
+      <p class="ideal">Some nutrients and additives stain roots brown. If they stay firm and don't smell, it is usually just color.</p>
+      <h2>Most common causes</h2>
+      <ul>
+        <li><strong>Water too warm:</strong> 18 to 21 °C (64 to 70 °F) is ideal. Above about 23 °C (73 °F) the water holds much less oxygen and germs multiply faster.</li>
+        <li><strong>Too little oxygen:</strong> weak air pump, clogged air stone or pump failure.</li>
+        <li><strong>Light in the reservoir:</strong> light lets algae grow, which harm the roots.</li>
+        <li><strong>Dirt:</strong> dead plant material, an uncleaned reservoir or organic additives that make the water go bad.</li>
+      </ul>
+      <h2>What to do right away</h2>
+      <ol class="fehler-liste">
+        <li><div><b>Check water temperature and pump</b><span>Find the cause first, otherwise the rot comes back.</span></div></li>
+        <li><div><b>Remove sick roots</b><span>Carefully cut off mushy parts with clean scissors and rinse the rest with cool water (about 20 °C / 68 °F).</span></div></li>
+        <li><div><b>Clean the reservoir</b><span>Empty it completely, scrub reservoir, air stone and tubing and rinse well.</span></div></li>
+        <li><div><b>Mix fresh solution</b><span>Slightly weaker nutrient strength, pH 5.5 to 6.0.</span></div></li>
+        <li><div><b>A product for hydro systems if needed</b><span>There are cleaning agents and beneficial bacteria for DWC. Follow the instructions exactly and don't use both at once, because cleaners kill the bacteria too.</span></div></li>
+      </ol>
+      <p>New white root tips after a few days are the best sign. Brown roots usually won't turn white again.</p>
+      <h2>How to prevent it</h2>
+      <ul>
+        <li>Measure water temperature daily. In summer a cooler spot, an insulated reservoir or a water chiller help.</li>
+        <li>Run the air pump around the clock. Our <a href="dwc-calculator.html">DWC calculator</a> uses at least <strong>1 liter of air per minute for every 4 liters of water</strong>, so 5 L/min for 20 liters.</li>
+        <li>Keep reservoir and lid light-proof.</li>
+        <li>Change the solution completely every 7 to 10 days and wipe out the reservoir.</li>
+        <li>Use hydro nutrients only, no organic soil fertilizers.</li>
+      </ul>
+    </section>''',
+  links=[("dwc-calculator.html", "DWC calculator", "Check nutrients, pH, air pump and water temperature for your reservoir."),
+         ("ec-calculator.html", "EC calculator", "Mix water for the fresh solution to the right EC."),
+         ("heating-cooling-calculator.html", "Heating & cooling calculator", "How warm does your tent get?")],
+  faq=[("Can a plant recover from root rot?", "Often yes, if you act early and fix the cause. Look for <strong>new white roots</strong>. If almost the whole root mass is mushy, chances are poor."),
+       ("Which water temperature helps prevent root rot?", "<strong>18 to 21 °C</strong> (64 to 70 °F) is ideal. Above about 23 °C the risk rises sharply."),
+       ("Are brown roots always rotten?", "No. Nutrients and additives can stain them. It is suspicious when they are <strong>slimy</strong>, break off easily or smell rotten.")]))
+
 # Übersicht der englischen Ratgeber
 import sys as _sys, os as _os
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))

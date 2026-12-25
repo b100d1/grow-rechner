@@ -34,7 +34,7 @@ S = {
   kz_ec="Ziel-EC diese Woche", kz_pumpe="Luftpumpe mind.", kz_wechsel="nächster Wechsel",
   erkl="""
       <h2>DWC kurz erklärt</h2>
-      <p>Bei <strong>Deep Water Culture</strong> hängen die Wurzeln direkt in einer Nährlösung, die ein Sprudelstein rund um die Uhr mit Sauerstoff versorgt. Das Wachstum ist schnell, aber Fehler wirken auch schneller als in Erde: Es gibt keinen Puffer. Darum lohnt sich das genaue Rechnen hier besonders.</p>
+      <p>Bei <strong>Deep Water Culture</strong> hängen die Wurzeln direkt in einer Nährlösung, die ein Sprudelstein rund um die Uhr mit Sauerstoff versorgt. Das Wachstum ist schnell, aber Fehler wirken auch schneller als in Erde: Es gibt keinen Puffer. Darum lohnt sich das genaue Rechnen hier besonders. Braune, schleimige Wurzeln? Hier steht, wie du <a href="ratgeber-wurzelfaeule-dwc.html">Wurzelfäule erkennst und verhinderst</a>.</p>
       <h2>Die richtige Reihenfolge beim Ansetzen</h2>
       <p>1. Wasser in den Tank (am besten schon auf 18–21 °C).<br>2. Dünger <strong>einzeln</strong> einrühren, in der Reihenfolge der Liste. A und B nie unverdünnt zusammenkippen.<br>3. 10–15 Minuten sprudeln lassen.<br>4. EC messen, dann <strong>pH ganz zum Schluss</strong> auf 5,5–6,0 einstellen.</p>
       <h2>Warum der Rechner die pH-Menge nicht exakt weiß</h2>
@@ -78,7 +78,7 @@ S = {
   kz_ec="Target EC this week", kz_pumpe="Air pump at least", kz_wechsel="next change",
   erkl="""
       <h2>DWC in a nutshell</h2>
-      <p>In <strong>Deep Water Culture</strong> the roots hang directly in a nutrient solution that an air stone keeps oxygenated around the clock. Growth is fast, but mistakes hit faster than in soil: there is no buffer. That's why precise numbers matter here.</p>
+      <p>In <strong>Deep Water Culture</strong> the roots hang directly in a nutrient solution that an air stone keeps oxygenated around the clock. Growth is fast, but mistakes hit faster than in soil: there is no buffer. That's why precise numbers matter here. Brown, slimy roots? Read how to <a href="guide-root-rot-dwc.html">spot and prevent root rot</a>.</p>
       <h2>The right mixing order</h2>
       <p>1. Fill the reservoir (ideally already at 18–21 °C).<br>2. Stir in each nutrient <strong>separately</strong>, in the order listed. Never mix A and B undiluted.<br>3. Let it bubble for 10–15 minutes.<br>4. Measure EC, then adjust <strong>pH last</strong> to 5.5–6.0.</p>
       <h2>Why no calculator knows the exact pH dose</h2>

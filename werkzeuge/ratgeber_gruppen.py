@@ -3,7 +3,7 @@
 
 GRUPPEN = [
     ("🌱", "Gießen, Düngen und Probleme", "Watering, feeding and problems",
-     ["ratgeber-gelbe-blaetter.html", "ratgeber-ph-wert.html"]),
+     ["ratgeber-gelbe-blaetter.html", "ratgeber-ph-wert.html", "ratgeber-wurzelfaeule-dwc.html"]),
     ("🌡️", "Klima im Zelt", "Climate in the tent",
      ["ratgeber-luftfeuchtigkeit.html", "ratgeber-growzelt-keller-winter.html", "ratgeber-luftentfeuchter-growzelt.html"]),
     ("💡", "Licht, Lüftung und Ausstattung", "Light, airflow and equipment",

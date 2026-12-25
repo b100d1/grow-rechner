@@ -19,6 +19,7 @@ FOOT = '''  <footer>
 '''
 
 EN_GEGEN = {"ratgeber.html": "en/guides.html",
+            "ratgeber-wurzelfaeule-dwc.html": "en/guide-root-rot-dwc.html",
             "ratgeber-autoflower-oder-photoperiodisch.html": "en/guide-autoflower-vs-photoperiod.html",
             "ratgeber-led-watt-growzelt.html": "en/guide-led-watts-grow-tent.html",
             "ratgeber-ph-wert.html": "en/guide-ph.html", "ratgeber-gelbe-blaetter.html": "en/guide-yellow-leaves.html",
@@ -582,6 +583,54 @@ SEITEN = [
     faq=[("Was ist besser für Anfänger?", "Beides geht. <strong>Autoflower</strong> sind schnell und einfach beim Licht. <strong>Photoperiodische</strong> Pflanzen verzeihen Fehler besser, weil du ihnen vor der Blüte mehr Zeit geben kannst."),
          ("Kann ich beide im selben Zelt anbauen?", "Ja, solange die photoperiodische Pflanze noch wächst, passen beide zu 18/6. Stellst du auf <strong>12/12</strong> um, bekommt die Autoflower weniger Licht und bringt meist weniger."),
          ("Haben Autoflower weniger Wirkstoff?", "Nicht automatisch. Das hängt vor allem von der <strong>Sorte</strong> ab und nicht allein davon, ob sie von selbst blüht.")]),
+  dict(datei="ratgeber-wurzelfaeule-dwc.html", bild="dwc-rechner", seite="dwc",
+    titel="Wurzelfäule im DWC erkennen und verhindern",
+    h1="Wurzelfäule im DWC: erkennen und verhindern",
+    intro="Woran du kranke Wurzeln erkennst, warum sie im Wassertank so schnell entstehen und was du sofort tun kannst.",
+    beschreibung="Wurzelfäule im DWC: Anzeichen an Wurzeln, Wasser und Blättern, die häufigsten Ursachen, Sofortmaßnahmen und Vorbeugung mit Wassertemperatur 18 bis 21 °C.",
+    inhalt='''
+    <section class="card">
+      <h2>So erkennst du sie</h2>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th></th><th>Gesund</th><th>Verdacht auf Fäule</th></tr>
+        <tr><td><b>Farbe</b></td><td>weiß bis cremefarben</td><td>braun oder grau</td></tr>
+        <tr><td><b>Gefühl</b></td><td>fest und elastisch</td><td>weich, schleimig, reißt leicht ab</td></tr>
+        <tr><td><b>Geruch</b></td><td>frisch oder neutral</td><td>muffig, faulig</td></tr>
+        <tr><td><b>Wasser</b></td><td>klar, je nach Dünger gefärbt</td><td>trüb, schleimiger Belag</td></tr>
+        <tr><td><b>Pflanze</b></td><td>trinkt und wächst</td><td>hängt schlapp, trinkt kaum, Blätter werden gelb</td></tr>
+      </table></div>
+      <p class="ideal">Manche Dünger und Zusätze färben die Wurzeln braun. Bleiben sie fest und riechen nicht, ist das meist nur Farbe.</p>
+      <h2>Die häufigsten Ursachen</h2>
+      <ul>
+        <li><strong>Zu warmes Wasser:</strong> Ideal sind 18 bis 21 °C. Über etwa 23 °C hält das Wasser deutlich weniger Sauerstoff und Keime vermehren sich schneller.</li>
+        <li><strong>Zu wenig Sauerstoff:</strong> Luftpumpe zu schwach, Sprudelstein verstopft oder Pumpe ausgefallen.</li>
+        <li><strong>Licht im Tank:</strong> Bei Licht wachsen Algen, die den Wurzeln schaden.</li>
+        <li><strong>Schmutz:</strong> abgestorbene Pflanzenteile, ein ungereinigter Tank oder organische Zusätze, die das Wasser kippen lassen.</li>
+      </ul>
+      <h2>Das tust du sofort</h2>
+      <ol class="fehler-liste">
+        <li><div><b>Wassertemperatur und Pumpe prüfen</b><span>Zuerst die Ursache finden, sonst kommt die Fäule zurück.</span></div></li>
+        <li><div><b>Kranke Wurzeln entfernen</b><span>Matschige Teile vorsichtig mit einer sauberen Schere abschneiden und den Rest mit kühlem Wasser (ca. 20 °C) abspülen.</span></div></li>
+        <li><div><b>Tank reinigen</b><span>Alles leeren, Tank, Sprudelstein und Schlauch gründlich säubern und gut ausspülen.</span></div></li>
+        <li><div><b>Frisch ansetzen</b><span>Neue Lösung mit etwas geringerer Düngerstärke, pH 5,5 bis 6,0.</span></div></li>
+        <li><div><b>Bei Bedarf ein Mittel für Hydrosysteme</b><span>Es gibt Reinigungsmittel und nützliche Bakterien für DWC. Halte dich genau an die Anleitung und verwende nicht beides gleichzeitig, denn Reinigungsmittel töten auch die Bakterien.</span></div></li>
+      </ol>
+      <p>Neue weiße Wurzelspitzen nach einigen Tagen sind das beste Zeichen. Braune Wurzeln werden meist nicht wieder weiß.</p>
+      <h2>So beugst du vor</h2>
+      <ul>
+        <li>Wassertemperatur täglich messen. Im Sommer helfen ein kühlerer Standort, ein isolierter Tank oder ein Wasserkühler.</li>
+        <li>Luftpumpe rund um die Uhr laufen lassen. Unser <a href="dwc-rechner.html">DWC-Rechner</a> rechnet mindestens <strong>1 Liter Luft pro Minute je 4 Liter Wasser</strong>, bei 20 Litern also 5 l/min.</li>
+        <li>Tank und Deckel lichtdicht halten.</li>
+        <li>Etwa alle 7 bis 10 Tage komplett wechseln und den Tank dabei auswischen.</li>
+        <li>Nur Hydro-Dünger verwenden, keine organischen Erddünger.</li>
+      </ul>
+    </section>''',
+    links=[("dwc-rechner.html", "DWC-Rechner", "Dünger, pH, Luftpumpe und Wassertemperatur für deinen Tank prüfen."),
+           ("ec-rechner.html", "EC-Rechner", "Wasser für die neue Lösung auf den richtigen EC mischen."),
+           ("klima-rechner.html", "Heizung- & Kühlung-Rechner", "Wie warm wird es in deinem Zelt?")],
+    faq=[("Kann sich eine Pflanze von Wurzelfäule erholen?", "Oft ja, wenn du früh reagierst und die Ursache behebst. Achte auf <strong>neue weiße Wurzeln</strong>. Ist fast der ganze Wurzelballen matschig, sind die Chancen schlecht."),
+         ("Welche Wassertemperatur beugt Wurzelfäule vor?", "<strong>18 bis 21 °C</strong> sind ideal. Über etwa 23 °C steigt das Risiko stark."),
+         ("Sind braune Wurzeln immer faul?", "Nein. Dünger und Zusätze können sie färben. Verdächtig wird es, wenn sie <strong>schleimig</strong> sind, leicht abreißen oder faulig riechen.")]),
 ]
 
 for s in SEITEN:
