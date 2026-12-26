@@ -1,0 +1,15 @@
+{
+  "hook": "Brauchst du CalMag?",
+  "vor": "Nicht immer.",
+  "zahl": "4",
+  "nach": "Fälle für Ja",
+  "hinweis": "Speichern 📌",
+  "hookFarbe": "dunkel",
+  "punkte": [
+    ["Coco", "Coco <b>bindet Calcium</b>.", "Trotzdem erst den pH prüfen."],
+    ["Osmose oder Regen", "Dem Wasser <b>fehlen Mineralien</b>.", "Hier meist sinnvoll."],
+    ["Weiches Wasser", "Sehr weich heißt <b>wenig Calcium</b>.", "Bei hartem Wasser eher weglassen."],
+    ["Starke LED", "Unter viel Licht <b>steigt der Bedarf</b>.", "Gelb zwischen den Adern? Oft Magnesium."]
+  ],
+  "cta": {"titel": "Was fehlt ihr?", "text": "Die Mangel-Diagnose findet's per Antippen oder Foto", "icon": "🔍", "zeile": "kostenlos · ohne Anmeldung"}
+}

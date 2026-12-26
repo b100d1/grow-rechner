@@ -1192,3 +1192,14 @@ Worin growst du? 👇
 
 #coco #hydro #erde #growtips #homegrow #growbox #indoorgarden #growrechner
 ```
+
+### Reel · Brauchst du CalMag? 4 Fälle für Ja (`druck/reel-kurz-calmag.mp4`, Sa 02.01., 12 Uhr)
+```
+Brauchst du CalMag? Nicht immer 🧪 Speichern 📌
+
+Ja, wenn du in Coco growst, Osmose- oder Regenwasser nutzt, sehr weiches Leitungswasser hast oder unter starker LED anbaust. Vorher immer den pH prüfen, ein falscher Wert sieht aus wie ein Mangel.
+
+Nutzt du CalMag? 👇
+
+#calmag #coco #duenger #growtips #homegrow #growbox #indoorgarden #growrechner
+```

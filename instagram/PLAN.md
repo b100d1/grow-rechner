@@ -15,6 +15,7 @@ Google Kalender (seit 20.12., angepasst 21.12.): Jeder Eintrag steht als Termin 
 Statistik 20.11.–19.12. (238 Follower, +236 netto): 3.243 Aufrufe (27 % Nicht-Follower), 623 Betrachter, 349 Profilaufrufe. Stories 1,1 Tsd., Beiträge 1 Tsd., Reels 991 (Reels mit dem größten Anteil Nicht-Follower). Top: Karussell Kostenlose Rechner 274, Kurz-Reel Zu viel gegossen 245 (nach 1 Tag!), Reel Zu feucht/trocken 140. Zielgruppe 92 % Männer, 35–44 J. 49 %, 25–34 J. 28 %, DE 57 %, USA 14 %.
   Daraus seit 20.12.: Kurz-Reels mittags beibehalten (bringen neue Leute). Dienstags und freitags Beitrag um 17 Uhr (Follower dort 15–18 Uhr am aktivsten), sonst 18:30. Feiertage bleiben 18:30.
 Automatisch posten (seit 22.12.): werkzeuge/insta-posten.py postet Beiträge und Reels aus dieser Tabelle selbst über die Instagram-Schnittstelle (Reel 12:00, Beitrag Di/Fr 17:00, sonst 18:30, Feiertage 18:30) und setzt den Status auf „automatisch gepostet“ mit Link. Bilder und Videos lädt Instagram von grow-rechner.com, sie müssen also vorher gepusht und live sein. Text kommt aus TEXTE.md (erster ```-Block unter der passenden Überschrift). Storys (Sticker) und Reels mit „Mit KI erstellt“ bleiben Handarbeit. Schlüssel: Netzwerk-Geheimnis für graph.facebook.com (EAA-Token, läuft nach ca. 60 Tagen ab, dann neu erzeugen).
+Kalender beim täglichen Check: Am 26.12. waren dort keine Kalender-Werkzeuge. Daniel wurde gebeten, den Konnektor Google Calendar bei der Aufgabe hinzuzufügen (nicht erneut fragen).
 Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cannabis, „Anzeige“ bei Partnerlinks.
 | Datum | Typ | Inhalt | Dateien | Status |
 |---|---|---|---|---|
@@ -98,6 +99,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2027-01-01 | Beitrag | Autoflower oder Photoperiode? | instagram/38-auto-oder-photo | geplant |
 | 2027-01-01 | Reel | 12 Uhr: Kurz-Reel Erde oder Coco? 4 Punkte (Vorgeschmack auf den Post am 05.01.) | druck/reel-kurz-erde-coco.mp4 | geplant |
 | 2027-01-02 | Beitrag | Wie viel Licht braucht deine Pflanze? PPFD & DLI | instagram/21-ppfd | geplant |
+| 2027-01-02 | Reel | 12 Uhr: Kurz-Reel Brauchst du CalMag? 4 Fälle für Ja (Vorgeschmack auf den Post am 06.01.) | druck/reel-kurz-calmag.mp4 | geplant |
 | 2027-01-03 | Beitrag | 18/6 und 12/12 erklärt | instagram/39-lichtzyklus | geplant |
 | 2027-01-04 | Beitrag | Genetik-Serie 5: Northern Lights | instagram/27-genetik-northern-lights | geplant |
 | 2027-01-05 | Beitrag | Erde, Coco oder Hydro? | instagram/40-erde-coco-hydro | geplant |
