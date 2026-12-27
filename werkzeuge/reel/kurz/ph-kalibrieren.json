@@ -1,0 +1,15 @@
+{
+  "hook": "Misst du den pH richtig?",
+  "vor": "Richtig kalibrieren in",
+  "zahl": "4",
+  "nach": "Schritten",
+  "hinweis": "Speichern 📌",
+  "hookFarbe": "dunkel",
+  "punkte": [
+    ["Erst pH 7", "Elektrode abspülen, in <b>pH 7,0</b> stellen und kalibrieren.", "Vorher vorsichtig abtupfen."],
+    ["Dann pH 4", "Abspülen, in <b>pH 4,0</b> stellen und kalibrieren.", "Zur Kontrolle nochmal pH 7 messen."],
+    ["Alle 2–4 Wochen", "<b>Regelmäßig</b> neu kalibrieren.", "Kalibrierlösung nur einmal benutzen."],
+    ["Feucht lagern", "In <b>Aufbewahrungslösung</b> (KCl).", "Nie in destilliertem Wasser."]
+  ],
+  "cta": {"titel": "Welcher pH?", "text": "Zielwerte für Erde, Coco und Hydro im Ratgeber pH-Wert", "icon": "🧪", "zeile": "kostenlos · ohne Anmeldung"}
+}

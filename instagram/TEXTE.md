@@ -1203,3 +1203,14 @@ Nutzt du CalMag? 👇
 
 #calmag #coco #duenger #growtips #homegrow #growbox #indoorgarden #growrechner
 ```
+
+### Reel · pH-Meter kalibrieren in 4 Schritten (`druck/reel-kurz-ph-kalibrieren.mp4`, So 03.01., 12 Uhr)
+```
+Misst du den pH richtig? So kalibrierst du dein Messgerät 📏 Speichern 📌
+
+Erst pH 7, dann pH 4, zur Kontrolle nochmal 7. Alle 2–4 Wochen wiederholen und die Elektrode feucht in Aufbewahrungslösung lagern. Die Zielwerte stehen im Ratgeber auf grow-rechner.com, Link in der Bio 👆
+
+Wann hast du zuletzt kalibriert? 👇
+
+#phwert #growtips #homegrow #growbox #hydroponik #indoorgarden #growrechner
+```

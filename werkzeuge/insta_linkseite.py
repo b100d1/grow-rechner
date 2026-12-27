@@ -11,6 +11,7 @@ TEXTE = (ROOT / "instagram" / "TEXTE.md").read_text(encoding="utf-8")
 
 # Stichwort im Post-Text → passende Seite (erste Übereinstimmung gewinnt)
 ZIELE = [
+    ("eigenanbau:", "grow-starten.html", "🚀 Grow starten"),
     ("trichom", "trichom-check.html", "🔍 Trichom-Check"),
     ("zu kalt", "zelt-wetter.html", "🌦️ Zelt-Wetterbericht"),
     ("zeltwächter", "zeltwaechter.html", "📱 Zeltwächter"),
