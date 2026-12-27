@@ -88,7 +88,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-25 | Reel | 12 Uhr: Erntereif? Kling-Clip als Hook + Trichom-Check (beim Posten „Mit KI erstellt“ anhaken) | druck/reel-erntereif.mp4 | von Hand gepostet https://www.instagram.com/reel/DhXm22eRHql/ |
 | 2026-12-26 | Beitrag | Trocknen: die 60/60-Regel | instagram/33-trocknen-60-60 | automatisch gepostet https://www.instagram.com/p/Dha5fCmntXK/ |
 | 2026-12-26 | Reel | 12 Uhr: Kurz-Reel Welcher Topf? Richtwerte in 4 Punkten (Vorgeschmack auf den Topfgrößen-Post am 30.12.) | druck/reel-kurz-topfgroesse.mp4 | automatisch gepostet https://www.instagram.com/reel/DhaMzy1Aklz/ |
-| 2026-12-27 | Beitrag | Eigenanbau: Was ist erlaubt? | instagram/34-gesetz-eigenanbau | geplant |
+| 2026-12-27 | Beitrag | Eigenanbau: Was ist erlaubt? | instagram/34-gesetz-eigenanbau | automatisch gepostet https://www.instagram.com/p/DhdePxmGFar/ |
 | 2026-12-27 | Reel | 12 Uhr: Kurz-Reel Fermentieren im Glas, 4 Schritte (Vorgeschmack auf den Post am 29.12.) | druck/reel-kurz-fermentieren.mp4 | automatisch gepostet https://www.instagram.com/reel/DhcxoKVhGQ5/ |
 | 2026-12-28 | Beitrag | Genetik-Serie 4: Skunk #1 | instagram/26-genetik-skunk-1 | geplant |
 | 2026-12-28 | Reel | 12 Uhr: Kurz-Reel Mangel trotz Dünger? Oft ist es der pH-Wert (vom 22.12. verschoben, dort lief schon PPFD) | druck/reel-kurz-ph-wert.mp4 | geplant |
