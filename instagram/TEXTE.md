@@ -1214,3 +1214,14 @@ Wann hast du zuletzt kalibriert? 👇
 
 #phwert #growtips #homegrow #growbox #hydroponik #indoorgarden #growrechner
 ```
+
+### Reel · 4 Fehler bei Sämlingen (`druck/reel-kurz-saemlinge.mp4`, Mo 04.01., 12 Uhr)
+```
+Kippt dein Sämling um? 4 Fehler in den ersten 2 Wochen 🌿 Speichern 📌
+
+Zu viel Wasser, Lampe zu weit weg, zu früh gedüngt, zu trockene Luft. Gerade am Anfang geht hier am meisten schief. Abstand und Dimmstufe für deine Lampe zeigt der Licht-Rechner, Link in der Bio 👆
+
+Wasser, Licht oder Dünger: was war dein Fehler? 👇
+
+#sämling #growtips #homegrow #growbox #indoorgarden #anfänger #growrechner
+```

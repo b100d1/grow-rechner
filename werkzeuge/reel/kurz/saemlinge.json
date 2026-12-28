@@ -1,0 +1,15 @@
+{
+  "hook": "Kippt dein Sämling um?",
+  "vor": "Vermeide diese",
+  "zahl": "4",
+  "nach": "Fehler",
+  "hinweis": "Speichern 📌",
+  "hookFarbe": "dunkel",
+  "punkte": [
+    ["Zu viel Wasser", "Die winzigen <b>Wurzeln ertrinken</b>.", "Nur wenige Schlucke rund um den Stängel."],
+    ["Lampe zu weit weg", "Er wird <b>lang und dünn</b> und kippt um.", "Ziel: 100–300 PPFD, LED gedimmt."],
+    ["Zu früh düngen", "Erde ist meist für <b>2–3 Wochen</b> vorgedüngt.", "In Coco von Anfang an schwach düngen."],
+    ["Zu trockene Luft", "Ziel: <b>65–70 %</b> Luftfeuchte.", "Dazu 22–25 °C."]
+  ],
+  "cta": {"titel": "Wie viel Licht?", "text": "Abstand und Dimmstufe im Licht-Rechner", "icon": "💡", "zeile": "kostenlos · ohne Anmeldung"}
+}

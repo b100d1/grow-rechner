@@ -17,6 +17,7 @@ ZIELE = [
     ("zeltwächter", "zeltwaechter.html", "📱 Zeltwächter"),
     ("stammbaum", "sorten.html", "🌳 Sorten-Lexikon"),
     ("sorten-lexikon", "sorten.html", "🌳 Sorten-Lexikon"),
+    ("sämling", "licht-rechner.html", "💡 Licht-Rechner"),
     ("vpd", "vpd-rechner.html", "🌡️ VPD-Rechner"),
     ("dünger", "duenger-rechner.html", "🧪 Dünger-Rechner"),
     ("ph-", "duenger-rechner.html", "🧪 Dünger-Rechner"),
