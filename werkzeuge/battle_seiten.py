@@ -15,7 +15,7 @@ from infoseiten import seite, ROOT
 
 SICHTBAR = False
 NOINDEX = '\n  <meta name="robots" content="noindex, follow">'
-CSS = '\n  <link rel="stylesheet" href="battle.css?v=1">'
+CSS = '\n  <link rel="stylesheet" href="battle.css?v=2">'
 
 
 def kopf_anpassen(html, noindex):
@@ -156,8 +156,8 @@ JURY_INHALT = '''
       <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin:.6rem 0 0"><button type="button" class="teilen-knopf" id="jyBild">📲 Als Bild für Instagram</button><button type="button" class="zuruecksetzen" id="jyPdf">📄 Als PDF</button></p>
     </section>
     </div>
-    <script src="battle-kern.js?v=1"></script>
-    <script src="battle-jury.js?v=1"></script>'''
+    <script src="battle-kern.js?v=2"></script>
+    <script src="battle-jury.js?v=2"></script>'''
 
 SEITEN = [
     dict(datei="living-soil-battle.html", lang="de", bild="index", og_typ="article",

@@ -61,56 +61,91 @@
     const akt = a.woche;
     const sAkt = akt ? stand(x, b, akt) : null;
     const topfOk = b.topf >= 25 && b.topf <= 50;
-    let kopf = "";
-    if (a.vorher) kopf = `<p class="bt-gross">⏳ Der Battle startet am <b>${B.lang(b.start)}</b>${a.tage ? ` (in ${a.tage} Tag${a.tage === 1 ? "" : "en"})` : ""}.</p><p class="ideal" style="margin:.2rem 0 0">Bis dahin: Topf und Erde vorbereiten, Zettel drucken, die Kamera-Hilfe einmal ausprobieren.</p>`;
-    else if (a.vorbei) kopf = `<p class="bt-gross">🏁 Der Battle ist vorbei. Schick jetzt dein letztes Battle-Paket an die Veranstalter.</p>`;
+    const m = window.GR_SICHERUNG ? GR_SICHERUNG.metaLesen() : {};
+    const sicherAlt = m.download ? Math.floor((jetzt - new Date(m.download).getTime()) / B.TAG) : null;
+    const sicherFaellig = sicherAlt == null || sicherAlt >= 7;
+    let haupt = "";
+    if (a.vorher) haupt = `<div class="bt-status"><span class="bt-gsym">⏳</span><div><b>Start am ${B.lang(b.start)}</b><span>${a.tage ? `noch ${a.tage} Tag${a.tage === 1 ? "" : "e"}` : ""}</span></div></div>
+      <p class="bt-tipp">Bis dahin: Zettel drucken, Erinnerung in den Kalender holen und die Kamera einmal ausprobieren. Alles unter „Mehr“.</p>`;
+    else if (a.vorbei) haupt = `<div class="bt-status bt-s-ok"><span class="bt-gsym">🏁</span><div><b>Battle geschafft!</b><span>Schick jetzt dein letztes Paket an die Jury.</span></div></div>`;
     else {
-      const fehlt = sAkt.fehlt.length, n = sAkt.pflicht.length, rest = akt.ende - jetzt, eng = rest < 2 * B.TAG && (fehlt || !sAkt.tagebuch);
-      kopf = `<div class="bt-woche${eng ? " bt-eng" : sAkt.voll ? " bt-ok" : ""}">
-        <div class="bt-wkopf"><b>Woche ${akt.w}</b> <span>von ${l.length} · ${B.kurz(akt.von)} bis ${B.kurz(B.plusTage(akt.bis, -1))} · ${restText(rest)}</span></div>
-        <p class="bt-zeile">${sAkt.voll ? "✅ Diese Woche ist komplett." : `${fehlt ? `📸 ${fehlt} von ${n} Fotos fehlen` : "📸 Alle Fotos da"}${sAkt.tagebuch ? " · 📒 Tagebuch ✓" : " · 📒 Noch kein Tagebuch-Eintrag (sonst 1 Punkt Abzug)"}`}</p>
-        <div class="bt-slots">${sAkt.pflicht.concat(B.inBluete(bInfo(x, b), akt) ? [] : ["bluete"]).map(k => slot(x, b, akt, k, sAkt)).join("")}</div>
-        <label class="bt-check"><input type="checkbox" id="btWasser"${b.nurWasser && b.nurWasser[akt.w] ? " checked" : ""}> Ich habe diese Woche nur mit Wasser gegossen (§6).</label>
-      </div>`;
+      const wasser = !!(b.nurWasser && b.nurWasser[akt.w]);
+      const offen = sAkt.fehlt.length + (sAkt.tagebuch ? 0 : 1) + (wasser ? 0 : 1), rest = akt.ende - jetzt, eng = rest < 2 * B.TAG && offen;
+      const gesamt = sAkt.pflicht.length + 2, fertig = gesamt - offen;
+      haupt = `<div class="bt-status${offen ? (eng ? " bt-s-eng" : "") : " bt-s-ok"}">
+          <span class="bt-gsym">${offen ? (eng ? "⏰" : "📋") : "✅"}</span>
+          <div><b class="bt-zeile">${offen ? `Noch ${offen} Aufgabe${offen > 1 ? "n" : ""} offen` : "Diese Woche ist komplett."}</b>
+          <span>Woche ${akt.w} von ${l.length} · ${restText(rest)}${eng ? " · bitte heute erledigen!" : ""}</span></div>
+          <span class="bt-zahl">${fertig}/${gesamt}</span>
+        </div>
+        <div class="bt-balken" role="progressbar" aria-valuemin="0" aria-valuemax="${gesamt}" aria-valuenow="${fertig}" aria-label="${fertig} von ${gesamt} Aufgaben erledigt"><i style="width:${(fertig / gesamt * 100).toFixed(1)}%"></i></div>
+        <h3 class="bt-h3">Deine Aufgaben in Woche ${akt.w}</h3>
+        <div class="bt-aufgaben">
+          ${sAkt.pflicht.map(k => fotoZeile(x, akt, k)).join("")}
+          ${aufgabe(sAkt.tagebuch, "📒", "Tagebuch", sAkt.tagebuch ? "Eintrag gemacht" : "mind. 1 Eintrag pro Woche, sonst 1 Punkt Abzug", sAkt.tagebuch ? "" : `<button type="button" class="bt-los" id="btEintrag">✏️ Schreiben</button>`)}
+          ${aufgabe(wasser, "💧", "Nur Wasser gegossen", wasser ? "bestätigt" : "bitte jede Woche bestätigen", `<button type="button" class="bt-los${wasser ? " bt-leise" : ""}" id="btWasser" aria-pressed="${wasser}">${wasser ? "Zurück" : "✓ Bestätigen"}</button>`)}
+        </div>
+        ${B.inBluete(bInfo(x, b), akt) ? "" : `<p class="bt-tipp">🌸 Sobald die Blüte startet, kommt das Foto der Hauptblüte dazu. Trag den Blütestart unter „Mehr“ ein.</p>`}`;
     }
-    karte.innerHTML = `<h2>🏆 ${sicher(b.name || "Battle")} <small class="ideal">Startnummer ${sicher(nr(b))}</small></h2>
-      ${kopf}
+    const knoepfe = a.vorher ? "" : `<div class="bt-gross2">
+        <button type="button" class="teilen-knopf" id="btPaket">📦 An die Jury schicken</button>
+        <button type="button" class="teilen-knopf bt-zweit" id="btStory">📲 Story teilen</button>
+      </div>`;
+    karte.innerHTML = `<div class="bt-titel"><h2>🏆 ${sicher(b.name || "Battle")}</h2><span class="bt-nr">Nr. ${sicher(nr(b))}</span></div>
+      ${haupt}
+      ${knoepfe}
+      <div id="btPaketBox" hidden></div>
+      <div id="btStoryBox" hidden><p class="ideal" id="btStoryInfo" aria-live="polite" style="margin:.6rem 0 0"></p><img id="btStoryBild" alt="Battle-Story" style="width:100%;max-width:260px;border-radius:14px;display:block;margin-top:.6rem" hidden><p style="margin:.6rem 0 0;display:flex;gap:.5rem;flex-wrap:wrap"><button type="button" class="teilen-knopf" id="btStoryTeilen" hidden>📲 Teilen</button><a class="zuruecksetzen" id="btStoryLaden" hidden>⬇ Bild speichern</a></p></div>
+      ${sicherFaellig && !a.vorher ? `<div class="bt-hinweis"><span>💾 ${sicherAlt == null ? "Noch keine Sicherung gemacht." : `Letzte Sicherung vor ${sicherAlt} Tagen.`} Bitte jede Woche sichern.</span><button type="button" class="bt-los" id="btSichern">Jetzt sichern</button></div>` : ""}
+      <p class="ideal" id="btSicherInfo" style="font-size:.88rem;margin:.4rem 0 0"></p>
+      <h3 class="bt-h3">Deine Wochen</h3>
       <div class="bt-leiste" role="list" aria-label="Battle-Wochen">${l.map(w => chip(x, b, w)).join("")}</div>
+      <p class="bt-legende"><span><i class="bt-p bt-voll"></i>komplett</span><span><i class="bt-p bt-teil"></i>teilweise</span><span><i class="bt-p bt-leer"></i>verpasst</span><span>🔒 versiegelt</span><span>Tippen für Details</span></p>
       <div id="btDetail"></div>
-      <div class="bt-regeln">
-        <div class="${topfOk ? "bt-gut" : "bt-schlecht"}">${topfOk ? "✅" : "⚠️"} Topf ${b.topf ? `${String(b.topf).replace(".", ",")} L` : "nicht eingetragen"} <small>(erlaubt 25 bis 50 L, §3)</small></div>
-        <div>${b.td ? "✅" : "🌱"} Top-Dressing: ${b.td ? `${B.lang(b.td.datum)}, ${sicher(b.td.inhalt)}, ${sicher(b.td.menge)}${b.td.geaendert ? " <small class=\"bt-warn\">(nachträglich geändert)</small>" : ""} 🔒` : "noch keins (einmal erlaubt, §6)"}</div>
+      <h3 class="bt-h3">Regeln im Blick</h3>
+      <div class="bt-aufgaben">
+        ${aufgabe(topfOk, "🪴", `Topf: ${b.topf ? String(b.topf).replace(".", ",") + " L" : "nicht eingetragen"}`, topfOk ? "passt (erlaubt 25 bis 50 L)" : "erlaubt sind 25 bis 50 L, unter „Mehr“ ändern", "", !topfOk)}
+        ${aufgabe(!!b.td, "🌱", "Top-Dressing (einmalig)", b.td ? `${B.lang(b.td.datum)}: ${sicher(b.td.inhalt)}, ${sicher(b.td.menge)} 🔒${b.td.geaendert ? " (nachträglich geändert)" : ""}` : "noch keins, nur einmal im Battle erlaubt", b.td ? "" : `<button type="button" class="bt-los bt-leise" id="btTdAuf">Eintragen</button>`, false, true)}
       </div>
-      ${b.td ? "" : `<details class="bt-klapp" id="btTdBox"><summary>🌱 Top-Dressing eintragen (einmalig)</summary>
-        <p class="ideal">Nur einmal im ganzen Battle erlaubt. Datum, was und wie viel. Danach ist der Eintrag gesperrt und Änderungen sind für die Jury sichtbar.</p>
+      ${b.td ? "" : `<div class="bt-detail" id="btTdBox" hidden>
+        <p class="ideal" style="margin-top:0">Nur einmal im ganzen Battle erlaubt. Danach ist der Eintrag gesperrt und Änderungen sind für die Jury sichtbar.</p>
         <div class="eingaben"><div><label for="btTdDatum">Datum</label><input id="btTdDatum" type="date" value="${heute()}"></div>
         <div><label for="btTdInhalt">Was (Inhalt)</label><input id="btTdInhalt" type="text" maxlength="120" placeholder="z. B. Wurmhumus, Steinmehl"></div>
         <div><label for="btTdMenge">Menge</label><input id="btTdMenge" type="text" maxlength="60" placeholder="z. B. 2 Liter"></div></div>
-        <p style="margin:.6rem 0 0"><button type="button" class="teilen-knopf" id="btTdSpeichern">Top-Dressing speichern</button> <span class="teilen-info" id="btTdInfo"></span></p></details>`}
-      <div class="bt-knoepfe">
-        <button type="button" class="teilen-knopf" id="btPaket">📦 Battle-Paket für die Jury</button>
-        <button type="button" class="teilen-knopf" id="btStory">📲 Battle-Story teilen</button>
-        <button type="button" class="zuruecksetzen" id="btSichern">💾 Sicherung</button>
-        <button type="button" class="zuruecksetzen" id="btKalender">📅 Erinnerung in den Kalender</button>
-        <button type="button" class="zuruecksetzen" id="btZettel">🖨 Zettel drucken</button>
-      </div>
-      <div id="btPaketBox" hidden></div>
-      <div id="btStoryBox" hidden><p class="ideal" id="btStoryInfo" aria-live="polite" style="margin:.6rem 0 0"></p><img id="btStoryBild" alt="Battle-Story" style="width:100%;max-width:260px;border-radius:14px;display:block;margin-top:.6rem" hidden><p style="margin:.6rem 0 0;display:flex;gap:.5rem;flex-wrap:wrap"><button type="button" class="teilen-knopf" id="btStoryTeilen" hidden>📲 Teilen</button><a class="zuruecksetzen" id="btStoryLaden" hidden>⬇ Bild speichern</a></p></div>
-      <p class="ideal" id="btSicherInfo" style="font-size:.88rem;margin:.6rem 0 0"></p>
-      <details class="bt-klapp"><summary>⚙️ Battle-Angaben</summary>${formular(x, b)}</details>
-      <p class="ideal" style="font-size:.85rem;margin:.8rem 0 0">So funktioniert der Battle-Modus: <a href="${INFO}">${sicher(b.name || "Battle")} erklärt</a> · Nur ab 18, nur mit Wohnsitz in Deutschland, nach KCanG. Kein Verkauf und keine Weitergabe der Ernte.</p>`;
+        <p style="margin:.6rem 0 0"><button type="button" class="teilen-knopf" id="btTdSpeichern">Top-Dressing speichern</button> <span class="teilen-info" id="btTdInfo"></span></p></div>`}
+      <details class="bt-klapp bt-mehr" id="btMehr"><summary>Mehr: Sicherung, Erinnerung, Zettel, Angaben</summary>
+        <div class="bt-mehrknoepfe">
+          <button type="button" id="btSichern2">💾 Sicherung speichern</button>
+          <button type="button" id="btKalender">📅 Erinnerung in den Kalender</button>
+          <button type="button" id="btZettel">🖨 Zettel mit Startnummer drucken</button>
+          <a href="${INFO}">ℹ️ So funktioniert der Battle-Modus</a>
+        </div>
+        <h3 class="bt-h3">⚙️ Battle-Angaben</h3>${formular(x, b)}
+        <p class="ideal" style="font-size:.85rem;margin:.8rem 0 0">Nur ab 18, nur mit Wohnsitz in Deutschland, nach KCanG. Kein Verkauf und keine Weitergabe der Ernte. Keine Bilder mit Konsum oder Kindern.</p>
+      </details>`;
     sicherInfo();
     if (offeneWoche) detail(offeneWoche);
-    // Vorschaubilder in den Foto-Feldern
+    // Vorschaubilder in den Foto-Zeilen
     karte.querySelectorAll("img[data-bt-foto]").forEach(async img => { try { const bl = await TB.fotoLaden(img.dataset.btFoto); if (bl) img.src = URL.createObjectURL(bl); } catch (e) {} });
   }
 
-  function slot(x, b, w, art, s) {
-    const a = ART[art], e = fotoEintrag(x, w, art), pf = s.pflicht.includes(art);
-    return `<div class="bt-slot${e ? " bt-da" : pf ? " bt-fehlt" : " bt-frei"}">
-      ${e && e.foto ? `<img data-bt-foto="${e.foto}" alt="${a.name}, Woche ${w.w}">` : `<span class="bt-sym" aria-hidden="true">${a.sym}</span>`}
-      <b>${a.kurz}</b><small>${e ? `✓ ${new Date(e.battle.auf || e.erstellt || Date.now()).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" })}${e.battle.sg ? " · 🔏" : ""}` : pf ? "fehlt" : "ab der Blüte"}</small>
-      <span class="bt-sknopf"><button type="button" data-bt-kamera="${art}" aria-label="${a.name} aufnehmen">📷 ${e ? "Neu" : "Aufnehmen"}</button><label class="bt-galerie" title="Foto aus der Galerie">🖼<input type="file" accept="image/*" data-bt-datei="${art}" hidden></label></span>
+  // Eine Zeile der Aufgabenliste: Haken links, Text, Knopf rechts
+  function aufgabe(ok, sym, titel, unter, knopf, schlecht, neutral) {
+    return `<div class="bt-auf${ok ? " bt-auf-ok" : schlecht ? " bt-auf-schlecht" : neutral ? "" : " bt-auf-offen"}">
+      <span class="bt-haken" aria-hidden="true">${ok ? "✓" : schlecht ? "!" : ""}</span>
+      <span class="bt-asym" aria-hidden="true">${sym}</span>
+      <span class="bt-atext"><b>${titel}</b><small>${unter}</small></span>
+      ${knopf || ""}</div>`;
+  }
+  function fotoZeile(x, w, art) {
+    const a = ART[art], e = fotoEintrag(x, w, art);
+    const wann = e ? new Date(e.battle.auf || e.erstellt || Date.now()).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" }) : "";
+    return `<div class="bt-auf${e ? " bt-auf-ok" : " bt-auf-offen"}">
+      <span class="bt-haken" aria-hidden="true">${e ? "✓" : ""}</span>
+      ${e && e.foto ? `<img class="bt-amini" data-bt-foto="${e.foto}" alt="${a.name}, Woche ${w.w}">` : `<span class="bt-asym" aria-hidden="true">${a.sym}</span>`}
+      <span class="bt-atext"><b>Foto: ${a.name}</b><small>${e ? `gemacht ${wann}${e.battle.sg ? " · 🔏 gesiegelt" : ""}` : a.tipp}</small></span>
+      <span class="bt-fknoepfe"><button type="button" class="bt-los${e ? " bt-leise" : ""}" data-bt-kamera="${art}" aria-label="${a.name} aufnehmen">📷 ${e ? "Neu" : "Foto"}</button>
+      <label class="bt-galerie" title="Foto aus der Galerie">Galerie<input type="file" accept="image/*" data-bt-datei="${art}" hidden></label></span>
     </div>`;
   }
   function chip(x, b, w) {
@@ -165,8 +200,7 @@
     const el = $("btSicherInfo"); if (!el) return;
     const m = window.GR_SICHERUNG ? GR_SICHERUNG.metaLesen() : {};
     const t = m.download ? Math.floor((Date.now() - new Date(m.download).getTime()) / B.TAG) : null;
-    el.innerHTML = t == null ? "💾 Du hast noch keine Sicherung heruntergeladen. Mach im Battle jede Woche eine, sonst ist bei einem Handy-Problem alles weg." :
-      t >= 7 ? `<span class="bt-warn">💾 Deine letzte Sicherung ist ${t} Tage alt. Bitte jetzt sichern.</span>` : `💾 Letzte Sicherung vor ${t === 0 ? "weniger als einem Tag" : t + (t === 1 ? " Tag" : " Tagen")}. <a href="datensicherung.html">Wiederherstellen</a>`;
+    el.innerHTML = t != null && t < 7 ? `💾 Letzte Sicherung vor ${t === 0 ? "weniger als einem Tag" : t + (t === 1 ? " Tag" : " Tagen")} · <a href="datensicherung.html">Wiederherstellen</a>` : "";
   }
 
   // Nicht neu zeichnen, während jemand im Battle-Bereich etwas ausfüllt (Paket, Story, Kamera, Eingabefeld)
@@ -492,21 +526,24 @@
     if (id === "btStory") return story();
     if (id === "btStoryTeilen") return storyTeilen();
     if (id === "btZettel") return zettel();
-    if (id === "btSichern") {
+    if (id === "btWasser") {
+      const b = bat(), w = B.aktuelleWoche(b).woche; if (!w) return;
+      b.nurWasser = b.nurWasser || {};
+      if (b.nurWasser[w.w]) delete b.nurWasser[w.w]; else b.nurWasser[w.w] = Date.now();
+      TB.speichern(); zeichnen(); return;
+    }
+    if (id === "btEintrag") { const n = $("eNotiz"); if (n) { n.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => n.focus(), 300); } return; }
+    if (id === "btTdAuf") { const t = $("btTdBox"); if (t) { t.hidden = !t.hidden; if (!t.hidden) $("btTdInhalt").focus(); } return; }
+    if (id === "btSichern" || id === "btSichern2") {
       if (!window.GR_SICHERUNG) { location.href = "datensicherung.html"; return; }
       e.target.disabled = true;
-      try { await GR_SICHERUNG.sichern(true); $("btSicherInfo").textContent = "✓ Sicherung gespeichert. Leg die Datei in deine Cloud oder schick sie dir per Mail."; } catch (x) { $("btSicherInfo").textContent = "Das hat nicht geklappt. Versuch es auf der Seite Datensicherung."; }
+      try { await GR_SICHERUNG.sichern(true); zeichnen(); $("btSicherInfo").textContent = "✓ Sicherung gespeichert. Leg die Datei in deine Cloud oder schick sie dir per Mail."; } catch (x) { $("btSicherInfo").textContent = "Das hat nicht geklappt. Versuch es auf der Seite Datensicherung."; }
       e.target.disabled = false;
     }
   });
   karte.addEventListener("change", e => {
     if (e.target.dataset && e.target.dataset.btDatei) { const f = e.target.files[0]; e.target.value = ""; ausDatei(e.target.dataset.btDatei, f); return; }
-    if (e.target.id === "btWasser") {
-      const b = bat(), w = B.aktuelleWoche(b).woche; if (!w) return;
-      b.nurWasser = b.nurWasser || {};
-      if (e.target.checked) b.nurWasser[w.w] = Date.now(); else delete b.nurWasser[w.w];
-      TB.speichern(); zeichnen();
-    }
+
   });
   function anSpeichern() {
     const x = g(); if (!x) return;

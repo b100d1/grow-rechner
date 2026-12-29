@@ -81,3 +81,49 @@
 .jy-ablage.drueber{border-color:var(--accent);background:rgba(155,225,93,.08)}
 .jy-teilnehmer{display:grid;gap:.5rem}.jy-tn{border:1px solid var(--border);border-radius:12px;padding:.6rem .8rem;font-size:.9rem}
 .jy-tn ul{margin:.3rem 0 0;padding-left:1.1rem}
+/* Übersichtliche Karte (Aufgabenliste) */
+.bt-titel{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:.6rem}
+.bt-titel h2{margin:0}
+.bt-nr{flex:none;font-weight:800;font-size:1.05rem;padding:.3rem .8rem;border-radius:999px;background:var(--accent);color:#10200f}
+.bt-status{display:flex;align-items:center;gap:.8rem;padding:.9rem 1rem;border-radius:16px;border:2px solid var(--border);background:rgba(255,255,255,.03)}
+.bt-status>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:.15rem}
+.bt-status b{font-size:1.15rem;line-height:1.25}.bt-status span{color:var(--muted);font-size:.92rem}
+.bt-status .bt-zeile{margin:0}
+.bt-gsym{font-size:2rem;line-height:1;flex:none}
+.bt-zahl{flex:none;font-size:1.5rem!important;font-weight:800;color:var(--text)!important}
+.bt-s-ok{border-color:var(--accent);background:rgba(155,225,93,.1)}
+.bt-s-eng{border-color:#e0a24f;background:rgba(224,162,79,.14)}
+.bt-balken{height:6px;border-radius:3px;background:var(--border);overflow:hidden;margin:.5rem .2rem 0}.bt-balken i{display:block;height:100%;background:var(--accent)}
+.bt-h3{font-size:1rem;margin:1.1rem 0 .5rem}
+.bt-aufgaben{display:grid;gap:.5rem}
+.bt-auf{display:flex;align-items:center;gap:.65rem;padding:.65rem .75rem;border-radius:14px;border:1px solid var(--border);min-height:56px}
+.bt-auf-offen{border-color:#e07a4f;border-style:dashed}
+.bt-auf-ok{border-color:rgba(155,225,93,.55);background:rgba(155,225,93,.06)}
+.bt-auf-schlecht{border-color:#e0a24f;background:rgba(224,162,79,.1)}
+.bt-haken{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem}
+.bt-auf-ok .bt-haken{background:var(--accent);border-color:var(--accent);color:#10200f}
+.bt-auf-offen .bt-haken{border-color:#e07a4f}
+.bt-auf-schlecht .bt-haken{background:#e0a24f;border-color:#e0a24f;color:#1b1206}
+.bt-asym{flex:none;font-size:1.5rem;width:2.6rem;text-align:center}
+.bt-amini{flex:none;width:2.6rem;height:2.6rem;border-radius:8px;object-fit:cover}
+.bt-atext{flex:1;min-width:0;display:flex;flex-direction:column;gap:.1rem}
+.bt-atext b{font-size:.98rem;line-height:1.25}.bt-atext small{color:var(--muted);font-size:.8rem;line-height:1.3}
+.bt-fknoepfe{flex:none;display:flex;flex-direction:column;gap:.3rem;align-items:stretch}
+.bt-los{flex:none;font:inherit;font-weight:800;font-size:.9rem;padding:.55rem .8rem;min-height:42px;border-radius:12px;border:0;background:var(--accent);color:#10200f;cursor:pointer;white-space:nowrap}
+.bt-leise{background:none;border:1px solid var(--border);color:var(--text)}
+.bt-galerie{font-size:.75rem;color:var(--muted);text-align:center;cursor:pointer;text-decoration:underline;width:auto;border:0}
+.bt-schalter{flex:none;display:flex;align-items:center;gap:.4rem;font-weight:700;cursor:pointer}
+.bt-schalter input{width:1.5rem;height:1.5rem;accent-color:var(--accent)}
+.bt-tipp{font-size:.88rem;color:var(--muted);margin:.6rem 0 0}
+.bt-gross2{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:1rem 0 0}
+.bt-gross2 .teilen-knopf{width:100%;justify-content:center;text-align:center;margin:0}
+.bt-zweit{background:none!important;border:2px solid var(--accent)!important;color:var(--accent)!important}
+.bt-hinweis{display:flex;align-items:center;gap:.6rem;justify-content:space-between;margin:.8rem 0 0;padding:.6rem .8rem;border-radius:12px;border:1px solid #e0a24f;background:rgba(224,162,79,.12);font-size:.9rem}
+.bt-legende{display:flex;flex-wrap:wrap;gap:.3rem .8rem;font-size:.78rem;color:var(--muted);margin:.1rem 0 0}
+.bt-legende span{display:flex;align-items:center;gap:.3rem}
+.bt-p{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;border:1px solid var(--border)}
+.bt-p.bt-voll{background:rgba(155,225,93,.5)}.bt-p.bt-teil{background:rgba(224,162,79,.6)}.bt-p.bt-leer{background:rgba(224,122,79,.6)}
+.bt-mehr{margin-top:1rem}
+.bt-mehrknoepfe{display:grid;gap:.4rem;margin:.3rem 0 .4rem}
+.bt-mehrknoepfe button,.bt-mehrknoepfe a{font:inherit;text-align:left;padding:.65rem .8rem;border-radius:12px;border:1px solid var(--border);background:none;color:var(--text);cursor:pointer;text-decoration:none}
+@media (max-width:420px){.bt-asym{width:2rem;font-size:1.3rem}.bt-amini{width:2.2rem;height:2.2rem}.bt-los{padding:.5rem .6rem;font-size:.85rem}}
