@@ -11,7 +11,7 @@ Reihenfolge darf angepasst werden (Saison, Zahlen aus Cloudflare/Instagram, Wün
 - [x] Autoflower oder photoperiodisch: Was passt zu dir? → erntezeit-rechner, ertrags-rechner (ratgeber-autoflower-oder-photoperiodisch.html + en/guide-autoflower-vs-photoperiod.html, 22.12.)
 - [x] Wann ernten? Trichome richtig erkennen → erntezeit-rechner, trocknungs-rechner (ratgeber-wann-ernten.html + en/guide-when-to-harvest.html, 08.12., auf Wunsch von Daniel)
 - [x] Wurzelfäule im DWC erkennen und verhindern → dwc-rechner, ratgeber-wurzelfaeule-dwc.html + en/guide-root-rot-dwc.html (25.12.) (20.12. hoch: Search Console zeigt viele DWC/CANNA-Aqua-Suchen, Aqua-Plan ausgebaut)
-- [ ] EC-Wert einfach erklärt → ec-rechner, duenger-rechner (20.12. hoch: Düngeschema-Suchen sind der größte Block bei Google)
+- [x] EC-Wert einfach erklärt → ec-rechner, duenger-rechner (ratgeber-ec-wert.html + en/guide-ec.html, 29.12.)
 - [ ] Der erste Grow: Ablauf Woche für Woche → setup-planer, mein-grow (27.12. hoch: grow-starten.html unter den Top 5, Neujahr = viele Anfänger)
 - [ ] Wie oft gießen in Coco? → giess-rechner, duenger-rechner
 - [ ] Spinnmilben erkennen und loswerden → diagnose

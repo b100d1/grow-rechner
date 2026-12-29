@@ -636,6 +636,51 @@ EN_GUIDES.append(dict(
        ("Which water temperature helps prevent root rot?", "<strong>18 to 21 °C</strong> (64 to 70 °F) is ideal. Above about 23 °C the risk rises sharply."),
        ("Are brown roots always rotten?", "No. Nutrients and additives can stain them. It is suspicious when they are <strong>slimy</strong>, break off easily or smell rotten.")]))
 
+EN_GUIDES.append(dict(
+  datei="en/guide-ec.html", lang="en", gegenstueck="ratgeber-ec-wert.html", bild="en-ec-calculator",
+  titel="EC Explained Simply: Guide Values for Growing",
+  beschreibung="EC in growing explained simply: guide values for soil, coco and hydro by stage, how to measure, why tap water counts, ppm conversion and fixes.",
+  h1="EC explained simply",
+  intro="What the number on your EC meter means, which values work as a guide and what to do when it is too high or too low.",
+  inhalt='''
+    <section class="card">
+      <h2>What is EC?</h2>
+      <p>EC stands for electrical conductivity and is usually given in <strong>mS/cm</strong>. Fertilizers are largely made of salts. The more of them are dissolved in water, the better it conducts electricity and the higher the EC. So it tells you <strong>how strong</strong> your nutrient solution is, but not which nutrients are in it.</p>
+      <h2>Guide values by stage and medium</h2>
+      <p>These values come from CANNA's feeding charts for <a href="feeding-chart-canna-terra.html">soil</a>, <a href="feeding-chart-canna-coco.html">coco</a> and <a href="feeding-chart-canna-aqua.html">DWC and recirculating systems (Aqua)</a>. They are total values, so your tap water is already included.</p>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Stage</th><th>Soil</th><th>Coco</th><th>DWC</th></tr>
+        <tr><td><b>Rooting</b></td><td style="white-space:nowrap">1.2–1.6</td><td style="white-space:nowrap">1.8–2.2</td><td style="white-space:nowrap">1.4–1.8</td></tr>
+        <tr><td><b>Veg</b></td><td style="white-space:nowrap">1.5–1.9</td><td style="white-space:nowrap">1.8–2.2</td><td style="white-space:nowrap">1.6–2.0</td></tr>
+        <tr><td><b>Flower</b></td><td style="white-space:nowrap">1.7–2.1</td><td style="white-space:nowrap">2.0–2.4</td><td style="white-space:nowrap">1.8–2.2</td></tr>
+        <tr><td><b>Flower, peak</b></td><td style="white-space:nowrap">2.1–2.5</td><td style="white-space:nowrap">2.4–2.9</td><td style="white-space:nowrap">2.2–2.7</td></tr>
+      </table></div>
+      <p class="ideal">These are on the strong side. As a beginner, start lower and only increase if the plant handles it. Other brands have their own values, so your brand's chart is what counts. Pre-fertilized soil often needs no fertilizer at all in the beginning.</p>
+      <h2>How to measure</h2>
+      <ol>
+        <li>First measure the EC of your <strong>tap water</strong> and note it.</li>
+        <li>Stir in the fertilizers one at a time.</li>
+        <li>Measure the EC of the finished solution. Too low: add a little fertilizer. Too high: dilute with water.</li>
+        <li>Adjust the <a href="guide-ph.html">pH</a> last.</li>
+      </ol>
+      <p>Example: your water has EC 0.4 and you want to reach 1.6. The fertilizer then accounts for 1.2. If your water already has 0.8, only 0.8 is left for fertilizer. Mixing in reverse osmosis or rain water helps here. The <a href="ec-calculator.html">EC calculator</a> works out the amounts.</p>
+      <h2>Too high or too low?</h2>
+      <ol class="fehler-liste">
+        <li><div><b>Too much fertilizer</b><span>Brown, burnt leaf tips and very dark green leaves. Feed weaker. More under <a href="diagnosis-nutrient-burn.html">nutrient burn</a>.</span></div></li>
+        <li><div><b>Too little fertilizer</b><span>The plant turns pale, often on the lower leaves first. Check the pH too before giving more.</span></div></li>
+        <li><div><b>DWC: tank EC rises</b><span>The plant drinks more than it feeds. Top up with plain water.</span></div></li>
+        <li><div><b>DWC: tank EC falls</b><span>It is hungry. Top up with nutrient solution.</span></div></li>
+      </ol>
+      <h2>EC and ppm</h2>
+      <p>Some meters show <strong>ppm</strong> instead of EC. There are two common conversions: on the 500 scale EC 1.0 equals 500 ppm, on the 700 scale 700 ppm. Check the manual to see which one your meter uses. If it shows µS/cm: 1000 µS/cm is EC 1.0.</p>
+    </section>''',
+  links=[("ec-calculator.html", "EC calculator", "Mix tap and RO water to your target EC."),
+         ("nutrient-calculator.html", "Nutrient calculator", "Amounts in ml for your brand and week."),
+         ("dwc-calculator.html", "DWC calculator", "Top up based on tank EC.")],
+  faq=[("Which EC is good for beginners?", "Start below the values in your feeding chart and increase slowly. In soil, roughly <strong>1.7 to 2.1</strong> in flower is already the usual CANNA range, you don't need more at the start."),
+       ("Do I need an EC meter?", "For <strong>coco and DWC</strong> you should have one. In pre-fertilized soil you can often do without at first, a <strong>pH meter</strong> matters more there."),
+       ("Does tap water count towards EC?", "Yes. The reading is always the sum of water and fertilizer. That is why you measure the water on its own first.")]))
+
 # Übersicht der englischen Ratgeber
 import sys as _sys, os as _os
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))

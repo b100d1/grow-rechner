@@ -20,6 +20,7 @@ FOOT = '''  <footer>
 
 EN_GEGEN = {"ratgeber.html": "en/guides.html",
             "ratgeber-wurzelfaeule-dwc.html": "en/guide-root-rot-dwc.html",
+            "ratgeber-ec-wert.html": "en/guide-ec.html",
             "ratgeber-autoflower-oder-photoperiodisch.html": "en/guide-autoflower-vs-photoperiod.html",
             "ratgeber-led-watt-growzelt.html": "en/guide-led-watts-grow-tent.html",
             "ratgeber-ph-wert.html": "en/guide-ph.html", "ratgeber-gelbe-blaetter.html": "en/guide-yellow-leaves.html",
@@ -631,6 +632,49 @@ SEITEN = [
     faq=[("Kann sich eine Pflanze von Wurzelfäule erholen?", "Oft ja, wenn du früh reagierst und die Ursache behebst. Achte auf <strong>neue weiße Wurzeln</strong>. Ist fast der ganze Wurzelballen matschig, sind die Chancen schlecht."),
          ("Welche Wassertemperatur beugt Wurzelfäule vor?", "<strong>18 bis 21 °C</strong> sind ideal. Über etwa 23 °C steigt das Risiko stark."),
          ("Sind braune Wurzeln immer faul?", "Nein. Dünger und Zusätze können sie färben. Verdächtig wird es, wenn sie <strong>schleimig</strong> sind, leicht abreißen oder faulig riechen.")]),
+  dict(datei="ratgeber-ec-wert.html", bild="ec-rechner", seite="ec",
+    titel="EC-Wert einfach erklärt: Richtwerte beim Growen",
+    h1="EC-Wert einfach erklärt",
+    intro="Was die Zahl auf deinem EC-Messgerät bedeutet, welche Werte als Richtwert taugen und was du tust, wenn sie zu hoch oder zu niedrig ist.",
+    beschreibung="EC-Wert beim Growen einfach erklärt: Richtwerte für Erde, Coco und Hydro nach Phase, richtig messen, Leitungswasser beachten, ppm umrechnen und Fehler lösen.",
+    inhalt='''
+    <section class="card">
+      <h2>Was ist der EC-Wert?</h2>
+      <p>EC heißt elektrische Leitfähigkeit und wird meist in <strong>mS/cm</strong> angegeben. Dünger besteht zum großen Teil aus Salzen. Je mehr davon im Wasser gelöst ist, desto besser leitet es Strom und desto höher ist der EC. Er zeigt dir also, <strong>wie stark</strong> deine Nährlösung ist, aber nicht, welche Nährstoffe drin sind.</p>
+      <h2>Richtwerte nach Phase und Medium</h2>
+      <p>Die Werte stammen aus den Herstellerschemata von CANNA für <a href="duengeschema-canna-terra.html">Erde</a>, <a href="duengeschema-canna-coco.html">Coco</a> und <a href="duengeschema-canna-aqua.html">DWC und Umlauf (Aqua)</a>. Es sind Gesamtwerte, das Leitungswasser ist also schon mitgezählt.</p>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Phase</th><th>Erde</th><th>Coco</th><th>DWC</th></tr>
+        <tr><td><b>Bewurzelung</b></td><td style="white-space:nowrap">1,2–1,6</td><td style="white-space:nowrap">1,8–2,2</td><td style="white-space:nowrap">1,4–1,8</td></tr>
+        <tr><td><b>Wachstum</b></td><td style="white-space:nowrap">1,5–1,9</td><td style="white-space:nowrap">1,8–2,2</td><td style="white-space:nowrap">1,6–2,0</td></tr>
+        <tr><td><b>Blüte</b></td><td style="white-space:nowrap">1,7–2,1</td><td style="white-space:nowrap">2,0–2,4</td><td style="white-space:nowrap">1,8–2,2</td></tr>
+        <tr><td><b>Blüte, Spitze</b></td><td style="white-space:nowrap">2,1–2,5</td><td style="white-space:nowrap">2,4–2,9</td><td style="white-space:nowrap">2,2–2,7</td></tr>
+      </table></div>
+      <p class="ideal">Das sind eher kräftige Werte. Als Anfänger startest du besser darunter und steigerst nur, wenn die Pflanze es verträgt. Andere Dünger haben eigene Werte, es zählt immer das Schema deiner Marke. Vorgedüngte Erde braucht am Anfang oft gar keinen Dünger.</p>
+      <h2>So misst du richtig</h2>
+      <ol>
+        <li>Zuerst den EC vom <strong>Leitungswasser</strong> messen und merken.</li>
+        <li>Dünger einzeln einrühren.</li>
+        <li>EC der fertigen Lösung messen. Ist er zu niedrig, etwas Dünger dazu. Ist er zu hoch, mit Wasser verdünnen.</li>
+        <li>Ganz zum Schluss den <a href="ratgeber-ph-wert.html">pH-Wert</a> einstellen.</li>
+      </ol>
+      <p>Beispiel: Dein Wasser hat EC 0,4 und du willst auf 1,6 kommen. Dann macht der Dünger 1,2 aus. Hat dein Wasser schon 0,8, bleiben für den Dünger nur noch 0,8 übrig. Dann hilft es, das Wasser mit Osmose- oder Regenwasser zu mischen. Die Mengen rechnet der <a href="ec-rechner.html">EC-Rechner</a>.</p>
+      <h2>Zu hoch oder zu niedrig?</h2>
+      <ol class="fehler-liste">
+        <li><div><b>Zu viel Dünger</b><span>Braune, verbrannte Blattspitzen und sehr dunkelgrüne Blätter. Schwächer düngen. Mehr dazu bei <a href="diagnose-ueberduengung.html">Überdüngung</a>.</span></div></li>
+        <li><div><b>Zu wenig Dünger</b><span>Die Pflanze wird blass, oft zuerst an den unteren Blättern. Prüf auch den pH-Wert, bevor du mehr gibst.</span></div></li>
+        <li><div><b>DWC: EC im Tank steigt</b><span>Die Pflanze trinkt mehr, als sie frisst. Mit reinem Wasser auffüllen.</span></div></li>
+        <li><div><b>DWC: EC im Tank fällt</b><span>Sie ist hungrig. Mit Nährlösung auffüllen.</span></div></li>
+      </ol>
+      <h2>EC und ppm</h2>
+      <p>Manche Messgeräte zeigen <strong>ppm</strong> statt EC. Es gibt zwei übliche Umrechnungen: Bei der 500er-Skala sind EC 1,0 gleich 500 ppm, bei der 700er-Skala 700 ppm. Schau in der Anleitung nach, welche dein Gerät nutzt. Steht auf dem Gerät µS/cm, gilt: 1000 µS/cm sind EC 1,0.</p>
+    </section>''',
+    links=[("ec-rechner.html", "EC-Rechner", "Leitungs- und Osmosewasser auf deinen Ziel-EC mischen."),
+           ("duenger-rechner.html", "Dünger-Rechner", "Menge in ml für deine Düngermarke und Woche."),
+           ("dwc-rechner.html", "DWC-Rechner", "Nachfüllen nach EC im Tank.")],
+    faq=[("Welcher EC-Wert ist gut für Anfänger?", "Starte unter den Werten deines Düngeschemas und steigere langsam. Bei Erde sind in der Blüte grob <strong>1,7 bis 2,1</strong> laut CANNA schon der übliche Bereich, mehr muss es am Anfang nicht sein."),
+         ("Brauche ich ein EC-Messgerät?", "Für <strong>Coco und DWC</strong> solltest du eines haben. In vorgedüngter Erde kommst du am Anfang oft ohne aus, ein <strong>pH-Messgerät</strong> ist dort wichtiger."),
+         ("Zählt das Leitungswasser beim EC mit?", "Ja. Der gemessene Wert ist immer die Summe aus Wasser und Dünger. Deshalb misst du zuerst das Wasser allein.")]),
 ]
 
 for s in SEITEN:
