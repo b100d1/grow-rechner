@@ -13,7 +13,7 @@ import pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from infoseiten import seite, ROOT
 
-SICHTBAR = False
+SICHTBAR = True
 NOINDEX = '\n  <meta name="robots" content="noindex, follow">'
 CSS = '\n  <link rel="stylesheet" href="battle.css?v=5">'
 

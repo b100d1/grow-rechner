@@ -151,3 +151,4 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 
 - [Widgets zum Einbetten](https://grow-rechner.com/einbetten.html): Vereine und Blogs können VPD-, Dünger-, Gieß- und Klima-Rechner kostenlos auf ihrer Website einbinden, mit Vereinsname und -farbe.
 - [Instagram @dergrowrechner](https://www.instagram.com/dergrowrechner/)
+- [Living Soil Battle 2027 im Grow-Tagebuch](https://grow-rechner.com/living-soil-battle.html): Battle-Modus Schritt für Schritt (nur Deutschland)

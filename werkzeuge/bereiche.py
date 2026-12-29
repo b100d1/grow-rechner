@@ -83,7 +83,8 @@ BEREICHE = [
         ("erntezeit-rechner.html", "harvest-calculator.html", "Erntezeit", "Harvest date"), ("urlaubs-check.html", "vacation-check.html", "Urlaubs-Check", "Vacation check"),
         ("outdoor-kalender.html", None, "Outdoor-Kalender", None), ("newsletter.html", None, "Grow-Plan per Mail", None)]),
     ("tagebuch", "tagebuch", "Tagebuch", "Diary", "tagebuch.html", "diary.html", "Einträge, Fotos, Messwerte", "Entries, photos, readings", [
-        ("tagebuch.html", "diary.html", "Einträge & Fotos", "Entries & photos"), ("datensicherung.html", "backup.html", "Datensicherung", "Backup")]),
+        ("tagebuch.html", "diary.html", "Einträge & Fotos", "Entries & photos"), ("datensicherung.html", "backup.html", "Datensicherung", "Backup"),
+        ("living-soil-battle.html", None, "Living Soil Battle 2027", None)]),
     ("ernte", "ernte", "Ernte", "Harvest", "erntezeit-rechner.html", "harvest-calculator.html", "Prognose, Trocknung, Ertrag", "Forecast, drying, yield", [
         ("erntezeit-rechner.html", "harvest-calculator.html", "Ernteprognose", "Harvest forecast"), ("trichom-check.html", "trichome-check.html", "Trichom-Check", "Trichome check"),
         ("trocknungs-rechner.html", "drying-calculator.html", "Trocknung", "Drying"), ("ertrags-rechner.html", "yield-calculator.html", "Ertrag", "Yield")]),
