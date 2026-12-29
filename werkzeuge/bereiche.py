@@ -70,7 +70,8 @@ BEREICHE = [
     ("grow", "grow", "Mein Grow", "My grow", "heute.html", "today.html", "Cockpit, Aufgaben und Fotos", "Cockpit, tasks and photos", [
         ("heute.html", "today.html", "Cockpit", "Cockpit"), ("tagebuch.html", "diary.html", "Tagebuch", "Diary"),
         ("mein-grow.html", "my-grow.html", "Plan & Termine", "Plan & dates"), ("grow-starten.html", "start-grow.html", "Grow starten", "Start a grow"),
-        ("zeltwaechter.html", "tent-guard.html", "Zeltwächter", "Tent guard"), ("fernblick.html", "remote-view.html", "Fernblick", "Remote view")]),
+        ("zeltwaechter.html", "tent-guard.html", "Zeltwächter", "Tent guard"), ("zeltwaechter-box.html", "tent-guard-box.html", "Zeltwächter-Box", "Tent guard box"),
+        ("fernblick.html", "remote-view.html", "Fernblick", "Remote view")]),
     ("setup", "zelt", "Setup planen", "Plan your setup", "setup-planer.html", "setup-planner.html", "Zelt, Licht, Abluft, Kosten", "Tent, light, exhaust, costs", [
         ("setup-planer.html", "setup-planner.html", "Setup-Planer", "Setup planner"), ("growzelt-groessen.html", "grow-tent-sizes.html", "Zeltgrößen", "Tent sizes"),
         ("zelt-rechner.html", "grow-tent-calculator.html", "Abluft & Umluft", "Exhaust & air flow"), ("licht-rechner.html", "light-calculator.html", "Beleuchtung", "Lighting"),
@@ -145,7 +146,7 @@ def menue_schreiben():
     pfad = ROOT / "menue.js"
     js = pfad.read_text(encoding="utf-8")
     block = ("// BEREICHE-START (erzeugt von werkzeuge/bereiche.py, nicht von Hand ändern)\n"
-             "const GR_NAV = " + json.dumps({"icons": SYMBOLE, "de": nav_daten(False), "en": nav_daten(True)}, ensure_ascii=False, separators=(",", ":")) + ";\n"
+             "window.GR_NAV = " + json.dumps({"icons": SYMBOLE, "de": nav_daten(False), "en": nav_daten(True)}, ensure_ascii=False, separators=(",", ":")) + ";\n"
              "// BEREICHE-ENDE")
     neu, n = re.subn(r"// BEREICHE-START.*?// BEREICHE-ENDE", lambda m: block, js, flags=re.S)
     if n != 1:

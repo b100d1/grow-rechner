@@ -152,7 +152,7 @@
   // Über der Überschrift: Pfad „Alle Rechner › Thema“. Unter dem Einleitungstext: die anderen Rechner im selben Thema.
   // Daten aus window.GR_NAV (werkzeuge/bereiche.py). Nur Darstellung, an den Rechnern selbst ändert sich nichts.
   (function kopf() {
-    const nav = window.GR_NAV, kopfEl = document.querySelector("body > header");
+    const nav = window.GR_NAV && (window.GR_NAV[EN ? "en" : "de"] || window.GR_NAV), kopfEl = document.querySelector("body > header");
     if (!nav || !nav.kategorien || !kopfEl || kopfEl.querySelector(".rl-pfad")) return;
     const datei = (location.pathname.split("/").pop() || "index.html");
     const kat = nav.kategorien.find(k => k[3].some(r => r[1] === datei));

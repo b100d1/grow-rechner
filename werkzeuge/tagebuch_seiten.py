@@ -405,7 +405,7 @@ def seite(s):
   <script src="{p}tagebuch-ordnung.js?v=2"></script>
   {'' if en else BATTLE_JS}<script src="{p}tagebuch-reiter.js?v=2"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
-  <script src="{p}menue.js?v=52"></script>
+  <script src="{p}menue.js?v=53"></script>
 </body>
 </html>
 '''
