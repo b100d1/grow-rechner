@@ -1,0 +1,15 @@
+{
+  "hook": "Wie keimst du richtig?",
+  "vor": "Such dir eine von",
+  "zahl": "3",
+  "nach": "Methoden",
+  "hinweis": "Speichern 📌",
+  "hookFarbe": "dunkel",
+  "punkte": [
+    ["Küchenpapier", "Zwischen zwei <b>feuchte Blätter</b>, Teller drüber. Warm und dunkel.", "Einpflanzen ab 0,5–1 cm Wurzel."],
+    ["Glas Wasser", "<b>12–24 Stunden</b> in lauwarmes Wasser.", "Nie länger als 24 Stunden."],
+    ["Direkt in Erde", "<b>0,5–1 cm</b> tief in leicht feuchte Anzuchterde.", "Am wenigsten Stress für die Wurzel."],
+    ["Für alle gilt", "<b>22–25 °C</b>, feucht, aber nie nass.", "Geduld: 1–5 Tage."]
+  ],
+  "cta": {"titel": "Wann ist Ernte?", "text": "Ab dem Keimtag der ganze Zeitplan im Erntezeit-Rechner", "icon": "📅", "zeile": "kostenlos · ohne Anmeldung"}
+}

@@ -1225,3 +1225,14 @@ Wasser, Licht oder Dünger: was war dein Fehler? 👇
 
 #sämling #growtips #homegrow #growbox #indoorgarden #anfänger #growrechner
 ```
+
+### Reel · 3 Methoden zum Keimen (`druck/reel-kurz-keimen.mp4`, Di 05.01., 12 Uhr)
+```
+Wie keimst du richtig? 3 Methoden 🌱 Speichern 📌
+
+Küchenpapier, Glas Wasser oder direkt in die Erde. Für alle gilt: 22–25 °C, feucht, aber nie nass, und 1–5 Tage Geduld. Den Zeitplan ab dem Keimtag zeigt der Erntezeit-Rechner, Link in der Bio 👆
+
+Papier, Glas oder Erde: was nutzt du? 👇
+
+#keimen #growtips #homegrow #growbox #indoorgarden #anfänger #growrechner
+```
