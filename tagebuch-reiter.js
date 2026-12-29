@@ -18,11 +18,14 @@
     ["auswertung", EN ? "Insights" : "Auswertung", "🏅"],
     ["technik", EN ? "Setup" : "Technik", "⚙️"],
   ];
+  // Reiter „Battle“ nur, wenn battle.js die Karte freigibt (eingeladene Teilnehmer)
+  if (karten.some(k => k.dataset.reiter === "battle")) REITER.push(["battle", "Battle", "🏆"]);
 
   const leiste = document.createElement("div");
   leiste.className = "tb-reiter";
   leiste.setAttribute("role", "tablist");
   leiste.setAttribute("aria-label", EN ? "Diary sections" : "Bereiche im Tagebuch");
+  leiste.style.gridTemplateColumns = `repeat(${REITER.length},1fr)`;
   leiste.innerHTML = REITER.map(([id, name, sym]) => `<button type="button" role="tab" id="reiter-${id}" data-reiter-knopf="${id}"><span aria-hidden="true">${sym}</span> ${name}</button>`).join("");
   karten[0].parentNode.insertBefore(leiste, karten.reduce((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_PRECEDING ? b : a)));
 
@@ -69,6 +72,7 @@
     .tb-reiter[hidden]{display:none}
     .tb-reiter button{font:inherit;font-size:.9rem;font-weight:600;padding:.6rem .2rem;border-radius:12px;border:0;background:none;color:var(--muted);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .tb-reiter button[aria-selected="true"]{background:var(--accent);color:#10200f}
+    .tb-reiter button[data-reiter-knopf="battle"]:not([aria-selected="true"]){color:#f5c542}
     .reiter-aus{display:none!important}
     @media (max-width:420px){.tb-reiter button{font-size:.78rem}.tb-reiter button span{display:block;font-size:1.1rem}}`;
   document.head.appendChild(stil);

@@ -25,12 +25,12 @@ def kopf_anpassen(html, noindex):
 
 
 SCHRITTE = [
-    ("Grow anlegen", 'Öffne das <a href="tagebuch.html">Grow-Tagebuch</a> und leg deinen Battle-Grow an. Medium: Living Soil.'),
-    ("Battle-Modus einschalten", "Im Reiter „Heute“ siehst du die Karte „Battle-Modus“. Trag Startnummer, Battle-Start, Wochenzahl und Topfgröße ein und bestätige, dass du mindestens 18 bist und in Deutschland wohnst."),
+    ("Einladung öffnen", "Von den Veranstaltern bekommst du deinen persönlichen Einladungslink. Tipp ihn an, dann erscheint im <a href=\"tagebuch.html\">Grow-Tagebuch</a> der Reiter „🏆 Battle“ mit deiner Startnummer. Hast du nur den Code? Trag ihn unten ein."),
+    ("Battle-Grow anlegen", "Im Reiter „🏆 Battle“ legst du deinen Battle-Grow an, trägst Battle-Start, Wochen und Topfgröße ein und bestätigst, dass du mindestens 18 bist und in Deutschland wohnst."),
     ("Zettel drucken und Erinnerung holen", "Mit „Zettel drucken“ bekommst du für jede Woche einen Zettel mit deiner Startnummer. Mit „Erinnerung in den Kalender“ meldet sich dein Handy am vorletzten Tag jeder Battle-Woche. Hast du die Push-Nachricht vom Grow-Guide an, steht die Battle-Erinnerung auch dort drin."),
     ("Jede Woche fotografieren", "Tipp auf „📷 Aufnehmen“. Die Kamera zeigt einen Rahmen und das Foto der Vorwoche als Geisterbild. So stimmen Abstand und Winkel jede Woche. Zettel mit Nummer und Datum ins Bild, weißes Licht, kein Filter. Pflicht: ganze Pflanze von vorn und ein Blatt von oben, ab der Blüte dazu dieselbe Hauptblüte ganz nah."),
     ("Tagebuch führen", "Mindestens ein Eintrag pro Woche: gegossen, Beobachtung, Klima. Fehlt eine Woche, gibt es 1 Punkt Abzug. Hake jede Woche „nur mit Wasser gegossen“ an. Das einmalige Top-Dressing trägst du mit Datum, Inhalt und Menge im Battle-Bereich ein."),
-    ("An die Jury senden", "Tipp auf „☁️ An die Jury senden“, trag einmal deinen Teilnehmer-Code von den Veranstaltern ein und bestätige. Ab dann geht jedes neue Foto und jede fertige Woche automatisch zur Jury. Ohne Internet kannst du den Stand auch als Datei speichern und verschicken."),
+    ("An die Jury senden", "Tipp auf „☁️ An die Jury senden“ und bestätige einmal dein Einverständnis. Dein Code steckt schon in der Einladung. Ab dann geht jedes neue Foto und jede fertige Woche automatisch zur Jury. Ohne Internet kannst du den Stand auch als Datei speichern und verschicken."),
     ("Sichern", "Deine Daten liegen nur auf deinem Handy. Mach im Battle jede Woche eine Sicherung („💾 Sicherung“) und leg die Datei in deine Cloud. So geht nichts verloren, auch nicht bei einem neuen Handy."),
 ]
 
@@ -57,6 +57,15 @@ def info_inhalt():
     <section class="card">
       <h2>So nutzt du den Battle-Modus</h2>
       <ol class="bt-schritte" style="padding-left:1.3rem;display:grid;gap:.7rem">{schritte}</ol>
+    </section>
+
+    <section class="card" id="einladung">
+      <h2>🏆 Einladung mit Code öffnen</h2>
+      <p class="ideal" style="margin-top:0">Der Battle-Modus ist nur für eingeladene Teilnehmer. Trag hier deinen Teilnehmer-Code ein, dann öffnet sich dein Tagebuch mit dem Reiter „Battle“.</p>
+      <form id="btEinlForm" style="display:flex;gap:.5rem;flex-wrap:wrap" onsubmit="event.preventDefault();var c=document.getElementById('btEinlCode').value.trim();if(c)location.href='tagebuch.html#battle='+encodeURIComponent(c);">
+        <input id="btEinlCode" type="password" autocomplete="off" maxlength="120" placeholder="dein Teilnehmer-Code" aria-label="Teilnehmer-Code" style="flex:1;min-width:12rem">
+        <button type="submit" class="teilen-knopf">Einladung öffnen</button>
+      </form>
     </section>
 
     <section class="card">
@@ -108,7 +117,8 @@ INFO_FAQ = [
     ("Kann ich ein Foto neu machen?", "Ja, während die Woche läuft. Es zählt immer das neueste Foto der Woche. Das alte bleibt im Tagebuch, du kannst es löschen."),
     ("Mein Handy war offline. Ist das schlimm?", "Nein. Das Siegel holt das Tagebuch nach, sobald du wieder online bist. Die Jury sieht dann eine etwas spätere Siegel-Zeit. Ein paar Stunden oder ein Tag sind kein Problem."),
     ("Wie bekommt die Jury meine Daten?", "Mit deinem Teilnehmer-Code sendest du deinen Stand direkt an die Jury, auf Wunsch automatisch. Ohne deine Einwilligung geht nichts raus. Ohne Internet geht es auch als Datei."),
-    ("Wo bekomme ich den Teilnehmer-Code?", "Von den Veranstaltern. Jede Startnummer hat einen eigenen Code. Damit kann niemand unter deiner Nummer etwas senden."),
+    ("Wo bekomme ich den Teilnehmer-Code?", "Von den Veranstaltern, am besten gleich als Einladungslink. Jede Startnummer hat einen eigenen Code. Damit kann niemand unter deiner Nummer etwas senden."),
+    ("Warum sehe ich im Tagebuch keinen Battle-Reiter?", "Der Reiter erscheint erst, wenn du deine Einladung geöffnet hast. Tipp deinen Einladungslink an oder trag den Code oben ein. Auf einem neuen Handy einfach noch einmal, oder die Sicherung laden."),
     ("Was ist, wenn mein Handy kaputt geht?", "Darum die wöchentliche Sicherung. Mit der Sicherungsdatei holst du auf dem neuen Handy unter Datensicherung alles zurück, auch die Fotos und Siegel."),
     ("Kann ich mehrere Pflanzen im Battle haben?", "Der Battle-Modus gilt für einen Grow. Hast du laut Regelwerk mehrere Battle-Pflanzen, leg für jede einen eigenen Grow an."),
 ]

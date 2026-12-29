@@ -45,11 +45,11 @@ const warten = (page, fn, arg) => page.waitForFunction(fn, arg, { polling: 100, 
 
 async function anlegen(nr, insta) {
   const { ctx, page } = await sitzung(nr, "2026-10-10T10:00:00");
+  await page.goto("about:blank"); await page.goto(BASE + "tagebuch.html#battle=" + encodeURIComponent(TC[nr])); await page.waitForSelector("#reiter-battle");
   await page.click("#ersterGrow").catch(() => page.click("#growNeu"));
   await page.evaluate(n => { TAGEBUCH.grow().name = "Battle Nr. " + n; TAGEBUCH.grow().genetik = ""; TAGEBUCH.speichern(); TAGEBUCH.alles(); }, nr);
-  await page.click("#reiter-heute");
-  await page.click("#battleKarte summary");
-  await page.fill("#btName", "Living Soil Battle 2027"); await page.fill("#btNr", nr); await page.fill("#btStart", "2026-10-12"); await page.fill("#btWochen", "4"); await page.fill("#btTopf", { "03": "40", "07": "35", "11": "30" }[nr]);
+  await page.click("#reiter-battle");
+  await page.fill("#btName", "Living Soil Battle 2027"); await page.fill("#btStart", "2026-10-12"); await page.fill("#btWochen", "4"); await page.fill("#btTopf", { "03": "40", "07": "35", "11": "30" }[nr]);
   await page.fill("#btBluete", "2026-10-01"); if (insta) await page.fill("#btInsta", insta);
   await page.check("#btOk18"); await page.check("#btOkRegeln"); await page.click("#btAn"); await page.waitForSelector(".bt-status");
   await ctx.close();
@@ -73,12 +73,13 @@ async function foto(nr, zeit, art, bild, quelle = "kamera") {
 async function tag(nr, zeit, { notiz, wasser, temp, rf, nurWasser, td, code }) {
   const { ctx, page } = await sitzung(nr, zeit);
   if (code) {
-    await page.click("#btPaket"); await page.fill("#btCode", TC[nr]); await page.click("#btCodeOk");
-    await page.waitForSelector("#btCodeWeg"); await page.check("#btPOk");
+    await page.click("#btPaket"); await page.waitForSelector("#btCodeWeg"); await page.check("#btPOk");
   }
   if (notiz) {
+    await page.click("#reiter-heute");
     if (wasser) await page.fill("#eWasser", String(wasser)); if (temp) await page.fill("#eTemp", String(temp)); if (rf) await page.fill("#eRf", String(rf));
     await page.fill("#eNotiz", notiz); await page.click("#eSpeichern"); await page.waitForTimeout(400);
+    await page.click("#reiter-battle");
   }
   if (nurWasser) { await page.waitForSelector("#btWasser"); if (await page.getAttribute("#btWasser", "aria-pressed") !== "true") await page.click("#btWasser"); await page.waitForTimeout(200); }
   if (td) { await page.click("#btTdAuf"); await page.fill("#btTdInhalt", td[0]); await page.fill("#btTdMenge", td[1]); await page.click("#btTdSpeichern"); await page.waitForTimeout(500); }
@@ -140,7 +141,7 @@ async function schnappschuss(nr) {
       const id = await page.evaluate(() => TAGEBUCH.eintraegeVon(TAGEBUCH.grow().id).find(e => e.datum < "2026-10-19" && !e.battle).id);
       await page.click("#reiter-verlauf"); await page.click(".tb-aelter").catch(() => {});
       await page.click(`[data-bearbeiten="${id}"]`); await page.fill("#eNotiz", "Gegossen, Erde feucht. (Text später korrigiert)"); await page.click("#eSpeichern"); await page.waitForTimeout(800);
-      await page.click("#reiter-heute");
+      await page.click("#reiter-battle");
     }
     await page.waitForTimeout(1200);
     await page.click("#btPaket"); await page.click("#btSenden"); await warten(page, () => /Gesendet/.test((document.querySelector("#btPInfo") || {}).textContent || ""));

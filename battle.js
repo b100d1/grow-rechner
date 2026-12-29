@@ -28,6 +28,7 @@
   const INFO = "living-soil-battle.html";
   let offeneWoche = null, pflegeLaeuft = false, nochmal = false;
 
+
   const g = () => TB.grow();
   const bat = () => { const x = g(); return x && x.battle && x.battle.an ? x.battle : null; };
   const D = () => TB.daten();
@@ -35,6 +36,30 @@
   const bInfo = (x, b) => ({ ...b, bluete: blueteDatum(x, b) });
   const nr = b => String(b.nr || "").trim() || "?";
   const logEintrag = (b, w, was) => { (b.log = b.log || []).push({ zeit: Date.now(), w, was }); if (b.log.length > 300) b.log = b.log.slice(-300); };
+  // ---------- Nur für eingeladene Teilnehmer ----------
+  // Einladung = persönlicher Teilnehmer-Code von den Veranstaltern, am einfachsten als Link
+  // tagebuch.html#battle=CODE. Der Server prüft den Code und nennt die Startnummer. Erst dann gibt es
+  // im Tagebuch den Reiter „🏆 Battle“. Ohne Einladung bleibt der Battle-Modus unsichtbar.
+  const EINL = "grow-rechner:battle-einladung";
+  const einladungLesen = () => { try { const e = JSON.parse(localStorage.getItem(EINL)); return e && e.code && e.nr ? e : null; } catch (e) { return null; } };
+  let einl = TB.demo ? { code: "demo", nr: "07", demo: true } : einladungLesen();
+  window.addEventListener("hashchange", () => { if (/[#&]battle=/.test(location.hash)) location.reload(); });   // Link geöffnet, während das Tagebuch schon offen war
+  const linkCode = (location.hash.match(/[#&]battle=([^&]+)/) || [])[1];
+  if (linkCode && !TB.demo) {
+    history.replaceState(null, "", location.pathname + location.search);   // Code nicht in der Adresszeile lassen
+    const c = decodeURIComponent(linkCode).trim();
+    const hinweis = txt => { const main = document.querySelector("main"); if (!main) return; let h = document.getElementById("btEinladungInfo"); if (!h) { h = document.createElement("section"); h.className = "card bt-demo"; h.id = "btEinladungInfo"; main.insertBefore(h, main.firstChild); } h.innerHTML = txt; };
+    hinweis("<p style=\"margin:0\">🏆 Deine Battle-Einladung wird geprüft …</p>");
+    B.juryAnfrage("/battle/pruefen", { code: c }).then(r => {
+      if (r.ok && r.nr) {
+        try { localStorage.setItem(EINL, JSON.stringify({ code: c, nr: String(r.nr), zeit: Date.now() })); localStorage.setItem("grow-rechner:tagebuch-reiter", "battle"); } catch (e) {}
+        location.reload();
+      } else hinweis(r.status === 403 ? "<p style=\"margin:0\"><b>⚠️ Diese Battle-Einladung gilt nicht.</b> Bitte prüf den Link oder frag bei den Veranstaltern nach.</p>" : "<p style=\"margin:0\"><b>⚠️ Die Einladung konnte gerade nicht geprüft werden.</b> Bist du online? Öffne den Link gleich noch einmal.</p>");
+    });
+  }
+  const eingeladen = !!einl || D().grows.some(x => x.battle && x.battle.an);
+  if (!eingeladen) { karte.removeAttribute("data-reiter"); karte.hidden = true; return; }
+  if (!einl) { const bg = D().grows.find(x => x.battle && x.battle.an && x.battle.code); if (bg) einl = { code: bg.battle.code, nr: String(bg.battle.nr) }; }
 
   // ---------- Wochenstand ----------
   function stand(x, b, w) {
@@ -53,8 +78,8 @@
   // ---------- Zeichnen ----------
   function zeichnen() {
     const x = g();
-    karte.hidden = !x;
-    if (!x) return;
+    karte.hidden = false;
+    if (!x) { karte.innerHTML = willkommen(); return; }
     const b = bat();
     if (!b) { karte.innerHTML = einladung(x); return; }
     const l = B.wochen(b), a = B.aktuelleWoche(b), jetzt = Date.now();
@@ -176,16 +201,28 @@
     box.querySelectorAll("img[data-bt-foto]").forEach(async img => { try { const bl = await TB.fotoLaden(img.dataset.btFoto); if (bl) img.src = URL.createObjectURL(bl); } catch (e) {} });
   }
 
+  const wer = () => einl ? `<p class="bt-ok-zeile">✓ Du bist eingeladen: Startnummer <b>${sicher(einl.nr)}</b></p>` : "";
+  function willkommen() {
+    return `<div class="bt-titel"><h2>🏆 Willkommen im Battle</h2>${einl ? `<span class="bt-nr">Nr. ${sicher(einl.nr)}</span>` : ""}</div>
+      <p class="ideal" style="margin-top:0">Schön, dass du dabei bist! Leg zuerst deinen Battle-Grow an. Danach führt dich das Tagebuch jede Woche durch alle Aufgaben.</p>
+      <p style="margin:.6rem 0 0"><button type="button" class="teilen-knopf" id="btGrowNeu">🌱 Battle-Grow anlegen</button></p>
+      <p class="ideal" style="font-size:.85rem;margin:.8rem 0 0"><a href="${INFO}">So funktioniert der Battle-Modus</a> · <a href="tagebuch.html?demo">🎬 Demo ansehen</a></p>`;
+  }
   function einladung(x) {
-    return `<h2>🏆 Battle-Modus</h2>
-      <p class="ideal" style="margin-top:0">Du machst bei einem Grow-Battle mit, z. B. beim <b>Living Soil Battle 2027</b>? Dann schalte den Battle-Modus für diesen Grow ein. Das Tagebuch zeigt dir jede Woche, welche Pflicht-Fotos noch fehlen, hilft beim immer gleichen Foto und sendet deinen Stand an die Jury. <a href="${INFO}">Mehr dazu</a> · <a href="tagebuch.html?demo">🎬 Demo ansehen</a></p>
-      <details class="bt-klapp"><summary>Battle-Modus einschalten</summary>${formular(x, null)}</details>`;
+    const anderer = D().grows.find(q => q.id !== x.id && q.battle && q.battle.an);
+    if (anderer) return `<h2>🏆 Battle</h2><p class="ideal" style="margin-top:0">Dein Battle läuft im Grow „${sicher(anderer.name)}“.</p>
+      <p style="margin:.6rem 0 0"><button type="button" class="teilen-knopf" data-grow="${anderer.id}" id="btZumGrow">Zum Battle-Grow</button></p>`;
+    return `<div class="bt-titel"><h2>🏆 Battle-Modus einschalten</h2>${einl ? `<span class="bt-nr">Nr. ${sicher(einl.nr)}</span>` : ""}</div>
+      ${wer()}
+      <p class="ideal" style="margin-top:0">Für den Grow „${sicher(x.name)}“. Trag Battle-Start, Wochen und Topf ein und bestätige die Regeln. Danach zeigt dir das Tagebuch jede Woche, was fehlt, hilft beim Foto und sendet deinen Stand an die Jury. <a href="${INFO}">Mehr dazu</a></p>
+      <p style="margin:.2rem 0 .8rem"><button type="button" class="zuruecksetzen" id="btGrowNeu">🌱 Lieber einen neuen Battle-Grow anlegen</button></p>
+      ${formular(x, null)}`;
   }
   function formular(x, b) {
     const v = b || { name: BATTLES[0].name, wochen: BATTLES[0].wochen, start: BATTLES[0].start };
     return `<div class="eingaben" style="margin-top:.6rem">
         <div><label for="btName">Battle</label><input id="btName" type="text" maxlength="60" value="${sicher(v.name || "")}"></div>
-        <div><label for="btNr">Startnummer</label><input id="btNr" type="text" maxlength="8" inputmode="numeric" value="${sicher(v.nr || "")}" placeholder="z. B. 07"></div>
+        <div><label for="btNr">Startnummer${einl ? " (aus deiner Einladung)" : ""}</label><input id="btNr" type="text" maxlength="8" inputmode="numeric" value="${sicher(einl ? einl.nr : v.nr || "")}"${einl ? ' readonly style="opacity:.7;cursor:not-allowed"' : ""} placeholder="z. B. 07"></div>
         <div><label for="btStart">Battle-Start (Tag 1)</label><input id="btStart" type="date" value="${sicher(v.start || "")}"></div>
         <div><label for="btWochen">Battle-Wochen</label><input id="btWochen" type="number" min="4" max="40" step="1" value="${sicher(v.wochen || 16)}"></div>
         <div><label for="btTopf">Topfgröße (Liter)</label><input id="btTopf" type="number" min="1" max="200" step="1" inputmode="decimal" value="${sicher(v.topf || "")}" placeholder="25 bis 50"></div>
@@ -590,6 +627,8 @@
     const c = e.target.closest("[data-bt-woche]"); if (c) { const w = +c.dataset.btWoche; offeneWoche = offeneWoche === w ? null : w; zeichnen(); return; }
     const id = e.target.id;
     if (id === "btAn") return anSpeichern();
+    if (id === "btGrowNeu") { const n = $("ersterGrow") || $("growNeu"); if (n) n.click(); setTimeout(() => { const x = g(); if (x) { x.name = `Battle Nr. ${einl ? einl.nr : ""}`.trim(); TB.speichern(); TB.alles(); const r = $("reiter-battle"); if (r) r.click(); } }, 60); return; }
+    if (id === "btZumGrow") { const c = document.querySelector(`#growListe [data-grow="${e.target.dataset.grow}"]`); if (c) c.click(); return; }
     if (id === "btAus") { if (!confirm("Battle-Modus für diesen Grow ausschalten? Fotos und Einträge bleiben im Tagebuch, Siegel und Wochen-Stand bleiben gespeichert.")) return; g().battle.an = false; TB.speichern(); zeichnen(); return; }
     if (id === "btTdSpeichern") return tdSpeichern();
     if (id === "btPaket") return paketBox();
@@ -648,7 +687,9 @@
       logEintrag(alt, 0, `Angaben geändert: ${alt.start !== v.start ? `Start ${alt.start} → ${v.start} ` : ""}${String(alt.nr) !== v.nr ? `Nr. ${alt.nr} → ${v.nr}` : ""}`.trim());
     }
     if (alt && alt.topf && v.topf !== alt.topf) logEintrag(alt, 0, `Topfgröße geändert: ${alt.topf} → ${v.topf || "–"} L`);
+    if (einl) { v.nr = String(einl.nr); }
     x.battle = Object.assign(x.battle || {}, v, { an: true });
+    if (einl && !x.battle.code) x.battle.code = einl.code;   // Teilnehmer-Code aus der Einladung
     if (!alt) { x.battle.ok18 = Date.now(); x.battle.okRegeln = Date.now(); x.battle.siegel = x.battle.siegel || {}; x.battle.log = x.battle.log || []; if (x.medium !== "living" && confirm("Living Soil Battle: Medium dieses Grows auf „Living Soil“ setzen?")) x.medium = "living"; }
     TB.speichern(); TB.alles();
     setTimeout(() => { const i = $("btFormInfo"); if (i) i.textContent = "✓ Gespeichert"; }, 30);

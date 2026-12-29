@@ -39,7 +39,7 @@
   try {
     localStorage.setItem("gr-demo:tagebuch2", JSON.stringify(D));
     localStorage.setItem("gr-demo:tagebuch2-aktiv", d.aktiv);
-    localStorage.setItem("grow-rechner:tagebuch-reiter", "heute");
+    localStorage.setItem("grow-rechner:tagebuch-reiter", "battle");
   } catch (e) { return; }
 
   // Fotos in die Demo-Datenbank, danach neu zeichnen

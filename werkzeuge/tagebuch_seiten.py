@@ -77,8 +77,8 @@ S["de"]["faq"].append(("Wie funktioniert der Stammbaum?", "In der Genetik-Biblio
 S["en"]["faq"].append(("How does the family tree work?", "In the strain library you add strains, selected phenos, mother plants and your own crosses, each with what it comes from. For a cross you pick mother, father and generation (F1, F2, S1, BX …). The family tree then shows all ancestors across several generations, plus offspring and every grow with that strain."))
 
 # Battle-Modus (nur Deutsch, der Battle ist nur für Deutschland): battle-kern.js, battle.js, battle.css
-BATTLE_KARTE = '<section class="card nur-grow" id="battleKarte" data-reiter="heute" hidden></section>\n\n    '
-BATTLE_JS = '<script src="battle-kern.js?v=6"></script>\n  <script src="battle.js?v=5"></script>\n  '
+BATTLE_KARTE = '<section class="card" id="battleKarte" data-reiter="battle" hidden></section>\n\n    '
+BATTLE_JS = '<script src="battle-kern.js?v=6"></script>\n  <script src="battle.js?v=7"></script>\n  '
 BATTLE_CSS = '\n  <link rel="stylesheet" href="battle.css?v=5">'
 
 def seite(s):
@@ -393,7 +393,7 @@ def seite(s):
   <script src="{p}grow-teilen.js?v=1"></script>
   <script src="{p}qrcode.js"></script>
   <script src="{p}nfc-topf.js?v=1"></script>
-  {'' if en else '<script src="battle-demo.js?v=1"></script>\n  '}<script src="{p}tagebuch.js?v=18"></script>
+  {'' if en else '<script src="battle-demo.js?v=2"></script>\n  '}<script src="{p}tagebuch.js?v=18"></script>
   <script src="{p}tagebuch-extras.js?v=1"></script>
   <script src="{p}zeitraffer.js?v=1"></script>
   <script src="{p}grow-jahr.js?v=1"></script>
@@ -403,7 +403,7 @@ def seite(s):
   <script src="{p}sprach-eintrag.js?v=1"></script>
   <script src="{p}lockout.js?v=1"></script>
   <script src="{p}tagebuch-ordnung.js?v=2"></script>
-  {'' if en else BATTLE_JS}<script src="{p}tagebuch-reiter.js?v=1"></script>
+  {'' if en else BATTLE_JS}<script src="{p}tagebuch-reiter.js?v=2"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
   <script src="{p}menue.js?v=52"></script>
 </body>
