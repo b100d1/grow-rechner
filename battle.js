@@ -88,9 +88,10 @@
         ${B.inBluete(bInfo(x, b), akt) ? "" : `<p class="bt-tipp">🌸 Sobald die Blüte startet, kommt das Foto der Hauptblüte dazu. Trag den Blütestart unter „Mehr“ ein.</p>`}`;
     }
     const knoepfe = a.vorher ? "" : `<div class="bt-gross2">
-        <button type="button" class="teilen-knopf" id="btPaket">📦 An die Jury schicken</button>
+        <button type="button" class="teilen-knopf" id="btPaket">☁️ An die Jury senden</button>
         <button type="button" class="teilen-knopf bt-zweit" id="btStory">📲 Story teilen</button>
-      </div>`;
+      </div>
+      <p class="bt-tipp" style="margin-top:.4rem">${b.gesendet ? `☁️ Die Jury hat deinen Stand vom ${B.zeit(b.gesendet.zeit)}.${b.autoSenden !== false ? " Neues geht automatisch hin." : ""}` : b.code ? "☁️ Noch nichts gesendet." : "☁️ Für das Senden brauchst du deinen Teilnehmer-Code von den Veranstaltern."}</p>`;
     karte.innerHTML = `<div class="bt-titel"><h2>🏆 ${sicher(b.name || "Battle")}</h2><span class="bt-nr">Nr. ${sicher(nr(b))}</span></div>
       ${haupt}
       ${knoepfe}
@@ -177,7 +178,7 @@
 
   function einladung(x) {
     return `<h2>🏆 Battle-Modus</h2>
-      <p class="ideal" style="margin-top:0">Du machst bei einem Grow-Battle mit, z. B. beim <b>Living Soil Battle 2027</b>? Dann schalte den Battle-Modus für diesen Grow ein. Das Tagebuch zeigt dir jede Woche, welche Pflicht-Fotos noch fehlen, hilft beim immer gleichen Foto und macht das Paket für die Jury. <a href="${INFO}">Mehr dazu</a></p>
+      <p class="ideal" style="margin-top:0">Du machst bei einem Grow-Battle mit, z. B. beim <b>Living Soil Battle 2027</b>? Dann schalte den Battle-Modus für diesen Grow ein. Das Tagebuch zeigt dir jede Woche, welche Pflicht-Fotos noch fehlen, hilft beim immer gleichen Foto und sendet deinen Stand an die Jury. <a href="${INFO}">Mehr dazu</a> · <a href="tagebuch.html?demo">🎬 Demo ansehen</a></p>
       <details class="bt-klapp"><summary>Battle-Modus einschalten</summary>${formular(x, null)}</details>`;
   }
   function formular(x, b) {
@@ -212,13 +213,13 @@
     pflegeLaeuft = true;
     try {
       const x = g(), b = bat(); if (!x || !b) return;
-      let geaendert = false, vorH = "";
+      let geaendert = false, vorH = "", neuVersiegelt = false;
       b.siegel = b.siegel || {};
       for (const w of B.wochen(b)) {
         if (Date.now() < w.ende) break;
         const s = b.siegel[w.w];
         const h = await B.sha(B.kanon(B.wocheInhalt(x, D().eintraege, w, vorH)));
-        if (!s) { b.siegel[w.w] = { h, zeit: Date.now(), sg: null }; geaendert = true; }
+        if (!s) { b.siegel[w.w] = { h, zeit: Date.now(), sg: null }; geaendert = true; neuVersiegelt = true; }
         else if (h !== s.h && s.hJetzt !== h) { s.hJetzt = h; logEintrag(b, w.w, "Woche nach dem Versiegeln verändert"); geaendert = true; }
         else if (h === s.h && s.hJetzt) { delete s.hJetzt; geaendert = true; }   // wieder wie im Siegel
         vorH = b.siegel[w.w].h;
@@ -229,9 +230,11 @@
       for (const e of D().eintraege) if (e.grow === x.id && e.battle && e.battle.h && !e.battle.sg) { const sg = await B.siegelHolen(e.battle.h, "foto"); if (sg) { e.battle.sg = sg; geaendert = true; } else break; }
       if (geaendert) { TB.speichern(); if (!stumm && !beschaeftigt()) zeichnen(); }
       standFuerPush(x, b);
+      if (!stumm && (neuVersiegelt || (b.gesendet && Date.now() - b.gesendet.zeit > B.TAG && D().eintraege.some(q => q.grow === x.id && (q.erstellt || 0) > b.gesendet.zeit)))) autoSenden();
     } finally { pflegeLaeuft = false; if (nochmal) { nochmal = false; setTimeout(() => pflegen(), 50); } }
   }
   async function standFuerPush(x, b) {
+    if (TB.demo) return;   // Demo stört die echten Erinnerungen nicht
     try {
       if (!("caches" in window)) return;
       const daten = { nr: nr(b), name: b.name, wochen: B.wochen(b).map(w => { const s = stand(x, b, w); return { w: w.w, beginn: w.beginn, ende: w.ende, fehlt: s.fehlt.length, tagebuch: s.tagebuch }; }) };
@@ -278,13 +281,14 @@
     const x = g(), b = bat(); if (!x || !b) return;
     const w = B.aktuelleWoche(b).woche;
     if (!w) { alert("Gerade läuft keine Battle-Woche. Fotos zählen nur während des Battles."); return; }
-    const blob = await verkleinern(roh);
+    const blob = quelle === "datei" && roh.__klein ? roh.__klein : await verkleinern(roh);
     const h = await B.sha(blob);
     await TB.eintragHinzufuegen({ datum: heute(), notiz: `📸 Battle-Foto Woche ${w.w}: ${ART[art].name}`, battle: { art, w: w.w, auf, quelle, h, sg: null, check: check ? { hell: check.hell, schaerfe: check.schaerfe, hinweise: check.hinweise.length } : null } }, blob);
     const e = D().eintraege.filter(q => q.battle && q.battle.h === h).pop();
     zeichnen();
     const sg = await B.siegelHolen(h, "foto");
     if (sg && e) { e.battle.sg = sg; TB.speichern(); zeichnen(); }
+    autoSenden();
   }
 
   // ---------- Kamera mit Geisterbild ----------
@@ -344,25 +348,94 @@
     let check = null;
     try { const bmp = await createImageBitmap(datei); check = bildPruefen(bmp); bmp.close && bmp.close(); } catch (e) {}
     if (check && check.hinweise.length && !confirm("Hinweis zum Foto:\n\n" + check.hinweise.join("\n") + "\n\nTrotzdem verwenden?")) return;
+    // Schon einmal verwendet? (gleiches Bild ergibt denselben Prüfwert)
+    try {
+      const klein = await verkleinern(datei), h = await B.sha(klein);
+      const alt = D().eintraege.find(q => q.grow === x.id && q.battle && q.battle.h === h);
+      if (alt && !confirm(`Dieses Foto hast du schon verwendet (${ART[alt.battle.art] ? ART[alt.battle.art].name : "Foto"}, ${B.lang(alt.datum)}). Jede Woche braucht ein neues Foto, die Jury sieht das. Trotzdem verwenden?`)) return;
+      datei.__klein = klein;
+    } catch (e) {}
     await fotoUebernehmen(art, datei, "datei", auf, check);
   }
 
   // ---------- Battle-Paket ----------
-  function paketBox() {
+  // ---------- An die Jury senden: direkt auf den Server (Teilnehmer-Code), Datei als Notlösung ----------
+  function paketBox(offenLassen) {
     const x = g(), b = bat(), box = $("btPaketBox"); if (!x || !b) return;
     const l = B.wochen(b).filter(w => Date.now() >= w.beginn);
     const zuletzt = l.filter(w => Date.now() >= w.ende).pop() || l[l.length - 1];
-    box.hidden = !box.hidden;
+    if (!offenLassen) box.hidden = !box.hidden;
     if (box.hidden) return;
-    box.innerHTML = `<div class="bt-detail">
-      <p style="margin:0 0 .5rem"><b>📦 Battle-Paket</b></p>
-      <p class="ideal" style="margin:0 0 .6rem">Eine Datei mit deinen Battle-Wochen: Fotos, Werte, Notizen, Zeitstempel, Siegel und Prüfsumme. Die schickst du an die Veranstalter (z. B. per WhatsApp oder Mail an Tobi, @t_p_mystery_grow_shop). Die Jury lädt sie auf ihrer Seite und sieht sofort, ob etwas verändert wurde.</p>
-      ${l.length ? `<label for="btPWoche">Fotos aus</label><select id="btPWoche" class="kein-segment">${l.map(w => `<option value="${w.w}"${zuletzt && w.w === zuletzt.w ? " selected" : ""}>Woche ${w.w}${Date.now() < w.ende ? " (läuft noch)" : ""}</option>`).join("")}<option value="alle">allen Wochen (große Datei)</option></select>
-      <p class="ideal" style="font-size:.85rem;margin:.3rem 0 .6rem">Werte, Notizen und Siegel aller Wochen sind immer drin. Fotos nur aus der gewählten Woche, damit die Datei klein bleibt.</p>
-      <label class="bt-check"><input type="checkbox" id="btPSorte"> Sorte mitschicken${x.genetik ? ` (${sicher(x.genetik)})` : ""}</label>
-      <label class="bt-check"><input type="checkbox" id="btPOk"> Ich bin einverstanden, dass dieses Paket mit Startnummer${b.insta ? ", Instagram-Name" : ""}, Fotos und Tagebuch an die Veranstalter und die Jury geht und für den Battle genutzt wird.</label>
-      <p style="margin:.6rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center"><button type="button" class="teilen-knopf" id="btPLos">📦 Paket erstellen</button><span class="teilen-info" id="btPInfo" aria-live="polite"></span></p>` : `<p class="ideal">Das Paket gibt es ab Woche 1.</p>`}
+    const gs = b.gesendet;
+    box.innerHTML = `<div class="bt-detail bt-senden">
+      <p style="margin:0 0 .4rem"><b>☁️ An die Jury senden</b></p>
+      <p class="ideal" style="margin:0 0 .7rem">Dein Battle-Stand geht direkt zur Jury: Fotos, Werte, Notizen, Zeitstempel und Siegel. Die Jury sieht ihn sofort, du musst nichts verschicken.</p>
+      ${b.code ? `<p class="bt-ok-zeile">✓ Teilnehmer-Code für Nr. ${sicher(nr(b))} ist eingetragen. <button type="button" class="bt-textknopf" id="btCodeWeg">ändern</button></p>`
+        : `<label for="btCode">Dein Teilnehmer-Code (von den Veranstaltern)</label>
+      <div class="bt-codezeile"><input id="btCode" type="password" autocomplete="off" maxlength="120" placeholder="wort-wort-wort-1234"><button type="button" class="bt-los" id="btCodeOk">Prüfen</button></div>`}
+      <label class="bt-check"><input type="checkbox" id="btPOk"${b.okServer ? " checked" : ""}> Ich bin einverstanden, dass mein Battle-Stand mit Startnummer${b.insta ? ", Instagram-Name" : ""}, Fotos und Tagebuch auf dem Server von grow-rechner.com gespeichert wird und die Jury ihn sieht. Gelöscht wird alles automatisch 60 Tage nach Battle-Ende, auf Wunsch sofort.</label>
+      <label class="bt-check"><input type="checkbox" id="btPSorte"${b.sorteMit ? " checked" : ""}> Sorte mitschicken${x.genetik ? ` (${sicher(x.genetik)})` : ""}</label>
+      <label class="bt-check"><input type="checkbox" id="btAuto"${b.autoSenden !== false ? " checked" : ""}> Automatisch senden, sobald es Neues gibt (neues Foto, Woche fertig)</label>
+      <p style="margin:.8rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center"><button type="button" class="teilen-knopf" id="btSenden">☁️ Jetzt senden</button><span class="teilen-info" id="btPInfo" aria-live="polite">${gs ? `Zuletzt gesendet: ${B.zeit(gs.zeit)} ✓` : ""}</span></p>
+      <details class="bt-klapp" style="margin-top:.9rem"><summary>Ohne Internet? Als Datei speichern</summary>
+        <p class="ideal">Die Datei kannst du per WhatsApp oder Mail an die Veranstalter schicken. Die Jury lädt sie dann auf ihrer Seite.</p>
+        ${l.length ? `<label for="btPWoche">Fotos aus</label><select id="btPWoche" class="kein-segment">${l.map(w => `<option value="${w.w}"${zuletzt && w.w === zuletzt.w ? " selected" : ""}>Woche ${w.w}${Date.now() < w.ende ? " (läuft noch)" : ""}</option>`).join("")}<option value="alle">allen Wochen (große Datei)</option></select>
+        <p style="margin:.6rem 0 0"><button type="button" class="zuruecksetzen" id="btPLos">📦 Datei erstellen</button> <span class="teilen-info" id="btPDInfo"></span></p>` : `<p class="ideal">Ab Woche 1.</p>`}
+      </details>
+      ${b.code ? `<p style="margin:.6rem 0 0"><button type="button" class="bt-textknopf" id="btServerLoeschen">Meine Daten vom Server löschen</button></p>` : ""}
     </div>`;
+  }
+  const alsB64 = async bl => { const u = new Uint8Array(await bl.arrayBuffer()); let s2 = ""; for (let i = 0; i < u.length; i += 32768) s2 += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s2); };
+  let sendetGerade = false;
+  async function senden(still) {
+    const x = g(), b = bat(); if (!x || !b || sendetGerade) return false;
+    const info = txt => { if (still) return; const el = $("btPInfo"); if (el) el.textContent = txt; };
+    if (!b.code) { info("Bitte zuerst deinen Teilnehmer-Code eintragen."); return false; }
+    if (!b.okServer) { info("Bitte zuerst das Einverständnis ankreuzen."); return false; }
+    if (Date.now() < B.wochen(b)[0].beginn) { info("Senden geht ab Woche 1."); return false; }
+    if (TB.demo) {   // Demo: nichts senden, nur zeigen, wie es aussieht
+      await pflegen(true);
+      b.gesendet = { zeit: Date.now(), demo: true }; TB.speichern();
+      const el = $("btPInfo"); if (el) el.textContent = "✓ Demo: In echt wäre dein Stand jetzt bei der Jury. Schau ihn dir in der Jury-Demo an.";
+      return true;
+    }
+    sendetGerade = true;
+    try {
+      info("Wird gesendet …");
+      await pflegen(true);
+      const p = await paketBauen("server", !!b.sorteMit);
+      const r = await B.juryAnfrage("/battle/hochladen", { code: b.code, paket: p });
+      if (!r.ok) {
+        info(r.status === 403 ? "⚠️ Dein Teilnehmer-Code wird nicht angenommen. Bitte prüfen." : r.status === 409 && r.nr ? `⚠️ Dein Code gehört zu Startnummer ${r.nr}. Bitte unter „Mehr“ die Startnummer anpassen.` : "⚠️ Gerade keine Verbindung. Versuch es gleich noch einmal.");
+        return false;
+      }
+      const fehlt = r.fehlt || [];
+      for (let i = 0; i < fehlt.length; i++) {
+        info(`Foto ${i + 1} von ${fehlt.length} wird gesendet …`);
+        const e = D().eintraege.find(q => q.grow === x.id && q.battle && q.battle.h === fehlt[i] && q.foto);
+        const bl = e && await TB.fotoLaden(e.foto); if (!bl) continue;
+        const rf = await B.juryAnfrage("/battle/foto", { code: b.code, h: fehlt[i], daten: await alsB64(bl) });
+        if (!rf.ok) { info("⚠️ Ein Foto ging nicht durch. Später noch einmal senden."); return false; }
+      }
+      b.gesendet = { zeit: Date.now(), erstellt: p.erstellt, h: p.pruefsumme }; TB.speichern();
+      const el = $("btPInfo"); if (el) el.textContent = `✓ Gesendet: ${B.zeit(b.gesendet.zeit)}. Die Jury sieht deinen Stand jetzt.`;
+      return true;
+    } finally { sendetGerade = false; }
+  }
+  // Automatisch senden (nach neuem Foto oder versiegelter Woche), leise im Hintergrund
+  let autoUhr = null;
+  function autoSenden() { const b = bat(); if (!b || b.autoSenden === false || !b.code || !b.okServer || !navigator.onLine) return; clearTimeout(autoUhr); autoUhr = setTimeout(() => senden(true).then(ok => { if (ok && !beschaeftigt()) zeichnen(); }), 1500); }
+  async function codePruefen() {
+    const b = bat(), c = $("btCode").value.trim(); if (!c) return;
+    const info = $("btPInfo"); info.textContent = "Wird geprüft …";
+    const r = TB.demo ? { ok: true, nr: b.nr } : await B.juryAnfrage("/battle/pruefen", { code: c });
+    if (!r.ok || !r.nr) { info.textContent = r.status === 403 ? "⚠️ Dieser Code stimmt nicht." : "⚠️ Gerade keine Verbindung."; return; }
+    if (String(r.nr) !== String(b.nr)) {
+      if (!confirm(`Dieser Code gehört zu Startnummer ${r.nr}. Eingetragen ist Nr. ${nr(b)}. Startnummer auf ${r.nr} ändern?`)) return;
+      if (b.siegel && Object.keys(b.siegel).length) logEintrag(b, 0, `Startnummer ${b.nr} → ${r.nr} (Teilnehmer-Code)`);
+      b.nr = String(r.nr);
+    }
+    b.code = c; TB.speichern(); zeichnen(); $("btPaketBox").hidden = false; paketBox(true);
   }
   const alsDataUrl = bl => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(bl); });
   async function paketBauen(fotoWochen, mitSorte) {
@@ -389,8 +462,7 @@
     return p;
   }
   async function paketLos() {
-    const info = txt => { const el = $("btPInfo"); if (el) el.textContent = txt; };
-    if (!$("btPOk").checked) { info("Bitte erst das Einverständnis ankreuzen."); return; }
+    const info = txt => { const el = $("btPDInfo"); if (el) el.textContent = txt; };
     const x = g(), b = bat();
     const wahl = $("btPWoche").value, fw = wahl === "alle" ? "alle" : +wahl, sorte = $("btPSorte").checked;
     $("btPLos").disabled = true; info("Paket wird gebaut …");
@@ -522,6 +594,15 @@
     if (id === "btTdSpeichern") return tdSpeichern();
     if (id === "btPaket") return paketBox();
     if (id === "btPLos") return paketLos();
+    if (id === "btSenden") { const ok = await senden(false); if (ok) { const el = $("btPInfo"); const t2 = el && el.textContent; zeichnen(); $("btPaketBox").hidden = false; paketBox(true); if ($("btPInfo")) $("btPInfo").textContent = t2; } return; }
+    if (id === "btCodeOk") return codePruefen();
+    if (id === "btCodeWeg") { const b = bat(); delete b.code; TB.speichern(); paketBox(true); return; }
+    if (id === "btServerLoeschen") {
+      const b = bat(); if (!confirm("Alle deine Battle-Daten vom Server löschen? Die Jury sieht dann nichts mehr von dir. Dein Tagebuch auf dem Handy bleibt.")) return;
+      const r = TB.demo ? { ok: true } : await B.juryAnfrage("/battle/loeschen", { code: b.code });
+      if (r.ok) { b.autoSenden = false; delete b.gesendet; TB.speichern(); paketBox(true); $("btPInfo").textContent = "✓ Vom Server gelöscht. Automatisches Senden ist aus."; } else $("btPInfo").textContent = "⚠️ Löschen hat nicht geklappt. Bitte später noch einmal.";
+      return;
+    }
     if (id === "btKalender") return kalender();
     if (id === "btStory") return story();
     if (id === "btStoryTeilen") return storyTeilen();
@@ -542,6 +623,13 @@
     }
   });
   karte.addEventListener("change", e => {
+    if (["btPOk", "btPSorte", "btAuto"].includes(e.target.id)) {
+      const b = bat(); if (!b) return;
+      if (e.target.id === "btPOk") { if (e.target.checked) b.okServer = Date.now(); else delete b.okServer; }
+      if (e.target.id === "btPSorte") b.sorteMit = e.target.checked;
+      if (e.target.id === "btAuto") b.autoSenden = e.target.checked;
+      TB.speichern(); return;
+    }
     if (e.target.dataset && e.target.dataset.btDatei) { const f = e.target.files[0]; e.target.value = ""; ausDatei(e.target.dataset.btDatei, f); return; }
 
   });

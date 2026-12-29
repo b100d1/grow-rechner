@@ -18,7 +18,9 @@
   const $ = id => document.getElementById(id);
   const sicher = s => String(s ?? "").replace(/[&<>"']/g, z => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[z]));
   const zahl = (v, s = 1) => v == null || !isFinite(v) ? "–" : Number(v).toLocaleString("de-DE", { minimumFractionDigits: 0, maximumFractionDigits: s });
-  const KEY = "grow-rechner:battle-jury";
+  // Demo (battle-jury.html?demo): Beispieldaten aus battle-demo/jury.json, eigener Speicher, keine Anmeldung
+  const DEMO = /[?&]demo\b/.test(location.search);
+  const KEY = DEMO ? "gr-demo:battle-jury" : "grow-rechner:battle-jury";
   const KRIT = { wachstum: { name: "Wachstum", foto: "pflanze" }, gesundheit: { name: "Gesundheit", foto: "blatt" }, budporn: { name: "Bud-Porn", foto: "bluete" } };
   const STANDARD = [["wachstum", 2], ["wachstum", 4], ["wachstum", 6], ["wachstum", 8], ["gesundheit", 6], ["gesundheit", 10], ["gesundheit", 13], ["budporn", 12], ["budporn", 14], ["budporn", 16]].map(([k, w]) => ({ k, w }));
   let S; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
@@ -29,7 +31,7 @@
 
   // ---------- Pakete in IndexedDB ----------
   let dbV = null;
-  const db = () => dbV || (dbV = new Promise((ok, f) => { const r = indexedDB.open("grow-rechner-jury", 1); r.onupgradeneeded = () => r.result.createObjectStore("pakete"); r.onsuccess = () => ok(r.result); r.onerror = () => f(r.error); }));
+  const db = () => dbV || (dbV = new Promise((ok, f) => { const r = indexedDB.open(DEMO ? "grow-rechner-jury-demo" : "grow-rechner-jury", 1); r.onupgradeneeded = () => r.result.createObjectStore("pakete"); r.onsuccess = () => ok(r.result); r.onerror = () => f(r.error); }));
   async function alleLaden() { const d = await db(); return new Promise(ok => { const out = [], r = d.transaction("pakete").objectStore("pakete").openCursor(); r.onsuccess = () => { const c = r.result; if (c) { out.push(c.value); c.continue(); } else ok(out); }; r.onerror = () => ok(out); }); }
   async function ablegen(p) { const d = await db(); return new Promise((ok, f) => { const tx = d.transaction("pakete", "readwrite"); tx.objectStore("pakete").put(p, `${p.teilnehmer.nr}|${p.erstellt}`); tx.oncomplete = ok; tx.onerror = () => f(tx.error); }); }
   async function leeren() { const d = await db(); return new Promise(ok => { const tx = d.transaction("pakete", "readwrite"); tx.objectStore("pakete").clear(); tx.oncomplete = ok; }); }
@@ -38,12 +40,14 @@
   let TN = [];   // [{ nr, insta, battle, wochen: {w: woche}, fotos: {h: url}, pakete: [...], hinweise: [], stand: {w: wocheStand} }]
   async function zusammenfuehren(pakete) {
     const nachNr = {};
+    const gesehen = new Set();
+    pakete = pakete.filter(p => { const k = p.teilnehmer && `${p.teilnehmer.nr}|${p.erstellt}`; if (!k || gesehen.has(k)) return false; gesehen.add(k); return true; });
     for (const p of pakete.sort((a, b) => a.erstellt - b.erstellt)) {
       if (!p._pr) { try { p._pr = await B.paketPruefen(p); } catch (e) { continue; } }
       else { for (const w of p.wochen) if (!w.pr) { p._pr = await B.paketPruefen(p); break; } }
       const n = String(p.teilnehmer.nr);
       const t = nachNr[n] = nachNr[n] || { nr: n, pakete: [], wochen: {}, fotos: {}, hinweise: new Set(), siegelH: {} };
-      t.pakete.push(p); t.insta = p.teilnehmer.insta || t.insta; t.battle = p.battle; t.log = p.log || [];
+      t.pakete.push(p); t.insta = p.teilnehmer.insta || t.insta; t.battle = p.battle; t.log = p.log || []; if (p._server) t.server = true;
       p._pr.fehler.forEach(f => t.hinweise.add(`Paket vom ${B.zeit(p.erstellt)}: ${f}`));
       Object.assign(t.fotos, p.fotos || {});
       for (const w of p.wochen) {
@@ -62,15 +66,26 @@
         const pr = w.pr || {};
         if (w.siegel && !pr.inhaltOk) t.hinweise.add(`Woche ${w.w}: nach dem Versiegeln verändert.`);
         if (w.siegel && !pr.siegelOk) t.hinweise.add(`Woche ${w.w}: ohne gültiges Server-Siegel (offline oder verändert).`);
-        if (pr.siegelSpaet != null && pr.siegelSpaet > 3 * B.TAG) t.hinweise.add(`Woche ${w.w}: erst ${Math.round(pr.siegelSpaet / B.TAG)} Tage nach Wochenende versiegelt.`);
+        if (pr.siegelSpaet != null && pr.siegelSpaet > 3 * B.TAG) t.hinweise.add(`Woche ${w.w}: erst ${Math.round(pr.siegelSpaet / B.TAG)} Tage nach Wochenende versiegelt (Tagebuch war so lange nicht offen).`);
         if (w.siegel && pr.kette === false) t.hinweise.add(`Woche ${w.w}: Kette zur Vorwoche passt nicht.`);
-        if (w.inhalt) for (const e of w.inhalt.eintraege) if (e.erstellt && e.erstellt > B.ab(w.bis).getTime() + 6 * 3600000) t.hinweise.add(`Woche ${w.w}: Eintrag vom ${B.lang(e.datum)} wurde erst am ${B.zeit(e.erstellt)} angelegt (nachgetragen).`);
+        if (w.inhalt) for (const e of w.inhalt.eintraege) {
+          if (e.erstellt && e.erstellt > B.ab(w.bis).getTime() + 6 * 3600000) t.hinweise.add(`Woche ${w.w}: Eintrag vom ${B.lang(e.datum)} wurde erst am ${B.zeit(e.erstellt)} angelegt (nachgetragen).`);
+          else if (e.geaendert && e.geaendert > B.ab(w.bis).getTime() + 6 * 3600000) t.hinweise.add(`Woche ${w.w}: Eintrag vom ${B.lang(e.datum)} wurde nach dem Wochenende geändert (${B.zeit(e.geaendert)}).`);
+        }
         for (const f of pr.fotos || []) {
           if (f.spaet != null && f.spaet > 0) t.hinweise.add(`Woche ${w.w}: ${artName(f.art)}-Foto erst nach Wochenende gesiegelt.`);
           if (f.quelle === "kamera" && f.abweichung != null && f.abweichung > 6 * 3600000) t.hinweise.add(`Woche ${w.w}: Bei ${artName(f.art)} weicht die Gerätezeit stark von der Siegel-Zeit ab.`);
           if (f.quelle === "datei" && f.auf && f.auf < B.ab(w.von).getTime()) t.hinweise.add(`Woche ${w.w}: ${artName(f.art)}-Foto aus der Galerie ist laut Datei älter als die Woche.`);
         }
       }
+      // dasselbe Foto (gleicher Prüfwert) in mehreren Wochen oder für verschiedene Ansichten
+      const schon = {};
+      for (const w of Object.values(t.wochen).sort((a, c) => a.w - c.w)) for (const e of (w.inhalt ? w.inhalt.eintraege : [])) if (e.foto && e.foto.h) {
+        const v = schon[e.foto.h];
+        if (v && (v.w !== w.w || v.art !== e.foto.art)) t.hinweise.add(`Woche ${w.w}: ${artName(e.foto.art)}-Foto ist dasselbe Bild wie ${artName(v.art)} in Woche ${v.w}.`);
+        else if (!v) schon[e.foto.h] = { w: w.w, art: e.foto.art };
+      }
+      t.doppelt = schon;
       (t.log || []).forEach(q => t.hinweise.add(`Protokoll ${B.zeit(q.zeit)}${q.w ? ` (Woche ${q.w})` : ""}: ${q.was}`));
       if (t.battle && t.battle.topf && (t.battle.topf < 25 || t.battle.topf > 50)) t.hinweise.add(`Topf ${t.battle.topf} L: außerhalb von 25 bis 50 L (§3).`);
       t.hinweise = [...t.hinweise];
@@ -146,6 +161,11 @@
     // Rangliste
     tabelle();
     wurzel.querySelectorAll("img[data-h]").forEach(img => { const t = TN.find(x => x.nr === img.dataset.nr); if (t && t.fotos[img.dataset.h]) img.src = t.fotos[img.dataset.h]; });
+    wurzel.querySelectorAll("img[data-lade]").forEach(async img => {
+      const url = await serverFoto(img.dataset.nr, img.dataset.lade);
+      if (url) { img.src = url; const t = TN.find(x => x.nr === img.dataset.nr); if (t) t.fotos[img.dataset.lade] = url; }
+      else img.replaceWith(Object.assign(document.createElement("div"), { className: "jy-leer", textContent: "Foto noch nicht auf dem Server" }));
+    });
   }
   function karte(t, w, art, ri) {
     const f = fotoVon(t, w, art), s = t.stand[w], wo = t.wochen[w];
@@ -155,11 +175,13 @@
       marken.push(f.pr.quelle === "kamera" ? "<span>📷 Kamera</span>" : `<span class="jy-schlecht">🖼 Galerie</span>`);
       if (!f.pr.echt) marken.push(`<span class="jy-schlecht">verändert</span>`);
     }
+    if (f && t.doppelt && t.doppelt[f.e.foto.h] && (t.doppelt[f.e.foto.h].w !== w || t.doppelt[f.e.foto.h].art !== art)) marken.push(`<span class="jy-schlecht">♻️ Foto aus Woche ${t.doppelt[f.e.foto.h].w}</span>`);
     if (wo && wo.siegel && wo.pr && !wo.pr.inhaltOk) marken.push(`<span class="jy-schlecht">✎ nachträglich geändert</span>`);
     if (s && !s.tagebuch && wo && !wo.laeuft) marken.push(`<span class="jy-schlecht">📒 kein Eintrag</span>`);
     let bild;
     if (!s) bild = `<div class="jy-leer">Woche ${w} nicht im Paket</div>`;
     else if (!f) bild = `<div class="jy-leer">${artName(art)}-Foto fehlt${ri != null ? "<br>0 Punkte (§9)" : ""}</div>`;
+    else if (!f.url && t.server) bild = `<img data-nr="${sicher(t.nr)}" data-lade="${f.e.foto.h}" alt="Nr. ${sicher(t.nr)}, Woche ${w}, ${artName(art)}" data-gross>`;
     else if (!f.url) bild = `<div class="jy-leer" style="color:var(--muted);background:#0003">Foto nicht in diesem Paket.<br><small>Paket mit Fotos von Woche ${w} anfordern.</small></div>`;
     else bild = `<img data-nr="${sicher(t.nr)}" data-h="${f.e.foto.h}" alt="Nr. ${sicher(t.nr)}, Woche ${w}, ${artName(art)}" data-gross>`;
     let eingabe = "";
@@ -255,11 +277,45 @@
     merken();
     return true;
   }
-  async function neuLaden() { await zusammenfuehren(await alleLaden()); zeichnen(); }
+  // Pakete vom Server (Teilnehmer senden direkt) plus lokal geladene Dateien
+  let serverPakete = [], serverStand = null;
+  let demoDaten = null;
+  async function serverHolen() {
+    if (DEMO) {
+      demoDaten = demoDaten || await (await fetch("battle-demo/jury.json?v=1")).json();
+      serverPakete = demoDaten.pakete.map(p => { const q = JSON.parse(JSON.stringify(p)); q._server = true; return q; });
+      $("jyServer").textContent = `☁️ ${new Set(serverPakete.map(p => p.teilnehmer.nr)).size} Beispiel-Teilnehmer (Demo)`;
+      return;
+    }
+    if (!code) return;
+    const info = $("jyServer");
+    if (info) info.textContent = "Hole die Pakete vom Server …";
+    const r = await B.juryAnfrage("/battle/liste", { pw: code });
+    if (r.ok && Array.isArray(r.pakete)) {
+      serverPakete = r.pakete.map(x => { const p = x.paket; p._server = true; p._empfangen = x.empfangen; return p; });
+      serverStand = Date.now();
+      if (info) info.textContent = `☁️ ${new Set(serverPakete.map(p => p.teilnehmer.nr)).size} Teilnehmer vom Server, Stand ${B.zeit(serverStand)}`;
+    } else if (info) info.textContent = r.status === 403 ? "⚠️ Dein Zugangscode gilt nicht mehr." : "⚠️ Server gerade nicht erreichbar. Lokal geladene Pakete werden gezeigt.";
+  }
+  async function neuLaden(mitServer) { if (mitServer) await serverHolen(); await zusammenfuehren((await alleLaden()).concat(serverPakete)); zeichnen(); }
+  // Fotos aus Server-Paketen erst laden, wenn sie gebraucht werden (und Prüfwert nachrechnen)
+  const fotoCache = new Map();
+  async function serverFoto(nr, h) {
+    const k = nr + ":" + h;
+    if (!fotoCache.has(k)) fotoCache.set(k, (async () => {
+      if (DEMO) { try { const bl = await (await fetch(`battle-demo/f/${h}.jpg`)).blob(); return (await B.sha(bl)) === h ? URL.createObjectURL(bl) : null; } catch (e) { return null; } }
+      const r = await B.juryAnfrage("/battle/foto-lesen", { pw: code, nr, h });
+      if (!r.ok || !r.daten) return null;
+      const url = "data:image/jpeg;base64," + r.daten;
+      return (await B.sha(B.dataUrlBytes(url))) === h ? url : null;
+    })());
+    return fotoCache.get(k);
+  }
 
   // ---------- Ereignisse ----------
   const ablage = $("jyAblage");
   ["dragenter", "dragover"].forEach(ev => ablage.addEventListener(ev, e => { e.preventDefault(); ablage.classList.add("drueber"); }));
+  setInterval(() => { if (code && !DEMO && !document.hidden) neuLaden(true); }, 5 * 60 * 1000);   // alle 5 Minuten frisch vom Server
   ["dragleave", "drop"].forEach(ev => ablage.addEventListener(ev, e => { e.preventDefault(); ablage.classList.remove("drueber"); }));
   ablage.addEventListener("drop", e => dateienLaden([...e.dataTransfer.files]));
   $("jyDatei").addEventListener("change", e => { dateienLaden([...e.target.files]); e.target.value = ""; });
@@ -285,6 +341,7 @@
   $("jyStandard").addEventListener("click", () => { if (!confirm("Wertungsrunden auf den Standard zurücksetzen?")) return; S.runden = STANDARD.map(r => ({ ...r })); merken(); zeichnen(); });
   $("jyExport").addEventListener("click", async () => {
     if (!S.juror) return;
+    if (DEMO) { alert("In der Demo wird nichts gespeichert. In echt bekommst du hier deine unterschriebene Bewertungs-Datei."); return; }
     const knopf = $("jyExport"); knopf.disabled = true;
     try {
       const punkte = S.punkte[S.juror] || {}, h = await B.sha(B.kanon({ juror: S.juror, runden: S.runden, punkte }));
@@ -328,11 +385,24 @@
     try { ($("jyMerken").checked ? localStorage : sessionStorage).setItem(CODE_KEY, code); } catch (e) {}
     $("jyLogin").hidden = true; $("jyBereich").hidden = false; info.textContent = "";
     $("jyWer").innerHTML = `<span>🔐 Angemeldet als <b>${sicher(jname(S.juror))}</b></span><button type="button" id="jyAbmelden">Abmelden</button>`;
+    $("jyNeu").onclick = () => neuLaden(true);
     $("jyAbmelden").onclick = () => { try { localStorage.removeItem(CODE_KEY); sessionStorage.removeItem(CODE_KEY); } catch (e) {} location.reload(); };
-    neuLaden();
+    neuLaden(true);
   }
   $("jyAnmelden").addEventListener("click", () => anmelden($("jyCode").value));
   $("jyCode").addEventListener("keydown", e => { if (e.key === "Enter") anmelden($("jyCode").value); });
-  if (code) anmelden(code, true);
+  if (DEMO) demoStart(); else if (code) anmelden(code, true);
+  async function demoStart() {
+    try { demoDaten = await (await fetch("battle-demo/jury.json?v=1")).json(); } catch (e) { $("jyLoginInfo").textContent = "Demo-Daten fehlen."; return; }
+    window.GR_SIEGEL_SCHLUESSEL = demoDaten.schluessel;   // Beispiel-Siegel sind mit einem Demo-Schlüssel unterschrieben
+    if (!S.demoGeladen) { S.runden = demoDaten.runden; S.punkte = {}; for (const j of demoDaten.bewertungen) await mergePunkte(j); S.demoGeladen = true; }
+    S.juror = "J9"; S.namen.J9 = S.namen.J9 || "Du (Demo)"; merken();
+    $("jyLogin").hidden = true; $("jyBereich").hidden = false;
+    $("jyWer").innerHTML = `<span>🎬 <b>Demo:</b> So sieht die Jury-Seite aus. Beispiel-Teilnehmer, Beispiel-Bewertungen von drei Jury-Mitgliedern. Gib selbst Punkte, nichts wird gespeichert. <a href="tagebuch.html?demo">Zur Teilnehmer-Demo</a></span><button type="button" id="jyDemoNeu">↺ Demo neu</button>`;
+    $("jyWer").classList.add("bt-demo");
+    $("jyDemoNeu").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+    $("jyNeu").onclick = () => neuLaden(true);
+    neuLaden(true);
+  }
   window.BATTLE_JURY = { rangliste, neuLaden, S };
 })();

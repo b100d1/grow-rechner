@@ -78,8 +78,8 @@ S["en"]["faq"].append(("How does the family tree work?", "In the strain library 
 
 # Battle-Modus (nur Deutsch, der Battle ist nur für Deutschland): battle-kern.js, battle.js, battle.css
 BATTLE_KARTE = '<section class="card nur-grow" id="battleKarte" data-reiter="heute" hidden></section>\n\n    '
-BATTLE_JS = '<script src="battle-kern.js?v=3"></script>\n  <script src="battle.js?v=3"></script>\n  '
-BATTLE_CSS = '\n  <link rel="stylesheet" href="battle.css?v=2">'
+BATTLE_JS = '<script src="battle-kern.js?v=6"></script>\n  <script src="battle.js?v=5"></script>\n  '
+BATTLE_CSS = '\n  <link rel="stylesheet" href="battle.css?v=4">'
 
 def seite(s):
     p = s["p"]; en = s["lang"] == "en"
@@ -393,7 +393,7 @@ def seite(s):
   <script src="{p}grow-teilen.js?v=1"></script>
   <script src="{p}qrcode.js"></script>
   <script src="{p}nfc-topf.js?v=1"></script>
-  <script src="{p}tagebuch.js?v=17"></script>
+  {'' if en else '<script src="battle-demo.js?v=1"></script>\n  '}<script src="{p}tagebuch.js?v=18"></script>
   <script src="{p}tagebuch-extras.js?v=1"></script>
   <script src="{p}zeitraffer.js?v=1"></script>
   <script src="{p}grow-jahr.js?v=1"></script>

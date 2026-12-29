@@ -129,3 +129,8 @@
 @media (max-width:420px){.bt-asym{width:2rem;font-size:1.3rem}.bt-amini{width:2.2rem;height:2.2rem}.bt-los{padding:.5rem .6rem;font-size:.85rem}}
 .jy-angemeldet{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin:0 0 1rem;padding:.6rem .9rem;border-radius:12px;border:1px solid var(--accent);background:rgba(155,225,93,.08);font-size:.92rem}
 .jy-angemeldet button{font:inherit;font-size:.85rem;padding:.35rem .7rem;border-radius:10px;border:1px solid var(--border);background:none;color:var(--text);cursor:pointer}
+.bt-codezeile{display:flex;gap:.5rem;margin:.3rem 0 .2rem}.bt-codezeile input{flex:1;min-width:0}
+.bt-ok-zeile{margin:0 0 .3rem;color:var(--accent);font-weight:600;font-size:.92rem}
+.bt-textknopf{font:inherit;font-size:.85rem;background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer}
+.jy-serverzeile{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin:0;font-size:.92rem}
+.bt-demo{border:2px solid #b197fc;background:linear-gradient(160deg,rgba(177,151,252,.14),rgba(155,225,93,.08)),var(--card)}

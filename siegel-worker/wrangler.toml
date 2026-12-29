@@ -6,3 +6,8 @@ compatibility_date = "2026-11-01"
 workers_dev = true
 # Secret: SIEGEL_PRIVAT (privater ECDSA-P-256-Schlüssel als JWK). Öffentlicher Schlüssel steht in battle-kern.js.
 # Secret: JURY (JSON {"J1": sha256("grow-rechner-jury-v1|" + Passwort), …}). Passwörter nur bei Daniel, nie im Repo.
+# Secret: TEILNEHMER (JSON {sha256("grow-rechner-teilnehmer-v1|" + Code): "Startnummer"}). Codes nur bei Daniel.
+# Speicher für Battle-Pakete (läuft 60 Tage nach Battle-Ende automatisch ab)
+[[kv_namespaces]]
+binding = "BATTLE"
+id = "d0ced36319fa4c5191c4a245ca457c95"

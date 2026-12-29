@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#2f5e3b">
-  <link rel="stylesheet" href="battle.css?v=2">
+  <link rel="stylesheet" href="battle.css?v=4">
 </head>
 
 <body>
@@ -32,7 +32,7 @@
   </nav>
   <header>
     <h1>Battle-Jury</h1>
-    <p>Pakete der Teilnehmer laden, prüfen, nebeneinander vergleichen und bewerten. Alles bleibt in diesem Browser.</p>
+    <p>Den Stand aller Teilnehmer sehen, prüfen, nebeneinander vergleichen und bewerten. Nur mit persönlichem Zugangscode.</p>
   </header>
 
   <main>
@@ -50,15 +50,19 @@
     <div id="jyBereich" hidden>
     <p class="jy-angemeldet" id="jyWer"></p>
     <section class="card">
-      <h2>1. Battle-Pakete laden <small class="ideal" id="jyAnzahl" style="font-size:.9rem"></small></h2>
+      <h2>1. Teilnehmer <small class="ideal" id="jyAnzahl" style="font-size:.9rem"></small></h2>
+      <p class="jy-serverzeile"><span id="jyServer"></span><button type="button" class="zuruecksetzen" id="jyNeu">🔄 Neu laden</button></p>
+      <p class="ideal" style="margin:.3rem 0 .8rem">Die Teilnehmer senden ihren Stand direkt aus dem Tagebuch. Du siehst ihn hier automatisch, ohne Dateien.</p>
+      <div class="jy-teilnehmer" id="jyTeilnehmer" style="margin-bottom:.8rem"></div>
+      <details class="bt-klapp"><summary>Datei laden (Paket ohne Internet oder Bewertung eines anderen Jury-Mitglieds)</summary>
       <div class="jy-ablage" id="jyAblage">
-        <p style="margin:0 0 .6rem">Battle-Pakete (.json) der Teilnehmer hierher ziehen oder auswählen. Auch Bewertungs-Dateien anderer Jury-Mitglieder kannst du hier laden.</p>
+        <p style="margin:0 0 .6rem">Battle-Pakete oder Bewertungs-Dateien (.json) hierher ziehen oder auswählen.</p>
         <label class="teilen-knopf tb-fotoknopf">📂 Dateien wählen<input id="jyDatei" type="file" accept="application/json,.json" multiple hidden></label>
         <p class="teilen-info" id="jyInfo" aria-live="polite" style="margin:.6rem 0 0"></p>
       </div>
-      <div class="jy-teilnehmer" id="jyTeilnehmer" style="margin-top:.8rem"></div>
-      <p style="margin:.8rem 0 0"><button type="button" class="zuruecksetzen" id="jyLeeren">🗑 Pakete von diesem Gerät löschen</button></p>
-      <p class="ideal" style="font-size:.85rem;margin:.6rem 0 0">Jedes Paket wird beim Laden geprüft: Prüfsumme, Prüfwert jedes Fotos, Server-Siegel jeder Woche und jedes Fotos, Kette der Wochen. Mehrere Pakete eines Teilnehmers werden zusammengeführt. Ändert sich eine versiegelte Woche zwischen zwei Paketen, steht das bei den Hinweisen. Alles bleibt in diesem Browser.</p>
+      <p style="margin:.8rem 0 0"><button type="button" class="zuruecksetzen" id="jyLeeren">🗑 Geladene Dateien von diesem Gerät löschen</button></p>
+      </details>
+      <p class="ideal" style="font-size:.85rem;margin:.6rem 0 0">Jedes Paket wird geprüft: Prüfsumme, Prüfwert jedes Fotos, Server-Siegel jeder Woche und jedes Fotos, Kette der Wochen. Mehrere Pakete eines Teilnehmers werden zusammengeführt. Ändert sich eine versiegelte Woche zwischen zwei Paketen, steht das bei den Hinweisen. Alles bleibt in diesem Browser.</p>
     </section>
 
     <section class="card jy-nur" hidden>
@@ -86,7 +90,7 @@
         <p style="margin:.6rem 0 0"><button type="button" class="zuruecksetzen" id="jyStandard">Standard wiederherstellen</button></p>
       </details>
       <details class="bt-klapp"><summary>👥 Bewertungen der Jury zusammenführen</summary>
-        <p class="ideal">Bewertet jedes Jury-Mitglied auf dem eigenen Handy? Dann schickt jeder seine Bewertungs-Datei an eine Person. Die lädt alle Dateien oben bei „Battle-Pakete laden“. Es zählt der Durchschnitt. Jede Datei ist vom Server mit dem Jury-Platz unterschrieben. Dateien ohne gültige Unterschrift werden nicht übernommen.</p>
+        <p class="ideal">Bewertet jedes Jury-Mitglied auf dem eigenen Handy? Dann schickt jeder seine Bewertungs-Datei an eine Person. Die lädt alle Dateien oben bei „Datei laden“. Es zählt der Durchschnitt. Jede Datei ist vom Server mit dem Jury-Platz unterschrieben. Dateien ohne gültige Unterschrift werden nicht übernommen.</p>
         <p class="ideal" id="jyJuroren"></p>
         <p style="margin:0"><button type="button" class="teilen-knopf" id="jyExport">⬇ Meine Bewertung als Datei</button></p>
       </details>
@@ -99,8 +103,8 @@
     </section>
     </div>
     </div>
-    <script src="battle-kern.js?v=3"></script>
-    <script src="battle-jury.js?v=3"></script>
+    <script src="battle-kern.js?v=6"></script>
+    <script src="battle-jury.js?v=6"></script>
 
     <section class="card passende">
       <h2>Direkt ausrechnen</h2>

@@ -21,7 +21,9 @@
   const vpdBerechnen = (temp, rf, versatz) => temp == null || rf == null ? null : Math.max(0, svp(temp - (versatz ?? 2)) - svp(temp) * rf / 100);
 
   // ---------- Speicher ----------
-  const KEY = "grow-rechner:tagebuch2", ALT = "grow-rechner:tagebuch", AKTIV = "grow-rechner:tagebuch2-aktiv";
+  // Demo (tagebuch.html?demo, battle-demo.js): eigener Speicher, echte Daten bleiben unberührt
+  const DEMO = !EN && /[?&]demo\b/.test(location.search);
+  const KEY = DEMO ? "gr-demo:tagebuch2" : "grow-rechner:tagebuch2", ALT = "grow-rechner:tagebuch", AKTIV = DEMO ? "gr-demo:tagebuch2-aktiv" : "grow-rechner:tagebuch2-aktiv";
   let D;
   function laden() {
     try { D = JSON.parse(localStorage.getItem(KEY)); } catch (e) { D = null; }
@@ -31,7 +33,7 @@
     D.grows.forEach(g => { g.genetik = String(g.genetik || ""); g.name = String(g.name || "Grow"); g.start = g.start || heuteISO(); });   // robust gegen unvollständige Daten
     D.genetiken = Array.isArray(D.genetiken) ? D.genetiken : [];
     // Einmalige Übernahme aus dem alten Tagebuch
-    if (!D.grows.length) {
+    if (!D.grows.length && !DEMO) {
       let alt = [];
       try { alt = JSON.parse(localStorage.getItem(ALT) || "[]"); } catch (e) {}
       if (alt.length) {
@@ -58,7 +60,7 @@
     if (dbVersprechen) return dbVersprechen;
     dbVersprechen = new Promise((ok, fehler) => {
       if (!window.indexedDB) return fehler(new Error("kein IndexedDB"));
-      const r = indexedDB.open("grow-rechner-fotos", 1);
+      const r = indexedDB.open(DEMO ? "grow-rechner-demo-fotos" : "grow-rechner-fotos", 1);
       r.onupgradeneeded = () => r.result.createObjectStore("fotos");
       r.onsuccess = () => ok(r.result);
       r.onerror = () => fehler(r.error);
@@ -808,7 +810,7 @@
     D.eintraege.push(neu); speichern(); alles();
     return true;
   }
-  window.TAGEBUCH = { grow, eintraegeVon, fotoLaden, fotoSpeichern, fotoLoeschen, tageSeit, daten: () => D, eintragHinzufuegen, speichern, alles, pflanzeFilter: f => { pflanzeFilter = f || ""; listeZeichnen(); } };
+  window.TAGEBUCH = { demo: DEMO, grow, eintraegeVon, fotoLaden, fotoSpeichern, fotoLoeschen, tageSeit, daten: () => D, eintragHinzufuegen, speichern, alles, pflanzeFilter: f => { pflanzeFilter = f || ""; listeZeichnen(); } };
   if (/^#sorte=/.test(location.hash)) {
     const lid = decodeURIComponent(location.hash.slice(7));
     if (LEX[lid]) { $("lexSuche").value = LEX[lid][0]; lexZeigen(lid); setTimeout(() => $("genetikKarte").scrollIntoView({ block: "start" }), 50); }

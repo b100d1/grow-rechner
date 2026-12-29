@@ -110,7 +110,7 @@
   const r2 = v => v == null || v === "" || isNaN(v) ? null : Math.round(Number(v) * 100) / 100;
   function eintragKanon(e) {
     return { id: String(e.id), datum: e.datum, temp: r2(e.temp), rf: r2(e.rf), ec: r2(e.ec), ph: r2(e.ph), ppfd: r2(e.ppfd), wasser: r2(e.wasser),
-      notiz: String(e.notiz || "").slice(0, 2000), erstellt: e.erstellt || null,
+      notiz: String(e.notiz || "").slice(0, 2000), erstellt: e.erstellt || null, geaendert: e.geaendert || null,
       foto: e.battle ? { art: e.battle.art, auf: e.battle.auf || null, quelle: e.battle.quelle || "", h: e.battle.h || null } : null };
   }
   function wocheInhalt(g, eintraege, w, vorH) {
@@ -135,8 +135,8 @@
   async function paketPruefen(p) {
     const fehler = [], hinweise = [];
     if (!p || p.format !== "grow-rechner-battle" || p.v !== 1 || !Array.isArray(p.wochen)) throw new Error("Kein Battle-Paket");
-    // Prüfergebnisse (pr, _pr) hängen nach dem Prüfen am Paket, gehören aber nicht zur Prüfsumme
-    const sauber = JSON.parse(JSON.stringify(p, (k, v) => (k === "pr" || k === "_pr" ? undefined : v)));
+    // Prüfergebnisse (pr, _…) hängen nach dem Prüfen am Paket, gehören aber nicht zur Prüfsumme
+    const sauber = JSON.parse(JSON.stringify(p, (k, v) => (k === "pr" || k.startsWith("_") ? undefined : v)));   // _server, _empfangen, _pr: nur intern
     const { pruefsumme, ...rest } = sauber;
     const summeOk = pruefsumme === await sha(kanon(rest));
     if (!summeOk) fehler.push("Prüfsumme stimmt nicht: Die Datei wurde nach dem Erstellen verändert oder ist beschädigt.");

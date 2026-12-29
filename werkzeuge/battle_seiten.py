@@ -15,7 +15,7 @@ from infoseiten import seite, ROOT
 
 SICHTBAR = False
 NOINDEX = '\n  <meta name="robots" content="noindex, follow">'
-CSS = '\n  <link rel="stylesheet" href="battle.css?v=2">'
+CSS = '\n  <link rel="stylesheet" href="battle.css?v=4">'
 
 
 def kopf_anpassen(html, noindex):
@@ -30,7 +30,7 @@ SCHRITTE = [
     ("Zettel drucken und Erinnerung holen", "Mit „Zettel drucken“ bekommst du für jede Woche einen Zettel mit deiner Startnummer. Mit „Erinnerung in den Kalender“ meldet sich dein Handy am vorletzten Tag jeder Battle-Woche. Hast du die Push-Nachricht vom Grow-Guide an, steht die Battle-Erinnerung auch dort drin."),
     ("Jede Woche fotografieren", "Tipp auf „📷 Aufnehmen“. Die Kamera zeigt einen Rahmen und das Foto der Vorwoche als Geisterbild. So stimmen Abstand und Winkel jede Woche. Zettel mit Nummer und Datum ins Bild, weißes Licht, kein Filter. Pflicht: ganze Pflanze von vorn und ein Blatt von oben, ab der Blüte dazu dieselbe Hauptblüte ganz nah."),
     ("Tagebuch führen", "Mindestens ein Eintrag pro Woche: gegossen, Beobachtung, Klima. Fehlt eine Woche, gibt es 1 Punkt Abzug. Hake jede Woche „nur mit Wasser gegossen“ an. Das einmalige Top-Dressing trägst du mit Datum, Inhalt und Menge im Battle-Bereich ein."),
-    ("Battle-Paket schicken", "Nach jeder Woche tippst du auf „📦 Battle-Paket für die Jury“. Es entsteht eine Datei mit deinen Fotos, Werten, Zeitstempeln und Siegeln. Die schickst du an die Veranstalter, zum Beispiel per WhatsApp oder Mail."),
+    ("An die Jury senden", "Tipp auf „☁️ An die Jury senden“, trag einmal deinen Teilnehmer-Code von den Veranstaltern ein und bestätige. Ab dann geht jedes neue Foto und jede fertige Woche automatisch zur Jury. Ohne Internet kannst du den Stand auch als Datei speichern und verschicken."),
     ("Sichern", "Deine Daten liegen nur auf deinem Handy. Mach im Battle jede Woche eine Sicherung („💾 Sicherung“) und leg die Datei in deine Cloud. So geht nichts verloren, auch nicht bei einem neuen Handy."),
 ]
 
@@ -51,7 +51,7 @@ def info_inhalt():
       <h2>Worum es geht</h2>
       <p>Beim <b>Living Soil Battle 2027 „Back to the Roots“</b> wachsen bis zu 15 Pflanzen in lebendiger Erde um die Wette, nur mit Wasser. Start ist im Mai 2027. Veranstalter sind @mellow.liquid, @kingkonggrow_systems und @t_p_mystery_grow_shop. Eine Jury mit bis zu 10 Personen bewertet Wachstum, Gesundheit und die Blüten.</p>
       <p>Pflicht für alle Teilnehmer ist ein vollständiges Grow-Tagebuch hier beim Grow-Rechner. Damit das einfach geht, hat das Tagebuch einen <b>Battle-Modus</b>. Er zeigt dir jede Woche, was noch fehlt, hilft dir beim immer gleichen Foto und macht das Paket für die Jury.</p>
-      <p style="margin-bottom:0"><a class="teilen-knopf" href="tagebuch.html">🏆 Zum Grow-Tagebuch</a></p>
+      <p style="margin-bottom:0;display:flex;gap:.6rem;flex-wrap:wrap"><a class="teilen-knopf" href="tagebuch.html">🏆 Zum Grow-Tagebuch</a><a class="zuruecksetzen" href="tagebuch.html?demo">🎬 Demo für Teilnehmer</a><a class="zuruecksetzen" href="battle-jury.html?demo">🎬 Demo für die Jury</a></p>
     </section>
 
     <section class="card">
@@ -85,13 +85,20 @@ def info_inhalt():
     </section>
 
     <section class="card">
+      <h2>Erst mal ausprobieren: die Demo</h2>
+      <p>Mit Beispieldaten, ohne Code, dein echtes Tagebuch bleibt unberührt:</p>
+      <ul><li><a href="tagebuch.html?demo">Demo für Teilnehmer</a>: Nr. 07 mitten im Battle, mit Aufgabenliste, Wochen, Kamera-Hilfe und Battle-Story.</li>
+      <li><a href="battle-jury.html?demo">Demo für die Jury</a>: drei Beispiel-Teilnehmer, Vergleich, Bewertung und Rangliste.</li></ul>
+    </section>
+
+    <section class="card">
       <h2>Für die Jury</h2>
       <p style="margin-bottom:0">Die Jury lädt die Battle-Pakete auf der <a href="battle-jury.html">Jury-Seite</a>. Dort kommt nur rein, wer einen persönlichen Zugangscode von den Veranstaltern hat. Jede Bewertung ist mit dem Jury-Platz unterschrieben, gefälschte Bewertungen werden abgelehnt. Dort prüft sie Siegel und Prüfsummen, vergleicht alle Teilnehmer nebeneinander in derselben Woche und Ansicht, vergibt Punkte und erstellt die Rangliste als Bild für Instagram oder als PDF.</p>
     </section>
 
     <section class="card">
       <h2>Deine Daten</h2>
-      <p style="margin-bottom:0">Dein Tagebuch bleibt auf deinem Handy. An unseren Siegel-Server geht nur der Prüfwert eines Fotos oder einer Woche, nie das Foto, kein Name, keine Notiz. Gespeichert wird dort nichts. Das Battle-Paket verschickst nur du selbst, an wen du willst. Mehr dazu im <a href="datenschutz.html#battle">Datenschutz</a>.</p>
+      <p style="margin-bottom:0">Dein Tagebuch bleibt auf deinem Handy. Für das Siegel geht nur der Prüfwert eines Fotos oder einer Woche an unseren Server. Erst wenn du auf „An die Jury senden“ tippst und einwilligst, speichern wir deinen Battle-Stand mit Fotos, damit die Jury ihn sieht. Nur die Jury kommt mit ihrem Zugangscode daran. Alles wird 60 Tage nach Battle-Ende automatisch gelöscht, auf Wunsch sofort. Mehr dazu im <a href="datenschutz.html#battle">Datenschutz</a>.</p>
     </section>'''
 
 
@@ -100,7 +107,8 @@ INFO_FAQ = [
     ("Was passiert, wenn ich ein Foto vergesse?", "Das Tagebuch zeigt dir vor dem Wochenende, was noch fehlt, und erinnert dich. Ist die Woche vorbei, kannst du kein Foto mehr für diese Woche nachreichen. Fehlt das Foto für eine Wertungsrunde, gibt es dort 0 Punkte."),
     ("Kann ich ein Foto neu machen?", "Ja, während die Woche läuft. Es zählt immer das neueste Foto der Woche. Das alte bleibt im Tagebuch, du kannst es löschen."),
     ("Mein Handy war offline. Ist das schlimm?", "Nein. Das Siegel holt das Tagebuch nach, sobald du wieder online bist. Die Jury sieht dann eine etwas spätere Siegel-Zeit. Ein paar Stunden oder ein Tag sind kein Problem."),
-    ("Wie bekommt die Jury meine Daten?", "Du tippst nach jeder Woche auf „Battle-Paket für die Jury“ und schickst die Datei an die Veranstalter. Ohne dich geht nichts raus."),
+    ("Wie bekommt die Jury meine Daten?", "Mit deinem Teilnehmer-Code sendest du deinen Stand direkt an die Jury, auf Wunsch automatisch. Ohne deine Einwilligung geht nichts raus. Ohne Internet geht es auch als Datei."),
+    ("Wo bekomme ich den Teilnehmer-Code?", "Von den Veranstaltern. Jede Startnummer hat einen eigenen Code. Damit kann niemand unter deiner Nummer etwas senden."),
     ("Was ist, wenn mein Handy kaputt geht?", "Darum die wöchentliche Sicherung. Mit der Sicherungsdatei holst du auf dem neuen Handy unter Datensicherung alles zurück, auch die Fotos und Siegel."),
     ("Kann ich mehrere Pflanzen im Battle haben?", "Der Battle-Modus gilt für einen Grow. Hast du laut Regelwerk mehrere Battle-Pflanzen, leg für jede einen eigenen Grow an."),
 ]
@@ -120,15 +128,19 @@ JURY_INHALT = '''
     <div id="jyBereich" hidden>
     <p class="jy-angemeldet" id="jyWer"></p>
     <section class="card">
-      <h2>1. Battle-Pakete laden <small class="ideal" id="jyAnzahl" style="font-size:.9rem"></small></h2>
+      <h2>1. Teilnehmer <small class="ideal" id="jyAnzahl" style="font-size:.9rem"></small></h2>
+      <p class="jy-serverzeile"><span id="jyServer"></span><button type="button" class="zuruecksetzen" id="jyNeu">🔄 Neu laden</button></p>
+      <p class="ideal" style="margin:.3rem 0 .8rem">Die Teilnehmer senden ihren Stand direkt aus dem Tagebuch. Du siehst ihn hier automatisch, ohne Dateien.</p>
+      <div class="jy-teilnehmer" id="jyTeilnehmer" style="margin-bottom:.8rem"></div>
+      <details class="bt-klapp"><summary>Datei laden (Paket ohne Internet oder Bewertung eines anderen Jury-Mitglieds)</summary>
       <div class="jy-ablage" id="jyAblage">
-        <p style="margin:0 0 .6rem">Battle-Pakete (.json) der Teilnehmer hierher ziehen oder auswählen. Auch Bewertungs-Dateien anderer Jury-Mitglieder kannst du hier laden.</p>
+        <p style="margin:0 0 .6rem">Battle-Pakete oder Bewertungs-Dateien (.json) hierher ziehen oder auswählen.</p>
         <label class="teilen-knopf tb-fotoknopf">📂 Dateien wählen<input id="jyDatei" type="file" accept="application/json,.json" multiple hidden></label>
         <p class="teilen-info" id="jyInfo" aria-live="polite" style="margin:.6rem 0 0"></p>
       </div>
-      <div class="jy-teilnehmer" id="jyTeilnehmer" style="margin-top:.8rem"></div>
-      <p style="margin:.8rem 0 0"><button type="button" class="zuruecksetzen" id="jyLeeren">🗑 Pakete von diesem Gerät löschen</button></p>
-      <p class="ideal" style="font-size:.85rem;margin:.6rem 0 0">Jedes Paket wird beim Laden geprüft: Prüfsumme, Prüfwert jedes Fotos, Server-Siegel jeder Woche und jedes Fotos, Kette der Wochen. Mehrere Pakete eines Teilnehmers werden zusammengeführt. Ändert sich eine versiegelte Woche zwischen zwei Paketen, steht das bei den Hinweisen. Alles bleibt in diesem Browser.</p>
+      <p style="margin:.8rem 0 0"><button type="button" class="zuruecksetzen" id="jyLeeren">🗑 Geladene Dateien von diesem Gerät löschen</button></p>
+      </details>
+      <p class="ideal" style="font-size:.85rem;margin:.6rem 0 0">Jedes Paket wird geprüft: Prüfsumme, Prüfwert jedes Fotos, Server-Siegel jeder Woche und jedes Fotos, Kette der Wochen. Mehrere Pakete eines Teilnehmers werden zusammengeführt. Ändert sich eine versiegelte Woche zwischen zwei Paketen, steht das bei den Hinweisen. Alles bleibt in diesem Browser.</p>
     </section>
 
     <section class="card jy-nur" hidden>
@@ -156,7 +168,7 @@ JURY_INHALT = '''
         <p style="margin:.6rem 0 0"><button type="button" class="zuruecksetzen" id="jyStandard">Standard wiederherstellen</button></p>
       </details>
       <details class="bt-klapp"><summary>👥 Bewertungen der Jury zusammenführen</summary>
-        <p class="ideal">Bewertet jedes Jury-Mitglied auf dem eigenen Handy? Dann schickt jeder seine Bewertungs-Datei an eine Person. Die lädt alle Dateien oben bei „Battle-Pakete laden“. Es zählt der Durchschnitt. Jede Datei ist vom Server mit dem Jury-Platz unterschrieben. Dateien ohne gültige Unterschrift werden nicht übernommen.</p>
+        <p class="ideal">Bewertet jedes Jury-Mitglied auf dem eigenen Handy? Dann schickt jeder seine Bewertungs-Datei an eine Person. Die lädt alle Dateien oben bei „Datei laden“. Es zählt der Durchschnitt. Jede Datei ist vom Server mit dem Jury-Platz unterschrieben. Dateien ohne gültige Unterschrift werden nicht übernommen.</p>
         <p class="ideal" id="jyJuroren"></p>
         <p style="margin:0"><button type="button" class="teilen-knopf" id="jyExport">⬇ Meine Bewertung als Datei</button></p>
       </details>
@@ -169,8 +181,8 @@ JURY_INHALT = '''
     </section>
     </div>
     </div>
-    <script src="battle-kern.js?v=3"></script>
-    <script src="battle-jury.js?v=3"></script>'''
+    <script src="battle-kern.js?v=6"></script>
+    <script src="battle-jury.js?v=6"></script>'''
 
 SEITEN = [
     dict(datei="living-soil-battle.html", lang="de", bild="index", og_typ="article",
@@ -182,7 +194,7 @@ SEITEN = [
     dict(datei="battle-jury.html", lang="de", bild="index", og_typ="website",
          titel="Battle-Jury: Pakete prüfen, vergleichen und bewerten",
          beschreibung="Jury-Werkzeug für Grow-Battles: Battle-Pakete aus dem Grow-Tagebuch laden, Siegel prüfen, alle Teilnehmer nebeneinander vergleichen, Punkte vergeben, Rangliste als Bild oder PDF.",
-         h1="Battle-Jury", intro="Pakete der Teilnehmer laden, prüfen, nebeneinander vergleichen und bewerten. Alles bleibt in diesem Browser.",
+         h1="Battle-Jury", intro="Den Stand aller Teilnehmer sehen, prüfen, nebeneinander vergleichen und bewerten. Nur mit persönlichem Zugangscode.",
          inhalt=JURY_INHALT, noindex=True,
          links=[("living-soil-battle.html", "So funktioniert der Battle-Modus", "Die Anleitung für Teilnehmer.")]),
 ]
