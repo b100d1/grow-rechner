@@ -1,0 +1,7 @@
+# Cloudflare Worker „Siegel“ für den Battle-Modus im Grow-Tagebuch
+# Unterschreibt nur einen Prüfwert (SHA-256) mit Serverzeit. Speichert nichts, keine Datenbank, keine Logs.
+name = "grow-rechner-siegel"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+# Secret: SIEGEL_PRIVAT (privater ECDSA-P-256-Schlüssel als JWK). Öffentlicher Schlüssel steht in battle-kern.js.

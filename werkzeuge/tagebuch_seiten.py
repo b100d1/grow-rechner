@@ -76,6 +76,11 @@ for _l in S: S[_l].update(TX[_l])
 S["de"]["faq"].append(("Wie funktioniert der Stammbaum?", "In der Genetik-Bibliothek legst du Sorten, ausgewählte Phenos, Mutterpflanzen und eigene Kreuzungen an und gibst jeweils an, wovon sie abstammen. Bei einer Kreuzung wählst du Mutter und Vater sowie die Generation (F1, F2, S1, BX …). Der Stammbaum zeigt dann alle Vorfahren über mehrere Generationen, dazu die Nachkommen und alle Grows mit dieser Genetik."))
 S["en"]["faq"].append(("How does the family tree work?", "In the strain library you add strains, selected phenos, mother plants and your own crosses, each with what it comes from. For a cross you pick mother, father and generation (F1, F2, S1, BX …). The family tree then shows all ancestors across several generations, plus offspring and every grow with that strain."))
 
+# Battle-Modus (nur Deutsch, der Battle ist nur für Deutschland): battle-kern.js, battle.js, battle.css
+BATTLE_KARTE = '<section class="card nur-grow" id="battleKarte" data-reiter="heute" hidden></section>\n\n    '
+BATTLE_JS = '<script src="battle-kern.js?v=1"></script>\n  <script src="battle.js?v=1"></script>\n  '
+BATTLE_CSS = '\n  <link rel="stylesheet" href="battle.css?v=1">'
+
 def seite(s):
     p = s["p"]; en = s["lang"] == "en"
     url = f"https://grow-rechner.com/{s['datei']}"
@@ -109,7 +114,7 @@ def seite(s):
   <link rel="icon" href="{p}favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
   <link rel="manifest" href="{p}manifest.webmanifest">
-  <meta name="theme-color" content="#2f5e3b">
+  <meta name="theme-color" content="#2f5e3b">{'' if en else BATTLE_CSS}
 </head>
 <body>
   <nav class="kopfleiste" aria-label="{"Main" if en else "Hauptmenü"}">
@@ -151,7 +156,7 @@ def seite(s):
       <p style="margin:1rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center"><a class="teilen-knopf" href="{"today.html" if en else "heute.html"}#ggVerwalten">🏁 {"End grow (harvested or cancelled)" if en else "Grow beenden (geerntet oder abgebrochen)"}</a> <button type="button" class="zuruecksetzen" id="gLoeschen">🗑 {s["loeschen"]}</button></p>
     </section>
 
-    <section class="card nur-grow" data-reiter="heute">
+    {'' if en else BATTLE_KARTE}<section class="card nur-grow" data-reiter="heute">
       <h2>{s["k_eintrag"]} <small class="ideal" id="ePhase" style="font-size:.9rem;font-weight:600"></small></h2>
       <div class="eingaben tb-form">
         <div><label for="eDatum">{s["l_datum"]}</label><input id="eDatum" type="date"></div>
@@ -388,7 +393,7 @@ def seite(s):
   <script src="{p}grow-teilen.js?v=1"></script>
   <script src="{p}qrcode.js"></script>
   <script src="{p}nfc-topf.js?v=1"></script>
-  <script src="{p}tagebuch.js?v=16"></script>
+  <script src="{p}tagebuch.js?v=17"></script>
   <script src="{p}tagebuch-extras.js?v=1"></script>
   <script src="{p}zeitraffer.js?v=1"></script>
   <script src="{p}grow-jahr.js?v=1"></script>
@@ -398,7 +403,7 @@ def seite(s):
   <script src="{p}sprach-eintrag.js?v=1"></script>
   <script src="{p}lockout.js?v=1"></script>
   <script src="{p}tagebuch-ordnung.js?v=2"></script>
-  <script src="{p}tagebuch-reiter.js?v=1"></script>
+  {'' if en else BATTLE_JS}<script src="{p}tagebuch-reiter.js?v=1"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}}'></script>
   <script src="{p}menue.js?v=52"></script>
 </body>

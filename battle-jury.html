@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- GROW-RECHNER – Info-Seite (erzeugt mit werkzeuge/infoseiten.py – dort ändern) -->
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <title>Battle-Jury: Pakete prüfen, vergleichen und bewerten | Grow-Rechner</title>
+  <meta name="description" content="Jury-Werkzeug für Grow-Battles: Battle-Pakete aus dem Grow-Tagebuch laden, Siegel prüfen, alle Teilnehmer nebeneinander vergleichen, Punkte vergeben, Rangliste als Bild oder PDF.">
+  <link rel="canonical" href="https://grow-rechner.com/battle-jury.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Grow-Rechner">
+  <meta property="og:title" content="Battle-Jury: Pakete prüfen, vergleichen und bewerten">
+  <meta property="og:description" content="Jury-Werkzeug für Grow-Battles: Battle-Pakete aus dem Grow-Tagebuch laden, Siegel prüfen, alle Teilnehmer nebeneinander vergleichen, Punkte vergeben, Rangliste als Bild oder PDF.">
+  <meta property="og:url" content="https://grow-rechner.com/battle-jury.html">
+  <meta property="og:image" content="https://grow-rechner.com/vorschau/index.jpg?v=4">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css?v=35">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2f5e3b">
+  <link rel="stylesheet" href="battle.css?v=1">
+</head>
+
+<body>
+  <nav class="kopfleiste" aria-label="Hauptmenü">
+    <a class="marke" href="./"><svg class="marke-zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span>Grow-Rechner</span></a>
+    <div class="nav-links sprache"><a href="setup-planer.html">Setup-Planer</a><a href="mein-grow.html">Mein Grow</a><a href="diagnose.html">Diagnose</a><a href="ratgeber.html">Ratgeber</a></div>
+  </nav>
+  <header>
+    <h1>Battle-Jury</h1>
+    <p>Pakete der Teilnehmer laden, prüfen, nebeneinander vergleichen und bewerten. Alles bleibt in diesem Browser.</p>
+  </header>
+
+  <main>
+    <div id="jury">
+    <section class="card">
+      <h2>1. Battle-Pakete laden <small class="ideal" id="jyAnzahl" style="font-size:.9rem"></small></h2>
+      <div class="jy-ablage" id="jyAblage">
+        <p style="margin:0 0 .6rem">Battle-Pakete (.json) der Teilnehmer hierher ziehen oder auswählen. Auch Bewertungs-Dateien anderer Jury-Mitglieder kannst du hier laden.</p>
+        <label class="teilen-knopf tb-fotoknopf">📂 Dateien wählen<input id="jyDatei" type="file" accept="application/json,.json" multiple hidden></label>
+        <p class="teilen-info" id="jyInfo" aria-live="polite" style="margin:.6rem 0 0"></p>
+      </div>
+      <div class="jy-teilnehmer" id="jyTeilnehmer" style="margin-top:.8rem"></div>
+      <p style="margin:.8rem 0 0"><button type="button" class="zuruecksetzen" id="jyLeeren">🗑 Pakete von diesem Gerät löschen</button></p>
+      <p class="ideal" style="font-size:.85rem;margin:.6rem 0 0">Jedes Paket wird beim Laden geprüft: Prüfsumme, Prüfwert jedes Fotos, Server-Siegel jeder Woche und jedes Fotos, Kette der Wochen. Mehrere Pakete eines Teilnehmers werden zusammengeführt. Ändert sich eine versiegelte Woche zwischen zwei Paketen, steht das bei den Hinweisen. Alles bleibt in diesem Browser.</p>
+    </section>
+
+    <section class="card jy-nur" hidden>
+      <h2>2. Nebeneinander vergleichen</h2>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:end;margin-bottom:.8rem">
+        <div><label for="jyWoche">Woche</label><select id="jyWoche" class="kein-segment"></select></div>
+        <div class="segment" id="jyArt" role="group" aria-label="Ansicht"></div>
+      </div>
+      <div class="jy-grid" id="jyVergleich"></div>
+    </section>
+
+    <section class="card jy-nur" hidden>
+      <h2>3. Bewerten</h2>
+      <div class="eingaben">
+        <div><label for="jyJuror">Dein Name (Jury)</label><input id="jyJuror" type="text" maxlength="40" placeholder="z. B. Tobi"></div>
+        <div><label for="jyRunde">Wertungsrunde</label><select id="jyRunde" class="kein-segment"></select></div>
+      </div>
+      <p class="ideal" id="jyRundeInfo" style="margin:.6rem 0"></p>
+      <div class="jy-grid" id="jyBewerten"></div>
+      <details class="bt-klapp" style="margin-top:1rem"><summary>⚙️ Wertungsrunden einstellen</summary>
+        <p class="ideal">Jede Runde ist ein Kriterium in einer bestimmten Battle-Woche. Standard: Wachstum 4 Runden (40 Punkte), Gesundheit 3 Runden (30), Bud-Porn 3 Runden (30). Die Wochen bitte mit den Veranstaltern abstimmen.</p>
+        <div class="jy-runden" id="jyRunden"></div>
+        <p class="ideal" id="jyRundenSumme" style="margin:.6rem 0"></p>
+        <label class="bt-check"><input type="checkbox" id="jyStreng"> Streng: Fehlt irgendein Pflicht-Foto der Woche, gibt es 0 Punkte (sonst nur, wenn das Foto zur Runde fehlt).</label>
+        <p style="margin:.6rem 0 0"><button type="button" class="zuruecksetzen" id="jyStandard">Standard wiederherstellen</button></p>
+      </details>
+      <details class="bt-klapp"><summary>👥 Bewertungen der Jury zusammenführen</summary>
+        <p class="ideal">Bewertet jedes Jury-Mitglied auf dem eigenen Handy? Dann schickt jeder seine Bewertungs-Datei an eine Person. Die lädt alle Dateien oben bei „Battle-Pakete laden“. Es zählt der Durchschnitt.</p>
+        <p class="ideal" id="jyJuroren"></p>
+        <p style="margin:0"><button type="button" class="teilen-knopf" id="jyExport">⬇ Meine Bewertung als Datei</button></p>
+      </details>
+    </section>
+
+    <section class="card jy-nur" hidden>
+      <h2>4. Rangliste</h2>
+      <div id="jyRangliste"></div>
+      <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin:.6rem 0 0"><button type="button" class="teilen-knopf" id="jyBild">📲 Als Bild für Instagram</button><button type="button" class="zuruecksetzen" id="jyPdf">📄 Als PDF</button></p>
+    </section>
+    </div>
+    <script src="battle-kern.js?v=1"></script>
+    <script src="battle-jury.js?v=1"></script>
+
+    <section class="card passende">
+      <h2>Direkt ausrechnen</h2>
+      <ol class="fehler-liste"><li><div><b><a href="living-soil-battle.html">So funktioniert der Battle-Modus</a></b><span>Die Anleitung für Teilnehmer.</span></div></li></ol>
+    </section>
+
+  </main>
+
+  <footer>
+    <a href="./">← Alle Rechner</a> · <a href="ratgeber.html">Alle Ratgeber</a> · <a href="ueber-mich.html">Über mich</a><br><br>
+    Grow-Rechner – Informationen für den legalen Eigenanbau gemäß Konsumcannabisgesetz (KCanG), ab 18 Jahren.<br>
+    Alle Angaben ohne Gewähr.
+    <br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="https://www.instagram.com/dergrowrechner/" target="_blank" rel="noopener">Instagram</a>
+  </footer>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
+  <script src="menue.js?v=52"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

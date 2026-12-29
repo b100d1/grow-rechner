@@ -56,7 +56,7 @@
       knopf(T.kopie, async () => { try { await navigator.clipboard.writeText(seitenUrl()); info.textContent = T.ok; } catch (e) { prompt("", seitenUrl()); } setTimeout(() => info.textContent = "", 3000); }));
     l.querySelectorAll(".teilen-knopf").forEach(b => b.classList.add("teilen-neben")); stil();
     const vor = main.querySelector(".passt-dazu") || main.querySelector(".faq");
-    vor ? main.insertBefore(box, vor) : main.appendChild(box);
+    vor ? vor.parentNode.insertBefore(box, vor) : main.appendChild(box);
   }
 
   function los() {

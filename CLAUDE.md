@@ -5,6 +5,7 @@
 - Keine Werbung für Samen, Stecklinge oder Konsum.
 - Navigation, Rechner-Übersicht (rechner.html) und Mein Bereich kommen aus werkzeuge/bereiche.py (eine Liste für alle Menüs). Neuer Rechner: dort eintragen und bereiche.py + startseite_neu.py laufen lassen.
 - Grow-Lexikon (grow-lexikon.html, en/grow-glossary.html) erzeugt werkzeuge/lexikon_seite.py. Ausrüstung vergleichen (ausruestung.html, nur DE, Partnerlinks) erzeugt werkzeuge/ausruestung_seite.py.
+- Battle-Modus (nur DE): Logik in battle-kern.js, battle.js (Tagebuch-Karte), battle-jury.js, Stil battle.css. Seiten living-soil-battle.html und battle-jury.html erzeugt werkzeuge/battle_seiten.py (SICHTBAR=False → noindex; zum Freigeben auf True setzen). Siegel-Dienst: siegel-worker/ (Cloudflare-Worker grow-rechner-siegel, Secret SIEGEL_PRIVAT, öffentlicher Schlüssel in battle-kern.js).
 - Funktions-Schalter für spätere Zusatzfunktionen: funktionen.js (heute alles frei, keine Bezahlschranke).
 - Startseiten (index.html, en/index.html) erzeugt werkzeuge/startseite_neu.py; Texte für Setup, Anfängerfehler und „Wer steckt dahinter“ stehen in werkzeuge/startseite_quelle_de.html bzw. _en.html.
 - Seiten werden mit den Python-Skripten in werkzeuge/ erzeugt (z. B. ratgeber.py für DE-Ratgeber, infoseiten.py für EN-Guides und Über-mich). Änderungen im Skript machen, nicht nur im HTML.

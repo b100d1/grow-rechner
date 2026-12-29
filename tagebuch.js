@@ -349,6 +349,8 @@
       try { const b = await verkleinern(datei); e.foto = "f-" + e.id; await fotoSpeichern(e.foto, b); }
       catch (x) { $("eInfo").textContent = t("Foto konnte nicht gespeichert werden, der Eintrag schon.", "The photo could not be saved, the entry was."); if (alt && alt.foto) e.foto = alt.foto; else delete e.foto; }
     }
+    e.erstellt = alt && alt.erstellt ? alt.erstellt : Date.now();   // Zeitstempel (Battle-Modus zeigt spätere Änderungen an)
+    if (alt) e.geaendert = Date.now();
     if (alt) D.eintraege[D.eintraege.indexOf(alt)] = e; else D.eintraege.push(e);
     if (!speichern()) return;
     if (alt) { bearbeitenEnde(); $("eInfo").textContent = t("✓ Änderung gespeichert", "✓ Changes saved"); setTimeout(() => $("eInfo").textContent = "", 2500); kurveZeichnen(); listeZeichnen(); const z = document.querySelector(`.tb-eintrag[data-id="${e.id}"]`); if (z) z.scrollIntoView({ block: "center" }); return; }
@@ -801,12 +803,12 @@
   // Eintrag von außen hinzufügen (z. B. Tageswerte vom Zeltwächter über den Fernblick), optional mit Foto
   async function eintragHinzufuegen(e, blob) {
     const g = grow(); if (!g) return false;
-    const neu = { id: id(), grow: g.id, datum: heuteISO(), temp: null, rf: null, vpd: null, ec: null, ph: null, ppfd: null, wasser: null, notiz: "", ...e };
+    const neu = { id: id(), grow: g.id, datum: heuteISO(), temp: null, rf: null, vpd: null, ec: null, ph: null, ppfd: null, wasser: null, notiz: "", erstellt: Date.now(), ...e };
     if (blob) { const key = "f" + neu.id; try { await fotoSpeichern(key, blob); neu.foto = key; } catch (x) {} }
     D.eintraege.push(neu); speichern(); alles();
     return true;
   }
-  window.TAGEBUCH = { grow, eintraegeVon, fotoLaden, tageSeit, daten: () => D, eintragHinzufuegen, speichern, alles, pflanzeFilter: f => { pflanzeFilter = f || ""; listeZeichnen(); } };
+  window.TAGEBUCH = { grow, eintraegeVon, fotoLaden, fotoSpeichern, fotoLoeschen, tageSeit, daten: () => D, eintragHinzufuegen, speichern, alles, pflanzeFilter: f => { pflanzeFilter = f || ""; listeZeichnen(); } };
   if (/^#sorte=/.test(location.hash)) {
     const lid = decodeURIComponent(location.hash.slice(7));
     if (LEX[lid]) { $("lexSuche").value = LEX[lid][0]; lexZeigen(lid); setTimeout(() => $("genetikKarte").scrollIntoView({ block: "start" }), 50); }

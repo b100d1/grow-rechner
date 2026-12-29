@@ -8,14 +8,14 @@
 // ============================================================
 importScripts("grow-guide-kern.js?v=4");
 const GUIDE_CACHE = "grow-rechner-guide";
-const CACHE = "grow-rechner-v163";
+const CACHE = "grow-rechner-v164";
 const DATEIEN = [
   "./", "index.html", "style.css", "fonts/fraunces-latin-wght-normal.woff2", "fonts/source-sans-3-latin-400-normal.woff2", "fonts/source-sans-3-latin-600-normal.woff2", "fonts/source-sans-3-latin-700-normal.woff2", "teilen.js", "ui.js", "empfehlungen.js", "duenger-vorlagen.js", "duenger-auswahl.js", "duenger-kalender.js",
   "vpd-rechner.html", "stromkosten-rechner.html", "duenger-rechner.html", "erntezeit-rechner.html",
   "licht-rechner.html", "zelt-rechner.html", "giess-rechner.html", "ec-rechner.html", "dwc-rechner.html", "dwc.js", "ertrags-rechner.html", "ertrag.js", "klima-rechner.html", "klima.js", "verein.html", "tagebuch.html", "tagebuch.js", "sorten-daten.js", "stammbaum.js", "grow-teilen.js", "grow-ansehen.js", "grow-ansehen.html", "sorten.html", "kreuzung.html", "kreuzung.js", "en/diary.html", "verein.js", "verein-kern.js", "qrcode.js", "kosten-rechner.html", "trocknungs-rechner.html", "kalender.js", "mein-grow.html", "diagnose.html", "en/my-grow.html", "en/diagnosis.html", "startseite.js", "start-v2.css", "start-v2.js", "grow-guide-kern.js", "grow-guide.js", "menue.js", "teilen-extra.js", "rechner-layout.js", "wegweiser.js", "animationen.js", "teilen-bild.js", "ueber-mich.html", "en/about.html", "en/guides.html", "wochenaufgaben.js", "grow-karte.js", "diagnose-bilder.js", "ratgeber.html", "ratgeber-growzelt-keller-winter.html", "ratgeber-wann-ernten.html", "ratgeber-bluetezeit.html", "ratgeber-growzelt-komplettset.html", "ratgeber-strom-sparen.html", "ratgeber-lichtzyklus.html", "ratgeber-autoflower-oder-photoperiodisch.html", "ratgeber-wurzelfaeule-dwc.html", "ki-foto.js", "setup-planer.html", "setup-planer.js", "en/setup-planner.html", "impressum.html", "datenschutz.html",
   "en/", "en/index.html", "en/vpd-calculator.html", "en/electricity-cost-calculator.html", "en/nutrient-calculator.html",
   "en/harvest-calculator.html", "en/light-calculator.html", "en/grow-tent-calculator.html", "en/privacy.html", "en/watering-calculator.html", "en/ec-calculator.html", "en/dwc-calculator.html", "en/grow-cost-calculator.html", "en/drying-calculator.html", "en/yield-calculator.html", "en/heating-cooling-calculator.html",
-  "heute.html", "en/today.html", "guide-push.js", "frage.html", "en/ask.html", "frage.js", "zeitraffer.js", "verein-abgabebuch.html", "abgabebuch.js", "grow-jahr.js", "licht-messen.html", "en/light-meter.html", "einheiten.js", "strompreis.js", "trichom-check.js", "zeltwaechter.js", "sprache.js", "klima-live.js", "abzeichen.js", "meine-startseite.js", "neuigkeiten.js", "ble-sensor.js", "grow-bericht.js", "ernte-countdown.js", "verein-bericht.js", "fernblick.js", "waechter-tagebuch.js", "geruch.js", "lichtleck.js", "grow-zwilling.js", "wasser.js", "autopot.js", "sprach-eintrag.js", "nfc-topf.js", "lockout.js", "tagebuch-ordnung.js", "topf-waage.js", "zelt-laut.js", "stretch.js", "zelt-wetter.js", "gelbtafel.js", "grow-profil.js", "grow-assistent.js", "grow-willkommen.js", "cockpit.js", "cockpit-ordnung.js", "zelt-jetzt.js", "plan-beenden.js", "tagebuch-reiter.js", "willkommen-tour.js", "cockpit-extras.js", "cockpit-pflanze.js", "vorrat.js", "tagebuch-extras.js", "urlaubs-check.js", "urlaubs-check.html", "en/vacation-check.html", "datensicherung.js", "datensicherung-seite.js", "eigene-aufgaben.js", "berechnungen.js", "datensicherung.html", "en/backup.html", "grow-starten.html", "en/start-grow.html", "gelbtafel-zaehler.html", "en/sticky-trap-counter.html", "zelt-wetter.html", "en/tent-weather.html", "stretch-rechner.html", "en/stretch-calculator.html", "topf-waage.html", "zelt-lautstaerke.html", "en/pot-weight.html", "en/tent-noise.html", "leitstand.js", "geruchs-ampel.html", "lichtleck-scanner.html", "vereins-leitstand.html", "en/smell-forecast.html", "en/light-leak-scanner.html", "fernblick.html", "en/remote-view.html", "strompreis-lichtplan.html", "trichom-check.html", "zeltwaechter.html", "sprachsteuerung.html", "klima-live.html", "en/electricity-price-light-schedule.html", "en/trichome-check.html", "en/tent-guard.html", "en/voice-assistant.html", "en/live-climate.html", "licht-messen.js", "favicon.svg", "favicon-32.png", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "manifest.webmanifest", "rechner.html", "en/calculators.html", "mein-bereich.html", "en/my-area.html", "mein-bereich.js", "projekte.js", "cockpit-verlauf.js", "plan-kalender.js", "diagnose-tagebuch.js", "grow-lexikon.html", "en/grow-glossary.html", "funktionen.js", "ausruestung.js", "ausruestung.html"
+  "heute.html", "en/today.html", "guide-push.js", "frage.html", "en/ask.html", "frage.js", "zeitraffer.js", "verein-abgabebuch.html", "abgabebuch.js", "grow-jahr.js", "licht-messen.html", "en/light-meter.html", "einheiten.js", "strompreis.js", "trichom-check.js", "zeltwaechter.js", "sprache.js", "klima-live.js", "abzeichen.js", "meine-startseite.js", "neuigkeiten.js", "ble-sensor.js", "grow-bericht.js", "ernte-countdown.js", "verein-bericht.js", "fernblick.js", "waechter-tagebuch.js", "geruch.js", "lichtleck.js", "grow-zwilling.js", "wasser.js", "autopot.js", "sprach-eintrag.js", "nfc-topf.js", "lockout.js", "tagebuch-ordnung.js", "topf-waage.js", "zelt-laut.js", "stretch.js", "zelt-wetter.js", "gelbtafel.js", "grow-profil.js", "grow-assistent.js", "grow-willkommen.js", "cockpit.js", "cockpit-ordnung.js", "zelt-jetzt.js", "plan-beenden.js", "tagebuch-reiter.js", "willkommen-tour.js", "cockpit-extras.js", "cockpit-pflanze.js", "vorrat.js", "tagebuch-extras.js", "urlaubs-check.js", "urlaubs-check.html", "en/vacation-check.html", "datensicherung.js", "datensicherung-seite.js", "eigene-aufgaben.js", "berechnungen.js", "datensicherung.html", "en/backup.html", "grow-starten.html", "en/start-grow.html", "gelbtafel-zaehler.html", "en/sticky-trap-counter.html", "zelt-wetter.html", "en/tent-weather.html", "stretch-rechner.html", "en/stretch-calculator.html", "topf-waage.html", "zelt-lautstaerke.html", "en/pot-weight.html", "en/tent-noise.html", "leitstand.js", "geruchs-ampel.html", "lichtleck-scanner.html", "vereins-leitstand.html", "en/smell-forecast.html", "en/light-leak-scanner.html", "fernblick.html", "en/remote-view.html", "strompreis-lichtplan.html", "trichom-check.html", "zeltwaechter.html", "sprachsteuerung.html", "klima-live.html", "en/electricity-price-light-schedule.html", "en/trichome-check.html", "en/tent-guard.html", "en/voice-assistant.html", "en/live-climate.html", "licht-messen.js", "favicon.svg", "favicon-32.png", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "manifest.webmanifest", "rechner.html", "en/calculators.html", "mein-bereich.html", "en/my-area.html", "mein-bereich.js", "projekte.js", "cockpit-verlauf.js", "plan-kalender.js", "diagnose-tagebuch.js", "grow-lexikon.html", "en/grow-glossary.html", "funktionen.js", "ausruestung.js", "ausruestung.html", "battle-kern.js", "battle.js", "battle.css", "battle-jury.js", "battle-jury.html", "living-soil-battle.html"
 ];
 
 self.addEventListener("install", e => {
@@ -68,6 +68,18 @@ async function zeltZeile(en, phaseK) {
   } catch (e) { return null; }
 }
 
+async function battleZeile() {
+  try {
+    const r = await caches.match(location.origin + "/battle-stand.json", { cacheName: GUIDE_CACHE });
+    const d = r && await r.json(), jetzt = Date.now();
+    const w = d && Array.isArray(d.wochen) ? d.wochen.find(x => jetzt >= x.beginn && jetzt < x.ende) : null;
+    if (!w || (!w.fehlt && w.tagebuch) || w.ende - jetzt > 2 * 86400000) return null;
+    const rest = w.ende - jetzt < 86400000 ? "endet heute Nacht" : "endet morgen";
+    const was = [w.fehlt ? `${w.fehlt > 1 ? w.fehlt + " Fotos fehlen" : "1 Foto fehlt"}` : "", w.tagebuch ? "" : "Tagebuch-Eintrag fehlt"].filter(Boolean).join(", ");
+    return `🏆 Battle Woche ${w.w} ${rest}: ${was}`;
+  } catch (e) { return null; }
+}
+
 async function guideMeldung() {
   let daten = null;
   try { const r = await caches.match(location.origin + "/guide-daten.json", { cacheName: GUIDE_CACHE }); daten = r && await r.json(); } catch (e) {}
@@ -101,6 +113,9 @@ async function guideMeldung() {
       text = (en ? "💧 Watering day! " : "💧 Heute gießen! ") + text; offen++;
     }
   }
+  // Battle-Modus (battle.js legt battle-stand.json ab): fehlen kurz vor Wochenende Fotos oder Tagebuch, nach vorn
+  const battle = await battleZeile();
+  if (battle) { text = battle + " · " + text; offen++; }
   // Zeltwerte: Warnung nach vorn, sonst hinten anhängen
   const zelt = await zeltZeile(en, phaseK);
   if (zelt) text = zelt.warn ? zelt.text + " · " + text : text + " · " + zelt.text;
