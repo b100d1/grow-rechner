@@ -162,9 +162,9 @@
   }
 
   // ---------- Musik (Web Audio) ----------
-  function musik(buch) {
-    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
-    const ac = new AC(), ziel = ac.createMediaStreamDestination(), master = ac.createGain(); master.gain.value = .9;
+  function musik(buch, ac) {
+    if (!ac) return null;
+    const ziel = ac.createMediaStreamDestination(), master = ac.createGain(); master.gain.value = .9;
     const komp = ac.createDynamicsCompressor(); master.connect(komp); komp.connect(ziel); komp.connect(ac.destination);
     const t0 = ac.currentTime + .15, ende = t0 + buch.dauer;
     // Klangteppich: zwei leicht verstimmte Sägezähne durch ein langsam atmendes Tiefpassfilter (a-Moll, Akkordwechsel)
@@ -211,6 +211,12 @@
   knopf.addEventListener("click", async () => {
     if (!format) { box.hidden = false; box.innerHTML = `<p class="ideal">Dieser Browser kann keine Videos aufnehmen. Bitte Chrome oder Safari in der neuesten Version nutzen.</p>`; return; }
     knopf.disabled = true; box.hidden = false;
+    // Ton sofort beim Antippen starten: iPhone und Android lassen Ton nur direkt nach einem Tippen zu.
+    // Ohne laufenden Ton bricht die Aufnahme auf dem iPhone nach wenigen Sekunden ab.
+    const tonAn = $("jyFilmTon") ? $("jyFilmTon").checked : true;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    let ac = null; if (tonAn && AC) { try { ac = new AC(); ac.resume(); } catch (e) { ac = null; } }
+    let sperre = null;
     box.innerHTML = `<div class="jy-film"><canvas id="jyFilmCv" width="${W}" height="${H}"></canvas><p class="ideal" id="jyFilmInfo" aria-live="polite">Wird vorbereitet …</p></div>`;
     const info = t => { const el = $("jyFilmInfo"); if (el) el.textContent = t; };
     try {
@@ -221,26 +227,36 @@
       const buch = drehbuch(tn, rang);
       const cv = $("jyFilmCv"), k = cv.getContext("2d");
       zeichnen(k, buch, 0);
-      const ton = $("jyFilmTon") ? $("jyFilmTon").checked : true;
-      const m = ton ? musik(buch) : null;
+      if (ac) { try { await ac.resume(); } catch (e) {} if (ac.state !== "running") { ac.close(); ac = null; } }
+      const m = musik(buch, ac);
+      try { if (navigator.wakeLock) sperre = await navigator.wakeLock.request("screen"); } catch (e) {}
       const strom = cv.captureStream(FPS);
       if (m && m.spur) strom.addTrack(m.spur);
       const rec = new MediaRecorder(strom, { mimeType: format, videoBitsPerSecond: 10000000 });
       const teile = []; rec.ondataavailable = e => { if (e.data && e.data.size) teile.push(e.data); };
       const fertig = new Promise(ok => { rec.onstop = ok; });
-      rec.start(250);
-      const start = performance.now();
+      rec.start();   // ohne Zeitscheiben: eine vollständige Datei, sonst spielt Safari nur den Anfang ab
+      // Uhr des Films: steht still, solange die Seite im Hintergrund ist (Bildschirm aus, App gewechselt)
+      let z = 0, letzte = performance.now(), weg = false;
+      const sicht = async () => {
+        if (document.hidden && !weg) { weg = true; try { rec.pause(); } catch (e) {} if (m) m.ac.suspend(); }
+        else if (!document.hidden && weg) { weg = false; letzte = performance.now(); if (m) await m.ac.resume(); try { rec.resume(); } catch (e) {} try { if (navigator.wakeLock) sperre = await navigator.wakeLock.request("screen"); } catch (e) {} }
+      };
+      document.addEventListener("visibilitychange", sicht);
       await new Promise(ok => {
         const schritt = () => {
-          const z = (performance.now() - start) / 1000;
+          const jetzt = performance.now();
+          if (!weg) z += Math.min(1, (jetzt - letzte) / 1000);
+          letzte = jetzt;
           zeichnen(k, buch, Math.min(z, buch.dauer - .001));
           info(`🎬 Film läuft … ${Math.min(100, Math.round(z / buch.dauer * 100))} % · Bildschirm bitte anlassen`);
           if (z < buch.dauer) requestAnimationFrame(schritt); else ok();
         };
         requestAnimationFrame(schritt);
       });
+      document.removeEventListener("visibilitychange", sicht);
       rec.stop(); await fertig;
-      strom.getTracks().forEach(t => t.stop()); if (m) m.ac.close();
+      strom.getTracks().forEach(t => t.stop());
       tn.forEach(t => t._bilder.forEach(b => b.img.close && b.img.close()));
       const blob = new Blob(teile, { type: format.split(";")[0] });
       if (videoUrl) URL.revokeObjectURL(videoUrl);
@@ -250,11 +266,19 @@
       box.innerHTML = `<div class="jy-film"><video src="${videoUrl}" controls playsinline loop></video>
         <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin:.7rem 0 0"><button type="button" class="teilen-knopf" id="jyFilmTeilen">📲 Teilen</button><a class="zuruecksetzen" href="${videoUrl}" download="${name}">⬇ Film speichern</a></p>
         <p class="ideal" style="font-size:.85rem;margin:.5rem 0 0">${Math.round(buch.dauer)} Sekunden, ${(blob.size / 1048576).toLocaleString("de-DE", { maximumFractionDigits: 1 })} MB${endung === "webm" ? ". Dein Browser speichert WebM, Instagram nimmt das eventuell nicht. Auf dem iPhone oder in einem aktuellen Chrome kommt MP4 heraus." : "."} Bitte nur Pflanzenfotos posten, keine Personen und kein Konsum.</p></div>`;
+      const vid = box.querySelector("video");
+      vid.addEventListener("loadedmetadata", () => {
+        if (isFinite(vid.duration) && vid.duration > 0 && vid.duration < buch.dauer * .7) {
+          const h = document.createElement("p"); h.className = "ideal"; h.style.cssText = "font-size:.85rem;margin:.4rem 0 0;color:var(--warn,#f5c542)";
+          h.textContent = `⚠️ Der Film ist nur ${Math.round(vid.duration)} statt ${Math.round(buch.dauer)} Sekunden lang geworden. Bitte noch einmal erstellen, dabei den Bildschirm anlassen und die App nicht wechseln. Klappt es dann immer noch nicht: Haken bei „Mit Musik“ weg und ohne Ton versuchen.`;
+          vid.parentNode.appendChild(h);
+        }
+      }, { once: true });
       const f = new File([blob], name, { type: blob.type });
       $("jyFilmTeilen").hidden = !(navigator.canShare && navigator.canShare({ files: [f] }));
       $("jyFilmTeilen").onclick = () => navigator.share({ files: [f], title: "Bud-Porn: " + J.battleName() }).catch(() => {});
     } catch (e) { info("Der Film konnte nicht erstellt werden."); }
-    finally { knopf.disabled = false; }
+    finally { knopf.disabled = false; if (ac) ac.close().catch(() => {}); if (sperre) sperre.release().catch(() => {}); }
   });
   window.BATTLE_FILM = { drehbuch, zeichnen };
 })();
