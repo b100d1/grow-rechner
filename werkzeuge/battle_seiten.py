@@ -201,7 +201,7 @@ JURY_INHALT = '''
     </div>
     <script src="battle-kern.js?v=6"></script>
     <script src="battle-jury.js?v=7"></script>
-    <script src="battle-film.js?v=2"></script>'''
+    <script src="battle-film.js?v=3"></script>'''
 
 SEITEN = [
     dict(datei="living-soil-battle.html", lang="de", bild="index", og_typ="article",

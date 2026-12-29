@@ -162,11 +162,13 @@
   }
 
   // ---------- Musik (Web Audio) ----------
+  // ac: AudioContext (live, Ton läuft mit) oder OfflineAudioContext (Ton wird vorab fertig berechnet)
   function musik(buch, ac) {
     if (!ac) return null;
-    const ziel = ac.createMediaStreamDestination(), master = ac.createGain(); master.gain.value = .9;
-    const komp = ac.createDynamicsCompressor(); master.connect(komp); komp.connect(ziel); komp.connect(ac.destination);
-    const t0 = ac.currentTime + .15, ende = t0 + buch.dauer;
+    const live = !!ac.createMediaStreamDestination && !(window.OfflineAudioContext && ac instanceof OfflineAudioContext);
+    const ziel = live ? ac.createMediaStreamDestination() : null, master = ac.createGain(); master.gain.value = .9;
+    const komp = ac.createDynamicsCompressor(); master.connect(komp); if (ziel) komp.connect(ziel); komp.connect(ac.destination);
+    const t0 = live ? ac.currentTime + .15 : 0, ende = t0 + buch.dauer;
     // Klangteppich: zwei leicht verstimmte Sägezähne durch ein langsam atmendes Tiefpassfilter (a-Moll, Akkordwechsel)
     const pad = ac.createGain(); pad.gain.setValueAtTime(0, t0); pad.gain.linearRampToValueAtTime(.11, t0 + 3); pad.gain.setValueAtTime(.11, ende - 2.5); pad.gain.linearRampToValueAtTime(0, ende);
     const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 700; lp.Q.value = 6; lp.connect(pad); pad.connect(master);
@@ -189,7 +191,7 @@
     for (const s of buch.sz) if (s.typ === "name") whoosh(t0 + s.a - .5, .6);
     if (trommel) { for (let i = 0; i < 24; i++) { const t = t0 + trommel.a + i * (trommel.d / 24) * (1 - i / 60); const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = rauschen; f.type = "bandpass"; f.frequency.value = 900; g.gain.setValueAtTime(.08 + i * .012, t); g.gain.exponentialRampToValueAtTime(.001, t + .09); s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + .1); } }
     for (const s of buch.sz) if (s.typ === "platz") boom(t0 + s.a);
-    return { ac, spur: ziel.stream.getAudioTracks()[0], t0 };
+    return { ac, spur: ziel ? ziel.stream.getAudioTracks()[0] : null, t0 };
   }
 
   // ---------- Ablauf ----------
@@ -207,70 +209,155 @@
     }
     return tn.filter(t => t._bilder.length);
   }
+  // ---------- Weg 1: Instagram-taugliche MP4 (WebCodecs) ----------
+  // Bild für Bild berechnet (genau 30 Bilder pro Sekunde), Ton vorab fertig berechnet und als AAC kodiert,
+  // dann mit mp4-muxer.js in eine normale MP4-Datei gelegt (H.264 + AAC, Index am Anfang). Das nimmt Instagram an.
+  // Läuft nicht in Echtzeit, darum kann nichts abbrechen, auch wenn das Handy langsam ist.
+  const VCODECS = ["avc1.640028", "avc1.4d0028", "avc1.42002a", "avc1.420028"];
+  const ACFG = { codec: "mp4a.40.2", sampleRate: 48000, numberOfChannels: 2, bitrate: 192000 };
+  async function mp4Weg(tonAn) {
+    if (!window.VideoEncoder || !window.VideoFrame) return null;
+    let vcfg = null;
+    for (const c of VCODECS) {
+      const cfg = { codec: c, width: W, height: H, bitrate: 10000000, framerate: FPS, avc: { format: "avc" } };
+      try { if ((await VideoEncoder.isConfigSupported(cfg)).supported) { vcfg = cfg; break; } } catch (e) {}
+    }
+    if (!vcfg) return null;
+    let aac = false;
+    if (tonAn && window.AudioEncoder && window.AudioData && window.OfflineAudioContext) { try { aac = !!(await AudioEncoder.isConfigSupported(ACFG)).supported; } catch (e) {} }
+    if (tonAn && !aac) return null;   // Ton gewünscht, aber kein AAC möglich: lieber Weg 2 (mit Ton)
+    return { vcfg, aac };
+  }
+  let muxerLaden = null;
+  function muxerHolen() {
+    if (window.Mp4Muxer) return Promise.resolve();
+    if (!muxerLaden) muxerLaden = new Promise((ok, nein) => {
+      const s = document.createElement("script"); s.src = (knopf.ownerDocument.querySelector('script[src*="battle-film.js"]') || {}).src.replace(/battle-film\.js.*$/, "mp4-muxer.js?v=1");
+      s.onload = ok; s.onerror = nein; document.head.appendChild(s);
+    });
+    return muxerLaden;
+  }
+  async function mp4Bauen(buch, k, cv, weg, info) {
+    await muxerHolen();
+    const M = window.Mp4Muxer, ziel = new M.ArrayBufferTarget();
+    const muxer = new M.Muxer({ target: ziel, fastStart: "in-memory", firstTimestampBehavior: "offset",
+      video: { codec: "avc", width: W, height: H, frameRate: FPS },
+      audio: weg.aac ? { codec: "aac", numberOfChannels: 2, sampleRate: 48000 } : undefined });
+    let fehler = null;
+    // Ton: komplett vorab berechnen, dann in Stücken kodieren
+    if (weg.aac) {
+      info("🎵 Musik wird berechnet …");
+      const oac = new OfflineAudioContext(2, Math.ceil(buch.dauer * 48000), 48000);
+      musik(buch, oac);
+      const puffer = await oac.startRendering();
+      const aenc = new AudioEncoder({ output: (c, m) => muxer.addAudioChunk(c, m), error: e => { fehler = e; } });
+      aenc.configure(ACFG);
+      const L = puffer.getChannelData(0), R = puffer.getChannelData(1), STK = 4800;
+      for (let i = 0; i < puffer.length; i += STK) {
+        const n = Math.min(STK, puffer.length - i), d = new Float32Array(n * 2);
+        d.set(L.subarray(i, i + n), 0); d.set(R.subarray(i, i + n), n);
+        const ad = new AudioData({ format: "f32-planar", sampleRate: 48000, numberOfFrames: n, numberOfChannels: 2, timestamp: Math.round(i / 48000 * 1e6), data: d });
+        aenc.encode(ad); ad.close();
+      }
+      await aenc.flush(); aenc.close();
+    }
+    // Bild: jedes Bild genau zu seinem Zeitpunkt zeichnen und kodieren
+    const venc = new VideoEncoder({ output: (c, m) => muxer.addVideoChunk(c, m), error: e => { fehler = e; } });
+    venc.configure(weg.vcfg);
+    const N = Math.round(buch.dauer * FPS), dt = 1e6 / FPS;
+    for (let i = 0; i < N; i++) {
+      if (fehler) throw fehler;
+      zeichnen(k, buch, Math.min(i / FPS, buch.dauer - .001));
+      const fr = new VideoFrame(cv, { timestamp: Math.round(i * dt), duration: Math.round(dt) });
+      venc.encode(fr, { keyFrame: i % (FPS * 2) === 0 }); fr.close();
+      while (venc.encodeQueueSize > 4) await new Promise(ok => setTimeout(ok, 4));
+      if (i % 6 === 0) { info(`🎬 Film wird gebaut … ${Math.round(i / N * 100)} %`); await new Promise(ok => setTimeout(ok, 0)); }
+    }
+    await venc.flush(); venc.close();
+    if (fehler) throw fehler;
+    muxer.finalize();
+    return new Blob([ziel.buffer], { type: "video/mp4" });
+  }
+
+  // ---------- Weg 2: Aufnahme in Echtzeit (MediaRecorder), falls Weg 1 nicht geht ----------
+  async function aufnehmen(buch, k, cv, ac, info) {
+    let sperre = null;
+    if (ac) { try { await ac.resume(); } catch (e) {} if (ac.state !== "running") { ac.close(); ac = null; } }
+    const m = musik(buch, ac);
+    try { if (navigator.wakeLock) sperre = await navigator.wakeLock.request("screen"); } catch (e) {}
+    const strom = cv.captureStream(FPS);
+    if (m && m.spur) strom.addTrack(m.spur);
+    const rec = new MediaRecorder(strom, { mimeType: format, videoBitsPerSecond: 10000000 });
+    const teile = []; rec.ondataavailable = e => { if (e.data && e.data.size) teile.push(e.data); };
+    const fertig = new Promise(ok => { rec.onstop = ok; });
+    rec.start();   // ohne Zeitscheiben: eine vollständige Datei, sonst spielt Safari nur den Anfang ab
+    // Uhr des Films: steht still, solange die Seite im Hintergrund ist (Bildschirm aus, App gewechselt)
+    let z = 0, letzte = performance.now(), weg = false;
+    const sicht = async () => {
+      if (document.hidden && !weg) { weg = true; try { rec.pause(); } catch (e) {} if (m) m.ac.suspend(); }
+      else if (!document.hidden && weg) { weg = false; letzte = performance.now(); if (m) await m.ac.resume(); try { rec.resume(); } catch (e) {} try { if (navigator.wakeLock) sperre = await navigator.wakeLock.request("screen"); } catch (e) {} }
+    };
+    document.addEventListener("visibilitychange", sicht);
+    await new Promise(ok => {
+      const schritt = () => {
+        const jetzt = performance.now();
+        if (!weg) z += Math.min(1, (jetzt - letzte) / 1000);
+        letzte = jetzt;
+        zeichnen(k, buch, Math.min(z, buch.dauer - .001));
+        info(`🎬 Film läuft … ${Math.min(100, Math.round(z / buch.dauer * 100))} % · Bildschirm bitte anlassen`);
+        if (z < buch.dauer) requestAnimationFrame(schritt); else ok();
+      };
+      requestAnimationFrame(schritt);
+    });
+    document.removeEventListener("visibilitychange", sicht);
+    rec.stop(); await fertig;
+    strom.getTracks().forEach(t => t.stop());
+    if (sperre) sperre.release().catch(() => {});
+    return new Blob(teile, { type: format.split(";")[0] });
+  }
+
   let videoUrl = null;
   knopf.addEventListener("click", async () => {
-    if (!format) { box.hidden = false; box.innerHTML = `<p class="ideal">Dieser Browser kann keine Videos aufnehmen. Bitte Chrome oder Safari in der neuesten Version nutzen.</p>`; return; }
+    if (!format && !window.VideoEncoder) { box.hidden = false; box.innerHTML = `<p class="ideal">Dieser Browser kann keine Videos erstellen. Bitte Chrome oder Safari in der neuesten Version nutzen.</p>`; return; }
     knopf.disabled = true; box.hidden = false;
-    // Ton sofort beim Antippen starten: iPhone und Android lassen Ton nur direkt nach einem Tippen zu.
-    // Ohne laufenden Ton bricht die Aufnahme auf dem iPhone nach wenigen Sekunden ab.
+    // Für Weg 2: Ton sofort beim Antippen starten. iPhone und Android lassen Ton nur direkt nach einem Tippen zu.
     const tonAn = $("jyFilmTon") ? $("jyFilmTon").checked : true;
     const AC = window.AudioContext || window.webkitAudioContext;
     let ac = null; if (tonAn && AC) { try { ac = new AC(); ac.resume(); } catch (e) { ac = null; } }
-    let sperre = null;
     box.innerHTML = `<div class="jy-film"><canvas id="jyFilmCv" width="${W}" height="${H}"></canvas><p class="ideal" id="jyFilmInfo" aria-live="polite">Wird vorbereitet …</p></div>`;
     const info = t => { const el = $("jyFilmInfo"); if (el) el.textContent = t; };
+    let tn = [];
     try {
       await Promise.all(["900 100px Fraunces", "800 50px \"Source Sans 3\"", "700 50px \"Source Sans 3\"", "600 50px \"Source Sans 3\""].map(f => document.fonts.load(f).catch(() => {})));
-      const tn = await sammeln(info);
+      tn = await sammeln(info);
       if (!tn.length) { info("Es gibt noch keine Fotos für den Film."); return; }
       const rang = J.rangliste().filter(r => r.t._bilder && r.t._bilder.length);
       const buch = drehbuch(tn, rang);
       const cv = $("jyFilmCv"), k = cv.getContext("2d");
       zeichnen(k, buch, 0);
-      if (ac) { try { await ac.resume(); } catch (e) {} if (ac.state !== "running") { ac.close(); ac = null; } }
-      const m = musik(buch, ac);
-      try { if (navigator.wakeLock) sperre = await navigator.wakeLock.request("screen"); } catch (e) {}
-      const strom = cv.captureStream(FPS);
-      if (m && m.spur) strom.addTrack(m.spur);
-      const rec = new MediaRecorder(strom, { mimeType: format, videoBitsPerSecond: 10000000 });
-      const teile = []; rec.ondataavailable = e => { if (e.data && e.data.size) teile.push(e.data); };
-      const fertig = new Promise(ok => { rec.onstop = ok; });
-      rec.start();   // ohne Zeitscheiben: eine vollständige Datei, sonst spielt Safari nur den Anfang ab
-      // Uhr des Films: steht still, solange die Seite im Hintergrund ist (Bildschirm aus, App gewechselt)
-      let z = 0, letzte = performance.now(), weg = false;
-      const sicht = async () => {
-        if (document.hidden && !weg) { weg = true; try { rec.pause(); } catch (e) {} if (m) m.ac.suspend(); }
-        else if (!document.hidden && weg) { weg = false; letzte = performance.now(); if (m) await m.ac.resume(); try { rec.resume(); } catch (e) {} try { if (navigator.wakeLock) sperre = await navigator.wakeLock.request("screen"); } catch (e) {} }
-      };
-      document.addEventListener("visibilitychange", sicht);
-      await new Promise(ok => {
-        const schritt = () => {
-          const jetzt = performance.now();
-          if (!weg) z += Math.min(1, (jetzt - letzte) / 1000);
-          letzte = jetzt;
-          zeichnen(k, buch, Math.min(z, buch.dauer - .001));
-          info(`🎬 Film läuft … ${Math.min(100, Math.round(z / buch.dauer * 100))} % · Bildschirm bitte anlassen`);
-          if (z < buch.dauer) requestAnimationFrame(schritt); else ok();
-        };
-        requestAnimationFrame(schritt);
-      });
-      document.removeEventListener("visibilitychange", sicht);
-      rec.stop(); await fertig;
-      strom.getTracks().forEach(t => t.stop());
-      tn.forEach(t => t._bilder.forEach(b => b.img.close && b.img.close()));
-      const blob = new Blob(teile, { type: format.split(";")[0] });
+      let blob = null, insta = false, mitTon = false;
+      const weg = await mp4Weg(tonAn);
+      if (weg) { try { if (ac) { ac.close().catch(() => {}); ac = null; } blob = await mp4Bauen(buch, k, cv, weg, info); insta = true; mitTon = weg.aac; } catch (e) { blob = null; } }
+      if (!blob) {
+        if (!format) throw new Error("kein Weg");
+        if (!ac && tonAn && AC) { try { ac = new AC(); } catch (e) {} }
+        blob = await aufnehmen(buch, k, cv, ac, info); ac = null;
+      }
       if (videoUrl) URL.revokeObjectURL(videoUrl);
       videoUrl = URL.createObjectURL(blob);
-      const endung = format.startsWith("video/mp4") ? "mp4" : "webm";
+      const endung = blob.type === "video/mp4" ? "mp4" : "webm";
       const name = `bud-porn-${J.battleName().toLowerCase().replace(/[^a-z0-9äöü]+/g, "-").replace(/^-|-$/g, "")}.${endung}`;
+      const hinweis = insta ? (mitTon ? " Fertig für Instagram (MP4 mit H.264 und AAC-Ton)." : " Fertig für Instagram (MP4 mit H.264, ohne Ton).")
+        : endung === "webm" ? " Dein Browser speichert WebM, das nimmt Instagram nicht an. Bitte in einem aktuellen Chrome oder Safari erstellen."
+        : " Dein Browser kann nur die einfache Aufnahme. Falls Instagram den Film nicht richtig zeigt: in einem aktuellen Chrome oder Safari neu erstellen.";
       box.innerHTML = `<div class="jy-film"><video src="${videoUrl}" controls playsinline loop></video>
         <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin:.7rem 0 0"><button type="button" class="teilen-knopf" id="jyFilmTeilen">📲 Teilen</button><a class="zuruecksetzen" href="${videoUrl}" download="${name}">⬇ Film speichern</a></p>
-        <p class="ideal" style="font-size:.85rem;margin:.5rem 0 0">${Math.round(buch.dauer)} Sekunden, ${(blob.size / 1048576).toLocaleString("de-DE", { maximumFractionDigits: 1 })} MB${endung === "webm" ? ". Dein Browser speichert WebM, Instagram nimmt das eventuell nicht. Auf dem iPhone oder in einem aktuellen Chrome kommt MP4 heraus." : "."} Bitte nur Pflanzenfotos posten, keine Personen und kein Konsum.</p></div>`;
+        <p class="ideal" style="font-size:.85rem;margin:.5rem 0 0">${Math.round(buch.dauer)} Sekunden, ${(blob.size / 1048576).toLocaleString("de-DE", { maximumFractionDigits: 1 })} MB.${hinweis} Bitte nur Pflanzenfotos posten, keine Personen und kein Konsum.</p></div>`;
       const vid = box.querySelector("video");
       vid.addEventListener("loadedmetadata", () => {
         if (isFinite(vid.duration) && vid.duration > 0 && vid.duration < buch.dauer * .7) {
           const h = document.createElement("p"); h.className = "ideal"; h.style.cssText = "font-size:.85rem;margin:.4rem 0 0;color:var(--warn,#f5c542)";
-          h.textContent = `⚠️ Der Film ist nur ${Math.round(vid.duration)} statt ${Math.round(buch.dauer)} Sekunden lang geworden. Bitte noch einmal erstellen, dabei den Bildschirm anlassen und die App nicht wechseln. Klappt es dann immer noch nicht: Haken bei „Mit Musik“ weg und ohne Ton versuchen.`;
+          h.textContent = `⚠️ Der Film ist nur ${Math.round(vid.duration)} statt ${Math.round(buch.dauer)} Sekunden lang geworden. Bitte noch einmal erstellen, dabei den Bildschirm anlassen und die App nicht wechseln.`;
           vid.parentNode.appendChild(h);
         }
       }, { once: true });
@@ -278,7 +365,10 @@
       $("jyFilmTeilen").hidden = !(navigator.canShare && navigator.canShare({ files: [f] }));
       $("jyFilmTeilen").onclick = () => navigator.share({ files: [f], title: "Bud-Porn: " + J.battleName() }).catch(() => {});
     } catch (e) { info("Der Film konnte nicht erstellt werden."); }
-    finally { knopf.disabled = false; if (ac) ac.close().catch(() => {}); if (sperre) sperre.release().catch(() => {}); }
+    finally {
+      knopf.disabled = false; if (ac) ac.close().catch(() => {});
+      tn.forEach(t => (t._bilder || []).forEach(b => b.img.close && b.img.close()));
+    }
   });
-  window.BATTLE_FILM = { drehbuch, zeichnen };
+  window.BATTLE_FILM = { drehbuch, zeichnen, musik, mp4Weg };
 })();
