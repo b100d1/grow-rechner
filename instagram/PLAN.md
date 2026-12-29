@@ -92,7 +92,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-27 | Reel | 12 Uhr: Kurz-Reel Fermentieren im Glas, 4 Schritte (Vorgeschmack auf den Post am 29.12.) | druck/reel-kurz-fermentieren.mp4 | automatisch gepostet https://www.instagram.com/reel/DhcxoKVhGQ5/ |
 | 2026-12-28 | Beitrag | Genetik-Serie 4: Skunk #1 | instagram/26-genetik-skunk-1 | automatisch gepostet https://www.instagram.com/p/DhgDD15jewU/ |
 | 2026-12-28 | Reel | 12 Uhr: Kurz-Reel Mangel trotz Dünger? Oft ist es der pH-Wert (vom 22.12. verschoben, dort lief schon PPFD) | druck/reel-kurz-ph-wert.mp4 | automatisch gepostet https://www.instagram.com/reel/DhfWZtrNaXc/ |
-| 2026-12-29 | Beitrag | Fermentieren im Glas | instagram/35-fermentieren | geplant |
+| 2026-12-29 | Beitrag | Fermentieren im Glas | instagram/35-fermentieren | automatisch gepostet https://www.instagram.com/p/DhidjMfDyUU/ |
 | 2026-12-29 | Reel | 12 Uhr: Kurz-Reel Autoflower oder Photoperiode? 4 Unterschiede (Vorgeschmack auf den Post am 01.01.) | druck/reel-kurz-auto-photo.mp4 | automatisch gepostet https://www.instagram.com/reel/Dhh7So8zrU-/ |
 | 2026-12-30 | Beitrag | Welche Topfgröße? | instagram/36-topfgroesse | geplant |
 | 2026-12-30 | Reel | 12 Uhr: Kurz-Reel 4 Vorsätze fürs Zelt (Vorgeschmack auf den Post am 31.12.) | druck/reel-kurz-vorsaetze.mp4 | geplant |
