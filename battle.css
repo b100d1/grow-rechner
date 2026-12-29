@@ -134,3 +134,5 @@
 .bt-textknopf{font:inherit;font-size:.85rem;background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer}
 .jy-serverzeile{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin:0;font-size:.92rem}
 .bt-demo{border:2px solid #b197fc;background:linear-gradient(160deg,rgba(177,151,252,.14),rgba(155,225,93,.08)),var(--card)}
+.jy-film canvas,.jy-film video{display:block;width:100%;max-width:360px;aspect-ratio:9/16;border-radius:16px;background:#000;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.jy-filmkarte{background:linear-gradient(160deg,rgba(245,197,66,.12),rgba(177,151,252,.10)),var(--card)}

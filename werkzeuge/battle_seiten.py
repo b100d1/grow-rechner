@@ -15,7 +15,7 @@ from infoseiten import seite, ROOT
 
 SICHTBAR = False
 NOINDEX = '\n  <meta name="robots" content="noindex, follow">'
-CSS = '\n  <link rel="stylesheet" href="battle.css?v=4">'
+CSS = '\n  <link rel="stylesheet" href="battle.css?v=5">'
 
 
 def kopf_anpassen(html, noindex):
@@ -179,10 +179,19 @@ JURY_INHALT = '''
       <div id="jyRangliste"></div>
       <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin:.6rem 0 0"><button type="button" class="teilen-knopf" id="jyBild">📲 Als Bild für Instagram</button><button type="button" class="zuruecksetzen" id="jyPdf">📄 Als PDF</button></p>
     </section>
+
+    <section class="card jy-nur jy-filmkarte" hidden>
+      <h2>🎬 Bud-Porn-Film</h2>
+      <p class="ideal" style="margin-top:0">Der Film zum Battle: die Hauptblüten aller Teilnehmer Woche für Woche, mit Kamerafahrten, Lichteffekten und eigener Musik. Ist die Bewertung fertig, gibt es am Ende die Siegerehrung Platz 3, 2, 1. Entsteht direkt hier im Browser, im Hochformat für Instagram.</p>
+      <label class="bt-check"><input type="checkbox" id="jyFilmTon" checked> Mit Musik</label>
+      <p style="margin:.7rem 0 0"><button type="button" class="teilen-knopf" id="jyFilm">🎬 Film erstellen</button></p>
+      <div id="jyFilmBox" hidden style="margin-top:.8rem"></div>
+    </section>
     </div>
     </div>
     <script src="battle-kern.js?v=6"></script>
-    <script src="battle-jury.js?v=6"></script>'''
+    <script src="battle-jury.js?v=7"></script>
+    <script src="battle-film.js?v=1"></script>'''
 
 SEITEN = [
     dict(datei="living-soil-battle.html", lang="de", bild="index", og_typ="article",

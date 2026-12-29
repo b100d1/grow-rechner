@@ -404,5 +404,13 @@
     $("jyNeu").onclick = () => neuLaden(true);
     neuLaden(true);
   }
-  window.BATTLE_JURY = { rangliste, neuLaden, S };
+  // Für den Bud-Porn-Film (battle-film.js): Teilnehmer, Fotos, Rangliste
+  async function fotoUrl(t, w, art) {
+    const f = fotoVon(t, w, art); if (!f) return null;
+    if (f.url) return f.url;
+    if (t.server) { const u = await serverFoto(t.nr, f.e.foto.h); if (u) t.fotos[f.e.foto.h] = u; return u; }
+    return null;
+  }
+  const rundenOffen = () => TN.length ? S.runden.reduce((n, r, i) => n + TN.filter(t => rundeWert(t, i).wert == null).length, 0) : 0;
+  window.BATTLE_JURY = { rangliste, neuLaden, S, teilnehmer: () => TN, fotoUrl, rundenOffen, battleName: () => (TN[0] && TN[0].battle && TN[0].battle.name) || "Grow-Battle" };
 })();
