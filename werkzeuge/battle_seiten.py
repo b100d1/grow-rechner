@@ -86,7 +86,7 @@ def info_inhalt():
 
     <section class="card">
       <h2>Für die Jury</h2>
-      <p style="margin-bottom:0">Die Jury lädt die Battle-Pakete auf der <a href="battle-jury.html">Jury-Seite</a>. Dort prüft sie Siegel und Prüfsummen, vergleicht alle Teilnehmer nebeneinander in derselben Woche und Ansicht, vergibt Punkte und erstellt die Rangliste als Bild für Instagram oder als PDF.</p>
+      <p style="margin-bottom:0">Die Jury lädt die Battle-Pakete auf der <a href="battle-jury.html">Jury-Seite</a>. Dort kommt nur rein, wer einen persönlichen Zugangscode von den Veranstaltern hat. Jede Bewertung ist mit dem Jury-Platz unterschrieben, gefälschte Bewertungen werden abgelehnt. Dort prüft sie Siegel und Prüfsummen, vergleicht alle Teilnehmer nebeneinander in derselben Woche und Ansicht, vergibt Punkte und erstellt die Rangliste als Bild für Instagram oder als PDF.</p>
     </section>
 
     <section class="card">
@@ -107,6 +107,18 @@ INFO_FAQ = [
 
 JURY_INHALT = '''
     <div id="jury">
+    <section class="card" id="jyLogin">
+      <h2>🔐 Anmelden</h2>
+      <p class="ideal" style="margin-top:0">Die Jury-Seite ist nur für die Jury. Jedes Jury-Mitglied hat einen eigenen Zugangscode oder einen persönlichen Link von den Veranstaltern.</p>
+      <div class="eingaben">
+        <div><label for="jyName">Dein Name</label><input id="jyName" type="text" maxlength="40" autocomplete="name" placeholder="z. B. Tobi"></div>
+        <div><label for="jyCode">Zugangscode</label><input id="jyCode" type="password" maxlength="120" autocomplete="current-password" placeholder="wort-wort-wort-wort-1234"></div>
+      </div>
+      <label class="bt-check"><input type="checkbox" id="jyMerken" checked> Auf diesem Gerät angemeldet bleiben</label>
+      <p style="margin:.7rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center"><button type="button" class="teilen-knopf" id="jyAnmelden">Anmelden</button><span class="teilen-info" id="jyLoginInfo" aria-live="polite"></span></p>
+    </section>
+    <div id="jyBereich" hidden>
+    <p class="jy-angemeldet" id="jyWer"></p>
     <section class="card">
       <h2>1. Battle-Pakete laden <small class="ideal" id="jyAnzahl" style="font-size:.9rem"></small></h2>
       <div class="jy-ablage" id="jyAblage">
@@ -144,7 +156,7 @@ JURY_INHALT = '''
         <p style="margin:.6rem 0 0"><button type="button" class="zuruecksetzen" id="jyStandard">Standard wiederherstellen</button></p>
       </details>
       <details class="bt-klapp"><summary>👥 Bewertungen der Jury zusammenführen</summary>
-        <p class="ideal">Bewertet jedes Jury-Mitglied auf dem eigenen Handy? Dann schickt jeder seine Bewertungs-Datei an eine Person. Die lädt alle Dateien oben bei „Battle-Pakete laden“. Es zählt der Durchschnitt.</p>
+        <p class="ideal">Bewertet jedes Jury-Mitglied auf dem eigenen Handy? Dann schickt jeder seine Bewertungs-Datei an eine Person. Die lädt alle Dateien oben bei „Battle-Pakete laden“. Es zählt der Durchschnitt. Jede Datei ist vom Server mit dem Jury-Platz unterschrieben. Dateien ohne gültige Unterschrift werden nicht übernommen.</p>
         <p class="ideal" id="jyJuroren"></p>
         <p style="margin:0"><button type="button" class="teilen-knopf" id="jyExport">⬇ Meine Bewertung als Datei</button></p>
       </details>
@@ -156,8 +168,9 @@ JURY_INHALT = '''
       <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin:.6rem 0 0"><button type="button" class="teilen-knopf" id="jyBild">📲 Als Bild für Instagram</button><button type="button" class="zuruecksetzen" id="jyPdf">📄 Als PDF</button></p>
     </section>
     </div>
-    <script src="battle-kern.js?v=2"></script>
-    <script src="battle-jury.js?v=2"></script>'''
+    </div>
+    <script src="battle-kern.js?v=3"></script>
+    <script src="battle-jury.js?v=3"></script>'''
 
 SEITEN = [
     dict(datei="living-soil-battle.html", lang="de", bild="index", og_typ="article",

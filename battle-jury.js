@@ -23,7 +23,8 @@
   const STANDARD = [["wachstum", 2], ["wachstum", 4], ["wachstum", 6], ["wachstum", 8], ["gesundheit", 6], ["gesundheit", 10], ["gesundheit", 13], ["budporn", 12], ["budporn", 14], ["budporn", 16]].map(([k, w]) => ({ k, w }));
   let S; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
   S.runden = Array.isArray(S.runden) && S.runden.length ? S.runden : STANDARD.map(r => ({ ...r }));
-  S.punkte = S.punkte || {}; S.juror = S.juror || ""; S.streng = !!S.streng;
+  S.punkte = S.punkte || {}; S.namen = S.namen || {}; S.juror = ""; S.streng = !!S.streng;   // S.juror = Jury-Platz (J1 bis J10) nach der Anmeldung
+  const jname = j => S.namen[j] ? `${S.namen[j]} (${j})` : j;
   const merken = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { alert("Speichern nicht möglich. Ist der Browser-Speicher voll?"); } };
 
   // ---------- Pakete in IndexedDB ----------
@@ -131,7 +132,7 @@
     $("jyArt").innerHTML = B.ARTEN.map(a => `<button type="button" data-art="${a.k}" class="${a.k === ansichtArt ? "aktiv" : ""}">${a.sym} ${a.kurz}</button>`).join("");
     $("jyVergleich").innerHTML = TN.map(t => karte(t, ansichtW, ansichtArt, null)).join("");
     // Bewerten
-    $("jyJuror").value = S.juror;
+    $("jyJuror").value = S.namen[S.juror] || "";
     $("jyRunde").innerHTML = S.runden.map((r, i) => `<option value="${i}"${i === runde ? " selected" : ""}>Runde ${i + 1}: ${KRIT[r.k].name}, Woche ${r.w}</option>`).join("");
     const r = S.runden[runde];
     $("jyRundeInfo").textContent = `${KRIT[r.k].name} · Woche ${r.w} · Foto: ${artName(KRIT[r.k].foto)} · 0 bis 10 Punkte`;
@@ -141,7 +142,7 @@
     $("jyStreng").checked = S.streng;
     const sum = Object.keys(KRIT).map(k => `${KRIT[k].name} ${S.runden.filter(q => q.k === k).length * 10}`).join(" · ");
     $("jyRundenSumme").textContent = `Höchstpunkte: ${sum} · gesamt ${S.runden.length * 10}`;
-    $("jyJuroren").textContent = Object.keys(S.punkte).length ? "Bewertungen von: " + Object.keys(S.punkte).map(j => `${j} (${Object.values(S.punkte[j]).reduce((n, x) => n + Object.keys(x).length, 0)})`).join(", ") : "Noch keine Bewertungen.";
+    $("jyJuroren").textContent = Object.keys(S.punkte).length ? "Bewertungen von: " + Object.keys(S.punkte).sort().map(j => `${jname(j)}: ${Object.values(S.punkte[j]).reduce((n, x) => n + Object.keys(x).length, 0)} Wertungen`).join(", ") : "Noch keine Bewertungen.";
     // Rangliste
     tabelle();
     wurzel.querySelectorAll("img[data-h]").forEach(img => { const t = TN.find(x => x.nr === img.dataset.nr); if (t && t.fotos[img.dataset.h]) img.src = t.fotos[img.dataset.h]; });
@@ -220,7 +221,7 @@
       body{font-family:system-ui,sans-serif;margin:12mm;color:#111}h1{margin:0}p{color:#555}table{border-collapse:collapse;width:100%;font-size:9.5pt;margin-top:6mm}
       th,td{border-bottom:1px solid #ccc;padding:2mm 1.5mm;text-align:right}th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}small{color:#666;font-weight:400}tr:first-child td{font-weight:700}
       @media print{button{display:none}}</style></head><body><h1>🏆 Rangliste: ${sicher(titel)}</h1>
-      <p>Stand ${B.zeit(Date.now())} · Jury: ${sicher(Object.keys(S.punkte).join(", ") || "–")} · Je Runde Durchschnitt der Jury (0 bis 10). Fehlendes Foto: 0. Abzug 1 Punkt je Woche ohne Tagebuch. Gleichstand: Bud-Porn, dann Gesundheit. <button onclick="print()">Drucken / als PDF speichern</button></p>
+      <p>Stand ${B.zeit(Date.now())} · Jury: ${sicher(Object.keys(S.punkte).sort().map(jname).join(", ") || "–")} · Je Runde Durchschnitt der Jury (0 bis 10). Fehlendes Foto: 0. Abzug 1 Punkt je Woche ohne Tagebuch. Gleichstand: Bud-Porn, dann Gesundheit. <button onclick="print()">Drucken / als PDF speichern</button></p>
       <table><thead><tr><th>Platz</th><th>Teilnehmer</th>${kopf}<th>Abzug</th><th>Gesamt</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r.platz}.</td><td>Nr. ${sicher(r.t.nr)} ${r.t.insta ? `<small>${sicher(r.t.insta)}</small>` : ""}</td>${S.runden.map((q, i) => { const x = rundeWert(r.t, i); return `<td>${x.fehlt ? "0*" : zahl(x.wert)}</td>`; }).join("")}<td>${r.ab.length ? "−" + r.ab.length : "0"}</td><td><b>${zahl(r.gesamt)}</b></td></tr>`).join("")}</tbody></table>
       <p>* Foto für diese Runde fehlt (§9). Erstellt mit dem Battle-Modus auf grow-rechner.com.</p></body></html>`);
     f.document.close();
@@ -228,27 +229,31 @@
 
   // ---------- Dateien ----------
   async function dateienLaden(dateien) {
-    const info = $("jyInfo"); let neu = 0, fehler = 0, punkte = 0;
+    const info = $("jyInfo"); let neu = 0, fehler = 0, punkte = 0, abgelehnt = 0;
     info.textContent = "Pakete werden geprüft …";
     for (const d of dateien) {
       try {
         const j = JSON.parse(await d.text());
-        if (j && j.format === "grow-rechner-battle-jury") { mergePunkte(j); punkte++; continue; }
+        if (j && j.format === "grow-rechner-battle-jury") { if (await mergePunkte(j)) punkte++; else abgelehnt++; continue; }
         await B.paketPruefen(j);   // wirft bei falschem Format
         await ablegen(j); neu++;
       } catch (e) { fehler++; }
     }
     await neuLaden();
-    info.textContent = [neu ? `✓ ${neu} Paket${neu > 1 ? "e" : ""} geladen` : "", punkte ? `✓ ${punkte} Jury-Bewertung${punkte > 1 ? "en" : ""} übernommen` : "", fehler ? `${fehler} Datei${fehler > 1 ? "en" : ""} kein Battle-Paket` : ""].filter(Boolean).join(" · ");
+    info.textContent = [neu ? `✓ ${neu} Paket${neu > 1 ? "e" : ""} geladen` : "", punkte ? `✓ ${punkte} Jury-Bewertung${punkte > 1 ? "en" : ""} übernommen` : "", abgelehnt ? `⚠️ ${abgelehnt} Bewertung${abgelehnt > 1 ? "en" : ""} ohne gültige Unterschrift abgelehnt` : "", fehler ? `${fehler} Datei${fehler > 1 ? "en" : ""} kein Battle-Paket` : ""].filter(Boolean).join(" · ");
   }
-  function mergePunkte(j) {
-    for (const [juror, tn] of Object.entries(j.punkte || {})) {
-      if (!tn || typeof tn !== "object") continue;
-      S.punkte[juror] = S.punkte[juror] || {};
-      for (const [nr, r] of Object.entries(tn)) { S.punkte[juror][nr] = S.punkte[juror][nr] || {}; for (const [i, v] of Object.entries(r || {})) if (typeof v === "number" && v >= 0 && v <= 10) S.punkte[juror][nr][i] = v; }
-    }
-    if (Array.isArray(j.runden) && !Object.keys(S.punkte).filter(x => x !== Object.keys(j.punkte || {})[0]).length) S.runden = j.runden;
+  // Nur vom Server unterschriebene Bewertungen übernehmen, und nur für den Jury-Platz, der unterschrieben hat
+  async function mergePunkte(j) {
+    const juror = j && j.juror, tn = j && j.punkte && j.punkte[juror];
+    if (!juror || !tn || typeof tn !== "object" || Object.keys(j.punkte).length !== 1) return false;
+    const h = await B.sha(B.kanon({ juror, runden: j.runden, punkte: tn }));
+    if (h !== j.h || !(await B.juryPruefen(juror, h, j.sig))) return false;
+    S.punkte[juror] = {};
+    for (const [nr, r] of Object.entries(tn)) { S.punkte[juror][nr] = {}; for (const [i, v] of Object.entries(r || {})) if (typeof v === "number" && v >= 0 && v <= 10) S.punkte[juror][nr][i] = v; }
+    if (j.name) S.namen[juror] = String(j.name).slice(0, 40);
+    if (Array.isArray(j.runden) && j.runden.length && !Object.keys(S.punkte).some(x => x !== juror && Object.keys(S.punkte[x]).length)) S.runden = j.runden;
     merken();
+    return true;
   }
   async function neuLaden() { await zusammenfuehren(await alleLaden()); zeichnen(); }
 
@@ -262,7 +267,7 @@
   $("jyWoche").addEventListener("change", e => { ansichtW = +e.target.value; zeichnen(); });
   $("jyArt").addEventListener("click", e => { const b = e.target.closest("[data-art]"); if (b) { ansichtArt = b.dataset.art; zeichnen(); } });
   $("jyRunde").addEventListener("change", e => { runde = +e.target.value; zeichnen(); });
-  $("jyJuror").addEventListener("change", e => { S.juror = e.target.value.trim().slice(0, 40); merken(); zeichnen(); });   // jeder Name hat eigene Punkte (mehrere Jury-Mitglieder am selben Gerät)
+  $("jyJuror").addEventListener("change", e => { if (!S.juror) return; S.namen[S.juror] = e.target.value.trim().slice(0, 40); merken(); zeichnen(); });   // Punkte hängen am Jury-Platz, der Name ist nur zur Anzeige
   $("jyBewerten").addEventListener("change", e => {
     const inp = e.target.closest("[data-punkte]"); if (!inp || !S.juror) return;
     let v = parseFloat(String(inp.value).replace(",", "."));
@@ -278,11 +283,18 @@
   });
   $("jyStreng").addEventListener("change", e => { S.streng = e.target.checked; merken(); zeichnen(); });
   $("jyStandard").addEventListener("click", () => { if (!confirm("Wertungsrunden auf den Standard zurücksetzen?")) return; S.runden = STANDARD.map(r => ({ ...r })); merken(); zeichnen(); });
-  $("jyExport").addEventListener("click", () => {
-    if (!S.juror) { alert("Bitte zuerst deinen Namen eintragen."); return; }
-    const d = { format: "grow-rechner-battle-jury", v: 1, erstellt: Date.now(), runden: S.runden, punkte: { [S.juror]: S.punkte[S.juror] || {} } };
-    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(d)], { type: "application/json" })); a.download = `jury-${S.juror.replace(/[^\wäöüß-]/gi, "")}-${B.iso(new Date())}.json`;
-    document.body.appendChild(a); a.click(); a.remove();
+  $("jyExport").addEventListener("click", async () => {
+    if (!S.juror) return;
+    const knopf = $("jyExport"); knopf.disabled = true;
+    try {
+      const punkte = S.punkte[S.juror] || {}, h = await B.sha(B.kanon({ juror: S.juror, runden: S.runden, punkte }));
+      const r = await B.juryAnfrage("/jury/unterschreiben", { pw: code, h });
+      if (!r.ok || r.juror !== S.juror) { alert(r.status === 403 ? "Dein Zugangscode gilt nicht mehr. Bitte neu anmelden." : "Der Server ist gerade nicht erreichbar. Bitte gleich noch einmal versuchen."); return; }
+      const d = { format: "grow-rechner-battle-jury", v: 2, erstellt: Date.now(), juror: S.juror, name: S.namen[S.juror] || "", runden: S.runden, punkte: { [S.juror]: punkte }, h, sig: { t: r.t, s: r.s } };
+      const f = new File([JSON.stringify(d)], `jury-${S.juror}-${B.iso(new Date())}.json`, { type: "application/json" });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: "Meine Jury-Bewertung" }); return; } catch (e) { if (e.name === "AbortError") return; } }
+      const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+    } finally { knopf.disabled = false; }
   });
   $("jyBild").addEventListener("click", bild);
   $("jyPdf").addEventListener("click", pdf);
@@ -291,6 +303,36 @@
     const o = document.createElement("div"); o.className = "jy-groß"; o.innerHTML = `<img src="${img.src}" alt="${sicher(img.alt)}">`;
     o.addEventListener("click", () => o.remove()); document.body.appendChild(o);
   });
-  neuLaden();
+  // ---------- Anmeldung (Zugangscode oder persönlicher Link #code=…) ----------
+  // Der Code wird vom Siegel-Worker geprüft. Ohne gültigen Code bleibt der Bereich zu,
+  // und Bewertungen lassen sich nicht unterschreiben. Der Code steht nicht im Seitencode.
+  const CODE_KEY = "gr-jury-code";
+  let code = "";
+  try { code = sessionStorage.getItem(CODE_KEY) || localStorage.getItem(CODE_KEY) || ""; } catch (e) {}
+  const linkCode = (location.hash.match(/[#&]code=([^&]+)/) || [])[1];
+  if (linkCode) { code = decodeURIComponent(linkCode); history.replaceState(null, "", location.pathname + location.search); }
+  async function anmelden(c, still) {
+    const info = $("jyLoginInfo");
+    if (!c) { if (!still) info.textContent = "Bitte deinen Zugangscode eintragen."; return; }
+    info.textContent = "Wird geprüft …"; info.style.color = ""; $("jyAnmelden").disabled = true;
+    const r = await B.juryAnfrage("/jury/anmelden", { pw: c.trim() });
+    $("jyAnmelden").disabled = false;
+    if (!r.ok || !/^J\d{1,2}$/.test(r.juror || "")) {
+      info.textContent = r.status === 403 ? "⚠️ Dieser Zugangscode stimmt nicht." : "⚠️ Der Server ist gerade nicht erreichbar. Bist du online?"; info.style.color = "#f0b070";
+      try { localStorage.removeItem(CODE_KEY); sessionStorage.removeItem(CODE_KEY); } catch (e) {}
+      return;
+    }
+    code = c.trim(); S.juror = r.juror;
+    const n = $("jyName").value.trim().slice(0, 40); if (n) S.namen[S.juror] = n;
+    merken();
+    try { ($("jyMerken").checked ? localStorage : sessionStorage).setItem(CODE_KEY, code); } catch (e) {}
+    $("jyLogin").hidden = true; $("jyBereich").hidden = false; info.textContent = "";
+    $("jyWer").innerHTML = `<span>🔐 Angemeldet als <b>${sicher(jname(S.juror))}</b></span><button type="button" id="jyAbmelden">Abmelden</button>`;
+    $("jyAbmelden").onclick = () => { try { localStorage.removeItem(CODE_KEY); sessionStorage.removeItem(CODE_KEY); } catch (e) {} location.reload(); };
+    neuLaden();
+  }
+  $("jyAnmelden").addEventListener("click", () => anmelden($("jyCode").value));
+  $("jyCode").addEventListener("keydown", e => { if (e.key === "Enter") anmelden($("jyCode").value); });
+  if (code) anmelden(code, true);
   window.BATTLE_JURY = { rangliste, neuLaden, S };
 })();

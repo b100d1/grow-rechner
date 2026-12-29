@@ -127,3 +127,5 @@
 .bt-mehrknoepfe{display:grid;gap:.4rem;margin:.3rem 0 .4rem}
 .bt-mehrknoepfe button,.bt-mehrknoepfe a{font:inherit;text-align:left;padding:.65rem .8rem;border-radius:12px;border:1px solid var(--border);background:none;color:var(--text);cursor:pointer;text-decoration:none}
 @media (max-width:420px){.bt-asym{width:2rem;font-size:1.3rem}.bt-amini{width:2.2rem;height:2.2rem}.bt-los{padding:.5rem .6rem;font-size:.85rem}}
+.jy-angemeldet{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin:0 0 1rem;padding:.6rem .9rem;border-radius:12px;border:1px solid var(--accent);background:rgba(155,225,93,.08);font-size:.92rem}
+.jy-angemeldet button{font:inherit;font-size:.85rem;padding:.35rem .7rem;border-radius:10px;border:1px solid var(--border);background:none;color:var(--text);cursor:pointer}

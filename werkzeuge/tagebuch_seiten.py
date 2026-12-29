@@ -78,7 +78,7 @@ S["en"]["faq"].append(("How does the family tree work?", "In the strain library 
 
 # Battle-Modus (nur Deutsch, der Battle ist nur für Deutschland): battle-kern.js, battle.js, battle.css
 BATTLE_KARTE = '<section class="card nur-grow" id="battleKarte" data-reiter="heute" hidden></section>\n\n    '
-BATTLE_JS = '<script src="battle-kern.js?v=2"></script>\n  <script src="battle.js?v=3"></script>\n  '
+BATTLE_JS = '<script src="battle-kern.js?v=3"></script>\n  <script src="battle.js?v=3"></script>\n  '
 BATTLE_CSS = '\n  <link rel="stylesheet" href="battle.css?v=2">'
 
 def seite(s):

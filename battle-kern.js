@@ -88,6 +88,23 @@
     } catch (e) { return false; }
   }
 
+  // Jury-Bewertungen: der Server unterschreibt "grow-rechner-jury|1|<J1..J10>|<Prüfwert>|<Zeit>"
+  async function juryPruefen(juror, h, sg) {
+    if (!sg || typeof sg.t !== "number" || typeof sg.s !== "string" || !/^J\d{1,2}$/.test(juror || "")) return false;
+    try {
+      pubKey = pubKey || await crypto.subtle.importKey("jwk", window.GR_SIEGEL_SCHLUESSEL || SCHLUESSEL, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
+      return await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, pubKey, b64uBytes(sg.s), new TextEncoder().encode(`grow-rechner-jury|1|${juror}|${h}|${sg.t}`));
+    } catch (e) { return false; }
+  }
+  async function juryAnfrage(pfad, daten) {
+    const ctl = new AbortController(), uhr = setTimeout(() => ctl.abort(), 10000);
+    try {
+      const r = await fetch(SIEGEL_URL + pfad, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(daten), signal: ctl.signal, cache: "no-store" });
+      const d = await r.json().catch(() => ({}));
+      return { ok: r.ok, status: r.status, ...d };
+    } catch (e) { return { ok: false, status: 0 }; } finally { clearTimeout(uhr); }
+  }
+
   // ---------- Woche aus dem Tagebuch ----------
   // Battle-Fotos: Einträge mit e.battle = { art, auf (Aufnahme, ms), quelle: "kamera"|"datei", h (Prüfwert Foto), sg (Siegel) }
   const r2 = v => v == null || v === "" || isNaN(v) ? null : Math.round(Number(v) * 100) / 100;
@@ -149,5 +166,5 @@
     return { summeOk, fehler, hinweise };
   }
 
-  window.BATTLE = { SIEGEL_URL, ARTEN, DUENGER, TAG, iso, ab, plusTage, kurz, lang, zeit, wochen, wocheVon, aktuelleWoche, inBluete, pflicht, sha, kanon, siegelHolen, siegelPruefen, eintragKanon, wocheInhalt, wocheStand, paketPruefen, dataUrlBytes };
+  window.BATTLE = { SIEGEL_URL, ARTEN, DUENGER, TAG, iso, ab, plusTage, kurz, lang, zeit, wochen, wocheVon, aktuelleWoche, inBluete, pflicht, sha, kanon, siegelHolen, siegelPruefen, eintragKanon, wocheInhalt, wocheStand, paketPruefen, dataUrlBytes, juryPruefen, juryAnfrage };
 })();
