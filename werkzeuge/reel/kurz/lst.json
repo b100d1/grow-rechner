@@ -1,0 +1,15 @@
+{
+  "hook": "Nur eine dicke Spitze?",
+  "vor": "LST in",
+  "zahl": "4",
+  "nach": "Schritten",
+  "hinweis": "Speichern 📌",
+  "hookFarbe": "dunkel",
+  "punkte": [
+    ["Früh starten", "Ab dem <b>4.–5. Blattknoten</b>.", "Auch für Autoflower geeignet."],
+    ["Zur Seite biegen", "Den Haupttrieb <b>langsam</b> zur Seite biegen.", "Lieber mittags, dann bricht er nicht so leicht."],
+    ["Festmachen", "Mit <b>weichem Draht</b> am Topfrand.", "Ohne zu schneiden."],
+    ["Nachjustieren", "Alle <b>1–2 Tage</b> anpassen.", "Ziel: ein flaches, gleichmäßiges Dach."]
+  ],
+  "cta": {"titel": "Was ist drin?", "text": "Der Ertrags-Rechner zeigt, was bei deiner Lampe realistisch ist", "icon": "🌿", "zeile": "kostenlos · ohne Anmeldung"}
+}

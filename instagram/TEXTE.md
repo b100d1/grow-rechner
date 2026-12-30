@@ -1236,3 +1236,14 @@ Papier, Glas oder Erde: was nutzt du? 👇
 
 #keimen #growtips #homegrow #growbox #indoorgarden #anfänger #growrechner
 ```
+
+### Reel · LST in 4 Schritten (`druck/reel-kurz-lst.mp4`, Mi 06.01., 12 Uhr)
+```
+Nur eine dicke Spitze? LST in 4 Schritten 🪢 Speichern 📌
+
+Ab dem 4.–5. Blattknoten den Haupttrieb langsam zur Seite biegen, mit weichem Draht festmachen und alle 1–2 Tage nachjustieren. So bekommen alle Spitzen gleich viel Licht. Was bei deiner Lampe drin ist, zeigt der Ertrags-Rechner auf grow-rechner.com, Link in der Bio 👆
+
+Bindest du runter? 👇
+
+#lst #training #growtips #homegrow #growbox #indoorgarden #growrechner
+```

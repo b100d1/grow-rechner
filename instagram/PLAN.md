@@ -109,6 +109,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2027-01-05 | Beitrag | Erde, Coco oder Hydro? | instagram/40-erde-coco-hydro | geplant |
 | 2027-01-05 | Reel | 12 Uhr: Kurz-Reel Wie keimst du richtig? 3 Methoden (Vorgeschmack auf den Post am 08.01.) | druck/reel-kurz-keimen.mp4 | geplant |
 | 2027-01-06 | Beitrag | Brauchst du CalMag? | instagram/41-calmag | geplant |
+| 2027-01-06 | Reel | 12 Uhr: Kurz-Reel Nur eine dicke Spitze? LST in 4 Schritten (Vorgeschmack auf den Post am 10.01.) | druck/reel-kurz-lst.mp4 | geplant |
 | 2027-01-07 | Beitrag | pH-Messgerät kalibrieren | instagram/42-ph-kalibrieren | geplant |
 | 2027-01-08 | Beitrag | 3 Methoden zum Keimen | instagram/43-keimen | geplant |
 | 2027-01-09 | Beitrag | 4 Fehler bei Sämlingen | instagram/44-saemling-fehler | geplant |
