@@ -1,0 +1,15 @@
+{
+  "hook": "Zwei Spitzen statt einer?",
+  "vor": "Topping in",
+  "zahl": "4",
+  "nach": "Punkten",
+  "hinweis": "Speichern 📌",
+  "hookFarbe": "dunkel",
+  "punkte": [
+    ["Der Schnitt", "Über dem <b>4.–6. Blattknoten</b> sauber abschneiden.", "2 gleich starke Triebe wachsen weiter."],
+    ["Erholung", "Danach <b>3–7 Tage</b> einplanen.", "Saubere, scharfe Schere verwenden."],
+    ["Richtige Zeit", "Nur in der <b>Wachstumsphase</b>.", "1–2 Wochen vor 12/12, nur gesunde Pflanzen."],
+    ["Autoflower", "Dort <b>besser nicht</b> schneiden.", "Keine Zeit zum Erholen."]
+  ],
+  "cta": {"titel": "Wann ernten?", "text": "Der Erntezeit-Rechner zeigt Wachstum und Blüte ab deinem Startdatum", "icon": "📅", "zeile": "kostenlos · ohne Anmeldung"}
+}

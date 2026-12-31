@@ -1247,3 +1247,14 @@ Bindest du runter? 👇
 
 #lst #training #growtips #homegrow #growbox #indoorgarden #growrechner
 ```
+
+### Reel · Topping in 4 Punkten (`druck/reel-kurz-topping.mp4`, Do 07.01., 12 Uhr)
+```
+Zwei Spitzen statt einer? Topping in 4 Punkten ✂️ Speichern 📌
+
+Über dem 4.–6. Blattknoten sauber abschneiden, dann 3–7 Tage Erholung einplanen. Nur im Wachstum, 1–2 Wochen vor dem Umstellen auf 12/12, und besser nicht bei Autoflower. Deinen Zeitplan zeigt der Erntezeit-Rechner auf grow-rechner.com, Link in der Bio 👆
+
+Toppen oder wachsen lassen? 👇
+
+#topping #training #growtips #homegrow #growbox #indoorgarden #growrechner
+```
