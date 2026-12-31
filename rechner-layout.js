@@ -9,6 +9,9 @@
 // ============================================================
 (function () {
   "use strict";
+  // Manche Seiten binden das Skript direkt ein (gegen Ruckeln beim Laden), menue.js lädt es dann nicht noch einmal
+  if (window.__rlLief) return;
+  window.__rlLief = true;
   const main = document.querySelector("main");
   if (!main || document.body.classList.contains("neu-start")) return;
   const roh = main.querySelector("#ergebnis");

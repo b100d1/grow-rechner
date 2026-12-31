@@ -3,6 +3,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <!-- Erst zeichnen, wenn das Layout steht (rechner-layout.js), damit beim Laden nichts springt -->
+  <link rel="expect" blocking="render" href="#rl-fertig">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cannabis VPD Calculator &amp; VPD Chart (°C and °F)</title>
   <meta name="description" content="Free cannabis VPD calculator and VPD chart: vapor pressure deficit from temperature and humidity in °C or °F, with the ideal range for seedlings, veg and flower.">
@@ -243,6 +245,8 @@
   <script src="../teilen-bild.js?v=1"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c86697981c6a41699e2cf7c3dd7dd91d"}'></script>
   <script src="../menue.js?v=53"></script>
+  <script src="../rechner-layout.js?v=4"></script>
   <script src="../ui.js"></script>
+  <div id="rl-fertig" hidden></div>
 </body>
 </html>

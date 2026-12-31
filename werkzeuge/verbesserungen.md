@@ -8,8 +8,8 @@ Größere Ideen nur als neuen Punkt unten mit „(Rückfrage)“ eintragen und D
 
 ## Offen
 
-- [ ] Layout-Verschiebung (CLS) im VPD-Rechner beheben: rechner-layout sortiert die Ergebnis-Karte nach dem Laden um (CLS ca. 0,10). Ziel unter 0,05, Handy und PC.
 - [ ] Layout-Verschiebung (CLS) auf heute.html beheben: cockpit-ordnung verschiebt #ggErinnern nach dem Laden (CLS ca. 0,15). Ziel unter 0,05.
+- [ ] Layout-Verschiebung auch bei den anderen Rechnern messen (rechner-layout.js sortiert dort genauso um) und wie beim VPD-Rechner beheben: Skript direkt einbinden, `<link rel="expect" blocking="render" href="#rl-fertig">` im Kopf, Marke nach den Skripten (bei erzeugten Seiten im Generator).
 - [ ] Verwaiste Seiten finden: Seiten aus sitemap.xml, auf die kaum interne Links zeigen (weniger als 3). Passende Links aus verwandten Rechnern, Ratgebern oder „Passt dazu“ setzen (im Generator, nicht nur im HTML).
 - [ ] Kaputte Links prüfen: alle internen Links (200?) und externen Links (Stichprobe, 404 oder Weiterleitung auf Startseite) über alle Seiten. Gefundene Fehler im Generator beheben.
 - [ ] Titel und Beschreibungen prüfen: doppelte <title>, Titel über 60 Zeichen, Beschreibungen unter 70 oder über 160 Zeichen. Die 20 auffälligsten im Generator verbessern (DE und EN).
@@ -20,3 +20,5 @@ Größere Ideen nur als neuen Punkt unten mit „(Rückfrage)“ eintragen und D
 - [ ] Ladezeit der 10 meistbesuchten Seiten (laut neuestem Bericht in werkzeuge/berichte/) mit gedrosseltem Netz messen. Größte Bremse je Seite beheben (Bilder, Skripte, Schriften).
 
 ## Erledigt
+
+- [x] 31.12.2026 Layout-Verschiebung im VPD-Rechner (DE und EN) behoben: Die Seite zeichnet erst, wenn das Layout steht, CLS am PC von bis zu 0,27 auf höchstens 0,023, Handy 0,00.
