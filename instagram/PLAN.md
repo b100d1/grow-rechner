@@ -96,7 +96,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-29 | Reel | 12 Uhr: Kurz-Reel Autoflower oder Photoperiode? 4 Unterschiede (Vorgeschmack auf den Post am 01.01.) | druck/reel-kurz-auto-photo.mp4 | automatisch gepostet https://www.instagram.com/reel/Dhh7So8zrU-/ |
 | 2026-12-30 | Beitrag | Welche Topfgröße? | instagram/36-topfgroesse | automatisch gepostet https://www.instagram.com/p/DhlMoxFDKA0/ |
 | 2026-12-30 | Reel | 12 Uhr: Kurz-Reel 4 Vorsätze fürs Zelt (Vorgeschmack auf den Post am 31.12.) | druck/reel-kurz-vorsaetze.mp4 | automatisch gepostet https://www.instagram.com/reel/DhkgAObp9Lw/ |
-| 2026-12-31 | Beitrag | 5 Vorsätze für 2027 | instagram/37-vorsaetze-2027 | geplant |
+| 2026-12-31 | Beitrag | 5 Vorsätze für 2027 | instagram/37-vorsaetze-2027 | automatisch gepostet https://www.instagram.com/p/Dhnxb9mDaFY/ |
 | 2026-12-31 | Reel | 12 Uhr: Kurz-Reel 18/6 oder 12/12? Lichtzyklus in 4 Punkten (Vorgeschmack auf den Post am 03.01.) | druck/reel-kurz-lichtzyklus.mp4 | automatisch gepostet https://www.instagram.com/reel/DhnE06ihjb2/ |
 | 2027-01-01 | Beitrag | Autoflower oder Photoperiode? | instagram/38-auto-oder-photo | geplant |
 | 2027-01-01 | Reel | 12 Uhr: Kurz-Reel Erde oder Coco? 4 Punkte (Vorgeschmack auf den Post am 05.01.) | druck/reel-kurz-erde-coco.mp4 | geplant |
