@@ -2,6 +2,8 @@
 # Gruppen nach dem deutschen Dateinamen; EN-Guides werden über ihr Gegenstück zugeordnet.
 
 GRUPPEN = [
+    ("🚀", "Für den Anfang", "Getting started",
+     ["ratgeber-erster-grow.html"]),
     ("🌱", "Gießen, Düngen und Probleme", "Watering, feeding and problems",
      ["ratgeber-gelbe-blaetter.html", "ratgeber-ph-wert.html", "ratgeber-ec-wert.html", "ratgeber-wurzelfaeule-dwc.html"]),
     ("🌡️", "Klima im Zelt", "Climate in the tent",

@@ -73,6 +73,7 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [Strom sparen beim Growen](https://grow-rechner.com/ratgeber-strom-sparen.html): Beispielrechnung für Lampe und Lüfter und 7 Tipps, die wirklich etwas bringen.
 - [Lichtzyklus: 18/6, 20/4 oder 12/12?](https://grow-rechner.com/ratgeber-lichtzyklus.html): Lichtstunden je Phase, Dunkelphase in der Blüte, Autoflower, DLI und Stromkosten im Vergleich.
 - [Wurzelfäule im DWC](https://grow-rechner.com/ratgeber-wurzelfaeule-dwc.html): Anzeichen, Ursachen, Sofortmaßnahmen und Vorbeugung.
+- [Der erste Grow: Woche für Woche](https://grow-rechner.com/ratgeber-erster-grow.html): Zeitplan von Vorbereitung bis Fermentieren, Klimawerte, Anfängerfehler, grobe Kosten.
 - [EC-Wert einfach erklärt](https://grow-rechner.com/ratgeber-ec-wert.html): Richtwerte für Erde, Coco und DWC nach Phase, messen, ppm umrechnen.
 - [Autoflower oder photoperiodisch?](https://grow-rechner.com/ratgeber-autoflower-oder-photoperiodisch.html): Unterschied, Dauer, Ertrag, Licht und Entscheidungshilfe.
 
@@ -138,6 +139,7 @@ Die Rechner nutzen offizielle Düngeschemata der Hersteller (CANNA, BioBizz, Pla
 - [Saving electricity when growing](https://grow-rechner.com/en/guide-saving-electricity.html): Example calculation for light and fan and 7 tips that really help.
 - [Light cycle: 18/6, 20/4 or 12/12?](https://grow-rechner.com/en/guide-light-cycle.html): light hours per phase, darkness in flower, autoflowers, DLI and power costs compared.
 - [Root rot in DWC](https://grow-rechner.com/en/guide-root-rot-dwc.html): signs, causes, what to do and how to prevent it.
+- [Your first grow: week by week](https://grow-rechner.com/en/guide-first-grow.html): timeline from preparation to curing, climate values, beginner mistakes, rough costs.
 - [EC explained simply](https://grow-rechner.com/en/guide-ec.html): guide values for soil, coco and DWC by stage, measuring, ppm conversion.
 - [Autoflower or photoperiod?](https://grow-rechner.com/en/guide-autoflower-vs-photoperiod.html): difference, grow length, yield, light and which type suits you.
 - [Grow tent sizes compared](https://grow-rechner.com/en/grow-tent-sizes.html): Plants, LED watts, fan and cost for 60×60 to 240×120 cm, one page per size (e.g. https://grow-rechner.com/en/grow-tent-80x80.html).

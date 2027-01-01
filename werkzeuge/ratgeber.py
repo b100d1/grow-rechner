@@ -19,6 +19,7 @@ FOOT = '''  <footer>
 '''
 
 EN_GEGEN = {"ratgeber.html": "en/guides.html",
+            "ratgeber-erster-grow.html": "en/guide-first-grow.html",
             "ratgeber-wurzelfaeule-dwc.html": "en/guide-root-rot-dwc.html",
             "ratgeber-ec-wert.html": "en/guide-ec.html",
             "ratgeber-autoflower-oder-photoperiodisch.html": "en/guide-autoflower-vs-photoperiod.html",
@@ -675,6 +676,54 @@ SEITEN = [
     faq=[("Welcher EC-Wert ist gut für Anfänger?", "Starte unter den Werten deines Düngeschemas und steigere langsam. Bei Erde sind in der Blüte grob <strong>1,7 bis 2,1</strong> laut CANNA schon der übliche Bereich, mehr muss es am Anfang nicht sein."),
          ("Brauche ich ein EC-Messgerät?", "Für <strong>Coco und DWC</strong> solltest du eines haben. In vorgedüngter Erde kommst du am Anfang oft ohne aus, ein <strong>pH-Messgerät</strong> ist dort wichtiger."),
          ("Zählt das Leitungswasser beim EC mit?", "Ja. Der gemessene Wert ist immer die Summe aus Wasser und Dünger. Deshalb misst du zuerst das Wasser allein.")]),
+  dict(datei="ratgeber-erster-grow.html", bild="setup-planer", seite="zelt",
+    titel="Der erste Grow: Ablauf Woche für Woche",
+    h1="Dein erster Grow: Woche für Woche",
+    intro="Was wann passiert und was du in welcher Woche tun musst, von der Vorbereitung bis ins Glas.",
+    beschreibung="Der erste Grow Woche für Woche erklärt: Vorbereitung, Keimung, Wachstum, Blüte, Ernte, Trocknen und Fermentieren. Mit Zeitplan, Klimawerten und Anfängerfehlern.",
+    inhalt='''
+    <section class="card">
+      <h2>Vorab: Was gesetzlich gilt</h2>
+      <p>In Deutschland dürfen Erwachsene am eigenen Wohnsitz bis zu <strong>3 Pflanzen gleichzeitig</strong> für den eigenen Bedarf anbauen. Zu Hause sind höchstens <strong>50 g getrocknet</strong> erlaubt. Pflanzen und Ernte müssen vor Kindern und Jugendlichen gesichert sein.</p>
+      <h2>Der Zeitplan im Überblick</h2>
+      <p>Das Beispiel gilt für eine <strong>Autoflower in Erde</strong>, weil sie den einfachsten Ablauf hat: Das Licht bleibt gleich und die Blüte startet von selbst. Rechne mit etwa 10 bis 12 Wochen vom Keimen bis zur Ernte. Jede Pflanze hat ihr eigenes Tempo.</p>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Woche</th><th>Phase</th><th>Das ist zu tun</th></tr>
+        <tr><td style="white-space:nowrap"><b>0</b></td><td>Vorbereiten</td><td>Zelt, Lampe und Lüftung aufbauen, ein paar Tage leer testen.</td></tr>
+        <tr><td style="white-space:nowrap"><b>1</b></td><td>Keimung</td><td>Warm und leicht feucht halten, nicht ertränken.</td></tr>
+        <tr><td style="white-space:nowrap"><b>2–3</b></td><td>Wachstum</td><td>Vorsichtig gießen, Lampe nicht zu nah, noch kaum oder gar nicht düngen.</td></tr>
+        <tr><td style="white-space:nowrap"><b>4–5</b></td><td>Vorblüte</td><td>Erste weiße Härchen. Triebe bei Bedarf sanft zur Seite binden, Blütedünger beginnen.</td></tr>
+        <tr><td style="white-space:nowrap"><b>6–8</b></td><td>Blüte</td><td>Luftfeuchte senken, regelmäßig auf Schimmel und Schädlinge schauen.</td></tr>
+        <tr><td style="white-space:nowrap"><b>9–11</b></td><td>Reife</td><td>Trichome mit der Lupe prüfen und ernten, wenn sie passen.</td></tr>
+        <tr><td style="white-space:nowrap"><b>danach</b></td><td>Trocknen</td><td>7 bis 14 Tage dunkel bei 15–18 °C und 55–62 % Luftfeuchte.</td></tr>
+        <tr><td style="white-space:nowrap"><b>danach</b></td><td>Fermentieren</td><td>2 bis 4 Wochen im Glas, anfangs täglich kurz lüften.</td></tr>
+      </table></div>
+      <p class="ideal">Insgesamt solltest du also grob <strong>4 Monate</strong> einplanen.</p>
+      <h2>Licht und Klima</h2>
+      <p>Autoflower bekommen die ganze Zeit meist <strong>18 Stunden Licht</strong> und 6 Stunden dunkel. Bei photoperiodischen Sorten startest du die Blüte selbst, indem du auf <a href="ratgeber-lichtzyklus.html">12/12</a> umstellst. Dadurch dauert der Grow meist länger.</p>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Phase</th><th>Temperatur</th><th>Luftfeuchte</th></tr>
+        <tr><td><b>Keimling</b></td><td style="white-space:nowrap">22–26 °C</td><td style="white-space:nowrap">65–75 %</td></tr>
+        <tr><td><b>Wachstum</b></td><td style="white-space:nowrap">22–26 °C</td><td style="white-space:nowrap">55–65 %</td></tr>
+        <tr><td><b>Blüte</b></td><td style="white-space:nowrap">22–26 °C</td><td style="white-space:nowrap">45–55 %</td></tr>
+        <tr><td><b>Späte Blüte</b></td><td style="white-space:nowrap">22–26 °C</td><td style="white-space:nowrap">40–50 %</td></tr>
+      </table></div>
+      <h2>Die häufigsten Anfängerfehler</h2>
+      <ol class="fehler-liste">
+        <li><div><b>Zu oft gießen</b><span>Erst wieder gießen, wenn der Topf spürbar leichter ist und die obere Erde trocken wirkt.</span></div></li>
+        <li><div><b>Zu viel Dünger</b><span>Vorgedüngte Erde reicht am Anfang oft. Starte schwach. Beim Gießwasser zählt auch der <a href="ratgeber-ph-wert.html">pH-Wert</a>.</span></div></li>
+        <li><div><b>Gleich mehrere Dinge ändern</b><span>Ändere bei Problemen nur eine Sache und warte ein paar Tage.</span></div></li>
+        <li><div><b>Zu früh ernten</b><span>Nicht nach Kalender, sondern nach <a href="ratgeber-wann-ernten.html">Trichomen</a> entscheiden.</span></div></li>
+      </ol>
+      <h2>Was brauchst du und was kostet es?</h2>
+      <p>Für den Anfang reicht ein kleines Zelt. Unser <a href="growzelt-groessen.html">Größenvergleich</a> rechnet für ein 60×60-Zelt mit 1 Autoflower grob <strong>390 bis 800 €</strong> Anschaffung, für 100×100 mit 2 Autoflowern grob <strong>600 bis 1250 €</strong>. Deine eigene Liste erstellt der <a href="setup-planer.html">Setup-Planer</a>. Willst du alles Schritt für Schritt begleiten lassen, nutze <a href="grow-starten.html">Grow starten</a>.</p>
+    </section>''',
+    links=[("setup-planer.html", "Setup-Planer", "Was du für dein Zelt brauchst und was es ungefähr kostet."),
+           ("erntezeit-rechner.html", "Erntezeit-Rechner", "Ungefähres Erntedatum ab deinem Keimtag."),
+           ("mein-grow.html", "Plan &amp; Termine", "Deine Termine und Aufgaben im Blick.")],
+    faq=[("Wie lange dauert der erste Grow?", "Bei einer Autoflower etwa <strong>10 bis 12 Wochen</strong> vom Keimen bis zur Ernte. Mit Trocknen und Fermentieren solltest du grob <strong>4 Monate</strong> einplanen."),
+         ("Autoflower oder photoperiodisch für Anfänger?", "Viele starten mit <strong>Autoflower</strong>, weil das Licht gleich bleibt. Dafür kannst du Fehler schlechter ausgleichen, denn die Pflanze wartet nicht. Mehr im Ratgeber <a href=\"ratgeber-autoflower-oder-photoperiodisch.html\">Autoflower oder photoperiodisch</a>."),
+         ("Wie viele Pflanzen darf ich anbauen?", "Nach dem KCanG höchstens <strong>3 Pflanzen gleichzeitig</strong> pro volljähriger Person am eigenen Wohnsitz.")]),
 ]
 
 for s in SEITEN:

@@ -19,7 +19,7 @@ THEMEN = [
     ("mangel", r"^(en/)?(diagnose.*|ratgeber-gelbe-blaetter|ratgeber-wurzelfaeule-dwc|guide-root-rot-dwc|diagnosis.*|guide-yellow-leaves)$"),
     ("giessen", r"^(en/)?(giess-rechner|dwc-rechner|diagnose-(staunaesse|trauermuecken)|watering-calculator|dwc-calculator|diagnosis-(overwatering|fungus-gnats))$"),
     ("ernte", r"^(en/)?(erntezeit-rechner|trocknungs-rechner|ratgeber-wann-ernten|ratgeber-bluetezeit|ratgeber-autoflower-oder-photoperiodisch|guide-autoflower-vs-photoperiod|ertrags-rechner|harvest-calculator|drying-calculator|guide-when-to-harvest|guide-flowering-time|yield-calculator)$"),
-    ("setup", r"^(en/)?(setup-planer|growzelt-.*|kosten-rechner|stromkosten-rechner|zelt-rechner|ratgeber-led-watt-growzelt|setup-planner|grow-tent-.*|grow-cost-calculator|mein-grow|my-grow)$"),
+    ("setup", r"^(en/)?(ratgeber-erster-grow|guide-first-grow|grow-starten|start-grow|setup-planer|growzelt-.*|kosten-rechner|stromkosten-rechner|zelt-rechner|ratgeber-led-watt-growzelt|setup-planner|grow-tent-.*|grow-cost-calculator|mein-grow|my-grow)$"),
     ("genetik", r"^(en/)?(sorten|sorte-.*|tagebuch|strains|strain-.*|diary|kreuzung|cross-planner)$"),
     ("outdoor", r"^(en/)?(outdoor-kalender|ratgeber-bluetezeit|guide-flowering-time|sorten|strains|erntezeit-rechner|harvest-calculator)$"),
     ("verein", r"^(verein|fuer-vereine)$"),

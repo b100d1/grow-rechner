@@ -681,6 +681,56 @@ EN_GUIDES.append(dict(
        ("Do I need an EC meter?", "For <strong>coco and DWC</strong> you should have one. In pre-fertilized soil you can often do without at first, a <strong>pH meter</strong> matters more there."),
        ("Does tap water count towards EC?", "Yes. The reading is always the sum of water and fertilizer. That is why you measure the water on its own first.")]))
 
+EN_GUIDES.append(dict(
+  datei="en/guide-first-grow.html", lang="en", gegenstueck="ratgeber-erster-grow.html", bild="en-setup-planner",
+  titel="Your First Grow: Week by Week",
+  beschreibung="Your first grow explained week by week: preparation, germination, veg, flower, harvest, drying and curing. With timeline, climate values and beginner mistakes.",
+  h1="Your first grow: week by week",
+  intro="What happens when and what you need to do in which week, from preparation to the jar.",
+  inhalt='''
+    <section class="card">
+      <h2>First: check your local law</h2>
+      <p>Rules for home growing differ from country to country. Only grow where it is legal. In Germany, for example, adults may grow up to 3 plants at a time at their own home for personal use, keep at most 50 g dried there and must protect plants and harvest from children.</p>
+      <h2>The timeline at a glance</h2>
+      <p>The example is an <strong>autoflower in soil</strong> because it has the simplest routine: the light stays the same and flowering starts on its own. Expect about 10 to 12 weeks from germination to harvest. Every plant has its own pace.</p>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Week</th><th>Stage</th><th>What to do</th></tr>
+        <tr><td style="white-space:nowrap"><b>0</b></td><td>Preparation</td><td>Set up tent, light and ventilation, test it empty for a few days.</td></tr>
+        <tr><td style="white-space:nowrap"><b>1</b></td><td>Germination</td><td>Keep warm and slightly moist, don't drown it.</td></tr>
+        <tr><td style="white-space:nowrap"><b>2–3</b></td><td>Veg</td><td>Water carefully, don't hang the light too close, feed little or nothing yet.</td></tr>
+        <tr><td style="white-space:nowrap"><b>4–5</b></td><td>Pre-flower</td><td>First white hairs. Gently tie shoots to the side if needed, start bloom nutrients.</td></tr>
+        <tr><td style="white-space:nowrap"><b>6–8</b></td><td>Flower</td><td>Lower humidity, check regularly for mould and pests.</td></tr>
+        <tr><td style="white-space:nowrap"><b>9–11</b></td><td>Ripening</td><td>Check trichomes with a loupe and harvest when they are ready.</td></tr>
+        <tr><td style="white-space:nowrap"><b>after</b></td><td>Drying</td><td>7 to 14 days in the dark at 15–18 °C and 55–62 % humidity.</td></tr>
+        <tr><td style="white-space:nowrap"><b>after</b></td><td>Curing</td><td>2 to 4 weeks in jars, open them briefly every day at first.</td></tr>
+      </table></div>
+      <p class="ideal">So plan for roughly <strong>4 months</strong> in total.</p>
+      <h2>Light and climate</h2>
+      <p>Autoflowers usually get <strong>18 hours of light</strong> and 6 hours of darkness the whole time. With photoperiod plants you start flowering yourself by switching to <a href="guide-light-cycle.html">12/12</a>, so the grow usually takes longer.</p>
+      <div class="tabelle-wrapper"><table class="info-tabelle">
+        <tr><th>Stage</th><th>Temperature</th><th>Humidity</th></tr>
+        <tr><td><b>Seedling</b></td><td style="white-space:nowrap">22–26 °C</td><td style="white-space:nowrap">65–75 %</td></tr>
+        <tr><td><b>Veg</b></td><td style="white-space:nowrap">22–26 °C</td><td style="white-space:nowrap">55–65 %</td></tr>
+        <tr><td><b>Flower</b></td><td style="white-space:nowrap">22–26 °C</td><td style="white-space:nowrap">45–55 %</td></tr>
+        <tr><td><b>Late flower</b></td><td style="white-space:nowrap">22–26 °C</td><td style="white-space:nowrap">40–50 %</td></tr>
+      </table></div>
+      <h2>Common beginner mistakes</h2>
+      <ol class="fehler-liste">
+        <li><div><b>Watering too often</b><span>Water again only when the pot feels clearly lighter and the top soil looks dry.</span></div></li>
+        <li><div><b>Too much fertilizer</b><span>Pre-fertilized soil is often enough at first. Start weak. The <a href="guide-ph.html">pH</a> of your water matters too.</span></div></li>
+        <li><div><b>Changing several things at once</b><span>When there is a problem, change only one thing and wait a few days.</span></div></li>
+        <li><div><b>Harvesting too early</b><span>Decide by the <a href="guide-when-to-harvest.html">trichomes</a>, not by the calendar.</span></div></li>
+      </ol>
+      <h2>What do you need and what does it cost?</h2>
+      <p>A small tent is enough to start. Our <a href="grow-tent-sizes.html">size comparison</a> estimates roughly <strong>€390 to €800</strong> for a 60×60 cm tent with 1 autoflower and <strong>€600 to €1,250</strong> for 100×100 cm with 2 autoflowers. The <a href="setup-planner.html">setup planner</a> builds your own list, and <a href="start-grow.html">Start your grow</a> sets up a diary and plan for you.</p>
+    </section>''',
+  links=[("setup-planner.html", "Setup planner", "What you need for your tent and roughly what it costs."),
+         ("harvest-calculator.html", "Harvest calculator", "Estimated harvest date from your germination day."),
+         ("my-grow.html", "Plan &amp; dates", "Your dates and tasks at a glance.")],
+  faq=[("How long does a first grow take?", "About <strong>10 to 12 weeks</strong> from germination to harvest with an autoflower. Including drying and curing, plan for roughly <strong>4 months</strong>."),
+       ("Autoflower or photoperiod for beginners?", "Many start with <strong>autoflowers</strong> because the light stays the same. Mistakes are harder to make up for, though, because the plant doesn't wait. More in <a href=\"guide-autoflower-vs-photoperiod.html\">autoflower vs photoperiod</a>."),
+       ("How many plants can I grow?", "That depends on where you live. In Germany the limit is <strong>3 plants at a time</strong> per adult at their own home.")]))
+
 # Übersicht der englischen Ratgeber
 import sys as _sys, os as _os
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
