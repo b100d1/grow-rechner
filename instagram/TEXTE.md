@@ -1258,3 +1258,14 @@ Toppen oder wachsen lassen? 👇
 
 #topping #training #growtips #homegrow #growbox #indoorgarden #growrechner
 ```
+
+### Reel · Tag und Nacht in 4 Punkten (`druck/reel-kurz-tag-nacht.mp4`, Fr 08.01., 12 Uhr)
+```
+Wie kalt darf es nachts im Zelt werden? 🌡️ Speichern 📌
+
+Tags 22–28 °C, nachts 18–22 °C, ideal sind 3–6 °C Unterschied. Wird es nachts viel kälter, steigt die Luftfeuchte und es bildet sich Tau. Ob du heizen oder kühlen musst, zeigt der Klima-Rechner auf grow-rechner.com, Link in der Bio 👆
+
+Wie kalt wird es bei dir nachts? 👇
+
+#klima #temperatur #growtips #homegrow #growbox #indoorgarden #growrechner
+```

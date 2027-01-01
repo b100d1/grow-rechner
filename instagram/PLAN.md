@@ -113,6 +113,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2027-01-07 | Beitrag | pH-Messgerät kalibrieren | instagram/42-ph-kalibrieren | geplant |
 | 2027-01-07 | Reel | 12 Uhr: Kurz-Reel Zwei Spitzen statt einer? Topping in 4 Punkten (Vorgeschmack auf den Post am 12.01.) | druck/reel-kurz-topping.mp4 | geplant |
 | 2027-01-08 | Beitrag | 3 Methoden zum Keimen | instagram/43-keimen | geplant |
+| 2027-01-08 | Reel | 12 Uhr: Kurz-Reel Wie kalt darf es nachts werden? Tag und Nacht in 4 Punkten (Vorgeschmack auf den Post am 13.01.) | druck/reel-kurz-tag-nacht.mp4 | geplant |
 | 2027-01-09 | Beitrag | 4 Fehler bei Sämlingen | instagram/44-saemling-fehler | geplant |
 | 2027-01-10 | Beitrag | LST: Pflanze runterbinden | instagram/45-lst | geplant |
 | 2027-01-11 | Beitrag | Genetik-Serie 6: White Widow | instagram/28-genetik-white-widow | geplant |
