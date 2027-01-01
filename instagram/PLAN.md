@@ -99,7 +99,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2026-12-31 | Beitrag | 5 Vorsätze für 2027 | instagram/37-vorsaetze-2027 | automatisch gepostet https://www.instagram.com/p/Dhnxb9mDaFY/ |
 | 2026-12-31 | Reel | 12 Uhr: Kurz-Reel 18/6 oder 12/12? Lichtzyklus in 4 Punkten (Vorgeschmack auf den Post am 03.01.) | druck/reel-kurz-lichtzyklus.mp4 | automatisch gepostet https://www.instagram.com/reel/DhnE06ihjb2/ |
 | 2027-01-01 | Beitrag | Autoflower oder Photoperiode? | instagram/38-auto-oder-photo | geplant |
-| 2027-01-01 | Reel | 12 Uhr: Kurz-Reel Erde oder Coco? 4 Punkte (Vorgeschmack auf den Post am 05.01.) | druck/reel-kurz-erde-coco.mp4 | geplant |
+| 2027-01-01 | Reel | 12 Uhr: Kurz-Reel Erde oder Coco? 4 Punkte (Vorgeschmack auf den Post am 05.01.) | druck/reel-kurz-erde-coco.mp4 | automatisch gepostet https://www.instagram.com/reel/DhpplI_A3dt/ |
 | 2027-01-02 | Beitrag | Wie viel Licht braucht deine Pflanze? PPFD & DLI | instagram/21-ppfd | geplant |
 | 2027-01-02 | Reel | 12 Uhr: Kurz-Reel Brauchst du CalMag? 4 Fälle für Ja (Vorgeschmack auf den Post am 06.01.) | druck/reel-kurz-calmag.mp4 | geplant |
 | 2027-01-03 | Beitrag | 18/6 und 12/12 erklärt | instagram/39-lichtzyklus | geplant |
