@@ -12,4 +12,5 @@
 - Bei CSS-Änderungen die Version `style.css?v=` überall erhöhen, bei jeder Veröffentlichung `CACHE` in sw.js hochzählen.
 - **Nach jedem Generator-Lauf** (neue oder neu erzeugte Seiten): `python3 werkzeuge/nachbearbeiten.py` ausführen. Das setzt die „Passt dazu“-Links und die eigenen Vorschaubilder (vorschau/s/), sonst gehen sie beim Neuerzeugen verloren. Neue Seiten vorher in sitemap.xml eintragen.
 - Vor dem Commit: alle Seiten mit Playwright prüfen (lokaler Server auf Port 8765), danach IndexNow: `python3 werkzeuge/indexnow.py <seiten>`.
+- **Geplante Aufgaben (Worker: Seiten-Worker, Ideen-Worker, Ratgeber, Instagram-Check, Sonntags-Bericht):** vor Arbeitsbeginn werkzeuge/worker-standard.md und die letzten 10 Einträge in werkzeuge/worker-logbuch.md lesen (Rückmeldungen unter „Daniel sagt“ haben Vorrang). Vorher und nachher messen, das Ergebnis streng selbst prüfen, am Ende einen Logbuch-Eintrag oben einfügen. Aufgabenlisten: werkzeuge/verbesserungen.md (Seiten-Worker), werkzeuge/ideen.md (Ideen-Worker), werkzeuge/ratgeber-themen.md (Ratgeber).
 - Texte für Nutzer: Deutsch, einfache Sprache, keine Gedankenstriche als Satzzeichen.
