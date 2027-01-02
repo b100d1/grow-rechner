@@ -1,0 +1,10 @@
+Google Search Console, letzte 28 Tage (Screenshots 02.01.2027)
+Klicks gesamt: 8, Impressionen gesamt: 2.311
+Verlauf: Impressionen stiegen bis ca. 10.12. auf ~280/Tag, fielen ab ~12.12. und liegen seit ~19.12. fast bei 0.
+  Zeitlich passend: Zwischen 12.12. und 16.12. wuchs die Sitemap von 474 auf 1.264 Seiten, vor allem durch
+  752 Wochen-Seiten der Düngeschemas (duengeschema-*-woche-N.html und en/feeding-chart-*-week-N.html).
+  Verdacht: Google wertet die vielen fast gleichen Wochen-Seiten als dünnen Massen-Inhalt und stuft die ganze Seite herunter.
+Häufigste Suchanfragen: growcalcu (1 Klick), vpd calculator, cannabis yield calculator, canna aqua feeding chart,
+  canna aqua feed chart, grow room cost calculator, cannabis harvest calculator, biobizz feed chart, biobizz feeding chart
+Seiten mit Klicks (je 1): /en/, /en/light-calculator.html, /en/feeding-chart-dutchpro-erde.html, /licht-messen.html, /,
+  /erntezeit-rechner.html, /en/strain-thin-mint-gsc.html, /en/strain-acapulco-gold.html
