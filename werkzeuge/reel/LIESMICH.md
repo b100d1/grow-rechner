@@ -46,7 +46,7 @@ Gleiche Aufrufe wie vorher, neues Design automatisch:
 
 ```
 node werkzeuge/insta-wissen.js [--video] <ordner …>
-node werkzeuge/insta-stammbaum.js <sorte-id …>
+node werkzeuge/insta-stammbaum.js [--video] <sorte-id …>
 ```
 
 - Dunkler Look der Seite, Titelseite leuchtet in der Themenfarbe (klima, licht, duenger, giessen, wissen, ernte), große Zahl mit Verlauf.
@@ -54,3 +54,4 @@ node werkzeuge/insta-stammbaum.js <sorte-id …>
 - Listen werden zu Karten mit Haken oder Nummern, Bereiche wie „300–600“ in `stufen` und Tabellen bekommen automatisch Balken auf einer gemeinsamen Skala, jede Seite ein passendes Icon.
 - `--video`: bis zu 2 Seiten mit Liste, Tabelle, Stufen oder Punkt bekommen zusätzlich ein animiertes `NN.mp4` (6 s, baut sich auf). insta-posten.py postet dann das Video an dieser Stelle (Seite 1 bleibt immer ein Bild). Klappt das bei Instagram nicht, postet es automatisch nur die Bilder. Ohne `--video` werden alte `NN.mp4` im Ordner gelöscht, damit nie ein veraltetes Video gepostet wird.
 - Eine Seite gezielt animieren: `{ video: true }` als erstes Element der Folie.
+- Genetik-Serie mit `--video`: Die Stammbaum-Seite wird ein Video (Großeltern, Eltern, Sorte erscheinen nacheinander, die Linien zeichnen sich), dazu „Was daraus wurde“ (sonst „Ganz am Anfang“). Auch hier gilt: ohne `--video` neu gerendert werden die Videos gelöscht.

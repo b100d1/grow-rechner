@@ -1,5 +1,6 @@
 // Instagram-Serie „Woher kommt eigentlich …?“ (Karussells 1080×1350) aus dem Sorten-Lexikon
-// Aufruf: node werkzeuge/insta-stammbaum.js [sorte-id …]   (ohne Angabe: alle in SERIE)
+// Aufruf: node werkzeuge/insta-stammbaum.js [--video] [sorte-id …]   (ohne Angabe: alle in SERIE)
+// --video: Stammbaum-Seite und eine weitere Seite zusätzlich als animiertes NN.mp4 (6 s). insta-posten.py postet es mit.
 const { chromium } = require("playwright");
 const fs = require("fs"), os = require("os"), path = require("path");
 const ROOT = path.resolve(__dirname, "..");
@@ -174,14 +175,41 @@ const DE = {};
   }
 }
 
+// Animierte Seite: der Stammbaum wächst Generation für Generation, Linien zeichnen sich, Listen und Chips poppen auf.
+function animiereSeite(t) {
+  const clamp = x => Math.max(0, Math.min(1, x)), eo = x => 1 - Math.pow(1 - clamp(x), 3), eb = x => { x = clamp(x); return 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2); };
+  if (!window._teile) {
+    const alle = [...document.querySelectorAll(".inhalt .dach, .inhalt h2, .inhalt > p, .ped .karte, .inhalt li, .chips span, .inhalt tr, .inhalt .hinweis, .baumbild")];
+    window._teile = alle.filter(e => !alle.some(a => a !== e && a.contains(e)));
+    window._linien = [...document.querySelectorAll("svg.linien path")].map(e => { const l = e.getTotalLength(); e.style.strokeDasharray = l; return [e, l]; });
+  }
+  window._teile.forEach((e, i) => { const p = clamp((t - 0.25 - i * 0.2) / 0.5); e.style.opacity = p > 0 ? Math.min(1, p * 2) : 0; e.style.transform = `translateY(${(1 - eo(p)) * 50}px) scale(${0.9 + 0.1 * eb(p)})`; });
+  const start = 0.25 + window._teile.length * 0.2 * 0.5;
+  window._linien.forEach(([e, l], i) => { e.style.strokeDashoffset = l * (1 - eo((t - start - i * 0.12) / 0.6)); });
+  const rand = document.querySelector(".rand"); if (rand) rand.style.opacity = 0.5 + 0.45 * (Math.sin(t * 4) + 1) / 2;
+}
+async function videoSeite(p, ziel) {
+  const { execFileSync } = require("child_process");
+  const fr = fs.mkdtempSync(path.join(os.tmpdir(), "insta-sbv-"));
+  for (let k = 0; k < 180; k++) {
+    await p.evaluate(animiereSeite, k / 30);
+    await p.screenshot({ path: `${fr}/${String(k).padStart(4, "0")}.jpg`, type: "jpeg", quality: 92 });
+  }
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", "30", "-i", `${fr}/%04d.jpg`, "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
+    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "19", "-r", "30", "-c:a", "aac", "-b:a", "64k", "-shortest", "-movflags", "+faststart", ziel]);
+  fs.rmSync(fr, { recursive: true, force: true });
+}
+
 (async () => {
-  const wahl = process.argv.slice(2);
+  const args = process.argv.slice(2), VIDEO = args.includes("--video");
+  const wahl = args.filter(a => !a.startsWith("--"));
   const serie = wahl.length ? SERIE.filter(([, id]) => wahl.includes(id)) : SERIE;
   const br = await chromium.launch();
   const p = await br.newPage({ viewport: { width: 1080, height: 1350 } });
   for (const [ordner, id] of serie) {
     const dir = `${OUT}/${ordner}`; fs.mkdirSync(dir, { recursive: true });
     const folien = beitrag(id);
+    let videos = 0;
     for (let i = 0; i < folien.length; i++) {
       const [opt, html] = folien[i];
       const extra = opt.baum ? `<script>${"window.SORTEN=" + JSON.stringify(S)};</script><script>${STAMMBAUM_JS}</script><script>
@@ -196,10 +224,16 @@ const DE = {};
       await p.evaluate(() => document.fonts.ready);
       await p.waitForTimeout(200);
       await p.evaluate(() => { for (const el of document.querySelectorAll(".s.lila h1")) { el.style.overflowWrap = "normal"; el.style.wordBreak = "keep-all"; let fs = parseFloat(getComputedStyle(el).fontSize), n = 0; while (el.scrollWidth > el.clientWidth + 1 && n++ < 40) { fs *= 0.95; el.style.fontSize = fs + "px"; } } });
-      await p.screenshot({ path: `${dir}/${String(i + 1).padStart(2, "0")}.jpg`, type: "jpeg", quality: 90 });
+      const nn = String(i + 1).padStart(2, "0");
+      await p.screenshot({ path: `${dir}/${nn}.jpg`, type: "jpeg", quality: 90 });
+      // Mit --video: Stammbaum-Seite plus „Was daraus wurde“ (sonst „Ganz am Anfang“) als Video, nie Titel- und Schlussseite
+      const mitChips = folien.some(f => f[1].includes('class="chips"'));
+      const passt = i > 0 && i < folien.length - 1 && await p.evaluate(mc => !!document.querySelector(".ped, .chips") || (!mc && !!document.querySelector(".inhalt .liste")), mitChips);
+      if (VIDEO && passt && videos < 2) { await videoSeite(p, `${dir}/${nn}.mp4`); videos++; }
+      else if (fs.existsSync(`${dir}/${nn}.mp4`)) fs.unlinkSync(`${dir}/${nn}.mp4`);
     }
     // alte, überzählige Folien entfernen
-    for (const f of fs.readdirSync(dir)) if (/^\d\d\.jpg$/.test(f) && +f.slice(0, 2) > folien.length) fs.unlinkSync(`${dir}/${f}`);
+    for (const f of fs.readdirSync(dir)) if (/^\d\d\.(jpg|mp4)$/.test(f) && +f.slice(0, 2) > folien.length) fs.unlinkSync(`${dir}/${f}`);
     console.log(ordner, folien.length, "Folien");
   }
   await br.close();
