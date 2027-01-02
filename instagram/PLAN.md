@@ -101,7 +101,7 @@ Regeln: keine Blütenfotos in frühen Beiträgen, keine Hashtags wie #weed/#cann
 | 2027-01-01 | Beitrag | Autoflower oder Photoperiode? | instagram/38-auto-oder-photo | automatisch gepostet https://www.instagram.com/p/DhqWPWjm926/ |
 | 2027-01-01 | Reel | 12 Uhr: Kurz-Reel Erde oder Coco? 4 Punkte (Vorgeschmack auf den Post am 05.01.) | druck/reel-kurz-erde-coco.mp4 | automatisch gepostet https://www.instagram.com/reel/DhpplI_A3dt/ |
 | 2027-01-02 | Beitrag | Wie viel Licht braucht deine Pflanze? PPFD & DLI | instagram/21-ppfd | geplant |
-| 2027-01-02 | Reel | 12 Uhr: Kurz-Reel Brauchst du CalMag? 4 Fälle für Ja (Vorgeschmack auf den Post am 06.01.) | druck/reel-kurz-calmag.mp4 | geplant |
+| 2027-01-02 | Reel | 12 Uhr: Kurz-Reel Brauchst du CalMag? 4 Fälle für Ja (Vorgeschmack auf den Post am 06.01.) | druck/reel-kurz-calmag.mp4 | automatisch gepostet https://www.instagram.com/reel/DhsOX5ER6Cw/ |
 | 2027-01-03 | Beitrag | 18/6 und 12/12 erklärt | instagram/39-lichtzyklus | geplant |
 | 2027-01-03 | Reel | 12 Uhr: Kurz-Reel pH-Meter kalibrieren in 4 Schritten (Vorgeschmack auf den Post am 07.01.) | druck/reel-kurz-ph-kalibrieren.mp4 | geplant |
 | 2027-01-04 | Beitrag | Genetik-Serie 5: Northern Lights | instagram/27-genetik-northern-lights | geplant |
