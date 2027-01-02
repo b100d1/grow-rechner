@@ -84,5 +84,8 @@ SEITEN = [
 
 if __name__ == "__main__":
     for s in SEITEN:
-        (ROOT / s["datei"]).write_text(seite(s), encoding="utf-8")
+        # Erst zeichnen, wenn alle Blöcke stehen: sonst springt die Seite beim Laden (Layout-Verschiebung)
+        html = seite(s).replace("\n</head>", '\n  <link rel="expect" blocking="render" href="#rl-fertig">\n</head>', 1)
+        html = html.replace("\n</body>", '\n  <div id="rl-fertig" hidden></div>\n</body>', 1)
+        (ROOT / s["datei"]).write_text(html, encoding="utf-8")
         print("geschrieben:", s["datei"])

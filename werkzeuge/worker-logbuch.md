@@ -11,6 +11,12 @@ Jeder Worker trägt am Ende seines Laufs hier oben einen Eintrag ein (Format in 
 ## Einträge
 <!-- neueste oben -->
 
+### 2027-01-02 · Seiten-Worker · Cockpit springt beim Laden nicht mehr
+- Gemacht: heute.html und en/today.html zeichnen erst, wenn alle Skripte die Blöcke sortiert haben (rel=expect, im Generator heute_seite.py).
+- Vorher → Nachher: CLS mit laufendem Grow 0,27 bis 0,45 → höchstens 0,006. Erstes Bild bei gedrosseltem Netz etwa 2,2 s → 2,6 s.
+- Gelernt: Immer auch mit gespeichertem Grow messen (guide mit an:true plus tagebuch2). Ohne Daten sah das Problem viel kleiner aus.
+- Nächster sinnvoller Schritt: CLS bei den anderen Rechnern messen. Später prüfen, ob die Cockpit-Skripte schneller laden können.
+
 ### 2027-01-02 · Einrichtung · Qualitätsstandard und Logbuch
 - Gemacht: gemeinsamen Qualitätsstandard (worker-standard.md) und dieses Logbuch angelegt, alle Worker lesen beides vor dem Start.
 - Vorher → Nachher: keine gemeinsame Messlatte → einheitlicher Standard mit Selbstprüfung und Vorher/Nachher-Werten.
