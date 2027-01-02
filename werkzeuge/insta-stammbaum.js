@@ -73,13 +73,35 @@ td{padding:22px 6px;border-bottom:2px solid #e0d6c2;vertical-align:top}td:first-
 .knopf{display:inline-block;background:${LILA};color:#fff;font-weight:700;font-size:38px;padding:22px 36px;border-radius:14px}
 .chips{display:flex;flex-wrap:wrap;gap:18px;margin-top:8px}
 .chips span{font-family:F;font-weight:650;font-size:40px;padding:16px 28px;border-radius:999px;background:#fffdf8;border:3px solid #3f8a5f}
+/* ---- Vorlage 2.0 (ab 01/2027): dunkler Grow-Room-Look wie die Seite und die Wissens-Karussells ---- */
+.s{background:radial-gradient(70% 45% at 12% -6%,rgba(201,160,220,.16),transparent 70%),radial-gradient(60% 40% at 100% 0%,rgba(155,225,93,.08),transparent 70%),#0b120d;color:#e9f2ea}
+.s:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 2px 2px,rgba(159,181,165,.13) 2px,transparent 0) 0 0/36px 36px;pointer-events:none}
+.s>*{position:relative;z-index:1}
+.s.lila{background:radial-gradient(85% 55% at 50% 32%,rgba(91,63,115,.95),transparent 75%),radial-gradient(60% 40% at 90% 100%,rgba(155,225,93,.12),transparent 70%),linear-gradient(180deg,#2a1f35,#0b120d 80%)}
+.kopf,.lila .kopf{color:#e9f2ea}.marke svg{color:#9be15d}
+.dach,.lila .dach{align-self:flex-start;color:#c9a0dc;padding:10px 22px;border:2px solid rgba(201,160,220,.45);border-radius:999px;background:rgba(201,160,220,.09);font-size:28px;letter-spacing:.1em}
+h1 em{background:linear-gradient(90deg,#c9a0dc,#f3e6ff 55%,#9be15d);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{color:#9fb5a5}.lila p{color:rgba(233,242,234,.88)}
+.fuss,.lila .fuss{color:#9fb5a5;border-color:#22342a;font-weight:700}
+.wisch,.lila .wisch{color:#e9f2ea;background:#18261c;border:2px solid #22342a;border-radius:999px;padding:10px 26px}
+.karte{background:linear-gradient(160deg,#18261c,#131d16);box-shadow:0 0 24px color-mix(in srgb,var(--f) 25%,transparent)}
+.karte b{color:#e9f2ea}.karte small{color:#9fb5a5}
+.wurzel .karte{background:linear-gradient(160deg,#2f5e3b,#1f4a2b);border-color:#9be15d;box-shadow:0 0 50px rgba(155,225,93,.3)}
+svg.linien path{stroke:#4f6e57}
+.liste li{border-color:#22342a}.liste li span{color:#9fb5a5}.liste li i{box-shadow:0 0 14px var(--f)}
+td{border-color:#22342a}td:first-child{color:#9fb5a5}td:last-child{color:#e9f2ea}
+.hinweis{color:#e9f2ea;background:linear-gradient(160deg,#18261c,#131d16);border:2px solid rgba(201,160,220,.4);border-left:10px solid #c9a0dc}
+.chips span{background:#131d16;color:#e9f2ea;border-color:#3f8a5f}
+.rand{position:absolute;right:0;top:50%;width:16px;height:220px;margin-top:-110px;border-radius:16px 0 0 16px;background:linear-gradient(180deg,#c9a0dc,#9be15d);box-shadow:0 0 40px #c9a0dc;opacity:.85;z-index:2}
+.punkte{display:flex;gap:10px;align-items:center}.punkte i{width:14px;height:14px;border-radius:50%;background:rgba(233,242,234,.2)}.punkte i.an{width:42px;border-radius:8px;background:#c9a0dc}
+.baumbild{height:560px}
 `;
 
 function folie(inhalt, { lila = false, nr, gesamt, extra = "" } = {}) {
   return `<!doctype html><html lang="de"><meta charset="utf-8"><style>${CSS}</style><div class="s${lila ? " lila" : ""}">
-<div class="kopf"><div class="marke">${LOGO}Grow-Rechner</div><span class="n">${nr}/${gesamt}</span></div>
+<div class="kopf"><div class="marke">${LOGO}Grow-Rechner</div><span class="punkte">${[...Array(gesamt)].map((_, i) => `<i${i + 1 === nr ? ' class="an"' : ""}></i>`).join("")}</span></div>
 <div class="inhalt">${inhalt}</div>
-<div class="fuss"><span>grow-rechner.com</span>${nr < gesamt ? '<span class="wisch">Wischen →</span>' : ""}</div></div>${extra}</html>`;
+<div class="fuss"><span>grow-rechner.com</span>${nr < gesamt ? `<span class="wisch">${nr === 1 ? "Wischen" : "Weiter"} →</span>` : '<span style="color:#9be15d">Speichern · Teilen</span>'}</div>${nr < gesamt ? '<div class="rand"></div>' : ""}</div>${extra}</html>`;
 }
 
 const eltern = id => { const [, , m, v] = S[id]; if (m && m === v) return [[m, "♀×♂"]]; return m && v ? [[m, "♀"], [v, "♂"]] : m ? [[m, ""]] : v ? [[v, ""]] : []; };

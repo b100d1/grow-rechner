@@ -15,6 +15,8 @@ setzt ihn bei Anfragen an graph.facebook.com ein ("Bearer proxy-injected" wird e
 Regeln aus PLAN.md:
   Reel 12:00. Beitrag Di und Fr 17:00, sonst 18:30, Feiertage 18:30.
   Storys bleiben Handarbeit (Sticker gehen über die Schnittstelle nicht).
+Karussell-Ordner dürfen neben NN.jpg ein NN.mp4 enthalten (animierte Seite, nicht für 01): dann wird das
+Video gepostet. Geht das schief, postet das Skript dieselben Seiten automatisch als Bilder.
 Nach dem Posten wird der Status in PLAN.md auf "automatisch gepostet" gesetzt.
 """
 import argparse
@@ -116,7 +118,16 @@ def medien(e):
         raise ValueError(f"Keine Bilder in {ordner}")
     if len(bilder) > 10:
         raise ValueError(f"{len(bilder)} Bilder in {ordner}, Instagram erlaubt höchstens 10")
-    return "karussell", [f"{ordner}/{b}" for b in bilder]
+    # Animierte Seiten (Vorlage 2.0): liegt neben 02.jpg ein 02.mp4, wird das Video gepostet.
+    # Die erste Seite bleibt immer ein Bild (Titelbild im Profilraster).
+    teile = []
+    for b in bilder:
+        video = re.sub(r"\.jpe?g$", ".mp4", b)
+        if not b.startswith("01.") and os.path.isfile(os.path.join(voll, video)):
+            teile.append(f"{ordner}/{video}")
+        else:
+            teile.append(f"{ordner}/{b}")
+    return "karussell", teile
 
 
 def bildunterschrift(e):
@@ -182,6 +193,15 @@ def titelbild_ms(pfad):
     Das erste Bild ist bei uns leerer Hintergrund, weil der Titel erst einblendet."""
     import subprocess, tempfile
     voll = os.path.join(WURZEL, pfad)
+    # Reels der Vorlage 2.0 tragen den besten Zeitpunkt im Video selbst (Kommentar "titelbild=1.6")
+    try:
+        kommentar = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format_tags=comment",
+                                    "-of", "default=nw=1:nk=1", voll], capture_output=True, text=True, timeout=30).stdout
+        m = re.search(r"titelbild=([\d.]+)", kommentar)
+        if m:
+            return int(float(m.group(1)) * 1000)
+    except Exception:
+        pass
     best, best_ms = -1, 2000
     try:
         with tempfile.TemporaryDirectory() as tmp:
@@ -206,12 +226,26 @@ def container_anlegen(art, pfade, text):
                                     "thumb_offset": str(ms)}, "POST")["id"]
         warte_fertig(c)
         return c
+    if any(p.endswith(".mp4") for p in pfade):
+        try:
+            return karussell_anlegen(pfade, text)
+        except RuntimeError as f:
+            # Sicherheitsnetz: Klappt es mit Videos nicht, die Seiten als Bilder posten
+            print(f"Karussell mit Video ging nicht ({f}), nehme nur Bilder")
+            pfade = [re.sub(r"\.mp4$", ".jpg", p) for p in pfade]
+    return karussell_anlegen(pfade, text)
+
+
+def karussell_anlegen(pfade, text):
     kinder = []
     for p in pfade:
-        k = api(f"{IG_ID}/media", {"image_url": SEITE + p, "is_carousel_item": "true"}, "POST")["id"]
+        if p.endswith(".mp4"):
+            k = api(f"{IG_ID}/media", {"media_type": "VIDEO", "video_url": SEITE + p, "is_carousel_item": "true"}, "POST")["id"]
+        else:
+            k = api(f"{IG_ID}/media", {"image_url": SEITE + p, "is_carousel_item": "true"}, "POST")["id"]
         kinder.append(k)
-    for k in kinder:
-        warte_fertig(k, 3)
+    for k, p in zip(kinder, pfade):
+        warte_fertig(k, 10 if p.endswith(".mp4") else 3)
     if len(kinder) == 1:
         c = api(f"{IG_ID}/media", {"image_url": SEITE + pfade[0], "caption": text}, "POST")["id"]
     else:

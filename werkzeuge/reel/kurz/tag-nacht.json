@@ -6,10 +6,38 @@
   "hinweis": "Speichern 📌",
   "hookFarbe": "dunkel",
   "punkte": [
-    ["Die Zielwerte", "Tags <b>22–28 °C</b>, nachts <b>18–22 °C</b>.", "Ideal sind 3–6 °C Unterschied."],
-    ["Zu großer Abstand", "Die Luftfeuchte steigt stark, es bildet sich <b>Tau</b>.", "Das begünstigt Schimmel."],
-    ["Messen", "Ein <b>Min/Max-Thermometer</b> nutzen.", "Es zeigt, wie kalt es nachts wirklich wird."],
-    ["Zu kalt?", "<b>Lüfter nachts drosseln</b> oder Licht in die Nacht legen.", "Auch eine Heizmatte unter den Töpfen hilft."]
+    [
+      "Die Zielwerte",
+      "Tags <b>22–28 °C</b>, nachts <b>18–22 °C</b>.",
+      "Ideal sind 3–6 °C Unterschied."
+    ],
+    [
+      "Zu großer Abstand",
+      "Die Luftfeuchte steigt stark, es bildet sich <b>Tau</b>.",
+      "Das begünstigt Schimmel."
+    ],
+    [
+      "Messen",
+      "Ein <b>Min/Max-Thermometer</b> nutzen.",
+      "Es zeigt, wie kalt es nachts wirklich wird."
+    ],
+    [
+      "Zu kalt?",
+      "<b>Lüfter nachts drosseln</b> oder Licht in die Nacht legen.",
+      "Auch eine Heizmatte unter den Töpfen hilft."
+    ]
   ],
-  "cta": {"titel": "Heizen oder kühlen?", "text": "Der Klima-Rechner zeigt es dir für Tag und Nacht", "icon": "🌡️", "zeile": "kostenlos · ohne Anmeldung"}
+  "cta": {
+    "titel": "Heizen oder kühlen?",
+    "text": "Der Klima-Rechner zeigt es dir für Tag und Nacht",
+    "icon": "🌡️",
+    "zeile": "kostenlos · ohne Anmeldung"
+  },
+  "wow": {
+    "vor": "Warte, was?",
+    "zahl": "10–15 %",
+    "einheit": "mehr Luftfeuchte",
+    "text": "So stark steigt sie oft, wenn nachts das <b>Licht ausgeht</b>.",
+    "nach": 2
+  }
 }

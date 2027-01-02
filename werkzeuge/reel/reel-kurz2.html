@@ -1,0 +1,422 @@
+<!doctype html>
+<!-- Kurz-Reel 2.0: Motion Graphics im dunklen Look der Seite (Grow-Room). Gleiche JSON-Dateien wie reel-kurz.html (kurz/*.json).
+     Render: node render-kurz.js kurz/<name>.json <frames-ordner>   (wählt diese Vorlage automatisch, "stil": 1 im JSON = alte Vorlage)
+     Ablauf im Takt (124 BPM): Hook 4 Schläge · je Punkt 6 Schläge (bei 3 Punkten 8) · optional "Warte, was?" 4 · Schluss bis zum vollen Takt.
+     Das Ende geht nahtlos in den Anfang über (Loop). window.TAKT liefert Schnitte, Pops und Zähl-Stellen für den Ton (musik_kurz2.py). -->
+<meta charset="utf-8">
+<style>
+@font-face{font-family:F;src:url(../../fonts/fraunces-latin-wght-normal.woff2);font-weight:300 900}
+@font-face{font-family:S;src:url(../../fonts/source-sans-3-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:S;src:url(../../fonts/source-sans-3-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:S;src:url(../../fonts/source-sans-3-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box}body{margin:0;background:#000}
+:root{--bg:#0b120d;--card:#131d16;--card2:#18261c;--text:#e9f2ea;--muted:#9fb5a5;--accent:#9be15d;--violett:#b197fc;--border:#22342a}
+#b{width:1080px;height:1920px;position:relative;overflow:hidden;background:var(--bg);font-family:S;color:var(--text)}
+#bg{position:absolute;inset:0;overflow:hidden}
+.glow{position:absolute;width:1500px;height:1500px;border-radius:50%;left:0;top:0}
+#gitter{position:absolute;inset:-80px;background:radial-gradient(circle at 2px 2px,rgba(159,181,165,.16) 2px,transparent 0) 0 0/40px 40px}
+.st{position:absolute;left:0;top:0;border-radius:50%;background:#f4ffe6}
+#vig{position:absolute;inset:0;background:radial-gradient(120% 75% at 50% 45%,transparent 55%,rgba(0,0,0,.6));pointer-events:none;z-index:8}
+#welt{position:absolute;inset:0}
+.szene{position:absolute;inset:0;display:none;will-change:transform}
+.cam{position:absolute;inset:0;transform-origin:50% 45%}
+.abs{position:absolute}
+.mitte{left:90px;right:90px;text-align:center}
+.f{font-family:F;font-weight:800;letter-spacing:-.02em;line-height:1.02}
+.grad{background:linear-gradient(90deg,var(--acc,#9be15d),#d7f5a8 55%,var(--violett));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .08em;margin:0 -.02em}
+.wi{display:inline-block}
+.sub .wd{overflow:visible;padding:0 .06em}
+.sub .hb .wi{color:#0b120d;background:linear-gradient(var(--acc),var(--acc)) no-repeat 0 60%/0% 88%;border-radius:10px;padding:0 .12em;margin:0 -.06em}
+.chip{display:inline-flex;align-items:center;gap:16px;background:rgba(19,29,22,.85);border:2px solid var(--border);border-radius:999px;padding:16px 34px;font-weight:700}
+#chrome{position:absolute;inset:0;z-index:7;pointer-events:none}
+#fort{position:absolute;left:90px;right:90px;top:246px;display:flex;gap:12px}
+#fort div{flex:1;height:9px;border-radius:9px;background:rgba(233,242,234,.16);overflow:hidden}
+#fort i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#d7f5a8)}
+#marke{position:absolute;right:90px;top:286px;display:flex;align-items:center;gap:12px;font-family:F;font-weight:700;font-size:36px;color:var(--text);opacity:.9}
+#flash{position:absolute;inset:0;z-index:9;background:#fff;opacity:0;pointer-events:none}
+#streif{position:absolute;top:-300px;bottom:-300px;width:220px;left:-600px;z-index:9;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(155,225,93,.55),rgba(215,245,168,.9),rgba(177,151,252,.5),transparent)}
+.idx{font-family:F;font-weight:800;font-size:86px;line-height:1;color:var(--acc)}
+.idx small{font-family:S;font-weight:700;font-size:38px;color:var(--muted);margin-left:8px}
+.ikreis{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;color:var(--acc);background:rgba(19,29,22,.9);border:3px solid var(--acc)}
+.tipp{left:130px;right:130px;display:flex;gap:26px;align-items:center;background:linear-gradient(160deg,var(--card2),var(--card));border:2px solid var(--border);border-left:12px solid var(--acc);border-radius:30px;padding:28px 36px;font-size:44px;font-weight:700;line-height:1.25;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.tipp svg{flex:none;color:var(--acc)}
+.zahlgross{font-family:F;font-weight:800;letter-spacing:-.03em;line-height:.9}
+.pill{display:inline-block;background:var(--accent);color:#0b120d;border-radius:999px;padding:30px 64px;font-family:S;font-weight:700;font-size:74px;box-shadow:0 0 0 0 rgba(155,225,93,.5),0 20px 60px rgba(155,225,93,.35)}
+svg text{font-family:S}
+</style>
+<div id="b">
+  <div id="bg"><div id="gitter"></div><div class="glow" id="g1"></div><div class="glow" id="g2"></div><div class="glow" id="g3"></div></div>
+  <div id="welt"></div>
+  <div id="chrome"><div id="fort"></div><div id="marke"></div></div>
+  <div id="vig"></div><div id="streif"></div><div id="flash"></div>
+</div>
+<script src="../insta-icons.js"></script>
+<script>
+const { svgIcon, iconFuer, EMOJI } = window.INSTA_ICONS;
+const LOGO = s => `<svg viewBox="0 0 32 32" width="${s}" height="${s}"><path d="M16 28V17" fill="none" stroke="#9be15d" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="#9be15d"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="#9be15d" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="#9be15d" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>`;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const eo = x => 1 - Math.pow(1 - clamp(x), 3);
+const eio = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const eb = x => { x = clamp(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const el = x => { x = clamp(x); return x === 0 || x === 1 ? x : Math.pow(2, -10 * x) * Math.sin((x * 10 - .75) * (2 * Math.PI / 3)) + 1; };
+const kp = (lt, t0, d) => clamp((lt - t0) / d);
+const $ = id => document.getElementById(id);
+const Q = (root, sel) => [...root.querySelectorAll(sel)];
+
+// ------------------------------------------------------------ Daten und Zeitplan
+const D = window.DATEN;
+const BPM = D.bpm || 124, BEAT = 60 / BPM;
+const FARBEN = ["#9be15d", "#e98a5f", "#6cb8ff", "#f0c75e", "#c9a0dc"];
+// Alte helle Themenfarben aus den JSON-Dateien für den dunklen Hintergrund aufhellen
+const HELL = { "#b4542d": "#e98a5f", "#2d6a6a": "#5fd0c0", "#3b7dd8": "#6cb8ff", "#c9a227": "#f0c75e", "#2f5e3b": "#9be15d", "#5a3a5e": "#c9a0dc" };
+const punkte = D.punkte.map((p, i) => {
+  const o = Array.isArray(p) ? { titel: p[0], text: p[1], tipp: p[2], farbe: p[3] } : { ...p };
+  o.farbe = HELL[(o.farbe || "").toLowerCase()] || o.farbe || FARBEN[i % 4];
+  return o;
+});
+const n = punkte.length;
+const SCHLAEGE_PUNKT = D.schlaegeProPunkt || (n <= 3 ? 8 : 6);
+const TAKT = { bpm: BPM, schnitte: [], pops: [], ticks: [], impacts: [], woosh: [] };
+const SZ = [];
+let beat = 0;
+const neueSzene = (schlaege, art, daten) => { const von = beat * BEAT; beat += schlaege; SZ.push({ von, bis: beat * BEAT, art, daten }); };
+neueSzene(4, "hook");
+const wowNach = D.wow ? clamp(D.wow.nach ?? Math.ceil(n / 2), 0, n) : -1;
+punkte.forEach((p, i) => { neueSzene(SCHLAEGE_PUNKT, "punkt", { ...p, i }); if (i + 1 === wowNach) neueSzene(4, "wow", D.wow); });
+let cta = 6; while ((beat + cta) % 4) cta++;
+neueSzene(cta, "cta");
+const TOTAL = beat * BEAT;
+window.TOTAL = TOTAL;
+SZ.forEach((s, i) => { if (i) TAKT.schnitte.push(+s.von.toFixed(3)); });
+TAKT.schnitte.push(+TOTAL.toFixed(3));   // Loop-Schnitt zurück zum Anfang
+
+// ------------------------------------------------------------ Text in Wörter zerlegen (kinetische Typo)
+function woerter(html, extra = "") {
+  const tmp = document.createElement("div"); tmp.innerHTML = html;
+  const out = [];
+  const lauf = (knoten, fett) => {
+    for (const k of knoten.childNodes) {
+      if (k.nodeType === 3) k.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) out.push(" "); else out.push(`<span class="wd${fett ? " hb" : ""}"><span class="wi">${w}</span></span>`); });
+      else if (k.nodeName === "BR") out.push("<br>");
+      else if (!fett && (k.nodeName === "B" || k.nodeName === "STRONG")) out.push(`<span class="wd hb" style="white-space:nowrap"><span class="wi">${k.innerHTML}</span></span>`);
+      else lauf(k, fett);
+    }
+  };
+  lauf(tmp, false);
+  return out.join("");
+}
+function woerterRein(root, lt, t0, stag, dur, art = "hoch") {
+  Q(root, ".wi").forEach((w, i) => {
+    const p = kp(lt, t0 + i * stag, dur), e = eo(p);
+    if (art === "hoch") w.style.transform = `translateY(${(1 - e) * 115}%) rotate(${(1 - e) * 7}deg)`;
+    else w.style.transform = `translateY(${(1 - eb(p)) * 40}px) scale(${.7 + .3 * eb(p)})`;
+    w.style.opacity = p > 0 ? Math.min(1, p * 3) : 0;
+  });
+}
+const zahlFmt = (v, dez) => dez ? v.toFixed(dez).replace(".", ",") : String(Math.round(v));
+
+// ------------------------------------------------------------ Zahl + Einheit aus dem Text lesen (für Skalen/Diagramme)
+const num = s => parseFloat(String(s).replace(",", "."));
+const dezVon = s => (String(s).split(",")[1] || "").length;
+function leseZahl(p) {
+  const fett = [...(p.text || "").matchAll(/<b>(.*?)<\/b>/g)].map(m => m[1]);
+  const kand = [...fett, p.titel || "", (p.text || "").replace(/<[^>]+>/g, "")];   // Tipp bewusst nicht: Die Grafik soll zum Punkt passen
+  for (const k of kand) {
+    let m = k.match(/pH\s*(\d+(?:,\d+)?)/);
+    if (m) return { art: "ph", lo: num(m[1]), hi: num(m[1]), dez: dezVon(m[1]), roh: m[1], einheit: "pH" };
+    m = k.match(/(\d+(?:,\d+)?)(\.)?\s*(?:[–-]\s*(\d+(?:,\d+)?)\.?)?\s*(°C|%|PPFD|Stunden|Std\.?|Tagen|Tage|Tag|Wochen|Woche|cm|Blattknoten|Liter|L\b|kPa)/);
+    if (m) {
+      const [, a, punkt, b, e] = m, lo = num(a), hi = b ? num(b) : num(a);
+      const einheit = e.replace(/Tagen|Tag$/, "Tage").replace(/Woche$/, "Wochen").replace(/Std\.?/, "Stunden");
+      const art = { "°C": "thermo", "%": "ring", PPFD: "balken", Stunden: "uhr", Tage: "kal", Wochen: "kal", cm: "lineal", Blattknoten: "knoten", Liter: "balken", L: "balken", kPa: "balken" }[einheit];
+      return { art, lo, hi, dez: dezVon(b || a), dezLo: dezVon(a), einheit, ordinal: !!punkt, spanne: !!b };
+    }
+  }
+  return null;
+}
+
+// ------------------------------------------------------------ Diagramme (SVG 820×520), jede mit bau(p) für den Aufbau
+function diagramm(z, acc) {
+  const W = 820, H = 520, T = (x, y, s, txt, a = "middle", c = "#9fb5a5", w = 700) => `<text x="${x}" y="${y}" font-size="${s}" text-anchor="${a}" fill="${c}" font-weight="${w}">${txt}</text>`;
+  const zahlText = (p) => z.spanne ? `${zahlFmt(z.lo * eo(p), z.dezLo ?? z.dez)}–${zahlFmt(z.hi * eo(p), z.dez)}` : zahlFmt(z.hi * eo(p), z.dez);
+  const einheitKurz = { Stunden: "Std.", Blattknoten: "Knoten" }[z.einheit] || z.einheit;
+  let svg = "", bau = () => {};
+  const id = "d" + Math.random().toString(36).slice(2, 7);
+  if (z.art === "thermo") {
+    const max = Math.max(40, Math.ceil((z.hi + 6) / 10) * 10), y = v => 440 - v / max * 390, x0 = 250;
+    let ticks = ""; for (let v = 0; v <= max; v += 5) ticks += `<line x1="${x0 - 62}" x2="${x0 - (v % 10 ? 48 : 40)}" y1="${y(v)}" y2="${y(v)}" stroke="#9fb5a5" stroke-width="${v % 10 ? 2 : 4}" opacity=".7"/>${v % 10 ? "" : T(x0 - 76, y(v) + 12, 34, v, "end")}`;
+    svg = `<defs><linearGradient id="${id}q" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#6cb8ff"/><stop offset="1" stop-color="${acc}"/></linearGradient></defs>
+      ${ticks}<rect x="${x0 - 26}" y="40" width="52" height="420" rx="26" fill="#131d16" stroke="#2c4234" stroke-width="4"/>
+      <circle cx="${x0}" cy="470" r="46" fill="#131d16" stroke="#2c4234" stroke-width="4"/>
+      <rect class="band" x="${x0 + 40}" y="${y(z.hi)}" width="22" height="${Math.max(8, y(z.lo) - y(z.hi))}" rx="8" fill="${acc}"/>
+      <rect class="merk" x="${x0 - 16}" y="440" width="32" height="0" rx="16" fill="url(#${id}q)"/><circle cx="${x0}" cy="470" r="34" fill="#6cb8ff"/>
+      <text class="zt" x="${x0 + 110}" y="300" font-family="F" font-size="150" font-weight="800" fill="${acc}" letter-spacing="-4">0</text>
+      ${T(x0 + 116, 372, 58, "°C", "start", "#e9f2ea")}`;
+    bau = (g, p) => { const v = z.hi * eo(p); const m = g.querySelector(".merk"); m.setAttribute("y", y(v)); m.setAttribute("height", 440 - y(v) + 10); g.querySelector(".band").style.opacity = kp(p, .6, .3); g.querySelector(".zt").textContent = zahlText(p); };
+  } else if (z.art === "ring") {
+    const r = 190, cx = 410, cy = 265, U = 2 * Math.PI * r;
+    svg = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#1d2b21" stroke-width="40"/>
+      <circle class="arc" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${acc}" stroke-opacity=".35" stroke-width="40" stroke-dasharray="0 ${U}" transform="rotate(-90 ${cx} ${cy})"/>
+      <circle class="arc2" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${acc}" stroke-width="40" stroke-linecap="round" stroke-dasharray="0 ${U}" transform="rotate(-90 ${cx} ${cy})"/>
+      <text class="zt" x="${cx}" y="${cy + 40}" text-anchor="middle" font-family="F" font-size="${z.spanne ? 124 : 150}" font-weight="800" fill="#e9f2ea" letter-spacing="-4">0</text>
+      ${T(cx, cy + 110, 52, "%", "middle", acc)}`;
+    bau = (g, p) => { const e = eo(p), hi = z.hi / 100 * U * e, lo = z.lo / 100 * U * e;
+      g.querySelector(".arc").setAttribute("stroke-dasharray", `${hi} ${U}`);
+      g.querySelector(".arc2").setAttribute("stroke-dasharray", `${hi - lo} ${U}`); g.querySelector(".arc2").setAttribute("stroke-dashoffset", -lo);
+      g.querySelector(".zt").textContent = zahlText(p); };
+  } else if (z.art === "ph") {
+    const x = v => 60 + v / 14 * 700;
+    let ticks = ""; for (let v = 0; v <= 14; v++) ticks += `<line x1="${x(v)}" x2="${x(v)}" y1="352" y2="${v % 7 ? 368 : 380}" stroke="#9fb5a5" stroke-width="3"/>${v % 2 ? "" : T(x(v), 420, 32, v)}`;
+    svg = `<defs><linearGradient id="${id}p"><stop offset="0" stop-color="#e0524f"/><stop offset=".3" stop-color="#f0a04b"/><stop offset=".43" stop-color="#e8d35a"/><stop offset=".5" stop-color="#9be15d"/><stop offset=".68" stop-color="#4fb6c9"/><stop offset="1" stop-color="#8a6ee0"/></linearGradient></defs>
+      <rect class="bar" x="60" y="290" width="700" height="56" rx="28" fill="url(#${id}p)"/>${ticks}
+      ${T(60, 470, 30, "sauer", "start")}${T(410, 470, 30, "neutral")}${T(760, 470, 30, "basisch", "end")}
+      <g class="mk"><path d="M0 0l-26-40h52z" fill="#e9f2ea"/><line x1="0" y1="0" x2="0" y2="70" stroke="#e9f2ea" stroke-width="6"/>
+      <text class="zt" x="0" y="-62" text-anchor="middle" font-family="F" font-size="130" font-weight="800" fill="#e9f2ea" letter-spacing="-3">pH 0</text></g>`;
+    bau = (g, p) => { const v = z.hi * el(clamp(p * 1.1)); g.querySelector(".mk").setAttribute("transform", `translate(${x(v)} 286)`); g.querySelector(".zt").textContent = "pH " + zahlFmt(z.hi * eo(p), z.dez); g.querySelector(".bar").style.opacity = .4 + .6 * kp(p, 0, .3); };
+  } else if (z.art === "uhr") {
+    const r = 190, cx = 410, cy = 265, U = 2 * Math.PI * r, tot = Math.max(24, z.hi);
+    let ticks = ""; for (let h = 0; h < 24; h++) { const a = h / 24 * 2 * Math.PI - Math.PI / 2; ticks += `<line x1="${cx + Math.cos(a) * (r + 34)}" y1="${cy + Math.sin(a) * (r + 34)}" x2="${cx + Math.cos(a) * (r + (h % 6 ? 46 : 58))}" y2="${cy + Math.sin(a) * (r + (h % 6 ? 46 : 58))}" stroke="#9fb5a5" stroke-width="${h % 6 ? 3 : 6}"/>`; }
+    svg = `${ticks}<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#1d2b21" stroke-width="30"/>
+      <circle class="arc" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${acc}" stroke-opacity=".35" stroke-width="30" stroke-dasharray="0 ${U}" transform="rotate(-90 ${cx} ${cy})"/>
+      <circle class="arc2" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${acc}" stroke-width="30" stroke-dasharray="0 ${U}" transform="rotate(-90 ${cx} ${cy})"/>
+      <line class="zeiger" x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - r + 40}" stroke="#e9f2ea" stroke-width="8" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="12" fill="#e9f2ea"/>
+      <text class="zt" x="${cx}" y="${cy + 110}" text-anchor="middle" font-family="F" font-size="92" font-weight="800" fill="#e9f2ea">0</text>${T(cx, cy + 160, 40, "Stunden", "middle", acc)}`;
+    bau = (g, p) => { const e = eo(p), hi = z.hi / tot * U * e, lo = z.lo / tot * U * e;
+      g.querySelector(".arc").setAttribute("stroke-dasharray", `${lo} ${U}`);
+      g.querySelector(".arc2").setAttribute("stroke-dasharray", `${hi - lo} ${U}`); g.querySelector(".arc2").setAttribute("stroke-dashoffset", -lo);
+      g.querySelector(".zeiger").setAttribute("transform", `rotate(${z.hi / tot * 360 * e} ${cx} ${cy})`); g.querySelector(".zt").textContent = zahlText(p); };
+  } else if (z.art === "kal") {
+    const woche = z.einheit === "Wochen", N = woche ? Math.min(10, Math.max(6, Math.ceil(z.hi) + 2)) : Math.min(14, Math.max(7, Math.ceil(z.hi) + 2));
+    const proZeile = N > 7 ? 7 : N, zeilen = Math.ceil(N / proZeile), gr = Math.min(96, Math.floor(700 / proZeile) - 14), gap = 14;
+    const bx = (W - (proZeile * (gr + gap) - gap)) / 2, by = 250 + (zeilen === 1 ? 40 : 0);
+    let zel = ""; for (let k = 0; k < N; k++) { const x = bx + (k % proZeile) * (gr + gap), y = by + Math.floor(k / proZeile) * (gr + gap); zel += `<g class="zel" data-k="${k}" transform="translate(${x + gr / 2} ${y + gr / 2})"><rect x="${-gr / 2}" y="${-gr / 2}" width="${gr}" height="${gr}" rx="16" fill="#131d16" stroke="#2c4234" stroke-width="3"/><text y="12" text-anchor="middle" font-size="34" font-weight="700" fill="#9fb5a5">${k + 1}</text></g>`; }
+    svg = `<text class="zt" x="${W / 2}" y="170" text-anchor="middle" font-family="F" font-size="150" font-weight="800" fill="${acc}" letter-spacing="-4">0</text>${T(W / 2, 228, 44, z.einheit, "middle", "#e9f2ea")}${zel}`;
+    bau = (g, p) => { g.querySelector(".zt").textContent = zahlText(p);
+      Q(g, ".zel").forEach(c => { const k = +c.dataset.k, q = kp(p, k / N * .8, .25), an = k + 1 <= z.hi * eo(p) + .001, spanne = k + 1 >= z.lo;
+        c.setAttribute("transform", c.getAttribute("transform").replace(/ scale\([^)]*\)/, "") + ` scale(${.6 + .4 * eb(q)})`); c.style.opacity = q > 0 ? 1 : 0;
+        const r = c.querySelector("rect"), t = c.querySelector("text");
+        r.setAttribute("fill", an ? (spanne ? acc : "#2c4234") : "#131d16"); r.setAttribute("stroke", an && spanne ? acc : "#2c4234"); t.setAttribute("fill", an && spanne ? "#0b120d" : "#9fb5a5"); }); };
+  } else if (z.art === "knoten") {
+    const M = Math.ceil(z.hi) + 2, x0 = 250, yb = 490, dy = 430 / M;
+    let kn = ""; for (let k = 1; k <= M; k++) { const y = yb - k * dy, hl = k >= z.lo && k <= z.hi;
+      kn += `<g class="kn" data-k="${k}" transform="translate(${x0} ${y})"><path d="M0 0C-30 -4-70 6-92 -28C-56 -40-22 -26 0 0z" fill="${hl ? acc : "#3f6b48"}"/><path d="M0 0C30 -4 70 6 92 -28C56 -40 22 -26 0 0z" fill="${hl ? acc : "#3f6b48"}" opacity=".85"/>${hl ? `<circle r="22" fill="none" stroke="#e9f2ea" stroke-width="5"/>${T(120, 12, 34, k + ".", "start", "#e9f2ea")}` : ""}</g>`; }
+    svg = `<line class="stiel" x1="${x0}" y1="${yb}" x2="${x0}" y2="${yb}" stroke="#6fae5a" stroke-width="14" stroke-linecap="round"/>${kn}
+      <text class="zt" x="${x0 + 200}" y="300" font-family="F" font-size="150" font-weight="800" fill="${acc}" letter-spacing="-4">0</text>${T(x0 + 206, 370, 48, "Blattknoten", "start", "#e9f2ea")}`;
+    const zt = p => z.spanne ? `${zahlFmt(z.lo * eo(p), 0)}.–${zahlFmt(z.hi * eo(p), 0)}.` : zahlFmt(z.hi * eo(p), 0) + ".";
+    bau = (g, p) => { const h = eo(p) * (M + .4) * dy; g.querySelector(".stiel").setAttribute("y2", yb - h);
+      Q(g, ".kn").forEach(c => { const k = +c.dataset.k, q = clamp((h - k * dy) / (dy * 1.2)); c.style.opacity = q > 0 ? 1 : 0; c.setAttribute("transform", `translate(${x0} ${yb - k * dy}) scale(${eb(q)})`); });
+      g.querySelector(".zt").textContent = zt(p); };
+  } else { // balken / lineal
+    const lineal = z.art === "lineal";
+    const schoen = v => { const s = [1, 2, 2.5, 5, 10]; const e = Math.pow(10, Math.floor(Math.log10(v))); for (const f of s) if (f * e >= v) return f * e; return 10 * e; };
+    const max = z.einheit === "PPFD" ? Math.max(1000, schoen(z.hi * 1.2)) : lineal ? Math.max(2, Math.ceil(z.hi * 2)) : schoen(z.hi * 1.6);
+    const x = v => 70 + v / max * 680, schritt = lineal ? .1 : max / 10;
+    let ticks = ""; for (let k = 0; k <= Math.round(max / schritt); k++) { const v = k * schritt, gross = lineal ? k % 10 === 0 : k % 2 === 0, mittel = lineal && k % 5 === 0;
+      ticks += `<line x1="${x(v)}" x2="${x(v)}" y1="330" y2="${gross ? 380 : mittel ? 366 : 352}" stroke="#9fb5a5" stroke-width="${gross ? 4 : 2}"/>${gross ? T(x(v), 424, 32, zahlFmt(v, 0)) : ""}`; }
+    svg = `<rect x="70" y="260" width="680" height="64" rx="18" fill="#131d16" stroke="#2c4234" stroke-width="3"/>
+      <rect class="band" x="${x(z.lo)}" y="260" width="0" height="64" rx="18" fill="${acc}"/>${ticks}
+      <text class="zt" x="${W / 2}" y="180" text-anchor="middle" font-family="F" font-size="150" font-weight="800" fill="${acc}" letter-spacing="-4">0</text>
+      ${T(W / 2, 236, 44, { PPFD: "PPFD · µmol/m²/s", cm: "Zentimeter", L: "Liter" }[z.einheit] || z.einheit, "middle", "#e9f2ea")}`;
+    bau = (g, p) => { const e = eo(p), b = g.querySelector(".band"); const lo = z.spanne ? z.lo : 0; b.setAttribute("x", x(lo * e)); b.setAttribute("width", Math.max(0, x(lo + (z.hi - lo) * e) - x(lo * e))); g.querySelector(".zt").textContent = zahlText(p); };
+  }
+  return { html: `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" overflow="visible">${svg}</svg>`, bau, einheitKurz };
+}
+function iconGrafik(name, acc) {
+  return { html: `<div style="position:relative;width:820px;height:520px;display:grid;place-items:center">
+      <div class="ring1 abs" style="width:420px;height:420px;border-radius:50%;border:4px dashed ${acc};opacity:.5"></div>
+      <div class="ring2 abs" style="width:420px;height:420px;border-radius:50%;border:6px solid ${acc}"></div>
+      <div class="ik abs" style="width:330px;height:330px;border-radius:50%;display:grid;place-items:center;color:${acc};background:radial-gradient(circle,${acc}33,transparent 70%)">${svgIcon(name, 250, "", 3)}</div></div>`,
+    bau: (g, p, lt) => { Q(g, "[pathLength]").forEach(s => { s.style.strokeDasharray = 1; s.style.strokeDashoffset = 1 - eio(p); });
+      g.querySelector(".ring1").style.transform = `rotate(${lt * 40}deg) scale(${.6 + .4 * eb(p)})`;
+      const r = (lt * 1.2) % 1; g.querySelector(".ring2").style.cssText += `;transform:scale(${1 + r * .45});opacity:${(1 - r) * .6 * clamp(p * 2)}`;
+      g.querySelector(".ik").style.transform = `scale(${.5 + .5 * eb(p)})`; } };
+}
+
+// ------------------------------------------------------------ Szenen bauen
+const welt = $("welt");
+const ikonVonEmoji = e => EMOJI[e] || EMOJI[(e || "").replace(/\uFE0F/g, "")] || null;
+function hookHtml() {
+  const w = D.hook.trim().split(/\s+/), letzt = w.pop();
+  const titel = woerter(w.join(" ")) + " " + `<span class="wd"><span class="wi grad">${letzt}</span></span>`;
+  return `<div class="cam">
+    <div class="abs mitte f" id="h1" data-fit="470" style="top:420px;font-size:150px">${titel}</div>
+    <div class="abs mitte" id="hmark" style="top:0;height:0"></div>
+    <div class="abs mitte s" id="h2" style="top:960px;font-size:58px;font-weight:600;color:var(--muted)">${D.vor || ""}</div>
+    <div class="abs mitte" style="top:1040px;height:330px;display:flex;justify-content:center;align-items:center">
+      <div id="hring" class="abs" style="width:330px;height:330px;border-radius:50%;border:5px dashed rgba(155,225,93,.55);left:50%;margin-left:-165px"></div>
+      <div id="h3" class="zahlgross grad" style="font-size:300px;position:relative">${D.zahl || n}</div></div>
+    <div class="abs mitte f" id="h4" style="top:1370px;font-size:92px">${D.nach || ""}</div>
+    ${D.hinweis ? `<div class="abs mitte" style="top:1500px"><span class="chip" id="h5" style="font-size:42px">${D.hinweis}</span></div>` : ""}
+  </div>`;
+}
+function punktHtml(p) {
+  const z = leseZahl(p), acc = p.farbe;
+  const icon = p.icon || iconFuer(p.titel + " " + p.text);
+  const g = z ? diagramm(z, acc) : iconGrafik(icon, acc);
+  p._g = g; p._z = z;
+  return `<div class="cam" style="--acc:${acc}">
+    <div class="abs" style="left:90px;top:300px" id="ix${p.i}"><span class="idx">${String(p.i + 1).padStart(2, "0")}<small>/ ${String(n).padStart(2, "0")}</small></span></div>
+    <div class="abs mitte f" id="ti${p.i}" data-fit="230" style="top:420px;font-size:108px">${woerter(p.titel)}</div>
+    <div class="abs" id="gr${p.i}" style="left:130px;top:680px;width:820px;height:520px">${g.html}</div>
+    <div class="abs mitte sub" id="tx${p.i}" data-fit="190" style="top:1210px;left:120px;right:120px;font-size:54px;font-weight:600;line-height:1.3">${woerter(p.text)}</div>
+    ${p.tipp ? `<div class="abs tipp" id="tp${p.i}" data-fit="150" style="top:1414px">${svgIcon("birne", 64)}<span>${p.tipp}</span></div>` : ""}
+  </div>`;
+}
+function wowHtml(w) {
+  return `<div class="cam" style="--acc:#b197fc">
+    <div id="wb" class="abs" style="left:50%;top:840px;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(circle,rgba(177,151,252,.45),rgba(177,151,252,.12) 45%,transparent 70%)"></div>
+    <div class="abs mitte" style="top:560px"><span class="chip" id="wk" style="font-size:50px;color:#b197fc;border-color:#b197fc">${w.vor || "Warte, was?"}</span></div>
+    <div class="abs mitte zahlgross grad" id="wz" data-fit="420" style="top:700px;white-space:nowrap;font-size:${String(w.zahl).length > 5 ? 230 : 320}px;--acc:#b197fc">${w.zahl}</div>
+    <div class="abs mitte f" id="we" style="top:1090px;font-size:86px">${w.einheit || ""}</div>
+    <div class="abs mitte sub" id="wt" data-fit="260" style="top:1230px;left:120px;right:120px;font-size:56px;font-weight:600;line-height:1.3">${woerter(w.text || "")}</div>
+  </div>`;
+}
+function ctaHtml() {
+  const C = D.cta, icon = C.iconName || ikonVonEmoji(C.icon) || iconFuer(C.titel + " " + C.text);
+  return `<div class="cam" style="--acc:#9be15d">
+    <div class="abs mitte f" id="c1" data-fit="240" style="top:400px;font-size:116px">${woerter(C.titel)}</div>
+    <div class="abs mitte" id="c2" data-fit="150" style="top:650px;left:130px;right:130px;font-size:54px;font-weight:600;line-height:1.3;color:var(--muted)">${C.text}</div>
+    <div class="abs" id="c3" style="left:50%;top:830px;width:300px;height:300px;margin-left:-150px;border-radius:50%;display:grid;place-items:center;color:#9be15d;background:radial-gradient(circle,rgba(155,225,93,.25),transparent 70%);border:4px solid rgba(155,225,93,.6)">${svgIcon(icon, 190, "", 3)}</div>
+    <div class="abs mitte" style="top:1180px"><span class="pill" id="c4">grow-rechner.com</span></div>
+    <div class="abs mitte" id="c5" style="top:1340px;font-size:46px;font-weight:700;color:var(--muted)">${C.zeile || "kostenlos · ohne Anmeldung"} · Link in der Bio</div>
+    <div class="abs mitte" style="top:1420px;display:flex;justify-content:center;gap:26px">
+      <span class="chip" id="c6" style="font-size:42px;color:#e9f2ea">${svgIcon("lesezeichen", 46)} Speichern</span>
+      <span class="chip" id="c7" style="font-size:42px;color:#e9f2ea">${svgIcon("senden", 46)} Teilen</span></div>
+  </div>`;
+}
+welt.innerHTML = SZ.map((s, i) => `<div class="szene" id="sz${i}">${s.art === "hook" ? hookHtml() : s.art === "punkt" ? punktHtml(s.daten) : s.art === "wow" ? wowHtml(s.daten) : ctaHtml()}</div>`).join("");
+$("marke").innerHTML = `${LOGO(48)} Grow-Rechner`;
+$("fort").innerHTML = punkte.map(() => `<div><i></i></div>`).join("");
+
+// Schrift einpassen: nichts darf überlaufen (Breite und Höhe)
+window.WARNUNGEN = [];
+function einpassen() {
+  SZ.forEach((s, i) => $("sz" + i).style.display = "block");
+  document.querySelectorAll("[data-fit]").forEach(e => {
+    const maxH = +e.dataset.fit; let fs = parseFloat(getComputedStyle(e).fontSize), k = 0;
+    const zuGross = () => e.scrollHeight > maxH + 2 || e.scrollWidth > e.clientWidth + 2 || Q(e, ".wd").some(w => w.getBoundingClientRect().right > 1080 - 60 || w.getBoundingClientRect().left < 60);
+    while (zuGross() && k++ < 60) { fs *= .96; e.style.fontSize = fs + "px"; }
+    if (zuGross()) window.WARNUNGEN.push("passt nicht: " + e.id);
+  });
+  SZ.forEach((s, i) => $("sz" + i).style.display = "none");
+}
+
+// Pops, Zähler und Schnitt-Töne für die Musik
+SZ.forEach(s => {
+  const v = s.von, d = s.bis - s.von;
+  if (s.art === "hook") { TAKT.pops.push(v + .45, v + .8); TAKT.impacts.push(v + .8); TAKT.ticks.push([v + .8, v + 1.2]); if (D.hinweis) TAKT.pops.push(v + 1.25); }
+  if (s.art === "punkt") { TAKT.pops.push(v + .05); if (s.daten._z) TAKT.ticks.push([v + .5, v + .5 + Math.min(1.2, d * .4)]); else TAKT.pops.push(v + .5); if (s.daten.tipp) TAKT.pops.push(v + d * .5); }
+  if (s.art === "wow") { TAKT.impacts.push(v + .35); TAKT.ticks.push([v + .35, v + 1.0]); TAKT.pops.push(v + 1.0); }
+  if (s.art === "cta") { TAKT.pops.push(v + .5, v + .9, v + 1.3, v + 1.5); }
+});
+TAKT.dauer = TOTAL; TAKT.titelbild = +(SZ[0].von + Math.min(1.6, SZ[0].bis - .25)).toFixed(2);
+window.TAKT = TAKT;
+
+// ------------------------------------------------------------ Animationen pro Szene
+function animiere(i, lt, t) {
+  const s = SZ[i], root = $("sz" + i), d = s.bis - s.von;
+  if (s.art === "hook") {
+    // Titel steht ab dem ersten Bild (gutes Titelbild), bewegt sich aber sofort
+    Q(root, "#h1 .wi").forEach((w, k) => { w.style.transform = `translateY(${Math.sin(t * 3 + k) * 5}px)`; w.style.opacity = 1; });
+    $("h1").style.transform = `scale(${1.06 - .06 * eo(lt / .6)})`;
+    const h2 = $("h2"); h2.style.opacity = kp(lt, .35, .2); h2.style.transform = `translateY(${(1 - eo(kp(lt, .35, .3))) * 40}px)`;
+    const p3 = kp(lt, .7, .45), h3 = $("h3"); h3.style.opacity = p3 > 0 ? 1 : 0;
+    h3.style.transform = `scale(${p3 > 0 ? 2.4 - 1.4 * el(p3) : 2.4}) rotate(${(1 - eo(p3)) * -14}deg)`;
+    const zn = num(D.zahl || n); if (!isNaN(zn) && /^\d+$/.test(String(D.zahl || n))) h3.textContent = Math.round(zn * eo(kp(lt, .7, .45)));
+    $("hring").style.opacity = kp(lt, .8, .3) * .9; $("hring").style.transform = `rotate(${lt * 50}deg) scale(${.5 + .5 * eb(kp(lt, .8, .4))})`;
+    const h4 = $("h4"); h4.style.opacity = kp(lt, 1.0, .2); h4.style.transform = `translateY(${(1 - eb(kp(lt, 1.0, .35))) * 60}px)`;
+    const h5 = $("h5"); if (h5) { const q = kp(lt, 1.2, .3); h5.style.opacity = q > 0 ? 1 : 0; h5.style.transform = `scale(${.6 + .4 * eb(q)})`; }
+  } else if (s.art === "punkt") {
+    const p = s.daten, j = p.i;
+    const ix = $("ix" + j); ix.style.opacity = kp(lt, 0, .15); ix.style.transform = `translateX(${(1 - eo(kp(lt, 0, .3))) * -80}px)`;
+    woerterRein($("ti" + j), lt, .02, .06, .32);
+    const gp = kp(lt, .45, Math.min(1.2, d * .4)), gr = $("gr" + j);
+    gr.style.opacity = kp(lt, .3, .2); gr.style.transform = `scale(${.9 + .1 * eo(kp(lt, .3, .4))}) translateY(${Math.sin(t * 2) * 6}px)`;
+    p._g.bau(gr, gp, lt);
+    woerterRein($("tx" + j), lt, .55, .035, .25, "pop");
+    Q($("tx" + j), ".hb .wi").forEach((w, k) => w.style.backgroundSize = `${eo(kp(lt, .9 + k * .05, .3)) * 100}% 88%`);
+    const tp = $("tp" + j); if (tp) { const q = kp(lt, d * .5, .3); tp.style.opacity = q > 0 ? 1 : 0; tp.style.transform = `translateY(${(1 - eb(q)) * 120}px)`; }
+  } else if (s.art === "wow") {
+    const wk = $("wk"), q = kp(lt, 0, .25); wk.style.opacity = q > 0 ? 1 : 0; wk.style.transform = `scale(${.5 + .5 * eb(q)}) rotate(${Math.sin(lt * 40) * 4 * (1 - q)}deg)`;
+    const wz = $("wz"), p = kp(lt, .3, .3); wz.style.opacity = p > 0 ? 1 : 0;
+    const zit = Math.exp(-Math.max(0, lt - .35) * 7) * (lt > .35 ? 1 : 0);
+    wz.style.transform = `scale(${p > 0 ? 3 - 2 * eo(p) : 3}) translate(${Math.sin(lt * 90) * 18 * zit}px,${Math.cos(lt * 70) * 12 * zit}px)`;
+    const m = String(s.daten.zahl).match(/^(\D*)(\d+)(\D*)$/); if (m) wz.textContent = m[1] + Math.round(+m[2] * eo(kp(lt, .35, .65))) + m[3];
+    const we = $("we"); we.style.opacity = kp(lt, .7, .2); we.style.transform = `translateY(${(1 - eo(kp(lt, .7, .3))) * 50}px)`;
+    woerterRein($("wt"), lt, .9, .04, .25, "pop");
+    Q($("wt"), ".hb .wi").forEach((w, k) => w.style.backgroundSize = `${eo(kp(lt, 1.3 + k * .05, .3)) * 100}% 88%`);
+    const wb = $("wb"), qb = kp(lt, .3, .5); wb.style.opacity = qb > 0 ? (1 - qb) * .9 + .35 : 0; wb.style.transform = `scale(${.3 + 1.1 * eo(qb)})`;
+  } else if (s.art === "cta") {
+    woerterRein($("c1"), lt, .02, .07, .34);
+    const c2 = $("c2"); c2.style.opacity = kp(lt, .35, .25); c2.style.transform = `translateY(${(1 - eo(kp(lt, .35, .35))) * 40}px)`;
+    const c3 = $("c3"), q3 = kp(lt, .5, .4); c3.style.opacity = q3 > 0 ? 1 : 0; c3.style.transform = `scale(${(.3 + .7 * eb(q3)) * (1 + .04 * Math.exp(-((t % BEAT) / BEAT) * 6))}) rotate(${Math.sin(lt * 3) * 5}deg)`;
+    Q(c3, "[pathLength]").forEach(x => { x.style.strokeDasharray = 1; x.style.strokeDashoffset = 1 - eio(kp(lt, .5, .6)); });
+    const c4 = $("c4"), q4 = kp(lt, .9, .35); c4.style.opacity = q4 > 0 ? 1 : 0;
+    const puls = ((lt - 1.2) % (BEAT * 2)) / (BEAT * 2);
+    c4.style.transform = `scale(${(.5 + .5 * eb(q4)) * (lt > 1.2 ? 1 + .05 * Math.exp(-puls * 6) : 1)})`;
+    c4.style.boxShadow = `0 0 0 ${lt > 1.2 ? puls * 50 : 0}px rgba(155,225,93,${lt > 1.2 ? .45 * (1 - puls) : 0}),0 20px 60px rgba(155,225,93,.35)`;
+    $("c5").style.opacity = kp(lt, 1.1, .25);
+    [["c6", 1.3], ["c7", 1.5]].forEach(([id, t0]) => { const e = $(id), q = kp(lt, t0, .3); e.style.opacity = q > 0 ? 1 : 0; e.style.transform = `translateY(${(1 - eb(q)) * 80}px)`; });
+  }
+}
+
+// ------------------------------------------------------------ Hintergrund (läuft periodisch, damit der Loop nahtlos ist)
+const STERNE = [...Array(46)].map((_, k) => { const r = Math.sin(k * 91.7) * 43758.5; const f = x => (Math.sin(r * x) + 1) / 2; return { x: f(1.1) * 1080, y: f(2.3) * 1920, s: 3 + f(3.7) * 6, z: .3 + f(4.1) * .9, ph: f(5.3) * 6.28, k: 1 + Math.floor(f(6.1) * 2) }; });
+$("bg").insertAdjacentHTML("beforeend", STERNE.map((s, k) => `<div class="st" id="st${k}" style="width:${s.s}px;height:${s.s}px;box-shadow:0 0 ${s.s * 3}px rgba(155,225,93,.8)"></div>`).join(""));
+function hintergrund(t, akzent) {
+  const w = 2 * Math.PI * t / TOTAL;
+  $("g1").style.cssText += `;background:radial-gradient(circle,${akzent}33,transparent 62%);transform:translate(${-520 + Math.sin(w) * 90}px,${-620 + Math.cos(w) * 60}px)`;
+  $("g2").style.cssText += `;background:radial-gradient(circle,rgba(177,151,252,.2),transparent 62%);transform:translate(${180 + Math.cos(w * 2) * 80}px,${-500 + Math.sin(w) * 70}px)`;
+  $("g3").style.cssText += `;background:radial-gradient(circle,${akzent}1f,transparent 60%);transform:translate(${-200 + Math.sin(w + 2) * 120}px,${900 + Math.cos(w) * 80}px)`;
+  $("gitter").style.transform = `translate(${Math.sin(w) * 20}px,${(t / TOTAL * 80) % 40}px)`;
+  STERNE.forEach((s, k) => { const y = ((s.y - t / TOTAL * 1920 * s.k * s.z) % 1920 + 1920) % 1920, x = s.x + Math.sin(w * s.k + s.ph) * 40;
+    const e = $("st" + k); e.style.transform = `translate(${x}px,${y}px)`; e.style.opacity = (.25 + .55 * (Math.sin(w * 3 * s.k + s.ph) + 1) / 2) * s.z; });
+}
+
+// ------------------------------------------------------------ Übergänge und Kamera
+const ARTEN = ["wisch", "zoom", "kreis"];
+function setzeSzene(i, lt, t, stil) {
+  const e = $("sz" + i); e.style.display = "block"; e.style.transform = stil.tf || ""; e.style.opacity = stil.op ?? 1; e.style.filter = stil.fi || "none"; e.style.clipPath = stil.cl || "none"; e.style.zIndex = stil.z || 1; e.style.background = stil.bg || "none";
+  const d = SZ[i].bis - SZ[i].von;
+  e.querySelector(".cam").style.transform = `scale(${1 + .035 * clamp(lt / d)}) translateY(${-clamp(lt / d) * 12}px)`;
+  animiere(i, lt, t);
+}
+window.zeichne = function (t) {
+  SZ.forEach((s, i) => $("sz" + i).style.display = "none");
+  let akt = SZ.findIndex(s => t >= s.von && t < s.bis); if (akt < 0) akt = SZ.length - 1;
+  const s = SZ[akt];
+  hintergrund(t, s.art === "punkt" ? s.daten.farbe : s.art === "wow" ? "#b197fc" : "#9be15d");
+  const H = .2; // halbe Übergangsdauer
+  let trans = null;
+  for (let i = 1; i < SZ.length; i++) { const c = SZ[i].von; if (Math.abs(t - c) < H) trans = { von: i - 1, nach: i, p: (t - c + H) / (2 * H), art: ARTEN[(i - 1) % 3] }; }
+  if (t > TOTAL - 2 * H) trans = { von: SZ.length - 1, nach: 0, p: (t - (TOTAL - 2 * H)) / (2 * H), art: "kreis", loop: true };
+  if (!trans) setzeSzene(akt, t - s.von, t, {});
+  else {
+    const p = trans.p, e = eio(p), ltV = t - SZ[trans.von].von, ltN = trans.loop ? t - TOTAL : t - SZ[trans.nach].von;
+    if (trans.art === "wisch") {
+      setzeSzene(trans.von, ltV, t, { tf: `translateX(${-e * 1080}px)`, fi: `blur(${Math.sin(p * Math.PI) * 14}px)` });
+      setzeSzene(trans.nach, ltN, t, { tf: `translateX(${(1 - e) * 1080}px)`, fi: `blur(${Math.sin(p * Math.PI) * 14}px)`, z: 2 });
+    } else if (trans.art === "zoom") {
+      setzeSzene(trans.von, ltV, t, { tf: `scale(${1 + e * .6})`, op: 1 - e, fi: `blur(${e * 16}px)` });
+      setzeSzene(trans.nach, ltN, t, { tf: `scale(${.75 + .25 * e})`, op: e, z: 2 });
+    } else {
+      setzeSzene(trans.von, ltV, t, { tf: `scale(${1 - e * .08})`, op: 1 - e * .7 });
+      setzeSzene(trans.nach, ltN, t, { cl: `circle(${e * 75}% at 50% 48%)`, z: 2, bg: `radial-gradient(circle at 50% 48%,rgba(11,18,13,.94) ${Math.max(0, e * 100 - 8)}%,${SZ[trans.nach].art === "punkt" ? SZ[trans.nach].daten.farbe : "#9be15d"} ${e * 100}%)` });
+    }
+  }
+  // Lichtstreifen beim Wisch, kurzer Blitz auf jedem Schnitt, Kamera-Stoß im Takt
+  const st = $("streif"); st.style.left = trans && trans.art === "wisch" ? (-600 + trans.p * 2400) + "px" : "-900px";
+  let blitz = 0, stoss = 0;
+  TAKT.schnitte.forEach(c => { const dt = t - (c >= TOTAL - .001 ? 0 : c); if (dt >= 0 && dt < .25) { blitz = Math.max(blitz, (1 - dt / .25) * .12); stoss = Math.max(stoss, Math.exp(-dt * 14)); } });
+  $("flash").style.opacity = blitz;
+  const schlag = Math.exp(-((t % BEAT) / BEAT) * 8) * .006;
+  $("welt").style.transform = `scale(${1 + .025 * stoss + schlag}) rotate(${Math.sin(t * 50) * stoss * .5}deg)`;
+  // Fortschritt über den Punkten
+  const erster = SZ.findIndex(x => x.art === "punkt");
+  $("fort").style.opacity = t >= SZ[erster].von - .1 ? 1 : 0;
+  Q($("fort"), "i").forEach((b, k) => { const sz = SZ.find(x => x.art === "punkt" && x.daten.i === k); b.style.width = clamp((t - sz.von) / (sz.bis - sz.von)) * 100 + "%"; });
+  $("marke").style.opacity = .9;
+};
+einpassen();
+</script>

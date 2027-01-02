@@ -1,5 +1,5 @@
-// Wissens-Karussells (1080×1350) im Design der Seite, Titelfolie in Themenfarbe (siehe instagram/PLAN.md)
-// Aufruf: node werkzeuge/insta-wissen.js [ordner …]   (ohne Angabe: alle)
+// Wissens-Karussells (1080×1350), Vorlage 2.0: dunkler Grow-Room-Look der Seite, Titelfolie leuchtet in der Themenfarbe (siehe instagram/PLAN.md)
+// Aufruf: node werkzeuge/insta-wissen.js [--video] [ordner …]   (ohne Angabe: alle; --video: bis zu 2 Diagramm-Seiten zusätzlich als animiertes NN.mp4)
 const { chromium } = require("playwright");
 const fs = require("fs"), os = require("os"), path = require("path");
 const ROOT = path.resolve(__dirname, "..");
@@ -7,63 +7,108 @@ const OUT = ROOT + "/instagram";
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), "insta-w-"));
 const LOGO = `<svg viewBox="0 0 32 32" width="46" height="46"><path d="M16 28V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15.6 19.2C9.6 19.4 5.8 15.6 5.4 9.6c6-.3 9.8 3.6 10.2 9.6z" fill="currentColor"/><path d="M16.4 16.6c1-6.4 5.6-9.9 11.6-9.6-.4 6.4-5 9.9-11.6 9.6z" fill="currentColor" opacity=".7"/><path d="M10.5 28.2c3.6-1.3 7.4-1.3 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>`;
 
-// Themenfarben: [Hintergrund, Akzent auf Hintergrund, Akzent auf Creme]
+// ---------------------------------------------------------------- Vorlage 2.0 (ab 01/2027): dunkler Grow-Room-Look der Seite
+// Themenfarben: [Titel-Leuchten, Akzent hell]. Die Titelfolie leuchtet in der Themenfarbe (Profilraster bleibt farbig sortiert).
 const THEMA = {
-  klima: ["#2d6a6a", "#9fd8cf", "#2d6a6a"], licht: ["#c9a227", "#1e2620", "#9a7a12"], duenger: ["#b4542d", "#f6cdb4", "#b4542d"],
-  giessen: ["#3b7dd8", "#cfe0fa", "#3b7dd8"], wissen: ["#2f5e3b", "#cde3c9", "#2f5e3b"], ernte: ["#5a3a5e", "#e4c9ea", "#5a3a5e"],
+  klima: ["#2d6a6a", "#5fd0c0"], licht: ["#c9a227", "#f0c75e"], duenger: ["#b4542d", "#e98a5f"],
+  giessen: ["#3b7dd8", "#6cb8ff"], wissen: ["#2f5e3b", "#9be15d"], ernte: ["#5a3a5e", "#c9a0dc"],
 };
+const { svgIcon, iconFuer } = require("./insta-icons.js");
+const ICON_JS = fs.readFileSync(__dirname + "/insta-icons.js", "utf8");
 
-const CSS = (t) => `
+const CSS = (t) => { const [tief, acc] = THEMA[t]; return `
 @font-face{font-family:F;src:url(file://${ROOT}/fonts/fraunces-latin-wght-normal.woff2);font-weight:300 900}
 @font-face{font-family:S;src:url(file://${ROOT}/fonts/source-sans-3-latin-400-normal.woff2);font-weight:400}
 @font-face{font-family:S;src:url(file://${ROOT}/fonts/source-sans-3-latin-600-normal.woff2);font-weight:600}
 @font-face{font-family:S;src:url(file://${ROOT}/fonts/source-sans-3-latin-700-normal.woff2);font-weight:700}
-*{box-sizing:border-box}body{margin:0}
-.s{width:1080px;height:1350px;padding:90px 88px 80px;display:flex;flex-direction:column;font-family:S;background:#f4efe4;color:#1e2620;position:relative;overflow:hidden}
-.s.t{padding-left:180px;padding-right:180px}/* Titelbild: Instagram schneidet im Profilraster links und rechts ab, Text bleibt in der Mitte */
-.s.t{background:${THEMA[t][0]};color:${t === "licht" ? "#1e2620" : "#f8f3ea"}}
-.s.g{background:#2f5e3b;color:#f4efe4}
-.kopf{display:flex;justify-content:space-between;align-items:center;font-family:F;font-weight:700;font-size:34px;color:#2f5e3b}
-.t .kopf,.g .kopf{color:inherit}
-.kopf .n{font-family:S;font-weight:600;font-size:26px;opacity:.6}
-.marke{display:flex;align-items:center;gap:14px}
+:root{--bg:#0b120d;--card:#131d16;--card2:#18261c;--text:#e9f2ea;--muted:#9fb5a5;--border:#22342a;--violett:#b197fc;--acc:${acc};--tief:${tief}}
+*{box-sizing:border-box}body{margin:0;background:#000}
+.s{width:1080px;height:1350px;padding:84px 88px 76px;display:flex;flex-direction:column;font-family:S;color:var(--text);position:relative;overflow:hidden;
+  background:radial-gradient(70% 45% at 12% -6%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 70%),radial-gradient(60% 40% at 100% 0%,rgba(177,151,252,.11),transparent 70%),var(--bg)}
+.s:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 2px 2px,rgba(159,181,165,.13) 2px,transparent 0) 0 0/36px 36px;pointer-events:none}
+.s>*{position:relative;z-index:1}
+.s.t{padding-left:180px;padding-right:180px;background:radial-gradient(85% 55% at 50% 30%,color-mix(in srgb,var(--tief) 85%,transparent),transparent 75%),radial-gradient(60% 40% at 90% 100%,rgba(177,151,252,.16),transparent 70%),linear-gradient(180deg,color-mix(in srgb,var(--tief) 45%,#0b120d),#0b120d 80%)}
+.s.g{background:radial-gradient(80% 50% at 50% 100%,rgba(155,225,93,.2),transparent 70%),radial-gradient(60% 40% at 0% 0%,rgba(177,151,252,.12),transparent 70%),var(--bg)}
+.deko{position:absolute;right:-40px;top:150px;color:var(--acc);opacity:.11;z-index:0}
+.t .deko{right:auto;left:50%;top:auto;bottom:-70px;transform:translateX(-50%);opacity:.07}
+.kopf{display:flex;justify-content:space-between;align-items:center;font-family:F;font-weight:700;font-size:34px;color:var(--text)}
+.marke{display:flex;align-items:center;gap:14px}.marke svg{color:#9be15d}
+.punkte{display:flex;gap:10px;align-items:center}.punkte i{width:14px;height:14px;border-radius:50%;background:rgba(233,242,234,.2)}.punkte i.an{width:42px;border-radius:8px;background:var(--acc)}
 .inhalt{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
-.dach{font-weight:700;font-size:30px;letter-spacing:.08em;text-transform:uppercase;color:${THEMA[t][2]};margin-bottom:22px}
-.t .dach{color:${THEMA[t][1]}}.g .dach{color:#cde3c9}
-.big{font-family:F;font-weight:800;font-size:230px;line-height:.92;letter-spacing:-.03em;margin-bottom:24px;color:${THEMA[t][1]}}
-h1{font-family:F;font-weight:660;font-size:104px;line-height:1.02;margin:0 0 30px;letter-spacing:-.015em}
-h2{font-family:F;font-weight:640;font-size:68px;line-height:1.08;margin:0 0 28px;letter-spacing:-.01em}
-p{font-size:42px;line-height:1.42;margin:0 0 22px;color:#3a423a}.t p,.g p{color:inherit;opacity:.9}
-b{color:#1e2620}.t b,.g b{color:inherit}
-.nr{font-family:F;font-weight:800;font-size:150px;line-height:.9;color:${THEMA[t][2]};margin-bottom:14px}
-.tipp{font-size:34px;line-height:1.4;background:#fffdf8;border-left:10px solid ${THEMA[t][2]};border-radius:14px;padding:24px 28px;margin-top:16px;color:#3a423a}
-.fuss{display:flex;justify-content:space-between;align-items:center;font-size:28px;font-weight:600;color:#5d6559;border-top:2px solid #e0d6c2;padding-top:26px}
-.t .fuss,.g .fuss{color:inherit;opacity:.8;border-color:rgba(255,255,255,.3)}
-.wisch{color:${THEMA[t][2]}}.t .wisch,.g .wisch{color:inherit}
-.liste{margin:0;padding:0;list-style:none}
-.liste li{font-size:40px;line-height:1.32;padding:22px 0 22px 64px;position:relative;border-bottom:2px solid #e0d6c2}
-.liste li:before{content:"";position:absolute;left:4px;top:30px;width:30px;height:30px;border-radius:8px;background:${THEMA[t][2]}}
-.liste.check li:before{content:"✓";color:#fff;font-weight:700;font-size:24px;display:grid;place-items:center}
-.liste.zahl{counter-reset:z}.liste.zahl li:before{counter-increment:z;content:counter(z);color:#fff;font-weight:700;font-size:24px;display:grid;place-items:center;border-radius:50%;width:40px;height:40px;top:26px}
-table{border-collapse:collapse;width:100%;font-size:38px}
-td{padding:20px 8px;border-bottom:2px solid #e0d6c2}td:last-child{text-align:right;font-weight:700}
-tr.summe td{border-bottom:0;border-top:4px solid ${THEMA[t][2]};font-size:46px;color:${THEMA[t][2]}}
-.vpd{border-collapse:separate;border-spacing:5px;font-size:27px;text-align:center}
-.vpd th{font-weight:700;color:#5d6559;padding:8px 4px;font-size:25px}.vpd td{border:0;border-radius:8px;padding:15px 2px;text-align:center;font-weight:700}
-.leg{display:flex;flex-wrap:wrap;gap:12px 22px;font-size:27px;margin-top:22px;color:#3a423a}.leg span{display:flex;align-items:center;gap:10px}.leg i{width:30px;height:30px;border-radius:7px;display:inline-block}
-.stufen{display:flex;flex-direction:column;gap:20px;margin-top:10px}
-.stufe{display:grid;grid-template-columns:1fr auto;align-items:center;background:#fffdf8;border-radius:18px;padding:26px 30px;border-left:12px solid var(--f)}
-.stufe b{font-family:F;font-size:46px;font-weight:650}.stufe span{font-size:30px;color:#5d6559;display:block;margin-top:4px}.stufe em{font-style:normal;font-family:F;font-weight:800;font-size:52px;color:var(--f)}
-`;
+.dach{align-self:flex-start;font-weight:700;font-size:28px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:26px;padding:10px 22px;border:2px solid color-mix(in srgb,var(--acc) 45%,transparent);border-radius:999px;background:color-mix(in srgb,var(--acc) 9%,transparent)}
+.t .dach{align-self:center}
+.big{font-family:F;font-weight:800;font-size:250px;line-height:.9;letter-spacing:-.035em;margin-bottom:26px;background:linear-gradient(90deg,var(--acc),#eaffd0 60%,var(--violett));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 40px color-mix(in srgb,var(--acc) 35%,transparent))}
+.t .inhalt{text-align:center;align-items:center}
+h1{font-family:F;font-weight:720;font-size:104px;line-height:1.02;margin:0 0 30px;letter-spacing:-.02em}
+h2{font-family:F;font-weight:700;font-size:70px;line-height:1.06;margin:0 0 28px;letter-spacing:-.015em}
+p{font-size:42px;line-height:1.42;margin:0 0 22px;color:var(--muted)}.t p{color:rgba(233,242,234,.88)}
+b{color:var(--text)}
+.nr{width:118px;height:118px;border-radius:50%;display:grid;place-items:center;font-family:F;font-weight:800;font-size:66px;color:#0b120d;background:var(--acc);box-shadow:0 0 0 10px color-mix(in srgb,var(--acc) 18%,transparent),0 0 50px color-mix(in srgb,var(--acc) 40%,transparent);margin-bottom:34px}
+.tipp{display:flex;gap:24px;align-items:flex-start;font-size:36px;line-height:1.38;background:linear-gradient(160deg,var(--card2),var(--card));border:2px solid var(--border);border-left:10px solid var(--acc);border-radius:22px;padding:26px 30px;margin-top:18px;color:var(--text)}
+.tipp svg{flex:none;color:var(--acc);margin-top:2px}
+.fuss{display:flex;justify-content:space-between;align-items:center;font-size:28px;font-weight:700;color:var(--muted);border-top:2px solid var(--border);padding-top:24px}
+.wisch{display:flex;align-items:center;gap:14px;color:var(--text);background:var(--card2);border:2px solid var(--border);border-radius:999px;padding:10px 14px 10px 26px}
+.wisch span{display:flex}.wisch span svg:nth-child(1){opacity:.35}.wisch span svg:nth-child(2){opacity:.65;margin-left:-22px}.wisch span svg:nth-child(3){margin-left:-22px;color:var(--acc)}
+.rand{position:absolute;right:0;top:50%;width:16px;height:220px;margin-top:-110px;border-radius:16px 0 0 16px;background:linear-gradient(180deg,var(--acc),var(--violett));box-shadow:0 0 40px var(--acc);opacity:.85;z-index:2}
+.liste{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px}
+.liste li{font-size:38px;line-height:1.3;padding:22px 26px 22px 100px;position:relative;background:linear-gradient(160deg,var(--card2),var(--card));border:2px solid var(--border);border-radius:22px;color:var(--text)}
+.liste li:before{content:"";position:absolute;left:24px;top:50%;margin-top:-26px;width:52px;height:52px;border-radius:50%;background:var(--acc);color:#0b120d;font-weight:800;font-size:28px;display:grid;place-items:center}
+.liste.check li:before{content:"✓"}
+.liste.zahl{counter-reset:z}.liste.zahl li:before{counter-increment:z;content:counter(z);font-family:F}
+table{border-collapse:separate;border-spacing:0 12px;width:100%;font-size:38px}
+td{padding:22px 26px;background:linear-gradient(160deg,var(--card2),var(--card));border-top:2px solid var(--border);border-bottom:2px solid var(--border)}
+td:first-child{border-left:2px solid var(--border);border-radius:20px 0 0 20px}td:last-child{border-right:2px solid var(--border);border-radius:0 20px 20px 0;text-align:right;font-weight:800;font-family:F;color:var(--acc);font-size:42px}
+tr.summe td{background:color-mix(in srgb,var(--acc) 16%,var(--card));border-color:var(--acc);font-size:46px}
+.vpd{border-spacing:5px;font-size:27px;text-align:center}.vpd th{font-weight:700;color:var(--muted);padding:8px 4px;font-size:25px}.vpd td{border:0!important;border-radius:8px!important;padding:15px 2px;text-align:center;font-weight:700;font-family:S;font-size:27px}
+.leg{display:flex;flex-wrap:wrap;gap:12px 22px;font-size:27px;margin-top:22px;color:var(--muted)}.leg span{display:flex;align-items:center;gap:10px}.leg i{width:30px;height:30px;border-radius:7px;display:inline-block}
+.stufen{display:flex;flex-direction:column;gap:18px;margin-top:10px}
+.stufe{display:grid;grid-template-columns:1fr auto;align-items:center;background:linear-gradient(160deg,var(--card2),var(--card));border:2px solid var(--border);border-radius:22px;padding:26px 30px;border-left:12px solid var(--f);position:relative}
+.stufe b{font-family:F;font-size:46px;font-weight:700}.stufe span{font-size:30px;color:var(--muted);display:block;margin-top:4px}.stufe em{font-style:normal;font-family:F;font-weight:800;font-size:54px;color:var(--f);filter:brightness(1.25)}
+.spur{grid-column:1/-1;height:14px;border-radius:14px;background:rgba(233,242,234,.08);margin-top:18px;position:relative}.spur i{position:absolute;top:0;bottom:0;border-radius:14px;background:var(--f);filter:brightness(1.2);box-shadow:0 0 18px var(--f)}
+td .spur{margin-top:12px}
+.inhalt>svg,.inhalt>div>svg:not([pathLength]){background:#f4efe4;border-radius:22px}
+/* Schlussfolie: Speichern, Teilen, Link */
+.url{align-self:flex-start;display:inline-block;background:#9be15d;color:#0b120d;border-radius:999px;padding:24px 50px;font-weight:700;font-size:54px;margin:14px 0 26px;box-shadow:0 0 0 12px rgba(155,225,93,.14),0 20px 60px rgba(155,225,93,.3)}
+.aktionen{display:flex;gap:18px;margin-bottom:26px}
+.aktion{display:flex;align-items:center;gap:14px;font-size:34px;font-weight:700;background:var(--card2);border:2px solid var(--border);border-radius:999px;padding:16px 28px;color:var(--text)}.aktion svg{color:#9be15d}
+.frage{font-size:40px;font-weight:700;line-height:1.3;background:linear-gradient(160deg,var(--card2),var(--card));border:2px solid color-mix(in srgb,var(--violett) 45%,var(--border));border-radius:24px;padding:26px 32px;color:var(--text)}
+`; };
 
-function folie(t, html, { art = "", nr, gesamt }) {
-  return `<!doctype html><meta charset="utf-8"><style>${CSS(t)}</style><div class="s ${art}">
-<div class="kopf"><div class="marke">${LOGO}Grow-Rechner</div><span class="n">${nr}/${gesamt}</span></div>
+const CHEVRON = `<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>`;
+function folie(t, html, { art = "", nr, gesamt, icon }) {
+  const text = html.replace(/<[^>]+>/g, " ");
+  const deko = art === "g" ? "" : `<div class="deko">${svgIcon(icon || iconFuer((html.match(/<h[12][^>]*>(.*?)<\/h[12]>/) || [])[1] + " " + text.slice(0, 200)), art === "t" ? 520 : 380, "", 2.6)}</div>`;
+  return `<!doctype html><meta charset="utf-8"><style>${CSS(t)}</style><div class="s ${art}">${deko}
+<div class="kopf"><div class="marke">${LOGO}Grow-Rechner</div><span class="punkte">${[...Array(gesamt)].map((_, i) => `<i${i + 1 === nr ? ' class="an"' : ""}></i>`).join("")}</span></div>
 <div class="inhalt">${html}</div>
-<div class="fuss"><span>grow-rechner.com</span>${nr < gesamt ? '<span class="wisch">Wischen →</span>' : ""}</div></div>`;
+<div class="fuss"><span>grow-rechner.com</span>${nr < gesamt ? `<span class="wisch">${nr === 1 ? "Wischen" : "Weiter"}<span>${CHEVRON}${CHEVRON}${CHEVRON}</span></span>` : `<span style="color:#9be15d">Speichern · Teilen</span>`}</div>
+${nr < gesamt ? '<div class="rand"></div>' : ""}</div>
+<script>${ICON_JS}</script>
+<script>
+// Diagramme statt Textwüste: Bereiche wie "300–600" in Stufen und Tabellen als Balken auf einer gemeinsamen Skala zeigen
+// Großschrift im Dachzeile-Etikett: µ bleibt µ (sonst wird aus µmol ein MMOL)
+document.querySelectorAll(".dach").forEach(d => { if (d.textContent.includes("µ") && !d.children.length) { d.style.textTransform = "none"; d.textContent = [...d.textContent].map(c => c === "µ" ? c : c.toUpperCase()).join(""); } });
+(function(){
+  const lies = s => { const m = String(s).replace(/\\./g, "").match(/(\\d+(?:,\\d+)?)\\s*[–-]\\s*(\\d+(?:,\\d+)?)/); return m ? [parseFloat(m[1].replace(",", ".")), parseFloat(m[2].replace(",", "."))] : null; };
+  const einheit = s => (String(s).match(/[a-zA-Z%°µ]+\\S*\\s*$/) || [""])[0].trim();
+  function balken(zeilen, wert, ziel) {
+    const w = zeilen.map(z => lies(wert(z)));
+    if (w.length < 2 || w.some(x => !x) || new Set(zeilen.map(z => einheit(wert(z)))).size > 1) return;
+    const max = Math.max(...w.map(x => x[1])) * 1.1;
+    zeilen.forEach((z, i) => { const d = document.createElement("div"); d.className = "spur"; d.innerHTML = '<i style="left:' + (w[i][0] / max * 100) + '%;width:' + ((w[i][1] - w[i][0]) / max * 100) + '%"></i>'; ziel(z).appendChild(d); });
+  }
+  document.querySelectorAll(".stufen").forEach(s => { const z = [...s.querySelectorAll(".stufe")]; balken(z, x => x.querySelector("em").textContent, x => x); });
+  document.querySelectorAll("table:not(.vpd)").forEach(t => { const z = [...t.querySelectorAll("tr")].filter(r => !r.classList.contains("summe") && r.cells.length === 2);
+    const farben = ["#9be15d", "#5fd0c0", "#f0c75e", "#e98a5f", "#c9a0dc", "#6cb8ff"];
+    balken(z, r => r.cells[1].textContent, r => { r.cells[0].style.setProperty("--f", farben[z.indexOf(r) % 6]); return r.cells[0]; }); });
+})();
+</script>`;
 }
-const punkt = (nr, titel, text, tipp) => `<div class="nr">${nr}</div><h2>${titel}</h2><p>${text}</p>${tipp ? `<div class="tipp">${tipp}</div>` : ""}`;
-const schluss = (dach, titel, text, frage) => [{ art: "g" }, `<div class="dach">${dach}</div><h2>${titel}</h2><p>${text}</p><p style="margin-top:20px"><b>Link in der Bio</b> · kostenlos, ohne Anmeldung</p><p style="font-size:40px;margin-top:30px">${frage}</p>`];
+const punkt = (nr, titel, text, tipp) => `<div class="nr">${nr}</div><h2>${titel}</h2><p>${text}</p>${tipp ? `<div class="tipp">${svgIcon("birne", 48)}<div>${tipp}</div></div>` : ""}`;
+const schluss = (dach, titel, text, frage) => [{ art: "g" }, `<div class="dach">${dach}</div><h2>${titel}</h2><p>${text}</p>
+  <span class="url">grow-rechner.com</span>
+  <div class="aktionen"><span class="aktion">${svgIcon("lesezeichen", 40)} Speichern</span><span class="aktion">${svgIcon("senden", 40)} Teilen</span><span class="aktion" style="color:var(--muted)">Link in der Bio</span></div>
+  <div class="frage">${frage}</div>`];
 
 // VPD-Tabelle (Blatt 2 °C kühler als die Luft)
 function vpdTabelle() {
@@ -148,13 +193,44 @@ const BEITRAEGE = {
 
 Object.assign(BEITRAEGE, require("./insta-wissen-2.js")({ punkt, schluss }));
 
+// Animierte Seite (Vorlage 2.0, nur mit --video): Inhalte bauen sich nacheinander auf, Balken wachsen, 6 s.
+// Ergebnis NN.mp4 neben NN.jpg; insta-posten.py postet dann das Video (Seite 1 bleibt immer ein Bild).
+function animiereSeite(t) {
+  const clamp = x => Math.max(0, Math.min(1, x)), eo = x => 1 - Math.pow(1 - clamp(x), 3), eb = x => { x = clamp(x); return 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2); };
+  if (!window._teile) {
+    const alle = [...document.querySelectorAll(".inhalt .dach, .inhalt .big, .inhalt h1, .inhalt .nr, .inhalt h2, .inhalt > p, .inhalt li, .inhalt .stufe, .inhalt tr, .inhalt .tipp, .inhalt .url, .inhalt .aktion, .inhalt .frage, .inhalt .leg, .inhalt > svg")];
+    window._teile = alle.filter(e => !alle.some(a => a !== e && a.contains(e)));
+    window._spuren = [...document.querySelectorAll(".spur i")].map(e => [e, parseFloat(e.style.width)]);
+  }
+  window._teile.forEach((e, i) => { const p = clamp((t - 0.25 - i * 0.17) / 0.5); e.style.opacity = p > 0 ? Math.min(1, p * 2) : 0; e.style.transform = `translateY(${(1 - eo(p)) * 60}px) scale(${0.94 + 0.06 * eb(p)})`; });
+  const ende = 0.25 + window._teile.length * 0.17;
+  window._spuren.forEach(([e, w], i) => { e.style.width = (w * eo((t - ende * 0.6 - i * 0.15) / 0.8)) + "%"; });
+  const deko = document.querySelector(".deko"); if (deko) deko.style.transform = `translateY(${Math.sin(t * 1.3) * 12}px) rotate(${Math.sin(t * 0.9) * 4}deg)`;
+  const rand = document.querySelector(".rand"); if (rand) rand.style.opacity = 0.5 + 0.45 * (Math.sin(t * 4) + 1) / 2;
+  document.querySelectorAll(".wisch span").forEach(x => x.style.transform = `translateX(${(t * 20) % 10}px)`);
+}
+async function videoSeite(p, ziel) {
+  const { execFileSync } = require("child_process");
+  const fr = fs.mkdtempSync(path.join(os.tmpdir(), "insta-v-"));
+  const FPS = 30, DAUER = 6;
+  for (let k = 0; k < FPS * DAUER; k++) {
+    await p.evaluate(animiereSeite, k / FPS);
+    await p.screenshot({ path: `${fr}/${String(k).padStart(4, "0")}.jpg`, type: "jpeg", quality: 92 });
+  }
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", `${fr}/%04d.jpg`, "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
+    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "19", "-r", String(FPS), "-c:a", "aac", "-b:a", "64k", "-shortest", "-movflags", "+faststart", ziel]);
+  fs.rmSync(fr, { recursive: true, force: true });
+}
+
 (async () => {
-  const wahl = process.argv.slice(2);
+  const args = process.argv.slice(2), VIDEO = args.includes("--video");
+  const wahl = args.filter(a => !a.startsWith("--"));
   const br = await chromium.launch();
   const p = await br.newPage({ viewport: { width: 1080, height: 1350 } });
   for (const [ordner, [t, folien]] of Object.entries(BEITRAEGE)) {
     if (wahl.length && !wahl.includes(ordner)) continue;
     const dir = `${OUT}/${ordner}`; fs.mkdirSync(dir, { recursive: true });
+    let videos = 0;
     for (let i = 0; i < folien.length; i++) {
       fs.writeFileSync(TMP + "/f.html", folie(t, folien[i][1], { ...folien[i][0], nr: i + 1, gesamt: folien.length }));
       await p.goto("file://" + TMP + "/f.html", { waitUntil: "load" });
@@ -164,14 +240,20 @@ Object.assign(BEITRAEGE, require("./insta-wissen-2.js")({ punkt, schluss }));
         for (const el of document.querySelectorAll(".s.t h1, .s.t .big")) {
           el.style.overflowWrap = "normal"; el.style.wordBreak = "keep-all"; el.style.hyphens = "manual";
           let fs = parseFloat(getComputedStyle(el).fontSize), n = 0;
-          while (el.scrollWidth > el.clientWidth + 1 && n++ < 40) { fs *= 0.95; el.style.fontSize = fs + "px"; }
+          const breit = () => { const r = document.createRange(); r.selectNodeContents(el); const b = r.getBoundingClientRect(), e = el.getBoundingClientRect(); return el.scrollWidth > el.clientWidth + 1 || b.left < e.left - 1 || b.right > e.right + 1; };
+          while (breit() && n++ < 40) { fs *= 0.95; el.style.fontSize = fs + "px"; }
         }
       });
       const ueber = await p.evaluate(() => { const i = document.querySelector(".inhalt"); return i.scrollHeight > i.clientHeight + 2; });
       if (ueber) console.log("  ⚠ zu viel Inhalt:", ordner, i + 1);
-      await p.screenshot({ path: `${dir}/${String(i + 1).padStart(2, "0")}.jpg`, type: "jpeg", quality: 90 });
+      const nn = String(i + 1).padStart(2, "0");
+      await p.screenshot({ path: `${dir}/${nn}.jpg`, type: "jpeg", quality: 90 });
+      // Mit --video: höchstens 2 Seiten mit Diagramm/Liste als Video (nicht Titel- und Schlussseite)
+      const diagramm = i > 0 && i < folien.length - 1 && await p.evaluate(() => !!document.querySelector(".inhalt .stufen, .inhalt table, .inhalt .liste, .inhalt .nr"));
+      if (VIDEO && (diagramm && videos < 2 || folien[i][0].video)) { await videoSeite(p, `${dir}/${nn}.mp4`); videos++; }
+      else if (fs.existsSync(`${dir}/${nn}.mp4`)) fs.unlinkSync(`${dir}/${nn}.mp4`);
     }
-    for (const f of fs.readdirSync(dir)) if (/^\d\d\.jpg$/.test(f) && +f.slice(0, 2) > folien.length) fs.unlinkSync(`${dir}/${f}`);
+    for (const f of fs.readdirSync(dir)) if (/^\d\d\.(jpg|mp4)$/.test(f) && +f.slice(0, 2) > folien.length) fs.unlinkSync(`${dir}/${f}`);
     console.log(ordner, folien.length, "Folien");
   }
   await br.close(); fs.rmSync(TMP, { recursive: true, force: true });
